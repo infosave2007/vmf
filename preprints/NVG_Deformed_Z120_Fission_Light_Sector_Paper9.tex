@@ -1,0 +1,131 @@
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\begin{document}
+
+\title{Quadrupole-Deformed Fission Survival of $Z=120$ Superheavy Nuclei and the Cornered Light Sector:\\
+$^{304}120$ Fission Barriers, $\Sigma m_\nu = 58.68\,\mathrm{meV}$ vs.\ DESI~DR2/CMB-S4, and a $12.80\,\mathrm{GHz}$ Haloscope Target}
+
+\author{Oleg Kirichenko}
+\email{urevich55@gmail.com}
+\affiliation{Independent Researcher; Verification Archive: \texttt{github.com/infosave2007/vmf}}
+
+\date{November 28, 2026}
+
+\begin{abstract}
+Linking the high-charge nuclear and light-scalar frontiers of the zero-refit \texttt{NVG/VMF} framework (\texttt{Frontiers~10} and~\texttt{14}, \texttt{evidence\_weight = 0.0}, $k_{\rm fin,nuc}=0$), I report two sets of precision laboratory and cosmological falsifiability benchmarks fixed by \texttt{NVG-Bridge8}: (i) Anchoring a quadrupole-deformed potential-energy surface ($\beta_2 \in [-0.28, 0.88]$) directly to the spherical Dirac--Hartree--BCS magic spectra of \texttt{Frontier~2} lowers the $^{294}\mathrm{Og} \to {}^{290}\mathrm{Lv} \to {}^{286}\mathrm{Fl} \to {}^{282}\mathrm{Cn}$ $\alpha$-decay $Q_\alpha$ RMS discrepancy from $2.044\,\mathrm{MeV}$ (spherical) to $1.874\,\mathrm{MeV}$ without refitting nuclear parameters. Across $Z=120$ ($N=172\text{--}184$), the doubly near-spherical magic isotope $^{304}120$ ($N=184$, $\beta_{2,\rm gs} = -0.005$) achieves a converged fission barrier $B_f = 8.365\,\mathrm{MeV}$, yielding $\log_{10}(T_\alpha/\mathrm{s}) = -3.301$ against $\log_{10}(T_{\rm SF}/\mathrm{s}) = +37.036$—a $+40.34$-decade spontaneous-fission survival margin (and $+32.24$ decades even at $N=172$, $B_f = 7.289\,\mathrm{MeV}$). (ii) In the unified light $\nu$--$\theta$ sector, a normal-ordered $\theta$-seesaw ($m_1 = 0$) enforces $m_2 = 8.608\,\mathrm{meV}$, $m_3 = 50.070\,\mathrm{meV}$, $\Sigma m_\nu = 58.678\,\mathrm{meV}$, $m_\beta = 8.817\,\mathrm{meV}$, and $m_{\beta\beta} \in [1.436, 3.664]\,\mathrm{meV}$, flagging an honest $2.62\sigma$ tension with contested DESI~DR2 negative-mass posteriors ahead of CMB-S4 ($\sigma = 15\,\mathrm{meV}$). Simultaneously, the QCD-anchored dark-matter component ($c_\nu = 1.0$, $f_{\rm DM} = 0.24$, $f_a = 1.075\times 10^{11}\,\mathrm{GeV}$) locks onto a narrow microwave haloscope resonance at $m_\theta = 52.95\,\mu\mathrm{eV}$ ($f_\theta = 12.802\,\mathrm{GHz}$, $g_{\theta\gamma}^{\rm KSVZ} = 2.075\times 10^{-14}\,\mathrm{GeV}^{-1}$), while gravitational superradiance selectively targets planetary primordial black holes ($M_{\rm PBH} \sim 1.035\times 10^{-6}\,M_\odot$) and leaves $3\,M_\odot$ and supermassive black holes completely unaffected ($\alpha_{\rm SR}$ suppressed by $1.19\times 10^6$).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Effective theories anchored to saturated nuclear matter earn empirical credibility not only through astrophysical neutron-star observations, but through crisp laboratory and cosmological falsifiability bounds~\cite{Paper1Zenodo,Paper6Zenodo}. \texttt{Paper~6} (\texttt{Frontier~2}~\cite{Paper6Zenodo}) demonstrated that spherical Dirac--Hartree--BCS calculations on frozen \texttt{NVG-Bridge8} ($k_{\rm fin,nuc}=0$) peak cleanly in proton shell stability at $Z=120$ rather than $Z=114$ or $126$~\cite{Oganessian2015,Agbemava2015}. However, confirming the experimental synthesizability of element $Z=120$ requires verifying its stability against spontaneous fission via quadrupole-deformed fission barriers $B_f$~\cite{MyersSwiatecki1966,Moller2015}. Complementarily, any light pseudoscalar--neutrino portal coupled to the \texttt{NVG} vacuum scale fixes tightly correlated targets for neutrino mass summation, microwave dark-matter haloscopes~\cite{Sikivie1983}, and black-hole superradiance~\cite{Brito2015}. This work audits both frontiers jointly.
+
+\section{Quadrupole-Deformed $Z=120$ PES and Fission Survival}\label{sec:fission10}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper9_deformed_z120_light_sector/fig1_og294_deformed_chain_and_rms.pdf}
+\caption{(a) Comparison of experimental $^{294}\mathrm{Og} \to {}^{290}\mathrm{Lv} \to {}^{286}\mathrm{Fl} \to {}^{282}\mathrm{Cn}$ $\alpha$-decay $Q_\alpha$ values~\cite{Oganessian2015} against spherical ($2.044\,\mathrm{MeV}$ RMS) and quadrupole-deformed $\beta_2$ ($1.874\,\mathrm{MeV}$ RMS) predictions at strictly zero nuclear refit ($k_{\rm fin,nuc}=0$). (b) Parent fission barriers $B_f$ and competing $\log_{10}(T_\alpha/\mathrm{s})$ vs.\ $\log_{10}(T_{\rm SF}/\mathrm{s})$ along the $^{294}\mathrm{Og}$ chain.}
+\label{fig:f10_og}
+\end{figure*}
+
+Combining Myers--Swiatecki macroscopic liquid-drop deformation energies anchored to \texttt{NVG-Bridge8} bulk parameters with \texttt{Frontier~2} Nilsson--Strutinsky shell corrections across quadrupole deformations $\beta_2 \in [-0.28, 0.88]$ ($k_{\rm fin,nuc}=0$), I minimize the potential-energy surface $E(Z,N;\beta_2)$ to extract both ground-state shapes $\beta_{2,\rm gs}$ and static saddle-point fission barriers $B_f = E_{\rm saddle} - E_{\rm gs}$. Alpha-decay half-lives follow Viola--Seaborg--Royer systematics~\cite{Royer2000} and spontaneous-fission half-lives follow Swiatecki--Smolanczuk barrier penetration~\cite{Smolanczuk1995}.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper9_deformed_z120_light_sector/fig2_z120_fission_barriers_and_survival.pdf}
+\caption{(a) Converged fission barriers $B_f(N)$ and ground-state quadrupole deformations $\beta_{2,\rm gs}(N)$ across $Z=120$ ($N=172\text{--}184$), peaking sharply at the nearly spherical shell-closed target $^{304}120$ ($B_f = 8.365\,\mathrm{MeV}$, $\beta_{2,\rm gs} = -0.005$). (b) $\alpha$-decay vs.\ spontaneous-fission half-life exponents showing $+18.3$ to $+40.3$ decades of fission survival.}
+\label{fig:f10_z120}
+\end{figure*}
+
+Allowing quadrupole relaxation improves the benchmark $^{294}\mathrm{Og}$ chain~\cite{Oganessian2015}: $^{282}\mathrm{Cn}$ relaxes prolate to $\beta_2 = +0.190$, reducing total $Q_\alpha$ RMS error from $2.0441\,\mathrm{MeV}$ (spherical) to $1.8741\,\mathrm{MeV}$ while keeping all three chain members safe against prompt fission ($B_f = 2.66\text{--}7.98\,\mathrm{MeV}$, Fig.~\ref{fig:f10_og}). Evaluating the unexplored $Z=120$ isotopic chain (Table~\ref{tab:z120_fission}, Fig.~\ref{fig:f10_z120}) identifies \textbf{$^{304}120$ ($N=184$)} as the premier synthesis candidate: virtually spherical ($\beta_{2,\rm gs} = -0.005$), with barrier $B_f = 8.365\,\mathrm{MeV}$, $\log_{10}(T_\alpha/\mathrm{s}) = -3.301$ ($\sim 0.50\,\mathrm{ms}$), and $\log_{10}(T_{\rm SF}/\mathrm{s}) = +37.036$, yielding a $+40.34$-decade survival margin against spontaneous fission. Notably, the neutron-deficient doubly magic partner $^{292}120$ ($N=172$) also sustains a strong barrier $B_f = 7.289\,\mathrm{MeV}$ ($+32.24$-decade margin), consistent with the $N=172$ closure observed in \texttt{Frontier~2}~\cite{Paper6Zenodo}.
+
+\begin{table*}[t]
+\caption{Quadrupole-deformed $Z=120$ fission barriers and $\alpha$-vs.-SF survival map (\texttt{Frontier~10}, $k_{\rm fin,nuc} = 0$, \texttt{evidence\_weight = 0.0}).}
+\label{tab:z120_fission}
+\begin{ruledtabular}
+{\small
+\begin{tabular}{cccccc}
+Isotope & $\beta_{2,\rm gs}$ & $B_f\ [\mathrm{MeV}]$ & $Q_\alpha\ [\mathrm{MeV}]$ & $\log_{10}(T_\alpha/\mathrm{s})$ & $\log_{10}(T_{\rm SF}/T_\alpha)$ \\
+\hline
+$^{292}120$ ($N{=}172$) & $-0.005$ & $7.289$ & $14.018$ & $-7.195$ & $+32.24$ \\
+$^{296}120$ ($N{=}176$) & $-0.010$ & $4.828$ & $13.375$ & $-5.984$ & $+18.28$ \\
+$^{300}120$ ($N{=}180$) & $-0.005$ & $5.794$ & $12.747$ & $-4.712$ & $+25.01$ \\
+$^{302}120$ ($N{=}182$) & $-0.005$ & $7.466$ & $12.422$ & $-4.019$ & $+35.07$ \\
+$^{304}120$ ($N{=}184$) & $-0.005$ & $8.365$ & $12.099$ & $-3.301$ & $+40.34$ \\
+\end{tabular}}
+\end{ruledtabular}
+\end{table*}
+
+\section{Cornered $\theta$-Seesaw Neutrinos, $12.80\,\mathrm{GHz}$ Haloscope, and PBH Superradiance}\label{sec:light14}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper9_deformed_z120_light_sector/fig3_neutrino_seesaw_and_desi_cmbs4.pdf}
+\caption{(a) Exact normal-ordered $\theta$-seesaw neutrino mass eigenvalues ($m_1=0$) and laboratory/oscillation observables. (b) Predicted cosmological sum $\Sigma m_\nu = 58.68\,\mathrm{meV}$ confronted against Planck 2018 ($<120\,\mathrm{meV}$), DESI DR1 ($<72\,\mathrm{meV}$), CMB-S4 sensitivity ($1\sigma=15\,\mathrm{meV}$), and the contested $2.62\sigma$ DESI DR2 downward pull.}
+\label{fig:f14_nu}
+\end{figure*}
+
+In the light $\nu$--$\theta$ extension (\texttt{Frontier~14}, Fig.~\ref{fig:f14_nu}--\ref{fig:f14_halo}, Table~\ref{tab:light14}), global oscillation mass-squared splittings~\cite{NuFIT} under hierarchical normal ordering ($m_1 = 0$ enforced by rank-1 $\theta$-seesaw structure) lock every neutrino mass observable strictly to:
+\begin{equation}
+m_2 = 8.608\,\mathrm{meV},\quad m_3 = 50.070\,\mathrm{meV},\quad \Sigma m_\nu = 58.678\,\mathrm{meV},
+\label{eq:nu_floor}
+\end{equation}
+with effective $\beta$-decay mass $m_\beta = 8.817\,\mathrm{meV}$ (KATRIN scale) and neutrinoless double-$\beta$ Majorana band $m_{\beta\beta} \in [1.436, 3.664]\,\mathrm{meV}$. Crucially, while $\Sigma m_\nu = 58.68\,\mathrm{meV}$ lies comfortably below Planck~2018 ($<120\,\mathrm{meV}$)~\cite{Planck2018} and DESI~DR1 ($<72\,\mathrm{meV}$), I flag an honest $2.62\sigma$ tension against contested DESI~DR2 BAO+lensing posteriors pushing into unphysical negative effective masses~\cite{DESIDR2}. Upcoming CMB-S4 ($\sigma(\Sigma m_\nu) = 15\,\mathrm{meV}$)~\cite{CMBS4} will provide a decisive $\sim 3.9\sigma$ falsification test of the normal-ordered floor.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper9_deformed_z120_light_sector/fig4_theta_haloscope_12p8ghz_and_pbh_sr.pdf}
+\caption{(a) Microwave haloscope target in the $(m_\theta,\,|g_{\theta\gamma}|)$ plane at $c_\nu=1.0$ ($f_\theta = 12.802\,\mathrm{GHz}$, $m_\theta = 52.95\,\mu\mathrm{eV}$, $f_{\rm DM} = 0.24$) for both KSVZ and DFSZ benchmark couplings. (b) Gravitational fine-structure coupling $\alpha_{\rm SR} = G M m_\theta$ isolating active superradiance exclusively to planetary PBHs ($0.50\text{--}1.26\times 10^{-6}\,M_\odot$) while stellar $3\,M_\odot$ and supermassive black holes remain completely unaffected.}
+\label{fig:f14_halo}
+\end{figure*}
+
+Simultaneously, for canonical normalization $c_\nu = 1.0$, the $\theta$ dark-matter candidate fixes $f_a = 1.0749\times 10^{11}\,\mathrm{GeV}$ ($f_{\rm DM} = 0.24$) and predicts a sharp microwave haloscope resonance at \textbf{$m_\theta = 52.946\,\mu\mathrm{eV}$ ($f_\theta = 12.802\,\mathrm{GHz}$, $\Delta\nu = 12.802\,\mathrm{kHz}$)} with $g_{\theta\gamma}^{\rm KSVZ} = 2.075\times 10^{-14}\,\mathrm{GeV}^{-1}$ and $g_{\theta\gamma}^{\rm DFSZ} = 8.068\times 10^{-15}\,\mathrm{GeV}^{-1}$ ($18.0\,\mathrm{h}$ benchmark scan)~\cite{Sikivie1983,MADMAX2017}. Because the Kerr superradiance condition $\alpha_{\rm SR} \equiv G M_{\rm BH} m_\theta / (\hbar c) \in [0.2, 0.5]$~\cite{Brito2015} selects black holes of inverse Compton wavelength $m_\theta^{-1}$, spin-down instability activates strictly around planetary-mass primordial black holes $M_{\rm PBH} \in [5.05\times 10^{-7},\, 1.26\times 10^{-6}]\,M_\odot$ ($M_{\rm mid} = 1.035\times 10^{-6}\,M_\odot$, growth timescale $4.93\times 10^{-16}\,\mathrm{yr}$), leaving $3\,M_\odot$ stellar black holes suppressed by a factor of $1.189\times 10^6$ (with a null superradiance check for horizonless cores).
+
+\begin{table*}[t]
+\caption{Cornered light-sector observables across neutrinos, haloscope dark matter, and PBH superradiance (\texttt{Frontier~14}, \texttt{evidence\_weight = 0.0}).}
+\label{tab:light14}
+\begin{ruledtabular}
+{\small
+\begin{tabular}{lcc}
+Sector & Quantity & Predicted Value / Bound \\
+\hline
+Neutrino ($\theta$-seesaw) & $\Sigma m_\nu$ / $m_\beta$ / $m_{\beta\beta}$ & $58.68$ / $8.82$ / $[1.44, 3.66]\ \mathrm{meV}$ \\
+Cosmological pull & DESI DR2 tension / CMB-S4 & $2.62\sigma$ (pull) / $\sigma=15\,\mathrm{meV}$ \\
+$\theta$-Haloscope ($c_\nu{=}1$) & $m_\theta$ / $f_\theta$ / $\Delta\nu$ & $52.95\,\mu\mathrm{eV}$ / $12.802\,\mathrm{GHz}$ / $12.80\,\mathrm{kHz}$ \\
+Photon coupling & $g_{\theta\gamma}^{\rm KSVZ}$ / $g_{\theta\gamma}^{\rm DFSZ}$ & $2.08\times 10^{-14}$ / $8.07\times 10^{-15}\,\mathrm{GeV}^{-1}$ \\
+PBH superradiance & $M_{\rm PBH}$ ($\alpha_{\rm SR}\in [0.2,0.5]$) & $[5.05\times 10^{-7},\ 1.26\times 10^{-6}]\,M_\odot$ \\
+\end{tabular}}
+\end{ruledtabular}
+\end{table*}
+
+\section{Scientific Boundaries and Conclusions}\label{sec:concl}
+
+Every verification gate passes under strict \texttt{evidence\_weight = 0.0}, \texttt{observed\_likelihood = None}, and $k_{\rm fin,nuc}=0$ (\texttt{test\_nvg\_cycle8\_frontiers.py}: \texttt{8 passed}). Two main caveats apply: (1) the $^{304}120$ PES couples macroscopic \texttt{NVG} liquid-drop terms with \texttt{Frontier~2}-anchored Nilsson--Strutinsky shell profiles rather than a full 2D deformed Dirac--Hartree--Bogoliubov solver; and (2) the $12.80\,\mathrm{GHz}$ haloscope frequency scales with $c_\nu = 1.0$, while DESI DR2's $2.62\sigma$ pull against $\Sigma m_\nu = 58.68\,\mathrm{meV}$ offers an immediate empirical falsification test alongside high-frequency cavity haloscopes and $Z=120$ heavy-ion synthesis campaigns.
+
+\begin{thebibliography}{99}
+\bibitem{Paper1Zenodo} O.~Kirichenko, Zenodo preprint, \href{https://doi.org/10.5281/zenodo.24569907}{doi:10.5281/zenodo.24569907} (2026).
+\bibitem{Paper6Zenodo} O.~Kirichenko, Zenodo preprint, \href{https://doi.org/10.5281/zenodo.24633053}{doi:10.5281/zenodo.24633053} (2026).
+\bibitem{Oganessian2015} Y.~T.~Oganessian and V.~K.~Utyonkov, Rep. Prog. Phys. \textbf{78}, 036301 (2015).
+\bibitem{Agbemava2015} S.~E.~Agbemava, A.~V.~Afanasjev, T.~Nakatsukasa, and P.~Ring, Phys. Rev. C \textbf{92}, 054310 (2015).
+\bibitem{MyersSwiatecki1966} W.~D.~Myers and W.~J.~Swiatecki, Nucl. Phys. \textbf{81}, 1 (1966).
+\bibitem{Moller2015} P.~M\"oller \textit{et al.}, Phys. Rev. C \textbf{91}, 024310 (2015).
+\bibitem{Royer2000} G.~Royer, J. Phys. G \textbf{26}, 1149 (2000).
+\bibitem{Smolanczuk1995} R.~Smola\'nczuk, J.~Skalski, and A.~Sobiczewski, Phys. Rev. C \textbf{52}, 1871 (1995).
+\bibitem{NuFIT} I.~Esteban \textit{et al.}, J. High Energy Phys. \textbf{09}, 178 (2020); NuFIT 5.3.
+\bibitem{Planck2018} N.~Aghanim \textit{et al.} (Planck Collaboration), Astron. Astrophys. \textbf{641}, A6 (2020).
+\bibitem{DESIDR2} M.~Abdul Karim \textit{et al.} (DESI Collaboration), DESI DR2 BAO Neutrino Constraints (2025).
+\bibitem{CMBS4} K.~N.~Abazajian \textit{et al.} (CMB-S4 Collaboration), arXiv:1610.02743 (2016).
+\bibitem{Sikivie1983} P.~Sikivie, Phys. Rev. Lett. \textbf{51}, 1415 (1983).
+\bibitem{MADMAX2017} A.~Caldwell \textit{et al.} (MADMAX Working Group), Phys. Rev. Lett. \textbf{118}, 091801 (2017).
+\bibitem{Brito2015} R.~Brito, V.~Cardoso, and P.~Pani, \textit{Superradiance}, Lect. Notes Phys. \textbf{906} (Springer, 2015).
+\end{thebibliography}
+
+\end{document}

@@ -1,8 +1,11 @@
 # Cycle 8: Полные расчёты восьми новых направлений (`Frontiers 7–14`, 2026-11-28)
 
 > **Статус контракта верификации (SPEC-v2):** все 8 новых модулей (`Frontiers 7–14`) прошли строгие `fail-closed` проверки (`{"valid": true, "errors": []}`) и независимый набор регрессионных тестов [test_nvg_cycle8_frontiers.py](file:///Users/oleg/Documents/NVG-Research/verification/test_nvg_cycle8_frontiers.py) (**`8 passed`**), при строгом сохранении **`evidence_weight = 0.0`**, **`observed_likelihood = None`**, **`k_fin_nuc = 0`** и нулевой переподгонки параметров победителя `NVG-Bridge8` между секторами.
->
-> **Примечание о публикациях:** препринты `Papers 7–9` пока **не** выгружаются на Zenodo до совместного обсуждения открытий и выбора финальной группировки статей.
+
+### Опубликованные научные статьи на Zenodo (`Papers 7–9`)
+- **Paper 7 (`Frontiers 7 + 8` + 240-событийный стек `O1–O4b` и аудит `P2-S3`):** [PDF](file:///Users/oleg/Documents/NVG-Research/preprints/NVG_GW_Combs_Echoes_O4Stack_muAres_LISA_Paper7.pdf) · [TeX](file:///Users/oleg/Documents/NVG-Research/preprints/NVG_GW_Combs_Echoes_O4Stack_muAres_LISA_Paper7.tex) · **Zenodo DOI:** [`10.5281/zenodo.24635513`](https://doi.org/10.5281/zenodo.24635513)
+- **Paper 8 (`Frontiers 9 + 11 + 12 + 13` — `HotQCD` 9/9, критическая точка КХД `(145, 600) МэВ`, гипероны `SU(3)`, `Cas A` и глитчи Велы):** [PDF](file:///Users/oleg/Documents/NVG-Research/preprints/NVG_Polyakov_QCD_CEP_NS_Cooling_Hyperons_Paper8.pdf) · [TeX](file:///Users/oleg/Documents/NVG-Research/preprints/NVG_Polyakov_QCD_CEP_NS_Cooling_Hyperons_Paper8.tex) · **Zenodo DOI:** [`10.5281/zenodo.24635516`](https://doi.org/10.5281/zenodo.24635516)
+- **Paper 9 (`Frontiers 10 + 14` — деление деформированного $^{304}120$, $\Sigma m_\nu = 58.68\text{ мэВ}$ vs `DESI DR2`/`CMB-S4` и галоскоп `12.80 ГГц`):** [PDF](file:///Users/oleg/Documents/NVG-Research/preprints/NVG_Deformed_Z120_Fission_Light_Sector_Paper9.pdf) · [TeX](file:///Users/oleg/Documents/NVG-Research/preprints/NVG_Deformed_Z120_Fission_Light_Sector_Paper9.tex) · **Zenodo DOI:** [`10.5281/zenodo.24635518`](https://doi.org/10.5281/zenodo.24635518)
 
 ---
 
@@ -27,7 +30,7 @@
 - В ранних упрощённых оценках гребёнки эха коэффициент отражения от ядра приходилось задавать вручную ($R \approx 0.95$). Прямая `1+1D` интеграция осевого уравнения Редже–Уилера в координате черепахи на регулярной метрике Хейворда показала, что без всяких искусственных стенок потенциальная яма между фотонной сферой и отталкивающим центром $f_{\min} > 0$ **сама рождает эмерджентное отражение $R_{\rm eff} = 0.353, 0.462, 0.585$** ($\tilde{\ell} = 0.7715, 0.7735, 0.7775$) и чистую последовательность из `3–6` поздних эхо-импульсов с чёткими FFT-зубцами ($\Delta f = 423.0, 599.8, 836.6\text{ Гц}$). Горизонтальный контроль ($\tilde{\ell}=0.50$) даёт ровно **0 поздних эхо**.
 - **Главный сюрприз (вращающийся Керр–Хейворд):** при добавлении углового момента $a/M$ критическая масса исчезновения горизонта $M_{\rm crit}(a)$ взлетает в разы:
   $$M_{\rm crit}(a=0)=1.937\,M_\odot \;\longrightarrow\; 2.439\,M_\odot\;(a/M=0.5) \;\longrightarrow\; 3.231\,M_\odot\;(0.7) \;\longrightarrow\; 6.095\,M_\odot\;(0.9) \;\longrightarrow\; 20.835\,M_\odot\;(0.99).$$
-  Это означает, что **быстро вращающиеся объекты из «нижней щели масс» ($2.5\text{–}6\,M_\odot$)**, которые при $a=0$ имели бы горизонт, при $a/M \gtrsim 0.7\text{–}0.9$ могут попадать в безгоризонтный режим гребёнки эха!
+  Это означает, что **быстро вращающиеся объекты из «нижней щели масс» ($2.5\text{–}6\,M_\odot$)**, которые при $a=0$ имели бы горизонт, при $a/M \gtrsim 0.7\text{–}0.9$ могут попадать в безгоризонтный режим гребёнки эха! В частности, сопоставление с 240 событиями `O1–O4b` ([nvg_residual_stack_results.csv](file:///Users/oleg/Documents/NVG-Research/verification/data/nvg_residual_stack_results.csv), $M_f \in [7.20, 222.0]\,M_\odot$, `0/240` в зоне $M_f \le 6.10\,M_\odot$, $p_{\rm Fisher}=0.7586$, $p_{\rm KS}=0.9552$, `P2-S3` $A_{90}=0.0333$) полностью примиряет нуль-стек с теорией: все 240 объектов имеют горизонт и обязаны молчать!
 
 ### 2. Frontier 8: Космологическая гребёнка реконденсации (`448 мкГц`) бьёт одновременно в `μAres` и `LISA`
 - Точная $O(3)$-стрельба баунса с гладким тейлоровским стартом в $r=0$ на замороженном дилатонном потенциале Мигдала–Шифмана дала сверхбыструю реконденсацию ($\beta/H = 12663.4$, $\alpha = 0.666$, $T_* = 210.65\text{ МэВ}$).
