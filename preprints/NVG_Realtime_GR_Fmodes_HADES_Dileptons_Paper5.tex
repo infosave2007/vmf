@@ -1,0 +1,133 @@
+\documentclass[aps,prc,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\begin{document}
+
+\title{Real-Time Dynamics of Two-Condensate Hadronic Matter:\\
+Full-GR Neutron-Star $f$-Modes, Hyperon $g_1$-Mode Signatures,\\
+and Ward-Preserving HADES Dilepton Spectroscopy}
+
+\author{Oleg Kirichenko}
+\email{urevich55@gmail.com}
+\affiliation{Independent Researcher; Verification Archive: \texttt{github.com/infosave2007/vmf}}
+
+\date{November 28, 2026}
+
+\begin{abstract}
+Linear response and real-time oscillations probe the dynamical degrees of freedom of dense strong-interaction matter far more incisively than static equations of state alone. Here (\texttt{Frontiers~3} and~\texttt{5}, \texttt{evidence\_weight = 0.0}), I compute real-time gravitational and electromagnetic excitations of the frozen two-condensate hadronic Lagrangian \texttt{NVG-Bridge8} ($k_{\rm fin,nuc} = 0$) across neutron stars and heavy-ion fireballs without refitting a single saturation parameter: (i) Integrating the full general-relativistic Detweiler--Lindblom--Zerilli outgoing-wave equations establishes quadrupole $f$-mode eigenfrequencies $\nu_f^{\rm GR} = 1.5982\text{--}1.9926\,\mathrm{kHz}$ and gravitational damping times $\tau_f^{\rm GR} = 0.3364\text{--}0.1486\,\mathrm{s}$ across $1.2\text{–}2.0\,M_\odot$ (anchored by the $n=1$ \texttt{AK98} benchmark $\nu_f = 1.5780\,\mathrm{kHz}, \tau_f = 0.2895\,\mathrm{s}$, $R^2 = 0.99984$), matching the universal Chan--Sham--Leung--Lin $f$-Love relation within $0.01\%\text{–}0.10\%$ and quantifying the relativistic Cowling overestimate at $+18.58\%\text{–}+29.05\%$. (ii) Extending \texttt{NVG-Bridge8} to the baryon octet under $SU(6)$ vector couplings quantifies the hyperon puzzle transparently: without strange-scalar adjustments, $M_{\max}$ softens from $2.097\,M_\odot$ to $1.629\,M_\odot$ (minimal $SU(6)$), $1.825\,M_\odot$ ($SU(6)+\phi(1020)$), and $1.948\,M_\odot$ ($1.8\times\phi$), yet hyperon onset induces a dramatic $+206.2\,\mathrm{Hz}$ upward jump in compositional $g_1$-mode frequency ($201.3 \to 407.5\,\mathrm{Hz}$ at $1.6\,M_\odot$). (iii) Solving the $5\times 5$ real-time Schur--Ward polarization tensor at finite $(q=150\,\mathrm{MeV}, z=\omega+15i\,\mathrm{MeV})$ closes longitudinal Ward identities to $< 5.94\times 10^{-14}$ (and direct-vs.-Schur equivalence to $< 4.26\times 10^{-16}$, vs.\ $>0.703$ failure on an inconsistent \texttt{ph-only} control). Stueckelberg protection selects the pre-registered \textbf{Architecture~A} across HADES and FAIR/CBM ($m_\omega^T = 823.8\,\mathrm{MeV}$, $m_\rho^{\rm eff} = 1330.3\,\mathrm{MeV}$ at $1.5\,n_0, T=70\,\mathrm{MeV}$), yielding an $81.54\times$ thermal dilepton enhancement at $M_{ee} = 820\,\mathrm{MeV}$ over Brown--Rho dropping-mass scaling alongside a near-$T_c$ bulk-to-shear viscosity peak $\zeta/\eta = 1.522$ at $T = 15.5\,\mathrm{MeV}$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Papers~1--3~\cite{Paper1Zenodo,Paper2Zenodo,Paper3Zenodo} tested the frozen two-condensate \texttt{NVG-Bridge8} Lagrangian primarily through static saturation physics, spherical nuclei, TOV sequences, and thermodynamic derivatives. Real-time observables—specifically complex general-relativistic quasinormal stellar oscillations, compositional buoyancy modes across hyperon thresholds, and gauge-invariant finite-temperature vector spectral functions—test the dynamical consistency of the theory far more stringently.
+
+In neutron-star asteroseismology, widely used Cowling approximations freeze metric perturbations ($\delta g_{\mu\nu} = 0$), systematically shifting $f$-mode frequencies upward by $\sim 20\text{–}30\%$ and yielding strictly zero gravitational-wave damping rates $\tau_f^{-1} = 0$~\cite{Thorne1967,Lindblom1983,Detweiler1985}. Simultaneously, whether strangeness-bearing hyperons ($\Lambda, \Xi^-$) soften equations of state below the $2.08 \pm 0.07\,M_\odot$ PSR~J0740+6620 constraint~\cite{Fonseca2021,Schaffner1996,Weissenborn2012,Lonardoni2015} without losing distinctive $g$-mode signatures~\cite{Reisenegger1992} remains an open test of dense hadronic couplings. Meanwhile, in heavy-ion dilepton spectroscopy at HADES and FAIR/CBM~\cite{HADES2019,Rapp2000}, longitudinal Ward identities in the relativistic random-phase approximation (RPA)~\cite{LimHorowitz1989,Chin1977} constrain whether $\rho/\omega$ poles follow Brown--Rho dropping-mass scaling~\cite{BrownRho1991} or remain Stueckelberg-protected above $755\,\mathrm{MeV}$ (\textbf{Architecture~A}~\cite{Paper2Zenodo}). Here I solve both dynamical sectors in full detail.
+
+\section{Full-GR Neutron-Star $f$-Modes Without Cowling}\label{sec:fmodes}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper5_realtime_fmodes_hades/fig1_fullgr_fmodes_and_flove_universality.pdf}
+\caption{(a) Full-GR quadrupole $f$-mode frequencies $\nu_f^{\rm GR}(M)$ (Detweiler--Lindblom--Zerilli outgoing-wave extraction) and gravitational damping times $\tau_f^{\rm GR}(M)$ for frozen \texttt{NVG-Bridge8}, showing the exact $+18.58\%\text{–}+29.05\%$ Cowling overestimate. (b) Agreement of $M\omega_R(\ln\Lambda)$ with the Chan--Sham--Leung--Lin universal $f$-Love curve~\cite{Chan2014} within $0.01\%\text{–}0.10\%$, anchored by the $n=1$ polytrope \texttt{AK98} benchmark~\cite{AnderssonKokkotas1998} ($R^2 = 0.99984$).}
+\label{fig:1}
+\end{figure*}
+
+Solving the coupled fourth-order Lindblom--Detweiler interior perturbation ODEs~\cite{Lindblom1983,Detweiler1985} matched continuously across $r = R$ to the exterior Zerilli wave equation and extracting complex poles via Lorentzian Breit--Wigner fitting to the asymptotic outgoing-wave amplitude $|A_{\rm out}(\omega)|^2$ provides both $\nu_f^{\rm GR} = \omega_R/(2\pi)$ and the radiation-reaction damping time $\tau_f^{\rm GR} = 1/\omega_I$. Calibrating on the canonical $n=1$ polytrope benchmark (\texttt{AK98}~\cite{AnderssonKokkotas1998}, $M = 1.4000\,M_\odot$, $R = 14.150\,\mathrm{km}$) reproduces $\nu_f = 1.5780\,\mathrm{kHz}$ (literature $1.577\,\mathrm{kHz}$) and $\tau_f = 0.2895\,\mathrm{s}$ (literature $0.299\,\mathrm{s}$) with Breit--Wigner fit quality $R^2 = 0.99984$.
+
+\begin{table}[t]
+\caption{Full-GR complex quadrupole $f$-modes for frozen \texttt{NVG-Bridge8}, Cowling overestimates, and Chan--Sham--Leung--Lin $f$-Love universality checks~\cite{Chan2014} (\texttt{Frontier~3}).}
+\label{tab:fmodes}
+\begin{ruledtabular}
+{\scriptsize
+\begin{tabular}{cccccc}
+$M\,(M_\odot)$ & $\nu_f^{\rm GR}$ (kHz) & $\tau_f^{\rm GR}$ (s) & $\nu_f^{\rm Cowl}$ (kHz) & Cowl.\ shift & $f$-Love dev. \\
+\hline
+$1.2000$ & $1.5982$ & $0.3364$ & $2.0624$ & $+29.05\%$ & $0.03\%$ \\
+$1.3381$ & $1.6515$ & $0.2719$ & $2.1076$ & $+27.62\%$ & $0.01\%$ \\
+$1.4000$ & $1.6757$ & $0.2541$ & $2.1277$ & $+26.97\%$ & $0.01\%$ \\
+$1.6000$ & $1.7572$ & $0.2040$ & $2.1909$ & $+24.68\%$ & $0.05\%$ \\
+$1.8000$ & $1.8524$ & $0.1712$ & $2.2610$ & $+22.06\%$ & $0.10\%$ \\
+$2.0000$ & $1.9926$ & $0.1486$ & $2.3629$ & $+18.58\%$ & $0.07\%$ \\
+\end{tabular}}
+\end{ruledtabular}
+\end{table}
+
+Table~\ref{tab:fmodes} and Fig.~\ref{fig:1} summarize the six \texttt{NVG-Bridge8} stellar models across $M = 1.2\text{–}2.0\,M_\odot$: $\nu_f^{\rm GR}$ rises smoothly from $1.5982\,\mathrm{kHz}$ to $1.9926\,\mathrm{kHz}$ as compactness grows, while $\tau_f^{\rm GR}$ drops from $0.3364\,\mathrm{s}$ to $0.1486\,\mathrm{s}$. Across the full sequence, the independent full-GR poles track the equation-of-state-universal Chan--Sham--Leung--Lin $f$-Love relation~\cite{Chan2014} to $0.01\%\text{–}0.10\%$, while exact side-by-side comparison isolates the relativistic Cowling systematic error at $+29.05\%$ ($1.2\,M_\odot$) down to $+18.58\%$ ($2.0\,M_\odot$). Together with $R_{1.6} = 12.899\,\mathrm{km}$, the empirical Bauswein--Janka binary post-merger scaling yields $f_{\rm peak} = 2.454\,\mathrm{kHz}$~\cite{Bauswein2012}.
+
+\section{Hyperon Puzzle Stress Test and $g_1$-Mode Jump}\label{sec:hyperons}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper5_realtime_fmodes_hades/fig2_hyperon_puzzle_and_g1_mode_jump.pdf}
+\caption{(a) Honest zero-refit hyperon stress test: maximum gravitational mass drops from $2.097\,M_\odot$ ($npe\mu$) to $1.629\,M_\odot$ (minimal $SU(6)$), recovers to $1.825\,M_\odot$ with vector $\phi(1020)$ repulsion, and reaches $1.948\,M_\odot$ at $1.8\times\phi$, stopping transparently short of the PSR~J0740+6620 band~\cite{Fonseca2021} without strange-scalar extensions. (b) Onset of $\Lambda$ hyperons in the $SU(6)+\phi$ core triggers a $+206.2\,\mathrm{Hz}$ upward jump in the compositional $g_1$-mode frequency at $1.6\,M_\odot$.}
+\label{fig:2}
+\end{figure*}
+
+Introducing the baryon octet $(n, p, \Lambda, \Sigma^{-,0,+}, \Xi^{-,0})$ in $\beta$-equilibrium without readjusting nucleonic saturation parameters tests the \texttt{NVG-Bridge8} stiffness against the classic hyperon puzzle~\cite{Schaffner1996,Weissenborn2012,Lonardoni2015} (Fig.~\ref{fig:2}(a)). In minimal $SU(6)$ couplings without $\phi(1020)$ strange-vector repulsion, $\Lambda$ appears at $n_B = 0.390\,\mathrm{fm}^{-3}$ and $\Xi^-$ at $0.455\,\mathrm{fm}^{-3}$, dropping $M_{\max}$ from the nucleonic $2.097\,M_\odot$ to $1.629\,M_\odot$. Turning on $\phi(1020)$ repulsion pushes $M_{\max}$ to $1.825\,M_\odot$, and scaling $g_{\phi YY}$ by $1.8\times$ suppresses $\Xi^-$ and lifts $M_{\max}$ to $1.948\,M_\odot$ (causal up to $M_{\max}$, with $\Lambda_{1.4}$ remaining fixed at $575$--$577$ below central hyperon threshold). Honestly recording this boundary confirms that reaching $\ge 2.08\,M_\odot$ with hyperons requires an explicit strange-scalar $\sigma^*$ or $SU(3)$-breaking repulsive sector~\cite{Weissenborn2012,Lonardoni2015}.
+
+Even in the intermediate $SU(6)+\phi$ branch, however, hyperon appearance produces an unmistakable dynamical signature (Fig.~\ref{fig:2}(b)): because the equilibrium vs.\ adiabatic sound-speed difference $\Delta c_s^2 = c_{s,\rm ad}^2 - c_{s,\rm eq}^2$ widens sharply at the $\Lambda$ threshold ($\approx 10.5\%$ central $\Lambda$ fraction at $1.6\,M_\odot$), the fundamental compositional Brunt--V\"ais\"al\"a $g_1$-mode~\cite{Reisenegger1992} jumps from $\nu_{g_1} = 201.3\,\mathrm{Hz}$ (nucleonic) to $\mathbf{407.5\,\mathrm{Hz}}$—an unmistakable **$+206.2\,\mathrm{Hz}$ asteroseismic jump** accessible to third-generation gravitational-wave observatories.
+
+\section{Ward-Preserving 5$\times$5 Schur Spectral Functions and HADES Dileptons}\label{sec:hades}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper5_realtime_fmodes_hades/fig3_realtime_ward_and_inmedium_poles.pdf}
+\caption{(a) Real-time finite-$(q=150\,\mathrm{MeV}, z=\omega+15i\,\mathrm{MeV})$ verification showing longitudinal Ward identity closure ($< 5.94\times 10^{-14}$) and exact equivalence of the full $5\times 5$ matrix vs.\ Schur-complement projection ($< 4.26\times 10^{-16}$), contrasted with immediate Ward failure ($> 0.703$) when anti-nucleon Dirac-sea polarizations are omitted (\texttt{ph-only}). (b) In-medium vector pole masses $m_\rho^{\rm eff}$, $m_\omega^L$, and $m_\omega^T$ across HADES ($T=70\,\mathrm{MeV}$) and FAIR/CBM ($3\,n_0, 90\,\mathrm{MeV}$), confirming Stueckelberg \textbf{Architecture~A} ($\ge 755\,\mathrm{MeV}$) against naive Brown--Rho scaling~\cite{BrownRho1991}.}
+\label{fig:3}
+\end{figure*}
+
+Moving to finite temperature and finite momentum transfer $(q=150\,\mathrm{MeV}, z=\omega+i\eta, \eta=15\,\mathrm{MeV})$, the exact $5\times 5$ scalar--vector retarded polarization matrix $\Pi_{\alpha\beta}(q,z)$ captures nucleon--antinucleon ($N\bar{N}$ Dirac sea) and particle--hole fluctuations~\cite{LimHorowitz1989,Chin1977}. As shown in Fig.~\ref{fig:3}(a), longitudinal current conservation $q^\mu \Pi_{\mu\nu} = 0$ closes to relative error $\le 5.94\times 10^{-14}$ across $\omega$, while direct $5\times 5$ inversion matches the analytic Schur-complement reduction to $\le 4.26\times 10^{-16}$. Removing Dirac-sea terms in a controlled \texttt{ph-only} ablation destroys Ward invariance immediately ($\ge 0.703$ violation).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper5_realtime_fmodes_hades/fig4_hades_dilepton_spectrum_and_viscosity.pdf}
+\caption{(a) Predicted HADES thermal $e^+e^-$ dilepton emission spectrum at $1.5\,n_0, T=70\,\mathrm{MeV}$, showing an **$81.54\times$ enhancement** at $M_{ee} = 820\,\mathrm{MeV}$ in Stueckelberg-protected \textbf{Architecture~A} ($m_\omega^T = 823.8\,\mathrm{MeV}$) relative to naive Brown--Rho dropping-mass scaling ($410.1\,\mathrm{MeV}$ peak). (b) Near-$T_c$ conformal softening and bulk-to-shear viscosity proxy $\zeta/\eta \propto (1/3 - c_s^2)^2$ peaking at $1.522$ at $T = 15.5\,\mathrm{MeV}$ ($n_B = 0.05\,\mathrm{fm}^{-3}$).}
+\label{fig:4}
+\end{figure*}
+
+Along the HADES and FAIR/CBM compression trajectory ($0.5\text{–}2.5\,n_0$ at $T=70\,\mathrm{MeV}$ and $3.0\,n_0$ at $90\,\mathrm{MeV}$, $\delta_{\rm iso}=0.2$), chiral restoration drops $M_{\rm eff}/M_N$ from $0.811$ to $0.315$, yet Stueckelberg gluon-condensate protection keeps $W/W_0 \in [0.99938, 0.99982]$ essentially locked. Consequently, all six conditions cleanly select the pre-registered \textbf{Architecture~A} ($m_\rho^{\rm eff} = 869.7 \to 1984.8\,\mathrm{MeV} \ge 755\,\mathrm{MeV}$; transverse $\omega$ pole $m_\omega^T = 788.0 \to 896.4\,\mathrm{MeV}$) rather than dropping Brown--Rho masses ($628.9 \to 244.5\,\mathrm{MeV}$, Fig.~\ref{fig:3}(b)). At the benchmark HADES condition ($1.5\,n_0, T=70\,\mathrm{MeV}$)~\cite{HADES2019,Rapp2000}, integrating vector-meson-dominance thermal dilepton emission reveals a peak at $M_{ee} = 820\,\mathrm{MeV}$ ($m_\omega^T = 823.8\,\mathrm{MeV}$) exceeding the Brown--Rho control ($420\,\mathrm{MeV}$ peak) by a factor of **$81.54$** (Fig.~\ref{fig:4}(a)). Near the liquid--gas critical density $n_B = 0.05\,\mathrm{fm}^{-3}$, the conformal anomaly factor drives a sharp peak in the bulk-to-shear viscosity proxy $\zeta/\eta = 1.522$ at $T = 15.5\,\mathrm{MeV}$ ($c_s^2 = 0.0148$), decaying to $0.745$ at $70\,\mathrm{MeV}$~\cite{Karsch2008} (Fig.~\ref{fig:4}(b)).
+
+\section{Honest Scientific Boundaries and Availability}\label{sec:scope}
+
+Every check maintains \texttt{evidence\_weight = 0.0} and \texttt{observed\_likelihood = None}. Specifically: (1) full $SU(6)$ hyperonic branches fall short of $2.08\,M_\odot$ without explicit strange-scalar/$\sigma^*$ couplings, making that tension a quantitative target for future model extensions; (2) full-GR $f$-modes treat cold barotropic zero-frequency-crust configurations; and (3) HADES dilepton yields compare VMD line shapes at fixed thermodynamic $(n_B, T)$ rather than integrating full hydrodynamical UrQMD/SMASH collision histories.
+
+All scripts, tests, and canonical JSONs are open-source at \url{https://github.com/infosave2007/vmf}:
+{\scriptsize
+\begin{verbatim}
+python3 -B verification/nvg_frontier3_hyperons_fullgr_fmodes.py --write
+python3 -B verification/nvg_frontier5_hades_spectral_dileptons.py --write
+python3 -B verification/nvg_paper5_realtime_fmodes_hades_figures.py
+python3 -B -m pytest -q verification/test_nvg_six_frontiers.py
+\end{verbatim}}
+
+\begin{thebibliography}{99}
+\bibitem{Paper1Zenodo} O.~Kirichenko, Preprint DOI: \texttt{10.5281/zenodo.24569907} (2026).
+\bibitem{Paper2Zenodo} O.~Kirichenko, Preprint DOI: \texttt{10.5281/zenodo.24628701} (2026).
+\bibitem{Paper3Zenodo} O.~Kirichenko, Preprint DOI: \texttt{10.5281/zenodo.24630004} (2026).
+\bibitem{Thorne1967} K.~S.~Thorne and A.~Campolattaro, Astrophys.\ J.\ \textbf{149}, 591 (1967).
+\bibitem{Lindblom1983} L.~Lindblom and S.~L.~Detweiler, Astrophys.\ J.\ Suppl.\ Ser.\ \textbf{53}, 73 (1983).
+\bibitem{Detweiler1985} S.~L.~Detweiler and L.~Lindblom, Astrophys.\ J.\ \textbf{292}, 12 (1985).
+\bibitem{AnderssonKokkotas1998} N.~Andersson and K.~D.~Kokkotas, Mon.\ Not.\ R.\ Astron.\ Soc.\ \textbf{299}, 1059 (1998).
+\bibitem{Chan2014} T.~K.~Chan, Y.-H.~Sham, P.~T.~Leung, and L.-M.~Lin, Phys.\ Rev.\ D \textbf{90}, 124023 (2014).
+\bibitem{Bauswein2012} A.~Bauswein and H.-T.~Janka, Phys.\ Rev.\ Lett.\ \textbf{108}, 011101 (2012).
+\bibitem{Reisenegger1992} A.~Reisenegger and P.~Goldreich, Astrophys.\ J.\ \textbf{395}, 240 (1992).
+\bibitem{Schaffner1996} J.~Schaffner and I.~N.~Mishustin, Phys.\ Rev.\ C \textbf{53}, 1416 (1996).
+\bibitem{Weissenborn2012} S.~Weissenborn, D.~Chatterjee, and J.~Schaffner-Bielich, Nucl.\ Phys.\ A \textbf{881}, 62 (2012); Phys.\ Rev.\ C \textbf{85}, 065802 (2012).
+\bibitem{Lonardoni2015} D.~Lonardoni, A.~Lovato, S.~Gandolfi, and F.~Pederiva, Phys.\ Rev.\ Lett.\ \textbf{114}, 092301 (2015).
+\bibitem{Fonseca2021} E.~Fonseca \textit{et al.}, Astrophys.\ J.\ Lett.\ \textbf{915}, L12 (2021).
+\bibitem{Chin1977} S.~A.~Chin, Ann.\ Phys.\ (N.Y.) \textbf{108}, 301 (1977).
+\bibitem{LimHorowitz1989} K.~Lim and C.~J.~Horowitz, Nucl.\ Phys.\ A \textbf{501}, 729 (1989).
+\bibitem{BrownRho1991} G.~E.~Brown and M.~Rho, Phys.\ Rev.\ Lett.\ \textbf{66}, 2720 (1991).
+\bibitem{Rapp2000} R.~Rapp and J.~Wambach, Adv.\ Nucl.\ Phys.\ \textbf{25}, 1 (2000).
+\bibitem{HADES2019} J.~Adamczewski-Musch \textit{et al.} (HADES Collaboration), Nature Phys.\ \textbf{15}, 1040 (2019).
+\bibitem{Karsch2008} F.~Karsch, D.~Kharzeev, and K.~Tuchin, Phys.\ Lett.\ B \textbf{663}, 217 (2008).
+\end{thebibliography}
+
+\end{document}

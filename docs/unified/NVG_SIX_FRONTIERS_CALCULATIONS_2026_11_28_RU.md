@@ -1,6 +1,11 @@
 # Cycle 7: Полные расчёты шести ключевых направлений (`Frontiers 1–6`, 2026-11-28)
 
-> **Статус контракта верификации (SPEC-v2):** все 6 модулей прошли строгие `fail-closed` проверки и независимый набор регрессионных тестов [test_nvg_six_frontiers.py](file:///Users/oleg/Documents/NVG-Research/verification/test_nvg_six_frontiers.py) (`6 passed in 10.46 s`), при строгом сохранении **`evidence_weight = 0.0`**, **`observed_likelihood = None`**, **`k_fin_nuc = 0`** и нулевой переподгонки параметров победителя `NVG-Bridge8` между секторами.
+> **Статус контракта верификации (SPEC-v2):** все 6 модулей прошли строгие `fail-closed` проверки и независимый набор регрессионных тестов [test_nvg_six_frontiers.py](file:///Users/oleg/Documents/NVG-Research/verification/test_nvg_six_frontiers.py) (`6 passed`), при строгом сохранении **`evidence_weight = 0.0`**, **`observed_likelihood = None`**, **`k_fin_nuc = 0`** и нулевой переподгонки параметров победителя `NVG-Bridge8` между секторами.
+
+### Опубликованные научные статьи на Zenodo (`Papers 4–6`)
+- **Paper 4 (`Frontiers 1 + 4` — космологический отскок, LiteBIRD, регулярная метрика Хейворда, QNM и LISA):** [PDF](file:///Users/oleg/Documents/NVG-Research/preprints/NVG_Nonsingular_Bounce_Hayward_QNM_Paper4.pdf) · [TeX](file:///Users/oleg/Documents/NVG-Research/preprints/NVG_Nonsingular_Bounce_Hayward_QNM_Paper4.tex) · **Zenodo DOI:** [`10.5281/zenodo.24633046`](https://doi.org/10.5281/zenodo.24633046)
+- **Paper 5 (`Frontiers 3 + 5` — полные ОТО $f$-моды НЗ, гиперонный скачок $g_1$ и 5×5 Schur–Ward дилептоны HADES):** [PDF](file:///Users/oleg/Documents/NVG-Research/preprints/NVG_Realtime_GR_Fmodes_HADES_Dileptons_Paper5.pdf) · [TeX](file:///Users/oleg/Documents/NVG-Research/preprints/NVG_Realtime_GR_Fmodes_HADES_Dileptons_Paper5.tex) · **Zenodo DOI:** [`10.5281/zenodo.24633051`](https://doi.org/10.5281/zenodo.24633051)
+- **Paper 6 (`Frontiers 2 + 6` — остров стабильности $Z=120$ при $k_{\rm fin,nuc}=0$ и открытый пакет `NVG-Bench`):** [PDF](file:///Users/oleg/Documents/NVG-Research/preprints/NVG_Superheavy_Z120_NVGBench_Paper6.pdf) · [TeX](file:///Users/oleg/Documents/NVG-Research/preprints/NVG_Superheavy_Z120_NVGBench_Paper6.tex) · **Zenodo DOI:** [`10.5281/zenodo.24633053`](https://doi.org/10.5281/zenodo.24633053)
 
 ---
 
