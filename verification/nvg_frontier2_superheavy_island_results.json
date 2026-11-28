@@ -1,0 +1,366 @@
+{
+  "alpha_chain_304_120": [
+    {
+      "Q_alpha_NVG_MeV": 12.099084087935353,
+      "log10_T_half_s_NVG": -3.300428854693884,
+      "transition": "120_304_to_Og300"
+    },
+    {
+      "Q_alpha_NVG_MeV": 11.100773091075553,
+      "log10_T_half_s_NVG": -1.4787738497923897,
+      "transition": "Og300_to_Lv296"
+    },
+    {
+      "Q_alpha_NVG_MeV": 11.636473007613176,
+      "log10_T_half_s_NVG": -3.359620189476054,
+      "transition": "Lv296_to_Fl292"
+    }
+  ],
+  "alpha_chain_Og294": [
+    {
+      "Q_alpha_NVG_MeV": 12.665687886063324,
+      "Q_alpha_exp_MeV": 11.81,
+      "log10_T_half_s_NVG": -5.071311554668242,
+      "transition": "Og294_to_Lv290"
+    },
+    {
+      "Q_alpha_NVG_MeV": 13.123831574859878,
+      "Q_alpha_exp_MeV": 11.0,
+      "log10_T_half_s_NVG": -6.512278108936442,
+      "transition": "Lv290_to_Fl286"
+    },
+    {
+      "Q_alpha_NVG_MeV": 7.649509924111271,
+      "Q_alpha_exp_MeV": 10.35,
+      "log10_T_half_s_NVG": 8.448087890064116,
+      "transition": "Fl286_to_Cn282"
+    }
+  ],
+  "convergence_and_identities": {
+    "Z120_N184_Rmax_22_vs_25_dBA_MeV": 1.097508242065004e-05,
+    "Z120_N184_Rmax_22_vs_25_dRch_fm": 8.449096267071354e-08,
+    "max_eig_vs_direct_MeV_per_A": 2.470423949631393e-07,
+    "max_field_residual_rel": 1.6210358707108596e-08,
+    "max_particle_rel_err": 8.274698666871865e-08
+  },
+  "dominant_N184_closure_by_delta_2p": {
+    "Z": 120,
+    "delta_2p_MeV": 4.613318368094042
+  },
+  "dominant_N184_closure_by_sp_gap": {
+    "Z": 120,
+    "proton_sp_gap_MeV": 2.009484162987974
+  },
+  "evidence_weight": 0.0,
+  "frontier_id": "FRONTIER2_SUPERHEAVY_ISLAND_ALPHA_CHAINS_ZERO_REFIT",
+  "gates": {
+    "G1_all_nvg_superheavy_converged": true,
+    "G2_eig_vs_direct_lt_1e3_MeV_per_A": true,
+    "G3_particle_and_field_residuals_lt_1e6": true,
+    "G4_box_refinement_converged": true,
+    "G5_positive_n184_shell_gap": true,
+    "all_gates_passed": true
+  },
+  "honest_caveats": [
+    "evidence_weight = 0.0: zero-refit spherical Dirac-Hartree predictions; deformed and pairing corrections (~1-2 MeV in open subshells) are omitted to evaluate clean spherical closure signatures identically across NVG and all 5 RMFs.",
+    "Superheavy Q_alpha and half-lives depend exponentially on nuclear surface/Coulomb/symmetry interplay and open-shell deformation; values represent pure spherical relativistic mean-field zero-refit predictions."
+  ],
+  "k_fin_nuc": 0,
+  "neutron_scan_Z120": [
+    {
+      "N": 172,
+      "Z": 120,
+      "delta_2n_MeV": 5.106384010694455,
+      "last_neutron_orbital": "2g7/2",
+      "neutron_sp_gap_MeV": 2.7047480422697845,
+      "next_neutron_orbital": "3d5/2"
+    },
+    {
+      "N": 184,
+      "Z": 120,
+      "delta_2n_MeV": 2.58058963046642,
+      "last_neutron_orbital": "4s1/2",
+      "neutron_sp_gap_MeV": 1.5613033641966467,
+      "next_neutron_orbital": "1j13/2"
+    }
+  ],
+  "observed_likelihood": null,
+  "proton_scan_N172": [
+    {
+      "N": 172,
+      "Z": 112,
+      "delta_2p_MeV": 0.6494490678887814,
+      "proton_sp_gap_MeV": 0.0
+    },
+    {
+      "N": 172,
+      "Z": 114,
+      "delta_2p_MeV": 2.7911060021142475,
+      "proton_sp_gap_MeV": 1.0550137346635893
+    },
+    {
+      "N": 172,
+      "Z": 116,
+      "delta_2p_MeV": 0.711479838937521,
+      "proton_sp_gap_MeV": 0.0
+    },
+    {
+      "N": 172,
+      "Z": 118,
+      "delta_2p_MeV": 0.7040717748459429,
+      "proton_sp_gap_MeV": 0.0
+    },
+    {
+      "N": 172,
+      "Z": 120,
+      "delta_2p_MeV": 6.975451410049573,
+      "proton_sp_gap_MeV": 3.1769172778331267
+    }
+  ],
+  "proton_scan_N184": [
+    {
+      "B_over_A_MeV": -6.89861558620976,
+      "Delta_R_np_fm": 0.21227034779323795,
+      "N": 184,
+      "R_ch_fm": 6.14118514365408,
+      "Z": 112,
+      "delta_2p_MeV": 0.6709008703473955,
+      "last_proton_orbital": "2f7/2",
+      "next_proton_orbital": "2f5/2",
+      "proton_sp_gap_MeV": 0.0
+    },
+    {
+      "B_over_A_MeV": -6.881099339530627,
+      "Delta_R_np_fm": 0.1986855219337169,
+      "N": 184,
+      "R_ch_fm": 6.155792697598205,
+      "Z": 114,
+      "delta_2p_MeV": 3.8163047090056352,
+      "last_proton_orbital": "2f7/2",
+      "next_proton_orbital": "2f5/2",
+      "proton_sp_gap_MeV": 1.5624794835102875
+    },
+    {
+      "B_over_A_MeV": -6.851095627110529,
+      "Delta_R_np_fm": 0.1859023467462988,
+      "N": 184,
+      "R_ch_fm": 6.174311051743682,
+      "Z": 116,
+      "delta_2p_MeV": 0.7106340056052431,
+      "last_proton_orbital": "2f5/2",
+      "next_proton_orbital": "3p3/2",
+      "proton_sp_gap_MeV": 0.0
+    },
+    {
+      "B_over_A_MeV": -6.819136222121144,
+      "Delta_R_np_fm": 0.17362610068626783,
+      "N": 184,
+      "R_ch_fm": 6.192503790127403,
+      "Z": 118,
+      "delta_2p_MeV": 0.7041561839287169,
+      "last_proton_orbital": "2f5/2",
+      "next_proton_orbital": "3p3/2",
+      "proton_sp_gap_MeV": 0.0
+    },
+    {
+      "B_over_A_MeV": -6.785281032381853,
+      "Delta_R_np_fm": 0.161821483480181,
+      "N": 184,
+      "R_ch_fm": 6.210390813807408,
+      "Z": 120,
+      "delta_2p_MeV": 4.613318368094042,
+      "last_proton_orbital": "2f5/2",
+      "next_proton_orbital": "3p3/2",
+      "proton_sp_gap_MeV": 2.009484162987974
+    },
+    {
+      "B_over_A_MeV": -6.736792190325122,
+      "Delta_R_np_fm": 0.14867013552821629,
+      "N": 184,
+      "R_ch_fm": 6.22616456150757,
+      "Z": 122,
+      "delta_2p_MeV": 0.48262247507227585,
+      "last_proton_orbital": "3p3/2",
+      "next_proton_orbital": "3p1/2",
+      "proton_sp_gap_MeV": 0.0
+    },
+    {
+      "B_over_A_MeV": -6.68736611740201,
+      "Delta_R_np_fm": 0.13636261645661119,
+      "N": 184,
+      "R_ch_fm": 6.24195560787665,
+      "Z": 124,
+      "delta_2p_MeV": 2.00956898345612,
+      "last_proton_orbital": "3p3/2",
+      "next_proton_orbital": "3p1/2",
+      "proton_sp_gap_MeV": 0.7147048000470022
+    },
+    {
+      "B_over_A_MeV": -6.632095319666757,
+      "Delta_R_np_fm": 0.12442732714232907,
+      "N": 184,
+      "R_ch_fm": 6.259750013344327,
+      "Z": 126,
+      "delta_2p_MeV": 1.8308856532094069,
+      "last_proton_orbital": "3p1/2",
+      "next_proton_orbital": "1i11/2",
+      "proton_sp_gap_MeV": 0.6038290172500638
+    }
+  ],
+  "rmf_superheavy_comparison": [
+    {
+      "Z114": {
+        "B_over_A_MeV": -6.881099339530627,
+        "Delta_R_np_fm": 0.1986855219337169,
+        "R_ch_fm": 6.155792697598205,
+        "neutron_sp_gap_MeV": 1.869465538545228,
+        "proton_sp_gap_MeV": 1.5624794835102875
+      },
+      "Z120": {
+        "B_over_A_MeV": -6.785281032381853,
+        "Delta_R_np_fm": 0.161821483480181,
+        "R_ch_fm": 6.210390813807408,
+        "neutron_sp_gap_MeV": 1.5613033641966467,
+        "proton_sp_gap_MeV": 2.009484162987974
+      },
+      "Z126": {
+        "B_over_A_MeV": -6.632095319666757,
+        "Delta_R_np_fm": 0.12442732714232907,
+        "R_ch_fm": 6.259750013344327,
+        "neutron_sp_gap_MeV": 1.8707892769525643,
+        "proton_sp_gap_MeV": 0.6038290172500638
+      },
+      "dominant_proton_gap_Z": 120,
+      "model": "NVG-Bridge8"
+    },
+    {
+      "Z114": {
+        "B_over_A_MeV": -7.113288094215181,
+        "Delta_R_np_fm": 0.2988759051898251,
+        "R_ch_fm": 6.270244682883184,
+        "neutron_sp_gap_MeV": 1.8309529968728384,
+        "proton_sp_gap_MeV": 1.5889031132865057
+      },
+      "Z120": {
+        "B_over_A_MeV": -7.036716458897182,
+        "Delta_R_np_fm": 0.252256323384751,
+        "R_ch_fm": 6.324080779307991,
+        "neutron_sp_gap_MeV": 1.4663346005272615,
+        "proton_sp_gap_MeV": 2.1641894306785616
+      },
+      "Z126": {
+        "B_over_A_MeV": -6.900775073002085,
+        "Delta_R_np_fm": 0.20733430427287391,
+        "R_ch_fm": 6.371079634059232,
+        "neutron_sp_gap_MeV": 1.7147749104397008,
+        "proton_sp_gap_MeV": 0.5399390531547397
+      },
+      "dominant_proton_gap_Z": 120,
+      "model": "NL3"
+    },
+    {
+      "Z114": {
+        "B_over_A_MeV": -7.146259641783248,
+        "Delta_R_np_fm": 0.21390580434177497,
+        "R_ch_fm": 6.277839425977054,
+        "neutron_sp_gap_MeV": 1.5687437864480671,
+        "proton_sp_gap_MeV": 1.6449400413621333
+      },
+      "Z120": {
+        "B_over_A_MeV": -7.069849045305378,
+        "Delta_R_np_fm": 0.1761389729787286,
+        "R_ch_fm": 6.331409110670233,
+        "neutron_sp_gap_MeV": 1.2699214378681063,
+        "proton_sp_gap_MeV": 1.9531465100117202
+      },
+      "Z126": {
+        "B_over_A_MeV": -6.934382043616666,
+        "Delta_R_np_fm": 0.13718306770373,
+        "R_ch_fm": 6.381121211373647,
+        "neutron_sp_gap_MeV": 1.5372108180508803,
+        "proton_sp_gap_MeV": 0.12441714816395688
+      },
+      "dominant_proton_gap_Z": 120,
+      "model": "FSUGold"
+    },
+    {
+      "Z114": {
+        "B_over_A_MeV": -7.142473651482779,
+        "Delta_R_np_fm": 0.15832560855945044,
+        "R_ch_fm": 6.228511675155301,
+        "neutron_sp_gap_MeV": 1.9722729584900662,
+        "proton_sp_gap_MeV": 1.6735096715456166
+      },
+      "Z120": {
+        "B_over_A_MeV": -7.071791823109187,
+        "Delta_R_np_fm": 0.12677398131329198,
+        "R_ch_fm": 6.282725869202249,
+        "neutron_sp_gap_MeV": 1.699085953058784,
+        "proton_sp_gap_MeV": 1.7786846556055025
+      },
+      "Z126": {
+        "B_over_A_MeV": -6.942433666429227,
+        "Delta_R_np_fm": 0.09477825484482061,
+        "R_ch_fm": 6.331688057718533,
+        "neutron_sp_gap_MeV": 2.0022644485325145,
+        "proton_sp_gap_MeV": 0.6952667836103501
+      },
+      "dominant_proton_gap_Z": 120,
+      "model": "IU-FSU"
+    },
+    {
+      "Z114": {
+        "B_over_A_MeV": -7.110797812903399,
+        "Delta_R_np_fm": 0.3079127269324058,
+        "R_ch_fm": 6.258104179710357,
+        "neutron_sp_gap_MeV": 2.0757762685016132,
+        "proton_sp_gap_MeV": 1.5856763008714552
+      },
+      "Z120": {
+        "B_over_A_MeV": -7.033566636189215,
+        "Delta_R_np_fm": 0.2597346914879006,
+        "R_ch_fm": 6.311711763484333,
+        "neutron_sp_gap_MeV": 1.7175415630954376,
+        "proton_sp_gap_MeV": 2.220145328064973
+      },
+      "Z126": {
+        "B_over_A_MeV": -6.898123028014426,
+        "Delta_R_np_fm": 0.2121591731631023,
+        "R_ch_fm": 6.3588826383324735,
+        "neutron_sp_gap_MeV": 2.0678338600946518,
+        "proton_sp_gap_MeV": 0.686177503066574
+      },
+      "dominant_proton_gap_Z": 120,
+      "model": "FSUGold2"
+    },
+    {
+      "Z114": {
+        "B_over_A_MeV": -7.1317764963554655,
+        "Delta_R_np_fm": 0.15871112455786562,
+        "R_ch_fm": 6.245485957000664,
+        "neutron_sp_gap_MeV": 2.4299103251123597,
+        "proton_sp_gap_MeV": 1.8536812144056967
+      },
+      "Z120": {
+        "B_over_A_MeV": -7.0541909871704105,
+        "Delta_R_np_fm": 0.12666304657272587,
+        "R_ch_fm": 6.302396753997735,
+        "neutron_sp_gap_MeV": 2.159029177864795,
+        "proton_sp_gap_MeV": 1.913028417852729
+      },
+      "Z126": {
+        "B_over_A_MeV": -6.920096998440568,
+        "Delta_R_np_fm": 0.09321991453615297,
+        "R_ch_fm": 6.353150773076904,
+        "neutron_sp_gap_MeV": 2.474352928604276,
+        "proton_sp_gap_MeV": 1.0905374004796613
+      },
+      "dominant_proton_gap_Z": 120,
+      "model": "FSUGarnet"
+    }
+  ],
+  "schema_version": "nvg_frontier2_superheavy_island.v1",
+  "source_sha256": "b29e755c7f2f0b20622eb40322d8c977ddebd4c0db9ebb49fa32f08dd6234382",
+  "status": "PASS_SUPERHEAVY_ISLAND_ALPHA_CHAINS_AND_RMF_ZERO_EVIDENCE",
+  "zero_finite_nucleus_refit": true
+}

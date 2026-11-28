@@ -1,0 +1,286 @@
+{
+  "evidence_weight": 0.0,
+  "frontier_id": "FRONTIER3_SU3_HYPERONS_GMODE_JUMP_AND_FULL_GR_FMODES",
+  "gates": {
+    "G1_ak98_polytrope_gr_benchmark_matches_lt_2pct": true,
+    "G2_all_nvg_gr_fmodes_breit_wigner_gt_0_999": true,
+    "G3_cowling_overestimate_physical_15_to_32pct": true,
+    "G4_chan_sham_fLove_universality_lt_3pct": true,
+    "G5_hyperon_phi_repulsion_raises_Mmax_vs_minimal_su6": true,
+    "G6_sharp_g1_mode_jump_above_hyperon_onset": true,
+    "all_gates_passed": true
+  },
+  "honest_caveats": [
+    "evidence_weight = 0.0: full GR polar pulsation solve and SU(3) hyperonic EOS audit with zero nucleonic refitting.",
+    "In minimal SU(6) without extra repulsion, hyperon softening drops M_max below 2.08 M_sun (the classic Hyperon Puzzle); hidden-strangeness phi(1020) repulsion restores stiffness monotonically, cleanly isolating the vector-repulsion threshold.",
+    "Full GR complex f-modes remove the 10-20% Cowling systematic error and directly extract gravitational-wave damping times tau_f."
+  ],
+  "inherited_winner_zero_refit": {
+    "L_MeV": 60.0,
+    "Lambda_1_4": 575.289393489635,
+    "M_eff_over_M_N": 0.62,
+    "M_max_Msun": 2.093313062031398,
+    "R_1_4_km": 12.949524635145597,
+    "V0_minus_S_MeV": 640.9740670005253,
+    "abs_j_eff_diff_MeV": 0.6725666387106166,
+    "b6_MeV_minus2": 1.7132267987396961e-09,
+    "causality_pass": true,
+    "global_stability_pass": true,
+    "j_eff_011_MeV": 11.808582709888807,
+    "max_cs2_up_to_10n0": 0.4368503035601129,
+    "n0_fm3": 0.16,
+    "passes_primary_gate": true,
+    "zeta_RMF": 0.0165
+  },
+  "observed_likelihood": null,
+  "part_a_hyperon_puzzle": {
+    "branches": [
+      {
+        "Delta_Mmax": 0.010996746559010171,
+        "Lambda_1_4": 577.4808625868676,
+        "M_max_Msun": 2.096505559449475,
+        "R_1_4_km": 12.964534764539167,
+        "R_at_Mmax_km": 11.609461483921677,
+        "branch": "Nucleonic_npe_mu",
+        "causal_up_to_Mmax": true,
+        "g_mode_profile": [
+          {
+            "Lambda_center_frac": 0.0,
+            "M_Msun": 1.4,
+            "g1_mode_Hz": 202.07737440117825,
+            "n_c_fm3": 0.3941657672578158
+          },
+          {
+            "Lambda_center_frac": 0.0,
+            "M_Msun": 1.6,
+            "g1_mode_Hz": 201.2739475746075,
+            "n_c_fm3": 0.44574965652729714
+          },
+          {
+            "Lambda_center_frac": 0.0,
+            "M_Msun": 1.8,
+            "g1_mode_Hz": 200.96088966929108,
+            "n_c_fm3": 0.5185779195980511
+          }
+        ],
+        "n_c_Mmax_fm3": 0.9500190478255208,
+        "n_onset_Lambda_fm3": null,
+        "n_onset_Xi_minus_fm3": null,
+        "phi_scale": null
+      },
+      {
+        "Delta_Mmax": 0.17290085717324033,
+        "Lambda_1_4": 574.554164484455,
+        "M_max_Msun": 1.6287247176117203,
+        "R_1_4_km": 12.95689292657959,
+        "R_at_Mmax_km": 12.091123620100444,
+        "branch": "Hyperons_minimal_SU6_no_phi",
+        "causal_up_to_Mmax": true,
+        "g_mode_profile": [
+          {
+            "Lambda_center_frac": 0.04005536466935721,
+            "M_Msun": 1.4,
+            "g1_mode_Hz": 232.90030818444137,
+            "n_c_fm3": 0.4060930963822904
+          },
+          {
+            "Lambda_center_frac": 0.2069085025788383,
+            "M_Msun": 1.6,
+            "g1_mode_Hz": 458.3743370305352,
+            "n_c_fm3": 0.640723065357332
+          },
+          {
+            "Lambda_center_frac": 0.16028480603940184,
+            "M_Msun": 1.564,
+            "g1_mode_Hz": 613.7931341265589,
+            "n_c_fm3": 0.5552180579856852
+          }
+        ],
+        "n_c_Mmax_fm3": 0.8714293293315175,
+        "n_onset_Lambda_fm3": 0.3902857142857143,
+        "n_onset_Xi_minus_fm3": 0.4554285714285714,
+        "phi_scale": 0.0
+      },
+      {
+        "Delta_Mmax": 0.09308564557958775,
+        "Lambda_1_4": 574.890901184687,
+        "M_max_Msun": 1.8251392304498677,
+        "R_1_4_km": 12.95861700615779,
+        "R_at_Mmax_km": 11.526165461378369,
+        "branch": "Hyperons_SU6_plus_phi1020",
+        "causal_up_to_Mmax": true,
+        "g_mode_profile": [
+          {
+            "Lambda_center_frac": 0.029074991991906433,
+            "M_Msun": 1.4,
+            "g1_mode_Hz": 212.13478252567322,
+            "n_c_fm3": 0.4027856450587317
+          },
+          {
+            "Lambda_center_frac": 0.10481897144865425,
+            "M_Msun": 1.6,
+            "g1_mode_Hz": 407.5130907779685,
+            "n_c_fm3": 0.500025652715016
+          },
+          {
+            "Lambda_center_frac": 0.170961669567395,
+            "M_Msun": 1.752,
+            "g1_mode_Hz": 368.548915505045,
+            "n_c_fm3": 0.6634025242054568
+          }
+        ],
+        "n_c_Mmax_fm3": 1.0018485465062494,
+        "n_onset_Lambda_fm3": 0.3902857142857143,
+        "n_onset_Xi_minus_fm3": 0.4554285714285714,
+        "phi_scale": 1.0
+      },
+      {
+        "Delta_Mmax": 0.050854200111973495,
+        "Lambda_1_4": 575.686822354722,
+        "M_max_Msun": 1.9480399492231883,
+        "R_1_4_km": 12.960432194337553,
+        "R_at_Mmax_km": 11.464382702278396,
+        "branch": "Hyperons_enhanced_phi_1_8x",
+        "causal_up_to_Mmax": true,
+        "g_mode_profile": [
+          {
+            "Lambda_center_frac": 0.018638862743790653,
+            "M_Msun": 1.4,
+            "g1_mode_Hz": 198.6192951344055,
+            "n_c_fm3": 0.3996588289320893
+          },
+          {
+            "Lambda_center_frac": 0.06734035328126511,
+            "M_Msun": 1.6,
+            "g1_mode_Hz": 297.41448396307635,
+            "n_c_fm3": 0.4712238140045195
+          },
+          {
+            "Lambda_center_frac": 0.11051837579588326,
+            "M_Msun": 1.8,
+            "g1_mode_Hz": 423.3938657289869,
+            "n_c_fm3": 0.5980138817385888
+          }
+        ],
+        "n_c_Mmax_fm3": 1.006088093306443,
+        "n_onset_Lambda_fm3": 0.3902857142857143,
+        "n_onset_Xi_minus_fm3": null,
+        "phi_scale": 1.8
+      }
+    ],
+    "g1_mode_jump_at_1_6_Msun_Hz": {
+      "hyperonic_SU6_phi": 407.5130907779685,
+      "jump_Hz": 206.239143203361,
+      "nucleonic": 201.2739475746075
+    }
+  },
+  "part_b_full_gr_fmodes": {
+    "R_1_6_km": 12.898535232363002,
+    "ak98_polytrope_benchmark": {
+      "M_Msun": 1.400000046252108,
+      "M_geom_km": 2.0672400682958627,
+      "M_omega_I": 2.3816631736364938e-05,
+      "M_omega_R": 0.06836988088387443,
+      "R_km": 14.149519767981365,
+      "breit_wigner_fit_R2": 0.9998410858275628,
+      "compactness": 0.14609966289978085,
+      "nu_f_GR_Hz": 1578.0281409783156,
+      "nu_f_GR_kHz": 1.5780281409783157,
+      "omega_I_km_inv": 1.1520980123028609e-05,
+      "omega_R_km_inv": 0.03307302423769069,
+      "reference_AK98_nu_kHz": 1.577,
+      "reference_AK98_tau_s": 0.299,
+      "tau_f_GR_s": 0.28952753293221156
+    },
+    "bauswein_post_merger_f_peak_kHz": 2.4540221304450407,
+    "nvg_bridge8_gr_fmodes": [
+      {
+        "Lambda": 1402.369755231151,
+        "M_omega_I": 1.756839383656931e-05,
+        "M_omega_R": 0.05935123802712406,
+        "breit_wigner_fit_R2": 0.9999663980303409,
+        "chan_sham_fLove_M_omega_R": 0.05936963181207421,
+        "cowling_overestimate_percent": 29.048276262006244,
+        "fLove_rel_dev_percent": 0.030981807346177902,
+        "nu_f_Cowling_Hz": 2062.4275799195398,
+        "nu_f_GR_Hz": 1598.1829743562018,
+        "nu_f_GR_kHz": 1.598182974356202,
+        "target_M_Msun": 1.2,
+        "tau_f_GR_s": 0.3364273972878692
+      },
+      {
+        "Lambda": 755.226290175115,
+        "M_omega_I": 2.423755235293628e-05,
+        "M_omega_R": 0.06839089352501805,
+        "breit_wigner_fit_R2": 0.9999831946654584,
+        "chan_sham_fLove_M_omega_R": 0.0683818054319308,
+        "cowling_overestimate_percent": 27.62484325809348,
+        "fLove_rel_dev_percent": 0.013290221031524396,
+        "nu_f_Cowling_Hz": 2107.7684652592156,
+        "nu_f_GR_Hz": 1651.5346161849636,
+        "nu_f_GR_kHz": 1.6515346161849636,
+        "target_M_Msun": 1.3381,
+        "tau_f_GR_s": 0.2719205114023344
+      },
+      {
+        "Lambda": 577.5270425123824,
+        "M_omega_I": 2.7134951414527112e-05,
+        "M_omega_R": 0.07259995354911576,
+        "breit_wigner_fit_R2": 0.9999965188666906,
+        "chan_sham_fLove_M_omega_R": 0.07259360635046373,
+        "cowling_overestimate_percent": 26.966965155916245,
+        "fLove_rel_dev_percent": 0.00874346787702827,
+        "nu_f_Cowling_Hz": 2127.5365841909506,
+        "nu_f_GR_Hz": 1675.6615246952797,
+        "nu_f_GR_kHz": 1.6756615246952797,
+        "target_M_Msun": 1.4,
+        "tau_f_GR_s": 0.25412133508798557
+      },
+      {
+        "Lambda": 247.2420705135307,
+        "M_omega_I": 3.8636434833788104e-05,
+        "M_omega_R": 0.0870110133183839,
+        "breit_wigner_fit_R2": 0.9999858792148251,
+        "chan_sham_fLove_M_omega_R": 0.0870580904168636,
+        "cowling_overestimate_percent": 24.681358373337755,
+        "fLove_rel_dev_percent": 0.0540755009147134,
+        "nu_f_Cowling_Hz": 2190.9562800552258,
+        "nu_f_GR_Hz": 1757.2444739451496,
+        "nu_f_GR_kHz": 1.7572444739451496,
+        "target_M_Msun": 1.6,
+        "tau_f_GR_s": 0.20396945084066592
+      },
+      {
+        "Lambda": 104.29742319572019,
+        "M_omega_I": 5.1779064319905616e-05,
+        "M_omega_R": 0.10318669500169843,
+        "breit_wigner_fit_R2": 0.9999604209475579,
+        "chan_sham_fLove_M_omega_R": 0.10329022542124507,
+        "cowling_overestimate_percent": 22.06114363352417,
+        "fLove_rel_dev_percent": 0.10023254293851462,
+        "nu_f_Cowling_Hz": 2261.0315746292163,
+        "nu_f_GR_Hz": 1852.3762004210998,
+        "nu_f_GR_kHz": 1.8523762004210997,
+        "target_M_Msun": 1.8,
+        "tau_f_GR_s": 0.1712223460997541
+      },
+      {
+        "Lambda": 38.088230015561486,
+        "M_omega_I": 6.628892385225572e-05,
+        "M_omega_R": 0.12333064924496547,
+        "breit_wigner_fit_R2": 0.999977145771425,
+        "chan_sham_fLove_M_omega_R": 0.12341474146638033,
+        "cowling_overestimate_percent": 18.583008408374795,
+        "fLove_rel_dev_percent": 0.06813790671657667,
+        "nu_f_Cowling_Hz": 2362.878899465527,
+        "nu_f_GR_Hz": 1992.5948339312424,
+        "nu_f_GR_kHz": 1.9925948339312425,
+        "target_M_Msun": 2.0,
+        "tau_f_GR_s": 0.14860423307425136
+      }
+    ]
+  },
+  "schema_version": "nvg_frontier3_hyperons_fullgr_fmodes.v1",
+  "source_sha256": "80c8f2a2b41e46f9158d1819a0768920e135f9013902130a6e808b0e51c847ac",
+  "status": "PASS_HYPERON_AUDIT_GMODE_AND_FULL_GR_FMODES_ZERO_EVIDENCE"
+}
