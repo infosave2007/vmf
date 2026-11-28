@@ -11508,7 +11508,8 @@
       "description": "Bridge 10 trace anomaly, Annala conformality, Stueckelberg decoupling, Migdal-Shifman YM dilaton scan, and (T, mu_B) phase-diagram artifact (zero evidence weight).",
       "producer": "verification/nvg_unified_trace_anomaly_dilaton_bridge.py",
       "consumers": [
-        "verification/nvg_paper2_trace_anomaly_figures.py"
+        "verification/nvg_paper2_trace_anomaly_figures.py",
+        "verification/nvg_paper3_hic_bns_figures.py"
       ],
       "inputs": [
         "verification/nvg_unified_trace_anomaly_dilaton_bridge.py"
@@ -11553,6 +11554,107 @@
         "verification/test_nvg_unified_trace_anomaly_dilaton_bridge.py"
       ],
       "deprecation": "Cycle-5 Paper-2 summary report (SPEC-v2).",
+      "quarantine": null
+    },
+    "verification/nvg_unified_hic_bns_thermal_bridge.py": {
+      "kind": "script",
+      "role": "validation",
+      "status": "maintained",
+      "evidence_weight": 0.0,
+      "description": "Bridge 11 (Paper 3): Zero-refit RHIC BES-I/II net-baryon cumulants, mu_B=0 HotQCD HRG comparison & resonance tricritical boundary, and BNS post-merger thermal EOS (Gamma_th, CPL control, T=60 MeV Stueckelberg survival, hot TOV).",
+      "producer": null,
+      "consumers": [
+        "verification/test_nvg_unified_hic_bns_thermal_bridge.py",
+        "verification/nvg_paper3_hic_bns_figures.py"
+      ],
+      "inputs": [
+        "verification/nvg_two_condensate_unified_audit.py",
+        "verification/nvg_unified_calibration_envelope_probe.py",
+        "verification/nvg_unified_nuclear_benchmarks_bridge.py",
+        "verification/nvg_unified_trace_anomaly_dilaton_bridge.py",
+        "verification/nvg_unified_primary_gate_pairing_results.json",
+        "verification/nvg_unified_ns_microphysics_results.json"
+      ],
+      "outputs": [
+        "verification/nvg_unified_hic_bns_thermal_results.json"
+      ],
+      "tests": [
+        "verification/test_nvg_unified_hic_bns_thermal_bridge.py"
+      ],
+      "deprecation": "Cycle-6 Paper-3 HIC-Lattice-BNS thermal bridge (zero empirical evidence weight, SPEC-v2).",
+      "quarantine": null
+    },
+    "verification/test_nvg_unified_hic_bns_thermal_bridge.py": {
+      "kind": "test",
+      "role": "validation",
+      "status": "maintained",
+      "evidence_weight": 0.0,
+      "description": "Pytest checks for Bridge 11 BES cumulants, HotQCD HRG match, resonance tricritical boundary, CPL Gamma_th identity, T=60 MeV gluon-gap survival, and hot TOV stars.",
+      "producer": null,
+      "consumers": [],
+      "inputs": [
+        "verification/nvg_unified_hic_bns_thermal_bridge.py",
+        "verification/nvg_unified_hic_bns_thermal_results.json"
+      ],
+      "outputs": [],
+      "tests": [],
+      "deprecation": "Zero-weight Cycle-6 thermal HIC-BNS regression suite.",
+      "quarantine": null
+    },
+    "verification/nvg_unified_hic_bns_thermal_results.json": {
+      "kind": "artifact",
+      "role": "validation",
+      "status": "maintained",
+      "evidence_weight": 0.0,
+      "description": "Bridge 11 HIC cumulants, lattice HRG, resonance tricritical scan, and BNS post-merger thermal EOS artifact (zero evidence weight).",
+      "producer": "verification/nvg_unified_hic_bns_thermal_bridge.py",
+      "consumers": [
+        "verification/nvg_paper3_hic_bns_figures.py"
+      ],
+      "inputs": [
+        "verification/nvg_unified_hic_bns_thermal_bridge.py"
+      ],
+      "outputs": [],
+      "tests": [
+        "verification/test_nvg_unified_hic_bns_thermal_bridge.py"
+      ],
+      "deprecation": "Cycle-6 thermal HIC-BNS bridge artifact (SPEC-v2).",
+      "quarantine": null
+    },
+    "verification/nvg_paper3_hic_bns_figures.py": {
+      "kind": "script",
+      "role": "utility",
+      "status": "utility",
+      "evidence_weight": 0.0,
+      "description": "Publication figure generator emitting 4 vector PDF + 300-DPI PNG figures in preprints/figures_paper3_hic_bns/ from verified Bridge 10 & 11 results.",
+      "producer": null,
+      "consumers": [],
+      "inputs": [
+        "verification/nvg_unified_trace_anomaly_dilaton_results.json",
+        "verification/nvg_unified_hic_bns_thermal_results.json"
+      ],
+      "outputs": [],
+      "tests": [],
+      "deprecation": null,
+      "quarantine": null
+    },
+    "docs/unified/NVG_PAPER3_HIC_BNS_THERMAL_2026_11_28_RU.md": {
+      "kind": "artifact",
+      "role": "validation",
+      "status": "maintained",
+      "evidence_weight": 0.0,
+      "description": "Cycle-6 Russian summary report for Bridge 11 and Paper 3 (zero evidence weight).",
+      "producer": null,
+      "consumers": [],
+      "inputs": [
+        "verification/nvg_unified_hic_bns_thermal_bridge.py",
+        "verification/nvg_unified_hic_bns_thermal_results.json"
+      ],
+      "outputs": [],
+      "tests": [
+        "verification/test_nvg_unified_hic_bns_thermal_bridge.py"
+      ],
+      "deprecation": "Cycle-6 Paper-3 summary report (SPEC-v2).",
       "quarantine": null
     }
   },
