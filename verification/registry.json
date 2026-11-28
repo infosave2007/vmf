@@ -9296,7 +9296,7 @@
         "verification/test_nvg_source_complete_formal_swave_threshold_audit.py"
       ],
       "deprecation": "Formal vacuum tree/static spinless S-wave calculation only. It neither selects a changed action nor establishes NN/deuteron/nuclear/QCD binding or any energy mechanism.",
-      "description": "Fail-closed numerical/analytic audit of the first formal S-wave threshold in the source action\u2019s one-parameter scalar Yukawa deformation, using no empirical target or fit.",
+      "description": "Fail-closed numerical/analytic audit of the first formal S-wave threshold in the source action’s one-parameter scalar Yukawa deformation, using no empirical target or fit.",
       "evidence_weight": 0.0,
       "inputs": [
         "verification/contracts/source_complete_action.md",
@@ -9344,7 +9344,7 @@
         "verification/nvg_source_complete_formal_swave_threshold_audit.py"
       ],
       "deprecation": "Tree/static nonrelativistic exchange only; no all-orders NN/QCD/deuteron or empirical nuclear claim is licensed, especially because the vector loop-counting diagnostic is not small.",
-      "description": "No-fit exact-sign audit of the bound action\u2019s leading vacuum tree/static nonrelativistic same-sign two-N exchange kernel.",
+      "description": "No-fit exact-sign audit of the bound action’s leading vacuum tree/static nonrelativistic same-sign two-N exchange kernel.",
       "evidence_weight": 0.0,
       "inputs": [
         "verification/source_complete_solution_audit.py",
@@ -9432,7 +9432,7 @@
         "verification/nvg_source_complete_formal_swave_threshold_audit.py"
       ],
       "deprecation": "A zero-evidence algebraic entry-gate only. It does not select a new action parameter, establish binding, or supply an NN/nuclear prediction.",
-      "description": "Fail-closed cross-scale classification of the source action\u2019s Q4 TF certificate, zero-momentum tree/static Yukawa sign, and coordinate-range sign under an explicitly symbolic one-parameter lambda deformation.",
+      "description": "Fail-closed cross-scale classification of the source action’s Q4 TF certificate, zero-momentum tree/static Yukawa sign, and coordinate-range sign under an explicitly symbolic one-parameter lambda deformation.",
       "evidence_weight": 0.0,
       "inputs": [
         "verification/contracts/source_complete_action.md",
@@ -9666,7 +9666,7 @@
       "role": "validation",
       "status": "maintained",
       "evidence_weight": 0.0,
-      "description": "Fail-closed exact threshold audit of the displayed source action\u2019s minimal source-free vacuum two-body cuts; it reads no empirical width or damping input.",
+      "description": "Fail-closed exact threshold audit of the displayed source action’s minimal source-free vacuum two-body cuts; it reads no empirical width or damping input.",
       "producer": null,
       "consumers": [
         "verification/test_nvg_source_complete_minimal_vacuum_closure_audit.py"
@@ -11355,7 +11355,8 @@
       "producer": "verification/nvg_unified_ns_microphysics_bridge.py",
       "consumers": [
         "verification/nvg_unified_nuclear_benchmarks_bridge.py",
-        "verification/nvg_unified_paper_figures.py"
+        "verification/nvg_unified_paper_figures.py",
+        "verification/nvg_unified_trace_anomaly_dilaton_bridge.py"
       ],
       "inputs": [
         "verification/nvg_unified_ns_microphysics_bridge.py"
@@ -11376,7 +11377,8 @@
       "producer": null,
       "consumers": [
         "verification/test_nvg_unified_nuclear_benchmarks_bridge.py",
-        "verification/nvg_unified_paper_figures.py"
+        "verification/nvg_unified_paper_figures.py",
+        "verification/nvg_unified_trace_anomaly_dilaton_bridge.py"
       ],
       "inputs": [
         "verification/nvg_two_condensate_unified_audit.py",
@@ -11451,6 +11453,106 @@
       "outputs": [],
       "tests": [],
       "deprecation": null,
+      "quarantine": null
+    },
+    "verification/nvg_unified_trace_anomaly_dilaton_bridge.py": {
+      "kind": "script",
+      "role": "validation",
+      "status": "maintained",
+      "evidence_weight": 0.0,
+      "description": "Bridge 10 (Paper 2): QCD trace anomaly Delta, Annala d_c conformality without deconfinement, exact traceless quartic vector identity, Stueckelberg negative control, 1-loop Migdal-Shifman YM dilaton scan, and finite-(T, mu_B) phase map.",
+      "producer": null,
+      "consumers": [
+        "verification/test_nvg_unified_trace_anomaly_dilaton_bridge.py",
+        "verification/nvg_paper2_trace_anomaly_figures.py"
+      ],
+      "inputs": [
+        "verification/nvg_two_condensate_unified_audit.py",
+        "verification/nvg_unified_calibration_envelope_probe.py",
+        "verification/nvg_unified_ns_microphysics_bridge.py",
+        "verification/nvg_unified_nuclear_benchmarks_bridge.py",
+        "verification/nvg_unified_primary_gate_pairing_results.json",
+        "verification/nvg_unified_ns_microphysics_results.json"
+      ],
+      "outputs": [
+        "verification/nvg_unified_trace_anomaly_dilaton_results.json"
+      ],
+      "tests": [
+        "verification/test_nvg_unified_trace_anomaly_dilaton_bridge.py"
+      ],
+      "deprecation": "Cycle-5 Paper-2 trace anomaly & YM dilaton bridge (zero empirical evidence weight, SPEC-v2).",
+      "quarantine": null
+    },
+    "verification/test_nvg_unified_trace_anomaly_dilaton_bridge.py": {
+      "kind": "test",
+      "role": "validation",
+      "status": "maintained",
+      "evidence_weight": 0.0,
+      "description": "Pytest checks for Bridge 10 trace-anomaly identity, 8-survivor & 6-model conformality, Stueckelberg-OFF negative control, Migdal-Shifman YM dilaton stability, and (T, mu_B) separatrix.",
+      "producer": null,
+      "consumers": [],
+      "inputs": [
+        "verification/nvg_unified_trace_anomaly_dilaton_bridge.py",
+        "verification/nvg_unified_trace_anomaly_dilaton_results.json"
+      ],
+      "outputs": [],
+      "tests": [],
+      "deprecation": "Zero-weight Cycle-5 trace anomaly regression suite.",
+      "quarantine": null
+    },
+    "verification/nvg_unified_trace_anomaly_dilaton_results.json": {
+      "kind": "artifact",
+      "role": "validation",
+      "status": "maintained",
+      "evidence_weight": 0.0,
+      "description": "Bridge 10 trace anomaly, Annala conformality, Stueckelberg decoupling, Migdal-Shifman YM dilaton scan, and (T, mu_B) phase-diagram artifact (zero evidence weight).",
+      "producer": "verification/nvg_unified_trace_anomaly_dilaton_bridge.py",
+      "consumers": [
+        "verification/nvg_paper2_trace_anomaly_figures.py"
+      ],
+      "inputs": [
+        "verification/nvg_unified_trace_anomaly_dilaton_bridge.py"
+      ],
+      "outputs": [],
+      "tests": [
+        "verification/test_nvg_unified_trace_anomaly_dilaton_bridge.py"
+      ],
+      "deprecation": "Cycle-5 trace anomaly & YM dilaton bridge artifact (SPEC-v2).",
+      "quarantine": null
+    },
+    "verification/nvg_paper2_trace_anomaly_figures.py": {
+      "kind": "script",
+      "role": "utility",
+      "status": "utility",
+      "evidence_weight": 0.0,
+      "description": "Publication figure generator emitting 4 vector PDF + 300-DPI PNG figures in preprints/figures_paper2_trace_anomaly/ from verified Bridge 10 results.",
+      "producer": null,
+      "consumers": [],
+      "inputs": [
+        "verification/nvg_unified_trace_anomaly_dilaton_results.json"
+      ],
+      "outputs": [],
+      "tests": [],
+      "deprecation": null,
+      "quarantine": null
+    },
+    "docs/unified/NVG_PAPER2_TRACE_ANOMALY_DILATON_2026_11_28_RU.md": {
+      "kind": "artifact",
+      "role": "validation",
+      "status": "maintained",
+      "evidence_weight": 0.0,
+      "description": "Cycle-5 Russian summary report for Bridge 10 and Paper 2 (zero evidence weight).",
+      "producer": null,
+      "consumers": [],
+      "inputs": [
+        "verification/nvg_unified_trace_anomaly_dilaton_bridge.py",
+        "verification/nvg_unified_trace_anomaly_dilaton_results.json"
+      ],
+      "outputs": [],
+      "tests": [
+        "verification/test_nvg_unified_trace_anomaly_dilaton_bridge.py"
+      ],
+      "deprecation": "Cycle-5 Paper-2 summary report (SPEC-v2).",
       "quarantine": null
     }
   },
