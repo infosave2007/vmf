@@ -12,18 +12,34 @@
 > **Scientific Boundary (`evidence_weight = 0.0`):** Every computational audit and cross-sector bridge carries zero independent empirical evidence weight. This README strictly separates: (1) mathematically closed zero-refit bridges, (2) conditional/in-sample comparisons with data, (3) forward falsifiable forecasts, and (4) explicit tensions, blocked mechanisms, and retired hypotheses. See [PUBLICATION_STATUS.md](docs/reports/PUBLICATION_STATUS.md) and [verification/registry.json](verification/registry.json).
 
 ### Contents
-1. [Key Results: Matches, Tensions & Status Ledger](#1-key-results-matches-tensions--status-ledger)
-2. [Key Falsifiable Predictions (Forward Forecasts)](#2-key-falsifiable-predictions-forward-forecasts)
-3. [Model Architecture & Technical Audits](#3-model-architecture--technical-audits)
-4. [Quick Start & Reproducible Verification](#4-quick-start--reproducible-verification)
-5. [Repository Structure](#5-repository-structure)
-6. [Historical Preprints (Zenodo)](#6-historical-preprints-zenodo)
+1. [Published Preprint Series (Papers 1–6, Zenodo)](#1-published-preprint-series-papers-16-zenodo)
+2. [Key Results: Matches, Tensions & Status Ledger](#2-key-results-matches-tensions--status-ledger)
+3. [Key Falsifiable Predictions (Forward Forecasts)](#3-key-falsifiable-predictions-forward-forecasts)
+4. [Model Architecture & Technical Audits](#4-model-architecture--technical-audits)
+5. [Quick Start & Reproducible Verification](#5-quick-start--reproducible-verification)
+6. [Repository Structure](#6-repository-structure)
+7. [Historical Preprints (Zenodo)](#7-historical-preprints-zenodo)
 
 ---
 
-## 1. Key Results: Matches, Tensions & Status Ledger
+## 1. Published Preprint Series (Papers 1–6, Zenodo)
 
-### 1.1 Unified 12-Bridge Covariant System & 6 Cycle-7 Frontiers (`zero-refit`, Cycles 1–7)
+All six REVTeX 4.2 manuscripts test the **exact same frozen two-condensate Lagrangian** (`NVG-Bridge8`, $k_{\rm fin,nuc} = 0$, zero refitting between sectors) with reproducible figure scripts and vector figures archived under `preprints/`. Every quantitative claim carries `evidence_weight = 0.0` (`observed_likelihood = None`).
+
+| # | Manuscript & Scope | Core Highlight (Zero-Refit) | Preprint / Figures | Zenodo DOI |
+|---|---|---|---|---|
+| **Paper 1** | *Zero-Refit Nuclear Structure, Finite-$T$ Ward Identities & Compact Stars* (`Bridges 1–9B`) | Bounded-below two-condensate EOS (`M_max = 2.093 M_sun`, `R_1.4 = 12.95 km`, `Lambda_1.4 = 575.3`), 6 doubly-magic nuclei at $k_{\rm fin,nuc}=0$, `Sn100..Sn134` chain, exact $10^{-15}$ Hartle `I-Love-Q` & thermal Ward closure | [PDF](preprints/NVG_Zero_Refit_Nuclear_NS_Paper.pdf) · [TeX](preprints/NVG_Zero_Refit_Nuclear_NS_Paper.tex) · [Figs](preprints/figures_unified_paper) | [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24569907-blue.svg)](https://doi.org/10.5281/zenodo.24569907) |
+| **Paper 2** | *Near-Conformal Neutron-Star Cores Without Deconfinement* (`Bridge 10`) | Positive central trace anomaly ($\Delta = +0.0108$), near-conformal cores ($d_c = 0.1138 < 0.20$, $\gamma = 1.351 < 1.75$) without quark deconfinement, Stueckelberg $W$-lock vs. 83% chiral drop, 1-loop YM dilaton (`6/6` sole winner) | [PDF](preprints/NVG_Near_Conformal_Cores_Without_Deconfinement_Paper2.pdf) · [TeX](preprints/NVG_Near_Conformal_Cores_Without_Deconfinement_Paper2.tex) · [Figs](preprints/figures_paper2_trace_anomaly) | [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24628701-blue.svg)](https://doi.org/10.5281/zenodo.24628701) |
+| **Paper 3** | *Heavy-Ion Cumulants, Lattice-QCD HRG & Hot BNS Mergers* (`Bridge 11`) | RHIC BES $\kappa\sigma^2: 0.904 \to 0.087$ & $S\sigma = 0.786$ peak; HotQCD $\mu_B=0$ match ($1.3\%\text{–}6.7\%$, $T \le 140$ MeV) + tricritical $x_s^{\rm crit}\approx 0.68$; CPL $\Gamma_{\rm th}$ (`0.36%`) & $T=60$ MeV Stueckelberg survival ($M_{\max}=2.155\,M_\odot$) | [PDF](preprints/NVG_HIC_Cumulants_Lattice_BNS_Merger_Paper3.pdf) · [TeX](preprints/NVG_HIC_Cumulants_Lattice_BNS_Merger_Paper3.tex) · [Figs](preprints/figures_paper3_hic_bns) | [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24630004-blue.svg)](https://doi.org/10.5281/zenodo.24630004) |
+| **Paper 4** | *Nonsingular Bounce Cosmology & Regular Hayward Black Holes* (`Frontiers 1 + 4`) | Symbolic Horndeski no-go bypass ($\mathcal{L}_X + 2X\mathcal{L}_{XX} \equiv 0$, $Q_{S,\min}=1.505$, Wronskian $<1.9\times 10^{-9}$) + LiteBIRD $\ell < 10$ cutoff; Hayward $\ell_{\rm NVG}=2.202$ km ($M_{\rm crit}=1.937\,M_\odot$), $-5.03\%$ shadow shift, WKB3 vs. `1+1D` TD QNMs (`0.11%–1.13%`) & LISA EMRI null | [PDF](preprints/NVG_Nonsingular_Bounce_Hayward_QNM_Paper4.pdf) · [TeX](preprints/NVG_Nonsingular_Bounce_Hayward_QNM_Paper4.tex) · [Figs](preprints/figures_paper4_nonsingular_gravity) | [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24633046-blue.svg)](https://doi.org/10.5281/zenodo.24633046) |
+| **Paper 5** | *Full-GR Neutron-Star $f$-Modes, Hyperon $g_1$ Jump & HADES Dileptons* (`Frontiers 3 + 5`) | Outgoing-wave GR $f$-modes ($1.598\text{–}1.993$ kHz, `0.01%–0.10%` $f$-Love, exact Cowling shift); $SU(6)$ hyperons + $+206.2$ Hz $g_1$ jump; $5\times 5$ Schur–Ward ($<6\times 10^{-14}$), Architecture A (`81.54×` Brown–Rho at $820$ MeV) & $\zeta/\eta = 1.522$ near $T_c$ | [PDF](preprints/NVG_Realtime_GR_Fmodes_HADES_Dileptons_Paper5.pdf) · [TeX](preprints/NVG_Realtime_GR_Fmodes_HADES_Dileptons_Paper5.tex) · [Figs](preprints/figures_paper5_realtime_fmodes_hades) | [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24633051-blue.svg)](https://doi.org/10.5281/zenodo.24633051) |
+| **Paper 6** | *Zero-Refit Superheavy Island ($Z=120$) & `NVG-Bench` 10-Gate Suite* (`Frontiers 2 + 6`) | Unfitted Dirac–Hartree–BCS peaks at $Z=120$ ($N=184$ $\delta_{2p}=4.613$ MeV, doubly-magic $N=172$ $\delta_{2p}=6.975$ MeV) + $^{304}120$ $\alpha$-chains; open `nvg_bench` scorecard: **`NVG-Bridge8` `10/10` (`4.02 s`)** vs. 5 standard RMFs (`5–8/10`) | [PDF](preprints/NVG_Superheavy_Z120_NVGBench_Paper6.pdf) · [TeX](preprints/NVG_Superheavy_Z120_NVGBench_Paper6.tex) · [Figs](preprints/figures_paper6_superheavy_nvgbench) | [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24633053-blue.svg)](https://doi.org/10.5281/zenodo.24633053) |
+
+---
+
+## 2. Key Results: Matches, Tensions & Status Ledger
+
+### 2.1 Unified 12-Bridge Covariant System & 6 Cycle-7 Frontiers (`zero-refit`, Cycles 1–7)
 
 An auditable cross-sector closure across **12 validated bridges** plus **6 Cycle-7 computational frontiers** (`evidence_weight = 0.0`, zero parameter refitting between sectors, **$k_{\rm fin,nuc} = 0$**). Detailed reports: [Cycle 1 (Bridges 1–4)](docs/unified/NVG_UNIFIED_SYSTEM_BRIDGE_2026_11_26_RU.md), [Cycle 2 (Bridges 5–7)](docs/unified/NVG_UNIFIED_SYSTEM_CYCLE2_2026_11_26_RU.md), [Cycle 3 (Bridge 8)](docs/unified/NVG_UNIFIED_SYSTEM_CYCLE3_2026_11_26_RU.md), [Cycle 4 (Bridges 9A–9B)](docs/unified/NVG_UNIFIED_SYSTEM_CYCLE4_2026_11_26_RU.md), [Cycle 5 / Paper 2 (Bridge 10)](docs/unified/NVG_PAPER2_TRACE_ANOMALY_DILATON_2026_11_28_RU.md), [Cycle 6 / Paper 3 (Bridge 11)](docs/unified/NVG_PAPER3_HIC_BNS_THERMAL_2026_11_28_RU.md), [Cycle 7 / Papers 4–6 (Six Frontiers)](docs/unified/NVG_SIX_FRONTIERS_CALCULATIONS_2026_11_28_RU.md) · **Paper 1:** [PDF](preprints/NVG_Zero_Refit_Nuclear_NS_Paper.pdf) ([Zenodo DOI 10.5281/zenodo.24569907](https://doi.org/10.5281/zenodo.24569907)) · **Paper 2:** [PDF](preprints/NVG_Near_Conformal_Cores_Without_Deconfinement_Paper2.pdf) ([Zenodo DOI 10.5281/zenodo.24628701](https://doi.org/10.5281/zenodo.24628701)) · **Paper 3:** [PDF](preprints/NVG_HIC_Cumulants_Lattice_BNS_Merger_Paper3.pdf) ([Zenodo DOI 10.5281/zenodo.24630004](https://doi.org/10.5281/zenodo.24630004)) · **Paper 4 (Frontiers 1+4):** [PDF](preprints/NVG_Nonsingular_Bounce_Hayward_QNM_Paper4.pdf) ([Zenodo DOI 10.5281/zenodo.24633046](https://doi.org/10.5281/zenodo.24633046)) · **Paper 5 (Frontiers 3+5):** [PDF](preprints/NVG_Realtime_GR_Fmodes_HADES_Dileptons_Paper5.pdf) ([Zenodo DOI 10.5281/zenodo.24633051](https://doi.org/10.5281/zenodo.24633051)) · **Paper 6 (Frontiers 2+6):** [PDF](preprints/NVG_Superheavy_Z120_NVGBench_Paper6.pdf) ([Zenodo DOI 10.5281/zenodo.24633053](https://doi.org/10.5281/zenodo.24633053)).
 
@@ -43,7 +59,7 @@ An auditable cross-sector closure across **12 validated bridges** plus **6 Cycle
 | **Bridge 11** | Heavy-ion cumulants, HotQCD ($\mu_B=0$) & BNS merger thermal EOS (Paper 3) | RHIC BES freeze-out $\kappa\sigma^2: 0.904 \to 0.087$ & $S\sigma$ peak $+0.786$ ($11.5$ GeV); HotQCD $P/T^4, I/T^4$ within $1.3\%\text{–}6.7\%$ below $145$ MeV + resonance tricritical threshold $x_s^{\rm crit}\approx 0.68$; post-merger $\Gamma_{\rm th}$ matches CPL limit to $0.36\%$, Stueckelberg $W/W_0 > 1$ survives $T=60$ MeV, hot TOV $M_{\max}(40\,\mathrm{MeV})=2.155\,M_\odot$ | [nvg_unified_hic_bns_thermal_bridge.py](verification/nvg_unified_hic_bns_thermal_bridge.py) |
 | **Frontiers 1–6** | Bounce no-go, superheavy $Z=120$, hyperons + GR $f$-modes, Hayward QNMs, HADES RPA, `NVG-Bench` (Cycle 7) | Cuscuton evades Horndeski no-go ($Q_{S,\min}=1.505$, Wronskian $<1.1\times 10^{-9}$); $Z=120$ dominant at $N=172,184$; full GR complex $f$-modes ($\nu_f=1.598\text{–}1.993$ kHz, $0.01\%\text{–}0.10\%$ $f$-Love) + $+206$ Hz hyperon $g_1$ jump; $\ell_{\rm NVG}=2.202$ km ($M_{\rm crit}=1.937\,M_\odot$); HADES Architecture A ($81.5\times$ Brown–Rho); `NVG-Bench` `10/10` (`4.02 s`) | [test_nvg_six_frontiers.py](verification/test_nvg_six_frontiers.py) · [nvg_bench](nvg_bench/__init__.py) |
 
-### 1.2 Runtime Comparisons, Null Checks, Tensions & Retired Claims
+### 2.2 Runtime Comparisons, Null Checks, Tensions & Retired Claims
 
 **Status legend:** ✅ consistent with benchmark / lattice · ⚙️ conditional or calibration check · 📏 interval forecast · 📐 mathematical / kinematic result · ⚪ null test · ⚠️ tension flagged · ❌ open problem / retired.
 
@@ -70,7 +86,7 @@ An auditable cross-sector closure across **12 validated bridges** plus **6 Cycle
 
 ---
 
-## 2. Key Falsifiable Predictions (Forward Forecasts)
+## 3. Key Falsifiable Predictions (Forward Forecasts)
 
 All items below are **forward forecasts** or **extension-conditional tests** with zero current observational confirmation.
 
@@ -88,7 +104,7 @@ All items below are **forward forecasts** or **extension-conditional tests** wit
 
 ---
 
-## 3. Model Architecture & Technical Audits
+## 4. Model Architecture & Technical Audits
 
 Built around the QCD vacuum mass budget $M_{\Omega,0} = 859 \pm 8$ MeV, the maintained repository partitions into three sectors with explicit mathematical boundaries:
 
@@ -98,7 +114,7 @@ Built around the QCD vacuum mass budget $M_{\Omega,0} = 859 \pm 8$ MeV, the main
 
 ---
 
-## 4. Quick Start & Reproducible Verification
+## 5. Quick Start & Reproducible Verification
 
 The canonical scientific contour runs on **Python 3.12** using [requirements.txt](requirements.txt) and [constraints-python312.txt](constraints-python312.txt) (`NumPy 1.26.4`, `SciPy 1.13.1`, `mpmath 1.3.0`, `PyCBC`).
 
@@ -108,7 +124,10 @@ python3.12 -m venv .venv-research
 .venv-research/bin/python -m pip install -r requirements.txt -c constraints-python312.txt
 .venv-research/bin/python -m pip check
 
-# 2. Run the canonical scientific verification front door (identical to GitHub Actions)
+# 2. Run the standalone 10-gate NVG-Bench cross-scale scorecard (~4 s for NVG-Bridge8)
+python3 -B -m nvg_bench
+
+# 3. Run the canonical scientific verification front door (identical to GitHub Actions)
 .venv-research/bin/python verification/run_verification.py
 ```
 
@@ -121,9 +140,19 @@ python3.12 -m venv .venv-research
 *(The separate [`verification/run_all_checks.py`](verification/run_all_checks.py) script is a process-only smoke harness and does not constitute scientific evidence.)*
 
 <details>
-<summary>Focused commands for the Unified 8-Bridge Validators & Thermal Bridges</summary>
+<summary>Focused commands for Bridges 1–11, Frontiers 1–6, and Paper 4–6 Figure Generation</summary>
 
 ```bash
+# Cycle 7 Frontiers 1–6 & NVG-Bench regression suite (6 passed)
+python3 -B -m pytest -q verification/test_nvg_six_frontiers.py
+python3 -B -m nvg_bench --models NVG-Bridge8 FSUGold IU-FSU FSUGarnet NL3 FSUGold2
+
+# Regenerate vector PDF + 300-DPI PNG figures for Papers 4–6
+python3 -B verification/nvg_paper4_nonsingular_gravity_figures.py
+python3 -B verification/nvg_paper5_realtime_fmodes_hades_figures.py
+python3 -B verification/nvg_paper6_superheavy_nvgbench_figures.py
+
+# Validate canonical bridge JSON artifacts (zero refit)
 .venv-research/bin/python verification/nvg_quartic_vector_melting_audit.py --validate verification/nvg_quartic_vector_melting_results.json
 .venv-research/bin/python verification/nvg_two_condensate_unified_audit.py --validate verification/nvg_two_condensate_unified_results.json
 .venv-research/bin/python verification/nvg_unified_dirac_hartree_probe.py --validate verification/nvg_unified_dirac_hartree_results.json
@@ -131,34 +160,34 @@ python3.12 -m venv .venv-research
 .venv-research/bin/python verification/nvg_unified_thermal_response_bridge.py --validate verification/nvg_unified_thermal_response_results.json
 .venv-research/bin/python verification/nvg_unified_astrophysics_stability_bridge.py --validate verification/nvg_unified_astrophysics_stability_results.json
 .venv-research/bin/python verification/nvg_unified_gravity_bridge_audit.py --validate verification/nvg_unified_gravity_bridge_results.json
-
-PYTHONDONTWRITEBYTECODE=1 .venv-research/bin/python -B verification/nvg_thermal_master_response.py --output /tmp/thermal_master.json
-PYTHONDONTWRITEBYTECODE=1 .venv-research/bin/python -B verification/nvg_thermal_composition_hessian.py --output /tmp/thermal_hessian.json
+.venv-research/bin/python verification/nvg_unified_trace_anomaly_dilaton_bridge.py --validate verification/nvg_unified_trace_anomaly_dilaton_results.json
+.venv-research/bin/python verification/nvg_unified_hic_bns_thermal_bridge.py --validate verification/nvg_unified_hic_bns_thermal_results.json
 ```
 
 </details>
 
 ---
 
-## 5. Repository Structure
+## 6. Repository Structure
 
 ```text
 NVG-Research/
 ├── README.md                              # English overview (this file)
 ├── README_RU.md                           # Russian overview
+├── nvg_bench/                             # Standalone 10-gate cross-scale benchmark package (python -m nvg_bench)
 ├── docs/
-│   ├── unified/                           # Unified 8-bridge system cycle reports (Cycles 1–3)
+│   ├── unified/                           # Unified cycle reports (Cycles 1–7: Bridges 1–11 & Frontiers 1–6)
 │   └── reports/                           # Standalone audits, PUBLICATION_STATUS.md, NVG_FINAL_REPORT.md
-├── verification/                          # Executable physics, bridges 1–8, tests, manifests
+├── verification/                          # Executable physics, Bridges 1–11, Frontiers 1–6, figure scripts, tests
 │   ├── run_verification.py                # Canonical CI scientific front door
 │   ├── run_nvg_suite.py                   # Canonical runtime ledger (TOV + Hinderer)
 │   ├── nvg_predictive_research_ledger.py  # P4-S1 fail-closed integration ledger
 │   ├── registry.json                      # Script, test & artifact role index
 │   ├── artifact_manifest.json             # SHA-256 digests of generated artifacts
 │   ├── data/                              # Input catalogues and provenance.json
-│   └── nvg_*.py / test_*.py               # Physics modules, unified bridges & pytest suites
+│   └── nvg_*.py / test_*.py               # Physics modules, bridges, frontiers & pytest suites
+├── preprints/                             # Papers 1–6 (REVTeX 4.2 TeX/PDF + 24 vector/PNG figures)
 ├── article/                               # Published papers and supporting documents
-├── preprints/                             # Preprint bundles (TeX / PDF)
 ├── visualization/                         # Interactive 3D HTML dashboards
 ├── requirements.txt                       # Python dependencies
 └── constraints-python312.txt              # Pinned package versions (NumPy 1.26.4, SciPy 1.13.1, etc.)
@@ -166,7 +195,7 @@ NVG-Research/
 
 ---
 
-## 6. Historical Preprints (Zenodo)
+## 7. Historical Preprints (Zenodo)
 
 <details>
 <summary>Archived preprint bibliography (not current runtime evidence)</summary>

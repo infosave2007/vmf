@@ -12,18 +12,34 @@
 > **Граница научной строгости (`evidence_weight = 0.0`):** все расчёты в репозитории имеют нулевой независимый эмпирический вес. Документ чётко разделяет: (1) математически и численно замкнутые мосты, (2) условные/внутривыборочные сравнения с наблюдениями, (3) проверяемые форвардные предсказания и (4) открытые проблемы и отозванные гипотезы (`Отозвано`). Подробнее см. [PUBLICATION_STATUS.md](docs/reports/PUBLICATION_STATUS.md) и [реестр доказательств](docs/reports/NVG_EVIDENCE_STATUS_RU.md).
 
 ### Навигация
-1. [Главное: таблица совпадений, расхождений и статусов](#1-главное-таблица-совпадений-расхождений-и-статусов)
-2. [Ключевые проверяемые предсказания (фальсифицируемость)](#2-ключевые-проверяемые-предсказания-фальсифицируемость)
-3. [Архитектура модели и профильные аудиты](#3-архитектура-модели-и-профильные-аудиты)
-4. [Быстрый старт и воспроизводимость](#4-быстрый-старт-и-воспроизводимость)
-5. [Структура репозитория](#5-структура-репозитория)
-6. [Исторические препринты (Zenodo)](#6-исторические-препринты-zenodo)
+1. [Опубликованная серия статей (`Papers 1–6`, Zenodo)](#1-опубликованная-серия-статей-papers-16-zenodo)
+2. [Главное: таблица совпадений, расхождений и статусов](#2-главное-таблица-совпадений-расхождений-и-статусов)
+3. [Ключевые проверяемые предсказания (фальсифицируемость)](#3-ключевые-проверяемые-предсказания-фальсифицируемость)
+4. [Архитектура модели и профильные аудиты](#4-архитектура-модели-и-профильные-аудиты)
+5. [Быстрый старт и воспроизводимость](#5-быстрый-старт-и-воспроизводимость)
+6. [Структура репозитория](#6-структура-репозитория)
+7. [Исторические препринты (Zenodo)](#7-исторические-препринты-zenodo)
 
 ---
 
-## 1. Главное: таблица совпадений, расхождений и статусов
+## 1. Опубликованная серия статей (`Papers 1–6`, Zenodo)
 
-### 1.1 Единая 12-мостовая система и 6 направлений Цикла 7 (`zero-refit`, Циклы 1–7)
+Все шесть научных статей (`REVTeX 4.2`, двухколоночный формат) опираются на **один и тот же замороженный двухконденсатный лагранжиан** (`NVG-Bridge8`, $k_{\rm fin,nuc} = 0$, нулевая переподгонка параметров между секторами). Исходные файлы TeX, скомпилированные PDF и скрипты векторной графики находятся в `preprints/` и `verification/`. Все расчёты строго соблюдают контракт `evidence_weight = 0.0` (`observed_likelihood = None`).
+
+| № | Статья и охват | Ключевой результат без переподгонки | Препринт / Графики | Zenodo DOI |
+|---|---|---|---|---|
+| **Paper 1** | *Конечные ядра, тождества Уорда и нейтронные звёзды* (`Мосты 1–9B`) | Ограниченная снизу EOS (`M_max = 2.093 M_sun`, `R_1.4 = 12.95 км`, `Lambda_1.4 = 575.3`), 6 дважды магических ядер при $k_{\rm fin,nuc}=0$, цепочка `Sn100..Sn134`, `I-Love-Q` и тепловые тождества Уорда ($10^{-15}$) | [PDF](preprints/NVG_Zero_Refit_Nuclear_NS_Paper.pdf) · [TeX](preprints/NVG_Zero_Refit_Nuclear_NS_Paper.tex) · [Графики](preprints/figures_unified_paper) | [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24569907-blue.svg)](https://doi.org/10.5281/zenodo.24569907) |
+| **Paper 2** | *Почти-конформные ядра нейтронных звёзд без деконфайнмента* (`Мост 10`) | Положительная следовая аномалия ($\Delta = +0.0108$), почти-конформные ядра ($d_c = 0.1138 < 0.20$, $\gamma = 1.351 < 1.75$) в адронной фазе, запирание $W$ Штюкельберга (0.14% vs 83% кирального падения), дилатон Янга–Миллса (`6/6` против 5 RMF) | [PDF](preprints/NVG_Near_Conformal_Cores_Without_Deconfinement_Paper2.pdf) · [TeX](preprints/NVG_Near_Conformal_Cores_Without_Deconfinement_Paper2.tex) · [Графики](preprints/figures_paper2_trace_anomaly) | [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24628701-blue.svg)](https://doi.org/10.5281/zenodo.24628701) |
+| **Paper 3** | *Кумулянты тяжёлых ионов, решётка HotQCD и горячие слияния НЗ* (`Мост 11`) | Подавление $\kappa\sigma^2: 0.904 \to 0.087$ и пик $S\sigma = 0.786$ на RHIC BES; согласие с HotQCD $\mu_B=0$ ($1.3\%\text{–}6.7\%$, $T \le 140$ МэВ) и трикритический предел $x_s^{\rm crit}\approx 0.68$; CPL $\Gamma_{\rm th}$ (`0.36%`), выживание $W/W_0>1$ при $T=60$ МэВ ($M_{\max}=2.155\,M_\odot$) | [PDF](preprints/NVG_HIC_Cumulants_Lattice_BNS_Merger_Paper3.pdf) · [TeX](preprints/NVG_HIC_Cumulants_Lattice_BNS_Merger_Paper3.tex) · [Графики](preprints/figures_paper3_hic_bns) | [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24630004-blue.svg)](https://doi.org/10.5281/zenodo.24630004) |
+| **Paper 4** | *Космологический отскок без No-Go и регулярные ЧД Хейворда* (`Фронтиры 1 + 4`) | Символьный обход запрета Хорндески ($\mathcal{L}_X + 2X\mathcal{L}_{XX} \equiv 0$, $Q_{S,\min}=1.505$, Вронскиан $<1.9\times 10^{-9}$) и срез `LiteBIRD` при $\ell < 10$; Хейворд $\ell_{\rm NVG}=2.202$ км ($M_{\rm crit}=1.937\,M_\odot$), сжатие тени `-5.03%`, QNM WKB3 vs `1+1D` (`0.11%–1.13%`) и нуль-тест LISA | [PDF](preprints/NVG_Nonsingular_Bounce_Hayward_QNM_Paper4.pdf) · [TeX](preprints/NVG_Nonsingular_Bounce_Hayward_QNM_Paper4.tex) · [Графики](preprints/figures_paper4_nonsingular_gravity) | [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24633046-blue.svg)](https://doi.org/10.5281/zenodo.24633046) |
+| **Paper 5** | *Полные ОТО $f$-моды, гиперонный скачок $g_1$ и дилептоны HADES* (`Фронтиры 3 + 5`) | Полные ОТО $f$-моды ($1.598\text{–}1.993$ кГц, `0.01%–0.10%` $f$-Love, точная ошибка Коулинга); аудит гиперонов $SU(6)$ + скачок $g_1$-мод `$+206.2 Гц$`; матрица `5×5 Schur–Ward` ($<6\times 10^{-14}$), Архитектура A (`81.54×` Браун–Ро при $820$ МэВ) и пик $\zeta/\eta = 1.522$ | [PDF](preprints/NVG_Realtime_GR_Fmodes_HADES_Dileptons_Paper5.pdf) · [TeX](preprints/NVG_Realtime_GR_Fmodes_HADES_Dileptons_Paper5.tex) · [Графики](preprints/figures_paper5_realtime_fmodes_hades) | [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24633051-blue.svg)](https://doi.org/10.5281/zenodo.24633051) |
+| **Paper 6** | *Остров стабильности $Z=120$ (`zero-refit`) и пакет `NVG-Bench`* (`Фронтиры 2 + 6`) | Спектральный прогноз $Z=120$ на $N=184$ ($\delta_{2p}=4.613$ МэВ) и дважды магический $(120,172)$ ($\delta_{2p}=6.975$ МэВ) при $k_{\rm fin,nuc}=0$ + $\alpha$-цепочки $^{304}120$; открытый бенчмарк `nvg_bench`: **`NVG-Bridge8` `10/10` за `4.02 s`** против 5 классических RMF (`5–8/10`) | [PDF](preprints/NVG_Superheavy_Z120_NVGBench_Paper6.pdf) · [TeX](preprints/NVG_Superheavy_Z120_NVGBench_Paper6.tex) · [Графики](preprints/figures_paper6_superheavy_nvgbench) | [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24633053-blue.svg)](https://doi.org/10.5281/zenodo.24633053) |
+
+---
+
+## 2. Главное: таблица совпадений, расхождений и статусов
+
+### 2.1 Единая 12-мостовая система и 6 направлений Цикла 7 (`zero-refit`, Циклы 1–7)
 
 Сквозная вычислительная цепочка из **12 валидированных мостов** и **6 ключевых просчитанных направлений Цикла 7** с нулевой переподгонкой параметров между масштабами ($k_{\rm fin,nuc} = 0$) и нулевым независимым весом доказательств (`evidence_weight = 0.0`). Подробные отчёты: [Цикл 1 (мосты 1–4)](docs/unified/NVG_UNIFIED_SYSTEM_BRIDGE_2026_11_26_RU.md), [Цикл 2 (мосты 5–7)](docs/unified/NVG_UNIFIED_SYSTEM_CYCLE2_2026_11_26_RU.md), [Цикл 3 (Мост 8)](docs/unified/NVG_UNIFIED_SYSTEM_CYCLE3_2026_11_26_RU.md), [Цикл 4 (Мосты 9A–9B)](docs/unified/NVG_UNIFIED_SYSTEM_CYCLE4_2026_11_26_RU.md), [Цикл 5 / Статья 2 (Мост 10)](docs/unified/NVG_PAPER2_TRACE_ANOMALY_DILATON_2026_11_28_RU.md), [Цикл 6 / Статья 3 (Мост 11)](docs/unified/NVG_PAPER3_HIC_BNS_THERMAL_2026_11_28_RU.md), [Цикл 7 / Статьи 4–6 (6 направлений)](docs/unified/NVG_SIX_FRONTIERS_CALCULATIONS_2026_11_28_RU.md) · **Статья 1:** [PDF](preprints/NVG_Zero_Refit_Nuclear_NS_Paper.pdf) ([Zenodo DOI 10.5281/zenodo.24569907](https://doi.org/10.5281/zenodo.24569907)) · **Статья 2:** [PDF](preprints/NVG_Near_Conformal_Cores_Without_Deconfinement_Paper2.pdf) ([Zenodo DOI 10.5281/zenodo.24628701](https://doi.org/10.5281/zenodo.24628701)) · **Статья 3:** [PDF](preprints/NVG_HIC_Cumulants_Lattice_BNS_Merger_Paper3.pdf) ([Zenodo DOI 10.5281/zenodo.24630004](https://doi.org/10.5281/zenodo.24630004)) · **Статья 4 (Фронтиры 1+4):** [PDF](preprints/NVG_Nonsingular_Bounce_Hayward_QNM_Paper4.pdf) ([Zenodo DOI 10.5281/zenodo.24633046](https://doi.org/10.5281/zenodo.24633046)) · **Статья 5 (Фронтиры 3+5):** [PDF](preprints/NVG_Realtime_GR_Fmodes_HADES_Dileptons_Paper5.pdf) ([Zenodo DOI 10.5281/zenodo.24633051](https://doi.org/10.5281/zenodo.24633051)) · **Статья 6 (Фронтиры 2+6):** [PDF](preprints/NVG_Superheavy_Z120_NVGBench_Paper6.pdf) ([Zenodo DOI 10.5281/zenodo.24633053](https://doi.org/10.5281/zenodo.24633053)).
 
@@ -43,7 +59,7 @@
 | **Мост 11** | Кумулянты RHIC BES, решётка HotQCD ($\mu_B=0$) и слияния НЗ (Статья 3) | Подавление $\kappa\sigma^2: 0.904 \to 0.087$ и пик $S\sigma = +0.786$ ($11.5$ ГэВ) на вымораживании BES; согласие с HotQCD $P/T^4, I/T^4$ ($1.3\%\text{–}6.7\%$) при $T \le 140$ МэВ + трикритический порог резонансов $x_s^{\rm crit}\approx 0.68$; $\Gamma_{\rm th}$ согласуется с CPL на $0.36\%$, запирание Штюкельберга $W/W_0 > 1$ выживает при $T=60$ МэВ, горячие TOV $M_{\max}(40\,\mathrm{МэВ})=2.155\,M_\odot$ | [nvg_unified_hic_bns_thermal_bridge.py](verification/nvg_unified_hic_bns_thermal_bridge.py) |
 | **Фронтиры 1–6** | Отскок vs No-Go, сверхтяжёлый $Z=120$, гипероны + ОТО $f$-моды, Хейворд QNM, HADES RPA, `NVG-Bench` (Цикл 7) | Обход No-Go ($Q_{S,\min}=1.505$, Вронскиан $<1.1\times 10^{-9}$); $Z=120$ лидирует при $N=172,184$; ОТО $f$-моды ($\nu_f=1.598\text{–}1.993$ кГц, $0.01\%\text{–}0.10\%$ $f$-Love) + скачок $g_1$ $+206$ Гц; $\ell_{\rm NVG}=2.202$ км ($M_{\rm crit}=1.937\,M_\odot$); Архитектура A для HADES ($81.5\times$ Б–Р); `NVG-Bench` `10/10` за `4.02 s` | [test_nvg_six_frontiers.py](verification/test_nvg_six_frontiers.py) · [nvg_bench](nvg_bench/__init__.py) |
 
-### 1.2 Сводная таблица runtime-сравнений с данными, расхождений и статусов
+### 2.2 Сводная таблица runtime-сравнений с данными, расхождений и статусов
 
 **Легенда:** ✅ согласовано с эталоном / решёткой · ⚙️ условный или калибровочный расчёт · 📏 интервальное предсказание · 📐 математическое тождество / кинематика · ⚪ нуль-тест · ⚠️ расхождение с данными · ❌ открытая проблема или отозванная гипотеза.
 
@@ -70,7 +86,7 @@
 
 ---
 
-## 2. Ключевые проверяемые предсказания (фальсифицируемость)
+## 3. Ключевые проверяемые предсказания (фальсифицируемость)
 
 Все строки ниже являются **форвардными расчётами** или **условными тестами расширений**, ожидающими независимых данных (никакое текущее подтверждение не заявляется).
 
@@ -88,7 +104,7 @@
 
 ---
 
-## 3. Архитектура модели и профильные аудиты
+## 4. Архитектура модели и профильные аудиты
 
 Теоретический каркас строится вокруг единого калибровочного масштаба $M_{\Omega,0} = 859 \pm 8$ МэВ и делится на три сектора, разделённых по степени математической замкнутости:
 
@@ -98,7 +114,7 @@
 
 ---
 
-## 4. Быстрый старт и воспроизводимость
+## 5. Быстрый старт и воспроизводимость
 
 Обычный научный контур поддерживается на **Python 3.12** с зафиксированными версиями в [requirements.txt](requirements.txt) и [constraints-python312.txt](constraints-python312.txt) (`NumPy 1.26.4`, `SciPy 1.13.1`, `mpmath 1.3.0`, `PyCBC`).
 
@@ -108,7 +124,10 @@ python3.12 -m venv .venv-research
 .venv-research/bin/python -m pip install -r requirements.txt -c constraints-python312.txt
 .venv-research/bin/python -m pip check
 
-# 2. Запустить каноническую научную верификацию (единая точка входа, как в GitHub Actions)
+# 2. Быстрый 10-тестовый кросс-масштабный бенчмарк NVG-Bench (~4 с для NVG-Bridge8)
+python3 -B -m nvg_bench
+
+# 3. Запустить каноническую научную верификацию (единая точка входа, как в GitHub Actions)
 .venv-research/bin/python verification/run_verification.py
 ```
 
@@ -121,10 +140,19 @@ python3.12 -m venv .venv-research
 *(Отдельная команда [`verification/run_all_checks.py`](verification/run_all_checks.py) является лишь process-smoke проверкой запускаемости скриптов и не считается научным свидетельством.)*
 
 <details>
-<summary>Точечные команды для проверки 8-мостовой системы и тепловых мостов</summary>
+<summary>Точечные команды для Мостов 1–11, Фронтиров 1–6 и графиков статей 4–6</summary>
 
 ```bash
-# Единая 8-мостовая система (валидация сохранённых артефактов и прогон pytest)
+# Цикл 7: Фронтиры 1–6 и 10-тестовый бенчмарк NVG-Bench (6 passed)
+python3 -B -m pytest -q verification/test_nvg_six_frontiers.py
+python3 -B -m nvg_bench --models NVG-Bridge8 FSUGold IU-FSU FSUGarnet NL3 FSUGold2
+
+# Перегенерация векторных графиков (PDF + 300 DPI PNG) для Статей 4–6
+python3 -B verification/nvg_paper4_nonsingular_gravity_figures.py
+python3 -B verification/nvg_paper5_realtime_fmodes_hades_figures.py
+python3 -B verification/nvg_paper6_superheavy_nvgbench_figures.py
+
+# Валидация сохранённых артефактов мостов 1–11 (zero refit)
 .venv-research/bin/python verification/nvg_quartic_vector_melting_audit.py --validate verification/nvg_quartic_vector_melting_results.json
 .venv-research/bin/python verification/nvg_two_condensate_unified_audit.py --validate verification/nvg_two_condensate_unified_results.json
 .venv-research/bin/python verification/nvg_unified_dirac_hartree_probe.py --validate verification/nvg_unified_dirac_hartree_results.json
@@ -132,35 +160,34 @@ python3.12 -m venv .venv-research
 .venv-research/bin/python verification/nvg_unified_thermal_response_bridge.py --validate verification/nvg_unified_thermal_response_results.json
 .venv-research/bin/python verification/nvg_unified_astrophysics_stability_bridge.py --validate verification/nvg_unified_astrophysics_stability_results.json
 .venv-research/bin/python verification/nvg_unified_gravity_bridge_audit.py --validate verification/nvg_unified_gravity_bridge_results.json
-
-# Тепловой отклик и composition Hessian
-PYTHONDONTWRITEBYTECODE=1 .venv-research/bin/python -B verification/nvg_thermal_master_response.py --output /tmp/thermal_master.json
-PYTHONDONTWRITEBYTECODE=1 .venv-research/bin/python -B verification/nvg_thermal_composition_hessian.py --output /tmp/thermal_hessian.json
+.venv-research/bin/python verification/nvg_unified_trace_anomaly_dilaton_bridge.py --validate verification/nvg_unified_trace_anomaly_dilaton_results.json
+.venv-research/bin/python verification/nvg_unified_hic_bns_thermal_bridge.py --validate verification/nvg_unified_hic_bns_thermal_results.json
 ```
 
 </details>
 
 ---
 
-## 5. Структура репозитория
+## 6. Структура репозитория
 
 ```text
 NVG-Research/
 ├── README.md                              # Английская документация (зеркало)
 ├── README_RU.md                           # Русская документация (этот файл)
+├── nvg_bench/                             # Открытый 10-тестовый пакет-бенчмарк (python -m nvg_bench)
 ├── docs/
-│   ├── unified/                           # Отчёты единой 8-мостовой системы (Циклы 1–3)
+│   ├── unified/                           # Отчёты сквозных циклов (Циклы 1–7: Мосты 1–11 и Фронтиры 1–6)
 │   └── reports/                           # Профильные аудиты, PUBLIC_STATUS.md, NVG_FINAL_REPORT.md
-├── verification/                          # Основной вычислительный код, тесты, реестры и артефакты
+├── verification/                          # Код физики, Мосты 1–11, Фронтиры 1–6, генераторы графиков, тесты
 │   ├── run_verification.py                # Главная научная точка входа CI
 │   ├── run_nvg_suite.py                   # Канонический runtime-отчёт (TOV + Hinderer)
 │   ├── nvg_predictive_research_ledger.py  # Сводный fail-closed реестр P4-S1
 │   ├── registry.json                      # Индекс ролей скриптов, тестов и артефактов
 │   ├── artifact_manifest.json             # SHA-256 контрольные суммы сгенерированных артефактов
 │   ├── data/                              # Входные каталоги и provenance.json
-│   └── nvg_*.py / test_*.py               # Физические модули, мосты 1–8 и pytest-наборы
+│   └── nvg_*.py / test_*.py               # Физические модули, мосты, фронтиры и pytest-наборы
+├── preprints/                             # Статьи 1–6 (REVTeX 4.2 TeX/PDF + 24 векторных/PNG графика)
 ├── article/                               # Опубликованные статьи и материалы
-├── preprints/                             # Сборники препринтов (TeX / PDF)
 ├── visualization/                         # Интерактивные 3D HTML-визуализации
 ├── requirements.txt                       # Зависимости Python
 └── constraints-python312.txt              # Зафиксированные версии (NumPy 1.26.4, SciPy 1.13.1 и др.)
@@ -168,7 +195,7 @@ NVG-Research/
 
 ---
 
-## 6. Исторические препринты (Zenodo)
+## 7. Исторические препринты (Zenodo)
 
 <details>
 <summary>Библиография опубликованных препринтов (не текущее runtime-свидетельство)</summary>
