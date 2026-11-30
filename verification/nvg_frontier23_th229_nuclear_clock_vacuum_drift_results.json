@@ -1,0 +1,85 @@
+{
+  "desi_w0wa_vacuum_drift_audit": {
+    "H0_km_s_Mpc": 67.18460916570804,
+    "H0_yr_inv": 6.871051709761011e-11,
+    "Th229_improvement_factor_over_atomic": 300000.00000000006,
+    "canonical_NVG_Th229_drift_yr_inv": 2.732192713653671e-52,
+    "canonical_NVG_scale_separated_suppression": 1.7491942683453444e-46,
+    "dln_rho_DE_dt_yr_inv": -5.206573798190708e-11,
+    "phenomenological_zeta_benchmarks": [
+      {
+        "Th229_dot_omega_over_omega_yr_inv": 0.0,
+        "detectable_by_Th229_1e_19": false,
+        "passes_Oklo_Delta_alpha_1e_7": true,
+        "zeta_W_DE": 0.0
+      },
+      {
+        "Th229_dot_omega_over_omega_yr_inv": 1.5619721394572125e-18,
+        "detectable_by_Th229_1e_19": true,
+        "passes_Oklo_Delta_alpha_1e_7": true,
+        "zeta_W_DE": 1e-12
+      },
+      {
+        "Th229_dot_omega_over_omega_yr_inv": 1.5619721394572126e-15,
+        "detectable_by_Th229_1e_19": true,
+        "passes_Oklo_Delta_alpha_1e_7": true,
+        "zeta_W_DE": 1e-09
+      },
+      {
+        "Th229_dot_omega_over_omega_yr_inv": 1.5619721394572122e-12,
+        "detectable_by_Th229_1e_19": true,
+        "passes_Oklo_Delta_alpha_1e_7": true,
+        "zeta_W_DE": 1e-06
+      }
+    ],
+    "w0": -0.7474149995216282,
+    "wa": -0.9151133332248892,
+    "zeta_W_DE_max_Oklo": 1.3034885075302261e-06,
+    "zeta_W_DE_max_Th229_1e_19": 6.402162847459631e-14,
+    "zeta_W_DE_max_atomic_1e_18": 1.9206488542378897e-08
+  },
+  "evidence_weight": 0.0,
+  "frontier_id": "FRONTIER23_TH229_NUCLEAR_CLOCK_VACUUM_AND_AXION_DRIFT",
+  "gates": {
+    "G1_scale_invariance_null_control_exact": true,
+    "G2_theta_dm_amplitude_and_frequency_consistent": true,
+    "G3_canonical_nvg_passes_oklo_and_clock_bounds": true,
+    "G4_th229_reach_beats_atomic_clocks_by_KQCD": true,
+    "all_gates_passed": true
+  },
+  "honest_caveats": [
+    "Zero empirical evidence weight (evidence_weight = 0.0); forward calculation linking frozen Frontiers 14 & 19 to Th-229 isomer metrology.",
+    "Nuclear sensitivity factor K_QCD ~ 3e4 carries an ~3x nuclear-structure bracket [1e4, 1e5] due to cancellation between kinetic and potential nuclear terms.",
+    "Canonical NVG keeps W0 locked at the QCD scale (m_W ~ 1.5 GeV) and predicts an unobservably small ~1e-50 yr^-1 drift; therefore a positive Th-229 drift signal at 10^-19 yr^-1 would require beyond-canonical dilaton-DE mixing zeta_{W,DE} >= 5e-14.",
+    "For m_theta = 52.95 ueV (f_a = 1.07e11 GeV), theta_0 ~ 5e-19 gives a quadratic clock signal ~1e-34 — ~13 orders below even 10^-21 Th-229 clocks, leaving 12.802 GHz haloscopes as the primary NVG dark-matter test."
+  ],
+  "negative_controls": {
+    "uniform_scale_invariance_shift": 0.0,
+    "zero_K_coupling_shift": 0.0
+  },
+  "observed_likelihood": null,
+  "schema_version": "nvg_frontier23_th229_nuclear_clock_vacuum_drift.v1",
+  "source_sha256": "eed1b7c62731bb85152778eb6647370639af0920afcc2c709d7c5233b13a7752",
+  "status": "PASS_TH229_NUCLEAR_CLOCK_DRIFT_ZERO_EVIDENCE",
+  "th229_isomer_reference": {
+    "K_QCD_bracket": [
+      10000.0,
+      100000.0
+    ],
+    "K_QCD_nominal": 30000.0,
+    "K_alpha": 5900.0,
+    "nu_Hz": 2020407384000000.0,
+    "omega_eV": 8.355733
+  },
+  "theta_dm_oscillation_audit": {
+    "f_DM_fraction": 0.24,
+    "f_a_GeV": 107486312441.86613,
+    "f_theta_GHz": 12.802351375150675,
+    "fractional_clock_signal_theta2": 3.74310958762918e-36,
+    "halo_amplitude_theta_0": 2.1342325241358826e-19,
+    "haloscope_vs_clock_verdict": "12.802 GHz microwave haloscope (Frontier 14) strongly beats Th-229 nuclear clocks for m_theta = 52.95 ueV QCD axions; nuclear clocks instead probe ultralight dilaton-DE couplings.",
+    "m_theta_ueV": 52.946276327769375,
+    "orders_below_1e_21_clock_reach": 14.426767457789149,
+    "oscillation_2f_theta_GHz": 25.60470275030135
+  }
+}
