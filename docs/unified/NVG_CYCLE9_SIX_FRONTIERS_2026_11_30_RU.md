@@ -2,6 +2,10 @@
 
 > **Статус контракта верификации (SPEC-v2):** все 6 новых модулей (`Frontiers 15–20`) прошли строгие `fail-closed` проверки (`{"valid": true, "errors": []}`) и независимый набор регрессионных тестов [test_nvg_cycle9_frontiers.py](file:///Users/oleg/Documents/NVG-Research/verification/test_nvg_cycle9_frontiers.py) (**`6 passed`**) при строгом сохранении **`evidence_weight = 0.0`**, **`observed_likelihood = None`**, **`k_fin_nuc = 0`** (в ядерно-астрофизическом секторе) и нулевой переподгонки замороженного победителя `NVG-Bridge8` между секторами.
 
+### Опубликованные научные статьи на Zenodo (`Papers 10–11`)
+- **Paper 10 (`Frontiers 15 + 16 + 19` — дочерние вселенные Израэля, предел $D\to\infty$, эргосфера Керра–Хейворда, снятие `2.62σ DESI DR2` на $\Sigma m_\nu$ и точный ОТО-рост $S_8$):** [PDF](file:///Users/oleg/Documents/NVG-Research/preprints/NVG_Baby_Universes_Ergoregion_DESI_Cuscuton_Paper10.pdf) · [TeX](file:///Users/oleg/Documents/NVG-Research/preprints/NVG_Baby_Universes_Ergoregion_DESI_Cuscuton_Paper10.tex) · **Zenodo DOI:** [`10.5281/zenodo.24677246`](https://doi.org/10.5281/zenodo.24677246)
+- **Paper 11 (`Frontiers 17 + 18 + 20` — горячие ПНЗ `SN 1987A`, порог коллапса и $f_{\rm peak}$ слияний ДНЗ для `ET/CE`, сечения синтеза элемента $Z=120$):** [PDF](file:///Users/oleg/Documents/NVG-Research/preprints/NVG_PNS_Supernovae_BNS_PostMerger_Z120_Synthesis_Paper11.pdf) · [TeX](file:///Users/oleg/Documents/NVG-Research/preprints/NVG_PNS_Supernovae_BNS_PostMerger_Z120_Synthesis_Paper11.tex) · **Zenodo DOI:** [`10.5281/zenodo.24677256`](https://doi.org/10.5281/zenodo.24677256)
+
 ---
 
 ## Сводка по 6 направлениям (`Frontiers 15–20`)
@@ -48,11 +52,9 @@
 
 ---
 
-## Предложения по группировке в будущие статьи (`Papers 10–11` на Zenodo)
+## Группировка в опубликованные статьи (`Papers 10–11` на Zenodo)
 
-> **Примечание:** публикации на Zenodo пока **не выполнялись** — ниже проект структуры, готовый к запуску после Вашего подтверждения.
-
-1. **Paper 10 (Сильная гравитация, циклы вселенной и космология без духов — объединяет `Frontiers 15 + 16 + 19`):**
-   - *«Baby-Universe Israel Junctions, Large-D Membrane Collapse, Kerr–Hayward Ergoregion Stability, and Ghost-Free Cuscuton Resolution of `DESI DR2` $\Sigma m_\nu$ & $S_8$ Tensions in NVG»* — объединяет всю гравитационно-космологическую ветвь Цикла 9.
-2. **Paper 11 (Экстремальная адронная и ядерная материя от сверхновых до синтеза `Z=120` — объединяет `Frontiers 17 + 18 + 20`):**
-   - *«Hot Protoneutron Stars (`SN 1987A`), Binary Neutron-Star Post-Merger `f_peak` for `ET/CE`, and Sub-Picobarn Fusion-Evaporation Cross Sections for Element $Z=120$ on Frozen `NVG-Bridge8`»* — единый нуль-рефитовый ядерно-астрофизический прогноз от коллапса ядра и слияния ДНЗ до мишеней синтеза $Z=120$.
+1. **Paper 10 (Сильная гравитация, циклы вселенной и космология без духов — `Frontiers 15 + 16 + 19`):** [PDF](file:///Users/oleg/Documents/NVG-Research/preprints/NVG_Baby_Universes_Ergoregion_DESI_Cuscuton_Paper10.pdf) · DOI [`10.5281/zenodo.24677246`](https://doi.org/10.5281/zenodo.24677246)
+   - *«Baby-Universe Israel Junctions, Large-D Membrane Collapse, Kerr–Hayward Ergoregion Stability, and Ghost-Free Cuscuton Resolution of `DESI DR2` $\Sigma m_\nu$ and $S_8$ Tensions in NVG/VMF»* — объединяет всю гравитационно-космологическую ветвь Цикла 9.
+2. **Paper 11 (Экстремальная адронная и ядерная материя от сверхновых до синтеза `Z=120` — `Frontiers 17 + 18 + 20`):** [PDF](file:///Users/oleg/Documents/NVG-Research/preprints/NVG_PNS_Supernovae_BNS_PostMerger_Z120_Synthesis_Paper11.pdf) · DOI [`10.5281/zenodo.24677256`](https://doi.org/10.5281/zenodo.24677256)
+   - *«Hot Protoneutron Stars (`SN 1987A`), Binary Neutron-Star Post-Merger $f_{\rm peak}$ for Einstein Telescope and Cosmic Explorer, and Sub-Picobarn Fusion-Evaporation Cross Sections for Element $Z=120$ on Frozen `NVG-Bridge8`»* — единый нуль-рефитовый ядерно-астрофизический прогноз от коллапса ядра и слияния ДНЗ до мишеней синтеза $Z=120$.

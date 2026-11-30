@@ -1,0 +1,151 @@
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\begin{document}
+
+\title{Hot Protoneutron Stars (\texttt{SN~1987A}), Binary Neutron-Star Post-Merger $f_{\rm peak}$\\
+for Einstein Telescope and Cosmic Explorer, and Sub-Picobarn Fusion-Evaporation\\
+Cross Sections for Element $Z=120$ on Frozen \texttt{NVG-Bridge8}}
+
+\author{Oleg Kirichenko}
+\email{urevich55@gmail.com}
+\affiliation{Independent Researcher; Verification Archive: \texttt{github.com/infosave2007/vmf}}
+
+\date{November 30, 2026}
+
+\begin{abstract}
+Evaluating the exact frozen two-condensate \texttt{NVG-Bridge8} Lagrangian with strictly zero parameter refitting (\texttt{evidence\_weight = 0.0}, $k_{\rm fin,nuc} = 0$), I deliver unified astrophysical and terrestrial laboratory forecasts across three extreme nuclear regimes (\texttt{Frontiers~17}, \texttt{18}, and \texttt{20}): (i)~Integrating finite-temperature isentropic lepton-rich protoneutron star (PNS) equations of state ($Y_L = 0.40$, $s/k_B = 1, 2, 4$) with trapped Fermi--Dirac electron neutrinos reproduces the cold \texttt{Bridge-8} limit ($M_{G,\max} = 2.0955\,M_\odot$, $R_{1.4} = 12.94\,\mathrm{km}$), remains strictly monotone and subluminal ($c_s^2 \in [0.019, 0.437]$), raises the thermal support mass to $M_{G,\max}(s{=}4) = 2.3022\,M_\odot$ ($R_{1.4} = 17.87\,\mathrm{km}$), and predicts a gravitational binding-energy release $\Delta E_{\rm bind} = 2.070\text{--}2.943\times 10^{53}\,\mathrm{erg}$ ($M_G = 1.40\text{--}1.60\,M_\odot$), directly matching the observed \texttt{SN~1987A} budget ($2\text{--}4\times 10^{53}\,\mathrm{erg}$). Purely nucleonic PNS baryonic capacity obeys $M_{B,\max}^{\rm hot} = 2.291\,M_\odot < M_{B,\max}^{\rm cold} = 2.435\,M_\odot$ (the Prakash prompt-collapse hierarchy), and core temperatures reach $T_{\max} = 132.6\,\mathrm{MeV} < T_{\rm CEP} = 145\,\mathrm{MeV}$ (\texttt{Frontier~13}), yielding an honest null prediction for a secondary QCD-bounce neutrino burst in Hyper-Kamiokande or JUNO. (ii)~In binary neutron-star (BNS) mergers, zero-refit \texttt{NVG-Bridge8} satisfies \texttt{GW170817} tidal bounds ($\tilde{\Lambda} = 657.0$ for $q=1.0$, $693.3$ for $q=0.75 \leq 720$), predicts a prompt-collapse threshold $M_{\rm thres} = 3.190\,M_\odot$ ($3.100\,M_\odot$ with \texttt{Frontier~9} hyperons; $3.319\,M_\odot$ at $T=40\,\mathrm{MeV}$)—cleanly explaining hypermassive remnant survival in \texttt{GW170817} ($2.74\,M_\odot$, kilonova ejecta $0.031\text{--}0.076\,M_\odot$ matching \texttt{AT2017gfo}) and prompt BH collapse in \texttt{GW190425} ($3.40\,M_\odot$)—and places the post-merger bar-mode frequency at $f_{\rm peak} = 2.478\,\mathrm{kHz}$, yielding $\mathrm{SNR}=0.49$ in \texttt{aLIGO~O4} at $40\,\mathrm{Mpc}$ vs.\ $\mathrm{SNR} = 5.56$ ($27.8\,\mathrm{Mpc}$ horizon) in \texttt{ET-D} and $\mathrm{SNR} = 6.45$ ($32.2\,\mathrm{Mpc}$) in Cosmic Explorer. (iii)~Applying a three-factor dinuclear fusion-evaporation cascade to \texttt{Frontier~10}'s deformed $Z=120$ fission barriers (calibrating only the single global quasi-fission scale $P_{\rm CN,ref} = 4.63\times 10^{-4}$ to $^{48}\mathrm{Ca}+{}^{249}\mathrm{Cf}\to{}^{294}\mathrm{Og}+3n$ at $500\,\mathrm{fb}$ and reproducing $^{293}\mathrm{Lv}$ at $3.84\,\mathrm{pb}$, with $4.15$-decade collapse when shell stabilization is switched off), the ranked $Z=120$ ($4n$, $E^*=42\,\mathrm{MeV}$) peak cross sections are $^{50}\mathrm{Ti}+{}^{249}\mathrm{Cf}$ at $138.5\,\mathrm{fb}$ ($E_{\rm lab}=258.7\,\mathrm{MeV}$, $3.1\,\mathrm{days/event}$ at $6\,\mathrm{p}\mu\mathrm{A}$), $^{50}\mathrm{Ti}+{}^{252}\mathrm{Cf}$ at $41.8\,\mathrm{fb}$ ($10.2\,\mathrm{d}$), $^{54}\mathrm{Cr}+{}^{248}\mathrm{Cm}$ at $1.51\,\mathrm{fb}$ ($283\,\mathrm{d}$), and $^{58}\mathrm{Fe}+{}^{244}\mathrm{Pu}$ at $0.057\,\mathrm{fb}$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+A central hallmark of \texttt{NVG/VMF}~\cite{Paper1Zenodo,Paper2Zenodo,Paper3Zenodo,Paper4Zenodo,Paper5Zenodo,Paper6Zenodo,Paper7Zenodo,Paper8Zenodo,Paper9Zenodo} is predictive rigidity: once the nuclear-saturation and vacuum parameters of \texttt{NVG-Bridge8} are fixed, zero parameter refitting ($k_{\rm fin,nuc} = 0$) is permitted across heavy-ion thermodynamics, core-collapse supernovae, compact binaries, and superheavy nuclei. Building directly on the Polyakov-QCD critical endpoint $(T_{\rm CEP}=145\,\mathrm{MeV}, \mu_{B,\mathrm{CEP}}=600\,\mathrm{MeV})$ from \texttt{Paper~8}~\cite{Paper8Zenodo} and the quadrupole-deformed superheavy fission barriers ($B_f = 4.83\text{--}8.37\,\mathrm{MeV}$) from \texttt{Paper~9}~\cite{Paper9Zenodo}, I compute three immediate experimental observables (\texttt{Frontiers~17}, \texttt{18}, and \texttt{20}) spanning core-collapse neutrino astronomy, third-generation gravitational-wave post-merger spectroscopy, and accelerator synthesis of element $Z=120$. All modules strictly maintain \texttt{evidence\_weight = 0.0} and \texttt{observed\_likelihood = None}.
+
+\section{Isentropic Protoneutron Stars, \texttt{SN~1987A}, and Second-Burst Null Check}\label{sec:f17}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper11_pns_bns_z120_synthesis/fig1_hot_pns_sequences_and_sn1987a.pdf}
+\caption{(a) Maximum gravitational ($M_{G,\max}$) vs.\ baryonic ($M_{B,\max}$) masses along cold ($s=0$) and lepton-rich isentropic PNS sequences ($Y_L=0.40$, $s/k_B=1,2,4$) on frozen \texttt{NVG-Bridge8}, illustrating thermal inflation of $M_G$ alongside the Prakash purely nucleonic deficit $M_{B,\max}^{\rm hot} < M_{B,\max}^{\rm cold}$. (b) Exact neutrino binding-energy release $\Delta E_{\rm bind}$ for $M_G = 1.40$ and $1.60\,M_\odot$ confronting \texttt{SN~1987A} ($2\text{--}4\times 10^{53}\,\mathrm{erg}$) and \texttt{Frontier~13}'s $T_{\rm CEP}=145\,\mathrm{MeV}$ second-burst threshold.}
+\label{fig:f17_pns}
+\end{figure*}
+
+During the first $\sim 0.5\text{--}2\,\mathrm{s}$ following core bounce, a newly formed protoneutron star traps electron neutrinos at nearly constant lepton fraction $Y_L = Y_p + Y_{\nu_e} \simeq 0.40$ and entropy per baryon $s/k_B \in [1, 4]$~\cite{Prakash1997}. Extending \texttt{Bridge~11}'s finite-$T$ two-condensate solver~\cite{Paper3Zenodo} with exact relativistic Dirac neutrino thermodynamics ($\mu_\nu^3 + \pi^2 T^2 \mu_\nu = 6\pi^2 Y_{\nu_e} n_B \hbar^3 c^3$), I solve simultaneous beta equilibrium ($\mu_n - \mu_p = \mu_e - \mu_\nu$) and constant total entropy $s_{\rm tot}/n_B = s_{\rm target}$ joined smoothly onto the DH~SLy4 crust. Integrating both gravitational mass $M_G$ and relativistic baryonic mass $M_B$ yields Table~\ref{tab:pns} and Fig.~\ref{fig:f17_pns}:
+\begin{enumerate}
+\item Every branch stays strictly monotone and causal ($c_s^2 \in [0.0186, 0.4370]$), with cold $s=0$ reproducing $M_{G,\max} = 2.0955\,M_\odot$ and $R_{1.4} = 12.944\,\mathrm{km}$. High entropy ($s=4$) thermally inflates $R_{1.4}$ to $17.87\,\mathrm{km}$ and lifts $M_{G,\max}$ by $+0.207\,M_\odot$ to $2.3022\,M_\odot$.
+\item Evaluating $\Delta E_{\rm bind} = (M_B - M_G^{\rm cold}) c^2$ at fixed baryonic mass gives \textbf{$2.070\times 10^{53}\,\mathrm{erg}$} ($1.40\,M_\odot$) and \textbf{$2.943\times 10^{53}\,\mathrm{erg}$} ($1.60\,M_\odot$), bracketing the \texttt{SN~1987A} observed neutrino output ($2\text{--}4\times 10^{53}\,\mathrm{erg}$)~\cite{Hirata1987} without parameter tuning.
+\item \textbf{Prakash hierarchy \& honest second-burst verdict:} Because thermal pressure inflates the purely nucleonic star while trapped leptons soften nuclear symmetry energy, baryonic support obeys $M_{B,\max}^{\rm hot} = 2.291\,M_\odot < M_{B,\max}^{\rm cold} = 2.435\,M_\odot$~\cite{Prakash1997}—implying prompt collapse unless hyperons (\texttt{Frontier~9}) soften the cold endpoint. Moreover, peak core temperatures reach $132.6\,\mathrm{MeV}$ ($102.3\,\mathrm{MeV}$ at $M_{\max}$, $s=4$), remaining strictly below \texttt{Frontier~13}'s critical endpoint $T_{\rm CEP} = 145\,\mathrm{MeV}$~\cite{Paper8Zenodo}: purely nucleonic \texttt{NVG-Bridge8} predicts \emph{no} secondary QCD-bounce neutrino burst in Hyper-Kamiokande or JUNO.
+\end{enumerate}
+
+\begin{table}[t]
+\caption{Zero-refit cold vs.\ isentropic ($Y_L=0.40$) PNS TOV maxima and causality bounds (\texttt{Frontier~17}, \texttt{evidence\_weight = 0.0}).}
+\label{tab:pns}
+\begin{ruledtabular}
+{\scriptsize
+\begin{tabular}{lccccc}
+Seq. & $M_{G,\max}\,[M_\odot]$ & $M_{B,\max}\,[M_\odot]$ & $R_{1.4}\,[\mathrm{km}]$ & $T_c\,[\mathrm{MeV}]$ & $c_{s,\max}^2$ \\
+\hline
+Cold ($s{=}0$) & $2.0955$ & $2.4352$ & $12.94$ & $0.0$ & $0.437$ \\
+PNS $s{=}1$ & $2.0556$ & $2.2907$ & $12.98$ & $29.8$ & $0.434$ \\
+PNS $s{=}2$ & $2.0958$ & $2.2820$ & $14.04$ & $59.1$ & $0.429$ \\
+PNS $s{=}4$ & $2.3022$ & $2.2685$ & $17.87$ & $102.3$ & $0.414$ \\
+\end{tabular}}
+\end{ruledtabular}
+\end{table}
+
+\section{Binary Neutron-Star Post-Merger Remnants and \texttt{ET / CE} Forecasts}\label{sec:f18}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper11_pns_bns_z120_synthesis/fig2_bns_prompt_collapse_and_ejecta.pdf}
+\caption{(a) Quasi-universal prompt-collapse threshold $M_{\rm thres}$ across cold \texttt{Bridge-8} ($3.190\,M_\odot$), \texttt{Frontier~9} hyperons ($3.100\,M_\odot$), and \texttt{Bridge~11} hot $40\,\mathrm{MeV}$ matter ($3.319\,M_\odot$), separating \texttt{GW170817} survival from \texttt{GW190425} prompt collapse. (b) Kilonova dynamical + $30\%$ disk-wind ejecta for $q=1.0$ ($0.031\,M_\odot$) and $q=0.75$ ($0.076\,M_\odot$) vs.\ \texttt{AT2017gfo} ($0.03\text{--}0.06\,M_\odot$).}
+\label{fig:f18_collapse}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper11_pns_bns_z120_synthesis/fig3_postmerger_fpeak_and_et_ce_horizon.pdf}
+\caption{(a) Post-merger bar-mode frequency $f_{\rm peak} = 2.478\,\mathrm{kHz}$ on \texttt{NVG-Bridge8} compared against soft/stiff negative controls ($R_{1.6} = 10.5, 14.5\,\mathrm{km}$) and \texttt{Frontier~3}'s exact cold GR $f$-mode $\nu_f^{\rm GR}(1.4) = 1.676\,\mathrm{kHz}$. (b) Sky-averaged post-merger SNR at $40\,\mathrm{Mpc}$ and $\mathrm{SNR}=8$ horizon across \texttt{aLIGO~O4}, \texttt{A\#}, \texttt{ET-D}, and Cosmic Explorer.}
+\label{fig:f18_fpeak}
+\end{figure*}
+
+On cold \texttt{NVG-Bridge8}, the \texttt{GW170817} binary tidal deformability is $\tilde{\Lambda} = 657.0$ ($1.37+1.37\,M_\odot$) and $693.3$ ($1.57+1.17\,M_\odot$), remaining compatible with the LIGO--Virgo $90\%$ limit ($\tilde{\Lambda} \leq 720$)~\cite{GW170817}. Combining Bauswein--Baumgarte--Janka (2013) $C_{1.6}^*$ and Bauswein et al.\ (2017) $C_{\max}^*$ universal prompt-collapse relations~\cite{Bauswein2013,Bauswein2017} predicts $M_{\rm thres} = 3.190\,M_\odot$ (cold nucleonic; $3.100\,M_\odot$ on \texttt{Frontier~9}'s $5.8\%$ $\Lambda$-hyperon branch; $3.319\,M_\odot$ at $T=40\,\mathrm{MeV}$; Fig.~\ref{fig:f18_collapse}(a)). This cleanly classifies both observed LVK BNS mergers:
+\begin{itemize}
+\item \textbf{\texttt{GW170817} ($M_{\rm tot} = 2.74\,M_\odot$):} Sits $0.45\,M_\odot$ below $M_{\rm thres}$, forming a differentially rotating hypermassive remnant (HMNS). Using Kr\"uger--Foucart / Dietrich--Ujevic numerical-relativity fits~\cite{Kruger2020} yields $M_{\rm disk} = 0.087\,M_\odot$ and dynamical plus $30\%$ disk-wind ejecta $M_{\rm ej,tot} = 0.0308\,M_\odot$ ($q=1.0$) to $0.0764\,M_\odot$ ($q=0.75$), bracketing the \texttt{AT2017gfo} kilonova ($0.03\text{--}0.06\,M_\odot$)~\cite{AT2017gfo}.
+\item \textbf{\texttt{GW190425} ($M_{\rm tot} = 3.40\,M_\odot$):} Lies above $M_{\rm thres}$ on every branch, predicting prompt collapse to a black hole without bright ejecta~\cite{GW190425}.
+\end{itemize}
+For \texttt{GW170817}, the Bauswein post-merger relation~\cite{Bauswein2012} predicts a quadrupole peak at \textbf{$f_{\rm peak} = 2.478\,\mathrm{kHz}$} ($2.513\,\mathrm{kHz}$ for $1.4+1.4\,M_\odot$; ratio $f_{\rm peak}/\nu_f^{\rm GR}(1.4) = 1.479$ relative to \texttt{Frontier~3}'s full-GR fundamental mode~\cite{Paper5Zenodo}). Evaluating sky-averaged Flanagan--Hughes post-merger SNR ($E_{\rm GW}=0.02\,M_\odot c^2$, Fig.~\ref{fig:f18_fpeak}(b)) explains the O2/O4 non-detection ($\mathrm{SNR}_{\rm O4}(40\,\mathrm{Mpc}) = 0.49$, reach $2.45\,\mathrm{Mpc}$) while putting third-generation observatories squarely in range: $\mathrm{SNR}_{\rm A\#} = 1.28$ ($6.38\,\mathrm{Mpc}$), \textbf{$\mathrm{SNR}_{\rm ET\text{-}D} = 5.56$ ($27.8\,\mathrm{Mpc}$)}, and \textbf{$\mathrm{SNR}_{\rm CE\text{-}40km} = 6.45$ ($32.2\,\mathrm{Mpc}$)}~\cite{ET2020}.
+
+\section{Fusion-Evaporation Cross Sections for Element $Z=120$}\label{sec:f20}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper11_pns_bns_z120_synthesis/fig4_z120_excitation_functions_and_beamtime.pdf}
+\caption{(a) Predicted $4n$ evaporation-residue excitation functions $\sigma_{\rm ER}(E^*)$ in femtobarns across four $Z=120$ projectile--target combinations using \texttt{Frontier~10}'s deformed fission barriers, alongside the $^{294}\mathrm{Og}+3n$ ($500\,\mathrm{fb}$) calibration and zero-shell LDM negative control ($4.15$-decade collapse). (b) Expected synthesis beam times per event at $1\,\mathrm{p}\mu\mathrm{A}$ and $6\,\mathrm{p}\mu\mathrm{A}$ SHE Factory intensity.}
+\label{fig:f20_z120}
+\end{figure*}
+
+In \texttt{Paper~9} (\texttt{Frontier~10})~\cite{Paper9Zenodo}, quadrupole-deformed Nilsson--Strutinsky calculations on frozen \texttt{NVG-Bridge8} established large fission barriers across $Z=120$ ($B_f = 4.83\text{--}8.37\,\mathrm{MeV}$). To predict actual accelerator production yields, I implement the standard three-factor dinuclear synthesis model:
+\begin{equation}
+\sigma_{\rm ER}^{xn}(E_{\rm c.m.}) = \sum_{J=0}^{35} \sigma_{\rm cap}(E_{\rm c.m.},J)\, P_{\rm CN}(E^*,J)\, W_{\rm sur}^{xn}(E^*,J),
+\label{eq:sigma_er}
+\end{equation}
+combining exact Bass (1977) proximity capture~\cite{Bass1977} averaged over deformed-target orientation ($\sigma_B = 5.4\,\mathrm{MeV}$), Zagrebaev--Greiner entrance-channel quasi-fission suppression $P_{\rm CN} \propto \exp[-c_{\rm qf}(Z_{\rm eff} - Z_0)]$ ($Z_{\rm eff} \equiv Z_1 Z_2/(A_1^{1/3}+A_2^{1/3})$, $c_{\rm qf}=0.24$)~\cite{Zagrebaev2008}, and recursive $2n/3n/4n$ Jackson evaporation with \texttt{Frontier~10} fission barriers damped at $E_d = 18.5\,\mathrm{MeV}$.
+
+\begin{table*}[t]
+\caption{Zero-refit $Z=120$ fusion-evaporation predictions ($4n$, $E^*=42\,\mathrm{MeV}$) vs.\ $^{48}\mathrm{Ca}$ controls (\texttt{Frontier~20}, $k_{\rm fin,nuc}=0$, \texttt{evidence\_weight = 0.0}).}
+\label{tab:z120}
+\begin{ruledtabular}
+\begin{tabular}{lccccc}
+Reaction & $B_{\rm Bass}\,[\mathrm{MeV}]$ & $Z_{\rm eff}$ & $\sigma_{\rm peak}\,[\mathrm{fb}]$ & $E_{\rm lab}\,[\mathrm{MeV}]$ & Days @ $6\,\mathrm{p}\mu\mathrm{A}$ \\
+\hline
+$^{48}\mathrm{Ca}+{}^{249}\mathrm{Cf}$ ($3n$ cal) & $194.5$ & $197.5$ & $500.0$ & $230.4$ & $0.85$ \\
+$^{48}\mathrm{Ca}+{}^{248}\mathrm{Cm}$ ($4n$) & $190.4$ & $193.6$ & $3842.3$ & $227.9$ & $0.11$ \\
+\hline
+$^{50}\mathrm{Ti}+{}^{249}\mathrm{Cf}\to{}^{299}120^*$ & $214.1$ & $216.1$ & \textbf{$138.55$} & $258.7$ & \textbf{$3.08$} \\
+$^{50}\mathrm{Ti}+{}^{252}\mathrm{Cf}\to{}^{302}120^*$ & $213.6$ & $215.6$ & $41.78$ & $252.4$ & $10.22$ \\
+$^{54}\mathrm{Cr}+{}^{248}\mathrm{Cm}\to{}^{302}120^*$ & $227.7$ & $229.0$ & $1.51$ & $273.6$ & $282.8$ \\
+$^{58}\mathrm{Fe}+{}^{244}\mathrm{Pu}\to{}^{302}120^*$ & $241.0$ & $241.5$ & $0.057$ & $294.0$ & $7485$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+Calibrating the single global normalization $P_{\rm CN,ref} = 4.626\times 10^{-4}$ solely to the measured $^{48}\mathrm{Ca}+{}^{249}\mathrm{Cf}\to{}^{294}\mathrm{Og}+3n$ cross section ($0.50\,\mathrm{pb} = 500\,\mathrm{fb}$)~\cite{Oganessian2006} predicts $^{293}\mathrm{Lv}$ ($4n$) at $3.84\,\mathrm{pb}$ (matching Dubna measurements) while switching off shell stabilization collapses $^{294}\mathrm{Og}$ by $2.17$ decades and $^{302}120^*$ by $4.15$ decades ($14{,}050\times$). Across all four $Z=120$ reactions (Table~\ref{tab:z120}, Fig.~\ref{fig:f20_z120}), entrance-channel quasi-fission suppression makes $^{50}\mathrm{Ti}$ nearly $92\times$ more favorable than $^{54}\mathrm{Cr}$ despite $^{302}120$'s higher fission barrier: $^{50}\mathrm{Ti}+{}^{249}\mathrm{Cf}$ peaks at \textbf{$138.5\,\mathrm{fb}$} ($E_{\rm lab} = 258.7\,\mathrm{MeV}$), yielding one event every \textbf{$3.08\,\mathrm{days}$} at $6\,\mathrm{p}\mu\mathrm{A}$ on a $0.3\,\mathrm{mg/cm^2}$ target.
+
+\section{Scientific Boundaries and Conclusions}\label{sec:concl}
+
+All forecasts enforce \texttt{evidence\_weight = 0.0} and \texttt{observed\_likelihood = None}; BNS post-merger observables rely on NR quasi-universal relations ($\pm 0.1\,M_\odot$, $\pm 150\,\mathrm{Hz}$ scatter) rather than $3+1$D GR-MHD simulations, and extrapolation of $P_{\rm CN}$ from $^{48}\mathrm{Ca}$ to $^{50}\mathrm{Ti}$/$^{54}\mathrm{Cr}$ carries an $\mathcal{O}(2\text{--}4\times)$ model systematic uncertainty. Reproducibility scripts and verified artifacts are archived under \texttt{verification/} (\nolinkurl{nvg_frontier17_pns_supernova_neutrino_burst.py}, \nolinkurl{nvg_frontier18_bns_postmerger_gw170817.py}, \nolinkurl{nvg_frontier20_z120_synthesis_cross_sections.py}, \nolinkurl{nvg_paper11_pns_bns_z120_synthesis_figures.py}, and \nolinkurl{test_nvg_cycle9_frontiers.py}, \texttt{6 passed}).
+
+\begin{thebibliography}{99}
+\bibitem{Paper1Zenodo} O.~Kirichenko, Zenodo preprint, \href{https://doi.org/10.5281/zenodo.24569907}{doi:10.5281/zenodo.24569907} (2026).
+\bibitem{Paper2Zenodo} O.~Kirichenko, Zenodo preprint, \href{https://doi.org/10.5281/zenodo.24628701}{doi:10.5281/zenodo.24628701} (2026).
+\bibitem{Paper3Zenodo} O.~Kirichenko, Zenodo preprint, \href{https://doi.org/10.5281/zenodo.24630004}{doi:10.5281/zenodo.24630004} (2026).
+\bibitem{Paper4Zenodo} O.~Kirichenko, Zenodo preprint, \href{https://doi.org/10.5281/zenodo.24633046}{doi:10.5281/zenodo.24633046} (2026).
+\bibitem{Paper5Zenodo} O.~Kirichenko, Zenodo preprint, \href{https://doi.org/10.5281/zenodo.24633051}{doi:10.5281/zenodo.24633051} (2026).
+\bibitem{Paper6Zenodo} O.~Kirichenko, Zenodo preprint, \href{https://doi.org/10.5281/zenodo.24633053}{doi:10.5281/zenodo.24633053} (2026).
+\bibitem{Paper7Zenodo} O.~Kirichenko, Zenodo preprint, \href{https://doi.org/10.5281/zenodo.24635513}{doi:10.5281/zenodo.24635513} (2026).
+\bibitem{Paper8Zenodo} O.~Kirichenko, Zenodo preprint, \href{https://doi.org/10.5281/zenodo.24635516}{doi:10.5281/zenodo.24635516} (2026).
+\bibitem{Paper9Zenodo} O.~Kirichenko, Zenodo preprint, \href{https://doi.org/10.5281/zenodo.24635518}{doi:10.5281/zenodo.24635518} (2026).
+\bibitem{Prakash1997} M.~Prakash \textit{et al.}, Phys. Rep. \textbf{280}, 1 (1997).
+\bibitem{Hirata1987} K.~Hirata \textit{et al.}, Phys. Rev. Lett. \textbf{58}, 1490 (1987).
+\bibitem{GW170817} B.~P.~Abbott \textit{et al.}, Phys. Rev. Lett. \textbf{121}, 161101 (2018).
+\bibitem{AT2017gfo} M.~M.~Kasliwal \textit{et al.}, Science \textbf{358}, 1559 (2017).
+\bibitem{GW190425} B.~P.~Abbott \textit{et al.}, Astrophys. J. Lett. \textbf{892}, L3 (2020).
+\bibitem{Bauswein2012} A.~Bauswein and H.-T.~Janka, Phys. Rev. Lett. \textbf{108}, 011101 (2012).
+\bibitem{Bauswein2013} A.~Bauswein, T.~W.~Baumgarte, and H.-T.~Janka, Phys. Rev. Lett. \textbf{111}, 131101 (2013).
+\bibitem{Bauswein2017} A.~Bauswein \textit{et al.}, Astrophys. J. Lett. \textbf{850}, L34 (2017).
+\bibitem{Kruger2020} C.~J.~Kr\"uger and F.~Foucart, Phys. Rev. D \textbf{101}, 103002 (2020).
+\bibitem{ET2020} M.~Maggiore \textit{et al.}, JCAP \textbf{03}, 050 (2020).
+\bibitem{Bass1977} R.~Bass, Phys. Rev. Lett. \textbf{39}, 265 (1977).
+\bibitem{Zagrebaev2008} V.~Zagrebaev and W.~Greiner, Phys. Rev. C \textbf{78}, 034610 (2008).
+\bibitem{Oganessian2006} Yu.~Ts.~Oganessian \textit{et al.}, Phys. Rev. C \textbf{74}, 044602 (2006).
+\end{thebibliography}
+
+\end{document}

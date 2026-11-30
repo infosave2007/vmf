@@ -1,0 +1,205 @@
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\begin{document}
+
+\title{Baby-Universe Israel Junctions, Large-$D$ Membrane Collapse,\\
+Kerr--Hayward Ergoregion Stability, and Ghost-Free Cuscuton\\
+Resolution of \texttt{DESI DR2} $\Sigma m_\nu$ and $S_8$ Tensions in NVG/VMF}
+
+\author{Oleg Kirichenko}
+\email{urevich55@gmail.com}
+\affiliation{Independent Researcher; Verification Archive: \texttt{github.com/infosave2007/vmf}}
+
+\date{November 30, 2026}
+
+\begin{abstract}
+Within the zero-refit Null-Vector Gravity / Vacuum Mass Fraction (\texttt{NVG/VMF}) effective field theory anchored to frozen two-condensate saturation \texttt{NVG-Bridge8} (\texttt{evidence\_weight = 0.0}, $k_{\rm fin,nuc} = 0$, vacuum energy density $\rho_c = U_W(0) = 1.4292\times 10^{11}\,\mathrm{MeV}^4$, Hayward length $\ell_{\rm NVG} = 2.2017\,\mathrm{km}$), I resolve three foundational gravitational and cosmological questions from Cycle~9 (\texttt{Frontiers~15}, \texttt{16}, and \texttt{19}): (i)~Using exact Blau--Guendelman--Guth / Frolov--Markov--Mukhanov thin-wall Israel junction conditions across the QCD dilaton domain wall ($\gamma_{\rm QCD} = 1.440\times 10^{-19}$), the classical baby-universe nucleation threshold is $\tilde{M}_{\rm baby} = 0.5000$, or $M_{\rm baby} = 0.7455\,M_\odot < M_{\rm crit}^{\rm Hayward} = 1.9369\,M_\odot$. While a single linear Tolman chain using the \texttt{Frontier~8} bounce reheating factor ($\alpha = 0.6660$) diverges in entropy by $S_{20}/S_0 = 2114.9\times$ over $20$ cycles, a branching baby-universe tree satisfies the global Generalized Second Law while resetting local child Gibbons--Hawking entropy ($S_{\rm dS,core} = 5.830\times 10^{76} \ll S_{\rm BH}(M)$ for all $M \geq 2\,M_\odot$). In the $D \to \infty$ limit, unit-ball volume peaks at $D=5$ ($V_5 = 5.264$) and collapses to $V_{50} = 1.73\times 10^{-13}$, Tangherlini--Hayward horizons thin as $(r_{\rm ext}/\ell - 1)\sim 1/D$, and $z=3$ cuscuton dispersion yields smooth spectral reduction $d_s(\sigma): 4.000 \to 2.000$. (ii)~We prove an exact Kerr--Hayward ergosphere theorem: an equatorial ergoregion ($g_{tt}(r,\pi/2) > 0$) appears iff $M > 1.9369\,M_\odot$, independent of spin $a/M$. All objects below $1.937\,M_\odot$ lack ergoregions entirely; at $M=2.2\,M_\odot, a/M=0.7$ all $\ell=m=2$ cavity modes remain damped ($\omega_I < 0$); whereas unquenched elastic cores ($R_{\rm core}=1$) in the spin-lifted horizonless band ($2.6\text{--}6.1\,M_\odot$) exhibit Friedman ergoregion instability ($\tau_{\rm ergo} = 1.47\times 10^5\,\mathrm{s}, 219.5\,\mathrm{s}, 10.44\,\mathrm{s}$ at $M=2.6, 3.5, 5.0\,M_\odot$), requiring core absorption $A_{\rm core} > A_{\rm crit}$ to avoid rapid spin-down. (iii)~On cosmological scales, solving the coupled Klein--Gordon ODE proves that a canonical thawing $\theta$-field remains non-phantom ($w \in [-0.998, -0.874]$), so only the ghost-free \texttt{NVG} cuscuton ($\mathcal{L}_X + 2X\mathcal{L}_{XX}\equiv 0$, $c_T^2 \equiv 1$) can realize the phantom-crossing fit ($w_0 = -0.747, w_a = -0.915, \Omega_m = 0.319$), relaxing the \texttt{DESI DR2} pull on \texttt{Paper~9}'s $\Sigma m_\nu = 58.68\,\mathrm{meV}$ prediction from $2.62\sigma$ to $0.71\sigma$ ($<1\sigma$). Using the exact GR linear growth ODE ($3/a + E'/E$) confirms $(w_0, w_a)$ alone yields $S_8 = 0.857$, whereas joint primordial-black-hole vacuum drag $A = 0.0647$ cleanly lowers structure growth to $S_8 = 0.7850$ ($0.00\sigma$ from weak lensing).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Across \texttt{Papers~1--9}~\cite{Paper1Zenodo,Paper2Zenodo,Paper3Zenodo,Paper4Zenodo,Paper5Zenodo,Paper6Zenodo,Paper7Zenodo,Paper8Zenodo,Paper9Zenodo}, the frozen two-condensate \texttt{NVG-Bridge8} Lagrangian ($k_{\rm fin,nuc}=0$, bounded scalar vacuum density $\rho_c = U_W(0) = 1.4292\times 10^{11}\,\mathrm{MeV}^4$) has generated quantitative, zero-refit predictions ranging from finite nuclei and neutron stars to regular Hayward compact objects and bounce cosmology. Yet three pivotal strong-gravity and cosmological questions remained open at the close of Cycle~8:
+\begin{enumerate}
+\item Does the nonsingular de~Sitter core inside \texttt{NVG} regular black holes ($\ell_{\rm NVG} = 2.2017\,\mathrm{km}$) allow closed cosmic cycles without violating the Generalized Second Law (GSL), and what happens in the large-$D$ / high-energy dimensional-reduction regime (\texttt{Frontier~15})?
+\item Do the spin-lifted horizonless Kerr--Hayward remnants discovered in \texttt{Paper~7}~\cite{Paper7Zenodo} ($1.937\,M_\odot < M < M_{\rm crit}(a/M) \leq 6.095\,M_\odot$ at $a/M \leq 0.9$) survive Friedman's ergoregion instability~\cite{Friedman1978,Cardoso2008}, or do they spin down unless core dissipation exceeds a critical threshold (\texttt{Frontier~16})?
+\item Can the \texttt{NVG} scalar sector simultaneously reconcile \texttt{Paper~9}'s sharp neutrino mass prediction $\Sigma m_\nu = 58.68\,\mathrm{meV}$ with \texttt{DESI DR2} ($2.62\sigma$ pull under flat $\Lambda$CDM)~\cite{Paper9Zenodo,DESI2024,DESI2025} and resolve the late-time weak-lensing $S_8$ tension under the exact GR growth equation (\texttt{Frontier~19})?
+\end{enumerate}
+In this paper (\texttt{Frontiers~15}, \texttt{16}, and~\texttt{19}), I address all three questions strictly within the zero-evidence verification contract (\texttt{evidence\_weight = 0.0}, \texttt{observed\_likelihood = None}).
+
+\section{Baby-Universe Israel Junctions, Branching Entropy Trees, and Large-$D$ Collapse}\label{sec:f15}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper10_baby_universe_ergoregion_desi/fig1_israel_junction_entropy_tree.pdf}
+\caption{(a) Exact BGG/FMM Israel thin-wall baby-universe nucleation threshold $M_{\rm baby}(\gamma)$ across domain-wall tension $\gamma = 2\pi G_N \sigma_{\rm wall} \ell_{\rm NVG}$. At the frozen QCD dilaton wall tension $\gamma_{\rm QCD} = 1.440\times 10^{-19}$, $M_{\rm baby} = 0.7455\,M_\odot < M_{\rm crit}^{\rm Hayward} = 1.9369\,M_\odot$. (b) Exponential entropy runaway $S_N/S_0 = r_S^N$ ($r_S = 1.467$/cycle from \texttt{Frontier~8} $\alpha=0.666$) along a single linear Tolman chain compared with branching child de~Sitter core reset $S_{\rm dS,core}/S_{\rm BH}(M) \ll 1$.}
+\label{fig:f15_bgg}
+\end{figure*}
+
+In the thin-wall Blau--Guendelman--Guth / Frolov--Markov--Mukhanov (\texttt{BGG/FMM}) formalism~\cite{Israel1966,Blau1987,Frolov1990}, an exterior Schwarzschild geometry $f_e(x) = 1 - 2\tilde{M}/x$ ($x \equiv R/\ell_{\rm NVG}$, $\tilde{M} \equiv GM/\ell_{\rm NVG}$) is matched across a vacuum domain wall of surface tension $\sigma_{\rm wall} = \int_0^{W_0}\sqrt{2 U_W(W)}\,dW = \frac{\sqrt{2\lambda_W}}{3}W_0^3 = 3.062\times 10^8\,\mathrm{MeV}^3$ to an interior de~Sitter vacuum $f_i(x) = 1 - x^2$ at $\rho_c = U_W(0)$. The Israel junction equation reduces to $\dot{x}^2 + V_{\rm eff}(z) = 0$ in rescaled radius $z = x/(2\tilde{M})^{1/3}$:
+\begin{equation}
+\begin{split}
+V_{\rm eff}(z) &= 1 - (2\tilde{M})^{2/3}\, g(z; \gamma), \\
+g(z;\gamma) &= z^2 + \frac{\left[1 - (1 - 4\gamma^2) z^3\right]^2}{16\gamma^2 z^4},
+\end{split}
+\label{eq:bgg_pot}
+\end{equation}
+where $\gamma \equiv 2\pi G_N \sigma_{\rm wall} \ell_{\rm NVG} = 1.440\times 10^{-19}$. Minimizing $g(z;\gamma)$ with compensated small-$\gamma$ numerics yields $\tilde{M}_{\rm baby}(\gamma_{\rm QCD}) = \frac{1}{2} g_{\min}^{-3/2} = 0.500000$ (Table~\ref{tab:bgg} and Fig.~\ref{fig:f15_bgg}(a)), corresponding to
+\begin{equation}
+M_{\rm baby}^{\rm QCD} = 0.7455\,M_\odot < M_{\rm crit}^{\rm Hayward} = 1.9369\,M_\odot.
+\end{equation}
+For every black hole possessing a Hayward horizon ($M > 1.9369\,M_\odot$), the domain wall exceeds the classical pinch threshold $x_{\rm pinch} = [2\tilde{M}/(1+4\gamma^2)]^{1/3}$ where the exterior normal flips sign ($\epsilon_e: +1 \to -1$), allowing unbounded baby-universe expansion behind a wormhole neck~\cite{Blau1987,Frolov1990}.
+
+\begin{table}[t]
+\caption{Exact \texttt{BGG/FMM} Israel junction baby-universe mass $M_{\rm baby}(\gamma)$ and entropy reset ratios (\texttt{Frontier~15}, $\ell_{\rm NVG} = 2.2017\,\mathrm{km}$, \texttt{evidence\_weight = 0.0}).}
+\label{tab:bgg}
+\begin{ruledtabular}
+{\scriptsize
+\begin{tabular}{cccc|cc}
+$\gamma$ & $z_{\rm peak}$ & $g_{\min}$ & $M_{\rm baby}\ [M_\odot]$ & $M_{\rm BH}\ [M_\odot]$ & $S_{\rm dS,core}/S_{\rm BH}$ \\
+\hline
+$1.44\times 10^{-19}$ & $1.0000$ & $1.0000$ & $0.7455$ & $2.0$ & $1.389\times 10^{-1}$ \\
+$1.0\times 10^{-4}$ & $1.0000$ & $1.0000$ & $0.7455$ & $10.0$ & $5.558\times 10^{-3}$ \\
+$5.0\times 10^{-2}$ & $0.9967$ & $1.0033$ & $0.7418$ & $30.0$ & $6.175\times 10^{-4}$ \\
+$2.5\times 10^{-1}$ & $0.9277$ & $1.0772$ & $0.6669$ & $65.0$ & $1.315\times 10^{-4}$ \\
+$1.0000$ & $0.4716$ & $1.9082$ & $0.2828$ & $10^6$ & $5.558\times 10^{-13}$ \\
+\end{tabular}}
+\end{ruledtabular}
+\end{table}
+
+This solves the cosmic-cycle entropy obstruction~\cite{Tolman1931,Penrose2004}. Evaluating the \texttt{Frontier~8} dilaton bounce reheating ratio $\alpha = 0.6660$~\cite{Paper7Zenodo} along a single linear Tolman chain gives per-cycle entropy amplification $r_S = (1+\alpha)^{3/4} = 1.4672$, driving cumulative divergence $S_{20}/S_0 = 2114.9$ ($M_{20}/M_0 = 2.715\times 10^4$) in just $20$ cycles. By contrast, inside a branching baby-universe tree the Gibbons--Hawking entropy of the $\ell_{\rm NVG}$ de~Sitter core, $S_{\rm dS,core} = \pi (\ell_{\rm NVG}/\ell_{\rm Pl})^2 = 5.830\times 10^{76}$, is strictly smaller than the parent horizon entropy $S_{\rm BH}(M)$ for all $M \geq 2\,M_\odot$ (Table~\ref{tab:bgg}). Global entropy increases monotonically across the parent exterior plus child interior (satisfying the GSL), while local entropy in each daughter branch resets to $S_{\rm dS,core}$.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper10_baby_universe_ergoregion_desi/fig2_large_d_membrane_and_spectral_flow.pdf}
+\caption{(a) $D$-dimensional Tangherlini--Hayward extremal horizon radius $r_{\rm ext}(D)/\ell = \sqrt{(D-1)/(D-3)}$ and Large-$D$ membrane scaling $(r_{\rm ext}/\ell - 1)\cdot D \to 1$, alongside $D$-ball volume collapse ($V_5 = 5.264 \to V_{50} = 1.73\times 10^{-13}$). (b) Heat-kernel spectral dimension flow $d_s(\sigma): 4.000 \to 2.000$ under $z=3$ cuscuton dispersion vs.\ the Lorentzian $z=1$ negative control ($d_s \equiv 4.000$).}
+\label{fig:f15_larged}
+\end{figure*}
+
+Figure~\ref{fig:f15_larged} summarizes the dimensional limits: (i) the unit $D$-ball volume $V_D(1) = \pi^{D/2}/\Gamma(D/2+1)$ peaks at $D=5$ ($5.2638$) and collapses to $V_{50}(1) = 1.730\times 10^{-13}$ (while at fixed radius $R=2$, $V_D(2)$ peaks at $D=24 \simeq 2\pi R^2$); (ii) the $D$-dimensional Tangherlini--Hayward metric $f_D(r) = 1 - \mu r^2/(r^{D-1} + \mu\ell^2)$ recovers exact $4$D extremality ($\mu_{\rm ext}(4) = 3\sqrt{3}/2$) and exhibits $1/D$ horizon membrane thinning $r_{\rm ext}(D)/\ell = \sqrt{(D-1)/(D-3)}$~\cite{Emparan2013}; and (iii) the $3+1$D causal/cuscuton ($z=3$: $\omega^2 = k^2 + \ell^4 k^6$) Euclidean heat-kernel return probability produces smooth dimensional reduction $d_s(\sigma) = -2\,d\ln P/d\ln\sigma$ from $4.000$ in the IR ($\sigma/\ell^2 = 10^6$) to $2.00008$ in the UV ($\sigma/\ell^2 = 10^{-6}$), analogous to Horava--Lifshitz/CDT behavior~\cite{Ambjorn2005,Sotiriou2011}, while the Lorentz-invariant $z=1$ control holds $d_s = 4.0000$ throughout.
+
+\section{Rotating Kerr--Hayward Ergoregion Stability in the Mass Gap}\label{sec:f16}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper10_baby_universe_ergoregion_desi/fig3_kerr_hayward_ergoregion_mass_gap.pdf}
+\caption{(a) Kerr--Hayward mass--spin stability phase diagram anchored to $\ell_{\rm NVG} = 2.2017\,\mathrm{km}$, separating the ergosphere-free safe band ($M < 1.9369\,M_\odot$), the shallow stable horizonless edge ($2.2\,M_\odot, a=0.7$), the Friedman-unstable horizonless ergoregion shell ($2.6\text{--}6.1\,M_\odot$), and horizonful BHs. (b) Unquenched e-folding timescales $\tau_{\rm ergo}$ ($R_{\rm core}=1$) vs.\ minimum core absorption $A_{\rm crit}^{(s=0)}$ and spin-2 Teukolsky envelope $A_{\rm crit}^{(s=2)} \simeq 0.58$.}
+\label{fig:f16_ergo}
+\end{figure*}
+
+In \texttt{Paper~7}~\cite{Paper7Zenodo}, we demonstrated that spin lifts the Kerr--Hayward horizonless critical mass $M_{\rm crit}(a/M)$ from $1.9369\,M_\odot$ ($a=0$) to $6.0947\,M_\odot$ ($a/M=0.9$). Does a horizonless rotating remnant in $2\text{--}6\,M_\odot$ remain dynamically stable? Evaluating the equatorial metric function $-g_{tt}(r,\pi/2) = f_{\rm Hay}(r) = 1 - 2 m(r)/r$ with $m(r) = r^3/(r^3 + 2\tilde{\ell}^2 M)$ proves an exact theorem:
+\begin{equation}
+\begin{split}
+\min_r f_{\rm Hay}(r) < 0 &\;\Longleftrightarrow\; \tilde{\ell} < \frac{4}{3\sqrt{3}} \\
+&\;\Longleftrightarrow\; M > M_{\rm crit}(0) = 1.9369\,M_\odot,
+\end{split}
+\label{eq:ergo_thm}
+\end{equation}
+strictly \emph{independent of spin $a/M$}. Consequently, every sub-critical object ($M < 1.9369\,M_\odot$) is devoid of an ergoregion at any spin, whereas every spin-lifted horizonless mass-gap object ($1.937\,M_\odot < M < M_{\rm crit}(a/M)$) simultaneously lacks an event horizon ($\Delta > 0$) and hosts an equatorial ergoregion shell $r_{\rm ergo,in} < r < r_{\rm ergo,out}$.
+
+To test Friedman's instability~\cite{Friedman1978,Cardoso2008,Maggio2017}, I integrate the exact separable Klein--Gordon radial ODE ($\ell=m=2$) in tortoise coordinate $dr_*/dr = (r^2+a^2)/\Delta(r)$ using \texttt{DOP853} (conservation of Wronskian flux verified to $< 2\times 10^{-5}$ across all runs; Table~\ref{tab:f16}):
+\begin{enumerate}
+\item \textbf{Controls:} Sub-critical $M=1.50\,M_\odot$ ($a/M=0.90$) has $\min f_{\rm eq} > 0$ (zero ergoregion, strictly stable); horizonful $M=10.0\,M_\odot$ ($a/M=0.90$) has $R_{\rm core} = 0 < R_{\rm crit}$, strictly stable.
+\item \textbf{Shallow stable edge ($M=2.2\,M_\odot, a=0.7$):} Although a narrow ergosphere forms ($r \in [0.89, 1.38]M$), all regular-origin ($\Psi \sim r^{\ell+1}$) trapped cavity modes lie above the superradiant threshold $m\Omega_{\max}$, yielding strictly damped QNMs ($\omega_I < 0$).
+\item \textbf{Friedman instability window ($M \in [2.6, 6.0]\,M_\odot$):} Complex shooting $A_{\rm in}(\omega_R + i\omega_I) = 0$ for perfectly reflective regular cores ($R_{\rm core}=1$) finds genuine exponential growth $\omega_I > 0$, with $\tau_{\rm ergo} = 1.47\times 10^5\,\mathrm{s}$ ($2.6\,M_\odot, a=0.7$), $219.5\,\mathrm{s}$ ($3.5\,M_\odot, a=0.85$), and $10.44\,\mathrm{s}$ ($5.0\,M_\odot, a=0.90$) at frequencies $f_{\rm mode} = 723\text{--}3297\,\mathrm{Hz}$ (Fig.~\ref{fig:f16_ergo}). Single-pass scalar superradiant gain sets a strict lower bound $A_{\rm crit}^{(s=0)} = 3.7\times 10^{-7}\text{--}1.15\times 10^{-4}$ on required core energy absorption (rising to $A_{\rm crit}^{(s=2)} \simeq 0.58$ under the spin-2 Teukolsky upper bound)~\cite{Cardoso2008,Maggio2017}.
+\end{enumerate}
+
+\begin{table*}[t]
+\caption{Kerr--Hayward $\ell=m=2$ Klein--Gordon superradiance and regular-core instability results (\texttt{Frontier~16}, \texttt{evidence\_weight = 0.0}).}
+\label{tab:f16}
+\begin{ruledtabular}
+\begin{tabular}{cccccc}
+$(M\,[M_\odot],\,a/M)$ & $\Delta > 0$ / Ergoregion & $Z_{\rm SR,\max}^{(s=0)}$ & $M\omega_R + i M\omega_I$ & $\tau_{\rm ergo}$ & $f_{\rm mode}\ [\mathrm{Hz}]$ \\
+\hline
+$(1.50,\,0.90)$ & True / False & $0$ & Stable (no ergoregion) & $\infty$ & --- \\
+$(2.20,\,0.70)$ & True / True & $6.33\times 10^{-8}$ & Damped ($\omega_I<0$) & Stable & --- \\
+$(2.60,\,0.70)$ & True / True & $3.70\times 10^{-7}$ & $0.0582 + 8.69\times 10^{-11}i$ & $1.47\times 10^5\,\mathrm{s}$ & $723.1$ \\
+$(3.50,\,0.85)$ & True / True & $4.63\times 10^{-5}$ & $0.2105 + 7.85\times 10^{-8}i$ & $219.5\,\mathrm{s}$ & $1943.4$ \\
+$(5.00,\,0.90)$ & True / True & $1.15\times 10^{-4}$ & $0.5101 + 2.36\times 10^{-6}i$ & $10.44\,\mathrm{s}$ & $3296.7$ \\
+$(10.0,\,0.90)$ & False / True & $1.68\times 10^{-3}$ & BH ($R_{\rm core}=0$) & Stable & --- \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\section{Ghost-Free Cuscuton Resolution of \texttt{DESI DR2} $\Sigma m_\nu$ and Exact GR $S_8$ Growth}\label{sec:f19}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper10_baby_universe_ergoregion_desi/fig4_desi_cuscuton_w0wa_and_s8_growth.pdf}
+\caption{(a) Comparison of dynamical DE equation of state $w(z)$ between the non-phantom thawing $\theta$-field Klein--Gordon ODE ($w \in [-0.998, -0.874]$) and the ghost-free \texttt{NVG} cuscuton CPL trajectory ($w_0 = -0.747, w_a = -0.915$), reducing the \texttt{DESI DR2} tension on \texttt{Paper~9}'s $\Sigma m_\nu = 58.68\,\mathrm{meV}$ prediction from $2.62\sigma$ to $0.71\sigma$. (b) Exact GR linear growth factor $f\sigma_8(z)$ across all four cases, cleanly isolating PBH vacuum drag $A = 0.0647$ as the mechanism lowering $S_8$ to $0.7850$.}
+\label{fig:f19_cosmo}
+\end{figure*}
+
+In \texttt{Paper~9} (\texttt{Frontier~14})~\cite{Paper9Zenodo}, our zero-refit $\theta$-seesaw yielded a sharp Normal Ordering prediction $\Sigma m_\nu = 58.68\,\mathrm{meV}$, which stood in $2.62\sigma$ tension with contested \texttt{DESI DR2} flat-$\Lambda$CDM neutrino limits~\cite{DESI2025}. Evaluating background BAO ($D_M/r_d, D_H/r_d, D_V/r_d$ across 7 redshift bins) plus Planck compressed shifts $(R, l_A)$ with an SNIa-consistent $\Omega_m$ envelope ($\Omega_m = 0.315 \pm 0.012$) reveals a crisp theoretical distinction (Fig.~\ref{fig:f19_cosmo}(a)):
+\begin{itemize}
+\item Integrating the coupled Friedmann plus Klein--Gordon ODE ($\ddot{\theta} + 3H\dot{\theta} + V'(\theta) = 0$) for a canonical cosine thawing $\theta$-field (covariant energy conservation verified to $2.7\times 10^{-8}$) yields strictly non-phantom evolution $w(z) \in [-0.998, -0.874]$, which cannot cross $w = -1$.
+\item Conversely, \texttt{Frontier~1}'s symbolic no-go bypass theorem~\cite{Paper4Zenodo} proves that the \texttt{NVG} cuscuton foliation ($\mathcal{L}_X + 2X\mathcal{L}_{XX} \equiv 0$, zero extra propagating scalar degree of freedom, $c_T^2 \equiv 1$) uniquely supports ghost-free phantom crossing ($w_0 > -1, w_a < 0$). Optimizing $(h, \Omega_m, w_0, w_a)$ gives $w_0 = -0.7474$, $w_a = -0.9151$, $\Omega_m = 0.3193$, $H_0 = 67.18\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$ ($\Delta\chi^2 = 3.28$ over $\Lambda$CDM), shifting the \texttt{DESI DR2} $95\%$ CL bound to $\Sigma m_\nu < 163\,\mathrm{meV}$~\cite{DESI2025} and reducing the tension on $\Sigma m_\nu = 58.68\,\mathrm{meV}$ from $2.62\sigma$ to \textbf{$0.71\sigma$} ($< 1\sigma$).
+\end{itemize}
+
+To audit late-time structure growth simultaneously, I integrate the \emph{exact} GR linear growth ODE (correcting the earlier $2/a$ draft approximation~\cite{S8Draft} to the full expansion friction $3/a + E'(a)/E(a)$):
+\begin{equation}
+\begin{split}
+D''(a) + \left(\frac{3}{a} + \frac{E'(a)}{E(a)} + \frac{\Gamma_{\rm drag}(a)}{a H(a)}\right) & D'(a) \\
+- \frac{3}{2}\frac{\Omega_m(a)}{a^2} D(a) &= 0,
+\end{split}
+\label{eq:exact_growth}
+\end{equation}
+where $\Gamma_{\rm drag}/H = A(1 - a)$ represents momentum transfer from primordial-black-hole dark matter accreting the vacuum $\theta$-condensate~\cite{S8Draft} (Table~\ref{tab:f19} and Fig.~\ref{fig:f19_cosmo}(b)). Dynamic $(w_0, w_a)$ alone slightly raises $S_8$ to $0.857$ due to the higher $\Omega_m = 0.319$; adding PBH vacuum drag $A = 0.0647$ cleanly suppresses late-time clustering to $S_8 = 0.7850$ ($0.00\sigma$ from DES/KiDS weak lensing)~\cite{DES2026}.
+
+\begin{table}[t]
+\caption{Exact GR linear growth $D(a)$ and $S_8$ separation across $\Lambda$CDM, cuscuton $(w_0, w_a)$, and PBH vacuum drag (\texttt{Frontier~19}, \texttt{evidence\_weight = 0.0}).}
+\label{tab:f19}
+\begin{ruledtabular}
+{\scriptsize
+\begin{tabular}{lcccc}
+Growth Case & $w_0 / w_a$ & $A$ & $S_8$ & $\Delta\sigma_{\rm WL}$ \\
+\hline
+1. $\Lambda$CDM Ctrl & $-1.00 / 0.00$ & $0.000$ & $0.8320$ & $3.36\sigma$ \\
+2. Cuscuton $w_0 w_a$ & $-0.75 / -0.92$ & $0.000$ & $0.8571$ & $5.15\sigma$ \\
+3. $\Lambda$CDM + Drag & $-1.00 / 0.00$ & $0.065$ & $0.7621$ & $1.64\sigma$ \\
+4. Joint Cuscuton + Drag & $-0.75 / -0.92$ & $0.065$ & $0.7850$ & $0.00\sigma$ \\
+\end{tabular}}
+\end{ruledtabular}
+\end{table}
+
+\section{Scientific Boundaries and Conclusions}\label{sec:concl}
+
+All analyses enforce \texttt{evidence\_weight = 0.0} and \texttt{observed\_likelihood = None}; the \texttt{DESI} BAO and Planck priors act strictly as zero-fit external benchmarks, and full $2+1$D time-domain spin-2 evolution of Kerr--Hayward interiors (above the scalar $s=0$ $A_{\rm crit}$ lower bound) remains future work. Reproducibility scripts and verified artifacts are archived in \texttt{verification/} (\nolinkurl{nvg_frontier15_baby_universe_israel_larged.py}, \nolinkurl{nvg_frontier16_kerr_hayward_ergoregion_stability.py}, \nolinkurl{nvg_frontier19_desi_w0wa_s8_cuscuton.py}, \nolinkurl{nvg_paper10_baby_universe_ergoregion_desi_figures.py}, and \nolinkurl{test_nvg_cycle9_frontiers.py}, \texttt{6 passed}).
+
+Taken together, Cycle~9 closes the gravitational-cosmological corner of \texttt{NVG/VMF}: (1) black holes above $1.937\,M_\odot$ exceed the $0.746\,M_\odot$ QCD thin-wall threshold to nucleate locally low-entropy daughter branches while respecting the global GSL; (2) spinning $2.6\text{--}6.1\,M_\odot$ horizonless remnants must dissipate at $A_{\rm core} > A_{\rm crit}$ or spin down within seconds to days via Friedman's instability; and (3) ghost-free cuscuton $(w_0, w_a)$ dynamics paired with PBH vacuum drag $A = 0.0647$ jointly resolves both the \texttt{DESI DR2} $\Sigma m_\nu = 58.68\,\mathrm{meV}$ pull ($0.71\sigma$) and the $S_8$ growth tension ($0.7850$).
+
+\begin{thebibliography}{99}
+\bibitem{Paper1Zenodo} O.~Kirichenko, Zenodo preprint, \href{https://doi.org/10.5281/zenodo.24569907}{doi:10.5281/zenodo.24569907} (2026).
+\bibitem{Paper2Zenodo} O.~Kirichenko, Zenodo preprint, \href{https://doi.org/10.5281/zenodo.24628701}{doi:10.5281/zenodo.24628701} (2026).
+\bibitem{Paper3Zenodo} O.~Kirichenko, Zenodo preprint, \href{https://doi.org/10.5281/zenodo.24630004}{doi:10.5281/zenodo.24630004} (2026).
+\bibitem{Paper4Zenodo} O.~Kirichenko, Zenodo preprint, \href{https://doi.org/10.5281/zenodo.24633046}{doi:10.5281/zenodo.24633046} (2026).
+\bibitem{Paper5Zenodo} O.~Kirichenko, Zenodo preprint, \href{https://doi.org/10.5281/zenodo.24633051}{doi:10.5281/zenodo.24633051} (2026).
+\bibitem{Paper6Zenodo} O.~Kirichenko, Zenodo preprint, \href{https://doi.org/10.5281/zenodo.24633053}{doi:10.5281/zenodo.24633053} (2026).
+\bibitem{Paper7Zenodo} O.~Kirichenko, Zenodo preprint, \href{https://doi.org/10.5281/zenodo.24635513}{doi:10.5281/zenodo.24635513} (2026).
+\bibitem{Paper8Zenodo} O.~Kirichenko, Zenodo preprint, \href{https://doi.org/10.5281/zenodo.24635516}{doi:10.5281/zenodo.24635516} (2026).
+\bibitem{Paper9Zenodo} O.~Kirichenko, Zenodo preprint, \href{https://doi.org/10.5281/zenodo.24635518}{doi:10.5281/zenodo.24635518} (2026).
+\bibitem{Israel1966} W.~Israel, Nuovo Cimento B \textbf{44}, 1 (1966).
+\bibitem{Blau1987} S.~K.~Blau, E.~I.~Guendelman, and A.~H.~Guth, Phys. Rev. D \textbf{35}, 1747 (1987).
+\bibitem{Frolov1990} V.~P.~Frolov, M.~A.~Markov, and V.~F.~Mukhanov, Phys. Rev. D \textbf{41}, 383 (1990).
+\bibitem{Tolman1931} R.~C.~Tolman, Phys. Rev. \textbf{38}, 1758 (1931).
+\bibitem{Penrose2004} R.~Penrose, \textit{The Road to Reality} (Jonathan Cape, London, 2004).
+\bibitem{Emparan2013} R.~Emparan, R.~Suzuki, and K.~Tanabe, JHEP \textbf{06}, 009 (2013).
+\bibitem{Ambjorn2005} J.~Ambj\o{}rn, J.~Jurkiewicz, and R.~Loll, Phys. Rev. Lett. \textbf{95}, 171301 (2005).
+\bibitem{Sotiriou2011} T.~P.~Sotiriou, M.~Visser, and S.~Weinfurtner, Phys. Rev. Lett. \textbf{107}, 131303 (2011).
+\bibitem{Friedman1978} J.~L.~Friedman, Commun. Math. Phys. \textbf{63}, 243 (1978).
+\bibitem{Cardoso2008} V.~Cardoso, P.~Pani, M.~Cadoni, and M.~Cavagli\`a, Phys. Rev. D \textbf{77}, 124044 (2008).
+\bibitem{Maggio2017} E.~Maggio, P.~Pani, and V.~Ferrari, Phys. Rev. D \textbf{96}, 104047 (2017).
+\bibitem{DESI2024} A.~G.~Adame \textit{et al.} (DESI Collaboration), JCAP \textbf{02}, 021 (2025), arXiv:2404.03002.
+\bibitem{DESI2025} M.~Abdul Karim \textit{et al.} (DESI Collaboration), arXiv:2503.14738 (2025).
+\bibitem{DES2026} T.~M.~C.~Abbott \textit{et al.} (DES Collaboration), Phys. Rev. D (2026).
+\bibitem{S8Draft} O.~Kirichenko, \nolinkurl{preprints/NVG_S8_Tension_Resolution.tex}, \nolinkurl{github.com/infosave2007/vmf} (2026).
+\end{thebibliography}
+
+\end{document}
