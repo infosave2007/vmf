@@ -12850,6 +12850,81 @@
       "tests": [],
       "deprecation": null,
       "quarantine": null
+    },
+    "verification/nvg_frontier21_z120_optimal_synthesis_routes.py": {
+      "kind": "script",
+      "role": "validation",
+      "status": "maintained",
+      "evidence_weight": 0.0,
+      "description": "Frontier 21: 10-route Z=120 synthesis optimization (fb vs realistic events/day), oriented prolate 249Cf belly-vs-tip 2D crossover, and MNT Pb208-sink deficit audit.",
+      "producer": null,
+      "consumers": [
+        "verification/test_nvg_frontier21_z120_optimal_routes.py"
+      ],
+      "inputs": [],
+      "outputs": [
+        "verification/nvg_frontier21_z120_optimal_synthesis_routes_results.json"
+      ],
+      "tests": [
+        "verification/test_nvg_frontier21_z120_optimal_routes.py"
+      ],
+      "deprecation": "Frontier 21 Z=120 synthesis optimization module (zero empirical evidence weight, SPEC-v2).",
+      "quarantine": null
+    },
+    "verification/nvg_frontier21_z120_optimal_synthesis_routes_results.json": {
+      "kind": "artifact",
+      "role": "validation",
+      "status": "maintained",
+      "evidence_weight": 0.0,
+      "description": "Frontier 21 generated artifact for verification/nvg_frontier21_z120_optimal_synthesis_routes.py (SPEC-v2).",
+      "producer": "verification/nvg_frontier21_z120_optimal_synthesis_routes.py",
+      "consumers": [
+        "verification/test_nvg_frontier21_z120_optimal_routes.py"
+      ],
+      "inputs": [
+        "verification/nvg_frontier21_z120_optimal_synthesis_routes.py"
+      ],
+      "outputs": [],
+      "tests": [
+        "verification/test_nvg_frontier21_z120_optimal_routes.py"
+      ],
+      "deprecation": "Frontier 21 Z=120 synthesis optimization artifact (SPEC-v2).",
+      "quarantine": null
+    },
+    "verification/test_nvg_frontier21_z120_optimal_routes.py": {
+      "kind": "test",
+      "role": "validation",
+      "status": "maintained",
+      "evidence_weight": 0.0,
+      "description": "Pytest regression test covering Frontier 21 Z=120 synthesis optimization and oriented 249Cf audit (SPEC-v2 zero-evidence).",
+      "producer": null,
+      "consumers": [],
+      "inputs": [
+        "verification/nvg_frontier21_z120_optimal_synthesis_routes.py",
+        "verification/nvg_frontier21_z120_optimal_synthesis_routes_results.json"
+      ],
+      "outputs": [],
+      "tests": [],
+      "deprecation": "Zero-weight Frontier 21 regression test.",
+      "quarantine": null
+    },
+    "docs/unified/NVG_FRONTIER21_Z120_OPTIMAL_ROUTES_2026_11_30_RU.md": {
+      "kind": "artifact",
+      "role": "validation",
+      "status": "maintained",
+      "evidence_weight": 0.0,
+      "description": "Russian discovery report for Frontier 21 (10 Z=120 synthesis routes, oriented 249Cf 2D crossover, MNT Pb208-sink audit).",
+      "producer": null,
+      "consumers": [],
+      "inputs": [
+        "verification/nvg_frontier21_z120_optimal_synthesis_routes_results.json"
+      ],
+      "outputs": [],
+      "tests": [
+        "verification/test_nvg_frontier21_z120_optimal_routes.py"
+      ],
+      "deprecation": "Frontier 21 discovery report (SPEC-v2).",
+      "quarantine": null
     }
   },
   "front_door": {
