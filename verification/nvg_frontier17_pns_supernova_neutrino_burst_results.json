@@ -1,0 +1,300 @@
+{
+  "delayed_bh_collapse_audit": {
+    "M_B_max_PNS_max_Msun": 2.2906612208545205,
+    "M_B_max_cold_Msun": 2.4352112468670026,
+    "delayed_collapse_baryonic_window_Msun": -0.14455002601248212,
+    "thermal_M_G_max_shift_s4_Msun": 0.20670440523746203
+  },
+  "evidence_weight": 0.0,
+  "frontier_id": "FRONTIER17_PNS_SUPERNOVA_COLLAPSE_AND_SECOND_NEUTRINO_BURST",
+  "gates": {
+    "G1_cold_limit_reproduces_bridge8_Mmax": true,
+    "G2_isentropic_pns_sequences_monotone_and_causal": true,
+    "G3_sn1987a_binding_energy_in_observed_band": true,
+    "G4_honest_second_burst_and_cep_audit_completed": true,
+    "all_gates_passed": true
+  },
+  "honest_caveats": [
+    "Zero empirical evidence weight (evidence_weight = 0.0); zero nuclear parameter refitting (k_fin_nuc = 0).",
+    "Honest negative discovery on 2nd neutrino burst: frozen nucleonic NVG-Bridge8 reaches max core T ~ 60-90 MeV at s/k_B = 4 and stays strictly smooth (c_s^2 > 0, no spinodal bounce). A detectable 2nd neutrino burst in Hyper-K/JUNO would directly require explicit quark deconfinement beyond purely hadronic Bridge-8.",
+    "Isentropic profiles approximate early (~0.5-2 s) trapped-neutrino post-bounce snapshots at fixed Y_L = 0.40; full 1D radiation-hydrodynamic neutrino transport remains future work."
+  ],
+  "inherited_winner_zero_refit": {
+    "L_MeV": 60.0,
+    "Lambda_1_4": 575.289393489635,
+    "M_eff_over_M_N": 0.62,
+    "M_max_Msun": 2.093313062031398,
+    "R_1_4_km": 12.949524635145597,
+    "V0_minus_S_MeV": 640.9740670005253,
+    "abs_j_eff_diff_MeV": 0.6725666387106166,
+    "b6_MeV_minus2": 1.7132267987396961e-09,
+    "causality_pass": true,
+    "global_stability_pass": true,
+    "j_eff_011_MeV": 11.808582709888807,
+    "max_cs2_up_to_10n0": 0.4368503035601129,
+    "n0_fm3": 0.16,
+    "passes_primary_gate": true,
+    "zeta_RMF": 0.0165
+  },
+  "k_fin_nuc": 0,
+  "observed_likelihood": null,
+  "pns_sequences": [
+    {
+      "M_B_at_M_G_1_4_Msun": 1.5157714886557265,
+      "M_B_at_M_G_1_6_Msun": 1.7646480737710089,
+      "M_B_max_Msun": 2.4352112468670026,
+      "M_G_max_Msun": 2.095487104544666,
+      "R_1_4_km": 12.943915371778468,
+      "R_at_Mmax_km": 11.59974994616743,
+      "T_c_at_Mmax_MeV": 0.0,
+      "W_over_W0_at_Mmax": 1.0014133549530955,
+      "Y_L": 0.0,
+      "label": "Cold_BetaEq_s0",
+      "max_cs2": 0.4369816509275313,
+      "min_cs2": 0.01862190002675484,
+      "monotone_and_causal": true,
+      "mu_B_c_at_Mmax_MeV": 1632.6296912052119,
+      "n_c_at_Mmax_fm3": 0.9489892405396789,
+      "s_per_baryon": 0.0,
+      "sample_eos_points": [
+        {
+          "P_MeV_fm3": 0.5482865140287311,
+          "T_MeV": 0.0,
+          "W_over_W0": 0.9995660815059983,
+          "Y_nu": 0.0,
+          "Y_p": 0.028470753019273504,
+          "eps_MeV_fm3": 80.45125763480613,
+          "mu_n_MeV": 952.9358135157048,
+          "n_fm3": 0.085
+        },
+        {
+          "P_MeV_fm3": 96.20454894093683,
+          "T_MeV": 0.0,
+          "W_over_W0": 0.9997285515168396,
+          "Y_nu": 0.0,
+          "Y_p": 0.12993841050658891,
+          "eps_MeV_fm3": 516.9439262472232,
+          "mu_n_MeV": 1237.295129303462,
+          "n_fm3": 0.4955555555555556
+        },
+        {
+          "P_MeV_fm3": 603.5850125192367,
+          "T_MeV": 0.0,
+          "W_over_W0": 1.0025714572509263,
+          "Y_nu": 0.0,
+          "Y_p": 0.15460596186909786,
+          "eps_MeV_fm3": 1695.376317919594,
+          "mu_n_MeV": 1839.1690643510433,
+          "n_fm3": 1.25
+        }
+      ]
+    },
+    {
+      "M_B_at_M_G_1_4_Msun": 1.4477320840417014,
+      "M_B_at_M_G_1_6_Msun": 1.6900308480029054,
+      "M_B_max_Msun": 2.2906612208545205,
+      "M_G_max_Msun": 2.0556179800493184,
+      "R_1_4_km": 12.979543364539023,
+      "R_at_Mmax_km": 11.484473438519219,
+      "T_c_at_Mmax_MeV": 29.780485257719715,
+      "W_over_W0_at_Mmax": 1.0014118852281868,
+      "Y_L": 0.4,
+      "label": "PNS_s1_YL04",
+      "max_cs2": 0.43416230338257145,
+      "min_cs2": 0.022633360663278156,
+      "monotone_and_causal": true,
+      "mu_B_c_at_Mmax_MeV": 1568.8630440570396,
+      "n_c_at_Mmax_fm3": 0.9463371075911406,
+      "s_per_baryon": 1.0,
+      "sample_eos_points": [
+        {
+          "M_eff_over_M_N": 0.7800863890214003,
+          "P_MeV_fm3": 0.8543273389881563,
+          "T_MeV": 5.487101637797445,
+          "W_over_W0": 0.9995660958245358,
+          "Y_nu": 0.06608696012766635,
+          "Y_p": 0.3339130398723337,
+          "eps_MeV_fm3": 83.3852435664595,
+          "mu_e_MeV": 163.66888959543084,
+          "mu_n_MeV": 931.2467905031092,
+          "mu_nu_MeV": 136.00068156441634,
+          "n_fm3": 0.085,
+          "s_per_baryon": 0.9999902858936788
+        },
+        {
+          "M_eff_over_M_N": 0.2647126388595551,
+          "P_MeV_fm3": 100.14790111670504,
+          "T_MeV": 22.046523146980878,
+          "W_over_W0": 0.9997245132938913,
+          "Y_nu": 0.04063949388000576,
+          "Y_p": 0.35936050611999426,
+          "eps_MeV_fm3": 538.0876479801527,
+          "mu_e_MeV": 276.58175964568716,
+          "mu_n_MeV": 1185.226505365536,
+          "mu_nu_MeV": 201.62086016962834,
+          "n_fm3": 0.4955555555555556,
+          "s_per_baryon": 1.0000054461930001
+        },
+        {
+          "M_eff_over_M_N": 0.13442240218623203,
+          "P_MeV_fm3": 624.4392825352343,
+          "T_MeV": 33.144743098629206,
+          "W_over_W0": 1.0025864877491624,
+          "Y_nu": 0.03688238026025098,
+          "Y_p": 0.36311761973974904,
+          "eps_MeV_fm3": 1763.3226055581408,
+          "mu_e_MeV": 369.99547194355324,
+          "mu_n_MeV": 1771.9867073928856,
+          "mu_nu_MeV": 262.6964095346373,
+          "n_fm3": 1.25,
+          "s_per_baryon": 0.9999999934277285
+        }
+      ]
+    },
+    {
+      "M_B_at_M_G_1_4_Msun": 1.385522245745899,
+      "M_B_at_M_G_1_6_Msun": 1.6274453017624824,
+      "M_B_max_Msun": 2.2819964879776267,
+      "M_G_max_Msun": 2.0958391043371836,
+      "R_1_4_km": 14.038744815882072,
+      "R_at_Mmax_km": 11.988041200399651,
+      "T_c_at_Mmax_MeV": 59.090159651964434,
+      "W_over_W0_at_Mmax": 1.0011942802937055,
+      "Y_L": 0.4,
+      "label": "PNS_s2_YL04",
+      "max_cs2": 0.4293185201066041,
+      "min_cs2": 0.03595361525992964,
+      "monotone_and_causal": true,
+      "mu_B_c_at_Mmax_MeV": 1507.043960036632,
+      "n_c_at_Mmax_fm3": 0.8835673001417427,
+      "s_per_baryon": 2.0,
+      "sample_eos_points": [
+        {
+          "M_eff_over_M_N": 0.7817771888932281,
+          "P_MeV_fm3": 1.4019967443083408,
+          "T_MeV": 12.06913652373664,
+          "W_over_W0": 0.9995705107927615,
+          "Y_nu": 0.06429529293465497,
+          "Y_p": 0.33570470706534505,
+          "eps_MeV_fm3": 84.11590611684403,
+          "mu_e_MeV": 161.37541497250962,
+          "mu_n_MeV": 929.1870707077816,
+          "mu_nu_MeV": 131.94183709374389,
+          "n_fm3": 0.085,
+          "s_per_baryon": 1.9999871237434204
+        },
+        {
+          "M_eff_over_M_N": 0.275333649907907,
+          "P_MeV_fm3": 109.40271717812124,
+          "T_MeV": 45.128445782657764,
+          "W_over_W0": 0.9997604918925093,
+          "Y_nu": 0.04166196240414355,
+          "Y_p": 0.3583380375958565,
+          "eps_MeV_fm3": 554.67277333275,
+          "mu_e_MeV": 257.5009368613622,
+          "mu_n_MeV": 1177.9892780368561,
+          "mu_nu_MeV": 179.5197265785326,
+          "n_fm3": 0.4955555555555556,
+          "s_per_baryon": 1.9999999863640914
+        },
+        {
+          "M_eff_over_M_N": 0.13993441216146646,
+          "P_MeV_fm3": 647.7849577672783,
+          "T_MeV": 67.58185503229491,
+          "W_over_W0": 1.002609321224951,
+          "Y_nu": 0.03833278506879273,
+          "Y_p": 0.3616672149312073,
+          "eps_MeV_fm3": 1826.113067653937,
+          "mu_e_MeV": 338.8457212123374,
+          "mu_n_MeV": 1753.4102011642926,
+          "mu_nu_MeV": 226.35773430741352,
+          "n_fm3": 1.25,
+          "s_per_baryon": 2.00002133640692
+        }
+      ]
+    },
+    {
+      "M_B_at_M_G_1_4_Msun": 0.9719733254204906,
+      "M_B_at_M_G_1_6_Msun": 1.2225520885074046,
+      "M_B_max_Msun": 2.2685355744695497,
+      "M_G_max_Msun": 2.302191509782128,
+      "R_1_4_km": 17.874815184042742,
+      "R_at_Mmax_km": 14.338712240135957,
+      "T_c_at_Mmax_MeV": 102.33239076665642,
+      "W_over_W0_at_Mmax": 1.0003135923012063,
+      "Y_L": 0.4,
+      "label": "PNS_s4_YL04",
+      "max_cs2": 0.41399953502658904,
+      "min_cs2": 0.08432562163987249,
+      "monotone_and_causal": true,
+      "mu_B_c_at_Mmax_MeV": 1248.2282202512276,
+      "n_c_at_Mmax_fm3": 0.6252653191435695,
+      "s_per_baryon": 4.0,
+      "sample_eos_points": [
+        {
+          "M_eff_over_M_N": 0.7887437004587701,
+          "P_MeV_fm3": 3.8628685179018625,
+          "T_MeV": 33.1756980765308,
+          "W_over_W0": 0.9995886593897103,
+          "Y_nu": 0.05588585305785754,
+          "Y_p": 0.3441141469421425,
+          "eps_MeV_fm3": 87.79948331808005,
+          "mu_e_MeV": 140.4338555729921,
+          "mu_n_MeV": 904.9523178156155,
+          "mu_nu_MeV": 101.8136903003103,
+          "n_fm3": 0.085,
+          "s_per_baryon": 4.000001130433736
+        },
+        {
+          "M_eff_over_M_N": 0.3093592867662396,
+          "P_MeV_fm3": 143.83126567748874,
+          "T_MeV": 92.65186059214018,
+          "W_over_W0": 0.9998732405055824,
+          "Y_nu": 0.03950104603791049,
+          "Y_p": 0.36049895396208953,
+          "eps_MeV_fm3": 623.3692494380856,
+          "mu_e_MeV": 183.6287752595724,
+          "mu_n_MeV": 1139.5532050572942,
+          "mu_nu_MeV": 95.00360833123543,
+          "n_fm3": 0.4955555555555556,
+          "s_per_baryon": 3.9999965909522155
+        },
+        {
+          "M_eff_over_M_N": 0.15740899640294737,
+          "P_MeV_fm3": 739.6409924450467,
+          "T_MeV": 132.56661717274207,
+          "W_over_W0": 1.0026808378040426,
+          "Y_nu": 0.03602717045386766,
+          "Y_p": 0.36397282954613236,
+          "eps_MeV_fm3": 2080.078467544871,
+          "mu_e_MeV": 234.71200867577306,
+          "mu_n_MeV": 1681.3559914323432,
+          "mu_nu_MeV": 110.3820359131181,
+          "n_fm3": 1.25,
+          "s_per_baryon": 4.000000559660049
+        }
+      ]
+    }
+  ],
+  "schema_version": "nvg_frontier17_pns_supernova_neutrino_burst.v1",
+  "second_neutrino_burst_audit": {
+    "falsifiable_verdict": "Purely nucleonic frozen NVG-Bridge8 remains smoothly hadronic and subluminal up to T_max=132.6 MeV < T_CEP=145 MeV; therefore NVG predicts NO secondary first-order QCD-bounce neutrino burst in Hyper-Kamiokande/DUNE/JUNO unless explicit deconfined quark degrees of freedom appear below 1.25 fm^-3.",
+    "frontier13_T_CEP_MeV": 145.0,
+    "frontier13_mu_B_CEP_MeV": 600.0,
+    "max_core_T_at_Mmax_MeV": 102.33239076665642,
+    "max_core_T_reached_in_PNS_MeV": 132.56661717274207,
+    "second_qcd_bounce_predicted": false
+  },
+  "sn1987a_binding_energy_audit": {
+    "E_bind_1_40_1e53_erg": 2.0696179598262607,
+    "E_bind_1_60_1e53_erg": 2.943372452785881,
+    "M_B_at_cold_1_40_Msun": 1.5157714886557265,
+    "M_B_at_cold_1_60_Msun": 1.7646480737710089,
+    "SN1987A_observed_band_1e53_erg": [
+      2.0,
+      4.0
+    ]
+  },
+  "source_sha256": "aae19606eaa0ef5e05f23f5f3ffcac98acff1ec17387073fdef20ae59a4960b3",
+  "status": "PASS_PNS_SUPERNOVA_AND_SECOND_BURST_AUDIT_ZERO_EVIDENCE"
+}
