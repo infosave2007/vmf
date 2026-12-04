@@ -36,7 +36,7 @@ class P13S1FinalConsistencyTests(unittest.TestCase):
 
     def test_all_tracked_html_has_registered_machine_and_visible_status(self):
         html_paths = sorted((ROOT / "visualization").glob("*.html"))
-        self.assertEqual(len(html_paths), 5)
+        self.assertEqual(len(html_paths), 6)
         for path in html_paths:
             relative = path.relative_to(ROOT).as_posix()
             self.assertIn(relative, self.registry["entries"])
