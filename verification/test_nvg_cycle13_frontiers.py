@@ -337,3 +337,27 @@ def test_frontier46_practical_applications_benchmarks() -> None:
 
     s4 = d["study4_passive_linkk_eis_validator"]
     assert s4["Passive_LinKK_ROC_AUC"] > 0.99
+
+
+def test_frontier47_dynamic_bh_interior_bounce_no_monopole() -> None:
+    d = _check_spec_v2(
+        "nvg_frontier47_dynamic_bh_interior_bounce_no_monopole_audit_results.json",
+        "nvg_frontier47_dynamic_bh_interior_bounce_no_monopole_audit.py",
+    )
+    ctrl0 = d["control0_schwarzschild_interior"]
+    assert ctrl0["max_hamiltonian_rel_err"] < 1.0e-10
+    assert ctrl0["max_kretschmann_rel_err"] < 1.0e-7
+
+    pa = d["part_a_dynamic_scalar_W_interior"]
+    assert len(pa) == 3
+    assert all(r["collapsed_to_singularity"] and r["max_hamiltonian_rel_err"] < 1.0e-9 for r in pa)
+
+    pb = d["part_b_isotropic_chi_mimetic_interior"]
+    assert len(pb) == 3
+    assert all(r["shear_singularity_confirmed"] and r["max_hamiltonian_rel_err"] < 1.0e-9 for r in pb)
+
+    pc = d["part_c_anisotropic_polymer_bounce"]
+    assert len(pc["rows"]) == 5
+    assert 0.31 < pc["fitted_R_min_scaling_exponent_vs_M"] < 0.36
+    assert pc["K_bounce_fractional_spread"] < 0.10
+    assert all(r["white_hole_horizon_reached"] and r["max_abs_H_eff"] < 1.0e-9 for r in pc["rows"])
