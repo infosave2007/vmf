@@ -1,0 +1,79 @@
+{
+ "target": "research_notes/session_2026_12_w0_vacuum/quantum_thermal/result.json (scripts qt_core.py, run_part_b.py, run_part_c_ms.py, run_part_c_window.py)",
+ "method": "Independent code refute_check.py (sympy derivations, own thermal functions and own O(3) shooting solver; only the action constants shared). Raw numbers: refute_partial.json, log_refute.txt. Wall time 24 s.",
+ "checks": [
+  {
+   "check": "1a. Thermal coefficient c = lambda/3 + q_phi^2/4 + g_s^2/3 and T0, Tc (LO)",
+   "result": "holds",
+   "evidence": "sympy Pi = (T^2/24) sum_j d^4V/dphi_i^2 dphi_j^2 gives lambda T^2/3 for the O(2) doublet (radial + Goldstone; gauge-invariant leading T^2 mass, so 'eaten or not' does not change it), lambda T^2/4 for a real scalar. Vector q^2/4 (3 pol.), fermions g_s^2/3 for 8 dof with the correct factor 1/48 per dof in V (J_B'(0) = pi^2/12, -J_F'(0) = pi^2/24 checked by quadrature to 1e-14). c = 0.95582, T0 = 900.33 MeV, Tc = 903.59 MeV reproduced. Counting variants: real scalar 0.868 (Tc 948), 2 pol 0.887 (938), real+2pol 0.799 (989), one Dirac (4 dof) 0.757 (1017). Only the wrong fermion factor (1/24 per dof) would give c = 1.354, Tc = 758 MeV; the target does not make that error. All variants Tc >= 0.76 GeV."
+  },
+  {
+   "check": "1b. Tc range 0.90-3.1 GeV over resummation variants",
+   "result": "refuted",
+   "evidence": "The 3.1 GeV end (AE_g) is an artefact: the Arnold-Espinosa linear term -(q^2/4pi) m_D T^2 with the nucleon Debye mass m_D = 8.28 T > 2 pi T = 6.28 T gives dc = -0.547, c_eff = 0.082, T0 ~ 3.07 GeV. Outside the static-mode regime; a heavy longitudinal mode can only add a positive Boltzmann-suppressed amount (J_B' > 0): exact J_B'(68.6) gives dc = +4e-5, c_eff = 0.560, T0 ~ 1.18 GeV. Physical range ~0.90-1.2 GeV (LO 0.90, AE_q 1.09-1.14, heavy-mode 1.18). No conclusion of the target depends on the upper end (all need only Tc >= 0.9 GeV)."
+  },
+  {
+   "check": "1c. Weak first-order transition",
+   "result": "undecidable",
+   "evidence": "One-loop cubic E = q^3/(4 pi) = 0.0602 gives Wc/Tc = 2E/lambda = 0.115, but m_h^2/m_V^2 = 2.53 (type II), where 3D U(1)+Higgs lattice results point to a continuous transition; the target itself notes this. Either way latent heat / supercooling are tiny; the order is not established."
+  },
+  {
+   "check": "2. 'Theorem': a0 + a4 W^4 + b W^4 ln W with a minimum at W0 forces b > 0 and a maximum at W = 0",
+   "result": "holds",
+   "evidence": "sympy: U'(W0) = 0, U''(W0) = m^2 give b = m^2/(4 W0^2), a4 = -b(ln W0 + 1/4); U - U(0) - b W^4[ln(W/W0) - 1/4] simplifies to 0; U''(0+) = 0, (U - U0)/W^4 -> -inf. W = 0 is a degenerate (W^4 ln W) maximum. Class-restricted: adding a2 W^2 (S3 class), e.g. a2 = 0.1, W0 = 1, m^2 = 1, gives a local minimum at 0 (U(0.01) = +1.0e-5, barrier 4.7e-3) with W0 still the global minimum (U = -0.0375). So the theorem applies only to the scale-Ward-identity class, as stated. Exact absorption of nucleon and vector loops (pure W^4, W^4 ln W) in D3 confirmed."
+  },
+  {
+   "check": "3. Sign of the nucleon loop near W = 0 and the S3 shift -43,718 MeV^2; B = -0.0148",
+   "result": "holds",
+   "evidence": "sympy S3 counterterms for B W^4 ln(W^2/W0^2): c0 = -B W0^4/2, c2 = 2 B W0^2, c4 = -3B/2, so Delta U''(0) = 4 B W0^2 = STr M^4/(16 pi^2 W0^2) = -43,718.31 MeV^2 (nucleon alone -53,376, vector +9,658). B = (3q^4 - 8g_s^4)/(64 pi^2) = -0.014812. In pure MS-bar the nucleon loop is positive near 0 (+1.98e3 MeV^4 at W = 10 MeV; stabilising sign) and does not touch U''(0); the destabilising -43,718 is the S3-conditioned value. Ratio |B W^4 ln W^2|/|U''(0) W^2/2| = 1.32e-3 at 0.1 W0 reproduced. Tree -7.748e5 + (-43,718) = -8.185e5 MeV^2 reproduced; the quoted -7.61e5 includes the radial loop (not re-derived independently, arithmetic consistent)."
+  },
+  {
+   "check": "4. p ~ -rho within 1% (|1+w| <= 0.01) needs T <= 43-106 MeV",
+   "result": "holds",
+   "evidence": "1 + w = (4/3) rho_r/(rho_r + U0) with p = rho_r/3 - U0: T_D = 106.1 (quartic S3), 89.8 (E^1/4 = 517), 43.4 MeV (250) at g* = 25.25, reproduced. Depends on g* as g*^(-1/4): g* = 14.25 gives 122/104/50 MeV, g* = 61.75 gives 85/72/35 MeV. Range 35-122 MeV over g*; the conclusion (D needs T << Tc and <= 0.1 GeV) is unchanged."
+  },
+  {
+   "check": "5. Thermal bounces at T <= 100 MeV: S3/T = 0.14-2.4 (517), 2.6-73 (SVZ)",
+   "result": "holds",
+   "evidence": "Independent thermal functions + own shooting solver: E517 T = 50: 1.88537 (reported 1.88536), T = 100: 2.42649 (2.42648); E250 T = 50: 45.5042 (45.5042), T = 100: 72.9686 (72.9686). Direct and virial actions agree to 1e-7."
+  },
+  {
+   "check": "6. M and D windows never overlap",
+   "result": "holds",
+   "evidence": "At T_D: S3/T = 2.3 (517) and 42.7 (250) vs 219-225 needed; even for a lifetime of 1/T the threshold is ~130 (estimate: ln(T^3 V_core) at T = 43 MeV, ell = 13.3 km). M windows (T* = 189-904 MeV) all have 1 + w = 0.97-1.30. The quartic has no W = 0 minimum below T0 = 900 MeV at all."
+  },
+  {
+   "check": "7. No de Sitter era in the early universe (vacuum energy 2.5% of radiation at Tc)",
+   "result": "holds",
+   "evidence": "Quartic: U0/rho_rad = 0.026 at Tc; supercooling is bounded by the spinodal T0 = 900 MeV > T_eq = 358-362 MeV, so vacuum domination is impossible. But the 2.5% figure is quartic-specific. Own nucleation scan (H with the vacuum term, g* = 25.25) for the Paper-2 dilaton, favourable variant: E517 T_n = 698 MeV, U0/rho_rad = 0.036, w = 0.29; SVZ E250 T_n = 176.6 MeV, U0/rho_rad = 0.48, w = -0.10 (T_eq = 147 MeV). No acceleration (needs U0 > rho_rad), but the margin for SVZ is only a factor ~2 (g* = 14.25 would give ~0.86)."
+  },
+  {
+   "check": "8. Stars cannot reach Tc (9-30 times hotter than SN cores)",
+   "result": "holds",
+   "evidence": "Tc(LO) = 903.6 MeV / T_SN = 30-100 MeV = 9.0-30.1. With the corrected resummation range (to ~1.2 GeV) 9-39; the 105 upper ratio relies on the 3.1 GeV artefact. Holds for T at mu_B = 0; finite density not covered (check 10)."
+  },
+  {
+   "check": "9. A new boson with mass proportional to W heavier than ~3.1 GeV (n = 1) would be needed to flip U''(0)",
+   "result": "holds",
+   "evidence": "n m_X^4 = 7.614e5 x 16 pi^2 W0^2 = 8.872e13 MeV^4 -> m_X = 3069 MeV (n = 1), 2332 MeV (n = 3), reproduced. Conditional on S3 and m proportional to W; this is the threshold for U''(0) = 0, a real barrier needs slightly more."
+  },
+  {
+   "check": "10. Side finding: round-3 one-loop U(0) left out the vector loop",
+   "result": "holds",
+   "evidence": "The residual equals -3 m_omega^4/(128 pi^2) = -115.934 MeV/fm^3 exactly; sympy confirms that both S3 (c0 = -B W0^4/2) and T4 (Taylor through 4th order at W0 evaluated at 0: -1/2 B W0^4) give the same value, consistent with the identical offset for both round-3 entries (19341.80 and 18228.65 MeV/fm^3 in research_notes/session_2026_11_round3/derived_potentials_result.json). Caveat: round 3's own description lists V_vec in U; the missing piece may be a V_vec(0) = 0 normalisation rather than an omission. The cause cannot be decided (source missing/vacuum/vacuum_oneloop.py is not in the repository)."
+  },
+  {
+   "check": "11. Finite baryon DENSITY (not computed here; sibling agent)",
+   "result": "undecidable",
+   "evidence": "Flag only. At mu_B > 0 two terms of opposite sign enter: the nucleon scalar density g_s rho_s pushes W down (Walecka-type restoration), the W-scaled vector repulsion C_v n^2/(2 y^2) pushes W up and diverges at W -> 0. The target's statement that 'density raises W' is taken from Paper 2 and not derived here; whether a dense window opens is left to dense_matter/."
+  }
+ ],
+ "overall": "PLAUSIBLE",
+ "overall_text": "The central conclusions are reproduced independently. The thermal coefficient c, T0 and Tc at leading order, the S3 shift -43,718 MeV^2, the W^4 ln W theorem (restricted to its class), the low-T bounces (to 1e-6), the T_D window and the 3.07 GeV boson threshold all hold. Refuted: the 3.1 GeV upper end of the Tc range, which is an artefact of applying the daisy formula with m_D = 8.3 T > 2 pi T (physical range ~0.90-1.2 GeV). Undecidable: the order of the transition and the finite-density direction. The 2.5% vacuum fraction applies to the quartic only: for the SVZ dilaton, favourable variant, it is 48% at nucleation (w = -0.10), still with no acceleration.",
+ "corrected_statement": "Однопетлевые и тепловые поправки из действия не делают W = 0 пригодным ложным вакуумом. При T = 0 точка W = 0 остаётся максимумом: для квартики U''(0) ≈ −7,6e5 МэВ² (сдвиг S3 от нуклона и вектора −43 718 МэВ²; в чистом MS-bar петля нуклона знаком стабилизирует, но U''(0) не меняет). Для дилатона в классе a0 + a4 W⁴ + b W⁴ ln W минимум в W0 даёт b = m²/(4W0²) > 0 и вырожденный максимум в W = 0; при добавлении W²-члена (класс S3) теорема не действует. Тепловой коэффициент c = λ/3 + q_φ²/4 + g_s²/3 = 0,956 (8 нуклонных степеней свободы, 3 поляризации). В ведущем порядке T0 = 900 МэВ, Tc = 904 МэВ; с учётом ресуммирования реалистичный диапазон 0,90–1,2 ГэВ, верхняя граница 3,1 ГэВ — артефакт формулы Арнольда–Эспинозы при m_D = 8,3 T > 2πT. Род перехода (слабый первый или непрерывный) не установлен. Эры де Ситтера нет: для квартики вакуум составляет 2,6 % радиации, а спинодаль T0 лежит выше T_eq ≈ 360 МэВ. Для дилатона SVZ (благоприятный вариант) при нуклеации T_n ≈ 177 МэВ вакуум составляет 48 % радиации, w = −0,10: ускорения нет, но запас всего около двух раз. Ядра сверхновых в 9–39 раз холоднее Tc. При T ≤ 100 МэВ S3/T = 0,14–2,4 (517 МэВ) и 2,6–73 (SVZ) против нужных 40–229. Окна M и D не пересекаются; условие D требует T ≤ 35–122 МэВ в зависимости от g*. Чтобы обратить кривизну, нужен новый бозон с массой ∝ W тяжелее ≈ 3,1 ГэВ (n = 1). Конечная барионная плотность здесь не рассчитана и остаётся открытой.",
+ "files": {
+  "script": "research_notes/session_2026_12_w0_vacuum/quantum_thermal/refute/refute_check.py",
+  "raw": "research_notes/session_2026_12_w0_vacuum/quantum_thermal/refute/refute_partial.json",
+  "log": "research_notes/session_2026_12_w0_vacuum/quantum_thermal/refute/log_refute.txt"
+ }
+}

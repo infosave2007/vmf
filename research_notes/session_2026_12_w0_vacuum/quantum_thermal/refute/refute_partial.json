@@ -1,0 +1,410 @@
+{
+ "A_thermal_c": {
+  "Pi_O2_sympy": "T**2*lambda/3",
+  "Pi_real_sympy": "T**2*lambda/4",
+  "parts": {
+   "lambda/3": 0.35,
+   "q^2/4": 0.20750729453665295,
+   "gs^2/3": 0.39831219397165674
+  },
+  "variants": {
+   "claimed O(2)+3pol+8N": {
+    "c": 0.9558194885083097,
+    "T0_MeV": 900.3261672488541,
+    "Tc_LO_3pol_cubic_MeV": 903.5924472365864
+   },
+   "real scalar (no Goldstone)+3pol+8N": {
+    "c": 0.8683194885083096,
+    "T0_MeV": 944.6002129790339,
+    "Tc_LO_3pol_cubic_MeV": 948.3745131018111
+   },
+   "O(2)+2pol+8N": {
+    "c": 0.8866503903294254,
+    "T0_MeV": 934.7847281208709,
+    "Tc_LO_3pol_cubic_MeV": 938.4421348350515
+   },
+   "real+2pol+8N": {
+    "c": 0.7991503903294254,
+    "T0_MeV": 984.631114455469,
+    "Tc_LO_3pol_cubic_MeV": 988.9081084910779
+   },
+   "O(2)+3pol+4N (one Dirac)": {
+    "c": 0.7566633915224813,
+    "T0_MeV": 1011.8973347778417,
+    "Tc_LO_3pol_cubic_MeV": 1016.541273593772
+   },
+   "O(2)+3pol+8N fermion factor doubled (error)": {
+    "c": 1.3541316824799665,
+    "T0_MeV": 756.4101775785888,
+    "Tc_LO_3pol_cubic_MeV": 758.3440621652754
+   }
+  },
+  "full_function_check": "J_B'(0) = pi^2/12, -J_F'(0) = pi^2/24 -> c = sum n_b k_b/12 + sum n_f k_f/24",
+  "JBprime0_vs_pi2_12": [
+   0.8224670334241133,
+   0.8224670334241132
+  ],
+  "minusJFprime0_vs_pi2_24": [
+   0.41123351671207603,
+   0.4112335167120566
+  ]
+ },
+ "B_theorem": {
+  "b_solution": "m2/(4*W0**2)",
+  "a4_solution": "-m2*log(W0)/(4*W0**2) - m2/(16*W0**2)",
+  "U_minus_U0_minus_target_simplifies_to": "0",
+  "U''(0+)": "0",
+  "lim (U-U0)/W^4 as W->0+": "-oo",
+  "result": "b = m^2/(4 W0^2) > 0 iff W0 is a (non-degenerate) minimum; U - U(0) = b W^4 [ln(W/W0) - 1/4] < 0 for 0 < W < W0 e^(1/4); U''(0) = 0, so W = 0 is a degenerate (quartic-log) maximum. Holds; class-restricted.",
+  "counterexample_outside_class": {
+   "a2": 0.1,
+   "W0": 1,
+   "m2": 1,
+   "b": "7/20",
+   "U(0.01)": 9.982506904349042e-06,
+   "barrier_max_on_(0,0.9)": 0.004678040656583104,
+   "U(W0)": -0.037500000000000006,
+   "statement": "with an a2 W^2 term (S3 class) W = 0 can be a local minimum while W0 stays the minimum; so the theorem is specific to the scale-Ward-identity class"
+  }
+ },
+ "C_S3_shift": {
+  "Delta_U''(0)_sympy": "4*B*W0**2",
+  "counterterms": {
+   "c0": "-B*W0**4/2",
+   "c2": "2*B*W0**2",
+   "c4": "-3*B/2"
+  },
+  "B_nucleon_plus_vector": -0.014812115607111102,
+  "shift_MeV2": -43718.314705162986,
+  "closed_form_MeV2": -43718.31470516298,
+  "nucleon_only_shift_MeV2": -53376.0338877594,
+  "vector_only_shift_MeV2": 9657.719182596402,
+  "ratio_BW4lnW2_to_U''W2/2_at_0.1W0": 0.001322105854096804,
+  "pure_MSbar_nucleon_loop_at_W=10,50_MeV": [
+   1983.878164310241,
+   876105.8193900574
+  ],
+  "pure_MSbar_note": "without vacuum conditions the nucleon loop is +|.| W^4 |ln W| near 0 (stabilising sign) and does not change U''(0); the -43718 MeV^2 is the S3-conditioned value (W^2 counterterm). Both statements in the target are correct.",
+  "T4_value_at_0_of_W4ln(W2/W02)_over_W0^4": "-1/2",
+  "S3_a0_over_BW0^4": "-1/2",
+  "vector_offset_MeV_fm3": -115.93418238193512
+ },
+ "D_daisy": {
+  "scalar_daisy_dc": -0.3267588560717117,
+  "long_daisy_dc_q": -0.034743178516406584,
+  "long_daisy_dc_g": -0.5468856748552059,
+  "m_D_over_T_with_nucleons": 8.279670468042928,
+  "2pi": 6.283185307179586,
+  "c_L_exact_heavy": 4.014619805529964e-05,
+  "variants": {
+   "LO": {
+    "c_eff": 0.9558194885083097,
+    "T0_est_MeV": 900.3261672488541
+   },
+   "AE_q linear": {
+    "c_eff": 0.5943174539201913,
+    "T0_est_MeV": 1141.769850739246
+   },
+   "AE_g linear": {
+    "c_eff": 0.08217495758139204,
+    "T0_est_MeV": 3070.5634006908535
+   },
+   "AE_g heavy-mode (exact J_B' for longitudinal, no cubic)": {
+    "c_eff": 0.559931680455769,
+    "T0_est_MeV": 1176.3059486151492
+   },
+   "longitudinal removed entirely + scalar daisy": {
+    "c_eff": 0.5598915342577138,
+    "T0_est_MeV": 1176.3481205021953
+   }
+  },
+  "reported_Tc": {
+   "AE_q": 1086,
+   "AE_g": 3139
+  },
+  "finding": "the 3.1 GeV upper end comes from the Arnold-Espinosa linear term -(q^2/4pi) m_D T^2 with m_D = 8.3 T > 2 pi T, outside the regime where only the static mode is screened; a heavy longitudinal mode can only contribute a positive (Boltzmann-suppressed) amount to the W^2 coefficient (J_B' > 0). Physical range ~0.90-1.2 GeV."
+ },
+ "E_eos": {
+  "T_D_MeV": {
+   "quartic_S3": {
+    "g14.25": 122.38272172795872,
+    "g25.25": 106.07388562651222,
+    "g61.75": 84.823186451722
+   },
+   "E517": {
+    "g14.25": 103.59823110608824,
+    "g25.25": 89.79263381544567,
+    "g61.75": 71.80369866845973
+   },
+   "E250": {
+    "g14.25": 50.092690320998884,
+    "g25.25": 43.41729150006344,
+    "g61.75": 34.71912988184308
+   }
+  },
+  "note": "radiation p = rho_r/3 plus vacuum (p = -U0); 1+w = (4/3) rho_r/(rho_r+U0). Reproduces 105.7/89.8/43.4 at g* = 25.25; g* = 61.75 lowers by 0.80, g* = 14.25 raises by 1.15"
+ },
+ "F_thermal_function_check": {
+  "dJB(0.09) series vs quad": [
+   0.06186318039387793,
+   0.06186341144181062
+  ],
+  "dJF(0.09) series vs quad": [
+   -0.03573451369754023,
+   -0.035732900550447866
+  ]
+ },
+ "F_spot_bounces": {
+  "E517_T50": {
+   "S3_over_T": 1.8853665791961154,
+   "S3_direct_over_T": 1.8853664159727463,
+   "W_barrier": 12.38675624211754,
+   "W_true": 858.9999999376487,
+   "ln_delta": 6.693293434253311,
+   "U0_over_rho_rad": null
+  },
+  "E517_T100": {
+   "S3_over_T": 2.4264856920006577,
+   "S3_direct_over_T": 2.426485692889063,
+   "W_barrier": 27.291786856390168,
+   "W_true": 858.9980808442161,
+   "ln_delta": 6.614331117968728,
+   "U0_over_rho_rad": null
+  },
+  "E250_T50": {
+   "S3_over_T": 45.50419677064621,
+   "S3_direct_over_T": 45.504195928607736,
+   "W_barrier": 50.981607375632905,
+   "W_true": 858.9999970560104,
+   "ln_delta": 6.477014223275714,
+   "U0_over_rho_rad": null
+  },
+  "E250_T100": {
+   "S3_over_T": 72.96858624423217,
+   "S3_direct_over_T": 72.96858498924786,
+   "W_barrier": 115.17584997932457,
+   "W_true": 858.9648791031759,
+   "ln_delta": 6.014967540108846,
+   "U0_over_rho_rad": null
+  }
+ },
+ "F_spot_bounces_reported": {
+  "E517_T50": 1.885,
+  "E517_T100": 2.426,
+  "E250_T50": 45.5,
+  "E250_T100": 72.97
+ },
+ "F_early_universe": {
+  "E250": {
+   "rows": [
+    {
+     "T": 110,
+     "S3_over_T": 80.21225543266569,
+     "S3_direct_over_T": 80.21226076551058,
+     "W_barrier": 129.34910386488863,
+     "W_true": 858.9111874724151,
+     "ln_delta": 5.888825263728153,
+     "U0_over_rho_rad": 3.2118068568022284,
+     "needed_nucleation": 177.08300779471443,
+     "w": -0.683429611407762
+    },
+    {
+     "T": 120,
+     "S3_over_T": 88.45409698851901,
+     "S3_direct_over_T": 88.45409244413294,
+     "W_barrier": 143.98177404654277,
+     "W_true": 858.8044124294732,
+     "ln_delta": 5.746447829468503,
+     "U0_over_rho_rad": 2.2677500091840965,
+     "needed_nucleation": 177.38925354520663,
+     "w": -0.591972051232204
+    },
+    {
+     "T": 130,
+     "S3_over_T": 97.98517779240214,
+     "S3_direct_over_T": 97.98518000226859,
+     "W_barrier": 159.0889317601714,
+     "W_true": 858.6132744261295,
+     "ln_delta": 5.584411380967849,
+     "U0_over_rho_rad": 1.6464431984328778,
+     "needed_nucleation": 177.64435169241702,
+     "w": -0.49617912293644456
+    },
+    {
+     "T": 140,
+     "S3_over_T": 109.20718761968305,
+     "S3_direct_over_T": 109.20719371367575,
+     "W_barrier": 174.69007598699935,
+     "W_true": 858.2980570542504,
+     "ln_delta": 5.398205552630483,
+     "U0_over_rho_rad": 1.224074973720362,
+     "needed_nucleation": 177.85831672055468,
+     "w": -0.40049982618033075
+    },
+    {
+     "T": 150,
+     "S3_over_T": 122.69229137517195,
+     "S3_direct_over_T": 122.69229258160308,
+     "W_barrier": 190.80956200679412,
+     "W_true": 857.8108329538511,
+     "ln_delta": 5.181773430895021,
+     "U0_over_rho_rad": 0.928870403761806,
+     "needed_nucleation": 178.04180727595474,
+     "w": -0.3087491359020379
+    },
+    {
+     "T": 160,
+     "S3_over_T": 139.2842223713282,
+     "S3_direct_over_T": 139.28420723463117,
+     "W_barrier": 207.477297467679,
+     "W_true": 857.0957200009473,
+     "ln_delta": 4.926783711681686,
+     "U0_over_rho_rad": 0.7175302763434056,
+     "needed_nucleation": 178.20600317119494,
+     "w": -0.2236915111784937
+    },
+    {
+     "T": 170,
+     "S3_over_T": 160.27724610465904,
+     "S3_direct_over_T": 160.2772324082081,
+     "W_barrier": 224.7297047617628,
+     "W_true": 856.0888942967727,
+     "ln_delta": 4.621424412045075,
+     "U0_over_rho_rad": 0.563020847337094,
+     "needed_nucleation": 178.36262139109272,
+     "w": -0.14695102397071505
+    },
+    {
+     "T": 180,
+     "S3_over_T": 187.75169319533043,
+     "S3_direct_over_T": 187.75168989927138,
+     "W_barrier": 242.6111260856683,
+     "W_true": 854.7181376980136,
+     "ln_delta": 4.248287527565374,
+     "U0_over_rho_rad": 0.44795061909809314,
+     "needed_nucleation": 178.52425294105794,
+     "w": -0.07915828361339643
+    },
+    {
+     "T": 190,
+     "S3_over_T": 225.24747168258355,
+     "S3_direct_over_T": 225.24745474534149,
+     "W_barrier": 261.1757346414704,
+     "W_true": 852.9016793034862,
+     "ln_delta": 3.7804067630997538,
+     "U0_over_rho_rad": 0.36083259175759413,
+     "needed_nucleation": 178.70520805703643,
+     "w": -0.02020767182592528
+    },
+    {
+     "T": 200,
+     "S3_over_T": 279.2378532792065,
+     "S3_direct_over_T": 279.2378615826888,
+     "W_barrier": 280.49027152613473,
+     "W_true": 850.5460821878025,
+     "ln_delta": 3.1732167555416178,
+     "U0_over_rho_rad": 0.2939004011902589,
+     "needed_nucleation": 178.92320225830764,
+     "w": 0.03047601817481473
+    },
+    {
+     "T": 215,
+     "S3_over_T": 423.5979480197803,
+     "S3_direct_over_T": 423.59793517985474,
+     "W_barrier": 311.056116489619,
+     "W_true": 845.758836768901,
+     "ln_delta": 1.8061186878005973,
+     "U0_over_rho_rad": 0.22007277611275494,
+     "needed_nucleation": 179.37650228509466,
+     "w": 0.09283098470685919
+    },
+    {
+     "T": 230,
+     "S3_over_T": 790.5023784739328,
+     "S3_direct_over_T": 790.502472973145,
+     "W_barrier": 343.88568767260085,
+     "W_true": 839.0467466588034,
+     "ln_delta": -0.8320012020574539,
+     "U0_over_rho_rad": 0.16803850826162509,
+     "needed_nucleation": 180.1297323182646,
+     "w": 0.1415148763525906
+    }
+   ],
+   "T_n_MeV": 176.62157120326162,
+   "U0_over_rho_rad_at_Tn": 0.48322031716796904,
+   "w_at_Tn": -0.10105510428877273,
+   "accelerating(U0>rho_rad)": false,
+   "T_eq_vac_rad_MeV": 147.2583874355739
+  },
+  "E517": {
+   "rows": [
+    {
+     "T": 600,
+     "S3_over_T": 21.29100272889936,
+     "S3_direct_over_T": 21.29100232159562,
+     "W_barrier": 269.1064929509374,
+     "W_true": 799.7338953449803,
+     "ln_delta": 3.1530764273263854,
+     "U0_over_rho_rad": 0.0663784478210412,
+     "needed_nucleation": 171.05486994707934,
+     "w": 0.2503378477479248
+    },
+    {
+     "T": 650,
+     "S3_over_T": 41.23371293099495,
+     "S3_direct_over_T": 41.23371642414456,
+     "W_barrier": 307.76676881717253,
+     "W_true": 778.7806457156462,
+     "ln_delta": 0.911908515207758,
+     "U0_over_rho_rad": 0.04819241252116908,
+     "needed_nucleation": 171.760558768329,
+     "w": 0.2720310864742169
+    },
+    {
+     "T": 680,
+     "S3_over_T": 82.49475277017912,
+     "S3_direct_over_T": 84.09073035541135,
+     "W_barrier": 333.8048965121607,
+     "W_true": 763.2408056493438,
+     "ln_delta": -2.359324109427212,
+     "U0_over_rho_rad": 0.04023429940901343,
+     "needed_nucleation": 172.63553715105743,
+     "w": 0.2817625164742576
+    },
+    {
+     "T": 700,
+     "S3_over_T": 183.40434872858788,
+     "S3_direct_over_T": 236.57283498679521,
+     "W_barrier": 352.7525992045062,
+     "W_true": 751.2402312368089,
+     "ln_delta": -7.896630661157062,
+     "U0_over_rho_rad": 0.03582943289299017,
+     "needed_nucleation": 173.7265118485612,
+     "w": 0.28721321386807686
+    },
+    {
+     "T": 715,
+     "S3_over_T": 558.1953551641949,
+     "S3_direct_over_T": 1013.435877550341,
+     "W_barrier": 368.020689625334,
+     "W_true": 741.1556497130388,
+     "ln_delta": -20.646067585264504,
+     "U0_over_rho_rad": 0.032916066198462594,
+     "needed_nucleation": 175.31685972273456,
+     "w": 0.29084383229755
+    }
+   ],
+   "T_n_MeV": 698.0609155370457,
+   "U0_over_rho_rad_at_Tn": 0.036229205004914104,
+   "w_at_Tn": 0.2867166133645213,
+   "accelerating(U0>rho_rad)": false,
+   "T_eq_vac_rad_MeV": 304.54959308634426
+  }
+ },
+ "G_min_boson": {
+  "n_m4_needed_MeV4": 88719467847233.23,
+  "m_n1_MeV": 3069.0554284502323,
+  "m_n3_MeV": 2331.9778357792243
+ },
+ "wall_s": 24.168524742126465
+}
