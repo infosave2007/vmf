@@ -1,0 +1,217 @@
+{
+  "evidence_weight": 0.0,
+  "frontier_id": "FRONTIER46_PRACTICAL_APPLICATIONS_BENCHMARKS",
+  "gates": {
+    "G1_hayward_beats_uniform_and_reinhard_on_kv4_and_audio_thd": true,
+    "G2_cuscuton_damper_cuts_spike_torque_and_kick_without_slowing_step": true,
+    "G3_cumulant_monitor_high_auc_on_ai_collapse_and_bearing_impacts": true,
+    "G4_passive_linkk_eis_validator_high_auc": true,
+    "all_gates_passed": true
+  },
+  "observed_likelihood": null,
+  "schema_version": "nvg_frontier46_practical_applications_benchmarks_audit.v1",
+  "source_sha256": "301ca7df2d78f531d754513d524a8d53d58a7e12a71d8a955d15038a1bf05a36",
+  "status": "PASS_PRACTICAL_APPLICATIONS_BENCHMARKS_ZERO_EVIDENCE",
+  "study1_hayward_anti_outlier_compander": {
+    "audio_limiter_THD_percent": {
+      "amp_0.25": {
+        "Hard_Clip_THD_pct": 1.1944534987870104e-13,
+        "Hayward_H3_THD_pct": 0.15123629612198217,
+        "Reinhard_THD_pct": 3.754572479210982,
+        "tanh_THD_pct": 0.51283832437466
+      },
+      "amp_0.35": {
+        "Hard_Clip_THD_pct": 1.1906654369081132e-13,
+        "Hayward_H3_THD_pct": 0.4090373189353009,
+        "Reinhard_THD_pct": 5.013139669171324,
+        "tanh_THD_pct": 0.9906277137366046
+      },
+      "amp_0.50": {
+        "Hard_Clip_THD_pct": 1.1944534987870104e-13,
+        "Hayward_H3_THD_pct": 1.1437710920019235,
+        "Reinhard_THD_pct": 6.705459020279041,
+        "tanh_THD_pct": 1.9617821699590543
+      },
+      "amp_0.70": {
+        "Hard_Clip_THD_pct": 1.1906654369081132e-13,
+        "Hayward_H3_THD_pct": 2.840820982425084,
+        "Reinhard_THD_pct": 8.669258486447703,
+        "tanh_THD_pct": 3.644110644176252
+      }
+    },
+    "hdr_tonemap": {
+      "Hayward_H3": {
+        "highlight_slope_at_5p0": 0.0015830912184882954,
+        "midtone_rel_err_at_0p30": 0.008841327204190027
+      },
+      "Reinhard": {
+        "highlight_slope_at_5p0": 0.027777777777777776,
+        "midtone_rel_err_at_0p30": 0.23076923076923078
+      },
+      "tanh": {
+        "highlight_slope_at_5p0": 0.00018158323094380667,
+        "midtone_rel_err_at_0p30": 0.028957958494696956
+      }
+    },
+    "kv_cache_compression": {
+      "3bit": {
+        "Hayward_H3": {
+          "attention_output_rel_L2_error": 0.6838219630920988,
+          "normal_tokens_SQNR_dB": 1.1178143145330768,
+          "overall_SQNR_dB": 9.21173727188712
+        },
+        "Reinhard": {
+          "attention_output_rel_L2_error": 0.6966994804772132,
+          "normal_tokens_SQNR_dB": 1.52521466208575,
+          "overall_SQNR_dB": 9.559413031915758
+        },
+        "Uniform": {
+          "attention_output_rel_L2_error": 0.7320824411351144,
+          "normal_tokens_SQNR_dB": 0.011438522472873669,
+          "overall_SQNR_dB": 8.615726992939575
+        },
+        "tanh": {
+          "attention_output_rel_L2_error": 0.6920004918817497,
+          "normal_tokens_SQNR_dB": 1.0013446548793168,
+          "overall_SQNR_dB": 9.111478425309745
+        }
+      },
+      "4bit": {
+        "Hayward_H3": {
+          "attention_output_rel_L2_error": 0.47231245519756576,
+          "normal_tokens_SQNR_dB": 6.469750829774187,
+          "overall_SQNR_dB": 13.641326684827389
+        },
+        "Reinhard": {
+          "attention_output_rel_L2_error": 0.38278763567735263,
+          "normal_tokens_SQNR_dB": 8.650186327981608,
+          "overall_SQNR_dB": 16.466466882785525
+        },
+        "Uniform": {
+          "attention_output_rel_L2_error": 0.5998342890180763,
+          "normal_tokens_SQNR_dB": 1.748262180241999,
+          "overall_SQNR_dB": 10.457381302516826
+        },
+        "tanh": {
+          "attention_output_rel_L2_error": 0.4315711414277869,
+          "normal_tokens_SQNR_dB": 6.435509200214426,
+          "overall_SQNR_dB": 14.077580402715524
+        }
+      }
+    }
+  },
+  "study2_cuscuton_kinetic_damper": {
+    "clean_step": {
+      "Cuscuton_Damper": {
+        "control_effort_int_u2_dt": 28.23507002077767,
+        "max_overshoot_pct": 8.063405465876027,
+        "peak_actuator_torque": 16.0,
+        "post_spike_control_effort_int_u2_dt": 0.0,
+        "settling_time_2pct_s": 1.582,
+        "spike_position_kick": 0.0
+      },
+      "Hard_Clamped_PD": {
+        "control_effort_int_u2_dt": 16.257365313795276,
+        "max_overshoot_pct": 0.0,
+        "peak_actuator_torque": 16.0,
+        "post_spike_control_effort_int_u2_dt": 0.0,
+        "settling_time_2pct_s": 1.458,
+        "spike_position_kick": 0.0
+      },
+      "Linear_PD": {
+        "control_effort_int_u2_dt": 16.257365313795276,
+        "max_overshoot_pct": 0.0,
+        "peak_actuator_torque": 16.0,
+        "post_spike_control_effort_int_u2_dt": 0.0,
+        "settling_time_2pct_s": 1.458,
+        "spike_position_kick": 0.0
+      }
+    },
+    "sensor_spike_15x": {
+      "Cuscuton_Damper": {
+        "control_effort_int_u2_dt": 28.62429777013874,
+        "max_overshoot_pct": 7.2959937714608625,
+        "peak_actuator_torque": 9.001414909978214,
+        "post_spike_control_effort_int_u2_dt": 5.40179112122666,
+        "settling_time_2pct_s": 1.55,
+        "spike_position_kick": 0.07295993771460862
+      },
+      "Hard_Clamped_PD": {
+        "control_effort_int_u2_dt": 20.666599077161717,
+        "max_overshoot_pct": 0.0,
+        "peak_actuator_torque": 16.0,
+        "post_spike_control_effort_int_u2_dt": 5.429904618568513,
+        "settling_time_2pct_s": 1.568,
+        "spike_position_kick": 0.3084410411719821
+      },
+      "Linear_PD": {
+        "control_effort_int_u2_dt": 291.21485963620853,
+        "max_overshoot_pct": 0.0,
+        "peak_actuator_torque": 121.71208215325112,
+        "post_spike_control_effort_int_u2_dt": 275.9781651776154,
+        "settling_time_2pct_s": 1.928,
+        "spike_position_kick": 0.39114425017658905
+      }
+    }
+  },
+  "study3_cumulant_early_warning_monitor": {
+    "ai_logit_collapse": {
+      "Cumulant_Monitor_ROC_AUC": 0.91659375,
+      "Cumulant_Monitor_best_OP": {
+        "f1": 0.885207100591716,
+        "fpr": 0.1775,
+        "threshold": 4.156098796623877,
+        "tpr": 0.935
+      },
+      "Shannon_Entropy_ROC_AUC": 0.86665,
+      "Variance_ROC_AUC": 0.50481875
+    },
+    "bearing_micro_impacts": {
+      "SNR_-10dB": {
+        "Cumulant_KappaSig2_ROC_AUC": 0.9660625,
+        "Cumulant_KappaSig2_best_OP": {
+          "f1": 0.9156327543424317,
+          "fpr": 0.0925,
+          "threshold": 0.26330944382879895,
+          "tpr": 0.9225
+        },
+        "Excess_Kurtosis_ROC_AUC": 0.9635125,
+        "RMS_Energy_ROC_AUC": 0.8519125
+      },
+      "SNR_-13dB": {
+        "Cumulant_KappaSig2_ROC_AUC": 0.75489375,
+        "Cumulant_KappaSig2_best_OP": {
+          "f1": 0.7274633123689728,
+          "fpr": 0.5175,
+          "threshold": -0.06285099972402097,
+          "tpr": 0.8675
+        },
+        "Excess_Kurtosis_ROC_AUC": 0.7525875,
+        "RMS_Energy_ROC_AUC": 0.68585
+      },
+      "SNR_-6dB": {
+        "Cumulant_KappaSig2_ROC_AUC": 1.0,
+        "Cumulant_KappaSig2_best_OP": {
+          "f1": 1.0,
+          "fpr": 0.0,
+          "threshold": 1.247490992908602,
+          "tpr": 1.0
+        },
+        "Excess_Kurtosis_ROC_AUC": 0.99999375,
+        "RMS_Energy_ROC_AUC": 0.99196875
+      }
+    }
+  },
+  "study4_passive_linkk_eis_validator": {
+    "Naive_MinRe_ROC_AUC": 0.6221,
+    "Passive_LinKK_ROC_AUC": 0.999975,
+    "Passive_LinKK_best_OP": {
+      "f1": 0.9975062344139651,
+      "fpr": 0.005,
+      "threshold": 0.00733487952380538,
+      "tpr": 1.0
+    },
+    "faulty_median_KK_rel_residual": 0.039413684779267794,
+    "healthy_median_KK_rel_residual": 0.005228859684305018
+  }
+}

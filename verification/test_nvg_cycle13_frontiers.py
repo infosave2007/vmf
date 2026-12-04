@@ -315,3 +315,25 @@ def test_frontier45_dark_sector_w_phase_transition_unification() -> None:
     assert all(r["Delta_Neff_post_WD_decay_at_BBN"] < 0.12 for r in rows)
     assert len(d["joint_viable_xi_D_values"]) >= 2
     assert 0.8 in d["joint_viable_xi_D_values"]
+
+
+def test_frontier46_practical_applications_benchmarks() -> None:
+    d = _check_spec_v2(
+        "nvg_frontier46_practical_applications_benchmarks_audit_results.json",
+        "nvg_frontier46_practical_applications_benchmarks_audit.py",
+    )
+    s1 = d["study1_hayward_anti_outlier_compander"]
+    kv4 = s1["kv_cache_compression"]["4bit"]
+    assert kv4["Hayward_H3"]["overall_SQNR_dB"] > kv4["Uniform"]["overall_SQNR_dB"] + 2.0
+    assert s1["audio_limiter_THD_percent"]["amp_0.35"]["Hayward_H3_THD_pct"] < 0.6
+
+    s2 = d["study2_cuscuton_kinetic_damper"]["sensor_spike_15x"]
+    assert s2["Cuscuton_Damper"]["peak_actuator_torque"] < s2["Linear_PD"]["peak_actuator_torque"] * 0.25
+    assert s2["Cuscuton_Damper"]["spike_position_kick"] < s2["Hard_Clamped_PD"]["spike_position_kick"] * 0.35
+
+    s3 = d["study3_cumulant_early_warning_monitor"]
+    assert s3["ai_logit_collapse"]["Cumulant_Monitor_ROC_AUC"] > 0.90
+    assert s3["bearing_micro_impacts"]["SNR_-10dB"]["Cumulant_KappaSig2_ROC_AUC"] > 0.95
+
+    s4 = d["study4_passive_linkk_eis_validator"]
+    assert s4["Passive_LinKK_ROC_AUC"] > 0.99
