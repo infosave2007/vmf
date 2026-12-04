@@ -1,0 +1,62 @@
+{
+  "target": "research_notes/session_2026_12_baby_universes/causal/ (result.json, computed_results.json, causal_baby_universe_audit.py, declared_before_compute.json)",
+  "compute": {
+    "script": "research_notes/session_2026_12_baby_universes/causal/refute/refute_causal.py",
+    "numbers": "research_notes/session_2026_12_baby_universes/causal/refute/refute_computed.json"
+  },
+  "checks": [
+    {
+      "check": "1a. Frontier-15 scales and gamma definition vs the author's code",
+      "result": "holds",
+      "evidence": "rho_c = (lambda_W/4) W0^4 = 1.4292e11 MeV^4, ell = 2.20167 km, M_baby(gamma->0) = 0.74551 M_sun, M_crit(Hayward) = 1.93689 M_sun, ratio 2/(3 sqrt 3) = 0.38490. Author code (verification/nvg_frontier15_baby_universe_israel_larged.py, _nvg_vacuum_scales): gamma_qcd = 2 pi G_N sigma / ell_inv, i.e. 2 pi G sigma ell with hbar=c=1, dimensionless; value 1.43999e-19 = kappa ell/2 with kappa = 4 pi G sigma/c^4 = 1.308e-22 1/m."
+    },
+    {
+      "check": "1b. BGG junction re-derived symbolically; reduction to r_s = ell",
+      "result": "holds",
+      "evidence": "sympy solve of beta_D - beta_S = kappa R, beta_D^2 - beta_S^2 = f_D - f_S gives beta_D = M/(kappa R^2) + kappa R/2 - R/(2 kappa ell^2), identical to (2M~ - x^3(1-4gamma^2))/(4 gamma x^2) with kappa = 2 gamma/ell. Series of the minimum: g_min = 1 + 8 gamma^2/9, M~_c = 1/2 - (2/3) gamma^2 (= 1/2 - 1.38e-38 at gamma_QCD). M~ = 1/2 <=> 2GM/c^2 = ell, i.e. r_s = ell; wall gravity enters only at O(gamma^2)."
+    },
+    {
+      "check": "1c. Hayward window: for 1.937 < M < 2.109 M_sun the pinch sphere r0 is not trapped",
+      "result": "holds",
+      "evidence": "Exact: f_Hayward(r0 = (2 M ell^2)^(1/3)) = 1 - r0^2/(2 ell^2) = 1 - (2M~)^(2/3)/2, so r0 is trapped iff M~ > sqrt(2), i.e. M > 2.10862 M_sun; horizons exist for M~ > 3 sqrt(3)/4 (1.93689 M_sun). Window [1.937, 2.109] M_sun confirmed analytically."
+    },
+    {
+      "check": "2a. Above threshold the wall starts on the white-hole singularity, eps_out flips inside r_s, exits into region III",
+      "result": "holds",
+      "evidence": "min over R of Rdot^2 = 0.931, 4.645, 1.216e4 (M = 2, 10, 1e6 M_sun) > 0, so R(tau) is monotonic. Convention-free argument: the expanding branch has dR/dtau > 0 at R < r_s, which is impossible in region II (r decreases along every future causal curve there), so the wall is in region IV. eps_out flips at 3.059, 5.231, 242.81 km < r_s = 5.907, 29.53, 2.953e6 km; sign(beta_S) at R = r_s is -1 for all three, so the wall crosses U = 0 into region III. This is the Farhi-Guth 1987 result; the sign conventions match it."
+    },
+    {
+      "check": "2b. Is there a collapse-formed solution with the wall emerging from inside the black-hole region?",
+      "result": "holds (within the thin-wall vacuum model); undecidable beyond it",
+      "evidence": "In the dS/Schwarzschild thin-wall system the only region-II branch is the time reverse (dR/dtau < 0), a deflating bubble that ends on the future singularity. So no such solution exists in the model. But the general Farhi-Guth obstacle assumes the NEC, and the target itself finds that the NVG cuscuton sector violates the NEC (total at rho > rho_c/2) inside the horizon, exactly where a collapse-formed baby would need it. 'No baby in a collapse-formed hole' is proven only for the vacuum thin-wall model, not for NVG with the cuscuton."
+    },
+    {
+      "check": "3. Hayward energy conditions (sympy Einstein tensor) and DEC/SEC radii",
+      "result": "holds (one wording error)",
+      "evidence": "eps = 3M^2 ell^2/(2 pi (r^3 + 2M ell^2)^2) -> 3/(8 pi ell^2) at r = 0; eps + p_r = 0 identically; eps + p_t = 9 M^2 ell^2 r^3/(2 pi (...)^3) >= 0 (WEC holds); eps + p_r + 2p_t is proportional to (r^3 - M ell^2), so the SEC fails for r < (G M ell^2/c^2)^(1/3); eps - p_t is proportional to (4 M ell^2 - r^3), so the DEC fails for r > (4 G M ell^2/c^2)^(1/3) (including the whole exterior). The cuscuton zone ends at r <= 0.5916 r_+ (maximum at extremality). Wording error: the cuscuton SECTOR alone has T_kk = L_X (k.dPsi)^2 < 0 wherever dPsi != 0; only the matter+cuscuton TOTAL is confined to rho > rho_c/2. Mapping that homogeneous law onto Hayward radii is also internally inconsistent: the target notes that the completion's effective energy is <= rho_c/4, so it cannot source a Hayward core of density rho_c."
+    },
+    {
+      "check": "4a. U_W''(0) and roll-off, quartic potential used in Frontier 15 / Paper 2 main text",
+      "result": "holds",
+      "evidence": "U_W = (lambda_W/4)(W^2 - W0^2)^2: U''(0) = -lambda_W W0^2 = -7.748e5 MeV^2, tachyonic mass 880.21 MeV = m_W/sqrt2. With Hubble friction the growth rate is still 880.2 MeV (m/H = 9.8e18). Roll to W0/2: 3.35e-23 s (4.57e-18 e-folds) from a seed of H/2pi; 8.4e-25 s from the more appropriate seed m/2pi (for m >> H the instability is driven by modes k ~ m). Target's 3.4e-23 s / 4.6e-18 e-folds reproduced; the choice of seed only shortens it."
+    },
+    {
+      "check": "4b. Can a static de Sitter core at rho_c = U_W(0) exist at all?",
+      "result": "holds, and the problem is wider than the target says",
+      "evidence": "W = 0 is an exact but unstable static solution; the e-folding time of the core is 1/m = 7.5e-25 s against ell/c = 7.34 us. No static kink joins W = 0 and W0 (first integral W'^2/2 - U = const cannot vanish at both ends because U(0) = rho_c > 0 = U(W0)); sigma = int_0^W0 sqrt(2U) dW is half the Z2 kink tension (-W0 -> +W0), whose centre is W = 0. So identifying rho_c = U_W(0) with a de Sitter vacuum energy is inconsistent for the baby (Frontier 15) and also for the static Hayward core used in Frontiers 4/16/22. Sensitivity: Paper 2's Migdal-Shifman variant U_MS has U''(0) = 0 (no 880 MeV tachyon, still a maximum), rho_c halves to 7.146e10 MeV^4 (ell = 3.114 km, M_baby = 1.054 M_sun, M_crit = 2.739 M_sun), and the hilltop roll (ODE in dS) takes 1.54 e-folds (16 us). 'Cannot inflate' survives; the numbers 880 MeV and 4.6e-18 e-folds are specific to the quartic potential."
+    },
+    {
+      "check": "5a. FGG exponent and rate",
+      "result": "holds (arithmetic)",
+      "evidence": "B_wall,max = (8 pi/3) gamma^2 ell^2/G = 3.223e39 -> log10 rate = -1.40e39; S_dS = 5.830e76 -> -2.53e76; B_wall(M = 0.149 M_sun) = 1.10e39. The analytic small-gamma formula is the target's, checked against its own WKB; the horizon term (sign ambiguity) was not recomputed."
+    },
+    {
+      "check": "5b. Verdict 'no classical connection in any channel' and sibling futures never overlapping",
+      "result": "refuted",
+      "evidence": "(i) The target's own table gives a one-way parent -> baby YES for the FMM variant. In the Hayward metric that NVG actually uses, the maximal extension through the static core (r_+ -> r_- ~ ell -> static dS patch -> outgoing r_- -> new asymptotic region) is the same causal pattern: a one-way classical channel from parent to a new region. It is 'sealed' only by mass inflation, which was quoted from the literature (Carballo-Rubio et al. 2018), not computed, and the literature disputes it (Bonanno-Khosravi-Saueressig 2021 find non-exponential growth in some settings). So it is undecidable here, not NO. (ii) 'J+(baby1) n J+(baby2) empty in every model' contradicts the target's own statement that in eternal BGG the baby's light reaches parent region I from the white-hole epoch: two such babies' futures overlap in the parent universe. For collapse-formed holes the claim is empty, because the BGG baby does not exist there. (iii) NEC violation by the cuscuton behind the horizon removes the theorem-level obstacle to collapse-formed babies (see 2b). Robust statement: baby -> parent signalling is impossible for collapse-formed holes, because the event horizon persists (NVG evaporation freezes at M_crit)."
+    }
+  ],
+  "overall": "PLAUSIBLE",
+  "overall_note": "Every number and analytic statement checked (threshold, gamma, r_s = ell, the 0.385 ratio, the 2.109 M_sun window, white-hole origin, flip radii, Hayward EC radii, tachyon, FGG exponents) reproduces. The causal summary overreaches: parent -> new region is a classical one-way channel in the FMM variant and in the Hayward extension, the latter not shown to be closed. 'Sibling futures never overlap' is false in the only model where BGG babies exist (eternal). The no-baby result for collapse-formed holes rests on the NEC, which the NVG cuscuton violates inside the horizon.",
+  "corrected_statement": "Числа Frontier 15 воспроизводятся точно: ρ_c = 1.429e11 МэВ⁴, ℓ = 2.2017 км, γ_QCD = 2πGσℓ/c⁴ = 1.44e-19, M̃_c = 1/2 − (2/3)γ², то есть r_s = ℓ и M_baby = 0.7455 M_sun. Это порог для резкого ядра; у Хейворда с тем же ρ_c порог 1.9369 M_sun (отношение 2/(3√3)), и сфера r0 не захвачена при 1.937 < M < 2.109 M_sun (точно: M̃ < √2). В тонкостенной вакуумной модели BGG стенка выше порога рождается на белодырной сингулярности (r0 = 3.06 / 5.23 / 243 км < r_s) и уходит в область III. Поэтому сигнала родитель → младенец в модели BGG нет, а для коллапсной дыры такого младенца нет вовсе. Сигнал младенец → родитель для коллапсной дыры невозможен в любой модели, потому что горизонт сохраняется. Однако односторонний классический канал родитель → новая область существует в варианте FMM и в максимальном продолжении метрики Хейворда через статическое ядро. Его закрытие массовой инфляцией на r_- здесь не вычислено и в литературе спорно, поэтому этот канал не закрыт, а остаётся нерешённым. Утверждение «будущее братьев никогда не пересекается» верно для FMM, но неверно для вечной модели BGG: свет обоих младенцев доходит до области I родителя. Запрет на рождение младенца в коллапсной дыре опирается на NEC, а сектор кускутона NVG нарушает NEC внутри горизонта, так что для NVG с кускутоном этот запрет не доказан. Условия энергии Хейворда подтверждены: ε + p_r = 0, WEC выполняется, SEC нарушается при r < (GMℓ²/c²)^{1/3}, DEC нарушается при r > (4GMℓ²/c²)^{1/3}. Сам кускутон нарушает NEC везде, где он активен; полный тензор нарушает её только при ρ > ρ_c/2, то есть при r ≤ 0.59 r_+. W = 0 — вершина U_W: для квартичного потенциала тахионная масса 880 МэВ, скатывание за 3e-23 с (≈ 5e-18 e-фолдов), поэтому ни младенец, ни статическое де-ситтеровское ядро Хейворда при ρ_c = U_W(0) не может быть долгоживущим вакуумом. В варианте Мигдала–Шифмана из Paper 2 U''(0) = 0, ρ_c вдвое меньше (ℓ = 3.11 км, M_baby = 1.054 M_sun), скатывание занимает ≈ 1.5 e-фолда; вывод «не инфлирует» сохраняется. Показатель FGG: B_wall ≤ 3.2e39, полный B ~ S_dS = 5.8e76."
+}

@@ -1,0 +1,128 @@
+{
+  "1_scales": {
+    "rho_c_MeV4": 142922947167.2625,
+    "ell_km": 2.2016728785467903,
+    "M_baby_gamma0_Msun": 0.7455084472659438,
+    "M_crit_Hayward_Msun": 1.9368877622045966,
+    "ratio": 0.3849001794597505,
+    "gamma": 1.4399945951850835e-19,
+    "author_code_gamma_formula": "2 pi G_N sigma_wall / ell_inv  (ell_inv = 1/ell)  == 2 pi G sigma ell, hbar=c=1, dimensionless"
+  },
+  "1_junction": {
+    "beta_D_matches_target_formula": true,
+    "beta_D_solved": "M/(R**2*kappa) + R*kappa/2 - R/(2*ell**2*kappa)",
+    "g_min_series": "8*g**2/9 + 1",
+    "M_tilde_c_series": "1/2 - 2*g**2/3",
+    "M_tilde_c_at_gamma_QCD_minus_half": -1.382389622774835e-38,
+    "reduction": "M~_c -> 1/2 <=> 2GM/c^2 = ell, i.e. r_s = ell (gamma->0); O(gamma^2)=1e-38 correction"
+  },
+  "2_causal": {
+    "rows": [
+      {
+        "M_Msun": 2.0,
+        "min_Rdot2": 0.9307155064210529,
+        "x_at_min": 1.3895018914780408,
+        "Rdot_never_zero": true,
+        "eps_out_flip_km": 3.0592286291566677,
+        "r_s_km": 5.906500152,
+        "flip_inside_r_s": true,
+        "sign_beta_S_at_r_s": -1,
+        "sign_beta_D_at_r_s": -1
+      },
+      {
+        "M_Msun": 10.0,
+        "min_Rdot2": 4.645446388217795,
+        "x_at_min": 2.376014812289224,
+        "Rdot_never_zero": true,
+        "eps_out_flip_km": 5.231207371242627,
+        "r_s_km": 29.532500759999998,
+        "flip_inside_r_s": true,
+        "sign_beta_S_at_r_s": -1,
+        "sign_beta_D_at_r_s": -1
+      },
+      {
+        "M_Msun": 1000000.0,
+        "min_Rdot2": 12161.745539491625,
+        "x_at_min": 110.28483821220225,
+        "Rdot_never_zero": true,
+        "eps_out_flip_km": 242.81113720672636,
+        "r_s_km": 2953250.076,
+        "flip_inside_r_s": true,
+        "sign_beta_S_at_r_s": -1,
+        "sign_beta_D_at_r_s": -1
+      }
+    ],
+    "argument": "Above threshold Rdot^2>0 for all R, so R is monotonic; the expanding branch has dR/dtau>0 at R<r_s. In Schwarzschild r decreases along every future causal curve in region II, so a wall with dR/dtau>0 at R<r_s can only be in region IV (white hole). This uses no eps sign convention. beta_S<0 at R=r_s => the wall enters region III. The only collapse-compatible branch is the time reverse (dR/dtau<0, region II), which is a deflating bubble ending on the future singularity, not a baby.",
+    "f_Hayward_at_r0_exact": "-2**(2/3)*M**(2/3)/(2*ell**(2/3)) + 1",
+    "r0_trapped_iff_M_tilde_gt": "sqrt(2)",
+    "window_upper_Msun": 2.10861631397441,
+    "window_lower_Msun": 1.9368877622045966
+  },
+  "3_energy_conditions": {
+    "eps": "3*M**2*ell**2/(2*pi*(2*M*ell**2 + r**3)**2)",
+    "p_r": "-3*M**2*ell**2/(2*pi*(2*M*ell**2 + r**3)**2)",
+    "p_t": "3*M**2*ell**2*(-M*ell**2 + r**3)/(pi*(2*M*ell**2 + r**3)**3)",
+    "eps_at_r0_equals_3_over_8pi_ell2": true,
+    "eps_plus_p_r": "0",
+    "eps_plus_p_t": "9*M**2*ell**2*r**3/(2*pi*(2*M*ell**2 + r**3)**3)",
+    "eps_plus_pr_plus_2pt": "6*M**2*ell**2*(-M*ell**2 + r**3)/(pi*(2*M*ell**2 + r**3)**3)",
+    "eps_minus_p_t": "-3*M**2*ell**2*(-4*M*ell**2 + r**3)/(2*pi*(2*M*ell**2 + r**3)**3)",
+    "SEC_zero_radius": [
+      "M**(1/3)*ell**(2/3)"
+    ],
+    "DEC_zero_radius": [
+      "2**(2/3)*M**(1/3)*ell**(2/3)"
+    ],
+    "inside_horizon_note": "T^t_t = T^r_r (eps+p_r=0) so the (t,r) block is boost invariant; conditions unchanged where f<0",
+    "max_r_cuscNEC_over_r_plus": 0.5916450386459883,
+    "cuscuton_alone": "T_kk = L_X (k.dPsi)^2 < 0 for every null k wherever dPsi != 0: the cuscuton sector alone violates NEC everywhere it is active; only the matter+cuscuton total is confined to rho>rho_c/2."
+  },
+  "4_hilltop": {
+    "quartic_U_pp_0_MeV2": -774775.05,
+    "m_tach_MeV": 880.2130707959295,
+    "growth_rate_with_Hubble_friction_MeV": 880.2130707959295,
+    "H_core_MeV": 8.962593050164895e-17,
+    "m_over_H": 9.820964377934522e+18,
+    "quartic_roll_to_W0_over_2": {
+      "seed_H_over_2pi": {
+        "efolds": 4.566902401302384e-18,
+        "time_s": 3.3539286562578523e-23,
+        "log_factor": 44.85138580069435
+      },
+      "seed_m_tach_over_2pi": {
+        "efolds": 1.140758443520905e-19,
+        "time_s": 8.377718850531529e-25,
+        "log_factor": 1.120334803764684
+      }
+    },
+    "target_numbers": {
+      "t_roll_s": 3.4057613057131495e-23,
+      "efolds": 4.637e-18
+    },
+    "static_dS_core_lifetime_s": 7.477870742192161e-25,
+    "kink_check": "U(0)=rho_c>0, U(W0)=0: first integral W'^2/2 - U = const cannot vanish at both ends -> no static kink 0->W0; sigma=int sqrt(2U) is half the Z2 kink (-W0 -> +W0) tension whose centre is W=0",
+    "Paper2_MS_variant": {
+      "E_vac_MeV4": 71461473583.63124,
+      "E_vac_quarter_MeV": 517.0326770344165,
+      "U_pp_0": "0",
+      "W0_is_max": "U_MS'(W)=16E W^3 ln(W/W0)/W0^4 <0 on (0,W0)",
+      "rho_c_MS_over_quartic": 0.4999999999999999,
+      "ell_MS_km": 3.1136356447498836,
+      "M_baby_MS_Msun": 1.0543081569872053,
+      "M_crit_Hayward_MS_Msun": 2.739172942104215,
+      "roll": {
+        "seed_H_over_2pi": {
+          "efolds": 1.5437469521810874,
+          "time_s": 1.603331041055682e-05
+        }
+      }
+    }
+  },
+  "5_fgg": {
+    "B_wall_max": 3.22348869425823e+39,
+    "log10_rate_wall": -1.3999433523938676e+39,
+    "S_dS": 5.829558905013705e+76,
+    "log10_rate_SdS": -2.5317452643774145e+76,
+    "B_wall_at_M_0p149": 1.1024176263131694e+39
+  }
+}
