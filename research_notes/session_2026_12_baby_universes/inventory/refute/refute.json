@@ -1,0 +1,79 @@
+{
+ "target": "research_notes/session_2026_12_baby_universes/inventory/result.json (+ c1_bridge8_heldout.py, c3_ti50_lv_heldout.py, c4_kerr_hayward_remnants.py, assemble_result.py)",
+ "own_compute": "refute/refute_check.py -> refute/refute_check.json (15 s, one process); R(1.8) one-off check in scratchpad (12.7441 km, Lambda 104.4)",
+ "checks": [
+  {
+   "check": "C1a: Bridge8 rebuilt from the author's module b6.calibrate_envelope_point(0.16, 0.62, 60, zeta 0.0165) vs frozen record verification/nvg_unified_primary_gate_pairing_results.json",
+   "result": "holds",
+   "evidence": "max relative parameter deviation 2.98e-13; my own beta table on a different grid (x 0.1-9, 180/decade) gives M_max 2.0967, R1.4 12.952 km (author's gate record: 2.0933, 12.9495 km with the author's crust)"
+  },
+  {
+   "check": "C1b: chi2 and every z through HL.evaluate_table (SLy eps-match crust, consistent pressure, Hartle-Thorne rotation, default settings)",
+   "result": "holds",
+   "evidence": "chi2 25.165 (nu 8), p 0.00146; z_PIT: J0614 -2.800 (R_eq(1.44) = 13.143 km, static 12.946), S2 +2.687 (z_simple -2.687; 22.813 vs 25.5+-1.0), EPNM +1.835 (9.565 vs 11.4), J0437 -1.649, Lt -1.378, J0740 +0.584, J0030 -0.318, Mmax 0. Without Mmax and Lt (author's gate terms): 21.83 on 6, p 0.0013. Without J0614: 17.18 on 7, p 0.016. Without gate terms AND J0614: 13.85 on 5, p 0.017. Radii only (4): 11.25, p 0.024. Nuclear only (S2, EPNM): 10.59 on 2, p 0.005. Stellar 6 terms without J0614: 6.60 on 5, p 0.25 (passes) -> the rejection needs either J0614 or the low-density isovector terms; it survives removal of any one of the two blocks."
+  },
+  {
+   "check": "C1c: fairness of the TW99 comparison (crust, rotation, settings, S_2 definition)",
+   "result": "holds",
+   "evidence": "HL.evaluate_model('TW99') goes through the same evaluate_table (crust='sly', match='eps', pressure='consistent', rotation=True, settings=None); rerun gives chi2 11.1495, p 0.193, z_PIT(J0614) -2.138 (TW99 also has |z|>2 on J0614). S_2: prereg definition = (1/2) d2(E/A)/d delta2 at delta 0; Bridge8 Richardson finite difference 22.81328 vs author's closed form law2.symmetry_energy_at_density 22.81328 (diff 8e-8 MeV); RMF comparators use the same Richardson difference (HL RMF.esym); NVG members use the analytic k_F^2/(6E*) + C n/8, which is the same second derivative. Same definition."
+  },
+  {
+   "check": "C1d: crust sensitivity",
+   "result": "holds",
+   "evidence": "SLy crust reproduces the author's own Bridge8 R1.4 (12.952 vs 12.9495 km). The forward-band 'author' polytrope crust (p_match 1.5, Gamma 1.35) would give R1.44 = 13.37 km (worse for J0614) and moves TW99 by the same +0.38-0.40 km; it is not the Bridge8 crust. No crust choice rescues Bridge8."
+  },
+  {
+   "check": "C1e: 16O, ground state, vacuum pass",
+   "result": "holds",
+   "evidence": "c1_c2_results.json: 16O 1p LDA 5.351 MeV inside the declared window (O true), G true at 53 states, V true; not recomputed (not contested)."
+  },
+  {
+   "check": "C1f: sign/wording consistency",
+   "result": "holds",
+   "evidence": "S_2 z = -2.69 (z_simple) and +2.69 (z_PIT) are the two conventions of the producer; both appear in result.json. Not substantive."
+  },
+  {
+   "check": "K2: 48Ca and 208Pb skins in the author's record; CREX/PREX-II values",
+   "result": "holds",
+   "evidence": "record stage_b1_blind_six_nuclei_winner: Delta R_np(48Ca) = 0.1903 fm (exp field 0.121, no error stored), Delta R_np(208Pb) = 0.1964 fm (exp field 0.283). CREX 0.121 +- 0.026(exp) +- 0.024(model) fm (Adhikari+ PRL 129 042501, 2022) and PREX-II 0.283 +- 0.071 fm (Adhikari+ PRL 126 172502, 2021): quoted FROM MEMORY, consistent with the author's stored central values."
+  },
+  {
+   "check": "K2b: significance '2.7 sigma above CREX' (result.json key_results, conflicts K2)",
+   "result": "refuted",
+   "evidence": "z = 2.67 uses only the experimental 0.026 fm. With CREX's own model error added in quadrature (0.0354 fm) z = (0.1903-0.121)/0.0354 = 1.96. 208Pb: z = -1.22 (holds)."
+  },
+  {
+   "check": "K3a: ell_NVG, M_crit, M_Davies, M_baby all scale with U_W(0)",
+   "result": "holds",
+   "evidence": "nvg_frontier7 _ell_nvg_bag_km and nvg_frontier15: ell^-1 = sqrt(8 pi G rho_c/3), rho_c = lam_W W0^4/4 = U_W(0); M_crit = ell/l_ext(a); M_Davies = (27/16) ell (frontier22 line 229); M_baby = tilde_M(gamma) ell with tilde_M -> 0.5 for gamma ~1e-19. All ~ rho_c^(-1/2)."
+  },
+  {
+   "check": "K3b: alternative M_crit 2.74 and 11.7 Msun from Paper 2's potentials",
+   "result": "holds",
+   "evidence": "Paper 2 (docs/unified/NVG_PAPER2_TRACE_ANOMALY_DILATON_2026_11_28_RU.md sec. 2; verification/nvg_unified_trace_anomaly_dilaton_results.json migdal_shifman summary_rows): U_MS(0) = E_vac, E_vac^1/4 = 517.03 MeV (curvature-matched, exact lam W0^4/8; my check U_MS''(W0) = 16 E_vac/W0^2) and 250 MeV (SVZ). M_crit = 1.9369 x (614.9/E^1/4)^2 = 2.739 and 11.72 Msun. These M_crit numbers are the inventory's arithmetic, not stated in Paper 2. Qualification: the SVZ variant gives Lambda1.4 = 627.0 (Paper 2 record), which violates the author's own primary gate Lambda1.4 <= 580 (E_vac^1/4 = 400 MeV already gives 582.8); within the author's gate the band is ~1.94-4.4 Msun, not up to 11.7. GW170817 data (300 +420/-230) do not exclude 627, so 'no datum fixes U_W(0)' holds for data, not for the author's gate."
+  },
+  {
+   "check": "K4: Frontier 18 GW190425 -> BH vs Frontier 7 thresholds",
+   "result": "holds",
+   "evidence": "NVG_CYCLE9 doc lines 18, 42: GW190425 (3.40 Msun) 'мгновенно коллапсирует' / 'уходит в мгновенную ЧД'. Frontier 7 stored M_crit(a): 3.231 (0.7), 3.59 (0.75, inventory recompute to 4e-11); a remnant of 3.1-3.4 Msun is horizonless for chi > ~0.68-0.72. Remnant spin range (0.7-0.85) is from memory; with chi < 0.68 the conflict disappears."
+  },
+  {
+   "check": "K5: Frontier 20 '293Lv 3.84 pb'",
+   "result": "holds",
+   "evidence": "nvg_frontier20_z120_synthesis_cross_sections_results.json benchmarks.Lv293_48Ca_248Cm: CN 296(116), optimal_channel '4n', peak_sigma_4n 3842 fb (-> 292Lv), peak_sigma_3n 191.5 fb (-> 293Lv)."
+  },
+  {
+   "check": "Predictions: I(J0737A) by my own Hartle frame-dragging integrator + Breu-Rezzolla 2016 universal relation (coefficients from memory: 0.8134, 0.2101, 0.003175, -0.0002717)",
+   "result": "holds",
+   "evidence": "own I (1e45 g cm^2): Bridge8 1.5258 (R 12.958 km, C 0.1525), TW99 1.3927, NL3 1.9003 = inventory 1.526/1.393/1.900. Breu-Rezzolla: 1.534 / 1.423 / 1.927 (dev -0.5 %, -2.1 %, -1.4 %, inside the ~few % scatter of the fit); Lattimer-Schutz 1.529 / 1.416 / 1.935."
+  },
+  {
+   "check": "Prediction: Bridge8 R(1.8) = 12.74 km",
+   "result": "holds",
+   "evidence": "independent grid (400 nodes, x 0.1-9), SLy crust: R(1.8) = 12.744 km, Lambda(1.8) = 104.4."
+  }
+ ],
+ "overall": "CONFIRMED",
+ "overall_note": "All headline claims survive independent recomputation. One secondary statement is overstated (48Ca '2.7 sigma' -> 1.96 sigma with CREX model error) and the 11.7 Msun variant lies outside the author's own Lambda1.4 <= 580 gate.",
+ "corrected_statement": "C1 подтверждено: замороженное уравнение состояния NVG-Bridge8 (m*/M = 0.62, L = 60), пересобранное из модуля автора (отклонение от записи 3e-13) на независимой сетке, проваливает заранее зарегистрированное совместное правдоподобие: chi2 = 25.16 на 8 членах, p = 0.0015; J0614 z = -2.80 (экваториальный R(1.44) = 13.14 км), S_2(0.10) = 22.81 против 25.5 +- 1.0 МэВ (z = -2.69, определение то же, что у RMF и членов NVG). Без двух членов, использованных автором как ворота (M_max, Lambda): chi2 = 21.8 на 6, p = 0.0013; без J0614: p = 0.016; без ворот и без J0614: p = 0.017. Провал держится на двух независимых блоках (радиус J0614 и изовекторный сектор при низкой плотности); без обоих звёздные члены дают p = 0.25. Сравнение с TW99 (chi2 11.15, p = 0.19) честное: та же кора SLy, то же вращение, те же настройки. 16O (5.35 МэВ), основное состояние и вакуум проходятся. K2: в записи автора скин 48Ca = 0.190 фм, 208Pb = 0.196 фм; против CREX 0.121 +- 0.026 (эксп.) +- 0.024 (мод.) фм это 1.96 sigma (а не 2.7: в 2.7 не учтена модельная ошибка), против PREX-II 0.283 +- 0.071 фм z = -1.2 (значения CREX/PREX-II по памяти). K3: ell_NVG, M_crit, M_Davies и M_baby масштабируются как U_W(0)^(-1/2); при потенциале Мигдала-Шифмана с той же кривизной (E_vac^1/4 = 517 МэВ, звёзды не меняются) M_crit = 2.74 M_sun вместо 1.94; при SVZ (250 МэВ) M_crit = 11.7 M_sun, но этот вариант даёт Lambda1.4 = 627 и нарушает собственные ворота автора (<= 580), так что в пределах ворот полоса около 1.94-4.4 M_sun. Числа 2.74 и 11.7 посчитаны инвентаризацией из E_vac Paper 2, в самой Paper 2 их нет. K4: Frontier 18 называет остаток GW190425 чёрной дырой, а по порогам Frontier 7 остаток 3.1-3.4 M_sun без горизонта при спине > ~0.7 (диапазон спинов по памяти). K5: 3.84 пб в Frontier 20 относится к каналу 4n (292Lv), канал 3n (293Lv) даёт 0.19 пб. Предсказания подтверждены собственным интегратором Хартла: I(J0737A) = 1.526 (Bridge8), 1.393 (TW99), 1.900 (NL3) x 1e45 г см^2, в пределах 0.5-2 % от соотношения Брой-Рецолла; R(1.8) Bridge8 = 12.74 км, Lambda(1.8) = 104."
+}
