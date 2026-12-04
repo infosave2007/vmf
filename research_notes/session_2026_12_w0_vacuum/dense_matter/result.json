@@ -1,0 +1,1682 @@
+{
+ "question": "Direction 2 (dense_matter): can baryonic matter, with no new parameter, stabilise the W = 0 phase of the NVG action (M* = g_s W, m_A = q_phi W), so that a compact core is a bag of restored-symmetry matter instead of a de Sitter vacuum of density U_W(0)?",
+ "declared_before_compute": {
+  "direction": "2 (dense_matter): can baryonic matter stabilise the W = 0 phase of the NVG action without a new parameter, so that a compact core is a bag of restored-symmetry matter instead of a de Sitter vacuum?",
+  "written": "2026-12-04, before any number of this subfolder was computed",
+  "functionals": {
+   "one_component_action": "eps(n, y) = F_F(n, M_N y) + U(y) + V(n, y), y = W/W0, W0 = 859 MeV, M_N = 939 MeV, F_F = T=0 relativistic Fermi gas (SNM: degeneracy 4; beta: p, n degeneracy 2 each, plus e and mu, charge neutral, mu_n - mu_p = mu_e). Vector: V = C_v n^2/(2 y^2) with C_v = g_omega^2/(q_phi W0)^2, q_phi W0 = m_omega = 782.6 MeV (the action: m_A = q_phi W, Stueckelberg/Higgs vector mass; this is verification/source_complete_solution_audit.energy_density).",
+   "C_v_values": "original action g_omega = 10.12 (source_complete_solution_audit.Params); Bridge8 g_omega = 12.2076, q_phi = 0.91106 (verification/nvg_unified_primary_gate_pairing_results.json winner_frozen_params, rebuilt live with nvg_unified_calibration_envelope_probe.calibrate_envelope_point(0.16, 0.62, 60, zeta_rmf = 0.0165)).",
+   "potentials": "U_quartic = (lambda/4)(W^2 - W0^2)^2, lambda = 1.05 (U(0) = 1.4292e11 MeV^4); Paper-2 Migdal-Shifman dilaton U_MS = E_vac [y^4 (ln y^4 - 1) + 1] at both ends used by the author: E_vac^(1/4) = 517.0282 MeV (curvature-matched) and 250 MeV (SVZ), from verification/nvg_unified_trace_anomaly_dilaton_bridge.py.",
+   "negative_control": "the author's own Paper-2 negative control (stueckelberg_on = False): vector mass frozen at q_phi W0, V = C_v n^2/2. It is NOT the action; it is computed only to show what a W-independent vector mass would do and is labelled conditional everywhere.",
+   "full_bridge8": "two-condensate Bridge8 functional of verification/nvg_two_condensate_unified_audit.py (W, chiral Phi with M = g_W W - Phi, A0 with quartic zeta_g, rho0, Lambda_v mixing); W-landscape: at fixed n minimise over M (equivalently Phi) and solve A0, rho0; Stueckelberg on (frozen model) and off (negative control); U_W quartic and U_MS."
+  },
+  "procedures": {
+   "a_global_minimum": "for each model and matter type, a log grid n/n0 = 0.05 ... 1e4 (one-component) and 0.1 ... 3000 (Bridge8 SNM landscape); at each n the global minimum of eps over y on a grid y in {0} U [1e-4, 15] refined by bounded minimisation; n_* = lowest n at which the global minimum has y <= 0.1 ('at or near y = 0'). If no such n exists up to the grid end, report the asymptotic argument and the minimum of y_glob over n.",
+   "a_transition_order_and_Maxwell": "if the global minimum jumps (two coexisting local minima), the transition is first order; Maxwell construction from the grand-canonical scan p(mu) = max_y max_n [mu n - eps(n, y)] (jump of y_opt(mu)), cross-checked by the common tangent of the two canonical branches. Report mu_t, p_t, n on both sides, energy-density jump Delta eps (the T = 0 'latent heat' in the neutron-star sense; T Delta s = 0 at T = 0, and the per-baryon heat Delta(eps/n) + p_t Delta(1/n) = 0 is checked).",
+   "b_bag_EOS": "W ~ 0 phase per the brief: eps = B + eps_matter, p = -B + p_matter with B = U(0) (quartic 1.4292e11 MeV^4; MS: E_vac), matter = massless nucleons (SNM and beta with leptons). Report zero-pressure energy density (4B for massless), baryon density and E/A at p = 0 (absolute-stability test against 930 MeV per baryon), c_s^2. Variants: with the negative-control vector term, and the Bridge8 W = 0 functional (quartic vector).",
+   "c_TOV": "own TOV integrator (r km, m Msun, P MeV/fm^3, author constants K = 1.3234e-6 km^-2 per MeV/fm^3, G Msun/c^2 = 1.4766 km, as the session's producers), piecewise across pressure jumps. Pure bag stars for each B; hybrid stars: Bridge8 beta-equilibrium hadronic EOS with the SLy crust of the session's producers (nvg_forward_band_propagation_audit.build_eos(crust='sly', match='eps')) up to the Maxwell pressure p_t, then the W ~ 0 phase. Stability: dM/dP_c > 0 (rapid conversion); Seidov: core of a denser phase stable at onset iff eps_Q/eps_H < 3/2 + 3 p_t/(2 eps_H); search for a third family up to P_c = 100 B.",
+   "c_Hayward_comparison": "criterion D tested by w = p/rho over the core region; de Sitter requires w ~ -1 (Hayward near r = 0).",
+   "d_consequences": "ell = sqrt(3/(8 pi G rho_c)), M_crit = (3 sqrt3/4) ell c^2/G, M_baby (r_s = ell) recomputed only if a phase with p ~ -rho exists; otherwise report what object replaces the core (bag-star scale M_max(B), R(M_max)) and whether the Frontier 4/15/16/22 inputs survive."
+  },
+  "validation_before_use": {
+   "V1_TOV_exact": "constant-density (Schwarzschild interior) star: central pressure p_c = eps0 (1 - sqrt(1 - 2GM/Rc^2))/(3 sqrt(1 - 2GM/Rc^2) - 1); accept rel. error < 1e-6.",
+   "V2_MIT_bag": "massless 3-flavour bag EOS p = (eps - 4B)/3, B^(1/4) = 145 MeV: accept M_max within 2.0 +- 0.06 Msun and R(M_max) in 10.5-11.5 km (Witten 1984; Alcock-Farhi-Olinto 1986; Haensel-Zdunik-Schaeffer 1986); and exact Witten scaling M_max sqrt(B) = const to 1e-4 across B.",
+   "V3_Walecka": "Serot-Walecka sigma-omega mean field C_s^2 = 357.4, C_v^2 = 273.8, M = 939 MeV: accept saturation k_F = 1.42 +- 0.01 fm^-1, E/A = -15.75 +- 0.15 MeV, M*/M = 0.556 +- 0.005; chiral-restoration limit M*/M -> 4 pi^2 M^2/(C_s^2 g k_F^2) (ratio -> 1 within 5% at k_F = 40 fm^-1) and p/eps -> 1 (vector dominance).",
+   "V4_Maxwell": "two analytic phases (free nucleon gas of mass M_N vs massless gas plus bag constant): mu_t from closed forms vs the general routine, accept 1e-8 relative; canonical jump density inside the Maxwell coexistence interval; GC and common-tangent constructions agree.",
+   "V5_producer_reproduction": "Bridge8 beta table + SLy crust + own TOV reproduces the session's M_max = 2.0967 Msun (inventory/c1_c2_results.json) within 3e-3; Frontier-15 ell = 2.2017 km and M_crit = 1.9369 Msun reproduced."
+  },
+  "criteria": {
+   "M": "W = 0 (or y <= 0.1) is a local minimum of the in-medium effective potential AND either the global minimum (stable phase) or long-lived; in a star it must also sit on a stable static branch.",
+   "D": "the core equation of state has p ~ -rho (|w + 1| < 0.1) somewhere in the core, as the Hayward metric needs; otherwise name the metric/object.",
+   "H": "recompute ell, M_crit, baby-universe threshold if D passes; otherwise state what replaces them."
+  },
+  "discrete_choices_declared": [
+   "Stueckelberg on (action) vs off (negative control only)",
+   "U quartic vs MS at 517.03 and 250 MeV",
+   "SNM vs beta equilibrium",
+   "Maxwell (local charge neutrality) rather than Gibbs: the W-wall tension sigma = (sqrt(2 lambda)/3) W0^3 = 3.0e8 MeV^3 is enormous, which favours Maxwell; Gibbs not computed",
+   "rapid-conversion stability criterion dM/dP_c > 0; slow-conversion extension mentioned only as a caveat"
+  ],
+  "new_parameters_allowed": 0
+ },
+ "derivation": [
+  "One-component action (verification/source_complete_solution_audit.energy_density): eps(n, y) = F_F(n, M_N y) + U(y) + C_v n^2/(2 y^2), C_v = g_omega^2/(q_phi W0)^2 = 1.672e-4 MeV^-2 (g_omega 10.12) or 2.433e-4 MeV^-2 (Bridge8 g_omega 12.2076). Because the vector mass is m_A = q_phi W, eps(n, y) >= C_v n^2/(2 y^2) -> +infinity as y -> 0 for every n > 0: the W = 0 point is not in the domain of any finite-energy state with baryons. In the grand-canonical form at fixed mu the y -> 0 state expels all baryons (n = mu y^2/C_v -> 0) and is the empty false vacuum with p = -U(0) < 0, never preferred. So the premise 'the scalar density lowers eps at small W' is overruled by the Stueckelberg (Gauss-law) vector energy, which grows as 1/W^2.",
+  "d eps/dy at y = 1 is M_N n_s - C_v n^2 (+ U'(1) = 0): the scalar density pulls y below 1 only while M_N n_s > C_v n^2, i.e. below n_x ~ M_N/C_v ~ 0.7 fm^-3 (~4.6 n0); above it dense matter pushes W ABOVE W0 (Paper-2 'hardening'), asymptotically y^6 ~ C_v n^2/(lambda W0^4), y ~ n^(1/3).",
+  "Negative control (vector mass frozen at q_phi W0, NOT the action): the in-medium Landau curvature at y = 0 is -lambda W0^4 + M_N^2 g k_F^2/(4 pi^2) (quartic) -> zero at k_c = 2 pi sqrt(lambda) W0^2/(sqrt(g) M_N) = 2530 MeV, n_c = 889 n0 (SNM); for U_MS, U''(0) = 0 so y = 0 is a local minimum at every n > 0 and the global switch is first order.",
+  "Bridge8 two-condensate functional: M = g_W W - Phi. With Phi relaxed, the scalar-density pull on W is screened: d^2E/dW^2 at W = 0 is -lambda W0^2 - q_phi^2 A0^2 + g_W^2 kappa_eff with kappa_eff = (1/chi + 1/c2)^-1 <= c2 = 2677 MeV^2, i.e. at most +3.2e3 MeV^2 against -7.75e5 MeV^2: W = 0 stays a maximum and the nucleon mass is shed through the chiral field, so restoring W gains nothing and costs U_W(0).",
+  "W ~ 0 phase EOS per the brief: eps = B + eps_matter, p = -B + p_matter with massless nucleons is an MIT-bag EOS p = (eps - 4B)/3 (exactly for SNM; leptons correct it at the 1e-3 level). Bridge8's own W = 0 functional with Stueckelberg on (quartic vector only) obeys the same law to |eps - 3p - 4B|/eps <= 1.5e-3 because quartic vector terms are traceless (Paper-2 theorem).",
+  "Criterion D, general: for any matter phase rho + p = mu n + T s > 0, and in a static star p >= 0 inside the surface, so w = p/rho >= 0 everywhere; the vacuum part B is at most rho/4 (at the bag surface). p ~ -rho (Hayward core) needs mu n -> 0, i.e. no matter. A de Sitter bubble (p_in = -B) cannot be held by surrounding matter with p_out >= 0 across a wall of positive tension in the Laplace limit; GR gravastar solutions need an anisotropic shell that this functional does not contain.",
+  "TOV: own integrator, author constants (K = 1.3234e-6 km^-2 per MeV/fm^3, G Msun/c^2 = 1.4766 km), piecewise across the Maxwell jump; hadronic envelope = Bridge8 beta table (law2.solve_beta_point, 0.1-30 n0) + SLy crust via nvg_forward_band_propagation_audit.build_eos(crust='sly', match='eps') as the session's producers. Stability: turning points with Bardeen-Thorne-Meltzer orientation and an explicit radial-mode (Chandrasekhar/Gondek) eigenvalue with rapid and slow conversion junction conditions (Pereira, Flores, Lugones 2018)."
+ ],
+ "validation": {
+  "V1_TOV_constant_density_exact": {
+   "pass": true,
+   "max_rel_err_pc": 5.295763827461997e-14
+  },
+  "V2_MIT_bag_145MeV": {
+   "pass": true,
+   "M_max_Msun": 2.0057,
+   "R_Mmax_km": 10.939,
+   "Pc_over_B": 5.0835,
+   "Witten_scaling_spread": 1.9849761821250564e-15,
+   "reference": "Witten 1984 PRD 30 272; Alcock, Farhi, Olinto 1986 ApJ 310 261; Haensel, Zdunik, Schaeffer 1986 A&A 160 121: M_max ~ 2.0 Msun, R ~ 11 km at B^(1/4) = 145 MeV (massless quarks)"
+  },
+  "V3_Walecka": {
+   "pass": true,
+   "deviation_from_declaration": "the declared pairing was wrong: 357.4/273.8 is the Serot-Walecka (Adv. Nucl. Phys. 16, 1986) MFT set at kF = 1.30 fm^-1 (M*/M = 0.541, K = 545 MeV); kF = 1.42 fm^-1, M*/M = 0.556 belong to Walecka's 1974 set C_s^2 = 267.1, C_v^2 = 195.9. Both sets are computed; each is checked against its own published saturation point.",
+   "SW1986_C_s2_357.4": {
+    "kF_sat_fm": 1.3004,
+    "EA_sat_MeV": -15.756,
+    "Mstar_over_M_sat": 0.54062,
+    "K_MeV": 547.0
+   },
+   "Walecka1974_C_s2_267.1": {
+    "kF_sat_fm": 1.4208,
+    "EA_sat_MeV": -15.75,
+    "Mstar_over_M_sat": 0.55592,
+    "K_MeV": 545.62
+   },
+   "chiral_restoration_limit_kF_40fm": {
+    "kF_fm": 40.0,
+    "Mstar_over_M": 0.00039067,
+    "asymptotic_4pi2M2_over_Cs2_g_kF2": 0.00039083,
+    "ratio": 0.99961,
+    "p_over_eps": 0.99924
+   }
+  },
+  "V4_Maxwell_analytic": {
+   "pass": true,
+   "rel_err": 3.309286178421189e-11,
+   "canonical_vs_grand_canonical_mu_t": "agree to <= 1.2e-6 in every first-order SNM case (see transitions)"
+  },
+  "V5_producer_reproduction": {
+   "Bridge8_M_max": 2.09709,
+   "session_value": 2.0967079,
+   "rel_dev": 0.000181,
+   "pass": true,
+   "frontier15_ell_km": 2.20167,
+   "frontier15_M_crit": 1.93689,
+   "frontier15_pass": true,
+   "own_Bridge8_functional_vs_law2_eps_rel": [
+    8.881784197001252e-16,
+    4.440892098500626e-16
+   ]
+  },
+  "V6_radial_modes": {
+   "hadronic_w0sq_zero_Pc": 377.56233599294904,
+   "Pc_Mmax": 377.54398094631324,
+   "pass_hadronic": true,
+   "bag_w0sq_zero_Pc_over_B": 5.087112231755975,
+   "bag_Pc_Mmax_over_B": 5.087116514041832,
+   "pass_bag": true
+  }
+ },
+ "key_results": {
+  "a_action_Stueckelberg_on": {
+   "n_star": "does not exist",
+   "per_config": {
+    "orig_g10.12|quartic|stk|snm": {
+     "n_star": null,
+     "min_y_glob_over_0.05_to_1e4_n0": 0.99893,
+     "y_glob_at_1e4_n0": 5.899,
+     "first_n_over_n0_with_y_glob_gt_1": 4.526,
+     "any_local_minimum_with_y_le_0.1": false
+    },
+    "orig_g10.12|quartic|stk|beta": {
+     "n_star": null,
+     "min_y_glob_over_0.05_to_1e4_n0": 0.99897,
+     "y_glob_at_1e4_n0": 5.903,
+     "first_n_over_n0_with_y_glob_gt_1": 4.526,
+     "any_local_minimum_with_y_le_0.1": false
+    },
+    "orig_g10.12|MS517|stk|snm": {
+     "n_star": null,
+     "min_y_glob_over_0.05_to_1e4_n0": 0.99893,
+     "y_glob_at_1e4_n0": 4.874,
+     "first_n_over_n0_with_y_glob_gt_1": 4.526,
+     "any_local_minimum_with_y_le_0.1": false
+    },
+    "orig_g10.12|MS517|stk|beta": {
+     "n_star": null,
+     "min_y_glob_over_0.05_to_1e4_n0": 0.99897,
+     "y_glob_at_1e4_n0": 4.876,
+     "first_n_over_n0_with_y_glob_gt_1": 4.526,
+     "any_local_minimum_with_y_le_0.1": false
+    },
+    "orig_g10.12|MS250|stk|snm": {
+     "n_star": null,
+     "min_y_glob_over_0.05_to_1e4_n0": 0.98063,
+     "y_glob_at_1e4_n0": 7.437,
+     "first_n_over_n0_with_y_glob_gt_1": 4.526,
+     "any_local_minimum_with_y_le_0.1": false
+    },
+    "orig_g10.12|MS250|stk|beta": {
+     "n_star": null,
+     "min_y_glob_over_0.05_to_1e4_n0": 0.98134,
+     "y_glob_at_1e4_n0": 7.447,
+     "first_n_over_n0_with_y_glob_gt_1": 4.526,
+     "any_local_minimum_with_y_le_0.1": false
+    },
+    "bridge8_g12.2076|quartic|stk|snm": {
+     "n_star": null,
+     "min_y_glob_over_0.05_to_1e4_n0": 0.99926,
+     "y_glob_at_1e4_n0": 6.288,
+     "first_n_over_n0_with_y_glob_gt_1": 3.005,
+     "any_local_minimum_with_y_le_0.1": false
+    },
+    "bridge8_g12.2076|quartic|stk|beta": {
+     "n_star": null,
+     "min_y_glob_over_0.05_to_1e4_n0": 0.99928,
+     "y_glob_at_1e4_n0": 6.292,
+     "first_n_over_n0_with_y_glob_gt_1": 3.005,
+     "any_local_minimum_with_y_le_0.1": false
+    },
+    "bridge8_g12.2076|MS517|stk|snm": {
+     "n_star": null,
+     "min_y_glob_over_0.05_to_1e4_n0": 0.99925,
+     "y_glob_at_1e4_n0": 5.164,
+     "first_n_over_n0_with_y_glob_gt_1": 3.005,
+     "any_local_minimum_with_y_le_0.1": false
+    },
+    "bridge8_g12.2076|MS517|stk|beta": {
+     "n_star": null,
+     "min_y_glob_over_0.05_to_1e4_n0": 0.99928,
+     "y_glob_at_1e4_n0": 5.165,
+     "first_n_over_n0_with_y_glob_gt_1": 3.005,
+     "any_local_minimum_with_y_le_0.1": false
+    },
+    "bridge8_g12.2076|MS250|stk|snm": {
+     "n_star": null,
+     "min_y_glob_over_0.05_to_1e4_n0": 0.98644,
+     "y_glob_at_1e4_n0": 7.916,
+     "first_n_over_n0_with_y_glob_gt_1": 3.005,
+     "any_local_minimum_with_y_le_0.1": false
+    },
+    "bridge8_g12.2076|MS250|stk|beta": {
+     "n_star": null,
+     "min_y_glob_over_0.05_to_1e4_n0": 0.98686,
+     "y_glob_at_1e4_n0": 7.924,
+     "first_n_over_n0_with_y_glob_gt_1": 3.005,
+     "any_local_minimum_with_y_le_0.1": false
+    }
+   },
+   "statement": "For both C_v (g_omega 10.12 and Bridge8 12.2076), all three potentials and SNM/beta: the global minimum never comes near y = 0; min over n/n0 in [0.05, 1e4] of y_glob is 0.9989 (quartic, MS517) and 0.981 (MS250); it crosses y = 1 near 3-6 n0 and grows to y = 4.9-7.9 at 1e4 n0. eps(n, y -> 0) = +infinity, so no transition, no Maxwell construction, no latent heat."
+  },
+  "a_negative_control_one_component": {
+   "orig_g10.12|quartic|nc|snm": {
+    "n_star_fixed_n_over_n0": 882.53,
+    "n_star_fm3": 141.2,
+    "order": "continuous at this resolution; see nc_quartic_order (weakly first order, y jump ~ 2e-3)"
+   },
+   "orig_g10.12|quartic|nc|beta": {
+    "n_star_fixed_n_over_n0": 975.84,
+    "n_star_fm3": 156.13,
+    "order": "continuous at this resolution; see nc_quartic_order (weakly first order, y jump ~ 2e-3)"
+   },
+   "orig_g10.12|MS517|nc|snm": {
+    "n_star_fixed_n_over_n0": 188.96,
+    "n_star_fm3": 30.233,
+    "order": "first",
+    "mu_t_MeV": 40445.5,
+    "p_t_MeV_fm3": 592080.0,
+    "n_normal_over_n0": 188.51,
+    "n_W0phase_over_n0": 189.4,
+    "y_normal": 0.8197,
+    "y_W0phase": 0.0,
+    "Delta_eps_latent_MeV_fm3": 5751.3,
+    "Delta_eps_over_eps_normal": 0.009161,
+    "T_Delta_s_per_baryon_MeV": 0.0,
+    "per_baryon_heat_check_MeV": 2.6e-05,
+    "grand_canonical_crosscheck_mu_rel": -7.8e-07
+   },
+   "orig_g10.12|MS517|nc|beta": {
+    "n_star_fixed_n_over_n0": 207.75,
+    "n_star_fm3": 33.24,
+    "order": "first",
+    "mu_t_MeV": 44652.8,
+    "p_t_MeV_fm3": 718750.0,
+    "n_normal_over_n0": 207.35,
+    "n_W0phase_over_n0": 208.15,
+    "y_normal": 0.8182,
+    "y_W0phase": 0.0,
+    "Delta_eps_latent_MeV_fm3": 5726.2,
+    "Delta_eps_over_eps_normal": 0.007508,
+    "T_Delta_s_per_baryon_MeV": 0.0,
+    "per_baryon_heat_check_MeV": 0.00016,
+    "grand_canonical_crosscheck_mu_rel": null
+   },
+   "orig_g10.12|MS250|nc|snm": {
+    "n_star_fixed_n_over_n0": 5.1741,
+    "n_star_fm3": 0.82786,
+    "order": "first",
+    "mu_t_MeV": 1773.13,
+    "p_t_MeV_fm3": 258.94,
+    "n_normal_over_n0": 3.9857,
+    "n_W0phase_over_n0": 6.2664,
+    "y_normal": 0.9135,
+    "y_W0phase": 0.0,
+    "Delta_eps_latent_MeV_fm3": 647.03,
+    "Delta_eps_over_eps_normal": 0.7422,
+    "T_Delta_s_per_baryon_MeV": 0.0,
+    "per_baryon_heat_check_MeV": -7e-07,
+    "grand_canonical_crosscheck_mu_rel": -1.2e-06
+   },
+   "orig_g10.12|MS250|nc|beta": {
+    "n_star_fixed_n_over_n0": 5.5235,
+    "n_star_fm3": 0.88377,
+    "order": "first",
+    "mu_t_MeV": 1925.24,
+    "p_t_MeV_fm3": 339.56,
+    "n_normal_over_n0": 4.4663,
+    "n_W0phase_over_n0": 6.5046,
+    "y_normal": 0.9044,
+    "y_W0phase": 0.0,
+    "Delta_eps_latent_MeV_fm3": 627.9,
+    "Delta_eps_over_eps_normal": 0.606,
+    "T_Delta_s_per_baryon_MeV": 0.0,
+    "per_baryon_heat_check_MeV": -3e-06,
+    "grand_canonical_crosscheck_mu_rel": null
+   },
+   "bridge8_g12.2076|quartic|nc|snm": {
+    "n_star_fixed_n_over_n0": 882.53,
+    "n_star_fm3": 141.2,
+    "order": "continuous at this resolution; see nc_quartic_order (weakly first order, y jump ~ 2e-3)"
+   },
+   "bridge8_g12.2076|quartic|nc|beta": {
+    "n_star_fixed_n_over_n0": 975.84,
+    "n_star_fm3": 156.13,
+    "order": "continuous at this resolution; see nc_quartic_order (weakly first order, y jump ~ 2e-3)"
+   },
+   "bridge8_g12.2076|MS517|nc|snm": {
+    "n_star_fixed_n_over_n0": 188.96,
+    "n_star_fm3": 30.233,
+    "order": "first",
+    "mu_t_MeV": 58123.8,
+    "p_t_MeV_fm3": 859310.0,
+    "n_normal_over_n0": 188.65,
+    "n_W0phase_over_n0": 189.26,
+    "y_normal": 0.8196,
+    "y_W0phase": 0.0,
+    "Delta_eps_latent_MeV_fm3": 5699.3,
+    "Delta_eps_over_eps_normal": 0.006367,
+    "T_Delta_s_per_baryon_MeV": 0.0,
+    "per_baryon_heat_check_MeV": -2.5e-05,
+    "grand_canonical_crosscheck_mu_rel": -3.6e-07
+   },
+   "bridge8_g12.2076|MS517|nc|beta": {
+    "n_star_fixed_n_over_n0": 207.75,
+    "n_star_fm3": 33.24,
+    "order": "first",
+    "mu_t_MeV": 64089.8,
+    "p_t_MeV_fm3": 1041800.0,
+    "n_normal_over_n0": 207.48,
+    "n_W0phase_over_n0": 208.03,
+    "y_normal": 0.8181,
+    "y_W0phase": 0.0,
+    "Delta_eps_latent_MeV_fm3": 5670.6,
+    "Delta_eps_over_eps_normal": 0.005223,
+    "T_Delta_s_per_baryon_MeV": 0.0,
+    "per_baryon_heat_check_MeV": 0.00027,
+    "grand_canonical_crosscheck_mu_rel": null
+   },
+   "bridge8_g12.2076|MS250|nc|snm": {
+    "n_star_fixed_n_over_n0": 5.1741,
+    "n_star_fm3": 0.82786,
+    "order": "first",
+    "mu_t_MeV": 2254.01,
+    "p_t_MeV_fm3": 449.9,
+    "n_normal_over_n0": 4.3569,
+    "n_W0phase_over_n0": 5.9425,
+    "y_normal": 0.9032,
+    "y_W0phase": 0.0,
+    "Delta_eps_latent_MeV_fm3": 571.81,
+    "Delta_eps_over_eps_normal": 0.5099,
+    "T_Delta_s_per_baryon_MeV": 0.0,
+    "per_baryon_heat_check_MeV": -3.7e-07,
+    "grand_canonical_crosscheck_mu_rel": -5.5e-08
+   },
+   "bridge8_g12.2076|MS250|nc|beta": {
+    "n_star_fixed_n_over_n0": 5.5235,
+    "n_star_fm3": 0.88377,
+    "order": "first",
+    "mu_t_MeV": 2439.45,
+    "p_t_MeV_fm3": 560.21,
+    "n_normal_over_n0": 4.7894,
+    "n_W0phase_over_n0": 6.2183,
+    "y_normal": 0.8955,
+    "y_W0phase": 0.0,
+    "Delta_eps_latent_MeV_fm3": 557.74,
+    "Delta_eps_over_eps_normal": 0.426,
+    "T_Delta_s_per_baryon_MeV": 0.0,
+    "per_baryon_heat_check_MeV": -8.1e-06,
+    "grand_canonical_crosscheck_mu_rel": null
+   }
+  },
+  "a_negative_control_quartic_order": {
+   "analytic_SNM_curvature_zero": {
+    "k_c_MeV": 2529.678080443589,
+    "k_c_fm": 12.819727314104224,
+    "n_c_fm3": 142.31325697870102,
+    "n_c_over_n0": 889.4578561168813
+   },
+   "snm": {
+    "x_first_y_zero": 889.5,
+    "y_glob_last_nonzero": 0.030952568146239576,
+    "y2_linear_fit_x_c": 891.0538952353493,
+    "x_transition_fine": 889.4579899072107,
+    "y_jump_at_transition": 0.0018461516804694153,
+    "order": "weakly first order (Fermi-sea M^4 ln M term), jump in y = 1.85e-03"
+   },
+   "beta": {
+    "x_first_y_zero": 983.6,
+    "y_glob_last_nonzero": 0.036788061784875266,
+    "y2_linear_fit_x_c": 985.6769369056842,
+    "x_transition_fine": 983.571922047062,
+    "y_jump_at_transition": 0.0016543200629908236,
+    "order": "weakly first order (Fermi-sea M^4 ln M term), jump in y = 1.65e-03"
+   }
+  },
+  "a_bridge8_full_functional_snm_landscape": {
+   "stk|quartic|snm": {
+    "W_glob_over_W0_at_x": {
+     "0.5": 1.001,
+     "1": 1.001,
+     "2": 1.001,
+     "4": 1.001,
+     "6": 1.001,
+     "10": 1.005,
+     "30": 1.015,
+     "100": 1.04,
+     "300": 1.084,
+     "1000": 1.183,
+     "3000": 1.36
+    },
+    "E_W0_minus_Emin_MeV_fm3_at_x": {
+     "0.5": 18580.0,
+     "1": 18580.0,
+     "2": 18610.0,
+     "4": 18720.0,
+     "6": 18830.0,
+     "10": 19030.0,
+     "30": 19810.0,
+     "100": 21750.0,
+     "300": 25840.0,
+     "1000": 36950.0,
+     "3000": 64430.0
+    },
+    "m2_W_at_W0eq0_MeV2_at_x": {
+     "0.5": -774700.0,
+     "1": -775600.0,
+     "2": -777200.0,
+     "4": -780000.0,
+     "6": -782500.0,
+     "10": -786700.0,
+     "30": -802900.0,
+     "100": -841600.0,
+     "300": -917400.0,
+     "1000": -1097000.0,
+     "3000": -1449000.0
+    },
+    "W0eq0_local_min_any_x": false,
+    "W0eq0_global_any_x": false
+   },
+   "stk|MS517|snm": {
+    "W_glob_over_W0_at_x": {
+     "0.5": 1.001,
+     "1": 1.001,
+     "2": 1.001,
+     "4": 1.001,
+     "6": 1.001,
+     "10": 1.005,
+     "30": 1.015,
+     "100": 1.035,
+     "300": 1.079,
+     "1000": 1.163,
+     "3000": 1.291
+    },
+    "E_W0_minus_Emin_MeV_fm3_at_x": {
+     "0.5": 9275.0,
+     "1": 9276.0,
+     "2": 9311.0,
+     "4": 9419.0,
+     "6": 9527.0,
+     "10": 9724.0,
+     "30": 10500.0,
+     "100": 12450.0,
+     "300": 16510.0,
+     "1000": 27350.0,
+     "3000": 52890.0
+    },
+    "m2_W_at_W0eq0_MeV2_at_x": {
+     "0.5": -1098.0,
+     "1": -1974.0,
+     "2": -3619.0,
+     "4": -6440.0,
+     "6": -8902.0,
+     "10": -13130.0,
+     "30": -29250.0,
+     "100": -67970.0,
+     "300": -143700.0,
+     "1000": -323400.0,
+     "3000": -675200.0
+    },
+    "W0eq0_local_min_any_x": false,
+    "W0eq0_global_any_x": false
+   },
+   "stk|MS250|snm": {
+    "W_glob_over_W0_at_x": {
+     "0.5": 0.9907,
+     "1": 0.9857,
+     "2": 0.9857,
+     "4": 1.005,
+     "6": 1.025,
+     "10": 1.06,
+     "30": 1.178,
+     "100": 1.385,
+     "300": 1.665,
+     "1000": 2.099,
+     "3000": 2.65
+    },
+    "E_W0_minus_Emin_MeV_fm3_at_x": {
+     "0.5": 483.4,
+     "1": 484.6,
+     "2": 519.8,
+     "4": 627.1,
+     "6": 737.5,
+     "10": 949.2,
+     "30": 1908.0,
+     "100": 4969.0,
+     "300": 13520.0,
+     "1000": 44660.0,
+     "3000": 141600.0
+    },
+    "m2_W_at_W0eq0_MeV2_at_x": {
+     "0.5": -111.3,
+     "1": -987.3,
+     "2": -2632.0,
+     "4": -5453.0,
+     "6": -7915.0,
+     "10": -12140.0,
+     "30": -28260.0,
+     "100": -66980.0,
+     "300": -142800.0,
+     "1000": -322500.0,
+     "3000": -674200.0
+    },
+    "W0eq0_local_min_any_x": false,
+    "W0eq0_global_any_x": false
+   },
+   "nc|quartic|snm": {
+    "W_glob_over_W0_at_x": {
+     "0.5": 1.001,
+     "1": 1.001,
+     "2": 1.001,
+     "4": 0.9956,
+     "6": 0.9956,
+     "10": 0.9956,
+     "30": 0.9956,
+     "100": 0.9956,
+     "300": 0.9956,
+     "1000": 0.9956,
+     "3000": 0.9956
+    },
+    "E_W0_minus_Emin_MeV_fm3_at_x": {
+     "0.5": 18550.0,
+     "1": 18510.0,
+     "2": 18470.0,
+     "4": 18440.0,
+     "6": 18430.0,
+     "10": 18420.0,
+     "30": 18410.0,
+     "100": 18400.0,
+     "300": 18400.0,
+     "1000": 18400.0,
+     "3000": 18400.0
+    },
+    "m2_W_at_W0eq0_MeV2_at_x": {
+     "0.5": -772700.0,
+     "1": -772300.0,
+     "2": -772100.0,
+     "4": -771800.0,
+     "6": -771800.0,
+     "10": -771600.0,
+     "30": -771400.0,
+     "100": -771400.0,
+     "300": -771400.0,
+     "1000": -771400.0,
+     "3000": -771400.0
+    },
+    "W0eq0_local_min_any_x": false,
+    "W0eq0_global_any_x": false
+   },
+   "nc|MS517|snm": {
+    "W_glob_over_W0_at_x": {
+     "0.5": 1.001,
+     "1": 1.001,
+     "2": 1.001,
+     "4": 0.9956,
+     "6": 0.9956,
+     "10": 0.9956,
+     "30": 0.9956,
+     "100": 0.9956,
+     "300": 0.9956,
+     "1000": 0.9956,
+     "3000": 0.9956
+    },
+    "E_W0_minus_Emin_MeV_fm3_at_x": {
+     "0.5": 9245.0,
+     "1": 9207.0,
+     "2": 9167.0,
+     "4": 9141.0,
+     "6": 9131.0,
+     "10": 9122.0,
+     "30": 9110.0,
+     "100": 9103.0,
+     "300": 9100.0,
+     "1000": 9098.0,
+     "3000": 9097.0
+    },
+    "m2_W_at_W0eq0_MeV2_at_x": {
+     "0.5": 952.2,
+     "1": 1281.0,
+     "2": 1549.0,
+     "4": 1764.0,
+     "6": 1849.0,
+     "10": 1987.0,
+     "30": 2187.0,
+     "100": 2187.0,
+     "300": 2187.0,
+     "1000": 2187.0,
+     "3000": 2187.0
+    },
+    "W0eq0_local_min_any_x": true,
+    "W0eq0_global_any_x": false
+   },
+   "nc|MS250|snm": {
+    "W_glob_over_W0_at_x": {
+     "0.5": 0.9907,
+     "1": 0.9808,
+     "2": 0.966,
+     "4": 0.9562,
+     "6": 0.9513,
+     "10": 0.9513,
+     "30": 0.9463,
+     "100": 0.9414,
+     "300": 0.9414,
+     "1000": 0.9414,
+     "3000": 0.9414
+    },
+    "E_W0_minus_Emin_MeV_fm3_at_x": {
+     "0.5": 453.1,
+     "1": 416.8,
+     "2": 379.4,
+     "4": 355.9,
+     "6": 347.2,
+     "10": 339.2,
+     "30": 328.7,
+     "100": 323.0,
+     "300": 320.4,
+     "1000": 319.0,
+     "3000": 318.4
+    },
+    "m2_W_at_W0eq0_MeV2_at_x": {
+     "0.5": 1939.0,
+     "1": 2268.0,
+     "2": 2536.0,
+     "4": 2751.0,
+     "6": 2836.0,
+     "10": 2974.0,
+     "30": 3174.0,
+     "100": 3174.0,
+     "300": 3174.0,
+     "1000": 3174.0,
+     "3000": 3174.0
+    },
+    "W0eq0_local_min_any_x": true,
+    "W0eq0_global_any_x": false
+   }
+  },
+  "a_bridge8_full_functional_beta_W0_branch_minus_normal": {
+   "stk|quartic|beta": [
+    {
+     "x": 1,
+     "eps_W0branch_minus_normal_MeV_fm3": 18579.0,
+     "W_over_W0_normal": 0.99934
+    },
+    {
+     "x": 2,
+     "eps_W0branch_minus_normal_MeV_fm3": 18614.0,
+     "W_over_W0_normal": 0.9993
+    },
+    {
+     "x": 4,
+     "eps_W0branch_minus_normal_MeV_fm3": 18721.0,
+     "W_over_W0_normal": 1.0002
+    },
+    {
+     "x": 6,
+     "eps_W0branch_minus_normal_MeV_fm3": 18828.0,
+     "W_over_W0_normal": 1.0015
+    },
+    {
+     "x": 8,
+     "eps_W0branch_minus_normal_MeV_fm3": 18929.0,
+     "W_over_W0_normal": 1.0027
+    },
+    {
+     "x": 12,
+     "eps_W0branch_minus_normal_MeV_fm3": 19114.0,
+     "W_over_W0_normal": 1.005
+    },
+    {
+     "x": 20,
+     "eps_W0branch_minus_normal_MeV_fm3": 19442.0,
+     "W_over_W0_normal": 1.0092
+    },
+    {
+     "x": 30,
+     "eps_W0branch_minus_normal_MeV_fm3": 19801.0,
+     "W_over_W0_normal": 1.0137
+    }
+   ],
+   "stk|MS517|beta": [
+    {
+     "x": 1,
+     "eps_W0branch_minus_normal_MeV_fm3": 9277.9,
+     "W_over_W0_normal": 0.99934
+    },
+    {
+     "x": 2,
+     "eps_W0branch_minus_normal_MeV_fm3": 9313.3,
+     "W_over_W0_normal": 0.9993
+    },
+    {
+     "x": 4,
+     "eps_W0branch_minus_normal_MeV_fm3": 9419.8,
+     "W_over_W0_normal": 1.0002
+    },
+    {
+     "x": 6,
+     "eps_W0branch_minus_normal_MeV_fm3": 9526.8,
+     "W_over_W0_normal": 1.0015
+    },
+    {
+     "x": 8,
+     "eps_W0branch_minus_normal_MeV_fm3": 9627.8,
+     "W_over_W0_normal": 1.0027
+    },
+    {
+     "x": 12,
+     "eps_W0branch_minus_normal_MeV_fm3": 9813.4,
+     "W_over_W0_normal": 1.005
+    },
+    {
+     "x": 20,
+     "eps_W0branch_minus_normal_MeV_fm3": 10141.0,
+     "W_over_W0_normal": 1.0091
+    },
+    {
+     "x": 30,
+     "eps_W0branch_minus_normal_MeV_fm3": 10500.0,
+     "W_over_W0_normal": 1.0136
+    }
+   ],
+   "stk|MS250|beta": [
+    {
+     "x": 1,
+     "eps_W0branch_minus_normal_MeV_fm3": 486.57,
+     "W_over_W0_normal": 0.9877
+    },
+    {
+     "x": 2,
+     "eps_W0branch_minus_normal_MeV_fm3": 521.98,
+     "W_over_W0_normal": 0.98737
+    },
+    {
+     "x": 4,
+     "eps_W0branch_minus_normal_MeV_fm3": 627.9,
+     "W_over_W0_normal": 1.0039
+    },
+    {
+     "x": 6,
+     "eps_W0branch_minus_normal_MeV_fm3": 737.39,
+     "W_over_W0_normal": 1.0236
+    },
+    {
+     "x": 8,
+     "eps_W0branch_minus_normal_MeV_fm3": 844.03,
+     "W_over_W0_normal": 1.042
+    },
+    {
+     "x": 12,
+     "eps_W0branch_minus_normal_MeV_fm3": 1049.2,
+     "W_over_W0_normal": 1.0744
+    },
+    {
+     "x": 20,
+     "eps_W0branch_minus_normal_MeV_fm3": 1438.0,
+     "W_over_W0_normal": 1.1263
+    },
+    {
+     "x": 30,
+     "eps_W0branch_minus_normal_MeV_fm3": 1901.7,
+     "W_over_W0_normal": 1.177
+    }
+   ],
+   "nc|quartic|beta": [
+    {
+     "x": 1,
+     "eps_W0branch_minus_normal_MeV_fm3": 18511.0,
+     "W_over_W0_normal": 0.99907
+    },
+    {
+     "x": 2,
+     "eps_W0branch_minus_normal_MeV_fm3": 18472.0,
+     "W_over_W0_normal": 0.9984
+    },
+    {
+     "x": 4,
+     "eps_W0branch_minus_normal_MeV_fm3": 18445.0,
+     "W_over_W0_normal": 0.99783
+    },
+    {
+     "x": 6,
+     "eps_W0branch_minus_normal_MeV_fm3": 18434.0,
+     "W_over_W0_normal": 0.99761
+    },
+    {
+     "x": 8,
+     "eps_W0branch_minus_normal_MeV_fm3": 18428.0,
+     "W_over_W0_normal": 0.99749
+    },
+    {
+     "x": 12,
+     "eps_W0branch_minus_normal_MeV_fm3": 18422.0,
+     "W_over_W0_normal": 0.99735
+    },
+    {
+     "x": 20,
+     "eps_W0branch_minus_normal_MeV_fm3": 18415.0,
+     "W_over_W0_normal": 0.99722
+    },
+    {
+     "x": 30,
+     "eps_W0branch_minus_normal_MeV_fm3": 18412.0,
+     "W_over_W0_normal": 0.99714
+    }
+   ],
+   "nc|MS517|beta": [
+    {
+     "x": 1,
+     "eps_W0branch_minus_normal_MeV_fm3": 9210.2,
+     "W_over_W0_normal": 0.99906
+    },
+    {
+     "x": 2,
+     "eps_W0branch_minus_normal_MeV_fm3": 9171.1,
+     "W_over_W0_normal": 0.9984
+    },
+    {
+     "x": 4,
+     "eps_W0branch_minus_normal_MeV_fm3": 9143.8,
+     "W_over_W0_normal": 0.99783
+    },
+    {
+     "x": 6,
+     "eps_W0branch_minus_normal_MeV_fm3": 9133.3,
+     "W_over_W0_normal": 0.99761
+    },
+    {
+     "x": 8,
+     "eps_W0branch_minus_normal_MeV_fm3": 9127.5,
+     "W_over_W0_normal": 0.99748
+    },
+    {
+     "x": 12,
+     "eps_W0branch_minus_normal_MeV_fm3": 9120.8,
+     "W_over_W0_normal": 0.99735
+    },
+    {
+     "x": 20,
+     "eps_W0branch_minus_normal_MeV_fm3": 9114.5,
+     "W_over_W0_normal": 0.99721
+    },
+    {
+     "x": 30,
+     "eps_W0branch_minus_normal_MeV_fm3": 9110.7,
+     "W_over_W0_normal": 0.99713
+    }
+   ],
+   "nc|MS250|beta": [
+    {
+     "x": 1,
+     "eps_W0branch_minus_normal_MeV_fm3": 419.48,
+     "W_over_W0_normal": 0.98221
+    },
+    {
+     "x": 2,
+     "eps_W0branch_minus_normal_MeV_fm3": 382.57,
+     "W_over_W0_normal": 0.96892
+    },
+    {
+     "x": 4,
+     "eps_W0branch_minus_normal_MeV_fm3": 358.06,
+     "W_over_W0_normal": 0.9578
+    },
+    {
+     "x": 6,
+     "eps_W0branch_minus_normal_MeV_fm3": 348.87,
+     "W_over_W0_normal": 0.95358
+    },
+    {
+     "x": 8,
+     "eps_W0branch_minus_normal_MeV_fm3": 343.79,
+     "W_over_W0_normal": 0.95127
+    },
+    {
+     "x": 12,
+     "eps_W0branch_minus_normal_MeV_fm3": 338.07,
+     "W_over_W0_normal": 0.94865
+    },
+    {
+     "x": 20,
+     "eps_W0branch_minus_normal_MeV_fm3": 332.64,
+     "W_over_W0_normal": 0.94614
+    },
+    {
+     "x": 30,
+     "eps_W0branch_minus_normal_MeV_fm3": 329.36,
+     "W_over_W0_normal": 0.9446
+    }
+   ]
+  },
+  "b_bag_EOS": {
+   "quartic": {
+    "B_quarter_MeV": 614.859,
+    "B_MeV_fm3": 18601.3,
+    "4B_MeV_fm3": 74405.1,
+    "4B_g_cm3": 1.326e+17,
+    "snm_massless": {
+     "eps_at_p0_MeV_fm3": 74405.1,
+     "n_at_p0_over_n0": 272.64,
+     "E_per_A_at_p0_MeV": 1705.6,
+     "absolutely_stable_vs_930MeV": false,
+     "cs2_at_P_over_B_0.01_1_10": [
+      0.3333,
+      0.3333,
+      0.3333
+     ]
+    },
+    "beta_massless": {
+     "eps_at_p0_MeV_fm3": 74457.4,
+     "n_at_p0_over_n0": 238.69,
+     "E_per_A_at_p0_MeV": 1949.6,
+     "absolutely_stable_vs_930MeV": false,
+     "cs2_at_P_over_B_0.01_1_10": [
+      0.3332,
+      0.3332,
+      0.3333
+     ]
+    },
+    "nc_vector_beta_orig_g10.12": {
+     "eps_at_p0_MeV_fm3": 39811.6,
+     "n_at_p0_over_n0": 32.437,
+     "E_per_A_at_p0_MeV": 7671.0,
+     "absolutely_stable_vs_930MeV": false,
+     "cs2_at_P_over_B_0.01_1_10": [
+      0.913,
+      0.9292,
+      0.9583
+     ]
+    },
+    "nc_vector_beta_bridge8_g12.2076": {
+     "eps_at_p0_MeV_fm3": 39256.7,
+     "n_at_p0_over_n0": 27.104,
+     "E_per_A_at_p0_MeV": 9052.4,
+     "absolutely_stable_vs_930MeV": false,
+     "cs2_at_P_over_B_0.01_1_10": [
+      0.9306,
+      0.9437,
+      0.9671
+     ]
+    },
+    "bridge8_W0_functional_conformality_(eps-3p-4B)/eps": [
+     2.33e-05,
+     0.000234,
+     0.00036,
+     0.000106
+    ]
+   },
+   "MS517": {
+    "B_quarter_MeV": 517.028,
+    "B_MeV_fm3": 9300.31,
+    "4B_MeV_fm3": 37201.2,
+    "4B_g_cm3": 6.632e+16,
+    "snm_massless": {
+     "eps_at_p0_MeV_fm3": 37201.2,
+     "n_at_p0_over_n0": 162.11,
+     "E_per_A_at_p0_MeV": 1434.3,
+     "absolutely_stable_vs_930MeV": false,
+     "cs2_at_P_over_B_0.01_1_10": [
+      0.3333,
+      0.3333,
+      0.3333
+     ]
+    },
+    "beta_massless": {
+     "eps_at_p0_MeV_fm3": 37237.7,
+     "n_at_p0_over_n0": 141.94,
+     "E_per_A_at_p0_MeV": 1639.7,
+     "absolutely_stable_vs_930MeV": false,
+     "cs2_at_P_over_B_0.01_1_10": [
+      0.3331,
+      0.3332,
+      0.3333
+     ]
+    },
+    "nc_vector_beta_orig_g10.12": {
+     "eps_at_p0_MeV_fm3": 20225.3,
+     "n_at_p0_over_n0": 22.725,
+     "E_per_A_at_p0_MeV": 5562.6,
+     "absolutely_stable_vs_930MeV": false,
+     "cs2_at_P_over_B_0.01_1_10": [
+      0.8934,
+      0.9128,
+      0.9481
+     ]
+    },
+    "nc_vector_beta_bridge8_g12.2076": {
+     "eps_at_p0_MeV_fm3": 19883.3,
+     "n_at_p0_over_n0": 19.027,
+     "E_per_A_at_p0_MeV": 6531.4,
+     "absolutely_stable_vs_930MeV": false,
+     "cs2_at_P_over_B_0.01_1_10": [
+      0.9144,
+      0.9303,
+      0.959
+     ]
+    },
+    "bridge8_W0_functional_conformality_(eps-3p-4B)/eps": [
+     4.63e-05,
+     0.000413,
+     0.000409,
+     0.000107
+    ]
+   },
+   "MS250": {
+    "B_quarter_MeV": 250.0,
+    "B_MeV_fm3": 508.394,
+    "4B_MeV_fm3": 2033.58,
+    "4B_g_cm3": 3625000000000000.0,
+    "snm_massless": {
+     "eps_at_p0_MeV_fm3": 2033.58,
+     "n_at_p0_over_n0": 18.327,
+     "E_per_A_at_p0_MeV": 693.51,
+     "absolutely_stable_vs_930MeV": true,
+     "cs2_at_P_over_B_0.01_1_10": [
+      0.3333,
+      0.3333,
+      0.3333
+     ]
+    },
+    "beta_massless": {
+     "eps_at_p0_MeV_fm3": 2040.92,
+     "n_at_p0_over_n0": 16.065,
+     "E_per_A_at_p0_MeV": 794.0,
+     "absolutely_stable_vs_930MeV": true,
+     "cs2_at_P_over_B_0.01_1_10": [
+      0.3324,
+      0.3327,
+      0.333
+     ]
+    },
+    "nc_vector_beta_orig_g10.12": {
+     "eps_at_p0_MeV_fm3": 1230.8,
+     "n_at_p0_over_n0": 4.9487,
+     "E_per_A_at_p0_MeV": 1554.4,
+     "absolutely_stable_vs_930MeV": false,
+     "cs2_at_P_over_B_0.01_1_10": [
+      0.7695,
+      0.8049,
+      0.8764
+     ]
+    },
+    "nc_vector_beta_bridge8_g12.2076": {
+     "eps_at_p0_MeV_fm3": 1189.22,
+     "n_at_p0_over_n0": 4.2061,
+     "E_per_A_at_p0_MeV": 1767.1,
+     "absolutely_stable_vs_930MeV": false,
+     "cs2_at_P_over_B_0.01_1_10": [
+      0.8079,
+      0.8391,
+      0.9002
+     ]
+    },
+    "bridge8_W0_functional_conformality_(eps-3p-4B)/eps": [
+     0.000684,
+     0.00151,
+     0.000468,
+     0.000107
+    ]
+   }
+  },
+  "c_pure_bag_stars": {
+   "quartic|beta_massless": {
+    "self_bound": true,
+    "M_max": 0.11148,
+    "R_Mmax_km": 0.6081,
+    "Pc_over_B": 5.0871,
+    "eps_c_over_B": 19.268,
+    "w_center": 0.26401,
+    "w_min_in_star": 2.4982e-11,
+    "w_max_in_star": 0.26401,
+    "vacuum_fraction_B_over_rho_max": 0.24982,
+    "compactness_2GM_Rc2": 0.54141,
+    "min_abs_w_plus_1": 1.0
+   },
+   "quartic|nc_vector_beta_bridge8_g12.2076": {
+    "self_bound": true,
+    "M_max": 0.24793,
+    "R_Mmax_km": 1.0433,
+    "Pc_over_B": 4.2127,
+    "eps_c_over_B": 6.5494,
+    "w_center": 0.64321,
+    "w_min_in_star": 4.7383e-11,
+    "w_max_in_star": 0.64321,
+    "vacuum_fraction_B_over_rho_max": 0.47384,
+    "compactness_2GM_Rc2": 0.70178,
+    "min_abs_w_plus_1": 1.0
+   },
+   "MS517|beta_massless": {
+    "self_bound": true,
+    "M_max": 0.15763,
+    "R_Mmax_km": 0.85984,
+    "Pc_over_B": 5.0885,
+    "eps_c_over_B": 19.276,
+    "w_center": 0.26399,
+    "w_min_in_star": 2.4975e-11,
+    "w_max_in_star": 0.26399,
+    "vacuum_fraction_B_over_rho_max": 0.24976,
+    "compactness_2GM_Rc2": 0.54139,
+    "min_abs_w_plus_1": 1.0
+   },
+   "MS517|nc_vector_beta_bridge8_g12.2076": {
+    "self_bound": true,
+    "M_max": 0.34664,
+    "R_Mmax_km": 1.462,
+    "Pc_over_B": 4.2512,
+    "eps_c_over_B": 6.6755,
+    "w_center": 0.63684,
+    "w_min_in_star": 4.6775e-11,
+    "w_max_in_star": 0.63684,
+    "vacuum_fraction_B_over_rho_max": 0.46774,
+    "compactness_2GM_Rc2": 0.70022,
+    "min_abs_w_plus_1": 1.0
+   },
+   "MS250|beta_massless": {
+    "self_bound": true,
+    "M_max": 0.67267,
+    "R_Mmax_km": 3.671,
+    "Pc_over_B": 5.1019,
+    "eps_c_over_B": 19.345,
+    "w_center": 0.26372,
+    "w_min_in_star": 2.491e-11,
+    "w_max_in_star": 0.26372,
+    "vacuum_fraction_B_over_rho_max": 0.2491,
+    "compactness_2GM_Rc2": 0.54115,
+    "min_abs_w_plus_1": 1.0
+   },
+   "MS250|nc_vector_beta_bridge8_g12.2076": {
+    "self_bound": true,
+    "M_max": 1.366,
+    "R_Mmax_km": 5.8584,
+    "Pc_over_B": 4.5235,
+    "eps_c_over_B": 7.6357,
+    "w_center": 0.59242,
+    "w_min_in_star": 4.275e-11,
+    "w_max_in_star": 0.59242,
+    "vacuum_fraction_B_over_rho_max": 0.4275,
+    "compactness_2GM_Rc2": 0.68858,
+    "min_abs_w_plus_1": 1.0
+   }
+  },
+  "c_hybrid_Bridge8_envelope_plus_bag_core": {
+   "quartic|beta_massless": {
+    "mu_t_MeV": 1969.8,
+    "p_t_MeV_fm3": 780.91,
+    "n_H_fm3": 1.4696,
+    "n_H_over_n0": 9.1849,
+    "n_Q_fm3": 39.387,
+    "eps_H_MeV_fm3": 2113.9,
+    "eps_Q_MeV_fm3": 76801.0,
+    "Delta_eps_MeV_fm3": 74687.0,
+    "seidov_lambda": 36.332,
+    "seidov_lambda_crit": 2.0541,
+    "seidov_stable_at_onset": false,
+    "p_t_vs_Pc_of_hadronic_Mmax": 2.0684,
+    "transition_on_stable_hadronic_branch": false,
+    "M_at_onset": 2.0218,
+    "core_branch_dMdPc_positive_fraction": 0.61728,
+    "BTM_turning_points": [
+     {
+      "kind": "max",
+      "Pc": 389.07305607520095,
+      "M": 2.096936119852179,
+      "R": 11.573603116972103,
+      "turn": "ccw",
+      "unstable_modes_after": 1
+     },
+     {
+      "kind": "min",
+      "Pc": 780.9114832788679,
+      "M": 2.021834899701915,
+      "R": 10.712730379574037,
+      "turn": "cw",
+      "unstable_modes_after": 0
+     },
+     {
+      "kind": "max",
+      "Pc": 3715.160597192401,
+      "M": 2.037681028365726,
+      "R": 10.964280043688747,
+      "turn": "cw",
+      "unstable_modes_after": -1
+     },
+     {
+      "kind": "min",
+      "Pc": 198449.05833024008,
+      "M": 1.7044279359111414,
+      "R": 12.040415059190698,
+      "turn": "ccw",
+      "unstable_modes_after": 0
+     }
+    ],
+    "third_family_turning_point_flag_SUPERSEDED": {
+     "M_min": 2.021834899701915,
+     "R_at_Mmin": 10.712730379574037,
+     "Pc_at_Mmin": 780.9114832788679,
+     "unstable_modes_after_Mmin": 0,
+     "stable_third_family": true,
+     "M_max": 2.037708196444442,
+     "R_Mmax_km": 10.9756226776818,
+     "Pc_MeV_fm3": 3877.497952790278,
+     "r_core_km": 0.3729041615661294,
+     "m_core_Msun": 0.015646747485477706,
+     "w_core_min": 0.010167944115716416,
+     "w_core_max": 0.04503729434570779
+    },
+    "stability_from_radial_modes": "rapid conversion: every configuration with a W~0 core has >= 1 unstable radial mode (2 just after onset); slow conversion: a window of slow-stable hybrids exists (see c_radial_stability)"
+   },
+   "quartic|nc_vector_beta_bridge8_g12.2076": {
+    "maxwell": null,
+    "note": "no Maxwell point: the W~0 phase WITH the (negative-control) vector term has lower pressure than Bridge8 at every mu_n up to 3148 MeV (30 n0); its p = 0 point is at mu_n = 9052 MeV",
+    "bag_mu_at_p0_MeV": 9052.4
+   },
+   "MS517|beta_massless": {
+    "mu_t_MeV": 1657.0,
+    "p_t_MeV_fm3": 400.99,
+    "n_H_fm3": 0.98165,
+    "n_H_over_n0": 6.1353,
+    "n_Q_fm3": 23.441,
+    "eps_H_MeV_fm3": 1225.6,
+    "eps_Q_MeV_fm3": 38441.0,
+    "Delta_eps_MeV_fm3": 37216.0,
+    "seidov_lambda": 31.364,
+    "seidov_lambda_crit": 1.9908,
+    "seidov_stable_at_onset": false,
+    "p_t_vs_Pc_of_hadronic_Mmax": 1.0621,
+    "transition_on_stable_hadronic_branch": false,
+    "M_at_onset": 2.0965,
+    "core_branch_dMdPc_positive_fraction": 0.44444,
+    "BTM_turning_points": [
+     {
+      "kind": "max",
+      "Pc": 400.9936950108795,
+      "M": 2.096482865783047,
+      "R": 11.537209307819523,
+      "turn": "ccw",
+      "unstable_modes_after": 1
+     },
+     {
+      "kind": "min",
+      "Pc": 400.9950223533462,
+      "M": 2.0964828428827014,
+      "R": 11.537208256206602,
+      "turn": "ccw",
+      "unstable_modes_after": 2
+     },
+     {
+      "kind": "max",
+      "Pc": 409.01397792507504,
+      "M": 2.0964947243492866,
+      "R": 11.539015114638042,
+      "turn": "cw",
+      "unstable_modes_after": 1
+     },
+     {
+      "kind": "min",
+      "Pc": 113902.06255551158,
+      "M": 1.0579550824905137,
+      "R": 11.644304094890755,
+      "turn": "ccw",
+      "unstable_modes_after": 2
+     }
+    ],
+    "third_family_turning_point_flag_SUPERSEDED": {
+     "M_min": 2.0964828428827014,
+     "R_at_Mmin": 11.537208256206602,
+     "Pc_at_Mmin": 400.9950223533462,
+     "unstable_modes_after_Mmin": 2,
+     "stable_third_family": false,
+     "M_max": 2.096494948618773,
+     "R_Mmax_km": 11.539348988948895,
+     "Pc_MeV_fm3": 410.51188545974713,
+     "r_core_km": 0.047179307212448535,
+     "m_core_Msun": 1.5160044953895714e-05,
+     "w_core_min": 0.010431292200834384,
+     "w_core_max": 0.010670952535479105
+    },
+    "stability_from_radial_modes": "rapid conversion: every configuration with a W~0 core has >= 1 unstable radial mode (2 just after onset); slow conversion: a window of slow-stable hybrids exists (see c_radial_stability)"
+   },
+   "MS517|nc_vector_beta_bridge8_g12.2076": {
+    "maxwell": null,
+    "note": "no Maxwell point: the W~0 phase WITH the (negative-control) vector term has lower pressure than Bridge8 at every mu_n up to 3148 MeV (30 n0); its p = 0 point is at mu_n = 6531 MeV",
+    "bag_mu_at_p0_MeV": 6531.4
+   },
+   "MS250|beta_massless": {
+    "maxwell": null,
+    "note": "no Maxwell point because the massless bag with B^(1/4) = 250 MeV already has p = 488 MeV/fm^3 > 0 at mu_n = 939 MeV and E/A(p=0) = 794 MeV < 930 MeV: W~0 matter would be absolutely stable, every compact star would be a pure bag star with M_max = 0.673 Msun, excluded by the 2-Msun pulsars",
+    "bag_mu_at_p0_MeV": 794.0,
+    "bag_p_at_mu_939_MeV_fm3": 488.13
+   },
+   "MS250|nc_vector_beta_bridge8_g12.2076": {
+    "maxwell": null,
+    "note": "no Maxwell point: the W~0 phase WITH the (negative-control) vector term has lower pressure than Bridge8 at every mu_n up to 3148 MeV (30 n0); its p = 0 point is at mu_n = 1767 MeV",
+    "bag_mu_at_p0_MeV": 1767.1
+   }
+  },
+  "c_radial_stability": {
+   "quartic": {
+    "p_t_MeV_fm3": 780.91,
+    "rapid": [
+     {
+      "Pc": 780.13,
+      "M": 2.022,
+      "core": false,
+      "w0_sq_km-2": -0.001511,
+      "n_unstable": 1
+     },
+     {
+      "Pc": 780.99,
+      "M": 2.0218,
+      "core": true,
+      "w0_sq_km-2": -0.003061,
+      "n_unstable": 2
+     },
+     {
+      "Pc": 788.72,
+      "M": 2.022,
+      "core": true,
+      "w0_sq_km-2": -0.003107,
+      "n_unstable": 2
+     },
+     {
+      "Pc": 1171.4,
+      "M": 2.0267,
+      "core": true,
+      "w0_sq_km-2": -0.003325,
+      "n_unstable": 2
+     },
+     {
+      "Pc": 2342.7,
+      "M": 2.0348,
+      "core": true,
+      "w0_sq_km-2": -0.003473,
+      "n_unstable": 2
+     },
+     {
+      "Pc": 5000.0,
+      "M": 2.0366,
+      "core": true,
+      "w0_sq_km-2": -0.00363,
+      "n_unstable": 1
+     },
+     {
+      "Pc": 30000.0,
+      "M": 1.9042,
+      "core": true,
+      "w0_sq_km-2": -0.005282,
+      "n_unstable": 1
+     },
+     {
+      "Pc": 200000.0,
+      "M": 1.7044,
+      "core": true,
+      "w0_sq_km-2": -0.1427,
+      "n_unstable": 1
+     },
+     {
+      "Pc": 1000000.0,
+      "M": 1.8019,
+      "core": true,
+      "w0_sq_km-2": -0.4876,
+      "n_unstable": 2
+     }
+    ],
+    "slow": [
+     {
+      "Pc": 780.13,
+      "M": 2.022,
+      "core": false,
+      "w0_sq_km-2": -0.001511,
+      "n_unstable": 1
+     },
+     {
+      "Pc": 780.99,
+      "M": 2.0218,
+      "core": true,
+      "w0_sq_km-2": -0.001513,
+      "n_unstable": 1
+     },
+     {
+      "Pc": 788.72,
+      "M": 2.022,
+      "core": true,
+      "w0_sq_km-2": -0.001512,
+      "n_unstable": 1
+     },
+     {
+      "Pc": 1171.4,
+      "M": 2.0267,
+      "core": true,
+      "w0_sq_km-2": -0.001441,
+      "n_unstable": 1
+     },
+     {
+      "Pc": 2342.7,
+      "M": 2.0348,
+      "core": true,
+      "w0_sq_km-2": -0.00124,
+      "n_unstable": 1
+     },
+     {
+      "Pc": 5000.0,
+      "M": 2.0366,
+      "core": true,
+      "w0_sq_km-2": -0.0008504,
+      "n_unstable": 1
+     },
+     {
+      "Pc": 30000.0,
+      "M": 1.9042,
+      "core": true,
+      "w0_sq_km-2": 0.001011,
+      "n_unstable": 0
+     },
+     {
+      "Pc": 200000.0,
+      "M": 1.7044,
+      "core": true,
+      "w0_sq_km-2": -0.1407,
+      "n_unstable": 1
+     },
+     {
+      "Pc": 1000000.0,
+      "M": 1.8019,
+      "core": true,
+      "w0_sq_km-2": -0.4875,
+      "n_unstable": 1
+     }
+    ],
+    "any_core_configuration_stable_rapid": false,
+    "any_core_configuration_stable_slow": true
+   },
+   "MS517": {
+    "p_t_MeV_fm3": 400.99,
+    "rapid": [
+     {
+      "Pc": 400.59,
+      "M": 2.0965,
+      "core": false,
+      "w0_sq_km-2": -0.0001233,
+      "n_unstable": 1
+     },
+     {
+      "Pc": 401.03,
+      "M": 2.0965,
+      "core": true,
+      "w0_sq_km-2": -0.002536,
+      "n_unstable": 2
+     },
+     {
+      "Pc": 405.0,
+      "M": 2.0965,
+      "core": true,
+      "w0_sq_km-2": -0.002561,
+      "n_unstable": 2
+     },
+     {
+      "Pc": 601.49,
+      "M": 2.0948,
+      "core": true,
+      "w0_sq_km-2": -0.002707,
+      "n_unstable": 1
+     },
+     {
+      "Pc": 1203.0,
+      "M": 2.0806,
+      "core": true,
+      "w0_sq_km-2": -0.002848,
+      "n_unstable": 1
+     },
+     {
+      "Pc": 5000.0,
+      "M": 1.9237,
+      "core": true,
+      "w0_sq_km-2": -0.003382,
+      "n_unstable": 1
+     },
+     {
+      "Pc": 30000.0,
+      "M": 1.3142,
+      "core": true,
+      "w0_sq_km-2": -0.008668,
+      "n_unstable": 1
+     },
+     {
+      "Pc": 200000.0,
+      "M": 1.0871,
+      "core": true,
+      "w0_sq_km-2": -0.2516,
+      "n_unstable": 2
+     },
+     {
+      "Pc": 1000000.0,
+      "M": 1.3668,
+      "core": true,
+      "w0_sq_km-2": -0.5858,
+      "n_unstable": 2
+     }
+    ],
+    "slow": [
+     {
+      "Pc": 400.59,
+      "M": 2.0965,
+      "core": false,
+      "w0_sq_km-2": -0.0001233,
+      "n_unstable": 1
+     },
+     {
+      "Pc": 401.03,
+      "M": 2.0965,
+      "core": true,
+      "w0_sq_km-2": -0.0001254,
+      "n_unstable": 1
+     },
+     {
+      "Pc": 405.0,
+      "M": 2.0965,
+      "core": true,
+      "w0_sq_km-2": -0.0001238,
+      "n_unstable": 1
+     },
+     {
+      "Pc": 601.49,
+      "M": 2.0948,
+      "core": true,
+      "w0_sq_km-2": -4.571e-05,
+      "n_unstable": 1
+     },
+     {
+      "Pc": 1203.0,
+      "M": 2.0806,
+      "core": true,
+      "w0_sq_km-2": 0.0001844,
+      "n_unstable": 0
+     },
+     {
+      "Pc": 5000.0,
+      "M": 1.9237,
+      "core": true,
+      "w0_sq_km-2": 0.001359,
+      "n_unstable": 0
+     },
+     {
+      "Pc": 30000.0,
+      "M": 1.3142,
+      "core": true,
+      "w0_sq_km-2": 0.00442,
+      "n_unstable": 0
+     },
+     {
+      "Pc": 200000.0,
+      "M": 1.0871,
+      "core": true,
+      "w0_sq_km-2": -0.2514,
+      "n_unstable": 1
+     },
+     {
+      "Pc": 1000000.0,
+      "M": 1.3668,
+      "core": true,
+      "w0_sq_km-2": -0.5857,
+      "n_unstable": 1
+     }
+    ],
+    "any_core_configuration_stable_rapid": false,
+    "any_core_configuration_stable_slow": true
+   }
+  },
+  "c_hayward_vs_bag_scales": {
+   "quartic": {
+    "ell_km": 2.20167,
+    "M_crit_Hayward_Msun": 1.93689,
+    "M_baby_BGG_Msun": 0.745508,
+    "bag_star_M_max_Msun": 0.11148,
+    "bag_star_R_Mmax_km": 0.6081,
+    "M_bag_max_over_M_crit": 0.05756,
+    "R_bag_max_over_ell": 0.2762
+   },
+   "MS517": {
+    "ell_km": 3.11369,
+    "M_crit_Hayward_Msun": 2.73922,
+    "M_baby_BGG_Msun": 1.05433,
+    "bag_star_M_max_Msun": 0.15763,
+    "bag_star_R_Mmax_km": 0.85984,
+    "M_bag_max_over_M_crit": 0.05754,
+    "R_bag_max_over_ell": 0.2761
+   },
+   "MS250": {
+    "ell_km": 13.3175,
+    "M_crit_Hayward_Msun": 11.7159,
+    "M_baby_BGG_Msun": 4.50945,
+    "bag_star_M_max_Msun": 0.67267,
+    "bag_star_R_Mmax_km": 3.671,
+    "M_bag_max_over_M_crit": 0.05742,
+    "R_bag_max_over_ell": 0.2756
+   }
+  },
+  "extras": {
+   "nc_one_component_beta_Evac14_for_n_star_eq_5.94n0_orig_g10.12": {
+    "E_vac_quarter_MeV": 253.96972525605094,
+    "n_star_at_250MeV_over_n0": 5.5235434729017365,
+    "n_star_at_300MeV_over_n0": 13.003279705014004
+   },
+   "nc_one_component_beta_Evac14_for_n_star_eq_5.94n0_bridge8_g12.2076": {
+    "E_vac_quarter_MeV": 253.96972525605094,
+    "n_star_at_250MeV_over_n0": 5.5235434729017365,
+    "n_star_at_300MeV_over_n0": 13.003279705014004
+   },
+   "bag_beta_absolute_stability_B14_MeV": 292.819683440188,
+   "bag_snm_absolute_stability_B14_MeV": 335.25109082273605,
+   "bag_star_M_max_at_absolute_stability_threshold_Msun": 0.4915398475060246,
+   "bag_B14_for_transition_at_Bridge8_Mmax_centre_MeV": 509.4475834168314,
+   "mu_n_at_Bridge8_Mmax_centre_MeV": 1632.741774055757
+  }
+ },
+ "verdict": "does_not_stabilize",
+ "criteria_verdicts": {
+  "M": "FAIL. In the action (m_A = q_phi W) the W = 0 point is never a local minimum in matter. One-component action: eps(n, y) >= C_v n^2/(2 y^2) -> +inf, so W = 0 is unreachable for n > 0 and dense matter pushes y ABOVE 1 for n > 3.0-4.5 n0 (y = 4.9-7.9 at 1e4 n0); min_n y_glob = 0.981-0.999 for every potential, C_v and matter type. Bridge8 two-condensate model: W stays at 0.99-2.65 W0 up to 3000 n0; E(W=0) - E_min grows from 18.6 to 64.4 GeV/fm^3 (quartic), and the in-medium curvature at W = 0 is more tachyonic than in vacuum (m^2 = -7.75e5 -> -1.45e6 MeV^2, |m| 880 -> 1204 MeV); for U_MS the Stueckelberg term alone gives m^2 = -1.1e2 ... -6.8e5 MeV^2 (0.5 -> 3000 n0). Only the negative control (vector mass frozen, not the action) produces a W = 0 phase.",
+  "D": "FAIL in every variant. Any matter phase has rho + p = mu n > 0 and p >= 0 inside a static star, so w = p/rho >= 0: massless bag cores have w in [0, 0.264], vector-stiffened cores w in [0, 0.64]; min |w + 1| = 1.000; the vacuum part B is at most rho/4 (0.47 rho with the vector term). The core is a self-bound bag-star interior (TOV perfect fluid with a surface at rho = 4B), not a Hayward/de Sitter core.",
+  "H": "No p ~ -rho region exists, so ell = 2.2017 km, M_crit = 1.9369 Msun and M_baby = 0.7455 Msun cannot be re-derived from a matter core; they lose their basis rather than shift. A hypothetical bag phase with B = U_W(0) gives bag stars of M_max = 0.1115 Msun, R = 0.608 km (M_max/M_crit = 0.0576 and R/ell = 0.276 for any B), and hybrid configurations with Bridge8 envelopes that form only beyond the hadronic maximum (p_t = 781 MeV/fm^3 > P_c(M_max) = 377.5) and are radially unstable for rapid conversion. The NVG neutron-star maximum mass 2.097 Msun is unchanged."
+ },
+ "verdict_text": [
+  "Matter does not stabilise W = 0 in the NVG action. The premise fails at its first step: in the action the vector mass is m_A = q_phi W, so the Gauss-law energy of the baryon charge, C_v n^2/(2 y^2), diverges as W -> 0 and dense matter pushes W UP (Paper-2 hardening), not down. For g_omega = 10.12 and Bridge8's 12.2076, for the quartic potential and both Paper-2 dilaton potentials (E_vac^(1/4) = 517 and 250 MeV), in symmetric and beta-equilibrated matter, there is no n_* (scanned to 1e4 n0), no first-order transition, no Maxwell point and no latent heat.",
+  "The author's own frozen model (Bridge8, two condensates) gives the same answer for a second reason: the nucleon mass is shed through the chiral field (M*/M_N = 0.17 at 6 n0) while W stays locked, so restoring W gains nothing and costs U_W(0); W = 0 remains a maximum with an in-medium tachyon heavier than in vacuum (880 -> 1204 MeV between 0 and 3000 n0).",
+  "Conditional (NOT the action): with the vector mass frozen at q_phi W0 (Paper-2 negative control) the one-component model does show chiral-restoration-like behaviour: quartic U, weakly first-order (y jumps by 2e-3) at 889 n0 (SNM) / 984 n0 (beta); U_MS517 first order at 189-208 n0 (p_t = 5.9e5-1.04e6 MeV/fm^3, Delta eps/eps < 1 percent); U_MS250 first order at 4.0 -> 6.3 n0 (SNM, p_t = 259 MeV/fm^3, Delta eps = 647 MeV/fm^3) and 4.5 -> 6.5 n0 (beta, p_t = 340 MeV/fm^3, Delta eps = 628 MeV/fm^3) with g_omega = 10.12 (Bridge8 g_omega: 4.8 -> 6.2 n0, p_t = 560 MeV/fm^3). The Bridge8 negative control still has no transition (E(W=0) - E_min -> 18.4, 9.1, 0.32 GeV/fm^3 for quartic, MS517, MS250).",
+  "Bag EOS of the W ~ 0 phase (massless nucleons, B = U(0)): eps = 4B = 74.4 GeV/fm^3 (1.33e17 g/cm^3) at p = 0, n = 43.6 fm^-3 (SNM) / 38.2 fm^-3 (beta), E/A = 1706 / 1950 MeV, c_s^2 = 1/3: not absolutely stable. MS517: 37.2 GeV/fm^3, E/A = 1434 / 1640 MeV. MS250: 2.03 GeV/fm^3, E/A = 694 / 794 MeV < 930 MeV, i.e. absolutely stable, which would turn every compact star into a bag star with M_max = 0.673 Msun and is excluded by 2-Msun pulsars.",
+  "TOV: pure bag stars have M_max = 0.1115 Msun, R = 0.608 km (B = U(0)), 0.158 Msun / 0.86 km (MS517), 0.673 Msun / 3.67 km (MS250); the vector-stiffened variant roughly doubles M_max (0.248, 0.347, 1.366 Msun). Hybrid stars with Bridge8 envelope + SLy crust: Maxwell points at mu_n = 1970 MeV, p_t = 781 MeV/fm^3, n_H = 9.2 n0 (quartic) and 1657 MeV, 401 MeV/fm^3, 6.1 n0 (MS517), both beyond the centre of the 2.097-Msun maximum-mass star (P_c = 377.5); density jumps 1.47 -> 39.4 and 0.98 -> 23.4 fm^-3; Seidov lambda = 36.3 and 31.4 against 2.05 and 1.99, violated 16-18-fold. Radial modes (validated: omega_0^2 = 0 at the hadronic and bag maxima to 5e-5 and 1e-6): with rapid conversion, physical here because W relaxes in ~1/m_W ~ 1e-24 s, every core configuration is unstable. Only slow conversion would allow sub-km W ~ 0 cores, in a sampled window of about 1.2-2.08 Msun.",
+  "Criterion D fails in every case (w >= 0 in the core, min |w + 1| = 1), so the object is a quark-star-like bag star or a (radially unstable) hybrid star, never a Hayward de Sitter core. The 'de Sitter core of radius ell = 2.2 km' of Frontiers 4/15/16/22 is not replaced by a matter bag; M_crit = 1.9369 Msun and the baby-universe threshold 0.7455 Msun have no matter-supported core to rest on."
+ ],
+ "new_parameters": {
+  "count": 0,
+  "list": [],
+  "minimal_modification_statement": "No parameter value can make D pass with matter (rho + p = mu n > 0 is thermodynamic, not a parameter). For M alone, a W = 0 matter phase at stellar densities needs BOTH a structural change (a W-independent vector mass, i.e. the negative control, which drops the Stueckelberg form m_A = q_phi W of the action) AND a single-condensate nucleon mass (one-component action, not Bridge8) AND a dilaton scale E_vac^(1/4) <= 254 MeV (n_* = 5.94 n0 at 254 MeV; 13 n0 at 300 MeV; 208 n0 at 517 MeV). Separately, the massless bag becomes absolutely stable (excluded) for B^(1/4) < 293 MeV (beta) / 335 MeV (SNM), and its Maxwell point with Bridge8 reaches the centre of the 2.097-Msun star only for B^(1/4) <= 509 MeV.",
+  "discrete_choices": [
+   "Stueckelberg on (action) vs off (negative control)",
+   "U quartic vs U_MS 517 / 250 MeV",
+   "SNM vs beta",
+   "Maxwell (huge W-wall tension) rather than Gibbs",
+   "rapid (W relaxes in 1e-24 s) vs slow conversion"
+  ]
+ },
+ "consequences_for_cores": [
+  "The W = 0 core of Frontiers 4/15/16/22 cannot be a bag of restored-symmetry matter in NVG: with baryons inside, the action makes W = 0 cost infinite energy (one-component) or >= U_W(0) and remain tachyonic (Bridge8). The earlier finding (W = 0 is a hilltop that rolls in ~1e-24 s) is made stronger, not weaker, by matter.",
+  "Even a hypothetical bag core (brief's EOS) gives p >= 0, w in [0, 0.26]: interior Schwarzschild/TOV geometry with a surface, no inner horizon, no de Sitter region, no Hayward regularisation. Hence ell, M_crit = 1.9369 Msun and M_baby = 0.7455 Msun are not re-derived; for any B the bag-star scale is M_max = 0.0576 M_crit(B) and R(M_max) = 0.276 ell(B) (0.1115 Msun and 0.608 km for B = U_W(0)).",
+  "Objects above the bag/hybrid maxima collapse; this mechanism supplies no regular core, so the Hayward remnant (Frontier 22), the ergoregion window (Frontier 16) and the baby-universe threshold (Frontier 15) keep whatever status they had from the vacuum analysis (none, per the earlier refutation).",
+  "NVG neutron stars: no W ~ 0 core forms in the stable Bridge8 branch for B = U_W(0) or E_vac^(1/4) = 517 MeV (the Maxwell point lies beyond the 2.097-Msun centre); with the vector term kept in the W ~ 0 phase there is no Maxwell point up to 30 n0 at all. The NVG M_max = 2.097 Msun is unaffected."
+ ],
+ "caveats": [
+  "Mean-field, T = 0, no nucleon Dirac-sea term (as in the author's functionals). The Dirac sea adds M^4 ln M terms that change the small-W curvature at the 1e-3 level of the quartic NC transition (its weak first-order jump y ~ 2e-3 already comes from the Fermi-sea log), not the Stueckelberg divergence.",
+  "Maxwell construction only (local charge neutrality); a Gibbs mixed phase was not computed. The W-wall tension sigma = 3.06e8 MeV^3 favours Maxwell.",
+  "Radial stability sampled at 9 central pressures per hybrid; slow-conversion window bracketed (quartic stable at P_c = 3e4 MeV/fm^3, unstable at 5e3 and 2e5; MS517 stable at 1.2e3-3e4, unstable at 6e2 and 2e5), not refined. The turning-point orientation flag 'stable_third_family = true' written to partial_tov.json for the quartic hybrid misread the cusp at onset and is superseded by the explicit eigenvalues (2 unstable modes just after onset, rapid).",
+  "Rapid conversion is argued (W and the nucleon mass adjust on ~1/m_W ~ 1e-24 s; the proton fraction of the two beta-equilibrated phases differs only slightly), not derived from a rate calculation.",
+  "Hybrids use the brief's massless-bag core inside the Bridge8 envelope; the one-component normal phase does not saturate nuclear matter (repository Q4 audit) and was not used as an envelope. n up to 1e4 n0 in the scans is a formal extrapolation of the functionals.",
+  "V3 validation: the declared Walecka reference paired the 1986 couplings with the 1974 saturation point; both sets were computed and each reproduces its own published point (deviation from declaration recorded).",
+  "Hayward scales use Frontier-4 constants (M_sun = 1.476625 km); TOV uses the producers' 1.4766 km (2e-5 relative)."
+ ],
+ "files": {
+  "declared": "declared_before_compute.json",
+  "core": "dm_core.py",
+  "driver": "run_dense_matter.py",
+  "radial_modes": "radial_modes.py",
+  "nc_order": "nc_quartic_order.py",
+  "thresholds": "extras.py",
+  "assembler": "build_result.py",
+  "partials": [
+   "partial_validation.json",
+   "partial_scans.json",
+   "partial_transitions.json",
+   "partial_bridge8.json",
+   "partial_bag.json",
+   "partial_tov.json",
+   "partial_radial.json",
+   "partial_nc_quartic_order.json",
+   "partial_extras.json"
+  ],
+  "logs": [
+   "run_nc_order.log",
+   "run_radial.log"
+  ]
+ }
+}
