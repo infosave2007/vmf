@@ -209,7 +209,7 @@ def s3_over_T(th: ThermalQuartic, T: float):
 
 def nucleation_rhs(T, S3T, gstar):
     H = math.sqrt(8 * PI * Q.G_N_MEV / 3 * PI ** 2 / 30 * gstar * T ** 4)
-    return math.log((T / H) ** 4 * max(S3T / (2 * PI), 1e-300) ** 1.5)
+    return 4 * math.log(T / H) + 1.5 * math.log(max(S3T / (2 * PI), 1e-30))
 
 
 res = {"c": c_coef, "c_parts": c_parts, "E3_three_polarisations": E3, "E2_transverse_only": E2,
@@ -251,12 +251,13 @@ for var, th in ths.items():
             b["x"] = x
             if "S3_over_T" in b:
                 b["nucleation_rhs_gstar25"] = nucleation_rhs(T, b["S3_over_T"], G_STAR)
+                b["converged"] = bool(abs(b["S"] / b["S_virial"] - 1) < 1e-2 and b["S"] > 0)
             rows.append(b)
             print(var, "x=%.3f T=%.4f S3/T=%s thin=%s rhs=%s vir=%s" % (x, T, b.get("S3_over_T"), b.get("thin_wall_S3_over_T"), b.get("nucleation_rhs_gstar25"),
                                                                (b["S"] / b["S_virial"] - 1) if "S" in b else None))
         out["S3_rows"] = rows
         OUT.write_text(json.dumps(res, indent=1, default=float))
-    ok = [r for r in rows if "S3_over_T" in r]
+    ok = [r for r in rows if "S3_over_T" in r and r.get("converged")]
     # T_n: S3/T = rhs (interpolate in x)
     Tn = None
     for r1, r2 in zip(ok, ok[1:]):

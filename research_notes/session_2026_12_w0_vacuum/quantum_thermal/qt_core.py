@@ -279,11 +279,14 @@ def J_F_quad(y: float) -> float:
     return val
 
 
+_ZETA_ODD = {l: float(mp.zeta(2 * l + 1)) for l in range(1, 8)}
+
+
 def J_B_highT(y: float, nterms: int = 3) -> float:
     """-pi^4/45 + pi^2 y/12 - pi y^{3/2}/6 - y^2/32 ln(y/a_b) + sum_l (Dolan-Jackiw), y > 0."""
     s = -PI ** 4 / 45 + PI ** 2 * y / 12 - PI * y ** 1.5 / 6 - y * y / 32 * (math.log(y) - LN_AB)
     for l in range(1, nterms + 1):
-        zeta = float(mp.zeta(2 * l + 1))
+        zeta = _ZETA_ODD[l]
         s += -2 * PI ** 3.5 * (-1) ** l * zeta / math.factorial(l + 2) * math.gamma(l + 0.5) * (y / (4 * PI * PI)) ** (l + 2)
     return s
 
@@ -292,7 +295,7 @@ def J_F_highT(y: float, nterms: int = 3) -> float:
     """7 pi^4/360 - pi^2 y/24 - y^2/32 ln(y/a_f) + sum_l, y > 0 (J_F = int x^2 ln(1 + e^-E))."""
     s = 7 * PI ** 4 / 360 - PI ** 2 * y / 24 - y * y / 32 * (math.log(y) - LN_AF)
     for l in range(1, nterms + 1):
-        zeta = float(mp.zeta(2 * l + 1))
+        zeta = _ZETA_ODD[l]
         s += -(PI ** 3.5 / 4) * (-1) ** l * zeta / math.factorial(l + 2) * (1 - 2.0 ** (-2 * l - 1)) \
             * math.gamma(l + 0.5) * (y / (PI * PI)) ** (l + 2)
     return s
