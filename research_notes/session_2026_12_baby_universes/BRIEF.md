@@ -4,7 +4,7 @@
 «Изучи новые наработки и просчитай, будет ли связь у детских вселенных, и что из интересного в физике можно рассчитать из того, что получилось у нас».
 
 ## Окружение
-- Репозиторий /home/user/vmf (ветка claude/funny-maxwell-upay9q, в неё влит свежий upstream master).
+- Репозиторий /home/user/vmf (рабочая ветка, в неё влит свежий upstream master).
 - Python: /home/user/vmf/.venv-research/bin/python (numpy 1.26.4, scipy 1.13.1, mpmath, sympy). Запуск: `cd /home/user/vmf && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=verification .venv-research/bin/python -B ...`.
 - Один вычислительный процесс на агента (4 CPU делятся между агентами); каждый прогон до ~15 минут.
 - Пиши ТОЛЬКО в /home/user/vmf/research_notes/session_2026_12_baby_universes/<твоя-подпапка>/. Отслеживаемые файлы репозитория не меняй, ничего не коммить (коммитит оркестратор). Промежуточные результаты сохраняй на диск сразу: контейнер может перезапуститься.
