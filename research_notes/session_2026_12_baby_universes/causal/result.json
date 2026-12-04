@@ -1,0 +1,351 @@
+{
+  "question": "Is there a CLASSICAL (causal) connection between a parent universe and an NVG baby universe born inside a Hayward-type black hole, and between sibling baby universes? (subfolder causal/)",
+  "declared_before_compute": {
+    "written": "2026-12-04, before any numerical run in causal/",
+    "question": "Is there a classical causal connection parent<->baby and sibling<->sibling for an NVG baby universe born inside a Hayward-type black hole?",
+    "inputs_frozen": {
+      "W0_MeV": 859.0,
+      "lambda_W": 1.05,
+      "rho_c": "U_W(0) = (lambda_W/4) W0^4",
+      "G_MeV^-2": 6.70883e-45,
+      "hbar_c_MeV_fm": 197.3269804,
+      "GM_sun_over_c2_km": 1.476625038,
+      "new_continuous_parameters": 0
+    },
+    "discrete_choices": [
+      "Thin-wall exterior: exact Schwarzschild (as in Frontier 15) AND, separately, the Hayward metric used in Frontiers 4/16/22. Both reported, not mixed.",
+      "Interior regularisation models compared: BGG timelike wall (author's model), FMM spacelike transition layer at r0=(2GM l^2)^(1/3), Hayward smooth core. Listed with consequences; no model selected by fit.",
+      "Masses for the operational table: M = 2, 10, 1e6 M_sun (from the brief).",
+      "Hubble time for rates: 1/H0 with H0 = 67.4 km/s/Mpc (order-of-magnitude only; result insensitive)."
+    ],
+    "planned_validations": [
+      "BGG potential re-derived from the junction condition beta_D - beta_S = kappa R; compare against the author's g(z;gamma).",
+      "Exact analytic point: gamma = 1/2 gives M_tilde_c = 2/(3 sqrt 3).",
+      "Small-gamma expansion g_min = 1 + 8 gamma^2/9 checked numerically.",
+      "Hayward stress tensor from the Einstein tensor (sympy) vs eps0/(1+q)^2, P_r=-eps, P_t=eps(2q-1)/(1+q).",
+      "Shell WKB momentum P=(R/G)[artanh(Rdot/beta_out)-artanh(Rdot/beta_in)] checked against Coleman flat-space thin wall B = 27 pi^2 sigma^4/(2 eps^3) in the G->0 limit.",
+      "Schwarzschild interior proper times 4GM/3c^3 (E=1) and pi GM/c^3 (max) as textbook controls for the Hayward integrals."
+    ],
+    "pass_fail_criteria_declared": {
+      "parent_to_baby_signal": "YES only if some future-directed causal curve from the static exterior region crosses into the de Sitter side of the junction; report the set of exterior times for which this holds.",
+      "baby_to_parent_signal": "YES only if a causal curve from the de Sitter side reaches the exterior static region for a black hole formed by collapse (no white-hole region).",
+      "sibling_link": "Report J+(baby1) cap J+(baby2) and J-(baby1) cap J-(baby2) separately.",
+      "traversable_throat": "Requires strict NEC violation (T_kk<0 for a radial null k) at a radius outside the event horizon; marginal T_kk=0 does not count.",
+      "tunnelling": "Report the exponent B and log10(rate per object per Hubble time); unfavourable if B >> 1."
+    }
+  },
+  "derivation": {
+    "1_scales": "rho_c = U_W(0) = (lambda_W/4) W0^4; ell = sqrt(3/(8 pi G rho_c)); wall tension sigma = int_0^W0 sqrt(2U_W) dW = sqrt(2 lambda_W) W0^3/3; gamma = 2 pi G sigma ell / c^4 = kappa ell/2 with kappa = 4 pi G sigma/c^4.",
+    "2_junction": "Thin wall between de Sitter (f_D = 1 - r^2/ell^2) and Schwarzschild (f_S = 1 - 2GM/r): beta_D - beta_S = kappa R, beta = eps sqrt(f + Rdot^2). Solving: beta_D = (2M~ - x^3(1-4gamma^2))/(4 gamma x^2), beta_S = (2M~ - x^3(1+4gamma^2))/(4 gamma x^2), x = R/ell, M~ = GM/(c^2 ell). Motion: xdot^2 + V = -1, V = -(x^2 + beta_D^2) = -(2M~)^(2/3) g(z), z = x/(2M~)^(1/3); g is exactly the author's function. Threshold (no forbidden zone): M~_c = (1/2) g_min^(-3/2), g_min = 1 + 8 gamma^2/9 + O(gamma^4).",
+    "3_meaning_of_threshold": "As gamma -> 0 the threshold is 2GM/c^2 = ell, i.e. M_baby = c^2 ell/(2G) = (4 pi/3) rho_c ell^3: the mass of a ball of radius ell at density rho_c. It is also exactly the horizon threshold of the SHARP-core profile f = 1 - r^2/ell^2 (r<r0), 1 - 2GM/r (r>r0), r0 = (2GM ell^2/c^2)^(1/3), whose minimum is f(r0) = 1 - (2M~)^(2/3). The smooth Hayward profile with the same rho_c has its horizon threshold at M~ = 3 sqrt(3)/4. The ratio M_baby/M_crit = 2/(3 sqrt 3) = 0.3849 is a profile-shape ratio.",
+    "4_kruskal_logic": "beta_S = f_S dt/dtau. Inside r_s (f_S<0) in the white-hole region IV, Schwarzschild t runs from -inf (border with our region I) to +inf (border with region III). eps_out=+1 => dt/dtau<0 => the wall drifts toward region I; eps_out=-1 => toward region III. Above threshold Rdot^2 > 0 for all R (no turning point), R grows monotonically from R=0, so the wall is born on the past (white-hole) singularity, can never be in the black-hole region II (where R must decrease), flips eps_out at r0 < r_s while still in region IV, and leaves region IV through U=0 into region III with eps_out=-1 (entering region I with eps_out=-1 would need dt/dtau<0 there, i.e. past-directed motion). The de Sitter side flips eps_in at x_D0 > 1, i.e. in the de Sitter T-region: the kept de Sitter part then contains the antipodal pole -> closed inflating baby beyond the Einstein-Rosen bridge. J+(region I) = I u II never meets the wall.",
+    "5_FMM_variant": "Frolov-Markov-Mukhanov: spacelike transition layer at r = r0 inside the hole (needs ell < r0 < r_s, i.e. the same M~ > 1/2). Matching contracting Schwarzschild T-region to contracting de Sitter T-region (closed dS that bounces at radius ell). Barrabes-Israel layer: [K_theta theta] = 0, S^theta_theta = 3GM/(8 pi G r0^2 sqrt|f(r0)|) > 0, S_tt = 0: NEC holds. Every causal curve entering the hole hits r = r0 and continues into the de Sitter region.",
+    "6_Hayward": "f = 1 - 2GMr^2/(r^3 + 2GM ell^2). Sympy Einstein tensor gives eps = eps0/(1+q)^2, P_r = -eps, P_t = eps(2q-1)/(1+q), q = r^3/(2GM ell^2), eps0 = rho_c. Interior r < r_- is a STATIC de Sitter-like core; r_- < r < r_+ is a contracting trapped region; there is no expanding de Sitter region. Maximal extension continues through r_- (a Cauchy horizon) into a white hole and a new asymptotically flat region.",
+    "7_energy_conditions": "Radial null k in (t,r) block: T_kk = eps + P_r = 0 identically, hence R_kk = 0 and d^2 r/dlambda^2 = 0 along radial null rays: no flare-out anywhere. Cuscuton L = -sqrt(2X) - V: T_kk = L_X (k.dPsi)^2 = -(k.dPsi)^2/sqrt(2X) < 0 for every null k; homogeneous total (matter + cuscuton) rho+P = (rho+P)(1-2x), x = rho/rho_c, violated only for x > 1/2 (q < sqrt2 - 1 in Hayward variables).",
+    "8_tunnelling": "Shell WKB: B = 2 Im int P dR with P = (R/G)[artanh(Rdot/beta_out) - artanh(Rdot/beta_in)], Rdot = i y in the forbidden zone, angle branch theta = atan2(y, beta). For FGG geometry (M~ < 1/2) the forbidden zone is a sliver of width ~gamma around r0, and to leading order B_wall = (8 pi/3) gamma^2 (2M~)^(2/3) ell^2/G = (8/3) gamma^2 (2M~)^(2/3) S_dS. The M->0 limit of the FGG instanton (eps_out = eps_in = -1, flat 4-ball glued to the larger part of S^4) tends to S^4 whose action magnitude is pi ell^2/G = S_dS; FGG/Fischler-Morgan-Polchinski take the suppressing sign."
+  },
+  "validation": [
+    {
+      "check": "Author's threshold scan reproduced by an independent mpmath root-find of min V = -1",
+      "result": [
+        {
+          "gamma": 0.01,
+          "mine": 0.499933345183254,
+          "author": 0.4999333451832539,
+          "rel_diff": 2.220446049250313e-16
+        },
+        {
+          "gamma": 0.05,
+          "mine": 0.49834071064486685,
+          "author": 0.49834071064486685,
+          "rel_diff": 0.0
+        },
+        {
+          "gamma": 0.25,
+          "mine": 0.46252419667486,
+          "author": 0.4625241966748599,
+          "rel_diff": 2.220446049250313e-16
+        },
+        {
+          "gamma": 0.5,
+          "mine": 0.3849001794597505,
+          "author": 0.3849001794597506,
+          "rel_diff": 1.1102230246251565e-16
+        },
+        {
+          "gamma": 1.0,
+          "mine": 0.2562428503645039,
+          "author": 0.2562428503645038,
+          "rel_diff": 4.440892098500626e-16
+        }
+      ],
+      "status": "pass (max rel diff 4.4e-16)"
+    },
+    {
+      "check": "My V(x) equals -(2M~)^(2/3) x author's g(z); beta_D - beta_S = kappa R; same Rdot^2 from both sides",
+      "result": {
+        "betaD_minus_betaS_minus_kappaR": 0.0,
+        "same_xdot2_from_both_sides": 0.0,
+        "my_V_equals_minus_2Mt_pow_2_3_times_author_g": 0.0
+      },
+      "status": "pass (0 to 40 digits)"
+    },
+    {
+      "check": "Exact point gamma = 1/2: M~_c = 2/(3 sqrt 3)",
+      "result": {
+        "mine": 0.3849001794597505,
+        "analytic_2_over_3sqrt3": 0.3849001794597505
+      },
+      "status": "pass"
+    },
+    {
+      "check": "Small-gamma expansion g_min - 1 = 8 gamma^2/9",
+      "result": {
+        "gamma_1e-4": [
+          8.888888829629631e-09,
+          8.88888888888889e-09
+        ],
+        "gamma_QCD": [
+          1.84318616369978e-38,
+          1.84318616369978e-38
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "check": "Hayward horizon threshold numeric vs 3 sqrt(3)/4",
+      "result": [
+        1.299038105676658,
+        1.299038105676658
+      ],
+      "status": "pass"
+    },
+    {
+      "check": "Hayward source from sympy Einstein tensor (BLACK_HOLES_AND_CYCLES_RU.md formulas) and R_kk = 0",
+      "result": {
+        "eps_minus_eps0_over_(1+q)^2": true,
+        "Pr_plus_eps": true,
+        "Pt_minus_eps(2q-1)/(1+q)": true,
+        "eps_plus_Pt_equals_3q_eps/(1+q)": true,
+        "R_kk_radial_null_is_zero": true,
+        "cuscuton_L_X": "-sqrt(2)/(2*sqrt(X))"
+      },
+      "status": "pass"
+    },
+    {
+      "check": "Schwarzschild interior proper times vs textbook 4GM/3c^3 and pi GM/c^3",
+      "result": [
+        [
+          1.3134642526597508e-05,
+          1.3134642526597516e-05,
+          3.094777235181971e-05,
+          3.0947772351815133e-05
+        ],
+        [
+          6.567321263298752e-05,
+          6.567321263298759e-05,
+          0.00015473886175912442,
+          0.00015473886175907563
+        ],
+        [
+          6.567321263298765,
+          6.5673212632987585,
+          15.473886175892718,
+          15.473886175907563
+        ]
+      ],
+      "status": "pass (1e-12 rel)"
+    },
+    {
+      "check": "Hayward proper times re-integrated with mpmath",
+      "result": "agree to 1e-10 relative (run log)",
+      "status": "pass"
+    },
+    {
+      "check": "Shell WKB momentum vs Coleman flat thin wall 27 pi^2 sigma^4/(2 eps^3) as G -> 0",
+      "result": [
+        {
+          "eps": 0.0001,
+          "chi_R0": 0.028944050182330705,
+          "B_shell_WKB": 0.00016442452548816693,
+          "B_Coleman": 0.0001644934066848226,
+          "ratio": 0.9995812525374488
+        },
+        {
+          "eps": 1e-06,
+          "chi_R0": 0.0028944050182330705,
+          "B_shell_WKB": 1.6449271766004695e-06,
+          "B_Coleman": 1.6449340668482256e-06,
+          "ratio": 0.9999958112316506
+        },
+        {
+          "eps": 1e-08,
+          "chi_R0": 0.00028944050182330705,
+          "B_shell_WKB": 1.6449340012244797e-08,
+          "B_Coleman": 1.644934066848226e-08,
+          "ratio": 0.9999999601055461
+        }
+      ],
+      "status": "pass (deviation scales as (chi R0)^2)"
+    },
+    {
+      "check": "Analytic B_wall formula vs numeric WKB integral at gamma = 3e-2, 1e-2, 1e-3",
+      "result": [
+        [
+          0.03,
+          0.25,
+          1.000704267782948
+        ],
+        [
+          0.03,
+          0.45,
+          0.9988597993892474
+        ],
+        [
+          0.01,
+          0.25,
+          1.0000792764514101
+        ],
+        [
+          0.01,
+          0.45,
+          0.9998735239941278
+        ],
+        [
+          0.001,
+          0.25,
+          1.0000007940233278
+        ],
+        [
+          0.001,
+          0.45,
+          0.9999987354946475
+        ]
+      ],
+      "status": "pass (ratio 1 - 1.3e-6 at gamma = 1e-3)"
+    }
+  ],
+  "key_results": [
+    "[derived] rho_c = U_W(0) = 1.429e+11 MeV^4 -> ell_NVG = 2.2017 km; M_crit(Hayward) = 1.9369 M_sun. Source: research_notes/session_2026_12_baby_universes/causal/computed_results.json.",
+    "[derived] BGG threshold at gamma_QCD: M~_c = 0.5 - 1.38e-38; M_baby = 0.7455 M_sun = c^2 ell/(2G) = mass of a radius-ell ball at rho_c (0.7455 M_sun). Author's numbers reproduced exactly.",
+    "[derived] gamma_QCD = 1.44e-19 is dimensionless: gamma = 2 pi G sigma ell/c^4 = kappa ell/2, sigma = 1.26e+21 J/m^2, kappa = 4 pi G sigma/c^4 = 1.31e-22 1/m. Equivalently gamma = (3/4)(sigma/rho_c)/ell with sigma/rho_c = 0.423 fm, i.e. fermi-scale wall thickness over a km-scale core; 4 gamma = wall mass / vacuum mass of a radius-ell bubble. The wall's gravity changes the threshold only at order gamma^2 ~ 1e-38: the threshold is the zero-tension number r_s = ell.",
+    "[unfavourable for Frontier 15] Not the same object: Frontier 15 uses an exact Schwarzschild exterior down to r0; the Hayward metric differs there by Delta f = GM/(c^2 r0) = 0.965, 2.823, 6081 for M = 2, 10, 1e6 M_sun. M_baby = 0.7455 M_sun is the horizon threshold of the sharp-core profile; the Hayward (smooth) profile with the same rho_c needs 1.9369 M_sun. For 1.937 < M < 2.109 M_sun the Frontier-15 'pinch' sphere r0 is not even trapped in Hayward (M = 2 M_sun: f_H(r0) = +0.035, r0 = 3.059 km < r_- = 3.340 km).",
+    "[derived] Above threshold the BGG wall (gamma_QCD) is null to ~1e-19: dR/dtau ~ 8.4e+18 away from r0, = 0.965, 2.155, 110.3 at r0 (M = 2, 10, 1e6); proper time from birth to r_s ~ 1.2e-22 s. eps_out flips at r0 = 3.06, 5.23, 242.8 km, which lies between the de Sitter radius 2.20 km and r_s = 5.91, 29.53, 2.953e+06 km, inside the WHITE-HOLE region; eps_in flips 7.7e-38 ell later, in the de Sitter T-region.",
+    "[derived, unfavourable for Frontier 15] Being above M_baby does NOT make a baby: the above-threshold BGG solution starts on the past (white-hole) singularity (Farhi-Guth 1987). A hole formed by collapse has no region IV or III, so the Frontier-15 baby does not exist classically in it. 'Every NVG black hole is above the pinch threshold' is true as an inequality (1.299 > 0.5) but has no causal consequence.",
+    "[derived] Parent -> baby, BGG (Frontier-15 model): impossible for every exterior time; J+(region I) = I u II, the wall lives in IV u III. FMM spacelike-layer variant: possible for every exterior time (window = the whole future event horizon -> transition surface r = r0), one-way. NVG horizons never disappear (Frontier 22: T_H <= 1.84e-8 K << T_CMB = 2.73 K, evaporation freezes at M_crit).",
+    "[derived] Baby -> parent: impossible for collapse-formed holes in all three models. In the eternal BGG geometry the baby reaches region I only from the white-hole epoch (rays crossing the wall at U<0; arrival retarded times unbounded but red-shifted as exp(-u c^3/4GM)). Baby light can reach the parent hole's interior (region II): an infaller sees it for at most pi GM/c^3 = 30.9 us, 155 us, 15.47 s (M = 2, 10, 1e6) before the bridge pinches.",
+    "[derived] Infaller proper time from horizon to pinch. Schwarzschild bridge pinch r -> 0: E=1 13.1 us / max 30.9 us (2 M_sun); 65.7 us / 155 us (10); 6.567 s / 15.47 s (1e6). To r0 (Frontier-15 flip radius = FMM layer): 8.24 us / 25 us; 60.8 us / 150 us; 6.567 s / 15.47 s. Hayward r_+ -> r_- (Cauchy horizon): 3.78 us / 41 us; 69.4 us / 167 us; 6.567 s / 15.47 s.",
+    "[derived] Hayward (the metric NVG actually uses) has no baby: the core inside r_- is a static de Sitter patch, not an expanding one. The maximal extension leads one-way through r_- into a new asymptotically flat region, but r_- is a Cauchy horizon with inner surface gravity e-folding time 1/kappa_- = 73.4 us, 8.65 us, 7.34 us (-> ell/c = 7.34 us): mass inflation (Carballo-Rubio et al. 2018) amplifies late infall by exp(1.4e4) (2 M_sun) to exp(1.4e5) (M >> M_crit) per second of exterior advanced time, so this channel is generically sealed.",
+    "[derived] Siblings: J+(baby1) n J+(baby2) is empty in every model (each baby's future lies beyond its own horizon; in FMM each de Sitter region is bounded only by its own spacelike layer in its past, also through mergers). Shared causal past: none in BGG/FGG (each baby's classical past starts at its own white-hole singularity or tunnelling surface); in FMM / Hayward-extension any parent event in the past of both horizons is in the past of both babies: common-cause correlation possible, signalling impossible.",
+    "[derived] Energy conditions. Hayward: eps + P_r = 0 identically (NEC saturated, never violated), eps + P_t = 3q eps/(1+q) >= 0, WEC holds, SEC fails for r < (GM ell^2/c^2)^(1/3), DEC fails for r > (4GM ell^2/c^2)^(1/3). BGG wall: surface energy +sigma > 0, surface pressure -sigma, sigma + p = 0. Static sharp-core shell (M~<1/2): surface energy 0, surface pressure > 0. FMM layer: S^theta_theta > 0. None violates the NEC.",
+    "[derived] Cuscuton (COVARIANT_BOUNCE_COMPLETION_RU.md): its own T_kk < 0 for every null k (strict NEC violation), and the matter+cuscuton total violates the NEC only for rho > rho_c/2 (q < 0.414). That zone ends at r <= 0.59 r_+ for every M >= M_crit (2.28, 3.90, 181 km vs r_+ = 4.48, 29.4, 2.95e6 km): any throat it could hold open sits behind the event horizon. The completion's effective energy F = rho(1 - rho/rho_c) never exceeds rho_c/4, so it cannot be the source of a Hayward de Sitter core of density rho_c either.",
+    "[derived] FGG under-barrier exponent with NVG numbers: B_wall = (8/3) gamma^2 (2M~)^(2/3) S_dS = 1.1e+39 (M = 0.149 M_sun) ... 3.22e+39 (M -> 0.7455 M_sun); with the FGG horizon/topology term the total tends to S_dS = pi ell^2/G = 5.83e+76 (M -> 0). log10(rate per object per Hubble time) = -1.4e+39 (wall term only) or -2.53e+76 (with S_dS); attempt factor t_H c/ell = 6.2e+22 is irrelevant. FGG applies only below M_baby, i.e. to parents that are not NVG black holes; for NVG black holes (M >= 1.937 M_sun) there is no barrier at all and the obstacle is the initial singularity.",
+    "[unfavourable, new] The 'false vacuum' W = 0 is the TOP of U_W = (lambda_W/4)(W^2 - W0^2)^2 (U''(0) = -lambda_W W0^2): tachyonic mass 880 MeV, roll-off time 3.4e-23 s vs core Hubble time ell/c = 7.34e-06 s, i.e. 4.6e-18 e-folds. Even if created, an NVG-vacuum baby would not inflate; and sigma = int sqrt(2U) dW from a maximum to a minimum is not a domain-wall tension (no static kink joins them)."
+  ],
+  "answer_connection": {
+    "parent_to_baby_classical_signal": {
+      "Frontier15_BGG_wall": "NO. Window empty for every exterior time: the eps_out flip (r0 = 3.06 / 5.23 / 242.8 km) sits inside r_s (5.91 / 29.5 / 2.95e6 km) in the white-hole region, which lies in the causal past of the exterior, never in its future.",
+      "FMM_spacelike_layer_variant": "YES, one-way, for every exterior time while the horizon exists (in NVG: forever). Window = the entire future event horizon, then the spacelike layer r = r0. Infaller reaches r0 after 8.24 us / 60.8 us / 6.57 s (E=1).",
+      "Hayward_metric_used_by_NVG": "No baby region exists (static core). One-way passage to a new asymptotic region only through the r_- Cauchy horizon, sealed by mass inflation (e-fold 73 us / 8.65 us / 7.34 us)."
+    },
+    "baby_to_parent_classical_signal": "NO for any hole formed by collapse (no white-hole region). Only into the parent hole's interior, for <= pi GM/c^3 = 30.9 us / 155 us / 15.5 s of infaller proper time.",
+    "sibling_to_sibling": "No common causal future (empty intersection in every model). Common causal past only in FMM-type interiors (via the parent): correlation without signalling.",
+    "traversable_throat": "NO. Hayward min(eps + P_r) = 0 exactly (R_kk = 0); wall sigma + p = 0; cuscuton-assisted NEC violation only at rho > rho_c/2, located at r <= 0.59 r_+ (behind the horizon).",
+    "tunnelling_creation": "Exponentially forbidden: B >= B_wall = 3.2e39 (wall part, M -> M_baby) and B ~ S_dS = 5.8e76 with the FGG horizon term; rate per object per Hubble time ~ 10^(-1.4e39) to 10^(-2.5e76). Not applicable to NVG black holes (no barrier above M_baby; singular initial data instead)."
+  },
+  "verdict_text": [
+    "Classical signal parent -> baby: NO in the Frontier-15 model (window = empty set; flip radius r0 = 3.06/5.23/242.8 km < r_s = 5.91/29.5/2.95e6 km, i.e. in the white-hole region). Only the FMM spacelike-layer variant gives a one-way YES for all exterior times; the Hayward metric NVG uses gives neither.",
+    "Classical signal baby -> parent: NO for collapse-formed holes; baby light reaches only the parent hole interior for <= pi GM/c^3 = 30.9 us / 155 us / 15.5 s (M = 2/10/1e6 M_sun).",
+    "Sibling <-> sibling: NO signal; J+(baby1) n J+(baby2) = empty; at most a shared past through the parent (FMM-type), never a shared future.",
+    "Traversable throat: NO; Hayward eps + P_r = 0 identically (no strict NEC violation anywhere), cuscuton-assisted violation confined to r <= 0.59 r_+.",
+    "Tunnelling creation: negligible; B_wall = (8/3) gamma^2 (2M~)^(2/3) S_dS <= 3.2e39, full FGG B ~ S_dS = 5.8e76; rate <= 10^(-1.4e39) per object per Hubble time, and the FGG regime (M < 0.7455 M_sun) excludes all NVG black holes.",
+    "Audit of Frontier 15: numbers reproduced exactly (M~ = 0.5, M_baby = 0.7455 M_sun, ell = 2.2017 km, gamma = 1.44e-19), but the threshold is r_s = ell for a sharp core, not a property of the Hayward object (threshold 1.9369 M_sun), and crossing it does not create a baby without a past singularity; moreover the W = 0 core is a hilltop that decays in 3.4e-23 s (4.6e-18 e-folds)."
+  ],
+  "proper_time_table": [
+    {
+      "M_Msun": 2.0,
+      "r_s_km": 5.906500152,
+      "r0_flip_km": 3.0592286291566677,
+      "ell_km": 2.2016728785467903,
+      "Schwarzschild_horizon_to_bridge_pinch_r0_E1_s": 1.3134642526597508e-05,
+      "Schwarzschild_horizon_to_bridge_pinch_max_s": 3.094777235181971e-05,
+      "Schwarzschild_horizon_to_r0_E1_s": 8.238649048899044e-06,
+      "Schwarzschild_horizon_to_r0_max_s": 2.496494085068117e-05,
+      "Hayward_r_minus_km": 3.3400173567941684,
+      "Hayward_r_plus_km": 4.479928052003525,
+      "Hayward_r_plus_to_r_minus_E1_s": 3.775476514362545e-06,
+      "Hayward_r_plus_to_r_minus_max_s": 4.0973697888620925e-05,
+      "Hayward_inner_horizon_efold_time_1_over_kappa_minus_s": 7.340412822562565e-05,
+      "Hayward_f_at_r0": 0.034642246789473585,
+      "r0_trapped_in_Hayward": false,
+      "BGG_wall_dR_dtau_at_r0": 0.9647359775716116,
+      "BGG_wall_dR_dtau_at_half_r0": 8.443185544644466e+18,
+      "BGG_wall_proper_time_birth_to_r_s_s": 1.239939524534796e-22,
+      "BGG_eps_in_eps_out_flip_gap_over_ell": 7.683331982420994e-38
+    },
+    {
+      "M_Msun": 10.0,
+      "r_s_km": 29.532500759999998,
+      "r0_flip_km": 5.231207371242626,
+      "ell_km": 2.2016728785467903,
+      "Schwarzschild_horizon_to_bridge_pinch_r0_E1_s": 6.567321263298752e-05,
+      "Schwarzschild_horizon_to_bridge_pinch_max_s": 0.00015473886175912442,
+      "Schwarzschild_horizon_to_r0_E1_s": 6.07772191552891e-05,
+      "Schwarzschild_horizon_to_r0_max_s": 0.00014955475520028074,
+      "Hayward_r_minus_km": 2.2924449086172953,
+      "Hayward_r_plus_km": 29.366503342227116,
+      "Hayward_r_plus_to_r_minus_E1_s": 6.939097955783182e-05,
+      "Hayward_r_plus_to_r_minus_max_s": 0.00016667115523094463,
+      "Hayward_inner_horizon_efold_time_1_over_kappa_minus_s": 8.654471325201018e-06,
+      "Hayward_f_at_r0": -1.8227231941088973,
+      "r0_trapped_in_Hayward": true,
+      "BGG_wall_dR_dtau_at_r0": 2.155329763219029,
+      "BGG_wall_dR_dtau_at_half_r0": 1.4437644194670424e+19,
+      "BGG_wall_proper_time_birth_to_r_s_s": 1.2798178724544207e-22,
+      "BGG_eps_in_eps_out_flip_gap_over_ell": 1.3138312880271682e-37
+    },
+    {
+      "M_Msun": 1000000.0,
+      "r_s_km": 2953250.076,
+      "r0_flip_km": 242.8111372067263,
+      "ell_km": 2.2016728785467903,
+      "Schwarzschild_horizon_to_bridge_pinch_r0_E1_s": 6.567321263298765,
+      "Schwarzschild_horizon_to_bridge_pinch_max_s": 15.473886175892718,
+      "Schwarzschild_horizon_to_r0_E1_s": 6.56731636730528,
+      "Schwarzschild_horizon_to_r0_max_s": 15.473881279794428,
+      "Hayward_r_minus_km": 2.20167369923042,
+      "Hayward_r_plus_km": 2953250.075998358,
+      "Hayward_r_plus_to_r_minus_E1_s": 6.567354300212453,
+      "Hayward_r_plus_to_r_minus_max_s": 15.473924302443063,
+      "Hayward_inner_horizon_efold_time_1_over_kappa_minus_s": 7.344001166579053e-06,
+      "Hayward_f_at_r0": -6080.372769745811,
+      "r0_trapped_in_Hayward": true,
+      "BGG_wall_dR_dtau_at_r0": 110.28030440423905,
+      "BGG_wall_dR_dtau_at_half_r0": 6.70136080776566e+20,
+      "BGG_wall_proper_time_birth_to_r_s_s": 1.601822476411068e-22,
+      "BGG_eps_in_eps_out_flip_gap_over_ell": 6.098264635757998e-36
+    }
+  ],
+  "caveats": [
+    "BGG/FGG/FMM are vacuum thin-wall models in GR; NVG has no derived wall: the W=0 state is a maximum of U_W, so sigma_wall and gamma_QCD are formal numbers (they do not affect the threshold, which is their gamma -> 0 limit).",
+    "Kruskal regions III/IV exist only in the eternal idealisation; for a collapse-formed hole the Frontier-15 baby simply does not exist classically. The statements about the white-hole epoch are for completeness.",
+    "The FMM variant is not derived from the NVG action; it is listed because Frontier 15 cites FMM and its condition ell < r0 < r_s is the same M~ > 1/2. Its contracting-to-contracting matching is the NEC-respecting choice; an expanding-side matching would need a NEC-violating layer.",
+    "The FGG horizon/topology term is not computed for finite M here; only its M -> 0 value (|I_E(S^4)| = pi ell^2/G) is quoted, with the FGG/Fischler-Morgan-Polchinski suppressing sign. A Hartle-Hawking-type sign would flip that term; the wall part B_wall >= 1e39 does not depend on this choice.",
+    "Mass inflation at r_- is quoted from the literature scaling exp(kappa_- v); a dynamical Hayward-Vaidya interior was not integrated.",
+    "Hubble time uses H0 = 67.4 km/s/Mpc; the attempt factor (~1e22.8) is irrelevant against exponents >= 1e39.",
+    "Rates are per object; no population or formation-history weighting."
+  ],
+  "interesting_follow_ups": [
+    "Redo the junction with the Hayward exterior (or a thick Hayward wall) instead of exact Schwarzschild: the natural threshold then becomes the Hayward horizon mass 1.9369 M_sun, and the question becomes whether the Hayward T-region ever turns into an expanding de Sitter region (it does not in the static metric).",
+    "Use the cuscuton bounce law inside the hole (Kantowski-Sachs interior with rho_total = rho(1 - rho/rho_c)): this gives a black-to-white-hole bounce, i.e. a delayed parent -> parent channel, which is a real classical 'connection' candidate; compute its bounce time and the instability of the white-hole phase.",
+    "For 1.937 < M < 2.109 M_sun the sphere r0 lies inside the Hayward static core: a concrete window where Frontier-15 and Frontier-4/16/22 pictures disagree; worth checking QNM/echo differences there.",
+    "Compute the Fischler-Morgan-Polchinski Hamiltonian horizon term for finite M~ < 1/2 with NVG numbers to replace the S_dS estimate.",
+    "Decide what holds W at 0 in the core (in-medium term, cuscuton, or nothing); without it the de Sitter core of radius 2.2 km decays in ~1e-23 s."
+  ],
+  "files": {
+    "script": "research_notes/session_2026_12_baby_universes/causal/causal_baby_universe_audit.py",
+    "assembler": "research_notes/session_2026_12_baby_universes/causal/build_result_json.py",
+    "numbers": "research_notes/session_2026_12_baby_universes/causal/computed_results.json",
+    "declared_before_compute": "research_notes/session_2026_12_baby_universes/causal/declared_before_compute.json"
+  }
+}
