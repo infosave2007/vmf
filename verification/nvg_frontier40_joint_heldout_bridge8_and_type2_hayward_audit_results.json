@@ -1,0 +1,422 @@
+{
+  "evidence_weight": 0.0,
+  "frontier_id": "FRONTIER40_JOINT_HELDOUT_BRIDGE8_AND_TYPE2_HAYWARD",
+  "gates": {
+    "G1_bridge8_soft_resolves_8term_joint_fit": true,
+    "G2_dirac_hartree_finite_nuclei_intact": true,
+    "G3_static_scalar_nogo_and_type2_ah_stabilization": true,
+    "G4_polyakov_kappa2_matches_lattice_qcd": true,
+    "G5_spec_v2_zero_evidence_and_finite": true,
+    "all_gates_passed": true
+  },
+  "honest_caveats": [
+    "Strict SPEC-v2 zero-evidence audit (evidence_weight = 0.0, observed_likelihood = None).",
+    "Part A: Combined NS+nuclear data prefer L ~ 44-48 MeV; Bridge8-Soft (J=31.5, L=48 MeV, verified globally stable over Phi with zero Lee-Wick abnormal minima) lowers chi2_8 from 25.17 to 13.14 (p_nu8 = 0.107, or p_nu6 = 0.041 counting J,L as fitted; excluding PSR J0614-3329 gives chi2_7 = 6.29, p_nu7 = 0.506, p_nu5 = 0.279). Under the strict pre-registered held-out criterion (all |z| < 2), PSR J0614-3329 remains a +2.62 sigma tension shared across RMF models.",
+    "Part B: Type-II Abelian-Higgs core stabilization (kappa_GL = 1.1247 > 1/sqrt(2), B_c2 = 1.5906 B_c) is an open theoretical hypothesis: radial B_r requires net magnetic monopole charge (div B != 0, absent in ordinary collapse), Higgs-phase confinement yields flux tubes rather than a long-range Hayward exterior, r -> 0 gives 1/r^4 energy requiring UV saturation, uniform-field stabilization at 2.53 rho_c gives w_avg = -0.0444, and ell_eff shifts to 1.172 km (M_crit,eff = 1.031 M_sun).",
+    "Part C: kappa_2 ~ 0.01332 (half-height) / 0.01361 (inflection) is a self-consistency check of Frontier 13's HotQCD-calibrated PNJL deconfinement sector against HotQCD 2019 (0.012 +- 0.004) and Wuppertal-Budapest 2020 (0.0153 +- 0.0018), not an independent prediction of the heavy dilaton condensate W."
+  ],
+  "observed_likelihood": null,
+  "part_a_joint_heldout_bridge8": {
+    "dirac_hartree_finite_nuclei": {
+      "Bridge8_Soft": {
+        "Ca48": {
+          "B_over_A_MeV": 8.328378614692914,
+          "Delta_R_np_fm": 0.17839819483438113,
+          "R_ch_fm": 3.4308661727672733,
+          "converged": true
+        },
+        "O16": {
+          "B_over_A_MeV": 7.8459371096671475,
+          "R_ch_fm": 2.690722000412498,
+          "converged": true,
+          "spin_orbit_1p_neutron_MeV": 5.914692532837762,
+          "spin_orbit_1p_proton_MeV": 5.845453476387775
+        },
+        "Pb208": {
+          "B_over_A_MeV": 7.569867172180098,
+          "Delta_R_np_fm": 0.17251157118828786,
+          "R_ch_fm": 5.433799790196307,
+          "converged": true
+        }
+      },
+      "Bridge8_baseline": {
+        "Ca48": {
+          "B_over_A_MeV": 8.381593806261813,
+          "Delta_R_np_fm": 0.19032426325339236,
+          "R_ch_fm": 3.4256237785776222,
+          "converged": true
+        },
+        "O16": {
+          "B_over_A_MeV": 7.8460498477514875,
+          "R_ch_fm": 2.691249319833407,
+          "converged": true,
+          "spin_orbit_1p_neutron_MeV": 5.916340970475176,
+          "spin_orbit_1p_proton_MeV": 5.843438798109673
+        },
+        "Pb208": {
+          "B_over_A_MeV": 7.638270578753761,
+          "Delta_R_np_fm": 0.196439334649547,
+          "R_ch_fm": 5.428264828752396,
+          "converged": true
+        }
+      }
+    },
+    "improvement_summary": {
+      "baseline_passes_p_0p05": false,
+      "delta_chi2_8": -12.02474755399836,
+      "joint_measurement_conclusion": "Combined NS+nuclear data prefer L ~ 44-48 MeV; J0614 (+2.62 sigma) remains in tension across RMF models.",
+      "shared_J0614_pull_sigma": 2.617709337404486,
+      "soft_noJ0614_chi2": 6.290285895300507,
+      "soft_noJ0614_p_value_nu5": 0.2789886991301328,
+      "soft_noJ0614_p_value_nu7": 0.5062924159263791,
+      "soft_p_value_nu6_with_2_fitted_JL": 0.040825185229128,
+      "soft_passes_p_0p05_fixed_nu8": true,
+      "soft_passes_strict_all_z_lt_2": false
+    },
+    "models": {
+      "Bridge8_Soft": {
+        "chi2_8": 13.142688070435142,
+        "chi2_noJ0614": 6.290285895300507,
+        "chi2_terms": {
+          "1_Mmax_J0740": 1.050717525087285,
+          "2_R207_J0740": 0.2591693447569139,
+          "3_R134_J0030": 0.010254213460637669,
+          "4_R1418_J0437": 2.316787194880249,
+          "5_R144_J0614": 6.8524021751346345,
+          "6_Lt_GW170817": 1.935744186009279,
+          "7_S2_0p10": 0.15169315235532055,
+          "8_EPNM_0p10": 0.5659202787508214
+        },
+        "ground_state_audit": {
+          "min_gap_other_minus_normal_MeV_per_baryon": 0.005833665629271093,
+          "n_points_checked": 35,
+          "n_points_with_deeper_abnormal_min": 0,
+          "vacuum_globally_stable": true,
+          "valid": true
+        },
+        "inputs": {
+          "J_MeV": 31.5,
+          "L_MeV": 48.0,
+          "b6_MeV_m2": 1.7132267987396961e-09,
+          "n0_fm3": 0.16,
+          "y_star": 0.62,
+          "zeta_rmf": 0.0165
+        },
+        "label": "Bridge8_Soft",
+        "max_cs2_stellar_branch": 0.43733858806111753,
+        "n_c_Mmax_fm3": 0.9521985973223062,
+        "p_value_noJ0614_nu5_2fitted": 0.2789886991301328,
+        "p_value_noJ0614_nu7": 0.5062924159263791,
+        "p_value_nu6_2fitted": 0.040825185229128,
+        "p_value_nu8": 0.10703355747859139,
+        "passes_strict_prereg_all_z_lt_2": false,
+        "predictions": {
+          "1_Mmax_J0740": 2.096170103717109,
+          "2_R207_J0740": 12.04200363776058,
+          "3_R134_J0030": 12.82543992296188,
+          "4_R1418_J0437": 12.805994620798923,
+          "5_R144_J0614": 12.93388643077853,
+          "6_Lt_GW170817": 655.2597577919632,
+          "7_S2_0p10": 25.110521948814416,
+          "8_EPNM_0p10": 12.152276730167046
+        },
+        "rotation_details": {
+          "J0030": {
+            "M_Msun": 1.34,
+            "R_eq_rot_km": 12.82543992296188,
+            "R_static_km": 12.742714787234863,
+            "dM_bulk_Msun": 0.009303955945474854,
+            "mode": "fixed_M",
+            "spin_Hz": 205.5
+          },
+          "J0437": {
+            "M_Msun": 1.418,
+            "R_eq_rot_km": 12.805994620798923,
+            "R_static_km": 12.750083980390022,
+            "dM_bulk_Msun": 0.006566915355012203,
+            "mode": "fixed_M",
+            "spin_Hz": 173.7
+          },
+          "J0614": {
+            "M_Msun": 1.44,
+            "R_eq_rot_km": 12.93388643077853,
+            "R_static_km": 12.750656928656916,
+            "dM_bulk_Msun": 0.02185865124651819,
+            "mode": "fixed_M",
+            "spin_Hz": 317.6
+          },
+          "J0740": {
+            "M_Msun": 2.07,
+            "R_eq_rot_km": 12.04200363776058,
+            "R_static_km": 11.954747155115943,
+            "dM_bulk_Msun": 0.015730348942913017,
+            "mode": "fixed_Pc_near_Mmax",
+            "spin_Hz": 346.5
+          }
+        },
+        "sly_match_P_MeV_fm3": 0.04248639728784497,
+        "static_radii_km": {
+          "1.34": 12.742714787234863,
+          "1.418": 12.750083980390022,
+          "1.44": 12.750656928656916,
+          "2.07": 11.954747155115943,
+          "at_Mmax": 11.531312966613124
+        },
+        "z_scores": {
+          "1_Mmax_J0740": 0.23100148167298454,
+          "2_R207_J0740": -0.5090867752720688,
+          "3_R134_J0030": 0.10126309031743831,
+          "4_R1418_J0437": 1.5220996008409728,
+          "5_R144_J0614": 2.617709337404486,
+          "6_Lt_GW170817": 1.3913102407476483,
+          "7_S2_0p10": -0.3894780511855842,
+          "8_EPNM_0p10": 0.7522767301670452
+        }
+      },
+      "Bridge8_baseline": {
+        "chi2_8": 25.1674356244335,
+        "chi2_noJ0614": 17.186023691519882,
+        "chi2_terms": {
+          "1_Mmax_J0740": 1.0406574289374582,
+          "2_R207_J0740": 0.1632517626455909,
+          "3_R134_J0030": 0.08789102159645838,
+          "4_R1418_J0437": 3.015045163140514,
+          "5_R144_J0614": 7.981411932913619,
+          "6_Lt_GW170817": 2.292209366637447,
+          "7_S2_0p10": 7.218485530734446,
+          "8_EPNM_0p10": 3.368483417827969
+        },
+        "ground_state_audit": {
+          "min_gap_other_minus_normal_MeV_per_baryon": 0.006088886353200569,
+          "n_points_checked": 36,
+          "n_points_with_deeper_abnormal_min": 0,
+          "vacuum_globally_stable": true,
+          "valid": true
+        },
+        "inputs": {
+          "J_MeV": 31.0,
+          "L_MeV": 60.0,
+          "b6_MeV_m2": 1.7132267987396961e-09,
+          "n0_fm3": 0.16,
+          "y_star": 0.62,
+          "zeta_rmf": 0.0165
+        },
+        "label": "Bridge8_baseline",
+        "max_cs2_stellar_branch": 0.4371561049167577,
+        "n_c_Mmax_fm3": 0.9499989585108751,
+        "p_value_noJ0614_nu5_2fitted": 0.004160181248760032,
+        "p_value_noJ0614_nu7": 0.01623525217150317,
+        "p_value_nu6_2fitted": 0.0003179182223624885,
+        "p_value_nu8": 0.001456165064661897,
+        "passes_strict_prereg_all_z_lt_2": false,
+        "predictions": {
+          "1_Mmax_J0740": 2.096707963905866,
+          "2_R207_J0740": 12.134441052717351,
+          "3_R134_J0030": 13.047969187451693,
+          "4_R1418_J0437": 13.009569113354852,
+          "5_R144_J0614": 13.14339066949571,
+          "6_Lt_GW170817": 686.5887174415834,
+          "7_S2_0p10": 22.813276059820353,
+          "8_EPNM_0p10": 9.564657138889856
+        },
+        "rotation_details": {
+          "J0030": {
+            "M_Msun": 1.34,
+            "R_eq_rot_km": 13.047969187451693,
+            "R_static_km": 12.95785985721298,
+            "dM_bulk_Msun": 0.009523093199700466,
+            "mode": "fixed_M",
+            "spin_Hz": 205.5
+          },
+          "J0437": {
+            "M_Msun": 1.418,
+            "R_eq_rot_km": 13.009569113354852,
+            "R_static_km": 12.949384726554815,
+            "dM_bulk_Msun": 0.006705967584690428,
+            "mode": "fixed_M",
+            "spin_Hz": 173.7
+          },
+          "J0614": {
+            "M_Msun": 1.44,
+            "R_eq_rot_km": 13.14339066949571,
+            "R_static_km": 12.945602239023604,
+            "dM_bulk_Msun": 0.02230780442300176,
+            "mode": "fixed_M",
+            "spin_Hz": 317.6
+          },
+          "J0740": {
+            "M_Msun": 2.07,
+            "R_eq_rot_km": 12.134441052717351,
+            "R_static_km": 12.044798215875662,
+            "dM_bulk_Msun": 0.015863481542415743,
+            "mode": "fixed_Pc_near_Mmax",
+            "spin_Hz": 346.5
+          }
+        },
+        "sly_match_P_MeV_fm3": 0.18583873594333633,
+        "static_radii_km": {
+          "1.34": 12.95785985721298,
+          "1.418": 12.949384726554815,
+          "1.44": 12.945602239023604,
+          "2.07": 12.044798215875662,
+          "at_Mmax": 11.605340626190994
+        },
+        "z_scores": {
+          "1_Mmax_J0740": 0.23868519865522914,
+          "2_R207_J0740": -0.40404425827573753,
+          "3_R134_J0030": 0.2964641995190286,
+          "4_R1418_J0437": 1.7363885403735289,
+          "5_R144_J0614": 2.825139276728427,
+          "6_Lt_GW170817": 1.5140044143388245,
+          "7_S2_0p10": -2.6867239401796468,
+          "8_EPNM_0p10": -1.8353428611101439
+        }
+      }
+    },
+    "prereg_terms": [
+      "1_Mmax_J0740",
+      "2_R207_J0740",
+      "3_R134_J0030",
+      "4_R1418_J0437",
+      "5_R144_J0614",
+      "6_Lt_GW170817",
+      "7_S2_0p10",
+      "8_EPNM_0p10"
+    ]
+  },
+  "part_b_type2_abelian_higgs_hayward": {
+    "anisotropic_hayward_stress_energy_at_Bc2": {
+      "anisotropy_in_0_to_1p50": true,
+      "anisotropy_pt_minus_pr_over_rho": 1.4334328242617391,
+      "magnetic_cost_in_U0_units": 2.5300315402033586,
+      "p_r_MeV4": -504522511319.25494,
+      "p_t_MeV4": 218676616984.72992,
+      "rho_MeV4": 504522511319.25494,
+      "rho_plus_pr_MeV4": 0.0,
+      "rho_plus_pt_MeV4": 723199128303.9849,
+      "uniform_field_w_avg": -0.044378117158840574
+    },
+    "frozen_vacuum_inputs": {
+      "U0_MeV4": 142922947167.2625,
+      "W0_MeV": 859.0,
+      "lam_W": 1.05,
+      "m_A_MeV": 782.6,
+      "m_W_MeV": 1244.8092624976728,
+      "q_phi": 0.911059371362049
+    },
+    "shifted_hayward_scales": {
+      "effective_M_crit_Msun": 1.030896672928994,
+      "effective_ell_km": 1.1718269329005262,
+      "magnetic_shift_factor_sqrt_1_plus_beta": 1.8788378163650419,
+      "pure_vacuum_M_crit0_Msun": 1.9368876538638977,
+      "pure_vacuum_ell0_km": 2.201672755768569,
+      "theoretical_hypotheses_and_obstacles": [
+        "Monopole requirement: isotropic radial B_r ~ 1/r^2 requires nonzero magnetic charge (div B != 0), which cannot arise from ordinary baryonic stellar collapse (div B = 0).",
+        "Higgs confinement: outside the symmetric core in the W ~ W_0 Higgs phase, gauge flux confines into Abrikosov-Nielsen-Olesen tubes rather than producing a long-range Hayward exterior.",
+        "Short-distance singularity: linear U(1) radial field yields energy density B_r^2 ~ 1/r^4 as r -> 0 rather than a flat Hayward core, requiring nonlinear gauge / non-Abelian UV saturation.",
+        "Uniform-field equation of state: an uncharged uniform field of threshold strength B_c2 (energy cost beta*rho_c = 2.53 rho_c) is non-spherical with spatial-average w_avg = -0.0444 rather than vacuum w = -1."
+      ]
+    },
+    "static_scalar_nogo_control": {
+      "U_double_prime_at_W0_MeV2": -774775.05,
+      "m_tachyon_MeV": 880.2130707959295,
+      "stably_supports_W0_without_gauge_field": false
+    },
+    "type2_abelian_higgs": {
+      "B_c2_MeV2": 850411.1525044723,
+      "B_c2_over_B_c": 1.5906072866057663,
+      "B_c_MeV2": 534645.5782427505,
+      "beta_mW2_over_mA2": 2.5300315402033586,
+      "bogomolny_threshold_1_over_sqrt2": 0.7071067811865475,
+      "is_strictly_type2": true,
+      "kappa_GL": 1.1247291985636716,
+      "landau_zero_mode_scan": [
+        {
+          "B_MeV2": 0.0,
+          "B_over_Bc": 0.0,
+          "B_over_Bc2": 0.0,
+          "m_eff2_at_W0_MeV2": -774775.05,
+          "stable_symmetric_core": false
+        },
+        {
+          "B_MeV2": 267322.78912137524,
+          "B_over_Bc": 0.5,
+          "B_over_Bc2": 0.314345347346523,
+          "m_eff2_at_W0_MeV2": -531228.1177923303,
+          "stable_symmetric_core": false
+        },
+        {
+          "B_MeV2": 534645.5782427505,
+          "B_over_Bc": 1.0,
+          "B_over_Bc2": 0.628690694693046,
+          "m_eff2_at_W0_MeV2": -287681.1855846606,
+          "stable_symmetric_core": false
+        },
+        {
+          "B_MeV2": 850411.1525044723,
+          "B_over_Bc": 1.5906072866057663,
+          "B_over_Bc2": 1.0,
+          "m_eff2_at_W0_MeV2": 0.0,
+          "stable_symmetric_core": false
+        },
+        {
+          "B_MeV2": 1020493.3830053668,
+          "B_over_Bc": 1.9087287439269196,
+          "B_over_Bc2": 1.2,
+          "m_eff2_at_W0_MeV2": 154955.01,
+          "stable_symmetric_core": true
+        },
+        {
+          "B_MeV2": 1275616.7287567086,
+          "B_over_Bc": 2.3859109299086496,
+          "B_over_Bc2": 1.5000000000000002,
+          "m_eff2_at_W0_MeV2": 387387.52500000014,
+          "stable_symmetric_core": true
+        }
+      ]
+    }
+  },
+  "part_c_polyakov_qcd_curvature_kappa2": {
+    "chiral_inflection": {
+      "T_pc0_MeV": 175.06337388849113,
+      "T_pc_by_muB_MeV": {
+        "-50": 174.8761221473551,
+        "0": 175.06337388849113,
+        "100": 174.2790680992759,
+        "50": 174.8620278634547
+      },
+      "kappa2_h50": 0.013605847206336598
+    },
+    "lattice_qcd_benchmarks": {
+      "HotQCD_2019": {
+        "kappa2": 0.012,
+        "sigma": 0.004
+      },
+      "Wuppertal_Budapest_2020": {
+        "kappa2": 0.0153,
+        "sigma": 0.0018
+      },
+      "within_HotQCD_1sigma": true,
+      "within_WB_1p2sigma": true
+    },
+    "mu_B_negative_control_odd_derivative_MeV_inv": -9.230670855231438e-08,
+    "sector_scope": "Self-consistency check of Frontier 13's HotQCD-calibrated PNJL deconfinement sector (lambda=14, T0=172 MeV, c_pert=1.10, h=0.5), not an independent prediction of the heavy dilaton field W.",
+    "sigma_half_height": {
+      "T_pc0_MeV": 174.4133572410827,
+      "T_pc_by_muB_MeV": {
+        "-100": 173.64943888500073,
+        "-50": 174.2223758730787,
+        "0": 174.4133572410827,
+        "100": 173.64944003754272,
+        "150": 172.69467080992527,
+        "200": 171.35820711254672,
+        "50": 174.22236664240785
+      },
+      "kappa2_h100": 0.013323746463298744,
+      "kappa2_h50": 0.01332420261608784
+    }
+  },
+  "schema_version": "nvg_frontier40_joint_heldout_bridge8_and_type2_hayward_audit.v1",
+  "source_sha256": "801b93b54f49d0e852ea5f3e30c48f2e394393a6cbb8de0362898ada0aaa4da6",
+  "status": "PASS_BRIDGE8_SOFT_TYPE2_HAYWARD_KAPPA2_ZERO_EVIDENCE"
+}

@@ -4,6 +4,7 @@
       "M0_Msun": 5.0,
       "M_at_Page_Msun": 3.8760340394618598,
       "S_Page_peak_over_S_BH0": 0.5536540152370781,
+      "asymptotic_S_Page_over_S_BH0_exact": 0.06669394139338541,
       "ell_km": 2.2016728785467903,
       "final_M_Msun": 1.937558827417689,
       "final_S_Page_over_S_BH0": 0.06877337181223654,
@@ -329,7 +330,8 @@
     "Zero empirical evidence weight (evidence_weight = 0.0); forward theoretical calculation from frozen Bridge-8 ell_NVG = 2.2017 km.",
     "Macroscopic QCD limiting-curvature objects (ell = ell_NVG) have M_crit = 1.9369 M_sun and zero horizons for M < M_crit, evading Hawking evaporation bounds on PBHs; a hypothetical microscopic Planck-core PBH branch (ell ~ l_P) would obey standard Planck-scale evaporation instead.",
     "Evaporation timescales for solar-mass BHs (~10^69 yr) vastly exceed Hubble time (t_0 = 1.38e10 yr); Page-curve remnant plateau effects are structural/thermodynamic predictions unless primordial Hayward cores or analogue metrics are probed.",
-    "Stefan-Boltzmann luminosity uses single-species geometric-optics capture area pi * b_c^2; adding multi-species Standard Model greybody factors rescales t_Schw globally without altering dimensionless tau/t_Schw0 freezing or remnant entropy S_BH(M_crit)."
+    "Stefan-Boltzmann luminosity uses single-species geometric-optics capture area pi * b_c^2; adding multi-species Standard Model greybody factors rescales t_Schw globally without altering dimensionless tau/t_Schw0 freezing or remnant entropy S_BH(M_crit).",
+    "K6 asymptote clarification: final_S_Page_over_S_BH0 = 6.877% is evaluated at finite normalized time tau_end = 20.0 t_Schw0 and approaches the exact extremal Page plateau asymptote S_BH(M_crit)/S_BH(5 M_sun) = 6.669% algebraically as tau^(-1/2)."
   ],
   "nvg_hayward_scales": {
     "C_V_above_Davies_J_K": -8.521947145323375e+55,
@@ -339,6 +341,7 @@
     "M_crit_Msun": 1.9368877622045966,
     "S_BH_remnant_exact": 1.7488676197203693e+77,
     "T_H_Davies_max_K": 1.8392400306789654e-08,
+    "asymptotic_S_Page_over_S_BH0_exact_M5": 0.06669394139338541,
     "ell_NVG_km": 2.2016728785467903,
     "r_plus_extremal_km": 3.8134092872894625
   },
@@ -388,7 +391,7 @@
     }
   ],
   "schema_version": "nvg_frontier22_hayward_hawking_page_remnants.v1",
-  "source_sha256": "ab47261cf11fa117efcf6e2e5561e2ad2bf0670581d18b3c43a4c279e6292be5",
+  "source_sha256": "46d83e4522730a757141216255b1ed855a744ff7b3a8eb22a27413547cc039d5",
   "status": "PASS_HAYWARD_HAWKING_PAGE_AND_REMNANT_ZERO_EVIDENCE",
   "stellar_thermodynamics_scan": [
     {

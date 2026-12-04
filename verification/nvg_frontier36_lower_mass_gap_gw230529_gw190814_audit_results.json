@@ -1,0 +1,142 @@
+{
+  "M_crit_static_Msun": 1.9368877622045966,
+  "ell_NVG_bag_km": 2.2016728785467903,
+  "event_classifications": [
+    {
+      "M_Msun": 1.4,
+      "a_over_M_rep": 0.05,
+      "event": "GW170817_control_M1p4",
+      "exceeds_static_NS_limit": false,
+      "exceeds_uniform_Kepler_NS_limit": false,
+      "has_regular_event_horizon": false,
+      "hayward_echo_scale_ms": 0.12657814181670668,
+      "predicted_Lambda": 547.0037536655683,
+      "predicted_nature": "Hadronic_Neutron_Star"
+    },
+    {
+      "M_Msun": 2.59,
+      "a_over_M_rep": 0.2,
+      "event": "GW190814_secondary_M2p59",
+      "exceeds_static_NS_limit": true,
+      "exceeds_uniform_Kepler_NS_limit": true,
+      "has_regular_event_horizon": true,
+      "hayward_echo_scale_ms": 0.15574789969244235,
+      "predicted_Lambda": 0.0,
+      "predicted_nature": "Regular_Hayward_BH"
+    },
+    {
+      "M_Msun": 2.5,
+      "a_over_M_rep": 0.2,
+      "event": "GW230529_low_CI_M2p50",
+      "exceeds_static_NS_limit": true,
+      "exceeds_uniform_Kepler_NS_limit": true,
+      "has_regular_event_horizon": true,
+      "hayward_echo_scale_ms": 0.14859380504585462,
+      "predicted_Lambda": 0.0,
+      "predicted_nature": "Regular_Hayward_BH"
+    },
+    {
+      "M_Msun": 3.6,
+      "a_over_M_rep": 0.2,
+      "event": "GW230529_median_M3p60",
+      "exceeds_static_NS_limit": true,
+      "exceeds_uniform_Kepler_NS_limit": true,
+      "has_regular_event_horizon": true,
+      "hayward_echo_scale_ms": 0.23983814677854912,
+      "predicted_Lambda": 0.0,
+      "predicted_nature": "Regular_Hayward_BH"
+    },
+    {
+      "M_Msun": 4.5,
+      "a_over_M_rep": 0.2,
+      "event": "GW230529_high_CI_M4p50",
+      "exceeds_static_NS_limit": true,
+      "exceeds_uniform_Kepler_NS_limit": true,
+      "has_regular_event_horizon": true,
+      "hayward_echo_scale_ms": 0.31958133122892274,
+      "predicted_Lambda": 0.0,
+      "predicted_nature": "Regular_Hayward_BH"
+    }
+  ],
+  "evidence_weight": 0.0,
+  "f16_reference_sha256": "fc6b0aba5d9bf07be91495e6599d1b45507e18e43ceb66fe2f4febd897bb2dea",
+  "frontier_id": "FRONTIER36_LOWER_MASS_GAP_GW230529_GW190814",
+  "gates": {
+    "G1_gw170817_ns_control_and_schwarzschild_limit": true,
+    "G2_gw190814_exceeds_static_and_kepler_uniform_limits": true,
+    "G3_gw230529_unambiguous_regular_hayward_bh_with_echo": true,
+    "all_gates_passed": true
+  },
+  "gw190425_3p40Msun_spin_horizon_check": [
+    {
+      "a_over_M": 0.2,
+      "has_regular_horizon": true,
+      "predicted_nature": "Regular_Hayward_BH"
+    },
+    {
+      "a_over_M": 0.5,
+      "has_regular_horizon": true,
+      "predicted_nature": "Regular_Hayward_BH"
+    },
+    {
+      "a_over_M": 0.68,
+      "has_regular_horizon": true,
+      "predicted_nature": "Regular_Hayward_BH"
+    },
+    {
+      "a_over_M": 0.72,
+      "has_regular_horizon": true,
+      "predicted_nature": "Regular_Hayward_BH"
+    },
+    {
+      "a_over_M": 0.8,
+      "has_regular_horizon": false,
+      "predicted_nature": "Spin_Lifted_Horizonless_Hayward"
+    }
+  ],
+  "honest_caveats": [
+    "Strict SPEC-v2 zero-evidence audit (evidence_weight = 0.0, observed_likelihood = None).",
+    "In NVG-Bridge8, the hadronic NS ceiling (2.048 M_sun static runtime, ~2.46 M_sun Kepler uniform rotation) lies right next to the lower regular Hayward BH horizon threshold M_crit(0) = 1.937 M_sun, smoothly bridging the lower mass gap without singular points.",
+    "GW190814 (2.59 M_sun) and GW230529 (3.6 M_sun) both exceed uniform Kepler limits and classify as regular Hayward BHs (Lambda = 0) at typical spins a/M <= 0.4, though extreme differential rotation (not modeled here) could in principle support a short-lived hypermassive NS up to ~2.7 M_sun.",
+    "K4 spin-threshold note for GW190425 (3.40 M_sun): a 3.40 M_sun merger remnant forms a regular Hayward BH for spins a/M <= 0.68 (M_crit = 1.937..3.3 M_sun), but crosses Frontier 7's Kerr-Hayward spin threshold into a horizonless compact object if remnant spin exceeds a/M >= 0.71."
+  ],
+  "kerr_hayward_spin_threshold": [
+    {
+      "M_crit_horizon_Msun": 1.9368877622045966,
+      "a_over_M": 0.0
+    },
+    {
+      "M_crit_horizon_Msun": 2.004168412629312,
+      "a_over_M": 0.2
+    },
+    {
+      "M_crit_horizon_Msun": 2.2329026776999914,
+      "a_over_M": 0.4
+    },
+    {
+      "M_crit_horizon_Msun": 2.746182961240372,
+      "a_over_M": 0.6
+    },
+    {
+      "M_crit_horizon_Msun": 3.590394933797561,
+      "a_over_M": 0.75
+    },
+    {
+      "M_crit_horizon_Msun": 6.094654426000654,
+      "a_over_M": 0.9
+    }
+  ],
+  "neutron_star_limits": {
+    "M_1p4_Lambda": 547.0037536655683,
+    "M_1p4_R_km": 12.512073855816856,
+    "M_2p0_Lambda": 41.76943116722746,
+    "M_max_Kepler_uniform_Msun": 2.457133990110116,
+    "M_max_static_Msun": 2.0476116584250965,
+    "R_at_M_max_km": 11.882233693226125
+  },
+  "observed_likelihood": null,
+  "schema_version": "nvg_frontier36_lower_mass_gap_gw230529_gw190814_audit.v1",
+  "schwarzschild_negative_control_M_crit_Msun": 0.0,
+  "source_sha256": "20aef77cf3b9614931bd556f07c6bd74a0c2d08f8048c6a925375d842c1a242d",
+  "status": "PASS_MASS_GAP_REGULAR_HAYWARD_BH_AND_NS_BRANCH_ZERO_EVIDENCE"
+}

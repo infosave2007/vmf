@@ -1,0 +1,264 @@
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\begin{document}
+
+\title{Ricci-Triggered Acoustic Cuscuton Cosmology on Planck, ACT DR6,\\
+DESI DR2, and Pantheon+, Late-Time Structure Growth,\\
+and Sub-GeV Dark-Baryon Phenomenology}
+
+\author{Oleg Kirichenko}
+\email{urevich55@gmail.com}
+\affiliation{Independent Researcher; Code and Verification Archive: \url{https://github.com/infosave2007/vmf}}
+
+\date{December 4, 2026}
+
+\begin{abstract}
+Anchoring to the vacuum-condensate saturation scale $W_0 = 859.0\,\mathrm{MeV}$ with zero nuclear refitting, I conduct an end-to-end Boltzmann, multi-dataset likelihood, laboratory, and early-universe investigation:
+(i)~\textbf{Early-dark-energy cosmology:} A purely non-clustering early energy pulse ($c_s^2 \to \infty$) is rejected by full CAMB spectra on Planck 2018 (Plik\_lite v22 $\Delta\chi^2 = +84.41$) and Planck-cut $+$ ACT DR6 v1.0 ($\Delta\chi^2 = +77.12$). Extending the action to a ghost-free DBI/quartic acoustic cuscuton ($\mathcal{L} = \mu^2\sqrt{2X} + \epsilon X + \beta X^2 - V$, early sound speed $c_s^2 = 0.85$ relaxing smoothly to $c_s^2 > 50$ at late times) fits official Plik\_lite v22 ($613\times 613$) $+$ low-$\ell$ $+$ Planck Lensing ($9\times 9$) $+$ DESI DR2 ($13\times 13$) even without a local $H_0$ prior ($\Delta\chi^2 = -3.04$ below flat $\Lambda$CDM) and reaches $H_0 = 71.24 \pm 0.68\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$ ($f_{\rm early} = 0.083 \pm 0.018$, $\hat{R} = 1.099$) in 4-chain Fisher-MCMC ($\Delta\chi^2 = -20.49$, $\Delta\mathrm{AIC}_{\Delta k=3} = -14.49$ with SH0ES). Eliminating the manual trigger redshift $z_c$ via dynamical Ricci-curvature coupling $V_{\rm eff}(\phi, R) = V_0(1 - e^{-\phi^2/f^2})^3 + \frac{1}{2}\xi R\phi^2$ ($\xi = 0.70$, since $R_{\rm rad} \equiv 0$ until matter--radiation equality $z_{\rm eq} = 3744$ unlocks $\phi$ automatically at $z_{\rm peak} = 4253$, $f_{\rm peak} = 0.0779$, $f(100) = 5.6\times 10^{-4}$; the $\xi=0$ control fails to decay) clears a joint five-dataset test (PlanckActCut $+$ NASA LAMBDA ACT DR6 v1.0 $135\times 135$ up to $\ell=6500$ $+$ Lensing $+$ DESI DR2 $+$ 40-bin GLS Pantheon+ 1590 SNe~Ia $+$ SH0ES): $H_0 = 71.99\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$ ($1.01\sigma$), ACT DR6 $\chi^2 = 158.56$ (improving over $\Lambda$CDM$+$SH0ES by $-3.30$), and $\Delta\chi^2 = -16.49$ ($\Delta\mathrm{AIC}_{\Delta k=1} = -14.49$). Setting the plateau scale from the leading Planck-suppressed dimension-6 condensate operator $V_0 = c_6 W_0^6 / M_{\rm Pl}^2$ ($V_{\rm dim\text{-}6}^{1/4} = 0.5102\,\mathrm{eV}$ across 27 decades) with $c_6 = 2\pi$ yields a zero-extra-parameter ($\Delta k = 0$) fit reaching $H_0 = 72.15\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$ ($0.86\sigma$), ACT DR6 $\chi^2 = 158.69$ ($-3.17$), and $\Delta\chi^2 = \Delta\mathrm{AIC} = \Delta\mathrm{BIC} = -15.74$.
+(ii)~\textbf{Tri-probe $S_8$ growth audit:} While Planck Lensing ($9\times 9$) excludes early drag $A(1-a)$ ($\Delta\chi^2_{\rm Lens} = +25.75$) and tolerates abrupt late braking $\propto a^3$ ($\Delta\chi^2_{\rm Lens} = +0.71$), adding eight 6dF/SDSS/BOSS/eBOSS $f\sigma_8(z)$ RSD measurements excludes abrupt linear braking down to $S_8 = 0.785$ by $\Delta\chi^2_{\rm RSD} = +6.14\text{ to }+7.19$. Mild covariant dark-matter--cuscuton momentum exchange ($\beta\,\Omega_{\rm DE}(z)$, $S_8^{\rm lin} = 0.805$, consistent with KiDS-Legacy, $\Delta\chi^2_{\rm Lens} = +0.56$, $\Delta\chi^2_{\rm RSD} = +0.82$) plus nonlinear halo suppression ($k_* = 0.5\,h\,\mathrm{Mpc}^{-1}$) reconciles cosmic-shear $S_8^{\rm WL} = 0.785$ with $\Delta\chi^2_{\rm Lens} = -0.15\text{ to }+0.55$ and $\Delta\chi^2_{\rm RSD} = 0.00\text{ to }+0.82$.
+(iii)~\textbf{Particle and early-universe phenomenology:} Dispersive HVP evaluation ($711.3\times 10^{-10}$) establishes a null contribution from the $52.95\,\mu\mathrm{eV}$ pseudo-Goldstone boson to $(g-2)_\mu$ ($|\Delta a_\mu^\theta| = 5.84\times 10^{-27}$), while $W_0$-repulsive vector locking ($\eta_\chi \ge 1.15$) rescues neutron-star $M_{\max}$ from the $0.702\,M_\odot$ dark-fermion collapse back to $2.047\,M_\odot$ with vacuum $n\to\chi+\theta$ branching ($1.048\%$) intact. Finally, $O(3)$ bubble-wall scalar-glueball mesogenesis ($T_* = 316.71\,\mathrm{MeV}$, $\alpha = 0.0274$, $M_{0^{++}} = 2W_0 = 1.718\,\mathrm{GeV}$) reproduces $\eta_B = 6.12\times 10^{-10}$ at excitation fraction $f_{\rm gb} = 5\%$ and $\mathrm{Br}\cdot\varepsilon_{\rm CP} = 4.59\times 10^{-7}$, after excluding SM sphalerons and Super-Kamiokande-bounded $\Delta B=2$ operators ($\le 5.78\times 10^{-45}$).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Across our prior investigations of the bounded two-condensate vacuum and hadronic effective field theory~\cite{KirichenkoPaper1,KirichenkoPaper4,KirichenkoPaper7,KirichenkoPaper9,KirichenkoPaper10,KirichenkoPaper11,KirichenkoPaper12,KirichenkoPaper13}, a single vacuum condensate scale ($W_0 = 859.0\,\mathrm{MeV}$, $\lambda_W = 1.05$, core vacuum density $\rho_c = U_W(0) = 1.4292\times 10^{11}\,\mathrm{MeV}^4$) has been applied across finite nuclei, neutron stars, gravitational-wave ringdowns, nuclear clocks, and cosmology. Here I address four sharp theoretical and observational challenges:
+\begin{enumerate}
+\item Does an early acoustic cuscuton resolution of the Hubble tension survive full Boltzmann transfer in CAMB across correlated Planck 2018 (Plik\_lite v22), high-$\ell$ ACT DR6 v1.0 ($\ell \le 6500$), Planck 2018 Lensing, DESI DR2, and Pantheon+ supernovae, or does Silk damping rule it out like naive non-clustering fluids?
+\item Can the coincidence scale ($z_c \approx 3500$) and plateau height $V_0 \sim (0.8\,\mathrm{eV})^4$ be derived dynamically from curvature couplings and $W_0$, removing ad hoc parameter tuning?
+\item Does any late-time dark-matter or primordial-black-hole growth suppression reaching $S_8 \to 0.785$ survive Planck Lensing ($9\times 9$) and linear redshift-space-distortion (RSD) $f\sigma_8(z)$ data simultaneously?
+\item On the sub-GeV particle and baryogenesis front, what are the predictions for $(g-2)_\mu$, the beam--bottle neutron lifetime anomaly (without collapsing $2\,M_\odot$ neutron stars), and the observed baryon asymmetry $\eta_B = 6.12\times 10^{-10}$ at $T_* = 316.71\,\mathrm{MeV}$?
+\end{enumerate}
+
+\section{Acoustic Cuscuton Boltzmann Analysis on Planck and DESI DR2}\label{sec:27bc}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper14_h0_act_ricci_s8_neutron_baryo/fig1_plik_desi_profile_and_mcmc.pdf}
+\caption{Joint Plik\_lite v22 ($613\times 613$) $+$ low-$\ell$ TT/EE $+$ Planck Lensing ($9\times 9$) $+$ DESI DR2 ($13\times 13$) analysis. (a)~Profile likelihood $\Delta\chi^2(H_0)$ computed \emph{without} any SH0ES prior: flat $\Lambda$CDM climbs steeply above $H_0 \approx 69$, whereas the extended acoustic cuscuton ($c_s^2 = 0.85$) yields a flat trough reaching $\Delta\chi^2 = -3.04$ below best-fit $\Lambda$CDM at $H_0 = 69.86\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$. (b)~Four-chain Gauss--Newton Fisher-MCMC posterior ($68\%$ and $95\%$ contours, $\hat{R} = 1.099$) including SH0ES, giving $H_0 = 71.24 \pm 0.68\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$ and $f_{\rm early} = 0.083 \pm 0.018$.}
+\label{fig:f27c_mcmc}
+\end{figure*}
+
+In Refs.~\cite{KirichenkoPaper4,KirichenkoPaper10}, the pure cuscuton Lagrangian $\mathcal{L}_{\rm cusp}(X) = \mu^2\sqrt{2X} - V(\phi)$ ($X \equiv -\frac{1}{2}g^{\mu\nu}\partial_\mu\phi\partial_\nu\phi$) was shown to satisfy $\mathcal{L}_X + 2X\mathcal{L}_{XX} \equiv 0$ identically, eliminating the propagating IR scalar degree of freedom ($c_s^2 \to \infty$) while preserving tensor speed $c_T \equiv c$. However, confronting a purely non-clustering early energy pulse ($c_s^2 \to \infty$, modeled via Parameterized Post-Friedmann perturbations) directly with full CAMB 1.6.0 TT$+$TE spectra (up to $\ell = 2500$ at fixed acoustic scale $\theta_*$) reveals an explicit Boltzmann obstruction: without causal sound-horizon pressure support during radiation--matter transition, the early integrated Sachs--Wolfe boost and acoustic phase shifts incur a penalty of $\Delta\chi^2_{\rm TT+TE} = +46.65$ (and $+84.41$ on full correlated Plik\_lite v22). Conversely, overly slow perturbations ($c_s^2 = 0.1$) suffer acoustic over-growth and fail Planck TT$+$TE by $+1145.95$.
+
+The ghost-free ultraviolet-consistent extension is the DBI/quartic acoustic cuscuton~\cite{Bartolo2021,KirichenkoPaper10}
+\begin{equation}
+\mathcal{L}(X,\phi) = \mu^2\sqrt{2X} + \epsilon X + \beta X^2 - V(\phi), \qquad \epsilon > 0,\ \beta > 0,
+\label{eq:ext_cuscuton}
+\end{equation}
+whose kinetic norm $\mathcal{K} = \epsilon + 6\beta X > 0$ is strictly positive and produces a density-dependent causal sound speed
+\begin{equation}
+c_s^2(X) = \frac{\mu^2/\sqrt{2X} + \epsilon + 2\beta X}{\epsilon + 6\beta X}.
+\label{eq:cs2_ext}
+\end{equation}
+In the dense pre-recombination plasma ($X \sim X_c \gg \mu^4$), $(\epsilon, \beta X_c)$ yields $c_s^2 = 0.85$ (tested across $[1/3, 1]$), suppressing potential decay inside the sound horizon in phase with photon--baryon oscillations; at late times ($X \to 10^{-8} X_c$), the square-root cuscuton branch dominates automatically and pushes $c_s^2 \to 51.0 \gg 10$, restoring non-clustering late-time cuscuton behavior with zero clustering instabilities.
+
+Table~\ref{tab:27c} and Fig.~\ref{fig:f27c_mcmc} summarize the CAMB 1.6.0 likelihood evaluation ($\ell_{\max} = 2550$, precision-boosted lensing) against four official datasets verified to machine precision against Cobaya: Planck 2018 Plik\_lite v22 ($613\times 613$ foreground-marginalized TT$+$TE$+$EE covariance, $2$ low-$\ell$ TT bins, $\tau = 0.0544 \pm 0.0073$, profiled $A_{\rm Planck}$), Planck 2018 SMICA Lensing ($9\times 9$), and DESI DR2 ($13\times 13$ correlated BAO)~\cite{Planck2018V,Planck2018VIII,DESI2025}. Three findings emerge:
+\begin{enumerate}
+\item \emph{Improvement without a local prior:} Even without any SH0ES prior, the acoustic cuscuton ($H_0 = 69.86\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$) reaches $\chi^2 = 611.71$ versus $\Lambda$CDM's $614.76$ ($\Delta\chi^2 = -3.04$).
+\item \emph{Joint fit with SH0ES:} Including Riess \textit{et al.}~\cite{Riess2022} ($73.04 \pm 1.04$), the model reaches $H_0 = 71.45\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$ ($1.53\sigma$) with total $\chi^2 = 615.92$ versus $\Lambda$CDM's $636.40$ ($\Delta\chi^2 = -20.49$, $\Delta\mathrm{AIC}_{\Delta k=3} = -14.49$), while fitting DESI DR2 better ($\chi^2_{\rm DESI2} = 10.42$) than both $\Lambda$CDM ($13.25$) and canonical EarlyQuintessence scalar EDE ($12.47$).
+\item \emph{Four-chain Fisher-MCMC:} Preconditioning random-walk chains with Gauss--Newton Fisher covariances $(J^T F J)^{-1}$ gives Gelman--Rubin $\hat{R}(H_0) = 1.041 / 1.099$ over $520/660$ retained steps: $H_0 = 71.24 \pm 0.68\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$ and $f_{\rm early} = 0.083 \pm 0.018$.
+\end{enumerate}
+
+\begin{table*}[t]
+\caption{Official Planck 2018 Plik\_lite v22 ($613\times 613$) $+$ low-$\ell$ $+$ Lensing ($9\times 9$) $+$ DESI DR2 ($13\times 13$) CAMB comparison ($\Delta\mathrm{AIC}_{\Delta k=3}=-14.49$ for the joint acoustic cuscuton winner). Raw $S_8$ omits late-time dark-matter/halo suppression (Sec.~\ref{sec:s8}).}
+\label{tab:27c}
+\begin{ruledtabular}
+{\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lccccccc}
+Model & $H_0$ (MCMC / best) & $\sigma_{\rm SH0ES}$ & Plik ($615$) & Lensing ($9$) & DESI2 ($13$) & Total ($+$SH0ES) & $\Delta\chi^2$ / $S_8^{\rm raw}$ \\
+\hline
+Flat $\Lambda$CDM (no SH0ES) & $68.17$ & $4.68\sigma$ & $590.26$ & $10.08$ & $14.26$ & $636.65$ & $+0.25$ / $0.812$ \\
+Flat $\Lambda$CDM ($+$SH0ES) & $68.63\pm 0.25$ ($68.23$) & $4.63\sigma$ & $591.35$ & $10.18$ & $13.25$ & $636.40$ & $0.00$ / $0.809$ \\
+Control: Pure PPF ($c_s^2\to\infty$) & $71.13$ & $1.84\sigma$ & $\mathbf{674.67}$ & $8.51$ & $16.56$ & $703.14$ & $+66.74$ (rej.) \\
+Rival: Scalar EDE (EarlyQuint.) & $70.96$ & $2.00\sigma$ & $589.56$ & $9.47$ & $12.47$ & $615.82$ & $-20.59$ / $0.831$ \\
+Cuscuton (no SH0ES) & $69.86$ & $3.05\sigma$ & $590.40$ & $10.07$ & $11.24$ & $620.99$ & $-3.04$ (no-SH) / $0.822$ \\
+\textbf{Cuscuton ($c_s^2=0.85$, $+$SH0ES)} & $\mathbf{71.24\pm 0.68}$ ($\mathbf{71.45}$) & $\mathbf{1.53\sigma}$ & $592.30$ & $9.92$ & $\mathbf{10.42}$ & $\mathbf{615.92}$ & $\mathbf{-20.49}$ / $0.834$ \\
+\end{tabular}}
+\end{ruledtabular}
+\end{table*}
+
+\section{Five-Dataset High-$\ell$ ACT DR6 Fit, Ricci Trigger, and Dimension-6 Scale ($\Delta k = 0$)}\label{sec:27de_a}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper14_h0_act_ricci_s8_neutron_baryo/fig2_ricci_trigger_and_act_dr6.pdf}
+\caption{(a)~Exact solution of the Klein--Gordon ODE for $V_{\rm eff}(\phi,R) = V_0(1-e^{-\phi^2/f^2})^3 + \frac{1}{2}\xi R\phi^2$ at fixed $\xi = 0.70$ (no manual $z_c$). Since the radiation trace $R_{\rm rad}\equiv 0$, $\phi$ stays frozen until matter--radiation equality ($z_{\rm eq}=3744$), triggering $f_{\rm peak} = 0.0779$ at $z_{\rm peak}=4253$ and decaying to $f(100) = 5.6\times 10^{-4}$; setting $\xi=0$ fails ($f(100)=1.00$). (b)~Normalized high-$\ell$ TT residuals against NASA LAMBDA ACT DR6 v1.0 ($135\times 135$, $\chi^2_{\rm ACT} = 158.56$, beating $\Lambda$CDM$+$SH0ES by $-3.30$).}
+\label{fig:f27d_act}
+\end{figure*}
+
+Two longstanding objections to early dark energy are that high-$\ell$ ACT DR6 damping tails ($\ell \in [600, 6500]$) tighten phase constraints and that fixing $z_c \approx 3500$ by hand introduces a coincidence problem. I address both below.
+
+\subsection{Non-Overlapping Five-Dataset Likelihood}
+I construct a clean non-overlapping five-dataset likelihood: (1)~PlanckActCut (Plik\_lite v22 truncated to $\ell_{\rm TT}\le 1000$, $\ell_{\rm TE,EE}\le 600$ to avoid double counting), (2)~official NASA LAMBDA ACT DR6 v1.0 ($135\times 135$ TT$+$TE$+$EE bandpowers up to $\ell = 6500$ with profiled calibration $A_{\rm act}$ and polarization efficiency $P_{\rm act}$)~\cite{Louis2025ACTDR6}, (3)~Planck 2018 SMICA Lensing ($9\times 9$), (4)~DESI DR2 ($13\times 13$), and (5)~40-bin GLS compression of $1590$ Hubble-flow Pantheon+ SNe~Ia ($z_{\rm HD} > 0.01$, analytical $M_B$ marginalization, agreeing with the full $1590\times 1590$ matrix to $0.171$ in $\Delta\chi^2$)~\cite{Brout2022PantheonPlus}.
+
+\subsection{Dynamical Ricci Trigger Eliminating Manual $z_c$}
+Instead of inserting a manual transition redshift $z_c$, consider a Ricci-coupled plateau potential ($f = 0.25\,M_{\rm Pl}$, $\phi_{\rm init} = 2.62\,f$, $\xi = 0.70$ fixed):
+\begin{equation}
+\begin{split}
+V_{\rm eff}(\phi, R) &= V_0 \left(1 - e^{-\phi^2 / f^2}\right)^3 + \frac{1}{2}\xi R \phi^2, \\
+R &= 8\pi G(\rho - 3P).
+\end{split}
+\label{eq:ricci_pot}
+\end{equation}
+During radiation domination, $P = \rho/3 \implies R_{\rm rad} \equiv 0$, keeping $\phi$ locked on the flat plateau without tuning $m \sim H(z_c)$. Once non-relativistic matter enters near $z_{\rm eq} = 3744$, $R/(3H^2) = \Omega_m(z) + 4\Omega_{\rm DE}(z) > 0$ grows dynamically (Fig.~\ref{fig:f27d_act}(a)), generating an effective mass $m_{\rm eff}^2 = \xi R$ that rolls $\phi \to 0$ cleanly around $z_{\rm peak} = 4253$ ($z_{\rm peak}/z_{\rm eq} = 1.136$, $f_{\rm peak} = 0.0779$, effective dilution $\propto a^{-4.53}$, decaying to $f(z=100) = 5.61\times 10^{-4}$). By contrast, the uncoupled control $\xi = 0.0$ stays trapped past recombination ($\phi(1000)/\phi_{\rm init} = 0.889$, $z_{\rm peak} = 152.8$) and fails to decay ($f(100) = 1.000$).
+
+Optimizing CAMB 1.6.0 up to $\ell_{\max} = 6550$ (Table~\ref{tab:27de}, Fig.~\ref{fig:f27d_act}(b)) yields $H_0 = 71.99\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$ ($1.01\sigma$ from SH0ES), ACT DR6 $\chi^2 = 158.56$ (\textbf{improving by $-3.30$ over $\Lambda$CDM$+$SH0ES}), Pantheon+ $= 58.24$ ($\Delta = -0.26$), and joint $\chi^2 = 474.70$ versus $\Lambda$CDM's $491.19$ ($\Delta\chi^2 = -16.49$, $\Delta\mathrm{AIC}_{\Delta k=1} = -14.49$). For reference, CAMB EarlyQuintessence with manual $z_c = 3500$ reaches $\chi^2 = 466.58$ ($8.13$ lower, primarily in Planck-cut), but gives lower $H_0 = 70.87$ ($2.08\sigma$) and $S_8^{\rm raw} = 0.8357$ while keeping $z_c$ as an unexplained parameter; meanwhile, pure PPF ($c_s^2\to\infty$) is rejected on ACT DR6 by $+77.12$ ($\chi^2_{\rm ACT} = 209.72$).
+
+\subsection{Zero-Extra-Parameter ($\Delta k = 0$) Dimension-6 Scale $V_0 = c_6 W_0^6 / M_{\rm Pl}^2$}
+Using the frozen condensate scale $W_0 = 859.0\,\mathrm{MeV}$ and reduced Planck mass $M_{\rm Pl} = 2.43536\times 10^{18}\,\mathrm{GeV}$, the leading gravitationally suppressed dimension-6 operator gives
+\begin{equation}
+V_0 = c_6 \frac{W_0^6}{M_{\rm Pl}^2} \quad \Longrightarrow \quad \left(\frac{W_0^6}{M_{\rm Pl}^2}\right)^{1/4} = 0.5102\,\mathrm{eV},
+\label{eq:v0_dim6}
+\end{equation}
+bridging 27 orders of magnitude from $M_{\rm Pl}$ directly to the matter--radiation equality scale $\rho_{\rm eq}^{1/4} \approx 1.07\,\mathrm{eV}$, whereas a minimal neutrino-mass trigger ($\Sigma m_\nu = 58.68\,\mathrm{meV}$) turns non-relativistic far too late ($z_{\rm nr} \le 92.7 \ll z_* = 1089.9$) to reduce $r_d$. Optimizing only the six baseline $\Lambda$CDM parameters ($\Delta k = 0$) at discrete $c_6 \in \{1, 3, 2\pi\}$ (Table~\ref{tab:27de}, Fig.~\ref{fig:f27e_tri}(a)) shows that $c_6 = 2\pi$ ($V_0^{1/4} = 0.8077\,\mathrm{eV}$) achieves $H_0 = 72.15\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$ ($0.86\sigma$), ACT DR6 $= 158.69$ ($\Delta = -3.17$), and total $\chi^2 = 475.45$ ($\Delta\chi^2 = \Delta\mathrm{AIC} = \Delta\mathrm{BIC} = -15.74$). A 4-chain MPI Cobaya Boltzmann implementation has verified theoretical sensitivity ($\Delta r_d = 2.267\,\mathrm{Mpc}$, $\Delta\ln\mathcal{L} = 2101.38$) for full posterior sampling.
+
+\begin{table*}[t]
+\caption{Five-dataset comparison (PlanckActCut $+$ ACT DR6 v1.0 $135\times 135$ $+$ Planck Lensing $9\times 9$ $+$ DESI DR2 $13\times 13$ $+$ 40-bin GLS Pantheon+ 1590 SNe $+$ SH0ES).}
+\label{tab:27de}
+\begin{ruledtabular}
+{\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccccc}
+Model ($\Delta k$ vs.\ $\Lambda$CDM) & $H_0$ ($\sigma_{\rm SH0ES}$) & $r_d$ [Mpc] & Pcut & ACT DR6 & Lens & DESI2 & SN40 & Total ($+$SH) / $\Delta\chi^2$ \\
+\hline
+Flat $\Lambda$CDM no SH0ES ($0$) & $68.19$ ($4.67\sigma$) & $147.47$ & $227.65$ & $159.27$ & $10.73$ & $13.90$ & $57.97$ & $491.74$ ($+0.54$) \\
+Flat $\Lambda$CDM $+$SH0ES ($0$) & $68.45$ ($4.41\sigma$) & $147.53$ & $228.44$ & $161.86$ & $9.90$ & $11.63$ & $58.50$ & $491.19$ ($0.00$) \\
+Control: Pure Early PPF ($2$) & $71.13$ ($1.84\sigma$) & $141.12$ & $254.31$ & $\mathbf{209.72}$ & $8.89$ & $19.13$ & $58.68$ & $554.25$ ($+63.06$) \\
+Rival: Scalar EDE man.\ $z_c$ ($3$) & $70.87$ ($2.08\sigma$) & $142.11$ & $223.68$ & $156.67$ & $10.00$ & $13.36$ & $58.25$ & $466.58$ ($-24.62$) \\
+\textbf{Ricci Trigger ($\xi=0.70$, free $V_0$; $1$)} & $\mathbf{71.99}$ ($\mathbf{1.01\sigma}$) & $139.77$ & $231.43$ & $\mathbf{158.56}$ & $10.45$ & $14.40$ & $\mathbf{58.24}$ & $\mathbf{474.70}$ ($\mathbf{-16.49}$) \\
+Dim-6 $c_6 = 1$ bare ($0$, $0.51\,\mathrm{eV}$) & $69.55$ ($3.35\sigma$) & $144.46$ & $231.10$ & $161.43$ & $10.12$ & $14.28$ & $57.84$ & $486.34$ ($-4.86$) \\
+Dim-6 $c_6 = 3$ ($0$, $0.67\,\mathrm{eV}$) & $71.71$ ($1.28\sigma$) & $141.72$ & $240.35$ & $166.08$ & $13.17$ & $10.35$ & $59.48$ & $491.48$ ($+0.29$) \\
+\textbf{Dim-6 $c_6 = 2\pi$ ($\mathbf{\Delta k = 0}$, $0.81\,\mathrm{eV}$)} & $\mathbf{72.15}$ ($\mathbf{0.86\sigma}$) & $139.41$ & $231.76$ & $\mathbf{158.69}$ & $10.49$ & $14.84$ & $\mathbf{58.19}$ & $\mathbf{475.45}$ ($\mathbf{-15.74}$) \\
+\end{tabular}}
+\end{ruledtabular}
+\end{table*}
+
+\section{Tri-Probe $S_8$ Growth Audit: Lensing, BOSS/eBOSS RSD, and Halo Scale}\label{sec:s8}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper14_h0_act_ricci_s8_neutron_baryo/fig3_dim6_scale_and_s8_triprobe.pdf}
+\caption{(a)~Five-dataset $\Delta\chi^2$ and $H_0$ across fixed dim-6 prefactors $c_6 \in \{1, 3, 2\pi\}$ ($\Delta k = 0$) relative to free $V_0$; $c_6 = 2\pi$ attains $H_0 = 72.15$ ($\Delta\mathrm{AIC} = \Delta\mathrm{BIC} = -15.74$). (b)~Tri-probe $S_8$ audit comparing Planck Lensing ($9\times 9$) against eight 6dFGS/SDSS/BOSS/eBOSS $f\sigma_8(z)$ RSD measurements: Planck Lensing rules out early drag $(1-a)$ ($+25.75$), RSD rules out all abrupt late linear braking to $S_8 = 0.785$ ($+6.14\text{ to }+7.19$), while mild covariant $\beta\Omega_{\rm DE}$ ($S_8^{\rm lin}=0.805$) plus nonlinear halo suppression ($k_* = 0.5\,h\,\mathrm{Mpc}^{-1}$) clears all three probes.}
+\label{fig:f27e_tri}
+\end{figure*}
+
+Both the Ricci-triggered cuscuton ($S_8^{\rm raw} = 0.8471$) and Scalar EDE ($0.8357$) raise linear clustering amplitude relative to $\Lambda$CDM ($0.8147$) due to elevated $\omega_c h^2 \approx 0.133$. Testing late-time growth suppression simultaneously against three probes---Planck 2018 Lensing ($9\times 9$), eight published 6dFGS/SDSS MGS/BOSS DR12/eBOSS $f\sigma_8(z)$ RSD data points ($z \in [0.067, 1.48]$), and cosmic shear---via the linear growth equation
+\begin{equation}
+\frac{d^2 D}{d(\ln a)^2} + \left(2 + \frac{d\ln E}{d\ln a} + \frac{\Gamma(a)}{H}\right)\frac{dD}{d(\ln a)} - \frac{3}{2}\Omega_m(a) D = 0
+\label{eq:gr_growth}
+\end{equation}
+reveals a decisive restriction (Table~\ref{tab:s8}, Fig.~\ref{fig:f27e_tri}(b)):
+\begin{enumerate}
+\item \emph{Early braking excluded by Planck Lensing:} Setting $\Gamma/H = A(1-a)$ suppresses $D(z=2)$ by $6.6\%$, triggering $\Delta\chi^2_{\rm Lens} = +25.75$.
+\item \emph{Abrupt late linear braking excluded by BOSS/eBOSS RSD:} Every linear braking profile engineered to reach $S_8^{\rm lin} = 0.7850$---phenomenological $A_{\rm late} a^3$ ($A_{\rm late}=1.823$), covariant DM--DE momentum exchange $\beta\,\Omega_{\rm DE}(a)$ ($\beta=1.175$), and Press--Schechter halo collapse fraction $f_{\rm coll}(M > 10^{12}\,M_\odot, z)$---passes Planck Lensing ($\Delta\chi^2_{\rm Lens} = +0.64\text{ to }+0.97$) \textbf{but incurs a sharp $+6.14$ to $+7.19$ penalty on linear RSD $f\sigma_8(z)$}.
+\item \emph{Two-scale closure:} Mild covariant DM--cuscuton momentum exchange $\Gamma/H = 0.769\,\Omega_{\rm DE}(a)$ reduces linear growth to $S_8^{\rm lin} = 0.8050$ (consistent with KiDS-Legacy~\cite{Wright2025KiDS}) at negligible cost ($\Delta\chi^2_{\rm Lens} = +0.56$, $\Delta\chi^2_{\rm RSD} = +0.82$). The remaining suppression to $S_8^{\rm WL} = 0.7850$ resides in nonlinear small-scale halo/PBH suppression $P_{\rm NL}(k)/P_{\rm DMO}(k) = 1 - A_{\rm halo}(k/k_*)^2/[1+(k/k_*)^2]$ above $k_* = 0.5\,h\,\mathrm{Mpc}^{-1}$~\cite{Amon2022}, which leaves linear RSD untouched ($\Delta\chi^2_{\rm RSD} = 0.00$) while reducing Planck Lensing to $\Delta\chi^2_{\rm Lens} = +0.55$ (joint $A_{\rm halo}=7.4\%$) or $-0.15$ (pure halo channel $A_{\rm halo}=21.3\%$).
+\end{enumerate}
+
+\begin{table}[t]
+\caption{Tri-probe $S_8$ audit on the Ricci-triggered background. Linear $S_8^{\rm lin}=0.785$ fails RSD; mild covariant $+$ nonlinear halo suppression clears all three probes.}
+\label{tab:s8}
+\begin{ruledtabular}
+{\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{lccccc}
+Growth Mechanism & $S_8^{\rm lin}$ & $S_8^{\rm WL}$ & $\Delta\chi^2_{\rm Lens}$ & $\Delta\chi^2_{\rm RSD}$ & Verdict \\
+\hline
+No drag (baseline) & $0.847$ & $0.847$ & $0.00$ & $0.00$ & WL tension \\
+Early $A(1-a)$ ($0.034$) & $0.785$ & $0.785$ & $\mathbf{+25.75}$ & $+0.42$ & Fails Lens \\
+Phenom $a^3$ ($1.823$) & $0.785$ & $0.785$ & $+0.71$ & $\mathbf{+7.19}$ & Fails RSD \\
+Cov.\ $\beta\Omega_{\rm DE}$ ($1.175$) & $0.785$ & $0.785$ & $+0.97$ & $\mathbf{+6.14}$ & Fails RSD \\
+PS $f_{\rm coll}$ ($10^{12} M_\odot$) & $0.785$ & $0.785$ & $+0.64$ & $\mathbf{+7.06}$ & Fails RSD \\
+\textbf{Cov.\ $\beta\Omega_{\rm DE}$ ($0.769$)} & $0.805$ & $0.805$ & $\mathbf{+0.56}$ & $\mathbf{+0.82}$ & \textbf{Pass} (KiDS) \\
+\textbf{Cov $+$ Halo ($7.4\%$)} & $0.805$ & $\mathbf{0.785}$ & $\mathbf{+0.55}$ & $\mathbf{+0.82}$ & \textbf{Pass all 3} \\
+\textbf{Pure Halo ($21.3\%$)} & $0.847$ & $\mathbf{0.785}$ & $\mathbf{-0.15}$ & $\mathbf{0.00}$ & \textbf{Pass all 3} \\
+\end{tabular}}
+\end{ruledtabular}
+\end{table}
+
+\section{Muon $(g-2)_\mu$ Null and $W_0$-Locked Neutron-Lifetime Rescue}\label{sec:28}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper14_h0_act_ricci_s8_neutron_baryo/fig4_neutron_lifetime_tov_and_muon_g2.pdf}
+\caption{(a)~Maximum neutron-star mass $M_{\max}(\eta_\chi)$ and core dark-fermion fraction $n_\chi/n_B$ in the two-condensate TOV equation of state. Uncoupled $\chi$ ($\eta_\chi=0$) collapses $M_{\max}$ to $0.702\,M_\odot$, whereas $W_0 = 859\,\mathrm{MeV}$ vector locking restores $M_{\max} = 2.047\,M_\odot$ for $\eta_\chi \ge 1.15$ while preserving vacuum $n \to \chi + \theta$ decay ($1.048\%$). (b)~Dispersive VMD$+$pQCD muon HVP evaluation ($711.3\times 10^{-10}$) versus WP2020/BMW and the negligible $52.95\,\mu\mathrm{eV}$ pseudo-Goldstone shift.}
+\label{fig:f28_ns}
+\end{figure*}
+
+Two sub-GeV precision probes evaluate the vacuum-condensate scales directly:
+\begin{enumerate}
+\item \emph{Muon $(g-2)_\mu$ (null contribution):} Direct integration of the QED dispersive kernel across vector resonances ($\rho, \omega, \phi, \rho', J/\psi$) plus perturbative QCD yields $a_\mu^{\rm HVP} = 711.27\times 10^{-10}$ (consistent with WP2020 $693.1$ and BMW $707.5$~\cite{Aoyama2020,Borsanyi2021}). The one-loop shift from the $52.95\,\mu\mathrm{eV}$ pseudo-Goldstone boson ($f_\theta = 1.075\times 10^{11}\,\mathrm{GeV}$, $g_{\theta\mu}^{\rm eff} = 9.61\times 10^{-13}$) is $|\Delta a_\mu^\theta| = 5.84\times 10^{-27}$---fifteen orders of magnitude below experimental precision (Fig.~\ref{fig:f28_ns}(b)).
+\item \emph{Beam--bottle neutron lifetime and $M_{\max}$:} Explaining the beam ($\tau_n^{\rm beam} = 887.7\,\mathrm{s}$) versus bottle ($\tau_n^{\rm bottle} = 878.4\,\mathrm{s}$) lifetime difference via dark decay $n \to \chi + \theta$ requires branching fraction $\mathrm{Br} = 1.048\%$ inside $m_\chi \in [937.993, 939.565]\,\mathrm{MeV}$ (consistent with $^9\mathrm{Be}$ and proton stability, e.g., $m_\chi = 938.50\,\mathrm{MeV}$~\cite{FornalGrinstein2018}). Solving TOV hydrostatic equilibrium on our two-condensate EOS (baseline $M_{\max} = 2.047\,M_\odot$, $R = 11.72\,\mathrm{km}$) confirms the Baym--McKeen~\cite{Baym2018} collapse for a free dark fermion ($\eta_\chi = g_{\chi W}/g_{NW} = 0$): $\chi$ populates $92.6\%$ of the core and drops $M_{\max}$ to $0.702\,M_\odot$. Coupling $\chi$ to the $W_0 = 859\,\mathrm{MeV}$ vector condensate via $\Sigma_{\chi W} = \eta_\chi \Sigma_{NW}(n_B)$ vanishes in vacuum ($n_B = 0$, leaving laboratory $n \to \chi + \theta$ intact) yet suppresses dark-core condensation for $\eta_\chi \ge 1.15$, restoring $M_{\max} = 2.047\,M_\odot$ compatible with PSR J0740+6620 (Fig.~\ref{fig:f28_ns}(a)).
+\end{enumerate}
+
+\section{$O(3)$ Bubble-Wall Glueball Mesogenesis at $316.71\,\mathrm{MeV}$}\label{sec:29}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper14_h0_act_ricci_s8_neutron_baryo/fig5_o3_glueball_baryogenesis_cp.pdf}
+\caption{(a)~Viable $(f_{\rm gb}, \mathrm{Br}\cdot\varepsilon_{\rm CP})$ parameter space reproducing $\eta_B = 6.12\times 10^{-10}$ via $O(3)$ bubble-wall scalar glueball production ($M_{0^{++}} = 2W_0 = 1.718\,\mathrm{GeV}$ at Derrick-verified $T_* = 316.71\,\mathrm{MeV}$, $\alpha = 0.0274$); benchmark excitation $f_{\rm gb} = 5\%$ requires $\mathrm{Br}\cdot\varepsilon_{\rm CP} = 4.59\times 10^{-7}$. (b)~Comparison against two excluded channels at $316.71\,\mathrm{MeV}$: SM electroweak sphalerons ($e^{-28733} \equiv 0$) and dim-9 $\Delta B=2$ operators at Super-Kamiokande limits ($\eta_B \le 5.78\times 10^{-45}$).}
+\label{fig:f29_baryo}
+\end{figure*}
+
+Generating the observed baryon asymmetry $\eta_B = (6.12 \pm 0.04)\times 10^{-10}$ at the Derrick-verified $O(3)$ dilaton recondensation transition ($T_* = 316.71\,\mathrm{MeV}$, latent heat $\alpha = 0.0274$, $\beta/H = 2994.5$) first excludes two standard candidates (Fig.~\ref{fig:f29_baryo}(b)): Standard Model electroweak sphalerons are suppressed by $\exp(-4\pi v_{\rm EW}/g_2 T_*) \approx \exp(-28733) \equiv 0.0$, and heavy dim-9 $\Delta B = 2$ operators bounded by Super-Kamiokande $n\text{--}\bar{n}$ limits ($\Lambda > 300\,\mathrm{TeV}$) yield $\eta_B \le 5.78\times 10^{-45}$.
+
+A viable channel arises via scalar-glueball mesogenesis~\cite{Elor2019} (Table~\ref{tab:29}, Fig.~\ref{fig:f29_baryo}(a)): relativistic bubble walls excite the $0^{++}$ scalar glueball $M_{0^{++}} = 2W_0 = 1.718\,\mathrm{GeV}$ (maximum yield $Y_{0^{++}}^{\max} = 3.79\times 10^{-3}$), whose dark-baryon-conserving decay $0^{++} \to \mathcal{B} + \bar{\psi}$ into visible baryons and the GeV dark-baryon sector reproduces $\eta_B = 6.12\times 10^{-10}$ at $f_{\rm gb} = 5\%$ ($Y_{0^{++}} = 1.89\times 10^{-4}$) and $\mathrm{Br}\cdot\varepsilon_{\rm CP} = 4.590\times 10^{-7}$.
+
+\begin{table}[t]
+\caption{Baryogenesis yields at the Derrick-verified $O(3)$ transition ($T_* = 316.71\,\mathrm{MeV}$, $\alpha = 0.0274$).}
+\label{tab:29}
+\begin{ruledtabular}
+{\scriptsize
+\setlength{\tabcolsep}{2.0pt}
+\begin{tabular}{lcc}
+Mechanism at $T_* = 316.71\,\mathrm{MeV}$ & $\eta_B$ & Status / Target \\
+\hline
+SM EW Sphaleron ($e^{-28733}$) & $0.0$ & Excluded \\
+Dim-9 $\Delta B=2$ ($>300\,\mathrm{TeV}$) & $\le 5.78\times 10^{-45}$ & Excluded \\
+$O(3)\ 0^{++}$ ($f_{\rm gb}=1\%$) & $6.12\times 10^{-10}$ & $\mathrm{Br}\,\varepsilon_{\rm CP}=2.29\times 10^{-6}$ \\
+\textbf{$O(3)\ 0^{++}$ ($f_{\rm gb}=5\%$)} & $\mathbf{6.12\times 10^{-10}}$ & $\mathrm{Br}\,\varepsilon_{\rm CP}=\mathbf{4.59\times 10^{-7}}$ \\
+$O(3)\ 0^{++}$ ($f_{\rm gb}=10\%$) & $6.12\times 10^{-10}$ & $\mathrm{Br}\,\varepsilon_{\rm CP}=2.29\times 10^{-7}$ \\
+\end{tabular}}
+\end{ruledtabular}
+\end{table}
+
+\section{Open Theoretical Boundaries and Conclusions}\label{sec:concl}
+
+Four explicit boundaries remain open for future theoretical derivation: (1)~deriving the $O(1)$ dimension-6 prefactor $c_6 = 2\pi$ (versus continuous $5.70$) from a non-perturbative 1-loop/topological calculation in the $W_0$ condensate sector; (2)~completing full long-chain MPI Cobaya posterior sampling; (3)~confirming the $7.4\%\text{--}21.3\%$ nonlinear halo/PBH suppression above $k_* = 0.5\,h\,\mathrm{Mpc}^{-1}$ via hydrodynamical simulations; and (4)~computing $\mathrm{Br}(0^{++} \to \mathcal{B}\bar{\psi})\cdot\varepsilon_{\rm CP} = 4.59\times 10^{-7}$ and explicitly decoupling the $T_* = 316.71\,\mathrm{MeV}$ dilaton sector from thermal $2+1$-flavor lattice QCD at $T_{\rm pc} \approx 156.5\,\mathrm{MeV}$.
+
+\paragraph*{Data and Code Availability.} All Boltzmann likelihood code, ODE solvers, and Cobaya theory modules are publicly archived at \url{https://github.com/infosave2007/vmf}.
+
+\begin{thebibliography}{99}
+\bibitem{KirichenkoPaper1} O.~Kirichenko, ``Bounded two-condensate chiral--gluon hadronic field theory: From nuclear matter saturation to finite nuclei, core--crust spinodals, and neutron-star structure,'' Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24569907}{doi:10.5281/zenodo.24569907}.
+\bibitem{KirichenkoPaper4} O.~Kirichenko, ``Nonsingular gravity from a bounded QCD vacuum condensate: Evading the Horndeski bounce no-go theorem, regular Hayward black-hole quasinormal modes, and observational tests for LiteBIRD, EHT, and LISA,'' Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24633046}{doi:10.5281/zenodo.24633046}.
+\bibitem{KirichenkoPaper7} O.~Kirichenko, ``Gravitational-wave echoes and cosmological phase-transition spectra in a bounded vacuum-condensate theory,'' Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24635513}{doi:10.5281/zenodo.24635513}.
+\bibitem{KirichenkoPaper9} O.~Kirichenko, ``Quadrupole-deformed fission barriers of superheavy $Z = 120$ nuclei and cosmological constraints on the neutrino and light-boson sector,'' Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24635518}{doi:10.5281/zenodo.24635518}.
+\bibitem{KirichenkoPaper10} O.~Kirichenko, ``Regular Hayward cores, ergoregion stability, and ghost-free cuscuton dark energy: Implications for DESI DR2 neutrino-mass and structure-growth bounds,'' Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24677246}{doi:10.5281/zenodo.24677246}.
+\bibitem{KirichenkoPaper11} O.~Kirichenko, ``Protoneutron-star cooling, binary neutron-star post-merger frequencies, and superheavy $Z = 120$ fusion-evaporation cross sections in a two-condensate nuclear theory,'' Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24677256}{doi:10.5281/zenodo.24677256}.
+\bibitem{KirichenkoPaper12} O.~Kirichenko, ``Hawking evaporation of regular Hayward black holes, $^{229}\mathrm{Th}$ nuclear-clock bounds on vacuum drift, and tabletop quantum-gravity constraints,'' Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24680170}{doi:10.5281/zenodo.24680170}.
+\bibitem{KirichenkoPaper13} O.~Kirichenko, ``Superheavy element $Z = 120$ fusion-evaporation pathways, Coulomb stability limits, and magnetar crust seismology in a bounded two-condensate hadronic theory,'' Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24680173}{doi:10.5281/zenodo.24680173}.
+\bibitem{Bartolo2021} N.~Bartolo, A.~Ganz, and S.~Matarrese, ``Cuscuton inflation,'' \emph{J.\ Cosmol.\ Astropart.\ Phys.} \textbf{05} (2022) 008, \href{https://doi.org/10.1088/1475-7516/2022/05/008}{doi:10.1088/1475-7516/2022/05/008}.
+\bibitem{Planck2018V} N.~Aghanim \emph{et al.} (Planck Collaboration), ``Planck 2018 results. V. CMB power spectra and likelihoods,'' \emph{Astron.\ Astrophys.} \textbf{641}, A5 (2020), \href{https://doi.org/10.1051/0004-6361/201936386}{doi:10.1051/0004-6361/201936386}.
+\bibitem{Planck2018VIII} N.~Aghanim \emph{et al.} (Planck Collaboration), ``Planck 2018 results. VIII. Gravitational lensing,'' \emph{Astron.\ Astrophys.} \textbf{641}, A8 (2020), \href{https://doi.org/10.1051/0004-6361/201833886}{doi:10.1051/0004-6361/201833886}.
+\bibitem{DESI2025} M.~Abdul Karim \emph{et al.} (DESI Collaboration), ``DESI DR2 results II: Measurements of baryon acoustic oscillations and cosmological constraints,'' (2025), \href{https://arxiv.org/abs/2503.14738}{arXiv:2503.14738}.
+\bibitem{Louis2025ACTDR6} T.~Louis \emph{et al.} (ACT Collaboration), ``The Atacama Cosmology Telescope: DR6 power spectra, likelihoods and $\Lambda$CDM parameters,'' (2025), \href{https://arxiv.org/abs/2503.14452}{arXiv:2503.14452}.
+\bibitem{Brout2022PantheonPlus} D.~Brout \emph{et al.}, ``The Pantheon+ analysis: Cosmological constraints,'' \emph{Astrophys.\ J.} \textbf{938}, 110 (2022), \href{https://doi.org/10.3847/1538-4357/ac8e04}{doi:10.3847/1538-4357/ac8e04}.
+\bibitem{Riess2022} A.~G.~Riess \emph{et al.}, ``A comprehensive measurement of the local value of the Hubble constant with $1\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$ uncertainty from the Hubble Space Telescope and the SH0ES Team,'' \emph{Astrophys.\ J.\ Lett.} \textbf{934}, L7 (2022), \href{https://doi.org/10.3847/2041-8213/ac5c5b}{doi:10.3847/2041-8213/ac5c5b}.
+\bibitem{Wright2025KiDS} A.~H.~Wright \emph{et al.} (KiDS Collaboration), ``KiDS-Legacy: Cosmological constraints from cosmic shear with the complete Kilo-Degree Survey,'' (2025), \href{https://arxiv.org/abs/2503.19441}{arXiv:2503.19441}.
+\bibitem{Amon2022} A.~Amon and G.~Efstathiou, ``A non-linear solution to the $S_8$ tension?,'' \emph{Mon.\ Not.\ R.\ Astron.\ Soc.} \textbf{516}, 5355--5366 (2022), \href{https://doi.org/10.1093/mnras/stac2429}{doi:10.1093/mnras/stac2429}.
+\bibitem{Aoyama2020} T.~Aoyama \emph{et al.}, ``The anomalous magnetic moment of the muon in the Standard Model,'' \emph{Phys.\ Rep.} \textbf{887}, 1--166 (2020), \href{https://doi.org/10.1016/j.physrep.2020.07.006}{doi:10.1016/j.physrep.2020.07.006}.
+\bibitem{Borsanyi2021} S.~Borsanyi \emph{et al.} (BMW Collaboration), ``Leading hadronic contribution to the muon magnetic moment from lattice QCD,'' \emph{Nature} \textbf{593}, 51--55 (2021), \href{https://doi.org/10.1038/s41586-021-03418-1}{doi:10.1038/s41586-021-03418-1}.
+\bibitem{FornalGrinstein2018} B.~Fornal and B.~Grinstein, ``Dark matter interpretation of the neutron decay anomaly,'' \emph{Phys.\ Rev.\ Lett.} \textbf{120}, 191801 (2018), \href{https://doi.org/10.1103/PhysRevLett.120.191801}{doi:10.1103/PhysRevLett.120.191801}.
+\bibitem{Baym2018} G.~Baym, D.~H.~Beck, P.~Geltenbort, and J.~Shelton, ``Testing dark decays of baryons in neutron stars,'' \emph{Phys.\ Rev.\ Lett.} \textbf{121}, 061801 (2018), \href{https://doi.org/10.1103/PhysRevLett.121.061801}{doi:10.1103/PhysRevLett.121.061801}.
+\bibitem{Elor2019} G.~Elor, M.~Escudero, and A.~E.~Nelson, ``Baryogenesis and dark matter from $B$ mesons,'' \emph{Phys.\ Rev.\ D} \textbf{99}, 035031 (2019), \href{https://doi.org/10.1103/PhysRevD.99.035031}{doi:10.1103/PhysRevD.99.035031}.
+\end{thebibliography}
+
+\end{document}

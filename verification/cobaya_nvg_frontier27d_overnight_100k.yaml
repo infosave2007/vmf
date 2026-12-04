@@ -1,0 +1,111 @@
+# Production Cobaya 100,000-sample overnight MCMC configuration for NVG Frontier 27D
+# Combines native Python-3.12 official likelihoods (zero clik compile issues):
+#   - Official Planck 2018 low-l TT + low-l EE (Commander + SimAll)
+#   - Official PlanckActCut (Plik_lite v22 cut to TT<=1000, TE/EE<=600, no double counting)
+#   - Official NASA LAMBDA ACT DR6 v1.0 (ell = 600..6500, A_act & P_act nuisances)
+#   - Official Planck 2018 CMB-marginalized SMICA Lensing
+#   - Official correlated 13x13 DESI DR2 (arXiv:2503.14738)
+#   - Official Pantheon+ SNe Ia (1701 light curves, analytical M_B marginalization)
+#   - SH0ES 2022 H0 = 73.04 +/- 1.04 km/s/Mpc Gaussian prior
+#
+# Launch with 4 MPI chains (2 OpenMP threads per chain on 8-core EPYC):
+#   cobaya-install verification/cobaya_nvg_frontier27d_overnight_100k.yaml -p ./cobaya_packages
+#   OMP_NUM_THREADS=2 mpirun --allow-run-as-root -n 4 cobaya-run verification/cobaya_nvg_frontier27d_overnight_100k.yaml -p ./cobaya_packages
+
+output: chains/nvg_frontier27d_overnight_100k
+debug: false
+resume: true
+
+theory:
+  nvg_cobaya_ricci_cuscuton_theory.NVGRicciCuscutonCAMB:
+    python_path: verification
+    xi_ricci: 0.70
+    default_cs2_early: 0.85
+    extra_args:
+      lens_potential_accuracy: 4
+      num_massive_neutrinos: 1
+      mnu: 0.05868
+      nnu: 3.044
+      dark_energy_model: fluid
+
+likelihood:
+  planck_2018_lowl.TT: null
+  planck_2018_lowl.EE: null
+  act_dr6_cmbonly.PlanckActCut: null
+  act_dr6_cmbonly.ACTDR6CMBonly: null
+  planck_2018_lensing.CMBMarged: null
+  nvg_cobaya_ricci_cuscuton_theory.NVGDesiDR2Likelihood:
+    python_path: verification
+    bundle_path: verification/data/planck2018_plik_lite_lensing_desi_dr2.npz
+  sn.pantheonplus: null
+
+prior:
+  shoes_riess2022: "lambda H0: -0.5 * ((H0 - 73.04) / 1.04) ** 2"
+
+params:
+  H0:
+    prior: {min: 65.0, max: 76.0}
+    ref: {dist: norm, loc: 71.99, scale: 0.45}
+    proposal: 0.40
+    latex: H_0
+  ombh2:
+    prior: {min: 0.0205, max: 0.0245}
+    ref: {dist: norm, loc: 0.02280, scale: 0.00014}
+    proposal: 0.00012
+    latex: \Omega_b h^2
+  omch2:
+    prior: {min: 0.110, max: 0.145}
+    ref: {dist: norm, loc: 0.1328, scale: 0.0018}
+    proposal: 0.0016
+    latex: \Omega_c h^2
+  logA:
+    prior: {min: 2.8, max: 3.3}
+    ref: {dist: norm, loc: 3.075, scale: 0.015}
+    proposal: 0.012
+    drop: true
+    latex: \ln(10^{10} A_s)
+  As:
+    value: "lambda logA: 1e-10*np.exp(logA)"
+    latex: A_s
+  ns:
+    prior: {min: 0.94, max: 1.03}
+    ref: {dist: norm, loc: 0.9885, scale: 0.0045}
+    proposal: 0.004
+    latex: n_s
+  tau:
+    prior: {min: 0.025, max: 0.095}
+    ref: {dist: norm, loc: 0.060, scale: 0.006}
+    proposal: 0.005
+    latex: \tau_{\mathrm{reio}}
+  nvg_v0_fac:
+    prior: {min: 0.05, max: 1.40}
+    ref: {dist: norm, loc: 0.290, scale: 0.05}
+    proposal: 0.04
+    latex: V_0 / \rho_{\mathrm{eq}}
+  cs2_early:
+    value: 0.85
+    latex: c_{s,\mathrm{early}}^2
+  z_peak_ricci:
+    derived: true
+    latex: z_{\mathrm{peak}}
+  f_peak_ricci:
+    derived: true
+    latex: f_{\mathrm{EDE}}(z_{\mathrm{peak}})
+  z_eq_ricci:
+    derived: true
+    latex: z_{\mathrm{eq}}
+  S8:
+    derived: "lambda sigma8, omegam: sigma8*(omegam/0.3)**0.5"
+    latex: S_8^{\mathrm{raw}}
+  rdrag:
+    derived: true
+    latex: r_d
+
+sampler:
+  mcmc:
+    burn_in: 300
+    max_samples: 100000
+    Rminus1_stop: 0.01
+    Rminus1_cl_stop: 0.05
+    covmat: auto
+    learn_proposal: true

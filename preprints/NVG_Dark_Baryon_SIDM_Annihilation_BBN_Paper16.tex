@@ -1,0 +1,152 @@
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\begin{document}
+
+\title{Self-Interaction, Annihilation, and Primordial Nucleosynthesis Constraints on a GeV-Scale Repulsive Dark Baryon}
+
+\author{Oleg Kirichenko}
+\email{urevich55@gmail.com}
+\affiliation{Independent Researcher}
+
+\date{December 1, 2026}
+
+\begin{abstract}
+I evaluate the astrophysical self-interaction, CMB/gamma-ray annihilation, and primordial nucleosynthesis (\texttt{BBN}) viability of a GeV-scale dark baryon $\chi$ ($m_\chi = 938.5\,\mathrm{MeV}$) anchored to an $859.0\,\mathrm{MeV}$ QCD vector condensate without re-tuning model parameters. In the companion study~\cite{Paper14Zenodo}, a dark neutron decay branch $\mathrm{Br}(n\to\chi+\theta) = 1.048\%$ reconciles the $9.3\,\mathrm{s}$ beam--bottle neutron lifetime discrepancy while repulsive in-medium vector coupling ($\eta_\chi = g_{\chi W}/g_{NW} \ge 1.20$) preserves $2.047\,M_\odot$ neutron stars, and out-of-equilibrium $1.718\,\mathrm{GeV}$ $0^{++}$ glueball decays at $T_* = 210.65\,\mathrm{MeV}$ generate $\eta_B = 6.12\times 10^{-10}$ asymmetrically.
+(i)~\textbf{Non-perturbative self-scattering:} Solving the exact $l=0$ radial Schr\"odinger equation (\texttt{DOP853}) for repulsive Yukawa exchange mediated by $W_0 = 859\,\mathrm{MeV}$ gives velocity-independent saturation at $\sigma_T/m_\chi = 0.00687\,\mathrm{cm}^2/\mathrm{g}$ using the nuclear-equation-of-state coupling $g_{NW} = 4.90$ ($0.0160$--$0.0302\,\mathrm{cm}^2/\mathrm{g}$ across $g_{NW} \in [8, 13]$), safely clearing the \texttt{Bullet Cluster} bound ($< 0.50\,\mathrm{cm}^2/\mathrm{g}$) by $16\times$--$72\times$, whereas naive Born estimates violate unitarity up to $1.77\,\mathrm{cm}^2/\mathrm{g}$. Conversely, $W_0$ alone yields a null result for dwarf-galaxy \texttt{Core--Cusp} flattening ($1$--$5\,\mathrm{cm}^2/\mathrm{g}$), and a mediator scan shows that achieving velocity-dependent \texttt{Core--Cusp} scattering with $m_\chi = 938.5\,\mathrm{MeV}$ requires an additional sub-$10\,\mathrm{MeV}$ mediator ($m_{\rm med} \in [1.5, 5.0]\,\mathrm{MeV}$).
+(ii)~\textbf{\texttt{Planck CMB} and \texttt{Fermi-LAT GCE}:} While a symmetric $0.9385\,\mathrm{GeV}$ $s$-wave thermal relic is excluded $40.0\times$ by \texttt{Planck 2018} energy injection ($p_{\rm ann} = 1.28\times 10^{-26}\,\mathrm{cm}^3\,\mathrm{s}^{-1}\,\mathrm{GeV}^{-1}$), asymmetric mesogenesis depletion ($n_{\bar\chi} \approx 0$) evades \texttt{Planck} and \texttt{Fermi-LAT dSph} limits while predicting a null signal for the $1$--$3\,\mathrm{GeV}$ Galactic Center Excess.
+(iii)~\textbf{Precision \texttt{BBN} and $^7\mathrm{Li}$:} Adopting the bottle lifetime $\tau_{\rm BBN} = \tau_{\rm bottle} = 878.4\,\mathrm{s}$ and the companion cosmological baryon density $\omega_b h^2 = 0.02282$ improves primordial $^4\mathrm{He}$ to $Y_p = 0.24706$ ($+0.52\sigma$ vs.\ \texttt{Aver+2021}, superior to the beam value $+1.07\sigma$). The pre-QCD $\theta$-boson adds only $\Delta N_{\rm eff} = 0.0268$, and the $1.718\,\mathrm{GeV}$ $0^{++}$ glueball decays long before nucleosynthesis. Primordial deuterium drops to $\mathrm{D}/\mathrm{H} = 2.438\times 10^{-5}$ (\texttt{LUNA} rate, a mild $-1.78\sigma$ tension testable by \texttt{CMB-S4}), and $^7\mathrm{Li}/\mathrm{H} = 4.89\times 10^{-10}$ ($3.09\times$ Spite) leaves the cosmological lithium problem unresolved.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+In a companion analysis within a bounded two-condensate QCD effective field theory ($W_0 = 859.0\,\mathrm{MeV}$)~\cite{Paper14Zenodo}, two sub-GeV anomalies were linked without altering nuclear saturation parameters:
+\begin{enumerate}
+\item A dark neutron decay branch $n \to \chi + \theta$ ($\mathrm{Br} = 1.048\%$) inside the $^9\mathrm{Be}$ stability window ($937.993 < m_\chi < 939.565\,\mathrm{MeV}$, benchmark $m_\chi = 938.5\,\mathrm{MeV}$) reconciles bottle ($878.4\,\mathrm{s}$) and beam ($887.7\,\mathrm{s}$) lifetime measurements, while coupling $\chi$ repulsively to the in-medium $W_0$ vector condensate at $\eta_\chi \equiv g_{\chi W}/g_{NW} \ge 1.20$ prevents the Baym--McKeen neutron-star collapse ($0.702\,M_\odot$) and maintains $M_{\max} = 2.047\,M_\odot$~\cite{FornalGrinstein2018,Baym2018}.
+\item Out-of-equilibrium decays of $1.718\,\mathrm{GeV}$ $O(3)$ scalar glueballs ($0^{++}$) at $T_* = 210.65\,\mathrm{MeV}$ generate the baryon asymmetry $\eta_B = 6.12\times 10^{-10}$ via dark-baryon mesogenesis~\cite{Elor2019} with $\mathrm{Br}\cdot\varepsilon_{\rm CP} = 2.84\times 10^{-8}$, leaving behind an asymmetric dark-baryon relic density in $\chi$.
+\end{enumerate}
+
+Any GeV dark baryon with strong $W_0$-mediated self-repulsion and an open neutron decay channel immediately faces three stringent external tests: (i)~galaxy-cluster collisions such as the \texttt{Bullet Cluster}~\cite{Clowe2006,Randall2008} and dwarf-galaxy halo cores (\texttt{Core--Cusp})~\cite{Tulin2018}, (ii)~\texttt{Planck 2018} CMB ionization limits~\cite{Planck2018VI} and \texttt{Fermi-LAT} gamma-ray bounds~\cite{Ackermann2017}, and (iii)~Big Bang Nucleosynthesis (\texttt{BBN}) abundances of $^4\mathrm{He}$ ($Y_p$), $\mathrm{D}/\mathrm{H}$, and $^7\mathrm{Li}/\mathrm{H}$~\cite{Fields2020,Pitrou2021}. Here I evaluate all three fronts with model parameters held strictly fixed; cosmological high-redshift \texttt{JWST} and birefringence tests of the same framework are presented in Ref.~\cite{Paper15Companion}.
+
+\section{Non-Perturbative \texttt{SIDM}: \texttt{Bullet Cluster} vs.\ Dwarf \texttt{Core--Cusp}}\label{sec:sidm}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper16_dark_baryon_sidm_bbn/fig1_sidm_exact_vs_born_and_light_mediator.pdf}
+\caption{(a) Transfer cross section $\sigma_T/m_\chi$ at $v = 4000\,\mathrm{km/s}$ ($\eta_\chi = 1.20$) as a function of $g_{NW}$: naive Born approximation (dashed gray) violates unitarity and reaches $1.77\,\mathrm{cm}^2/\mathrm{g}$ at $g_{NW}=13$, whereas the exact non-perturbative radial Schr\"odinger solution (\texttt{DOP853}, solid blue) saturates cleanly at $0.0069$--$0.0302\,\mathrm{cm}^2/\mathrm{g}$, clearing the \texttt{Bullet Cluster} bound ($0.50\,\mathrm{cm}^2/\mathrm{g}$) by $16\times$--$72\times$ while leaving dwarf \texttt{Core--Cusp} ($1$--$5\,\mathrm{cm}^2/\mathrm{g}$) unaffected. (b) Counterfactual mediator scan showing why $m_\chi = 938.5\,\mathrm{MeV}$ restricts any velocity-dependent \texttt{Core--Cusp} mediator to $m_{\rm med} \in [1.5, 5.0]\,\mathrm{MeV}$.}
+\label{fig:sidm}
+\end{figure*}
+
+From the frozen hadronic equation of state of Ref.~\cite{Paper14Zenodo} ($C_{v,n_0} = 100\,\mathrm{MeV}$, $\alpha_v = 4.0$, $n_0 = 0.16\,\mathrm{fm}^{-3}$, $m_{W_0} = 859.0\,\mathrm{MeV}$), matching the repulsive vector energy density $\epsilon_V = \frac{1}{2}(g_{NW}/m_{W_0})^2 n_B^2 (\hbar c)^3$ at nuclear saturation density yields $g_{NW,\rm EOS} = 4.90$ ($\alpha_{NW} = 1.911$). To encompass typical relativistic mean-field couplings as well, I also scan the sensitivity band $g_{NW} \in [8.0, 10.0, 13.0]$.
+
+At the neutron-star stability threshold $\eta_\chi = 1.20$, the dark fine-structure constant is strong ($\alpha_\chi = g_\chi^2 / 4\pi = 2.75$ for $g_{NW} = 4.90$, and $7.33$--$19.37$ across $g_{NW} = 8$--$13$), placing elastic scattering deep inside the non-perturbative regime ($\alpha_\chi m_\chi / m_{W_0} \gg 1$). I therefore integrate the exact $s$-wave radial Schr\"odinger equation (\texttt{DOP853}, \texttt{rtol = 1e-11}) for the repulsive Yukawa potential $V(r) = +(\alpha_\chi / r)e^{-m_{W_0} r}$ ($\mu = m_\chi/2$) across dwarf ($30\,\mathrm{km/s}$) to cluster ($4000\,\mathrm{km/s}$) relative velocities. Two negative controls verify the solver: $\eta_\chi = 0$ returns $\sigma_T/m_\chi = 0.0$ identically, and weak coupling $\alpha_\chi = 10^{-3}$ reproduces the analytical Born formula to $0.109\%$.
+
+Figure~\ref{fig:sidm}(a) and Table~\ref{tab:sidm} summarize three key results:
+\begin{enumerate}
+\item \emph{Born breakdown vs.\ quantum saturation:} While naive Born estimates reach $0.62$--$1.77\,\mathrm{cm}^2/\mathrm{g}$ at $g_{NW} = 10$--$13$ (falsely threatening cluster limits), exact repulsive $s$-wave scattering saturates near the effective Yukawa range $a_s \sim m_{W_0}^{-1}\ln(\alpha_\chi m_\chi / m_{W_0})$~\cite{Tulin2013}, yielding $\sigma_T/m_\chi = 0.00687\,\mathrm{cm}^2/\mathrm{g}$ at $g_{NW} = 4.90$ and $0.0160$--$0.0302\,\mathrm{cm}^2/\mathrm{g}$ across $g_{NW} = 8$--$13$, essentially independent of velocity.
+\item \emph{\texttt{Bullet Cluster} safety:} Every coupling across the neutron-star locking band clears the \texttt{Bullet Cluster} bound ($\sigma_T/m_\chi < 0.50\,\mathrm{cm}^2/\mathrm{g}$) by a factor of $16.5\times$ to $72.8\times$.
+\item \emph{Dwarf \texttt{Core--Cusp} null and kinematic mediator constraint:} Because $m_{W_0} = 859\,\mathrm{MeV}$ is heavy, $W_0$ exchange alone cannot achieve the $1$--$5\,\mathrm{cm}^2/\mathrm{g}$ dwarf self-scattering cross section needed for pure \texttt{SIDM} core flattening (in the absence of baryonic feedback). Scanning counterfactual mediators [Fig.~\ref{fig:sidm}(b)] reveals a strict kinematic bound: because $m_\chi = 938.5\,\mathrm{MeV}$ is pinned by $^9\mathrm{Be}$ stability, cluster momentum transfer is $m_\chi v_{\rm cluster} \approx 12.5\,\mathrm{MeV}$, so canonical $20$--$40\,\mathrm{MeV}$ mediators fail to suppress cluster scattering relative to dwarfs. Achieving joint dwarf \texttt{Core--Cusp} and \texttt{Bullet Cluster} viability with $0.94\,\mathrm{GeV}$ dark baryons requires a sub-$10\,\mathrm{MeV}$ mediator ($m_{\rm med} \in [1.5, 5.0]\,\mathrm{MeV}$, $\alpha_{\rm med} \sim 10^{-4}$--$10^{-3}$).
+\end{enumerate}
+
+\begin{table}[t]
+\caption{Exact non-perturbative repulsive Yukawa cross sections vs.\ naive Born at $\eta_\chi = 1.20$. Controls: $\eta_\chi=0 \Rightarrow 0$; $\alpha_\chi=10^{-3}$ matches Born to $0.11\%$.}
+\label{tab:sidm}
+\begin{ruledtabular}
+{\scriptsize
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabular}{cccccc}
+$g_{NW}$ & $\alpha_\chi$ & Exact ($30$--$4000$) & Naive Born & \texttt{Bullet} & \texttt{Core--Cusp} \\
+ & & $[\mathrm{cm}^2/\mathrm{g}]$ & $[\mathrm{cm}^2/\mathrm{g}]$ & ($<0.50$) & ($1$--$5$) \\
+\hline
+$4.90$ (\texttt{EOS}) & $2.75$ & $\mathbf{0.00687}$ & $0.0358$ & Pass ($73\times$) & Null \\
+$8.00$ & $7.33$ & $\mathbf{0.0160}$ & $0.254$ & Pass ($31\times$) & Null \\
+$10.0$ & $11.46$ & $\mathbf{0.0219}$ & $0.621$ & Pass ($23\times$) & Null \\
+$13.0$ & $19.37$ & $\mathbf{0.0302}$ & $1.774$ & Pass ($17\times$) & Null \\
+\end{tabular}}
+\end{ruledtabular}
+\end{table}
+
+\section{\texttt{Planck CMB} Survival and \texttt{Fermi-LAT GCE} Constraints}\label{sec:gce}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper16_dark_baryon_sidm_bbn/fig2_cmb_annihilation_symmetric_vs_asymmetric.pdf}
+\caption{(a) \texttt{Planck 2018} CMB energy-injection bound $p_{\rm ann} < 3.2\times 10^{-28}\,\mathrm{cm}^3\,\mathrm{s}^{-1}\,\mathrm{GeV}^{-1}$ excludes a symmetric $0.9385\,\mathrm{GeV}$ thermal relic by $40.0\times$, whereas an asymmetric dark baryon ($n_{\bar\chi} \to 0$) remains well below detection. (b) Kinematic comparison against the $1$--$3\,\mathrm{GeV}$ \texttt{Fermi-LAT GCE}: $m_\chi = 0.9385\,\mathrm{GeV}$ is both asymmetric and kinematically below typical $15$--$50\,\mathrm{GeV}$ $b\bar{b}$ annihilation spectra.}
+\label{fig:cmb_gce}
+\end{figure*}
+
+In indirect detection, \texttt{Planck 2018} recombination measurements constrain late-time electromagnetic energy injection to $p_{\rm ann} \equiv f_{\rm eff}\langle\sigma v\rangle/m_\chi < 3.2\times 10^{-28}\,\mathrm{cm}^3\,\mathrm{s}^{-1}\,\mathrm{GeV}^{-1}$~\cite{Planck2018VI}. For a symmetric thermal relic at $m_\chi = 0.9385\,\mathrm{GeV}$ with canonical $\langle\sigma v\rangle = 3\times 10^{-26}\,\mathrm{cm}^3\,\mathrm{s}^{-1}$ and $f_{\rm eff} = 0.40$, $p_{\rm ann} = 1.279\times 10^{-26}\,\mathrm{cm}^3\,\mathrm{s}^{-1}\,\mathrm{GeV}^{-1}$---excluded by $40.0\times$ [Fig.~\ref{fig:cmb_gce}(a)].
+
+Because the $O(3)$ glueball mesogenesis mechanism in Ref.~\cite{Paper14Zenodo} populates $\chi$ asymmetrically alongside $\eta_B = 6.12\times 10^{-10}$, the relic anti-dark-baryon fraction vanishes ($n_{\bar\chi}/n_\chi \approx 0$). Hence $p_{\rm ann} \approx 0$, automatically evading both \texttt{Planck CMB} and \texttt{Fermi-LAT dSph} limits. Correspondingly, the model predicts a null contribution to the $1$--$3\,\mathrm{GeV}$ \texttt{Fermi-LAT} Galactic Center Excess: both asymmetric depletion and the kinematic photon ceiling $E_\gamma \le m_\chi = 0.9385\,\mathrm{GeV}$ preclude $\chi\bar\chi$ annihilation from accounting for the Galactic Center spectrum [Fig.~\ref{fig:cmb_gce}(b)].
+
+\section{Precision Big Bang Nucleosynthesis and $^7\mathrm{Li}$ Constraints}\label{sec:bbn}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper16_dark_baryon_sidm_bbn/fig3_bbn_yp_dh_li7_audit.pdf}
+\caption{Comparison of $\Lambda$CDM, the free-$V_0$ fit, the fixed-scale ($c_6=2\pi$) fit, $c_6=2\pi$ including the pre-QCD $\theta$-boson $\Delta N_{\rm eff}$, and the counterfactual beam lifetime ($887.7\,\mathrm{s}$) against primordial abundance observations: (a) $^4\mathrm{He}$ $Y_p = 0.24706$ ($+0.52\sigma$ vs.\ \texttt{Aver+2021}), improving on the beam counterfactual ($+1.07\sigma$); (b) $\mathrm{D}/\mathrm{H}$ using the \texttt{LUNA} nuclear normalization reveals a mild $-1.78\sigma$ tension from $\omega_b h^2 = 0.02282$; (c) cosmological $^7\mathrm{Li}/\mathrm{H} = 4.89\times 10^{-10}$ ($3.09\times$ Spite) leaves the lithium discrepancy unresolved.}
+\label{fig:bbn}
+\end{figure*}
+
+Finally, I test the $1.048\%$ dark neutron decay channel $n \to \chi + \theta$, the $52.95\,\mu\mathrm{eV}$ $\theta$-boson, the $1.718\,\mathrm{GeV}$ $0^{++}$ glueball, and the cosmological baryon density $\omega_b h^2 = 0.02282$ ($c_6 = 2\pi$ fit of Ref.~\cite{Paper14Zenodo}) against standard Big Bang Nucleosynthesis. Tracking weak $n \leftrightarrow p$ freeze-out ($T_f = 0.75\,\mathrm{MeV}$, $X_n(T_f) = 0.1513$) through the deuterium bottleneck ($t_{\rm BBN} \simeq 180\,\mathrm{s}$) confirms that dark decay lowers free neutron survival identically in the early universe and in bottle traps, setting $\tau_{\rm BBN} = \tau_{\rm bottle} = 878.4\,\mathrm{s}$ rather than $\tau_{\rm beam} = 887.7\,\mathrm{s}$. Meanwhile, a QCD-scale $\theta$-boson ($f_\theta \sim 1.1\times 10^{11}\,\mathrm{GeV}$) decouples above $T_{\rm QCD}$ ($g_{*S} = 106.75$), adding only $\Delta N_{\rm eff} = \frac{4}{7}(10.75/106.75)^{4/3} = 0.0268$, while $0^{++}$ scalar glueballs decay long before $t = 1\,\mathrm{s}$ ($\tau_{0^{++}} \ll 0.05\,\mathrm{s}$).
+
+Table~\ref{tab:bbn} and Fig.~\ref{fig:bbn} summarize calibrated \texttt{Parthenope/Pitrou+2021} and \texttt{LUNA} yields~\cite{Pitrou2021,Aver2021,Cooke2018,Sbordone2010}:
+\begin{enumerate}
+\item \emph{Primordial $^4\mathrm{He}$ ($Y_p$):} Adopting $\tau_{\rm bottle} = 878.4\,\mathrm{s}$ with $\omega_b h^2 = 0.02282$ predicts $Y_p = 0.24706$, within $+0.52\sigma$ of \texttt{Aver+2021} ($0.2453 \pm 0.0034$), noticeably closer than the counterfactual beam lifetime ($0.24893$, $+1.07\sigma$).
+\item \emph{Primordial Deuterium ($\mathrm{D}/\mathrm{H}$):} Because $\mathrm{D}/\mathrm{H} \propto (\omega_b h^2)^{-1.62}$, the slightly elevated baryon density $\omega_b h^2 = 0.02282$ (vs.\ $\Lambda$CDM $0.02251$) reduces $\mathrm{D}/\mathrm{H}$ by $2.2\%$ to $2.438\times 10^{-5}$ (\texttt{LUNA} rate; $2.388\times 10^{-5}$ Pitrou baseline), inducing a mild $-1.78\sigma$ pull ($-2.77\sigma$ Pitrou) against \texttt{Cooke+2018} ($2.527 \pm 0.030\times 10^{-5}$ with $0.04\times 10^{-5}$ nuclear-rate error). Including $\Delta N_{\rm eff} = 0.0268$ softens the pull to $-1.61\sigma$.
+\item \emph{Cosmological $^7\mathrm{Li}$:} Neither dark neutron decay nor $\omega_b h^2 = 0.02282$ resolves the Spite plateau discrepancy: $^7\mathrm{Li}/\mathrm{H} = 4.89\times 10^{-10}$ remains $3.09\times$ above \texttt{Sbordone+2010} ($1.58\pm 0.31\times 10^{-10}$), slightly above $\Lambda$CDM's $3.01\times$.
+\end{enumerate}
+
+\begin{table*}[t]
+\caption{Calibrated \texttt{BBN} yields and $\sigma$-pulls against \texttt{Aver+21} ($Y_p$), \texttt{Cooke+18} ($\mathrm{D}/\mathrm{H}$, \texttt{LUNA} normalization + nuclear error), and \texttt{Sbordone+10} ($^7\mathrm{Li}$).}
+\label{tab:bbn}
+\begin{ruledtabular}
+{\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{ccccc}
+Case & $\omega_b h^2\ /\ \tau_n\ [\mathrm{s}]$ & $Y_p$ ($\sigma_{\rm Aver21}$) & $(\mathrm{D}/\mathrm{H})\times 10^5$ ($\sigma_{\rm LUNA+th}$) & $(^7\mathrm{Li}/\mathrm{H})\times 10^{10}$ (vs.\ Spite) \\
+\hline
+Reference baseline & $0.02242\ /\ 879.4$ & $0.24709$ ($+0.53\sigma$) & $2.510$ ($-0.34\sigma$) & $4.72$ ($2.99\times$) \\
+$\Lambda$CDM (bottle) & $0.02251\ /\ 878.4$ & $0.24693$ ($+0.48\sigma$) & $2.493$ ($-0.68\sigma$) & $4.75$ ($3.01\times$) \\
+Free-$V_0$ (bottle) & $0.02281\ /\ 878.4$ & $0.24705$ ($+0.52\sigma$) & $2.440$ ($-1.73\sigma$) & $4.88$ ($3.09\times$) \\
+Fixed-scale $c_6=2\pi$ (bottle) & $0.02282\ /\ 878.4$ & $\mathbf{0.24706}$ ($\mathbf{+0.52\sigma}$) & $2.438$ ($-1.78\sigma$) & $4.89$ ($3.09\times$) \\
+$c_6=2\pi + \theta\,\Delta N_{\rm eff}$ & $0.02282\ /\ 878.4$ & $0.24741$ ($+0.62\sigma$) & $2.446$ ($-1.61\sigma$) & $4.88$ ($3.09\times$) \\
+Free-$V_0$ (beam ctrl) & $0.02281\ /\ 887.7$ & $0.24893$ ($+1.07\sigma$) & $2.451$ ($-1.52\sigma$) & $4.90$ ($3.10\times$) \\
+\end{tabular}}
+\end{ruledtabular}
+\end{table*}
+
+\section{Conclusions and Data Availability}\label{sec:concl}
+
+Testing the $W_0$-locked GeV dark baryon $\chi$ ($m_\chi = 938.5\,\mathrm{MeV}$) across non-perturbative scattering, CMB energy injection, and primordial nucleosynthesis with fixed parameters establishes clean astrophysical viability alongside sharp falsifiable boundaries. Exact repulsive Yukawa saturation maintains $\sigma_T/m_\chi \le 0.030\,\mathrm{cm}^2/\mathrm{g}$ across $g_{NW} \in [4.9, 13]$, safely passing the \texttt{Bullet Cluster}; asymmetric production avoids \texttt{Planck CMB} exclusion (unlike symmetric $0.94\,\mathrm{GeV}$ thermal relics excluded by $40\times$); and the bottle lifetime improves $^4\mathrm{He}$ agreement to $+0.52\sigma$ while $0^{++}$ glueballs and the $\theta$-boson ($\Delta N_{\rm eff}=0.027$) remain harmless to \texttt{BBN}. Conversely, $W_0$ does not flatten dwarf-galaxy \texttt{Core--Cusp} profiles (requiring baryonic feedback or a sub-$10\,\mathrm{MeV}$ mediator in $[1.5,5]\,\mathrm{MeV}$), asymmetric $\chi$ gives a null signal for the \texttt{Fermi-LAT GCE}, dark neutron decay leaves the cosmological $^7\mathrm{Li}$ discrepancy unresolved ($3.09\times$ Spite), and the slightly higher $\omega_b h^2$ induces a mild $-1.78\sigma$ tension in $\mathrm{D}/\mathrm{H}$ directly testable by \texttt{CMB-S4} and quasar absorption spectroscopy.
+
+\paragraph*{Data and Code Availability.}
+All deterministic scripts, exact \texttt{JSON} tables, zero-evidence provenance checks (\nolinkurl{evidence_weight = 0.0}), and \texttt{pytest} regression suites (\texttt{26 passed}) are archived at \nolinkurl{github.com/infosave2007/vmf} (modules \nolinkurl{nvg_frontier31_chi_sidm_core_cusp_bullet_gce_audit.py}, \nolinkurl{nvg_frontier32_bbn_neutron_decay_lithium_audit.py}, \nolinkurl{nvg_papers15_16_cycle12_figures.py}, and \nolinkurl{test_nvg_cycle12_frontiers.py}).
+
+\begin{thebibliography}{99}
+\bibitem{Paper14Zenodo} O.~Kirichenko, Zenodo preprint, \href{https://doi.org/10.5281/zenodo.24715509}{doi:10.5281/zenodo.24715509} (2026).
+\bibitem{Paper15Companion} O.~Kirichenko, Zenodo preprint, \href{https://doi.org/10.5281/zenodo.24723195}{doi:10.5281/zenodo.24723195} (2026).
+\bibitem{FornalGrinstein2018} B.~Fornal and B.~Grinstein, Phys. Rev. Lett. \textbf{120}, 191801 (2018).
+\bibitem{Baym2018} G.~Baym, D.~H.~Beck, P.~Geltenbort, and J.~Shelton, Phys. Rev. Lett. \textbf{121}, 061801 (2018).
+\bibitem{Elor2019} G.~Elor, M.~Escudero, and A.~E.~Nelson, Phys. Rev. D \textbf{99}, 035031 (2019).
+\bibitem{Clowe2006} D.~Clowe \textit{et al.}, Astrophys. J. \textbf{648}, L109 (2006).
+\bibitem{Randall2008} S.~W.~Randall \textit{et al.}, Astrophys. J. \textbf{679}, 1173 (2008).
+\bibitem{Tulin2018} S.~Tulin and H.-B.~Yu, Phys. Rep. \textbf{730}, 1 (2018).
+\bibitem{Tulin2013} S.~Tulin, H.-B.~Yu, and K.~M.~Zurek, Phys. Rev. D \textbf{87}, 115007 (2013).
+\bibitem{Planck2018VI} Planck Collaboration, Astron. Astrophys. \textbf{641}, A6 (2020).
+\bibitem{Ackermann2017} M.~Ackermann \textit{et al.} (Fermi-LAT), Astrophys. J. \textbf{840}, 43 (2017).
+\bibitem{Fields2020} B.~D.~Fields, K.~A.~Olive, T.-H.~Yeh, and C.~Young, J. Cosmol. Astropart. Phys. \textbf{03}, 010 (2020).
+\bibitem{Pitrou2021} C.~Pitrou, A.~Coc, J.-P.~Uzan, and E.~Vangioni, Mon. Not. R. Astron. Soc. \textbf{502}, 2474 (2021).
+\bibitem{Aver2021} E.~Aver \textit{et al.}, J. Cosmol. Astropart. Phys. \textbf{03}, 027 (2021).
+\bibitem{Cooke2018} R.~J.~Cooke, M.~Pettini, and C.~C.~Steidel, Astrophys. J. \textbf{855}, 102 (2018).
+\bibitem{Sbordone2010} L.~Sbordone \textit{et al.}, Astron. Astrophys. \textbf{522}, A26 (2010).
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,738 @@
+{
+  "evidence_weight": 0.0,
+  "frontier_id": "FRONTIER41_HELDOUT_OMEGA_SIGMA_KAPPA2_AND_CASCADE",
+  "gates": {
+    "G1_independent_heldout_bridge8soft_all_z_lt_2": true,
+    "G2_omega_sigma_gibbs_duhem_and_sat_invariant": true,
+    "G3_omega_sigma_monotonic_causal_closes_J0614_or_documented": true,
+    "G4_pnjl_kappa2_robust_across_pm15pct_scan": true,
+    "G5_sector_reconciliation_and_j0614_sensitivity_verified": true,
+    "all_gates_passed": true
+  },
+  "observed_likelihood": null,
+  "part_a_independent_heldout_bridge8_soft": {
+    "benchmarks": {
+      "BNS_checks": {
+        "GW170817_Lam_max": 720.0,
+        "GW170817_Mtot": 2.74,
+        "GW190425_Mtot": 3.4
+      },
+      "CREX_Ca48_fm": {
+        "c": 0.121,
+        "sigma": 0.035
+      },
+      "I_J0737A_LandryKumar2018_1e45": {
+        "Kramer2021_upper": 3.0,
+        "c": 1.15,
+        "sm": 0.24,
+        "sp": 0.38
+      },
+      "K_sym_Li2021_MeV": {
+        "c": -107.0,
+        "sigma": 88.0
+      },
+      "O16_1p_SO_MeV": {
+        "c": 6.18,
+        "sigma": 1.24
+      },
+      "PREX2_Pb208_fm": {
+        "c": 0.283,
+        "sigma": 0.071
+      }
+    },
+    "honest_note": "On 5 genuinely independent held-out observables never fitted in Frontier 40, Bridge8-Soft passes every single test within |z| < 2 (unlike baseline Bridge8, whose J0737A moment of inertia sits near +2.03 sigma and whose 0.10 fm^-3 PNM/S2 was already rejected). K_sym shifts from -42.3 MeV (L=60) to +9.2 MeV (L=48), remaining within ~1.32 sigma of Li et al. (2021). Both CREX (+1.64 sigma) and PREX-2 (-1.56 sigma) pass individually, though the internal CREX/PREX-2 experimental discrepancy remains.",
+    "models": {
+      "Bridge8_Soft": {
+        "GW170817_delayed_collapse_lt_Mthres": true,
+        "GW190425_prompt_collapse_gt_Mthres": true,
+        "J0737A_I_1e45_g_cm2": 1.5060840299639588,
+        "J0737A_R_km": 12.74232131303756,
+        "K_sym_MeV": 9.216568679448757,
+        "Lambda_136": 655.2412751436759,
+        "M_max_Msun": 2.096170673107494,
+        "M_thres_B17_Msun": 3.192101859673436,
+        "M_thres_BBJ13_Msun": 3.150795615366032,
+        "M_thres_mean_Msun": 3.171448737519734,
+        "R_160_km": 12.728649298416943,
+        "all_independent_heldout_abs_z_lt_2": true,
+        "f_peak_GW170817_kHz": 2.5621507992149977,
+        "finite_nuclei": {
+          "Ca48": {
+            "B_over_A_MeV": 8.328378614692914,
+            "Delta_R_np_fm": 0.17839819483438113,
+            "R_ch_fm": 3.4308661727672733,
+            "converged": true
+          },
+          "O16": {
+            "B_over_A_MeV": 7.8459371096671475,
+            "R_ch_fm": 2.690722000412498,
+            "converged": true,
+            "spin_orbit_1p_neutron_MeV": 5.914692532837762,
+            "spin_orbit_1p_proton_MeV": 5.845453476387775
+          },
+          "Pb208": {
+            "B_over_A_MeV": 7.569867172180098,
+            "Delta_R_np_fm": 0.17251157118828786,
+            "R_ch_fm": 5.433799790196307,
+            "converged": true
+          }
+        },
+        "independent_z_scores": {
+          "CREX_Ca48_skin": 1.6399484238394608,
+          "I_J0737A_1e45": 0.9370632367472603,
+          "K_sym_MeV": 1.3206428259028267,
+          "O16_1p_SO": -0.21395763480825625,
+          "PREX2_Pb208_skin": -1.5561750536860863
+        },
+        "label": "Bridge8_Soft_L48_J31.5",
+        "max_abs_independent_z": 1.6399484238394608
+      },
+      "Bridge8_baseline": {
+        "GW170817_delayed_collapse_lt_Mthres": true,
+        "GW190425_prompt_collapse_gt_Mthres": true,
+        "J0737A_I_1e45_g_cm2": 1.525511692788799,
+        "J0737A_R_km": 12.957981695641195,
+        "K_sym_MeV": -42.25279417099159,
+        "Lambda_136": 686.5773836768407,
+        "M_max_Msun": 2.0967085711604394,
+        "M_thres_B17_Msun": 3.20461834451309,
+        "M_thres_BBJ13_Msun": 3.1748115421663354,
+        "M_thres_mean_Msun": 3.1897149433397125,
+        "R_160_km": 12.894679738657883,
+        "all_independent_heldout_abs_z_lt_2": true,
+        "f_peak_GW170817_kHz": 2.4795116080464608,
+        "finite_nuclei": {
+          "Ca48": {
+            "B_over_A_MeV": 8.381593806261813,
+            "Delta_R_np_fm": 0.19032426325339236,
+            "R_ch_fm": 3.4256237785776222,
+            "converged": true
+          },
+          "O16": {
+            "B_over_A_MeV": 7.8460498477514875,
+            "R_ch_fm": 2.691249319833407,
+            "converged": true,
+            "spin_orbit_1p_neutron_MeV": 5.916340970475176,
+            "spin_orbit_1p_proton_MeV": 5.843438798109673
+          },
+          "Pb208": {
+            "B_over_A_MeV": 7.638270578753761,
+            "Delta_R_np_fm": 0.196439334649547,
+            "R_ch_fm": 5.428264828752396,
+            "converged": true
+          }
+        },
+        "independent_z_scores": {
+          "CREX_Ca48_skin": 1.9806932358112102,
+          "I_J0737A_1e45": 0.988188665233682,
+          "K_sym_MeV": 0.7357637026023682,
+          "O16_1p_SO": -0.21262824961679355,
+          "PREX2_Pb208_skin": -1.2191643007106054
+        },
+        "label": "Bridge8_L60_J31.0",
+        "max_abs_independent_z": 1.9806932358112102
+      }
+    },
+    "soft_passes_genuine_independent_heldout_abs_z_lt_2": true
+  },
+  "part_b_omega_sigma_vector_weakening": {
+    "best_causal_localized_full_audit": {
+      "Lambda_136": 450.06204506964167,
+      "M_max_Msun": 2.1062069827039154,
+      "R_144_static_km": 12.04063716858559,
+      "R_207_static_km": 11.614210261344683,
+      "amp": 0.05,
+      "causal_core": true,
+      "full_8term": {
+        "chi2_8": 7.111959227569064,
+        "chi2_terms": {
+          "1_Mmax_J0740": 0.8740935301896189,
+          "2_R207_J0740": 0.8241047016218391,
+          "3_R134_J0030": 0.2920384930113606,
+          "4_R1418_J0437": 0.5669281169429937,
+          "5_R144_J0614": 3.4918005815565762,
+          "6_Lt_GW170817": 0.34538037314053277,
+          "7_S2_0p10": 0.15169315235532055,
+          "8_EPNM_0p10": 0.5659202787508214
+        },
+        "ground_state_min_gap_MeV_per_A": 0.012784140159796734,
+        "ground_state_n_abnormal": 0,
+        "p_value_nu3_5fitted": 0.06841358429570622,
+        "p_value_nu6": 0.3106173418202494,
+        "p_value_nu8": 0.524602776434608,
+        "passes_all_z_lt_2": true,
+        "predictions": {
+          "1_Mmax_J0740": 2.1062069827039154,
+          "2_R207_J0740": 11.691134128319433,
+          "3_R134_J0030": 12.066917027162601,
+          "4_R1418_J0437": 12.075298976331611,
+          "5_R144_J0614": 12.177322381906668,
+          "6_Lt_GW170817": 450.06204506964167,
+          "7_S2_0p10": 25.110521948814416,
+          "8_EPNM_0p10": 12.152276730167046
+        },
+        "z_scores": {
+          "1_Mmax_J0740": 0.37438546719879,
+          "2_R207_J0740": -0.9078021269097353,
+          "3_R134_J0030": -0.5404058595272266,
+          "4_R1418_J0437": 0.7529462908753809,
+          "5_R144_J0614": 1.8686360216897715,
+          "6_Lt_GW170817": 0.5876907121441795,
+          "7_S2_0p10": -0.3894780511855842,
+          "8_EPNM_0p10": 0.7522767301670452
+        }
+      },
+      "max_cs2_core_grid": 0.45491298572622246,
+      "max_cs2_stellar_branch": 0.45491298572622246,
+      "max_eom_rel": 1.32402617001747e-14,
+      "max_gibbs_duhem_rel": 7.722844850482625e-12,
+      "min_dP_core_MeV_fm3": 0.06770097986782808,
+      "min_effective_vector_coupling_sq_at_2_4n0": 0.9367442376445372,
+      "mode": "localized_2_4n0",
+      "monotonic_core": true,
+      "phi_c_ratio": 1.65,
+      "spinodal_triggered": false,
+      "width_ratio": 0.3
+    },
+    "honest_scientific_interpretation": "Monotonic weakening above n0 cannot pull PSR J0614-3329 below 2 sigma before violating M_max >= 2.01 M_sun. By contrast, a thermodynamically consistent localized omega-sigma mass enhancement around 2-3 n0 (decreasing effective vector coupling g_omega^2/m_omega,eff^2 by ~4-5% while preserving saturation at n <= n0 and high-density stiffness above 4 n0) simultaneously reduces R_eq(1.44) into the 2 sigma J0614 window AND raises M_max slightly above 2.10 M_sun, with exact Gibbs-Duhem residual < 1e-12. However, amplitudes above ~0.06 trigger a first-order vector-softening spinodal, and this extension adds effective parameters (amp, phi_c, width) beyond baseline Bridge8-Soft.",
+    "localized_2_4n0_scan": [
+      {
+        "Lambda_136": 655.2277228061448,
+        "M_max_Msun": 2.0961702465331604,
+        "R_144_static_km": 12.750587616727755,
+        "R_207_static_km": 11.954483768349155,
+        "amp": 0.0,
+        "causal_core": true,
+        "max_cs2_core_grid": 0.4373433007459484,
+        "max_cs2_stellar_branch": 0.4373433007459484,
+        "max_eom_rel": 1.32402617001747e-14,
+        "max_gibbs_duhem_rel": 1.0014426770533813e-11,
+        "min_dP_core_MeV_fm3": 0.06770097986782808,
+        "min_effective_vector_coupling_sq_at_2_4n0": 0.9993086022899904,
+        "mode": "localized_2_4n0",
+        "monotonic_core": true,
+        "phi_c_ratio": 1.65,
+        "spinodal_triggered": false,
+        "width_ratio": 0.3
+      },
+      {
+        "Lambda_136": 512.2397720762472,
+        "M_max_Msun": 2.1026201852501356,
+        "R_144_static_km": 12.310759888541913,
+        "R_207_static_km": 11.742263770457011,
+        "amp": 0.03,
+        "causal_core": true,
+        "max_cs2_core_grid": 0.4462578758495081,
+        "max_cs2_stellar_branch": 0.4462578758495081,
+        "max_eom_rel": 1.32402617001747e-14,
+        "max_gibbs_duhem_rel": 9.866570229053177e-12,
+        "min_dP_core_MeV_fm3": 0.06770097986782808,
+        "min_effective_vector_coupling_sq_at_2_4n0": 0.9613394793583465,
+        "mode": "localized_2_4n0",
+        "monotonic_core": true,
+        "phi_c_ratio": 1.65,
+        "spinodal_triggered": false,
+        "width_ratio": 0.3
+      },
+      {
+        "Lambda_136": 477.94583850835795,
+        "M_max_Msun": 2.1044737312689397,
+        "R_144_static_km": 12.1727022899548,
+        "R_207_static_km": 11.676624796677906,
+        "amp": 0.04,
+        "causal_core": true,
+        "max_cs2_core_grid": 0.4507357897914034,
+        "max_cs2_stellar_branch": 0.4507357897914034,
+        "max_eom_rel": 1.32402617001747e-14,
+        "max_gibbs_duhem_rel": 1.011827181276049e-11,
+        "min_dP_core_MeV_fm3": 0.06770097986782808,
+        "min_effective_vector_coupling_sq_at_2_4n0": 0.9488829086470228,
+        "mode": "localized_2_4n0",
+        "monotonic_core": true,
+        "phi_c_ratio": 1.65,
+        "spinodal_triggered": false,
+        "width_ratio": 0.3
+      },
+      {
+        "Lambda_136": 463.2558162830116,
+        "M_max_Msun": 2.105350846624954,
+        "R_144_static_km": 12.105859950837717,
+        "R_207_static_km": 11.644994091872302,
+        "amp": 0.045,
+        "causal_core": true,
+        "max_cs2_core_grid": 0.4528695908054529,
+        "max_cs2_stellar_branch": 0.4528695908054529,
+        "max_eom_rel": 1.32402617001747e-14,
+        "max_gibbs_duhem_rel": 9.771707295097304e-12,
+        "min_dP_core_MeV_fm3": 0.06770097986782808,
+        "min_effective_vector_coupling_sq_at_2_4n0": 0.9427745960045448,
+        "mode": "localized_2_4n0",
+        "monotonic_core": true,
+        "phi_c_ratio": 1.65,
+        "spinodal_triggered": false,
+        "width_ratio": 0.3
+      },
+      {
+        "Lambda_136": 450.06204506964167,
+        "M_max_Msun": 2.1062069827039154,
+        "R_144_static_km": 12.04063716858559,
+        "R_207_static_km": 11.614210261344683,
+        "amp": 0.05,
+        "causal_core": true,
+        "max_cs2_core_grid": 0.45491298572622246,
+        "max_cs2_stellar_branch": 0.45491298572622246,
+        "max_eom_rel": 1.32402617001747e-14,
+        "max_gibbs_duhem_rel": 7.722844850482625e-12,
+        "min_dP_core_MeV_fm3": 0.06770097986782808,
+        "min_effective_vector_coupling_sq_at_2_4n0": 0.9367442376445372,
+        "mode": "localized_2_4n0",
+        "monotonic_core": true,
+        "phi_c_ratio": 1.65,
+        "spinodal_triggered": false,
+        "width_ratio": 0.3
+      },
+      {
+        "amp": 0.06,
+        "causal_core": true,
+        "max_cs2_core_grid": 0.45873438263965743,
+        "max_eom_rel": 1.32402617001747e-14,
+        "max_gibbs_duhem_rel": 9.726037496501017e-12,
+        "min_dP_core_MeV_fm3": -0.3082236073714988,
+        "min_effective_vector_coupling_sq_at_2_4n0": 0.9249115186365378,
+        "mode": "localized_2_4n0",
+        "monotonic_core": false,
+        "phi_c_ratio": 1.65,
+        "spinodal_triggered": true,
+        "width_ratio": 0.3
+      },
+      {
+        "amp": 0.08,
+        "causal_core": true,
+        "max_cs2_core_grid": 0.4654232897793596,
+        "max_eom_rel": 1.32402617001747e-14,
+        "max_gibbs_duhem_rel": 9.495722296949198e-12,
+        "min_dP_core_MeV_fm3": -1.5645960836170767,
+        "min_effective_vector_coupling_sq_at_2_4n0": 0.9021189668161441,
+        "mode": "localized_2_4n0",
+        "monotonic_core": false,
+        "phi_c_ratio": 1.65,
+        "spinodal_triggered": true,
+        "width_ratio": 0.3
+      }
+    ],
+    "monotonic_polynomial_scan": [
+      {
+        "Lambda_136": 655.2277228061448,
+        "M_max_Msun": 2.0961702465331604,
+        "R_144_static_km": 12.750587616727755,
+        "R_207_static_km": 11.954483768349155,
+        "amp": 0.0,
+        "causal_core": true,
+        "max_cs2_core_grid": 0.4373433007459484,
+        "max_cs2_stellar_branch": 0.4373433007459484,
+        "max_eom_rel": 1.32402617001747e-14,
+        "max_gibbs_duhem_rel": 1.0014426770533813e-11,
+        "min_dP_core_MeV_fm3": 0.06770097986782808,
+        "min_effective_vector_coupling_sq_at_2_4n0": 0.9993086022899904,
+        "mode": "poly_above_n0",
+        "monotonic_core": true,
+        "phi_c_ratio": 1.65,
+        "spinodal_triggered": false,
+        "width_ratio": 0.3
+      },
+      {
+        "Lambda_136": 616.8297605967356,
+        "M_max_Msun": 2.0593838382691514,
+        "R_144_static_km": 12.643183428019766,
+        "R_207_static_km": null,
+        "amp": 0.02,
+        "causal_core": true,
+        "max_cs2_core_grid": 0.438138904186876,
+        "max_cs2_stellar_branch": 0.438138904186876,
+        "max_eom_rel": 1.32402617001747e-14,
+        "max_gibbs_duhem_rel": 1.0896160323520211e-11,
+        "min_dP_core_MeV_fm3": 0.06770097986782808,
+        "min_effective_vector_coupling_sq_at_2_4n0": 0.9713978028806908,
+        "mode": "poly_above_n0",
+        "monotonic_core": true,
+        "phi_c_ratio": 1.65,
+        "spinodal_triggered": false,
+        "width_ratio": 0.3
+      },
+      {
+        "Lambda_136": 570.4099724391302,
+        "M_max_Msun": 2.0153416037404286,
+        "R_144_static_km": 12.505391253515903,
+        "R_207_static_km": null,
+        "amp": 0.04,
+        "causal_core": true,
+        "max_cs2_core_grid": 0.43769493239902946,
+        "max_cs2_stellar_branch": 0.43769493239902946,
+        "max_eom_rel": 1.32402617001747e-14,
+        "max_gibbs_duhem_rel": 1.1153067965402701e-11,
+        "min_dP_core_MeV_fm3": 0.06770097986782808,
+        "min_effective_vector_coupling_sq_at_2_4n0": 0.9354590412449652,
+        "mode": "poly_above_n0",
+        "monotonic_core": true,
+        "phi_c_ratio": 1.65,
+        "spinodal_triggered": false,
+        "width_ratio": 0.3
+      },
+      {
+        "Lambda_136": 512.8984024285943,
+        "M_max_Msun": 1.9632981060460004,
+        "R_144_static_km": 12.32132334459891,
+        "R_207_static_km": null,
+        "amp": 0.06,
+        "causal_core": true,
+        "max_cs2_core_grid": 0.4345914522763228,
+        "max_cs2_stellar_branch": 0.4345914522763228,
+        "max_eom_rel": 1.32402617001747e-14,
+        "max_gibbs_duhem_rel": 1.1546778818612223e-11,
+        "min_dP_core_MeV_fm3": 0.06770097986782808,
+        "min_effective_vector_coupling_sq_at_2_4n0": 0.8913647864622274,
+        "mode": "poly_above_n0",
+        "monotonic_core": true,
+        "phi_c_ratio": 1.65,
+        "spinodal_triggered": false,
+        "width_ratio": 0.3
+      },
+      {
+        "amp": 0.08,
+        "causal_core": false,
+        "chiral_wall_at_n_fm3": 1.1278823529411766,
+        "chiral_wall_note": "Unphysical omega-sigma solution at n_B=1.1279",
+        "max_eom_rel": 1.32402617001747e-14,
+        "max_gibbs_duhem_rel": 1.1503121934508106e-11,
+        "min_effective_vector_coupling_sq_at_2_4n0": 0.8409308219389797,
+        "mode": "poly_above_n0",
+        "monotonic_core": false,
+        "phi_c_ratio": 1.65,
+        "spinodal_triggered": true,
+        "width_ratio": 0.3
+      },
+      {
+        "amp": 0.1,
+        "causal_core": false,
+        "chiral_wall_at_n_fm3": 0.9890588235294119,
+        "chiral_wall_note": "Unphysical omega-sigma solution at n_B=0.9891",
+        "max_eom_rel": 1.32402617001747e-14,
+        "max_gibbs_duhem_rel": 1.1119606846068379e-11,
+        "min_effective_vector_coupling_sq_at_2_4n0": 0.7876975207302018,
+        "mode": "poly_above_n0",
+        "monotonic_core": false,
+        "phi_c_ratio": 1.65,
+        "spinodal_triggered": true,
+        "width_ratio": 0.3
+      }
+    ],
+    "saturation_invariance_n_le_n0_max_rel_diff": 0.0
+  },
+  "part_c_phase_transition_reconciliation": {
+    "fail_closed_compatibility_verdict": {
+      "if_W_is_strongly_coupled_to_thermal_Nf2p1_QCD": "CONFLICT — lattice QCD at T ~ 317 MeV is a smooth crossover well above T_pc ~ 156.5 MeV; a FOPT in QCD thermodynamics at 316.7 MeV is incompatible with lattice EOS and threatens Frontier 8/35 GW + Frontier 29 baryogenesis.",
+      "nuclear_Bridge8_sector_affected": false,
+      "viability_condition": "Cosmological GW (Frontier 8/35) and O(3) glueball mesogenesis (Frontier 29) survive ONLY if the W condensate undergoing a T_* = 316.71 MeV transition belongs to a secluded / dark pure-Yang-Mills-like sector whose thermal pressure does not enter the equilibrated Nf = 2+1 QCD crossover at 156 MeV."
+    },
+    "frontier13_lattice_qcd_crossover": {
+      "T_CEP_MeV": 145.0,
+      "T_pc_MeV": 170.0,
+      "mu_B_CEP_MeV": 600.0,
+      "order": "Smooth crossover at mu_B = 0 (single minimum across 110-410 MeV)",
+      "transition_fields": "Light/strange chiral condensate sigma_QCD + Polyakov loop Phi in 2+1 flavor PNJL"
+    },
+    "frontier8_dilaton_FOPT": {
+      "T_c_MeV": 344.14093945582465,
+      "T_star_MeV": 316.70702473993407,
+      "alpha": 0.027397395010780118,
+      "beta_over_H": 2994.520485896236,
+      "order": "First-order (O(3) Euclidean bounce, Derrick virial rel_err = 9.606e-06)",
+      "transition_field": "Effective Migdal-Shifman dilaton / pure-glue condensate W with chiral tilt"
+    }
+  },
+  "part_d_pnjl_kappa2_robustness_scan": {
+    "CEP_muB_range_MeV": [
+      240.0,
+      760.0
+    ],
+    "STAR_BES_II_reach_MeV": 420.0,
+    "all_9_inside_lattice_band_0p008_to_0p018": true,
+    "kappa2_baseline": 0.01332325024750992,
+    "kappa2_fractional_spread": 0.04076561186542333,
+    "kappa2_max": 0.013557208832909326,
+    "kappa2_min": 0.013014078384533431,
+    "note": "Across +-15% single-parameter perturbations of all four Frontier 13 PNJL constants, kappa_2 stays inside the lattice band [0.008, 0.018] (relative spread quantifying genuine structural robustness vs calibration). The predicted CEP sits at mu_B ~ 520-640 MeV above STAR BES-II fixed-target coverage (mu_B <= 420 MeV), falling instead in the CBM/FAIR and NICA MPD discovery band.",
+    "perturbations": [
+      {
+        "T_CEP_MeV": 145.0,
+        "T_pc0_halfheight_MeV": 174.41349016372922,
+        "config": "baseline",
+        "inside_HotQCD_2019_1sigma": true,
+        "inside_STAR_BES_II_reach_lt_420MeV": false,
+        "inside_lattice_0p008_to_0p018": true,
+        "kappa2_halfheight": 0.01332325024750992,
+        "kappa2_inflection_approx": 0.0,
+        "mu_B_CEP_MeV": 600.0,
+        "params": {
+          "T0_MeV": 172.0,
+          "c_pert": 1.1,
+          "h_rat": 0.5,
+          "lambda_ch": 14.0
+        }
+      },
+      {
+        "T_CEP_MeV": 125.0,
+        "T_pc0_halfheight_MeV": 169.5477911115808,
+        "config": "T0_minus15pct",
+        "inside_HotQCD_2019_1sigma": true,
+        "inside_STAR_BES_II_reach_lt_420MeV": false,
+        "inside_lattice_0p008_to_0p018": true,
+        "kappa2_halfheight": 0.013203138174510722,
+        "kappa2_inflection_approx": 0.0,
+        "mu_B_CEP_MeV": 760.0,
+        "params": {
+          "T0_MeV": 146.2,
+          "c_pert": 1.1,
+          "h_rat": 0.5,
+          "lambda_ch": 14.0
+        }
+      },
+      {
+        "T_CEP_MeV": 170.0,
+        "T_pc0_halfheight_MeV": 180.5571827192128,
+        "config": "T0_plus15pct",
+        "inside_HotQCD_2019_1sigma": true,
+        "inside_STAR_BES_II_reach_lt_420MeV": true,
+        "inside_lattice_0p008_to_0p018": true,
+        "kappa2_halfheight": 0.013318228188651407,
+        "kappa2_inflection_approx": 0.0,
+        "mu_B_CEP_MeV": 400.0,
+        "params": {
+          "T0_MeV": 197.79999999999998,
+          "c_pert": 1.1,
+          "h_rat": 0.5,
+          "lambda_ch": 14.0
+        }
+      },
+      {
+        "T_CEP_MeV": 165.0,
+        "T_pc0_halfheight_MeV": 168.11464651553172,
+        "config": "lambda_minus15pct",
+        "inside_HotQCD_2019_1sigma": true,
+        "inside_STAR_BES_II_reach_lt_420MeV": true,
+        "inside_lattice_0p008_to_0p018": true,
+        "kappa2_halfheight": 0.013083769936613369,
+        "kappa2_inflection_approx": 0.043367346938775524,
+        "mu_B_CEP_MeV": 240.0,
+        "params": {
+          "T0_MeV": 172.0,
+          "c_pert": 1.1,
+          "h_rat": 0.5,
+          "lambda_ch": 11.9
+        }
+      },
+      {
+        "T_CEP_MeV": 135.0,
+        "T_pc0_halfheight_MeV": 180.30988061791922,
+        "config": "lambda_plus15pct",
+        "inside_HotQCD_2019_1sigma": true,
+        "inside_STAR_BES_II_reach_lt_420MeV": false,
+        "inside_lattice_0p008_to_0p018": true,
+        "kappa2_halfheight": 0.013515226467618028,
+        "kappa2_inflection_approx": 0.0,
+        "mu_B_CEP_MeV": 760.0,
+        "params": {
+          "T0_MeV": 172.0,
+          "c_pert": 1.1,
+          "h_rat": 0.5,
+          "lambda_ch": 16.099999999999998
+        }
+      },
+      {
+        "T_CEP_MeV": 155.0,
+        "T_pc0_halfheight_MeV": 169.46704330249,
+        "config": "cpert_minus15pct",
+        "inside_HotQCD_2019_1sigma": true,
+        "inside_STAR_BES_II_reach_lt_420MeV": true,
+        "inside_lattice_0p008_to_0p018": true,
+        "kappa2_halfheight": 0.013557208832909326,
+        "kappa2_inflection_approx": 0.0,
+        "mu_B_CEP_MeV": 400.0,
+        "params": {
+          "T0_MeV": 172.0,
+          "c_pert": 0.935,
+          "h_rat": 0.5,
+          "lambda_ch": 14.0
+        }
+      },
+      {
+        "T_CEP_MeV": null,
+        "T_pc0_halfheight_MeV": 180.07369357330938,
+        "config": "cpert_plus15pct",
+        "inside_HotQCD_2019_1sigma": true,
+        "inside_STAR_BES_II_reach_lt_420MeV": false,
+        "inside_lattice_0p008_to_0p018": true,
+        "kappa2_halfheight": 0.013014078384533431,
+        "kappa2_inflection_approx": 0.0,
+        "mu_B_CEP_MeV": null,
+        "params": {
+          "T0_MeV": 172.0,
+          "c_pert": 1.265,
+          "h_rat": 0.5,
+          "lambda_ch": 14.0
+        }
+      },
+      {
+        "T_CEP_MeV": 170.0,
+        "T_pc0_halfheight_MeV": 171.94619132399842,
+        "config": "h_minus15pct",
+        "inside_HotQCD_2019_1sigma": true,
+        "inside_STAR_BES_II_reach_lt_420MeV": true,
+        "inside_lattice_0p008_to_0p018": true,
+        "kappa2_halfheight": 0.013234898092355533,
+        "kappa2_inflection_approx": 0.04464285714285715,
+        "mu_B_CEP_MeV": 240.0,
+        "params": {
+          "T0_MeV": 172.0,
+          "c_pert": 1.1,
+          "h_rat": 0.425,
+          "lambda_ch": 14.0
+        }
+      },
+      {
+        "T_CEP_MeV": 135.0,
+        "T_pc0_halfheight_MeV": 176.8161438368041,
+        "config": "h_plus15pct",
+        "inside_HotQCD_2019_1sigma": true,
+        "inside_STAR_BES_II_reach_lt_420MeV": false,
+        "inside_lattice_0p008_to_0p018": true,
+        "kappa2_halfheight": 0.013404705562627817,
+        "kappa2_inflection_approx": 0.0,
+        "mu_B_CEP_MeV": 760.0,
+        "params": {
+          "T0_MeV": 172.0,
+          "c_pert": 1.1,
+          "h_rat": 0.575,
+          "lambda_ch": 14.0
+        }
+      }
+    ]
+  },
+  "part_e_j0614_nicer_sensitivity": {
+    "Bridge8_Soft_R_eq_144_km": 12.93388643077853,
+    "NICER_nominal_R_km": 10.29,
+    "NICER_upper_1sigma_km": 1.01,
+    "counterfactual_shifts": [
+      {
+        "chi2_8": 13.142688070435142,
+        "counterfactual_R_obs_km": 10.29,
+        "delta_R_J0614_km": 0.0,
+        "p_value_nu6": 0.040825185229128,
+        "p_value_nu8": 0.10703355747859139,
+        "passes_all_z_lt_2": false,
+        "z_J0614": 2.617709337404486
+      },
+      {
+        "chi2_8": 11.22610229980204,
+        "counterfactual_R_obs_km": 10.69,
+        "delta_R_J0614_km": 0.4,
+        "p_value_nu6": 0.08163483229112009,
+        "p_value_nu8": 0.1892141060244815,
+        "passes_all_z_lt_2": false,
+        "z_J0614": 2.22166973344409
+      },
+      {
+        "chi2_8": 10.187534301184979,
+        "counterfactual_R_obs_km": 10.94,
+        "delta_R_J0614_km": 0.65,
+        "p_value_nu6": 0.11697347155834804,
+        "p_value_nu8": 0.2521094682308418,
+        "passes_all_z_lt_2": true,
+        "z_J0614": 1.9741449809688425
+      },
+      {
+        "chi2_8": 8.939401273496546,
+        "counterfactual_R_obs_km": 11.29,
+        "delta_R_J0614_km": 1.0,
+        "p_value_nu6": 0.17701489350275823,
+        "p_value_nu8": 0.3474337855753125,
+        "passes_all_z_lt_2": true,
+        "z_J0614": 1.6276103275034963
+      },
+      {
+        "chi2_8": 7.572979912082438,
+        "counterfactual_R_obs_km": 11.79,
+        "delta_R_J0614_km": 1.5,
+        "p_value_nu6": 0.2710857669501305,
+        "p_value_nu8": 0.47625275526692046,
+        "passes_all_z_lt_2": true,
+        "z_J0614": 1.1325608225530013
+      }
+    ],
+    "critical_shift_for_z_eq_2_km": 0.6238864307785317
+  },
+  "part_f_pion_tensor_and_cascade": {
+    "cascade_summary": {
+      "L_60_to_48_NS_and_nuclei_cascade": {
+        "Ca48_skin_fm": [
+          0.19032426325339236,
+          0.17839819483438113
+        ],
+        "Lambda_136": [
+          686.5887174415834,
+          655.2597577919632
+        ],
+        "M_max_Msun": [
+          2.096707963905866,
+          2.096170103717109
+        ],
+        "Pb208_skin_fm": [
+          0.196439334649547,
+          0.17251157118828786
+        ],
+        "R_eq_144_km": [
+          13.14339066949571,
+          12.93388643077853
+        ],
+        "chi2_8": [
+          25.1674356244335,
+          13.142688070435142
+        ]
+      },
+      "Tstar_210p65_to_316p71_cosmology_cascade_v2_live": {
+        "Frontier29_Br_eps_CP_5pct": 4.5899048971203054e-07,
+        "Frontier35_PTA_10nHz_h2": 7.975100507060149e-29,
+        "Frontier35_shock_suppressed_Omega_peak_h2": 4.037441348626217e-17,
+        "Frontier37_B_eff_helical_G": 2.797832478035948e-13,
+        "Frontier8_Omega_peak_h2": 1.0180894651486088e-15,
+        "Frontier8_T_star_MeV": 316.70702473993407,
+        "Frontier8_alpha": 0.027397395010780118,
+        "Frontier8_beta_over_H": 2994.520485896236,
+        "Frontier8_f_peak_uHz": 159.16742392945505,
+        "all_v2_cascades_recomputed_and_synced": true
+      }
+    },
+    "k_F0_MeV": 263.04101146013767,
+    "pion_tensor_parameter_audit": {
+      "RHF_one_pion_exchange_params": [
+        "g_piNN / f_pi (fixed externally from Goldberger-Treiman)",
+        "Migdal-Landau short-range g' (non-zero contact counterterm)",
+        "remaining short-range rho_vector g_rho (needed for J ~ 31.5 MeV since 1pi alone yields only ~4-7 MeV)"
+      ],
+      "current_Bridge8_isovector_params": [
+        "g_rho (fixed to J)",
+        "Lambda_v (fixed to L)"
+      ],
+      "estimated_1pi_Fock_shift_to_J_MeV": [
+        3.9,
+        6.8
+      ],
+      "free_isovector_params_in_RMF": 2,
+      "net_parameter_verdict": "1-pion Fock exchange softens L naturally and supplies ~4-7 MeV of symmetry energy at n0, but does NOT eliminate all free isovector parameters because short-range Migdal correlation g' and vector rho remain required to reach J ~ 31.5 MeV (net reduction is at most 1 parameter if g' is fixed externally from Gamow-Teller data).",
+      "pion_energy_scale_MeV": 1091488.386987263
+    }
+  },
+  "schema_version": "nvg_frontier41_bridge8soft_heldout_and_vector_weakening_j0614_audit.v1",
+  "source_sha256": "34e7139d62b6125770155f3daca3496dc6060d3b3724243cf44036f10fdb4470",
+  "status": "PASS_FRONTIER41_HELDOUT_OMEGA_SIGMA_KAPPA2_ZERO_EVIDENCE"
+}

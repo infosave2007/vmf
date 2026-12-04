@@ -1,0 +1,296 @@
+{
+  "evidence_weight": 0.0,
+  "frontier_id": "FRONTIER42_COUPLED_W_GAUGE_GR_MONOPOLE_NOGO",
+  "gates": {
+    "G1_sourceless_neutral_W_gr_no_regular_core": true,
+    "G2_electric_A0_makes_W0_more_tachyonic_nogo": true,
+    "G3_abelian_divB0_blocks_radial_flux": true,
+    "G4_su2_bfm_monopole_bvp_converged_and_monotone_to_horizon": true,
+    "G5_fail_closed_branch_verdict_explicit": true,
+    "all_gates_passed": true
+  },
+  "nvg_constants": {
+    "W0_MeV": 859.0,
+    "alpha_G_NVG": 2.4941065182939865e-19,
+    "beta_NVG": 2.5300315402033586,
+    "kappa_GL": 1.1247291985636718,
+    "lam_W": 1.05,
+    "m_W_MeV": 1244.8092624976728,
+    "m_omega_MeV": 782.6,
+    "q_phi": 0.911059371362049
+  },
+  "observed_likelihood": null,
+  "part_a_zero_monopole_and_electric_nogo": {
+    "test_a1_neutral_sourceless_W_gr": {
+      "all_fail_to_form_static_regular_core": true,
+      "nvg_scale_scan_alphaG_2p5e_19": {
+        "alpha_G": 2.4941065182939865e-19,
+        "fails_asymptotic_flat_vacuum_W0": true,
+        "hit_horizon": false,
+        "max_w_reached": 0.001,
+        "min_metric_f": 1.0,
+        "min_w_reached": -0.0002172318200062568,
+        "mu_at_end": 182.16227108646115,
+        "w0": 0.001,
+        "w_at_end": 5.94103687087581e-05,
+        "x_end": 12.0
+      },
+      "scans_alphaG_0p05": [
+        {
+          "alpha_G": 0.05,
+          "fails_asymptotic_flat_vacuum_W0": true,
+          "hit_horizon": false,
+          "max_w_reached": 0.0001,
+          "min_metric_f": 0.9240990537932685,
+          "min_w_reached": -2.179760696311233e-05,
+          "mu_at_end": 182.16227089615543,
+          "w0": 0.0001,
+          "w_at_end": 6.779722379067481e-06,
+          "x_end": 12.0
+        },
+        {
+          "alpha_G": 0.05,
+          "fails_asymptotic_flat_vacuum_W0": true,
+          "hit_horizon": false,
+          "max_w_reached": 0.01,
+          "min_metric_f": 0.9240990474870999,
+          "min_w_reached": -0.002179337868949741,
+          "mu_at_end": 182.16228603096013,
+          "w0": 0.01,
+          "w_at_end": 0.0006779703691979252,
+          "x_end": 12.0
+        },
+        {
+          "alpha_G": 0.05,
+          "fails_asymptotic_flat_vacuum_W0": true,
+          "hit_horizon": false,
+          "max_w_reached": 0.1,
+          "min_metric_f": 0.9240984165091202,
+          "min_w_reached": -0.021837949846107246,
+          "mu_at_end": 182.16380037811163,
+          "w0": 0.1,
+          "w_at_end": 0.006777586280137935,
+          "x_end": 12.0
+        },
+        {
+          "alpha_G": 0.05,
+          "fails_asymptotic_flat_vacuum_W0": true,
+          "hit_horizon": false,
+          "max_w_reached": 0.3,
+          "min_metric_f": 0.9240928545368392,
+          "min_w_reached": -0.06661464136330482,
+          "mu_at_end": 182.17714911158586,
+          "w0": 0.3,
+          "w_at_end": 0.0202161121548209,
+          "x_end": 12.0
+        },
+        {
+          "alpha_G": 0.05,
+          "fails_asymptotic_flat_vacuum_W0": true,
+          "hit_horizon": false,
+          "max_w_reached": 0.5,
+          "min_metric_f": 0.9240799898417469,
+          "min_w_reached": -0.11531492473605028,
+          "mu_at_end": 182.2080243798073,
+          "w0": 0.5,
+          "w_at_end": 0.032491187489876124,
+          "x_end": 12.0
+        },
+        {
+          "alpha_G": 0.05,
+          "fails_asymptotic_flat_vacuum_W0": true,
+          "hit_horizon": false,
+          "max_w_reached": 0.99,
+          "min_metric_f": 0.9255108092110877,
+          "min_w_reached": -0.38569927568648166,
+          "mu_at_end": 178.77405789338945,
+          "w0": 0.99,
+          "w_at_end": -0.19240184729349047,
+          "x_end": 12.0
+        }
+      ],
+      "strong_gravity_horizon_check_alphaG_0p25": {
+        "alpha_G": 0.25,
+        "fails_asymptotic_flat_vacuum_W0": true,
+        "hit_horizon": true,
+        "max_w_reached": 0.01,
+        "min_metric_f": 0.019999999999999907,
+        "min_w_reached": -0.0023721216147061038,
+        "mu_at_end": 67.6109003687604,
+        "w0": 0.01,
+        "w_at_end": 0.0026364440213388356,
+        "x_end": 8.62383933275005
+      }
+    },
+    "test_a2_electric_baryonic_A0_W_gr": {
+      "A0_makes_W0_more_tachyonic_and_pushes_W_above_W0": true,
+      "analytic_W_EOM_sign": "lambda_W W (W^2 - W0^2) - q_phi^2 e^{-2 delta} f^{-1} A_0^2 W (strictly NEGATIVE A_0^2 coupling)",
+      "coupled_BVP_runs": [
+        {
+          "a0_center": 0.024210202197819854,
+          "alpha_G": 0.05,
+          "bvp_max_rms_residual": 8.178323116634566e-07,
+          "h_center": 1.0001410990763555,
+          "m_eff2_at_W0_over_m_omega2": -1.2656019065222557,
+          "max_h": 1.0001410990763555,
+          "min_h": 1.0,
+          "nB_dimless": 0.05,
+          "pushes_W_above_W0_not_to_zero": true
+        },
+        {
+          "a0_center": 0.07256909713309105,
+          "alpha_G": 0.05,
+          "bvp_max_rms_residual": 9.62642864768863e-07,
+          "h_center": 1.0012679892728407,
+          "m_eff2_at_W0_over_m_omega2": -1.2702822485615566,
+          "max_h": 1.0012679892728407,
+          "min_h": 1.0,
+          "nB_dimless": 0.15,
+          "pushes_W_above_W0_not_to_zero": true
+        },
+        {
+          "a0_center": 0.144726156394087,
+          "alpha_G": 0.05,
+          "bvp_max_rms_residual": 9.217597602688877e-07,
+          "h_center": 1.0050464855375756,
+          "m_eff2_at_W0_over_m_omega2": -1.2859646859394975,
+          "max_h": 1.0050464855375756,
+          "min_h": 1.0,
+          "nB_dimless": 0.3,
+          "pushes_W_above_W0_not_to_zero": true
+        }
+      ]
+    },
+    "test_a3_abelian_maxwell_divB_constraint": {
+      "gauss_magnetic_law": "div B = (1/r^2) d(r^2 B_r)/dr = 4 pi rho_mag = 0 => r^2 B_r = const => B_r(r) === 0 (regularity at r=0)",
+      "spherical_B_r_possible_without_monopole": false,
+      "stellar_baryonic_collapse_magnetic_charge": 0.0
+    }
+  },
+  "part_b_dirac_vs_nonabelian_bfm_monopole": {
+    "scale_comparison_to_actual_NVG": {
+      "alpha_G_NVG_at_W0_859MeV": 2.4941065182939865e-19,
+      "alpha_G_needed_for_unit_monopole_horizon": 1.1749858054389601,
+      "hayward_eff_scale_M_crit_Msun": 1.031,
+      "macroscopic_magnetic_charge_Q_m_needed_for_1Msun_BH": 2.9513175907628283e+38,
+      "magnetic_charge_Q_m_needed_for_micro_horizon": 4.00945185245744e+18,
+      "ratio_alpha_crit_over_alpha_NVG": 4.711049014228436e+18,
+      "single_monopole_metric_deviation_1_minus_Nmin": 6.111203370288346e-38
+    },
+    "test_b1_abelian_dirac_monopole_pathology": {
+      "exterior_behavior": "In the broken W=W0 Higgs phase (m_omega=782.6 MeV), U(1) flux is Meissner-confining over lambda_L = 0.252 fm into Abrikosov-Nielsen-Olesen flux tubes rather than spreading into a spherical Hayward/RN exterior.",
+      "hayward_core_condition_satisfied": false,
+      "higgs_coherence_length_fm": 0.15851985227364815,
+      "higgs_meissner_london_depth_fm": 0.25214283209813443,
+      "kappa_GL": 1.1247291985636718,
+      "radial_field": "B_r = P_m / r^2",
+      "rho_mag_scaling_r_to_0": "1 / r^4 (UV energy-density divergence; integral m(r) ~ -1/r diverges negatively as r -> 0)"
+    },
+    "test_b2_su2_bfm_monopole_beta_2p5300": {
+      "beta_NVG": 2.5300315402033586,
+      "continuation_rows": [
+        {
+          "A0_lapse_ratio": 1.0,
+          "M_adm_over_monopole_scale": 1.3114207425369349,
+          "alpha_G": 0.0,
+          "b2_coeff": 0.4087402907376483,
+          "bvp_max_rms_residual": 9.84286169471024e-07,
+          "exterior_RN_metric_max_abs_err": 0.0,
+          "h1_slope": 0.9318805317717107,
+          "min_N": 1.0,
+          "smooth_core_rho0_dimless": 2.621267682401893,
+          "x_at_min_N": 0.001
+        },
+        {
+          "A0_lapse_ratio": 0.9203870422810397,
+          "M_adm_over_monopole_scale": 1.2829080494754836,
+          "alpha_G": 0.3,
+          "b2_coeff": 0.3574797108342044,
+          "bvp_max_rms_residual": 9.700993962873004e-07,
+          "exterior_RN_metric_max_abs_err": 8.712475185745916e-12,
+          "h1_slope": 0.8595483763293187,
+          "min_N": 0.9115822923174257,
+          "smooth_core_rho0_dimless": 2.19123952134961,
+          "x_at_min_N": 1.6179054054054054
+        },
+        {
+          "A0_lapse_ratio": 0.7232010773874004,
+          "M_adm_over_monopole_scale": 1.2110785015525978,
+          "alpha_G": 0.6,
+          "b2_coeff": 0.24612965623168567,
+          "bvp_max_rms_residual": 9.871436740596672e-07,
+          "exterior_RN_metric_max_abs_err": 2.9921620736672594e-11,
+          "h1_slope": 0.6898188231615835,
+          "min_N": 0.6761004130730615,
+          "smooth_core_rho0_dimless": 1.3935078017678344,
+          "x_at_min_N": 1.7283783783783784
+        },
+        {
+          "A0_lapse_ratio": 0.5170431135847247,
+          "M_adm_over_monopole_scale": 1.1382390276433831,
+          "alpha_G": 0.85,
+          "b2_coeff": 0.15432460171483803,
+          "bvp_max_rms_residual": 9.384676282984981e-07,
+          "exterior_RN_metric_max_abs_err": 5.69000402350639e-11,
+          "h1_slope": 0.5296154799074458,
+          "min_N": 0.40793953892869306,
+          "smooth_core_rho0_dimless": 0.8798892735284713,
+          "x_at_min_N": 1.8756756756756756
+        },
+        {
+          "A0_lapse_ratio": 0.37356047534587694,
+          "M_adm_over_monopole_scale": 1.0913745313511634,
+          "alpha_G": 1.0,
+          "b2_coeff": 0.1066168052465343,
+          "bvp_max_rms_residual": 5.553621108495259e-07,
+          "exterior_RN_metric_max_abs_err": 7.818279357252322e-11,
+          "h1_slope": 0.43355660746914004,
+          "min_N": 0.22525676979520615,
+          "smooth_core_rho0_dimless": 0.6664137993115093,
+          "x_at_min_N": 1.9677364864864866
+        },
+        {
+          "A0_lapse_ratio": 0.24494033055827555,
+          "M_adm_over_monopole_scale": 1.0520565033728657,
+          "alpha_G": 1.1,
+          "b2_coeff": 0.07667270124121386,
+          "bvp_max_rms_residual": 9.174712220353457e-07,
+          "exterior_RN_metric_max_abs_err": 9.450884519424108e-11,
+          "h1_slope": 0.36568627647604957,
+          "min_N": 0.09645633304410484,
+          "smooth_core_rho0_dimless": 0.5521158404235431,
+          "x_at_min_N": 2.019904279279279
+        },
+        {
+          "A0_lapse_ratio": 0.13540546395906594,
+          "M_adm_over_monopole_scale": 1.0203296498935863,
+          "alpha_G": 1.15,
+          "b2_coeff": 0.06077697719908778,
+          "bvp_max_rms_residual": 1.8678336520066725e-07,
+          "exterior_RN_metric_max_abs_err": 1.0328549127081033e-10,
+          "h1_slope": 0.32623488613038854,
+          "min_N": 0.032139938441514415,
+          "smooth_core_rho0_dimless": 0.49806078966293177,
+          "x_at_min_N": 2.0239958708708703
+        }
+      ],
+      "estimated_horizon_alpha_G_crit": 1.1749858054389601,
+      "exterior_metric_type": "Reissner-Nordstrom (1 - 2 M/r + P_m^2 / r^2), NOT de-Sitter Hayward",
+      "flat_space_monopole_mass_units": 1.3114207425369349,
+      "kappa_GL": 1.1247291985636718,
+      "max_bvp_rms_residual": 9.871436740596672e-07
+    }
+  },
+  "part_c_decisive_verdict": {
+    "Bridge8_nuclear_and_neutron_star_sector_unaffected": true,
+    "abelian_dirac_monopole_smooth_regular_bh_exists": false,
+    "abelian_zero_monopole_regular_bh_exists": false,
+    "astrophysical_collapse_in_current_abelian_nvg_creates_regular_bh_or_baby_universe": false,
+    "electric_baryonic_A0_stabilizes_W0": false,
+    "nonabelian_su2_monopole_smooth_core_exists": true,
+    "su2_monopole_horizon_requires_planck_or_macroscopic_Q_m": true
+  },
+  "schema_version": "nvg_frontier42_coupled_w_gauge_gr_monopole_nogo_audit.v1",
+  "source_sha256": "b0eee560f0ca4271c48da77d566cca5a372c8699eab6aaea3a64c5ecdc9df3b6",
+  "status": "PASS_COUPLED_W_GAUGE_GR_NO_MONOPOLE_NOGO_VERIFIED"
+}

@@ -215,22 +215,23 @@ def make_fig3(f8: dict[str, Any]) -> None:
     ax.plot(ts, np.clip(s3t, 1.0, 2.0e4), "o-", color="#0072B2", lw=2.0, ms=4.5, label=r"$S_3(T)/T$ (exact $O(3)$ shooting)")
     ax.plot(ts, targ, "--", color="#D55E00", lw=1.8, label=r"Nucleation target $4\ln(T/H) \approx 171$")
     ax.axvline(nuc["T_spin_MeV"], color="#CC79A7", ls=":", lw=1.4, label=rf"Spinodal $T_{{\rm spin}}={nuc['T_spin_MeV']:.1f}\ \mathrm{{MeV}}$")
-    ax.axvline(nuc["T_star_MeV"], color="#009E73", ls="-.", lw=1.5, label=rf"Recondensation $T_*={nuc['T_star_MeV']:.1f}\ \mathrm{{MeV}}$")
+    ax.axvline(nuc["T_star_MeV"], color="#009E73", ls="-.", lw=1.5, label=rf"Nucleation $T_*={nuc['T_star_MeV']:.1f}\ \mathrm{{MeV}}$")
+    ax.axvline(nuc["T_c_MeV"], color="#555555", ls="--", lw=1.2, label=rf"Critical $T_c={nuc['T_c_MeV']:.1f}\ \mathrm{{MeV}}$")
     ax.set_yscale("log")
-    ax.set_xlim(160, 240)
-    ax.set_ylim(2.0, 2.5e4)
+    ax.set_xlim(155, 355)
+    ax.set_ylim(10.0, 1.5e3)
     ax.set_xlabel(r"Temperature $T\ [\mathrm{MeV}]$")
     ax.set_ylabel(r"Euclidean bounce action $S_3 / T$")
-    ax.set_title(r"(a) Exact $O(3)$ Recondensation Bounce Action")
+    ax.set_title(r"(a) Derrick-Verified $O(3)$ Recondensation Action")
     ax.grid(True, which="both")
-    ax.legend(loc="upper left", fontsize=7.0, framealpha=0.93)
+    ax.legend(loc="upper left", fontsize=6.7, framealpha=0.93)
     ax.text(
-        0.47, 0.14,
+        0.04, 0.06,
         rf"$T_* = {nuc['T_star_MeV']:.2f}\ \mathrm{{MeV}}$" + "\n"
-        rf"$\alpha = {nuc['alpha']:.3f}$" + "\n"
-        rf"$\beta / H = {nuc['beta_over_H']:.1f}$",
+        rf"$\alpha = {nuc['alpha']:.4f},\ \beta/H = {nuc['beta_over_H']:.1f}$" + "\n"
+        rf"Virial err $= {abs(nuc['derrick_virial_rel_err']):.1e}$",
         transform=ax.transAxes,
-        fontsize=7.5,
+        fontsize=7.3,
         bbox=dict(boxstyle="round,pad=0.30", facecolor="#F4F8FB", edgecolor="#0072B2", lw=0.8),
     )
 
@@ -242,21 +243,20 @@ def make_fig3(f8: dict[str, Any]) -> None:
         (r"Early onset ($T_\chi=150$)", vars_dict["early_onset_Tchi150"]["f_peak_uHz"], vars_dict["early_onset_Tchi150"]["Omega_peak_h2"], "#009E73", "^"),
     ]
     for lbl, fp, om, col, mk in pts:
-        ax.scatter([fp], [om], color=col, marker=mk, s=90, zorder=5, label=f"{lbl}: ({fp/1e3:.2f} mHz, {om:.1e})")
-    ax.plot([p[1] for p in pts], [p[2] for p in pts], ":", color="#666666", lw=1.2)
-    ax.axvspan(300.0, 2e4, color="#56B4E9", alpha=0.14, label=r"LISA peak sensitivity ($0.3\text{–}20$ mHz)")
-    ax.set_xscale("log")
+        ax.scatter([fp], [om], color=col, marker=mk, s=90, zorder=5, label=f"{lbl}: ({fp:.2f} $\\mu$Hz, {om:.2e})")
+    ax.axhline(1.0e-16, color="#E69F00", ls="--", lw=1.4, label=r"$\mu$Ares sensitivity floor ($10^{-16}$)")
     ax.set_yscale("log")
-    ax.set_xlim(150.0, 3.0e4)
-    ax.set_ylim(1.0e-13, 3.0e-11)
+    ax.set_xlim(155.0, 165.0)
+    ax.set_ylim(5.0e-17, 5.0e-15)
     ax.set_xlabel(r"Peak GW frequency $f_{\rm peak}\ [\mu\mathrm{Hz}]$")
     ax.set_ylabel(r"Peak spectral density $\Omega_{\rm GW,peak} h^2$")
-    ax.set_title(r"(b) Chiral-Tilt Sensitivity Across LISA / $\mu$Ares Band")
+    ax.set_title(r"(b) Robustness Across Tilt & Onset Variants ($\mu$Ares Band)")
     ax.grid(True, which="both")
-    ax.legend(loc="lower left", fontsize=7.0, framealpha=0.93)
+    ax.legend(loc="lower left", fontsize=6.8, framealpha=0.93)
 
     ax_in = ax.inset_axes([0.52, 0.56, 0.43, 0.36])
     ax_in.plot(ts, alphas, "-", color="#CC79A7", lw=1.8)
+    ax_in.set_yscale("log")
     ax_in.set_title(r"Transition $\alpha(T)$", fontsize=7.5)
     ax_in.tick_params(labelsize=6.8)
     ax_in.grid(True, alpha=0.3)
@@ -276,20 +276,20 @@ def make_fig4(f8: dict[str, Any]) -> None:
 
     # Stem-like comb teeth on log-log plot
     for fk, ok in zip(freqs_hz, omegas):
-        ax.plot([fk, fk], [1.0e-24, ok], color="#56B4E9", lw=1.5, alpha=0.85)
+        ax.plot([fk, fk], [1.0e-27, ok], color="#56B4E9", lw=1.5, alpha=0.85)
     ax.plot(freqs_hz, omegas, "o-", color="#0072B2", lw=1.9, ms=5.5,
             label=r"Tolman $M \to 2M$ comb teeth ($k=62\dots 77$)")
 
     # Key confrontational benchmarks
     ax.scatter([nuc["f_peak_Hz"]], [det["muAres_peak_Omega_h2"]], color="#D55E00", marker="*", s=160, zorder=6,
-               label=rf"Comb peak: $447.7\ \mu\mathrm{{Hz}}$, $\Omega h^2 = {det['muAres_peak_Omega_h2']:.2e}$")
+               label=rf"Comb peak: ${nuc['f_peak_uHz']:.1f}\ \mu\mathrm{{Hz}}$, $\Omega h^2 = {det['muAres_peak_Omega_h2']:.2e}$")
     ax.scatter([1.0e-3], [det["LISA_1mHz_Omega_h2"]], color="#009E73", marker="D", s=65, zorder=6,
                label=rf"LISA ($1\ \mathrm{{mHz}}$): $\Omega h^2 = {det['LISA_1mHz_Omega_h2']:.2e}$")
     ax.scatter([32.0e-9], [det["NANOGrav_32nHz_Omega_h2"]], color="#CC79A7", marker="v", s=75, zorder=6,
                label=rf"PTA / NANOGrav ($32\ \mathrm{{nHz}}$): ${det['NANOGrav_32nHz_Omega_h2']:.2e}$ (strict null)")
 
     # Sensitivity bands
-    ax.axhspan(1.0e-24, det["muAres_sensitivity_threshold_h2"], color="#E69F00", alpha=0.14)
+    ax.axhspan(1.0e-27, det["muAres_sensitivity_threshold_h2"], color="#E69F00", alpha=0.14)
     ax.axhline(det["muAres_sensitivity_threshold_h2"], color="#E69F00", ls="--", lw=1.5,
                label=r"$\mu$Ares sensitivity floor ($\sim 10^{-16}$)")
     ax.axvspan(1.0e-9, 1.0e-7, color="#CC79A7", alpha=0.10, label=r"PTA / NANOGrav band")
@@ -298,7 +298,7 @@ def make_fig4(f8: dict[str, Any]) -> None:
     ax.set_xscale("log")
     ax.set_yscale("log")
     ax.set_xlim(5.0e-9, 5.0e-2)
-    ax.set_ylim(1.0e-23, 3.0e-10)
+    ax.set_ylim(1.0e-26, 3.0e-14)
     ax.set_xlabel(r"Gravitational-wave frequency $f\ [\mathrm{Hz}]$")
     ax.set_ylabel(r"Stochastic GW energy density $\Omega_{\rm GW}(f) h^2$")
     ax.set_title(r"Discrete Tolman $M \to 2M$ Cosmological GW Comb: PTA Null, $\mu$Ares, and LISA")

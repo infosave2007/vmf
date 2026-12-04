@@ -317,6 +317,9 @@ def _reaction_excitation_curve(
         "z_eff": float(z_eff),
         "chain_Bf_Sn": chain_barriers,
         "optimal_channel": opt_ch,
+        "optimal_product_mass_number": int(a_cn - (3 if opt_ch == "3n" else 4)),
+        "channel_3n_product_mass_number": int(a_cn - 3),
+        "channel_4n_product_mass_number": int(a_cn - 4),
         "optimal_E_star_MeV": float(opt_row["E_star_MeV"]),
         "optimal_E_lab_MeV": float(opt_row["E_lab_MeV"]),
         "peak_sigma_3n_fb": float(best_3n["sigma_3n_fb"]),
@@ -386,6 +389,7 @@ def build_result() -> dict[str, Any]:
         "honest_caveats": [
             "Zero empirical evidence weight (evidence_weight = 0.0); zero nuclear Bridge-8 refitting (k_fin_nuc = 0).",
             "Global entrance-channel quasi-fission normalization P_CN_ref is anchored solely to measured 48Ca+249Cf -> 294Og + 3n (0.50 pb); projecting from z_eff(Ca+Cf) to Ti/Cr/Fe projectiles introduces an O(2-4x) systematic factor-uncertainty typical of DNS fusion-evaporation models.",
+            "Clarification for 48Ca+248Cm benchmark (K5 fix): the 3.84 pb (3842 fb) peak belongs strictly to the 4n evaporation channel (292Lv, comparable to measured ~3.3 pb), whereas the 3n channel (293Lv) yields 0.192 pb (191.5 fb).",
             "Fission barriers B_f(Z, N) come directly from Frontier-10 NVG deformed PES with standard Ignatyuk shell-damping E_d = 18.5 MeV.",
         ],
     }

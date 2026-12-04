@@ -275,6 +275,8 @@ def build_result() -> dict[str, Any]:
     t_schw_yr = t_schw_s / YR_S
 
     evap_hayward = _integrate_evaporation(m0_msun, ell_km, t_schw_s, tau_end=20.0)
+    asymptotic_s_page_exact = float(s_bh_remnant_exact / _hayward_thermo(m0_msun, 0.0)["S_BH"])
+    evap_hayward["asymptotic_S_Page_over_S_BH0_exact"] = asymptotic_s_page_exact
     evap_schw_ctrl = _integrate_evaporation(m0_msun, 0.0, t_schw_s, tau_end=1.5)
 
     # PBH horizonless window: scan M < M_crit to prove zero horizon and zero Hawking radiation
@@ -332,6 +334,7 @@ def build_result() -> dict[str, Any]:
             "M_crit_Msun": float(m_crit_msun),
             "r_plus_extremal_km": float(r_ext_exact_km),
             "S_BH_remnant_exact": float(s_bh_remnant_exact),
+            "asymptotic_S_Page_over_S_BH0_exact_M5": float(asymptotic_s_page_exact),
             "M_Davies_analytic_Msun": float(m_davies_analytic),
             "M_Davies_numeric_Msun": float(m_davies_num),
             "T_H_Davies_max_K": float(th_davies["T_H_K"]),
@@ -351,6 +354,7 @@ def build_result() -> dict[str, Any]:
             "Macroscopic QCD limiting-curvature objects (ell = ell_NVG) have M_crit = 1.9369 M_sun and zero horizons for M < M_crit, evading Hawking evaporation bounds on PBHs; a hypothetical microscopic Planck-core PBH branch (ell ~ l_P) would obey standard Planck-scale evaporation instead.",
             "Evaporation timescales for solar-mass BHs (~10^69 yr) vastly exceed Hubble time (t_0 = 1.38e10 yr); Page-curve remnant plateau effects are structural/thermodynamic predictions unless primordial Hayward cores or analogue metrics are probed.",
             "Stefan-Boltzmann luminosity uses single-species geometric-optics capture area pi * b_c^2; adding multi-species Standard Model greybody factors rescales t_Schw globally without altering dimensionless tau/t_Schw0 freezing or remnant entropy S_BH(M_crit).",
+            "K6 asymptote clarification: final_S_Page_over_S_BH0 = 6.877% is evaluated at finite normalized time tau_end = 20.0 t_Schw0 and approaches the exact extremal Page plateau asymptote S_BH(M_crit)/S_BH(5 M_sun) = 6.669% algebraically as tau^(-1/2).",
         ],
     }
 

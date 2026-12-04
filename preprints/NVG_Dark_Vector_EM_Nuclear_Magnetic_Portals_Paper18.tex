@@ -1,0 +1,177 @@
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\begin{document}
+
+\title{Electromagnetic, Nuclear Vector-Meson Dominance, and Magnetic Portals of a MeV-Scale Dark Vector Mediator}
+
+\author{Oleg Kirichenko}
+\email{urevich55@gmail.com}
+\affiliation{Independent Researcher}
+
+\date{December 1, 2026}
+
+\begin{abstract}
+Stabilizing massive neutron stars ($\ge 2.00\,M_\odot$) against dark neutron decay $n\to\chi+\theta$ ($m_\chi = 938.5\,\mathrm{MeV}$) while satisfying Milky Way satellite bounds requires a secluded dark-sector vector mediator $W_D$ ($g_{N W_D} = 0$, $G_D \equiv (g_D/m_{W_D})^2 \simeq 3000\,\mathrm{GeV}^{-2}$) residing in two self-interaction mass windows: a perturbative regime at $m_{W_D} \in [100, 200]\,\mathrm{MeV}$ for a $17.04\%$ mesogenesis dark-baryon fraction, and a strong dark-QCD regime at $m_{W_D} \in [300, 450]\,\mathrm{MeV}$ for $100\%$ dark matter. Here I determine how this dark vector couples to electromagnetic, nuclear ($W_0$), and magnetic fields across both viable bands.
+(i)~\textbf{Electromagnetic portal and thermal BBN floor:} Because $m_{W_D} \le 450\,\mathrm{MeV} \ll 2 m_\chi = 1877.0\,\mathrm{MeV}$, invisible decays $W_D \to \chi\bar\chi$ are kinematically forbidden, forcing $W_D$ to decay visibly into $e^+e^-$, $\mu^+\mu^-$, and $\pi^+\pi^-$ via kinetic mixing $\varepsilon$. Requiring $\tau_{W_D} < 0.1\,\mathrm{s}$ prior to Big Bang Nucleosynthesis (\texttt{BBN}) sets an experimental lower floor $\varepsilon_{\min}^{\rm BBN} = (5.35\text{--}16.4)\times 10^{-11}$, which together with the \texttt{DarkSide-50} $^{40}\mathrm{Ar}$ ceiling $\varepsilon \le (1.22\text{--}3.65)\times 10^{-8}$ frames a closed, two-sided discovery corridor ($\sim 2\times 10^{-10} \le \varepsilon \le 2.8\times 10^{-8}$) accompanied by displaced visible decay lengths $c\tau_{W_D} = 0.86\text{--}8.11\,\mathrm{km}$ at $\varepsilon = 10^{-8}$ testable at \texttt{SHiP} and \texttt{DarkQuest}.
+(ii)~\textbf{Nuclear vector-meson dominance (\texttt{VMD}) bridge:} Direct kinetic mixing $-\frac{\varepsilon_B}{2} W_{0\mu\nu} W_D^{\mu\nu}$ with the $859\,\mathrm{MeV}$ QCD vector condensate $W_0$ suffers a severe $(q_{\rm halo}/m_{W_0})^4 = 4.14\times 10^{-13}$ suppression at halo recoil momenta $q_{\rm halo} = 0.689\,\mathrm{MeV}$. However, the hadronic photon-\texttt{VMD} vertex $\gamma \leftrightarrow W_0 \leftrightarrow W_D$ with $\kappa_{\rm VMD} = e/g_{NW} = 0.0618$ automatically converts nuclear mixing into an unsuppressed photon kinetic mixing $\varepsilon_{\rm eff}^{\rm VMD} = 0.0618\,\varepsilon_B$. Consequently, a natural one-loop mixing $\varepsilon_B \sim 10^{-7}$ generates $\varepsilon_{\rm eff} = 6.18\times 10^{-9}$, placing direct detection squarely inside the reach of \texttt{DarkSide-20k} while perturbing finite-nucleus proton--proton interactions by $< 3.1\times 10^{-17}\,\mathrm{MeV}$.
+(iii)~\textbf{Magnetic and precision nulls:} Induced magnetic fields $B_D = \varepsilon B$ yield negligible magnetar Zeeman splittings ($< 6.1\times 10^{-10}\,\mathrm{MeV}$ at $10^{15}\,\mathrm{G}$), optical \texttt{ALPS-II} light-shining-through-a-wall magnets are strictly blind ($L_{\rm osc} \sim 10^{-23}\,\mathrm{m}$), and precision shifts to $(g-2)_\mu$ ($\le 2.6\times 10^{-20}$), muonic hydrogen Lamb shifts ($\le 1.2\times 10^{-14}\,\mathrm{meV}$), proton NMR ($\le 4.6\times 10^{-18}$), and ultracold neutron traps ($1.4\times 10^{-13}$) vanish safely below observational sensitivity.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+In a companion analysis of dark neutron decay $n \to \chi + \theta$ ($m_\chi = 938.5\,\mathrm{MeV}$, $\mathrm{Br} = 1.048\%$)~\cite{FornalGrinstein2018,Paper14Zenodo,Paper16Companion,Paper17Zenodo}, we demonstrated that assigning the repulsive interaction required to support $2.016\,M_\odot$ neutron stars~\cite{Baym2018,ClineCornell2018,Grinstein2019} to a secluded dark-sector vector boson $W_D$ ($g_{N W_D} = 0$, $G_D \equiv (g_D/m_{W_D})^2 = 3000\,\mathrm{GeV}^{-2}$) eliminates the Earth-overburden and Milky Way satellite conflict incurred by nucleon-coupled models~\cite{Paper17Zenodo,Nadler2021}. Self-interaction and \texttt{BBN} bounds isolate two clean mass regimes at $G_D = 3000\,\mathrm{GeV}^{-2}$: a perturbative window $m_{W_D} \in [100, 200]\,\mathrm{MeV}$ ($g_D = 5.48\text{--}10.95 < 4\pi$) compatible with the $17.04\%$ asymmetric dark-baryon fraction from $0^{++}$ glueball mesogenesis, and a heavy dark-QCD window $m_{W_D} \in [300, 450]\,\mathrm{MeV}$ ($g_D = 16.4\text{--}24.7$) viable even at $100\%$ of dark matter. With $W_D$--$\gamma$ kinetic mixing $\varepsilon \le (1.22\text{--}3.65)\times 10^{-8}$, direct-detection bounds from \texttt{DarkSide-50}~\cite{DarkSide50_2023} and \texttt{CRESST-III}~\cite{CRESSTIII2019} are satisfied while opening an observable nuclear-recoil target for \texttt{DarkSide-20k}~\cite{DarkSide20k}.
+
+A central theoretical and phenomenological question remains open: how does this $100\text{--}450\,\mathrm{MeV}$ dark vector interact with ordinary \textbf{electromagnetic}, \textbf{nuclear}, and \textbf{magnetic} fields---and could radiative mixing with the hadronic QCD vector condensate $W_0$ ($859\,\mathrm{MeV}$) actually explain why $\varepsilon$ naturally falls in the $10^{-9}\text{--}10^{-8}$ range? Conversely, must we verify that precision quantum electrodynamics (\texttt{QED}), nuclear binding energies, static magnetic light-shining-through-a-wall (\texttt{LSW}) experiments, and $10^{15}\,\mathrm{G}$ magnetar crusts are completely undisturbed?
+
+Here I calculate all three portals quantitatively across $m_{W_D} \in [100, 450]\,\mathrm{MeV}$. Section~\ref{sec:em} establishes kinematic closure of the dark decay channel, visible lifetimes, the thermal-\texttt{BBN} lower bound, displaced-vertex reach at beam-dump facilities, and precision \texttt{EM} nulls. Section~\ref{sec:nuclear} derives the exact $q^2$ suppression of direct massive $W_0$--$W_D$ kinetic mixing, uncovers the Vector-Meson Dominance (\texttt{VMD}) chain $\gamma \leftrightarrow W_0 \leftrightarrow W_D$ linking nuclear mixing to \texttt{DarkSide-20k}, and bounds finite-nucleus proton--proton shifts. Section~\ref{sec:mag} evaluates magnetic portals across magnetars, \texttt{ALPS-II}, nuclear magnetic resonance (\texttt{NMR}), and ultracold neutron traps, followed by conclusions in Sec.~\ref{sec:concl}.
+
+\section{Electromagnetic Portal: Kinematic Closure, Visible Decays, and the BBN Floor}\label{sec:em}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper18_wd_em_nuclear_magnetic/fig1_visible_decay_lifetimes_and_bbn_corridor.pdf}
+\caption{(a) Proper decay length $c\tau_{W_D}$ ($\varepsilon = 10^{-8}$ and $2.84\times 10^{-8}$) and boosted $20\,\mathrm{GeV}$ laboratory decay length $\gamma c\tau_{W_D}$ across $m_{W_D} \in [100, 450]\,\mathrm{MeV}$. Because $m_{W_D} \ll 2 m_\chi = 1877.0\,\mathrm{MeV}$, invisible decays into $\chi\bar\chi$ are closed and $W_D$ decays purely into visible pairs ($e^+e^-$, and $\mu^+\mu^-/\pi^+\pi^-$ above $211.3\,\mathrm{MeV}$). (b) Two-sided viable parameter corridor framed from below by thermal \texttt{BBN} ($\tau_{W_D} < 0.1\,\mathrm{s}$) and from above by \texttt{DarkSide-50} $^{40}\mathrm{Ar}$, showing the \texttt{DarkSide-20k} reach and the one-loop \texttt{VMD} prediction ($\varepsilon_B = 10^{-7} \Rightarrow \varepsilon_{\rm eff} = 6.18\times 10^{-9}$).}
+\label{fig:em_corridor}
+\end{figure*}
+
+Unlike dark-photon models where $m_{A'} > 2 m_\chi$, our mediator mass $m_{W_D} \in [100, 450]\,\mathrm{MeV}$ lies far below the dark-baryon pair threshold $2 m_\chi = 1877.0\,\mathrm{MeV}$. Consequently, $W_D$ cannot decay invisibly into $\chi\bar\chi$; once produced, it decays exclusively into visible Standard Model charged pairs via kinetic mixing $\varepsilon$, with partial widths~\cite{Fabbrichesi2021}
+\begin{equation}
+\Gamma(W_D \to \ell^+\ell^-) = \frac{\alpha_{\rm em}\,\varepsilon^2\,m_{W_D}}{3}(1 + 2 r_\ell)\sqrt{1 - 4 r_\ell},
+\label{eq:gamma_ll}
+\end{equation}
+where $r_\ell \equiv m_\ell^2/m_{W_D}^2$ for $\ell \in \{e, \mu\}$, supplemented above $2 m_{\pi^+} = 279.1\,\mathrm{MeV}$ by hadronic $\pi^+\pi^-$ decays with point-like scalar-\texttt{QED} threshold lower bound $\Gamma_{\rm pt}(\pi^+\pi^-) = (\alpha_{\rm em}\varepsilon^2 m_{W_D}/12)(1 - 4 m_{\pi^+}^2/m_{W_D}^2)^{3/2}$ (pion-form-factor enhancement near $350\text{--}450\,\mathrm{MeV}$ slightly shortens lifetimes further).
+
+\begin{table*}[t]
+\caption{Electromagnetic portal observables across the viable $m_{W_D}$ range at reference $\varepsilon = 10^{-8}$ ($m_{W_D} \ll 2 m_\chi = 1877.0\,\mathrm{MeV}$): total visible width $\Gamma_{\rm tot}$, proper lifetime $\tau_{W_D}$, proper and boosted ($20\,\mathrm{GeV}$) decay lengths, thermal \texttt{BBN} floor ($\tau < 0.1\,\mathrm{s}$), \texttt{DarkSide-50} $^{40}\mathrm{Ar}$ ceiling ($100\%$ DM), and \texttt{SN 1987A} Boltzmann factor $e^{-m_{W_D}/30\,\mathrm{MeV}}$.}
+\label{tab:em_portal}
+\begin{ruledtabular}
+{\small
+\begin{tabular}{ccccccc}
+$m_{W_D}\ [\mathrm{MeV}]$ & $\Gamma_{\rm tot}(10^{-8})\ [\mathrm{GeV}]$ & $\tau_{W_D}(10^{-8})\ [\mathrm{s}]$ & $c\tau_{W_D}$ / $\gamma c\tau_{20\mathrm{GeV}}\ [\mathrm{km}]$ & $\varepsilon_{\min}^{\rm BBN}$ & $\varepsilon_{\max}^{\rm DS50}\ (100\%)$ & $e^{-m_{W_D}/30}$ \\
+\hline
+$100$ & $2.43\times 10^{-20}$ & $2.71\times 10^{-5}$ & $8.11\ /\ 1622$ & $1.64\times 10^{-10}$ & $8.11\times 10^{-9}$ & $3.57\times 10^{-2}$ \\
+$150$ & $3.65\times 10^{-20}$ & $1.80\times 10^{-5}$ & $5.41\ /\ 721$ & $1.34\times 10^{-10}$ & $1.22\times 10^{-8}$ & $6.74\times 10^{-3}$ \\
+$200$ & $4.86\times 10^{-20}$ & $1.35\times 10^{-5}$ & $4.06\ /\ 406$ & $1.16\times 10^{-10}$ & $1.62\times 10^{-8}$ & $1.27\times 10^{-3}$ \\
+$300$ & $1.39\times 10^{-19}$ & $4.75\times 10^{-6}$ & $1.42\ /\ 95.0$ & $6.89\times 10^{-11}$ & $2.43\times 10^{-8}$ & $4.54\times 10^{-5}$ \\
+$350$ & $1.70\times 10^{-19}$ & $3.87\times 10^{-6}$ & $1.16\ /\ 66.3$ & $6.22\times 10^{-11}$ & $2.84\times 10^{-8}$ & $8.57\times 10^{-6}$ \\
+$400$ & $2.00\times 10^{-19}$ & $3.28\times 10^{-6}$ & $0.985\ /\ 49.2$ & $5.73\times 10^{-11}$ & $3.24\times 10^{-8}$ & $1.62\times 10^{-6}$ \\
+$450$ & $2.30\times 10^{-19}$ & $2.86\times 10^{-6}$ & $0.858\ /\ 38.1$ & $5.35\times 10^{-11}$ & $3.65\times 10^{-8}$ & $3.06\times 10^{-7}$ \\
+\end{tabular}}
+\end{ruledtabular}
+\end{table*}
+
+Table~\ref{tab:em_portal} and Fig.~\ref{fig:em_corridor} reveal three key physical consequences:
+\begin{enumerate}
+\item \emph{Two-sided viable corridor:} If $W_D$ ever achieved thermal abundance in the early universe, decaying before primordial nucleosynthesis ($\tau_{W_D} < 0.1\,\mathrm{s}$) requires $\varepsilon \ge \varepsilon_{\min}^{\rm BBN} = (5.35\text{--}16.4)\times 10^{-11}$. Combined with the \texttt{DarkSide-50} upper bound $\varepsilon_{\max}^{\rm DS50} = (0.81\text{--}3.65)\times 10^{-8}$, kinetic mixing is bounded from both sides within a narrow $\sim 200$-wide band, virtually all of whose upper decade overlaps \texttt{DarkSide-20k}. Simultaneously, core Boltzmann suppression $e^{-m_{W_D}/T_{\rm core}} \le 6.7\times 10^{-3}$ ($T_{\rm core} = 30\,\mathrm{MeV}$) strongly suppresses supernova \texttt{SN 1987A} cooling for $m_{W_D} \ge 150\,\mathrm{MeV}$.
+\item \emph{Beam-dump displaced-vertex signature (\texttt{SHiP}, \texttt{DarkQuest}):} At $\varepsilon = 10^{-8}$, $W_D$ has proper decay length $c\tau_{W_D} = 5.41\,\mathrm{km}$ at $150\,\mathrm{MeV}$ and $1.16\,\mathrm{km}$ at $350\,\mathrm{MeV}$ (boosted lab length $\gamma c\tau = 38\text{--}721\,\mathrm{km}$ at $E_{W_D}=20\,\mathrm{GeV}$), cleanly penetrating thick iron/tungsten beam dumps and decaying visibly to $e^+e^-$ and $\mu^+\mu^-$ pairs inside downstream decay volumes at \texttt{SHiP} and \texttt{DarkQuest}~\cite{SHiP2022}.
+\item \emph{Precision \texttt{QED} nulls:} Across $m_{W_D} \in [100, 450]\,\mathrm{MeV}$ at $\varepsilon = 10^{-8}$, the one-loop muon magnetic-moment shift is $\Delta a_\mu = (0.33\text{--}2.57)\times 10^{-20}$ ($11$ orders below FNAL/BMW), the muonic hydrogen Lamb shift is $|\Delta E_{2P-2S}^{\mu p}| = (0.60\text{--}12.1)\times 10^{-15}\,\mathrm{meV}$, and rare Dalitz branchings are $\mathrm{Br}(\pi^0 \to \gamma W_D) = 1.81\times 10^{-17}$ ($100\,\mathrm{MeV}$) and $\mathrm{Br}(\eta \to \gamma W_D) = (0.27\text{--}7.12)\times 10^{-17}$. Negative controls at $\varepsilon = 0$ return exact zeros.
+\end{enumerate}
+
+\section{Nuclear Field Portal: Massive $W_0$--$W_D$ Mixing and the Vector-Meson Dominance Bridge}\label{sec:nuclear}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper18_wd_em_nuclear_magnetic/fig2_vmd_nuclear_bridge_and_q2_suppression.pdf}
+\caption{(a) Comparison of elastic $\chi$--nucleon direct-detection cross sections at $m_{W_D} = 350\,\mathrm{MeV}$: bare massive $W_0$--$W_D$ kinetic mixing is suppressed by $(q_{\rm halo}/m_{W_0})^4 = 4.14\times 10^{-13}$ (dashed orange), whereas the \texttt{VMD} chain $\gamma \leftrightarrow W_0 \leftrightarrow W_D$ (solid blue, $\kappa_{\rm VMD} = 0.0618$) and mass mixing $\theta_{\rm mass}$ (dot-dashed purple) bypass the low-momentum zero. (b) Induced photon kinetic mixing $\varepsilon_{\rm eff}^{\rm VMD} = 0.0618\,\varepsilon_B$: a generic one-loop nuclear mixing $\varepsilon_B \sim 10^{-7}$ maps directly into $\varepsilon_{\rm eff} = 6.18\times 10^{-9}$ inside the \texttt{DarkSide-20k} target window.}
+\label{fig:vmd_nuclear}
+\end{figure*}
+
+Could the required kinetic mixing $\varepsilon \sim 10^{-9}\text{--}10^{-8}$ originate directly from coupling $W_D$ to the $859\,\mathrm{MeV}$ QCD vector condensate $W_0$~\cite{Paper14Zenodo}? Evaluating the massive kinetic-mixing operator $-\frac{\varepsilon_B}{2} W_{0\mu\nu} W_D^{\mu\nu}$ reveals a striking interplay between momentum suppression and Vector-Meson Dominance (\texttt{VMD}).
+
+At galactic halo velocities ($v = 220\,\mathrm{km/s}$), elastic nuclear recoil transfers momentum $q_{\rm halo} = 2\mu_{\chi N} v/c = 0.689\,\mathrm{MeV}$. Because a massive vector propagator is finite at $q^2 = 0$, the direct massive kinetic-mixing diagram $N \leftrightarrow W_0 \leftrightarrow W_D \leftrightarrow \chi$ carries an amplitude factor $-q_{\rm halo}^2 / m_{W_0}^2 = -6.43\times 10^{-7}$, suppressing the direct-detection cross section by
+\begin{equation}
+\left(\frac{q_{\rm halo}}{m_{W_0}}\right)^4 = 4.14\times 10^{-13}.
+\label{eq:q4_supp}
+\end{equation}
+Absent hadronic photon mixing, $\varepsilon_B$ could be as large as $(0.53\text{--}1.23)\times 10^{-3}$ without violating \texttt{DarkSide-50}.
+
+\begin{table*}[t]
+\caption{Nuclear portal parameters ($g_{NW} = 4.900$, $m_{W_0} = 859\,\mathrm{MeV}$, $\kappa_{\rm VMD} = e/g_{NW} = 0.0618$) for the perturbative $150\,\mathrm{MeV}$ ($17.0\%$ DM) and heavy $350\,\mathrm{MeV}$ ($100\%$ DM) benchmarks: bare $q^2$-suppressed $\varepsilon_B^{\max}$, \texttt{VMD}-derived $\varepsilon_B^{\max}$, induced $\varepsilon_{\rm eff}^{\rm VMD}(\varepsilon_B=10^{-7})$, mass-mixing ceiling $\theta_{\rm mass}^{\max}$, and proton--proton nuclear Yukawa shift at $r = 1.5\,\mathrm{fm}$ ($\varepsilon = 10^{-8}$).}
+\label{tab:nuclear_portal}
+\begin{ruledtabular}
+{\small
+\begin{tabular}{cccccc}
+Benchmark & $\varepsilon_{B,\max}^{\rm no\,VMD}$ & $\varepsilon_{B,\max}^{\rm VMD}\ (\texttt{DS-50})$ & $\varepsilon_{\rm eff}^{\rm VMD}(\varepsilon_B=10^{-7})$ & $\theta_{\rm mass}^{\max}\ (\texttt{DS-50})$ & $\Delta V_{pp}(1.5\,\mathrm{fm})\ [\mathrm{MeV}]$ \\
+\hline
+$150\,\mathrm{MeV}$ ($17\%$ meso) & $5.26\times 10^{-4}$ & $4.77\times 10^{-7}$ ($17\%$ Ar) & $6.18\times 10^{-9}$ & $3.38\times 10^{-10}$ & $3.07\times 10^{-17}$ \\
+$350\,\mathrm{MeV}$ ($100\%$ DM) & $1.23\times 10^{-3}$ & $4.59\times 10^{-7}$ ($100\%$ Ar) & $6.18\times 10^{-9}$ & $7.89\times 10^{-10}$ & $6.71\times 10^{-18}$ \\
+\end{tabular}}
+\end{ruledtabular}
+\end{table*}
+
+However, because $W_0$ couples strongly to charged nucleons ($g_{NW} = 4.900$ from the frozen saturation EOS), hadronic quark/nucleon loops inevitably induce the \texttt{VMD} photon--$W_0$ transition with dimensionless ratio
+\begin{equation}
+\kappa_{\rm VMD} \equiv \frac{e}{g_{NW}} = 0.06180.
+\label{eq:kappa_vmd}
+\end{equation}
+In the two-step \texttt{VMD} chain $p \leftrightarrow \gamma \leftrightarrow W_0 \leftrightarrow W_D \leftrightarrow \chi$, the massless photon pole $1/q^2$ cancels the $q^2$ derivative factor at the $W_0$--$W_D$ kinetic vertex, generating an unsuppressed effective photon kinetic mixing:
+\begin{equation}
+\varepsilon_{\rm eff}^{\rm VMD} = \kappa_{\rm VMD}\,\varepsilon_B = 0.06180\,\varepsilon_B.
+\label{eq:eps_vmd}
+\end{equation}
+As shown in Table~\ref{tab:nuclear_portal} and Fig.~\ref{fig:vmd_nuclear}, Eq.~\eqref{eq:eps_vmd} immediately sharpens $\varepsilon_B$ from $10^{-3}$ down to $\varepsilon_B^{\max} = (4.59\text{--}4.77)\times 10^{-7}$ against \texttt{DarkSide-50}. More remarkably, any generic one-loop or higher-scale portal mixing $\varepsilon_B \sim 10^{-7}$ between the nuclear and dark vector condensates automatically produces $\varepsilon_{\rm eff}^{\rm VMD} = \mathbf{6.18\times 10^{-9}}$---right inside the \texttt{DarkSide-20k} discovery window without fine-tuning. Direct mass mixing $\delta m^2 W_{0\mu} W_D^\mu$ lacks $q^2$ suppression altogether and is constrained to $\theta_{\rm mass} \le (3.38\text{--}7.89)\times 10^{-10}$.
+
+Finally, the induced short-range proton--proton Yukawa potential perturbation at nuclear separation $r = 1.5\,\mathrm{fm}$ ($\varepsilon = 10^{-8}$) is $\Delta V_{pp} = \alpha_{\rm em}\varepsilon^2 (\hbar c / r)e^{-m_{W_D} r} = 3.07\times 10^{-17}\,\mathrm{MeV}$ at $150\,\mathrm{MeV}$ ($6.71\times 10^{-18}\,\mathrm{MeV}$ at $350\,\mathrm{MeV}$), more than fifteen orders of magnitude smaller than the $0.236\,\mathrm{MeV}$ binding-energy scale of finite and superheavy nuclei~\cite{Paper14Zenodo}.
+
+\section{Magnetic Field Portal: Magnetars, Optical LSW, NMR, and Ultracold Neutron Traps}\label{sec:mag}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper18_wd_em_nuclear_magnetic/fig3_precision_em_nuclear_magnetic_safety.pdf}
+\caption{(a) Logarithmic safety margins ($-\log_{10}|\text{shift}/\text{limit}|$) at $\varepsilon = 10^{-8}$ across six precision observables---muon $(g-2)_\mu$, muonic hydrogen Lamb shift, $1.5\,\mathrm{fm}$ nuclear $pp$ binding, proton \texttt{NMR}, ultracold neutron trap $Q$-value, and $10^{15}\,\mathrm{G}$ magnetar Zeeman splitting---demonstrating $11$ to $18$ orders of safety. (b) Magnetic photon--$W_D$ oscillation length $L_{\rm osc} = 4\pi\omega/m_{W_D}^2$ for optical lasers (\texttt{ALPS-II}) and hard X-rays, showing why static magnetic \texttt{LSW} searches ($L_{\rm osc} \sim 10^{-23}\,\mathrm{m}$) are strictly insensitive to $100\text{--}450\,\mathrm{MeV}$ mediators.}
+\label{fig:mag_safety}
+\end{figure*}
+
+In an external ordinary magnetic field $\mathbf{B}$, kinetic mixing induces a dark magnetic field $\mathbf{B}_D = \varepsilon \mathbf{B}$. For $\varepsilon = 10^{-8}$, a $10\,\mathrm{T}$ laboratory magnet ($10^5\,\mathrm{G}$) carries $B_D = 10^{-3}\,\mathrm{G}$, while an extreme $10^{15}\,\mathrm{G}$ magnetar supports $B_D = 10^7\,\mathrm{G}$. I evaluate four magnetic regimes (Table~\ref{tab:mag_portal} and Fig.~\ref{fig:mag_safety}):
+\begin{enumerate}
+\item \emph{Magnetar $10^{15}\,\mathrm{G}$ core Zeeman shift:} The dark-baryon Zeeman energy shift $\Delta E_Z = g_D \varepsilon e B / (2 m_\chi)$ is only $2.59\times 10^{-10}\,\mathrm{MeV}$ at $150\,\mathrm{MeV}$ ($g_D = 8.22$) and $6.04\times 10^{-10}\,\mathrm{MeV}$ at $350\,\mathrm{MeV}$ ($g_D = 19.17$), negligible relative to the $\sim 1\,\mathrm{GeV}$ chemical potential, leaving magnetar crust breaking and quasi-periodic oscillations intact.
+\item \emph{Optical light-shining-through-a-wall (\texttt{ALPS-II}):} Static magnetic photon--$W_D$ conversion requires coherence across the magnet length ($L \sim 100\,\mathrm{m}$). For \texttt{ALPS-II} optical photons ($\omega = 1.165\,\mathrm{eV}$), the exact oscillation length $L_{\rm osc} = 4\pi\omega\hbar c / m_{W_D}^2$ is $(0.24\text{--}1.28)\times 10^{-22}\,\mathrm{m}$, proving optical \texttt{LSW} magnets are strictly blind to MeV-scale $W_D$ bosons [Fig.~\ref{fig:mag_safety}(b)].
+\item \emph{Proton \texttt{NMR} and \texttt{UCN$\tau$} traps:} One-loop dark-vector corrections to the proton magnetic moment are $\Delta\mu_p/\mu_p \simeq (\alpha_{\rm em}\varepsilon^2/2\pi)(m_p/m_{W_D})^2 = (0.84\text{--}4.55)\times 10^{-18}$, and in a $1\,\mathrm{T}$ ultracold neutron trap the magnetic Zeeman shift shifts the dark-decay $Q$-value ($m_n - m_\chi \simeq 1.065\,\mathrm{MeV}$) by only $1.44\times 10^{-13}$.
+\end{enumerate}
+
+\begin{table*}[t]
+\caption{Magnetic portal benchmarks at $\varepsilon = 10^{-8}$: induced dark field $B_D$, magnetar ($10^{15}\,\mathrm{G}$) $\chi$-Zeeman splitting, optical \texttt{ALPS-II} oscillation coherence length $L_{\rm osc}$, one-loop proton magnetic-moment shift, and $1\,\mathrm{T}$ \texttt{UCN$\tau$} fractional $Q$-shift.}
+\label{tab:mag_portal}
+\begin{ruledtabular}
+{\small
+\begin{tabular}{cccccc}
+Benchmark ($g_D$) & $B_D$ at $10^{15}\,\mathrm{G}$ & $\Delta E_Z(10^{15}\,\mathrm{G})\ [\mathrm{MeV}]$ & $L_{\rm osc}^{\rm ALPS\text{-}II}\ [\mathrm{m}]$ & $\Delta\mu_p / \mu_p$ (1-loop) & $|\mu_n B|/\Delta m_{\rm n\chi}\ (1\,\mathrm{T})$ \\
+\hline
+$150\,\mathrm{MeV}$ ($8.22$) & $1.0\times 10^7\,\mathrm{G}$ & $2.59\times 10^{-10}$ & $1.28\times 10^{-22}$ & $4.55\times 10^{-18}$ & $1.44\times 10^{-13}$ \\
+$350\,\mathrm{MeV}$ ($19.17$) & $1.0\times 10^7\,\mathrm{G}$ & $6.04\times 10^{-10}$ & $2.36\times 10^{-23}$ & $8.36\times 10^{-19}$ & $1.44\times 10^{-13}$ \\
+\end{tabular}}
+\end{ruledtabular}
+\end{table*}
+
+\section{Conclusions and Data Availability}\label{sec:concl}
+
+Across electromagnetic, nuclear, and magnetic portals, the $100\text{--}450\,\mathrm{MeV}$ dark vector $W_D$ behaves cleanly and predictably. Precision \texttt{QED}, nuclear binding energies, optical magnetic \texttt{LSW} experiments, \texttt{NMR}, \texttt{UCN$\tau$}, and $10^{15}\,\mathrm{G}$ magnetars remain unperturbed by $11$ to $18$ orders of magnitude. At the same time, two sharp experimental bridges emerge: (i)~the hadronic \texttt{VMD} chain $\gamma \leftrightarrow W_0 \leftrightarrow W_D$ maps generic nuclear--dark kinetic mixing $\varepsilon_B \sim 10^{-7}$ directly onto $\varepsilon_{\rm eff} = 6.18\times 10^{-9}$ inside \texttt{DarkSide-20k}; and (ii)~kinematic closure $m_{W_D} \ll 2 m_\chi$ forces visible $e^+e^-/\mu^+\mu^-$ decays, establishing both a thermal \texttt{BBN} floor $\varepsilon_{\min}^{\rm BBN} \sim 10^{-10}$ and displaced-vertex decay lengths $c\tau = 0.86\text{--}8.11\,\mathrm{km}$ ($\varepsilon = 10^{-8}$) directly testable at \texttt{SHiP} and \texttt{DarkQuest}.
+
+\paragraph*{Data and Code Availability.}
+All deterministic scripts, exact \texttt{JSON} tables, zero-evidence provenance checks (\nolinkurl{evidence_weight = 0.0}), and \texttt{pytest} regression suites (\texttt{34 passed}) are archived at \nolinkurl{github.com/infosave2007/vmf} (modules \nolinkurl{nvg_frontier34c_wd_em_nuclear_magnetic_portals_audit.py}, \nolinkurl{nvg_paper18_wd_portals_figures.py}, and \nolinkurl{test_nvg_cycle13_frontiers.py}).
+
+\begin{thebibliography}{99}
+\bibitem{FornalGrinstein2018} B.~Fornal and B.~Grinstein, Phys. Rev. Lett. \textbf{120}, 191801 (2018).
+\bibitem{Paper14Zenodo} O.~Kirichenko, \href{https://doi.org/10.5281/zenodo.24715509}{Zenodo:24715509} (2026).
+\bibitem{Paper16Companion} O.~Kirichenko, \href{https://doi.org/10.5281/zenodo.24723487}{Zenodo:24723487} (2026).
+\bibitem{Paper17Zenodo} O.~Kirichenko, \href{https://doi.org/10.5281/zenodo.24726170}{Zenodo:24726170} (2026).
+\bibitem{Baym2018} G.~Baym, D.~H.~Beck, P.~Geltenbort, and J.~Shelton, Phys. Rev. Lett. \textbf{121}, 061801 (2018).
+\bibitem{ClineCornell2018} J.~M.~Cline and J.~M.~Cornell, J. High Energy Phys. \textbf{07}, 081 (2018).
+\bibitem{Grinstein2019} B.~Grinstein, C.~Kouvaris, and N.~G.~Nielsen, Phys. Rev. Lett. \textbf{123}, 091601 (2019).
+\bibitem{Nadler2021} E.~O.~Nadler \textit{et al.} (DES), Phys. Rev. Lett. \textbf{126}, 091101 (2021).
+\bibitem{DarkSide50_2023} P.~Agnes \textit{et al.} (DarkSide-50), Phys. Rev. D \textbf{107}, 063001 (2023).
+\bibitem{CRESSTIII2019} A.~H.~Abdelhameed \textit{et al.} (CRESST-III), Phys. Rev. D \textbf{100}, 102002 (2019).
+\bibitem{DarkSide20k} C.~E.~Aalseth \textit{et al.} (DarkSide-20k), Eur. Phys. J. Plus \textbf{133}, 131 (2018).
+\bibitem{Fabbrichesi2021} M.~Fabbrichesi, E.~Gabrielli, and G.~Lanfranchi, \textit{The Physics of the Dark Photon} (Springer, 2021).
+\bibitem{SHiP2022} C.~Ahdida \textit{et al.} (SHiP), Eur. Phys. J. C \textbf{82}, 486 (2022).
+\end{thebibliography}
+
+\end{document}

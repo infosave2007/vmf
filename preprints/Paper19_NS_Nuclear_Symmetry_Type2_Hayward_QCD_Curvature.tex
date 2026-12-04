@@ -1,0 +1,223 @@
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\begin{document}
+
+\title{Joint Neutron-Star and Nuclear Symmetry-Energy Constraints,\\
+Type-II Abelian--Higgs Core Stabilization, and Thermal QCD Crossover\\
+Curvature in a Two-Condensate Effective Theory}
+
+\author{Oleg Kirichenko}
+\email{urevich55@gmail.com}
+\affiliation{Independent Researcher; Code and Verification Archive: \url{https://github.com/infosave2007/vmf}}
+
+\date{December 4, 2026}
+
+\begin{abstract}
+Responding to a systematic theoretical and statistical audit of the two-condensate chiral--dilaton hadronic and vacuum-gravity effective field theory, I present four audited results alongside explicit errata across earlier analyses:
+(i)~\textbf{Joint eight-term neutron-star and nuclear constraint:} On an eight-term joint likelihood (PSR J0740+6620 mass and radius, PSR J0030+0451, PSR J0437$-$4715, and PSR J0614$-$3329 with a continuous SLy crust and second-order Hartle--Thorne rotation, GW170817 tidal deformability $\tilde{\Lambda}$, and $0.10\,\mathrm{fm}^{-3}$ nuclear benchmarks $S_2, E_{\rm PNM}$), the stiff baseline calibration ($J=31.0, L=60.0\,\mathrm{MeV}$) is disfavored at $\chi^2_8 = 25.17$ ($p = 0.00146$). Adjusting $(J,L)$ within empirical nuclear-matter windows to $(31.5, 48.0)\,\mathrm{MeV}$---verified globally stable across $35$ symmetric, pure-neutron, and $\beta$-equilibrium densities with zero abnormal Lee--Wick minima---reduces $\chi^2_8$ to $\mathbf{13.14}$ ($p_{\nu=8} = 0.1070$, or $p_{\nu=6} = \mathbf{0.0408} < 0.05$ after accounting for the two adjusted parameters $(J,L)$). Under a strict pre-registered criterion requiring every residual $|z_k| < 2$, this calibration still does not pass because PSR J0614$-$3329 remains at $+2.62\sigma$ (a tension shared by standard relativistic mean-field models; excluding J0614$-$3329 yields $\chi^2_7 = 6.29$, $p_{\nu=7} = 0.5063$, $p_{\nu=5} = 0.2790$). Rather than an out-of-sample pass, the joint dataset therefore measures $L \approx 44\text{--}48\,\mathrm{MeV}$ inside the model while preserving $^{16}\mathrm{O}$ $1p$ spin-orbit splittings ($5.915\,\mathrm{MeV}$) and contracting $^{48}\mathrm{Ca}/^{208}\mathrm{Pb}$ neutron skins to $0.1784/0.1725\,\mathrm{fm}$.
+(ii)~\textbf{Type-II Abelian--Higgs core-stabilization hypothesis:} Static neutral dilaton cores at $W=0$ are tachyonic ($m_{\rm tachyon} = 880.2\,\mathrm{MeV}$). Including the gauged $U(1)$ sector reveals Type-II superconductivity ($\beta = 2.5300$, $\kappa_{\rm GL} = 1.1247 > 1/\sqrt{2}$), where radial magnetic flux $B > B_{c2} = 1.5906\,B_c$ renders the $W=0$ Landau mode positive ($m_{\rm eff}^2 > 0$), yields $\rho + p_r \equiv 0$, and shifts regularity scales to $\ell_{\rm eff} = 1.172\,\mathrm{km}$ ($M_{\rm crit,eff} = 1.031\,M_\odot$). Four explicit obstacles prevent this from being a finished collapse solution: radial $B_r \propto r^{-2}$ requires nonzero magnetic monopole charge ($\nabla\cdot\mathbf{B} \neq 0$, absent in baryonic collapse), Higgs-phase confinement forms flux tubes rather than a long-range Hayward exterior, $B_r^2 \propto r^{-4}$ demands ultraviolet saturation as $r\to 0$, and an uncharged uniform $B_{c2}$ field ($2.53\,U_0$) has spatial-average equation of state $w_{\rm avg} = -0.0444$.
+(iii)~\textbf{Calibrated PNJL $\kappa_2$ consistency:} Extracting the crossover curvature from the HotQCD-calibrated Polyakov--NJL deconfinement sector gives $\kappa_2 = 0.01332$ (half-height) and $0.01361$ (inflection), providing an internal consistency check with HotQCD 2019 ($0.012\pm 0.004$) and Wuppertal--Budapest 2020 ($0.0153\pm 0.0018$) rather than a direct prediction of the heavy dilaton $W$.
+(iv)~\textbf{Derrick-verified $O(3)$ bounce errata:} Unclipped adaptive RK45/DOP853 $O(3)$ bounce shooting verified to $9.61\times 10^{-6}$ against Derrick's three-dimensional virial identity shifts cosmological nucleation to $T_* = 316.71\,\mathrm{MeV}$ ($\alpha = 0.0274, \beta/H = 2994.5$), explicitly interpreted as the effective pure-glue dilaton condensate $W$, alongside labeling and spin-bracket errata across companion manuscripts.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Effective field theories spanning nuclear saturation, compact-object interiors, and early-universe cosmology are most severely tested not by isolated benchmarks, but by adversarial cross-checks that confront joint likelihoods, field-theoretic no-go theorems, and numerical discretization effects simultaneously~\cite{KirichenkoPaper1,KirichenkoPaper4,KirichenkoPaper7,KirichenkoPaper8,KirichenkoPaper14}. A critical review of our framework raised three sharp theoretical questions alongside four numerical and labeling discrepancies:
+\begin{enumerate}
+\item On an eight-term joint neutron-star and nuclear likelihood with a continuous SLy crust~\cite{Read2009} and second-order Hartle--Thorne rotation~\cite{Hartle1967,HartleThorne1968}, the $L = 60\,\mathrm{MeV}$ baseline yields $\chi^2_8 = 25.17$ ($p = 0.00146$). Does softening $L$ within empirical nuclear windows while enforcing global ground-state stability reconcile the joint data, and how do parameter-counting degrees of freedom ($\nu=6$ versus $\nu=8$) and PSR J0614$-$3329 fix the statistical verdict?
+\item Static neutral dilaton cores at $W=0$ are unstable ($U_W''(0) = -\lambda_W W_0^2 < 0$). Does the $U(1)$ gauge--Higgs sector exhibit Type-II behavior capable of stabilizing $W=0$, and what topological, confinement, and short-distance obstacles ($\nabla\cdot\mathbf{B} \neq 0$, Higgs flux tubes, $r\to 0$ scaling, and $w_{\rm avg}$) remain unresolved?
+\item How does the HotQCD-calibrated Polyakov--NJL (PNJL) thermal sector~\cite{KirichenkoPaper8} compare against lattice QCD crossover curvature $\kappa_2$, and how do cosmological observables~\cite{KirichenkoPaper7,KirichenkoPaper14} shift once the $O(3)$ Euclidean bounce solver is verified against Derrick's three-dimensional virial theorem?
+\end{enumerate}
+
+\section{Joint Eight-Term Neutron-Star and Nuclear Constraint ($L \approx 44\text{--}48\,\mathrm{MeV}$)}\label{sec:bridge8soft}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper19_frontier40/fig1_bridge8_soft_8term_chi2_and_nuclei.pdf}
+\caption{(a)~Term-by-term $\chi^2_k$ breakdown across the eight-term joint likelihood comparing the stiff baseline ($J=31.0, L=60.0\,\mathrm{MeV}$; $\chi^2_8 = 25.17, p_{\nu=8} = 0.00146$) against the softened calibration ($J=31.5, L=48.0\,\mathrm{MeV}$; $\chi^2_8 = 13.14$, $p_{\nu=8} = 0.1070$, or $p_{\nu=6} = 0.0408$ penalizing $(J,L)$ as fitted parameters; excluding PSR J0614$-$3329 yields $\chi^2_7 = 6.29, p_{\nu=7} = 0.5063, p_{\nu=5} = 0.2790$). (b)~Zero-refit self-consistent Dirac--Hartree finite-nucleus predictions: $^{16}\mathrm{O}$ $1p$ spin-orbit splitting remains intact ($5.915\,\mathrm{MeV}$), while $^{48}\mathrm{Ca}$ and $^{208}\mathrm{Pb}$ neutron skins contract toward CREX and PREX-2.}
+\label{fig:f40_bridge8}
+\end{figure*}
+
+The eight-term joint likelihood combines: (1)~the one-sided mass measurement for PSR J0740+6620 ($M_{\max}$ versus $2.08 \pm 0.07\,M_\odot$~\cite{Fonseca2021}), (2--5)~rotation-corrected NICER equatorial radii using second-order Hartle--Thorne deformation~\cite{Hartle1967,HartleThorne1968} for J0740+6620 ($2.07\,M_\odot, 346.5\,\mathrm{Hz}$~\cite{Salmi2024}), J0030+0451 ($1.34\,M_\odot, 205.5\,\mathrm{Hz}$~\cite{Riley2019}), J0437$-$4715 ($1.418\,M_\odot, 173.7\,\mathrm{Hz}$~\cite{Choudhury2024}), and J0614$-$3329 ($1.44\,M_\odot, 317.6\,\mathrm{Hz}$~\cite{Mauviard2025}), (6)~GW170817 equal-mass tidal deformability $\tilde{\Lambda}(1.36) = 300^{+255}_{-140}$~\cite{GW170817PRX}, and (7--8)~low-density nuclear constraints at $n = 0.10\,\mathrm{fm}^{-3}$, $S_2(0.10) = 25.5 \pm 1.0\,\mathrm{MeV}$ and $E_{\rm PNM}(0.10) = 11.4 \pm 1.0\,\mathrm{MeV}$~\cite{Brown2013}, joined smoothly in energy density to the Read \textit{et al.} SLy crust~\cite{Read2009}.
+
+Evaluating the minimal-sextic two-condensate saturation model at $(n_0 = 0.16\,\mathrm{fm}^{-3}, y_* = 0.62, \zeta_{\rm RMF} = 0.0165)$ reproduces the rejection at $(J,L) = (31.0, 60.0)\,\mathrm{MeV}$ ($\chi^2_8 = 25.17$, $p_{\nu=8} = 0.00146$), where $S_2(0.10) = 22.81\,\mathrm{MeV}$ ($-2.69\sigma$) and $E_{\rm PNM}(0.10) = 9.56\,\mathrm{MeV}$ ($-1.84\sigma$) dominate alongside PSR J0614$-$3329 ($\chi^2 = 7.98$, Table~\ref{tab:bridge8}, Fig.~\ref{fig:f40_bridge8}(a)). Adjusting $(J,L)$ within empirical nuclear saturation windows to $(31.5, 48.0)\,\mathrm{MeV}$ improves $S_2(0.10) \to 25.11\,\mathrm{MeV}$ ($-0.39\sigma$) and $E_{\rm PNM}(0.10) \to 12.15\,\mathrm{MeV}$ ($+0.75\sigma$), reduces NICER radii by $\approx 0.21\,\mathrm{km}$ and $\tilde{\Lambda}_{1.36}$ from $686.6$ to $655.3$, and preserves $M_{\max} = 2.096\,M_\odot$ ($c_s^2 \le 0.437$). Total $\chi^2_8$ decreases by $\Delta\chi^2_8 = -12.02$ to $\mathbf{13.14}$.
+
+Because $(J,L) = (31.5, 48.0)\,\mathrm{MeV}$ sits near the minimum of this joint likelihood (with grid scans finding $\chi^2_{\min} = 13.02$ around $L \approx 44\,\mathrm{MeV}, J \approx 31.0\,\mathrm{MeV}$), statistical accuracy requires three explicit qualifiers:
+\begin{enumerate}
+\item \emph{Degrees of freedom ($\nu=8$ versus $\nu=6$):} Treating $(31.5, 48.0)\,\mathrm{MeV}$ as fixed yields $p_{\nu=8} = 0.1070 > 0.05$, whereas counting $(J,L)$ as two fitted parameters gives $\nu = 8 - 2 = 6$ and $p_{\nu=6} = \mathbf{0.0408 < 0.05}$.
+\item \emph{All-$|z| < 2$ condition:} Even at $L=48\,\mathrm{MeV}$, PSR J0614$-$3329 ($10.29\,\mathrm{km}$ observed versus $12.934\,\mathrm{km}$ predicted) stands at $+2.62\sigma$ ($\chi^2 = 6.85$), so the strict $|z_k| < 2$ criterion is \emph{not} satisfied---a tension shared across standard relativistic mean-field models. Excluding J0614$-$3329 yields $\chi^2_7 = 6.29$ ($p_{\nu=7} = 0.5063$, $p_{\nu=5} = 0.2790$).
+\item \emph{Global ground-state stability:} Scanning the chiral scalar energy $\varepsilon_{\rm fermi}(n_p,M_{\rm eff}) + \varepsilon_{\rm fermi}(n_n,M_{\rm eff}) + U_{\rm ch}(\Phi)$ over $\Phi \in [0, g_W W(1-10^{-5})]$ across $35$ densities (symmetric matter, pure neutron matter at $0.10\,\mathrm{fm}^{-3}$, and $26$ $\beta$-equilibrium densities up to $n_c(M_{\max})$) confirms zero deeper Lee--Wick abnormal minima anywhere on the stellar branch ($\Delta\varepsilon_{\min} = +0.0058\,\mathrm{MeV}/A$).
+\end{enumerate}
+
+The proper scientific conclusion is therefore a \textbf{measurement within the model}: combined neutron-star and nuclear data favor $L \approx 44\text{--}48\,\mathrm{MeV}$ ($\Delta\chi^2 = -12.02$), while leaving PSR J0614$-$3329 as an open tension. Self-consistent radial Dirac--Hartree calculations with zero finite-nucleus refitting (Fig.~\ref{fig:f40_bridge8}(b)) confirm that $^{16}\mathrm{O}$ binding ($B/A = 7.846\,\mathrm{MeV}$), charge radius ($2.691\,\mathrm{fm}$), and $1p$ spin-orbit splittings ($5.915/5.845\,\mathrm{MeV}$) remain intact, while $^{48}\mathrm{Ca}$ and $^{208}\mathrm{Pb}$ neutron skins decrease from $0.1903/0.1964\,\mathrm{fm}$ to $0.1784/0.1725\,\mathrm{fm}$.
+
+\begin{table*}[t]
+\caption{Eight-term joint neutron-star and nuclear constraint with self-consistent Dirac--Hartree finite-nucleus predictions.}
+\label{tab:bridge8}
+\begin{ruledtabular}
+{\small
+\begin{tabular}{lcccc}
+Observable & Data / Window & Baseline ($L=60$) & Softened ($L=48$) & Soft $\chi^2_k$ / Pull \\
+\hline
+$1.\ M_{\max}$ (J0740+6620) [$M_\odot$] & $\ge 2.08 \pm 0.07$ & $2.097$ & $2.096$ & $1.051\ (+0.23\sigma)$ \\
+$2.\ R_{\rm eq}(2.07)$ (J0740+6620) [km] & $12.49^{+1.28}_{-0.88}$ & $12.134$ & $12.042$ & $0.259\ (-0.51\sigma)$ \\
+$3.\ R_{\rm eq}(1.34)$ (J0030+0451) [km] & $12.71^{+1.14}_{-1.19}$ & $13.048$ & $12.825$ & $0.010\ (+0.10\sigma)$ \\
+$4.\ R_{\rm eq}(1.418)$ (J0437$-$4715) [km] & $11.36^{+0.95}_{-0.63}$ & $13.010$ & $12.806$ & $2.317\ (+1.52\sigma)$ \\
+$5.\ R_{\rm eq}(1.44)$ (J0614$-$3329) [km] & $10.29^{+1.01}_{-0.86}$ & $13.143$ & $12.934$ & $6.852\ (+2.62\sigma)$ \\
+$6.\ \tilde{\Lambda}(1.36{+}1.36)$ (GW170817) & $300^{+255}_{-140}$ & $686.6$ & $655.3$ & $1.936\ (+1.39\sigma)$ \\
+$7.\ S_2(0.10\,\mathrm{fm}^{-3})$ [MeV] & $25.5 \pm 1.0$ & $22.813\ (\chi^2{=}7.22)$ & $\mathbf{25.111}$ & $\mathbf{0.152}\ (-0.39\sigma)$ \\
+$8.\ E_{\rm PNM}(0.10\,\mathrm{fm}^{-3})$ [MeV] & $11.4 \pm 1.0$ & $9.565\ (\chi^2{=}3.37)$ & $\mathbf{12.152}$ & $\mathbf{0.566}\ (+0.75\sigma)$ \\
+\hline
+\textbf{Total 8-term $\chi^2_8$ ($p_{\nu=8}$ / $p_{\nu=6}$)} & Criterion $|z_k|<2$ & $25.17\ (0.00146 / \text{---})$ & $\mathbf{13.14}\ (0.1070 / \mathbf{0.0408})$ & J0614 $+2.62\sigma$ fails $|z|<2$ \\
+\textbf{Excl.\ J0614 $\chi^2_7$ ($p_{\nu=7}$ / $p_{\nu=5}$)} & $p > 0.05$ & $17.19\ (0.0162 / \text{---})$ & $\mathbf{6.29}\ (0.5063 / \mathbf{0.2790})$ & 7-term fit clean \\
+\hline
+Global Ground-State Check ($35$ densities) & Zero abnormal min. & Valid ($0$ abnormal) & Valid ($0$ abnormal) & $\Delta\varepsilon_{\min} = +0.0058\,\mathrm{MeV}/A$ \\
+$^{16}\mathrm{O}$ $1p$ SO (n/p) [MeV] & $6.18 \pm 20\%$ & $5.916 / 5.843$ & $5.915 / 5.845$ & Intact inside window \\
+$^{48}\mathrm{Ca}$ / $^{208}\mathrm{Pb}$ $\Delta R_{np}$ [fm] & CREX / PREX-2 & $0.1903 / 0.1964$ & $0.1784 / 0.1725$ & $-0.012 / -0.024\,\mathrm{fm}$ \\
+\end{tabular}}
+\end{ruledtabular}
+\end{table*}
+
+\section{Type-II Abelian--Higgs Core-Stabilization Hypothesis}\label{sec:type2hayward}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper19_frontier40/fig2_type2_abelian_higgs_hayward_stabilization.pdf}
+\caption{(a)~Landau zero-mode effective mass squared $m_{\rm eff}^2(W=0) = q_\varphi B - \lambda_W W_0^2$ in the $U(1)$ Abelian--Higgs sector ($\kappa_{\rm GL} = 1.1247 > 1/\sqrt{2}$): pure static scalar fails at $B=0$ ($m_{\rm tachyon} = 880.2\,\mathrm{MeV}$), whereas $B > B_{c2} = 1.5906\,B_c$ renders the $W=0$ mode positive. (b)~Local stress-energy components ($\rho + p_r \equiv 0$, $\rho + p_t = +B_r^2 > 0$, $(p_t-p_r)/\rho = 1.4334$) at radial field $B = B_{c2}$ and shifted scale $\ell_{\rm eff} = 1.172\,\mathrm{km}$ ($M_{\rm crit,eff} = 1.031\,M_\odot$), subject to the monopole, confinement, and UV obstacles discussed in Sec.~\ref{sec:type2hayward}.}
+\label{fig:f40_type2}
+\end{figure*}
+
+Without gauge fields, a static neutral dilaton $W$ around $W = 0$ sits at the Mexican-hat maximum $U_W''(0) = -\lambda_W W_0^2 = -7.748\times 10^5\,\mathrm{MeV}^2$ ($m_{\rm tachyon} = 880.21\,\mathrm{MeV}$). Evaluating the gauged $U(1)$ Abelian--Higgs sector ($m_A = m_\omega = 782.6\,\mathrm{MeV}$, $m_W = \sqrt{2\lambda_W}W_0 = 1244.81\,\mathrm{MeV}$ at $W_0=859.0\,\mathrm{MeV}, \lambda_W=1.05$, $q_\varphi = m_A/W_0 = 0.9111$) yields
+\begin{equation}
+\beta \equiv \left(\frac{m_W}{m_A}\right)^2 = 2.5300, \qquad \kappa_{\rm GL} \equiv \frac{m_W}{\sqrt{2}\,m_A} = \sqrt{\frac{\beta}{2}} = \mathbf{1.1247} > \frac{1}{\sqrt{2}},
+\label{eq:kappa_gl}
+\end{equation}
+showing that the $U(1)$ Higgs vacuum is strictly Type-II (Table~\ref{tab:type2}, Fig.~\ref{fig:f40_type2}(a)). Above the upper critical field $B_{c2} = \sqrt{2}\kappa_{\rm GL} B_c = 1.5906\,B_c = 8.504\times 10^5\,\mathrm{MeV}^2$ ($B_c = \sqrt{2 U_0} = 5.346\times 10^5\,\mathrm{MeV}^2$), the lowest Landau zero-mode mass squared $m_{\rm eff}^2(W=0) = q_\varphi B - \lambda_W W_0^2$ turns positive (e.g., $+1.550\times 10^5\,\mathrm{MeV}^2$ at $1.2\,B_{c2}$). For a local radial magnetic field $B_r$, the stress-energy tensor $T^\mu_\nu = \mathrm{diag}(-\rho, p_r, p_t, p_t)$ satisfies $\rho + p_r \equiv 0$, $\rho + p_t = +B_r^2 > 0$, and anisotropy $(p_t-p_r)/\rho = 2\beta/(1+\beta) = 1.4334$ at $B_{c2}$, scaling the Hayward length to $\ell_{\rm eff} = \ell_0/\sqrt{1+\beta} = 1.172\,\mathrm{km}$ ($M_{\rm crit,eff} = 1.031\,M_\odot$, Fig.~\ref{fig:f40_type2}(b)).
+
+Crucially, however, this Type-II stabilization is only a \textbf{conditional theoretical hypothesis}, not a finished stellar collapse derivation of a Hayward black hole, because of four explicit obstacles:
+\begin{enumerate}
+\item \emph{Magnetic monopole requirement ($\nabla\cdot\mathbf{B} \neq 0$):} An isotropic radial magnetic field $B_r \propto 1/r^2$ requires a nonzero $U(1)$ magnetic charge in the core. Ordinary baryonic collapse carries zero net magnetic charge ($\nabla\cdot\mathbf{B} = 0$) and cannot dynamically generate a monopole source.
+\item \emph{Higgs flux-tube confinement outside the core:} In the outer Higgs phase ($W \approx W_0$), $U(1)$ magnetic flux is Meissner-confined into Abrikosov--Nielsen--Olesen vortex tubes rather than forming an asymptotic long-range $1/r^2$ Hayward exterior.
+\item \emph{Short-distance $1/r^4$ behavior:} A linear radial field yields energy density $\frac{1}{2} B_r^2 \propto r^{-4}$ as $r \to 0$ rather than a smooth constant-density core, requiring nonlinear gauge saturation or a non-Abelian gauge core.
+\item \emph{Uniform-field equation of state:} An uncharged uniform magnetic field of strength $B_{c2}$ carries energy cost $\beta U_0 = 2.53\,U_0$ and forms a non-spherical core whose spatially averaged equation of state is $w_{\rm avg} = (p_r + 2p_t)/(3\rho) = (-3+\beta)/[3(1+\beta)] = \mathbf{-0.0444}$, far from a vacuum plateau $w = -1$.
+\end{enumerate}
+
+\begin{table}[t]
+\caption{Static scalar instability versus Type-II Abelian--Higgs hypothesis and unresolved obstacles.}
+\label{tab:type2}
+\begin{ruledtabular}
+{\scriptsize
+\begin{tabular}{lc}
+Quantity & Value / Status \\
+\hline
+Static scalar ($B=0$) $U_W''(0)$ / $m_{\rm tachyon}$ & $-7.748\times 10^5\,\mathrm{MeV}^2$ / $880.21\,\mathrm{MeV}$ (Unstable) \\
+$\beta = (m_W/m_\omega)^2$ / $\kappa_{\rm GL}$ & $2.5300$ / $\mathbf{1.1247} > 0.7071$ (Type-II) \\
+$B_c$ / $B_{c2}$ ($B_{c2}/B_c$) & $5.346\times 10^5$ / $8.504\times 10^5\,\mathrm{MeV}^2$ ($1.5906$) \\
+$m_{\rm eff}^2(W=0)$ at $1.2\,B_{c2}$ & $+1.550\times 10^5\,\mathrm{MeV}^2 > 0$ (Local Landau mode) \\
+Radial $B_r$: $\rho+p_r$ / $(p_t-p_r)/\rho$ & $0.0$ / $1.4334$ (requires $\nabla\cdot\mathbf{B}\neq 0$ monopole) \\
+Uniform $B_{c2}$ field: $w_{\rm avg}$ / $\rho_{\rm tot}/U_0$ & $\mathbf{-0.0444}$ / $3.530$ (non-spherical) \\
+$\ell_0 \to \ell_{\rm eff}$ / $M_{\rm crit,0} \to M_{\rm crit,eff}$ & $2.202 \to \mathbf{1.172\,\mathrm{km}}$ / $1.937 \to \mathbf{1.031\,M_\odot}$ \\
+\end{tabular}}
+\end{ruledtabular}
+\end{table}
+
+\section{Calibrated PNJL Sector Consistency for $\kappa_2$}\label{sec:kappa2}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper19_frontier40/fig3_polyakov_nvg_qcd_crossover_kappa2.pdf}
+\caption{(a)~Pseudocritical chiral crossover line $T_{\rm pc}(\mu_B)$ computed in the HotQCD-calibrated PNJL deconfinement sector ($\lambda=14, T_0=172\,\mathrm{MeV}, c_{\rm pert}=1.10, h=0.5$) across $\mu_B \in [-100, +200]\,\mathrm{MeV}$. (b)~Resulting PNJL crossover curvature ($\kappa_2 = 0.01332$ half-height, $0.01361$ inflection) compared with HotQCD 2019 ($0.012\pm 0.004$) and Wuppertal--Budapest 2020 ($0.0153\pm 0.0018$).}
+\label{fig:f40_kappa2}
+\end{figure*}
+
+Solving the coupled PNJL gap equations of Ref.~\cite{KirichenkoPaper8} across $\mu_B \in [-100, +200]\,\mathrm{MeV}$ yields the pseudocritical transition line $T_{\rm pc}(\mu_B)$ (Fig.~\ref{fig:f40_kappa2}(a)), obeying exact charge-conjugation symmetry at $\mu_B = 0$ ($dT_{\rm pc}/d\mu_B|_0 = -9.23\times 10^{-8}\,\mathrm{MeV}^{-1}$). Extracting $\kappa_2 \equiv -\frac{1}{2} T_{\rm pc}(0) (d^2 T_{\rm pc}/d\mu_B^2)|_{\mu_B=0}$ yields $\kappa_2 = \mathbf{0.01332}$ at $T_{\rm pc}(0) = 174.41\,\mathrm{MeV}$ (half-height $\sigma_{\rm norm}=0.5$, invariant between $h=50$ and $100\,\mathrm{MeV}$ to $5\times 10^{-7}$) and $\kappa_2 = \mathbf{0.01361}$ at $T_{\rm pc}(0) = 175.06\,\mathrm{MeV}$ (chiral inflection; Table~\ref{tab:kappa2}, Fig.~\ref{fig:f40_kappa2}(b)).
+
+To state precisely what this check establishes: our finite-temperature deconfinement model computes $\kappa_2$ within the PNJL sector whose Polyakov parameters ($\lambda=14, T_0=172\,\mathrm{MeV}, c_{\rm pert}=1.10, h=0.5$) were calibrated to HotQCD thermodynamics. Because calibrated PNJL models generically yield $\kappa_2 \in [0.01, 0.02]$ and lattice QCD error bands span $0.008\text{--}0.017$, this confirms \textbf{internal self-consistency of the calibrated PNJL sector} rather than an independent prediction of the heavy dilaton $W$.
+
+\begin{table}[t]
+\caption{Calibrated PNJL crossover curvature $\kappa_2$ consistency versus lattice QCD.}
+\label{tab:kappa2}
+\begin{ruledtabular}
+{\scriptsize
+\begin{tabular}{lcc}
+Determination / Benchmark & $T_{\rm pc}(0)\,[\mathrm{MeV}]$ & Curvature $\kappa_2$ \\
+\hline
+PNJL Half-height ($h=50, 100\,\mathrm{MeV}$) & $174.41$ & $\mathbf{0.01332}$ \\
+PNJL Chiral inflection ($-\partial\sigma/\partial T$) & $175.06$ & $\mathbf{0.01361}$ \\
+\hline
+HotQCD 2019~\cite{HotQCD2019} & $156.5 \pm 1.5$ & $0.012 \pm 0.004$ \\
+Wuppertal--Budapest 2020~\cite{WB2020} & $158.0 \pm 0.6$ & $0.0153 \pm 0.0018$ \\
+\end{tabular}}
+\end{ruledtabular}
+\end{table}
+
+\section{Derrick-Verified $O(3)$ Bounce Errata and Companion Revisions}\label{sec:errata}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper19_frontier40/fig4_derrick_o3_bounce_and_cascade.pdf}
+\caption{(a)~Unclipped adaptive DOP853 $O(3)$ bounce action $S_3(T)/T$ crossing $4\ln(T_*/H) = 170.6$ at $T_* = 316.71\,\mathrm{MeV}$ ($\beta/H = 2995$), with inset showing three-dimensional Derrick virial verification $|T_{\rm kin}+3V|/T_{\rm kin} \le 4.1\times 10^{-4}$ across the scan ($9.61\times 10^{-6}$ at $T_*$). (b)~Downstream cosmological observables surviving the corrected bounce transition.}
+\label{fig:f40_derrick}
+\end{figure*}
+
+Four numerical and labeling corrections have been propagated consistently through the codebase and updated companion preprints~\cite{KirichenkoPaper7,KirichenkoPaper11,KirichenkoPaper12,KirichenkoPaper14} (Table~\ref{tab:errata}, Fig.~\ref{fig:f40_derrick}):
+\begin{enumerate}
+\item \textbf{Derrick-verified $O(3)$ cosmological bounce:} Replacing a fixed-step clipped RK4 shooting grid (capped at $250\,\mathrm{MeV}$, $T_* = 210.65\,\mathrm{MeV}$) with adaptive unclipped RK45/DOP853 verified to $9.61\times 10^{-6}$ against Derrick's three-dimensional virial identity shifts nucleation to $T_* = 316.71\,\mathrm{MeV}$ ($\alpha = 0.02740, \beta/H = 2994.5$). The unsuppressed Tolman comb peak shifts to $159.17\,\mu\mathrm{Hz}$ ($\Omega_{\rm peak} h^2 = 1.018\times 10^{-15}$, stacked $1.533\times 10^{-15}$), while shock-lifetime suppression ($H\tau_{\rm sh}=0.033$) lowers the single sound-wave peak to $4.04\times 10^{-17}$ at $153.1\,\mu\mathrm{Hz}$ (PTA null $7.98\times 10^{-29}$). Scalar-glueball mesogenesis ($\mathrm{Br}\cdot\varepsilon_{\rm CP} = 4.59\times 10^{-7}$ at $f_{\rm gb}=5\%$) and helical void magnetic fields ($B_{\rm eff} = 2.80\times 10^{-13}\,\mathrm{G}$) continue to satisfy observational limits. Explicitly, this $T_* = 316.71\,\mathrm{MeV}$ first-order transition describes the effective pure-glue Migdal--Shifman dilaton condensate $W$, not the smooth $2+1$-flavor lattice QCD crossover at $156.5\,\mathrm{MeV}$ in Sec.~\ref{sec:kappa2}; decoupling the two thermal sectors remains an essential model assumption.
+\item \textbf{Compact-remnant, superheavy-channel, and Page-curve clarifications:} Updated analyses bracket the $3.40\,M_\odot$ GW190425 remnant explicitly over spins $a/M \in [0.20, 0.80]$ (horizonless transition above $a/M = 0.71$); separate $4n$ ($^{292}\mathrm{Lv}$, $3.84\,\mathrm{pb}$) from $3n$ ($^{293}\mathrm{Lv}$, $0.192\,\mathrm{pb}$) evaporation-residue labels in $^{48}\mathrm{Ca}+{}^{248}\mathrm{Cm}$; and distinguish the finite-time $\tau=20$ Page-curve ratio ($6.877\%$) from the exact extremal asymptote $S_{\rm BH}(M_{\rm crit})/S_{\rm BH}(5\,M_\odot) = 6.669\%$.
+\end{enumerate}
+
+\begin{table*}[t]
+\caption{Summary of numerical and labeling corrections propagated across updated companion preprints.}
+\label{tab:errata}
+\begin{ruledtabular}
+{\scriptsize
+\begin{tabular}{llcc}
+Subject & Companion Work & Previous (v1) Value / Label & Corrected Value / Status \\
+\hline
+Cosmological $O(3)$ bounce & Ref.~\cite{KirichenkoPaper7} & $T_*=210.65\,\mathrm{MeV}$, $\alpha=0.666$, $447.7\,\mu\mathrm{Hz}$ & $T_*=316.71\,\mathrm{MeV}$, $\alpha=0.0274$, $159.17\,\mu\mathrm{Hz}$ (virial $9.61{\times}10^{-6}$) \\
+Cosmological cascade & Ref.~\cite{KirichenkoPaper14} & $\mathrm{Br}\varepsilon_{\rm CP}=2.84{\times}10^{-8}$, $\Omega_{\rm SW}=6.0{\times}10^{-15}$ & $\mathrm{Br}\varepsilon_{\rm CP}=4.59{\times}10^{-7}$, $\Omega_{\rm SW}=4.04{\times}10^{-17}$ ($B_{\rm eff}=2.80{\times}10^{-13}\,\mathrm{G}$) \\
+GW190425 remnant spin & Remnant bracket & Single static $3.40\,M_\odot$ label & Spin bracket $a/M \in [0.20, 0.80]$ (horizonless above $0.71$) \\
+Lv channel labeling & Ref.~\cite{KirichenkoPaper11} & Ambiguous $^{293}\mathrm{Lv}$ ($4n$) label & $4n \to {}^{292}\mathrm{Lv}$ ($3.84\,\mathrm{pb}$) versus $3n \to {}^{293}\mathrm{Lv}$ ($0.192\,\mathrm{pb}$) \\
+Hayward Page plateau & Ref.~\cite{KirichenkoPaper12} & Finite $\tau=20$ value $6.88\%$ called plateau & Finite $\tau=20$ ($6.877\%$) approaches exact $6.669\%$ asymptote \\
+\end{tabular}}
+\end{ruledtabular}
+\end{table*}
+
+\section{Conclusions}\label{sec:concl}
+
+Within the two-condensate nuclear and vacuum framework, joint neutron-star and nuclear data favor softening the symmetry-energy slope to $L \approx 44\text{--}48\,\mathrm{MeV}$ ($\chi^2_8 = 13.14$), while leaving the $+2.62\sigma$ tension on PSR J0614$-$3329 as an open challenge for relativistic mean-field equations of state. On the compact-core side, Type-II Abelian--Higgs physics ($\kappa_{\rm GL} = 1.1247$) remains only a conditional hypothesis until radial magnetic flux generation without monopoles and short-distance saturation are resolved. Finally, the calibrated PNJL curvature $\kappa_2 = 0.0133\text{--}0.0136$ reflects internal consistency of the thermal deconfinement sector, and Derrick-verified $O(3)$ bounce shooting places the dilaton recondensation transition cleanly at $T_* = 316.71\,\mathrm{MeV}$.
+
+\paragraph*{Data and Code Availability.} All numerical solvers, statistical likelihood scripts, and test suites are publicly available at \url{https://github.com/infosave2007/vmf}.
+
+\begin{thebibliography}{99}
+\bibitem{KirichenkoPaper1} O.~Kirichenko, ``Bounded two-condensate chiral--gluon hadronic field theory: From nuclear matter saturation to finite nuclei, core--crust spinodals, and neutron-star structure,'' Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24569907}{doi:10.5281/zenodo.24569907}.
+\bibitem{KirichenkoPaper4} O.~Kirichenko, ``Nonsingular gravity from a bounded QCD vacuum condensate: Evading the Horndeski bounce no-go theorem, regular Hayward black-hole quasinormal modes, and observational tests for LiteBIRD, EHT, and LISA,'' Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24633046}{doi:10.5281/zenodo.24633046}.
+\bibitem{KirichenkoPaper7} O.~Kirichenko, ``Gravitational-wave echoes and cosmological phase-transition spectra in a bounded vacuum-condensate theory,'' Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24635513}{doi:10.5281/zenodo.24635513}.
+\bibitem{KirichenkoPaper8} O.~Kirichenko, ``Thermal QCD phase diagram, hyperonic neutron stars, Cassiopeia~A cooling, and pulsar glitches in a bounded two-condensate hadronic field theory,'' Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24635516}{doi:10.5281/zenodo.24635516}.
+\bibitem{KirichenkoPaper11} O.~Kirichenko, ``Protoneutron-star cooling, binary neutron-star post-merger frequencies, and superheavy $Z = 120$ fusion-evaporation cross sections in a two-condensate nuclear theory,'' Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24677256}{doi:10.5281/zenodo.24677256}.
+\bibitem{KirichenkoPaper12} O.~Kirichenko, ``Hawking evaporation of regular Hayward black holes, $^{229}\mathrm{Th}$ nuclear-clock bounds on vacuum drift, and tabletop quantum-gravity constraints,'' Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24680170}{doi:10.5281/zenodo.24680170}.
+\bibitem{KirichenkoPaper14} O.~Kirichenko, ``Ricci-triggered acoustic cuscuton cosmology on Planck, ACT DR6, DESI DR2, and Pantheon+, late-time structure growth, and sub-GeV dark-baryon phenomenology,'' Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24715509}{doi:10.5281/zenodo.24715509}.
+\bibitem{Read2009} J.~S.~Read, B.~D.~Lackey, B.~J.~Owen, and J.~L.~Friedman, ``Constraints on a phenomenologically parametrized neutron-star equation of state,'' \emph{Phys.\ Rev.\ D} \textbf{79}, 124032 (2009), \href{https://doi.org/10.1103/PhysRevD.79.124032}{doi:10.1103/PhysRevD.79.124032}.
+\bibitem{Hartle1967} J.~B.~Hartle, ``Slowly rotating relativistic stars. I. Equations of structure,'' \emph{Astrophys.\ J.} \textbf{150}, 1005--1029 (1967), \href{https://doi.org/10.1086/149400}{doi:10.1086/149400}.
+\bibitem{HartleThorne1968} J.~B.~Hartle and K.~S.~Thorne, ``Slowly rotating relativistic stars. II. Models for neutron stars and supermassive stars,'' \emph{Astrophys.\ J.} \textbf{153}, 807--834 (1968), \href{https://doi.org/10.1086/149707}{doi:10.1086/149707}.
+\bibitem{Hayward2006} S.~A.~Hayward, ``Formation and evaporation of nonsingular black holes,'' \emph{Phys.\ Rev.\ Lett.} \textbf{96}, 031103 (2006), \href{https://doi.org/10.1103/PhysRevLett.96.031103}{doi:10.1103/PhysRevLett.96.031103}.
+\bibitem{Fonseca2021} E.~Fonseca \emph{et al.}, ``Refined mass and geometric measurements of the high-mass PSR J0740+6620,'' \emph{Astrophys.\ J.\ Lett.} \textbf{915}, L12 (2021), \href{https://doi.org/10.3847/2041-8213/ac03b8}{doi:10.3847/2041-8213/ac03b8}.
+\bibitem{Salmi2024} T.~Salmi \emph{et al.}, ``The radius of the high-mass pulsar PSR J0740+6620 with 3.6 yr of NICER data,'' \emph{Astrophys.\ J.} \textbf{974}, 294 (2024), \href{https://doi.org/10.3847/1538-4357/ad5f1f}{doi:10.3847/1538-4357/ad5f1f}.
+\bibitem{Riley2019} T.~E.~Riley \emph{et al.}, ``A NICER view of PSR J0030+0451: Millisecond pulsar parameter estimation,'' \emph{Astrophys.\ J.\ Lett.} \textbf{887}, L21 (2019), \href{https://doi.org/10.3847/2041-8213/ab481c}{doi:10.3847/2041-8213/ab481c}.
+\bibitem{Choudhury2024} D.~Choudhury \emph{et al.}, ``A NICER view of the nearest and brightest millisecond pulsar: PSR J0437$-$4715,'' \emph{Astrophys.\ J.\ Lett.} \textbf{971}, L20 (2024), \href{https://doi.org/10.3847/2041-8213/ad5a6f}{doi:10.3847/2041-8213/ad5a6f}.
+\bibitem{Mauviard2025} L.~Mauviard \emph{et al.}, ``A NICER view of the 1.4 solar-mass edge-on pulsar PSR J0614$-$3329,'' \emph{Astrophys.\ J.} (2025), \href{https://arxiv.org/abs/2506.14883}{arXiv:2506.14883}.
+\bibitem{GW170817PRX} B.~P.~Abbott \emph{et al.} (LIGO Scientific and Virgo Collaborations), ``Properties of the binary neutron star merger GW170817,'' \emph{Phys.\ Rev.\ X} \textbf{9}, 011001 (2019), \href{https://doi.org/10.1103/PhysRevX.9.011001}{doi:10.1103/PhysRevX.9.011001}.
+\bibitem{Brown2013} B.~A.~Brown, ``Constraints on the Skyrme equations of state from properties of doubly magic nuclei,'' \emph{Phys.\ Rev.\ Lett.} \textbf{111}, 232502 (2013), \href{https://doi.org/10.1103/PhysRevLett.111.232502}{doi:10.1103/PhysRevLett.111.232502}.
+\bibitem{HotQCD2019} A.~Bazavov \emph{et al.} (HotQCD Collaboration), ``Chiral crossover in QCD at zero and non-zero chemical potentials,'' \emph{Phys.\ Lett.\ B} \textbf{795}, 15--21 (2019), \href{https://doi.org/10.1016/j.physletb.2019.05.013}{doi:10.1016/j.physletb.2019.05.013}.
+\bibitem{WB2020} S.~Borsanyi \emph{et al.} (Wuppertal--Budapest Collaboration), ``QCD crossover at finite chemical potential from lattice simulations,'' \emph{Phys.\ Rev.\ Lett.} \textbf{125}, 052001 (2020), \href{https://doi.org/10.1103/PhysRevLett.125.052001}{doi:10.1103/PhysRevLett.125.052001}.
+\end{thebibliography}
+
+\end{document}

@@ -91,7 +91,7 @@ def make_fig1(f17: dict[str, Any]) -> None:
     e_bind = np.array([sn["E_bind_1_40_1e53_erg"], sn["E_bind_1_60_1e53_erg"]])
     ax.axhspan(2.0, 4.0, color="#E8F6EC", alpha=0.9, label=r"SN 1987A observed neutrino band ($2\text{--}4\times 10^{53}\,\mathrm{erg}$)")
     ax.bar([0, 1], e_bind, width=0.42, color="#009E73", edgecolor="#111111", lw=0.7,
-           label=r"Frozen NVG-Bridge8 $\Delta E_{\rm bind} = (M_B - M_G)c^2$")
+           label=r"Two-condensate $\Delta E_{\rm bind} = (M_B - M_G)c^2$")
     for i, val in enumerate(e_bind):
         ax.text(i, val + 0.10, rf"${val:.2f}\times 10^{{53}}\,\mathrm{{erg}}$", ha="center", fontsize=8.0, color="#005533")
     ax.set_xticks([0, 1])
@@ -102,7 +102,7 @@ def make_fig1(f17: dict[str, Any]) -> None:
     ax.grid(True, axis="y")
     ax.legend(loc="upper left", fontsize=7.0, framealpha=0.94)
     ax.text(0.04, 0.12,
-            r"Honest 2nd-burst audit vs. Frontier 13 CEP:" + "\n" +
+            r"Second-burst threshold vs. PNJL CEP:" + "\n" +
             rf"  $T_{{\max}}^{{\rm PNS}} = {b2['max_core_T_reached_in_PNS_MeV']:.1f}\ \mathrm{{MeV}} < T_{{\rm CEP}} = {b2['frontier13_T_CEP_MeV']:.0f}\ \mathrm{{MeV}}$" + "\n" +
             r"  $c_s^2 > 0$ smoothly $\Rightarrow$ No 2nd QCD neutrino burst",
             transform=ax.transAxes, fontsize=7.3,
@@ -119,7 +119,7 @@ def make_fig2(f18: dict[str, Any]) -> None:
 
     # (a) M_thres across EOS branches vs GW170817 & GW190425
     ax = axes[0]
-    labels = ["Cold\nBridge-8", "Frontier 9\nHyperon", "Bridge 11\nHot 40 MeV"]
+    labels = ["Cold\nBaseline", "Hyperon\nBranch", "Hot\n40 MeV"]
     vals = [r["M_thres_mean_Msun"] for r in thres]
     errs = [0.5 * abs(r["M_thres_B17_Msun"] - r["M_thres_BBJ13_Msun"]) for r in thres]
     cols = ["#0072B2", "#CC79A7", "#D55E00"]
@@ -153,7 +153,7 @@ def make_fig2(f18: dict[str, Any]) -> None:
     ax.set_xticklabels([r"Equal mass ($q=1.0$)", r"Asymmetric ($q=0.75$)"])
     ax.set_ylim(0.0, 0.095)
     ax.set_ylabel(r"Ejecta mass [$M_\odot$]")
-    ax.set_title(r"(b) AT2017gfo Kilonova Ejecta Budget on NVG-Bridge8")
+    ax.set_title(r"(b) AT2017gfo Kilonova Ejecta Budget")
     ax.grid(True, axis="y")
     ax.legend(loc="upper left", fontsize=7.0, framealpha=0.94)
 
@@ -176,9 +176,9 @@ def make_fig3(f18: dict[str, Any]) -> None:
     ax.scatter([10.5, 14.5], [nc["f_peak_soft_kHz"], nc["f_peak_stiff_kHz"]], color="#888888", s=65, marker="s",
                label=r"Synthetic soft / stiff controls ($R_{1.6}=10.5, 14.5$ km)")
     ax.scatter([r16], [pm["f_peak_GW170817_137_137_kHz"]], color="#D55E00", s=95, marker="o", edgecolor="#111111", zorder=5,
-               label=rf"NVG-Bridge8 GW170817 ($f_{{\rm peak}}={pm['f_peak_GW170817_137_137_kHz']:.3f}$ kHz)")
+               label=rf"Two-condensate GW170817 ($f_{{\rm peak}}={pm['f_peak_GW170817_137_137_kHz']:.3f}$ kHz)")
     ax.axhline(pm["nu_f_GR_140_kHz_from_F3"], color="#0072B2", ls=":", lw=1.4,
-               label=rf"Frontier-3 cold GR $f$-mode $\nu_f^{{\rm GR}}(1.4)={pm['nu_f_GR_140_kHz_from_F3']:.3f}$ kHz")
+               label=rf"Cold GR $f$-mode $\nu_f^{{\rm GR}}(1.4)={pm['nu_f_GR_140_kHz_from_F3']:.3f}$ kHz")
     ax.set_xlabel(r"Neutron star radius $R_{1.6}\ [\mathrm{km}]$")
     ax.set_ylabel(r"Frequency $[\mathrm{kHz}]$")
     ax.set_title(r"(a) Post-Merger Peak Frequency $f_{\rm peak}$ & Controls")
