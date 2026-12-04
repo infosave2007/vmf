@@ -1,0 +1,172 @@
+{
+  "evidence_weight": 0.0,
+  "frontier_id": "FRONTIER12_RMODE_INSTABILITY_KEPLER_AND_VELA_GLITCHES",
+  "gates": {
+    "G1_kepler_limit_above_716Hz_for_all_masses": true,
+    "G2_ekman_window_quantifies_slow_pulsars_and_lmxb_crisis": true,
+    "G3_vela_crust_inertia_clears_entrainment_check": true,
+    "G4_timescale_scaling_laws_exact": true,
+    "all_gates_passed": true
+  },
+  "honest_caveats": [
+    "Zero empirical evidence weight (evidence_weight = 0.0).",
+    "Consistent LMXB stability at 620-716 Hz requires crustal Ekman boundary damping with slippage >= ~0.25 (or non-linear mode saturation), consistent with standard Levin-Ushomirsky neutron-star spin physics."
+  ],
+  "inherited_winner_zero_refit": {
+    "L_MeV": 60.0,
+    "Lambda_1_4": 575.289393489635,
+    "M_eff_over_M_N": 0.62,
+    "M_max_Msun": 2.093313062031398,
+    "R_1_4_km": 12.949524635145597,
+    "V0_minus_S_MeV": 640.9740670005253,
+    "abs_j_eff_diff_MeV": 0.6725666387106166,
+    "b6_MeV_minus2": 1.7132267987396961e-09,
+    "causality_pass": true,
+    "global_stability_pass": true,
+    "j_eff_011_MeV": 11.808582709888807,
+    "max_cs2_up_to_10n0": 0.4368503035601129,
+    "n0_fm3": 0.16,
+    "passes_primary_gate": true,
+    "zeta_RMF": 0.0165
+  },
+  "kepler_breakup_limits": [
+    {
+      "M_Msun": 1.2,
+      "R_km": 12.92,
+      "clears_716Hz_J1748": true,
+      "nu_Kepler_GR_Hz": 779.4946575259843,
+      "nu_Newton_Hz": 1367.8185948503233
+    },
+    {
+      "M_Msun": 1.4,
+      "R_km": 12.949524635145597,
+      "clears_716Hz_J1748": true,
+      "nu_Kepler_GR_Hz": 839.0726572669126,
+      "nu_Newton_Hz": 1472.3631162307188
+    },
+    {
+      "M_Msun": 1.6,
+      "R_km": 12.9,
+      "clears_716Hz_J1748": true,
+      "nu_Kepler_GR_Hz": 902.1769278716919,
+      "nu_Newton_Hz": 1583.095362968159
+    },
+    {
+      "M_Msun": 2.0,
+      "R_km": 12.15,
+      "clears_716Hz_J1748": true,
+      "nu_Kepler_GR_Hz": 1103.4861112083383,
+      "nu_Newton_Hz": 1936.342741411954
+    },
+    {
+      "M_Msun": 2.093313062031398,
+      "R_km": 11.45,
+      "clears_716Hz_J1748": true,
+      "nu_Kepler_GR_Hz": 1234.0283927358537,
+      "nu_Newton_Hz": 2165.4118676253934
+    }
+  ],
+  "observed_likelihood": null,
+  "observed_pulsar_stability_audit": [
+    {
+      "T_core_est_K": 20000000.0,
+      "below_kepler_and_nonlinear_window": true,
+      "linearly_stable_slip025": false,
+      "nu_crit_Ekman025_Hz": 398.653022698025,
+      "nu_crit_rigid_Ekman10_Hz": 658.1383908972019,
+      "pulsar": "PSR J1748-2446ad (ter5ad)",
+      "spin_Hz": 716.0
+    },
+    {
+      "T_core_est_K": 250000000.0,
+      "below_kepler_and_nonlinear_window": true,
+      "linearly_stable_slip025": false,
+      "nu_crit_Ekman025_Hz": 251.18336416588863,
+      "nu_crit_rigid_Ekman10_Hz": 415.7181016006439,
+      "pulsar": "4U 1608-52 (LMXB)",
+      "spin_Hz": 620.0
+    },
+    {
+      "T_core_est_K": 150000000.0,
+      "below_kepler_and_nonlinear_window": true,
+      "linearly_stable_slip025": false,
+      "nu_crit_Ekman025_Hz": 275.68115889856347,
+      "nu_crit_rigid_Ekman10_Hz": 456.2064879225135,
+      "pulsar": "SAX J1808.4-3658 (LMXB)",
+      "spin_Hz": 401.0
+    },
+    {
+      "T_core_est_K": 10000000.0,
+      "below_kepler_and_nonlinear_window": true,
+      "linearly_stable_slip025": true,
+      "nu_crit_Ekman025_Hz": 453.39014428625285,
+      "nu_crit_rigid_Ekman10_Hz": 746.6402086814018,
+      "pulsar": "PSR J0737-3039A",
+      "spin_Hz": 44.1
+    },
+    {
+      "T_core_est_K": 180000000.0,
+      "below_kepler_and_nonlinear_window": true,
+      "linearly_stable_slip025": true,
+      "nu_crit_Ekman025_Hz": 266.6811350328741,
+      "nu_crit_rigid_Ekman10_Hz": 441.3207741146833,
+      "pulsar": "Vela (PSR B0833-45)",
+      "spin_Hz": 11.2
+    },
+    {
+      "T_core_est_K": 400000000.0,
+      "below_kepler_and_nonlinear_window": true,
+      "linearly_stable_slip025": true,
+      "nu_crit_Ekman025_Hz": 230.5900706385588,
+      "nu_crit_rigid_Ekman10_Hz": 381.665934092241,
+      "pulsar": "Crab (PSR B0531+21)",
+      "spin_Hz": 30.2
+    }
+  ],
+  "rmode_instability_curve_1p4Msun": [
+    {
+      "T_core_K": 10000000.0,
+      "nu_crit_Ekman_slip025_Hz": 453.39014428625285,
+      "nu_crit_bare_core_Hz": 254.78806257364448
+    },
+    {
+      "T_core_K": 30000000.0,
+      "nu_crit_Ekman_slip025_Hz": 370.02025476655916,
+      "nu_crit_bare_core_Hz": 178.23238707826073
+    },
+    {
+      "T_core_K": 100000000.0,
+      "nu_crit_Ekman_slip025_Hz": 296.84728427995833,
+      "nu_crit_bare_core_Hz": 122.21641026289028
+    },
+    {
+      "T_core_K": 300000000.0,
+      "nu_crit_Ekman_slip025_Hz": 243.00531681983483,
+      "nu_crit_bare_core_Hz": 88.81532996629545
+    },
+    {
+      "T_core_K": 1000000000.0,
+      "nu_crit_Ekman_slip025_Hz": 195.18476492118592,
+      "nu_crit_bare_core_Hz": 65.30944458936081
+    },
+    {
+      "T_core_K": 3000000000.0,
+      "nu_crit_Ekman_slip025_Hz": 61.637938305503724,
+      "nu_crit_bare_core_Hz": 61.637938305503724
+    },
+    {
+      "T_core_K": 10000000000.0,
+      "nu_crit_Ekman_slip025_Hz": 370.13470501447193,
+      "nu_crit_bare_core_Hz": 370.13470501447193
+    }
+  ],
+  "schema_version": "nvg_frontier12_rmode_window_glitches.v1",
+  "source_sha256": "417135641a3268a67f5a14fd368f4188e0e7540792d203dc9e12e378b866e314",
+  "status": "PASS_RMODE_INSTABILITY_AND_GLITCH_AUDIT_ZERO_EVIDENCE",
+  "vela_glitch_entrainment_audit": {
+    "G_Vela_activity": 0.016,
+    "I_crust_over_I_percent": 4.929074138188954,
+    "max_tolerated_neutron_entrainment_m_star_over_m": 3.0806713363680958,
+    "passes_bare_crust_1_4pct": true
+  }
+}

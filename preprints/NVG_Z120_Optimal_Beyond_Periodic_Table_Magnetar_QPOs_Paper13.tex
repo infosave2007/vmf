@@ -1,0 +1,139 @@
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\begin{document}
+
+\title{Optimal $Z=120$ Synthesis Routes with Oriented $^{249}\mathrm{Cf}$ Targets,\\
+the Superheavy Coulomb Cliff to $Z=124\text{--}130$ and $r$-Process Cutoff,\\
+and Magnetar Crust Seismology on Frozen \texttt{NVG-Bridge8}}
+
+\author{Oleg Kirichenko}
+\email{urevich55@gmail.com}
+\affiliation{Independent Researcher; Verification Archive: \texttt{github.com/infosave2007/vmf}}
+
+\date{November 30, 2026}
+
+\begin{abstract}
+Holding the two-condensate \texttt{NVG-Bridge8} Lagrangian strictly frozen ($k_{\rm fin,nuc} = 0$, \texttt{evidence\_weight = 0.0}, \texttt{observed\_likelihood = None}), I connect laboratory superheavy-element synthesis, astrophysical $r$-process nucleosynthesis, and neutron-star crust elasticity across three zero-refit studies (\texttt{Frontiers~21}, \texttt{25}, and \texttt{26}): (i)~Evaluating ten fusion--evaporation reactions to $Z=120$ proves a sharp dichotomy between pure nuclear cross section and real-world event yield: $^{48}\mathrm{Ca}+{}^{257}\mathrm{Fm}\to{}^{305}120^*$ maximizes the cross section ($103.4\,\mathrm{pb}$, $746\times$ above $^{50}\mathrm{Ti}+{}^{249}\mathrm{Cf}$), yet target scarcity restricts $^{257}\mathrm{Fm}$ ($\sim 1\,\mathrm{pg}$) to $7.8\times 10^{-4}\,\mathrm{events/day}$, making $^{50}\mathrm{Ti}+{}^{249}\mathrm{Cf}$ ($138.5\,\mathrm{fb}$, $0.325\,\mathrm{events/day} = 3.07\,\mathrm{days/event}$ at $6\,\mathrm{p}\mu\mathrm{A}$) the optimal realistic route today. Exact 2D $(E^*, \theta)$ polarized-target scans on prolate $^{249}\mathrm{Cf}$ ($B_{\rm belly}=225.8\,\mathrm{MeV}$, $B_{\rm tip}=197.3\,\mathrm{MeV}$) uncover a regime crossover: moderate barrier steepness ($\alpha_{\rm el}\leq 4\,\mathrm{fm}^{-1}$) favors cooler tip collisions ($215.7\text{--}227.3\,\mathrm{fb}$ at $E^*=38\text{--}42\,\mathrm{MeV}$), whereas ultra-sharp hindrance ($\alpha_{\rm el}=6\,\mathrm{fm}^{-1}$) flips to belly collisions ($209.6\,\mathrm{fb}$ at $54\,\mathrm{MeV}$; spherical control $= 1.000$). Multi-nucleon transfer with a doubly-magic $^{208}\mathrm{Pb}$ sink fails algebraically for actinide pairs due to a $4\text{--}14$ proton deficit. (ii)~Extending \texttt{Frontier~10} fission barriers and \texttt{Frontier~20}'s single calibrated $P_{\rm CN,ref} = 4.626\times 10^{-4}$ past $Z=120$ exposes a steep Coulomb cliff: peak cross sections plummet from $138.5\,\mathrm{fb}$ ($Z=120$) to $30.2\,\mathrm{ab}$ ($^{54}\mathrm{Cr}+{}^{252}\mathrm{Cf}$, $38.8\,\mathrm{yr/event}$) and $1.98\,\mathrm{ab}$ ($^{54}\mathrm{Cr}+{}^{249}\mathrm{Cf}$) at $Z=122$, and to $0.71\,\mathrm{ab}$ ($^{58}\mathrm{Fe}+{}^{252}\mathrm{Cf}$, $1657\,\mathrm{yr/event}$) at $Z=124$, while $1\,\mu\mathrm{s}$ separator lifetimes terminate at $Z=130$ ($2.9\,\mathrm{ns}$). Along $N=184$ in binary neutron-star merger ejecta (\texttt{GW170817}), neutron-induced fission ($B_f < S_n$) opens at $Z_{\rm wall}=116 < 120$, barring natural $r$-process production of $Z=120$. (iii)~Using \texttt{Bridge-9A}'s exact dynamical spinodal crust ($L=60\,\mathrm{MeV}$, $n_t^{\rm dyn}=0.0785\,\mathrm{fm}^{-3}$, $R_{1.4}=12.958\,\mathrm{km}$, $\Delta R_{\rm crust}=1.265\,\mathrm{km}$), normal-crust magnetar torsional frequencies ($\nu_{0,2}=25.0\,\mathrm{Hz}$, $\nu_{0,3}=39.5\,\mathrm{Hz}$, $\nu_{1,2}=446.2\,\mathrm{Hz}$, spanning $17.7\text{--}30.0\,\mathrm{Hz}$ and $315.5\text{--}536.3\,\mathrm{Hz}$ with pasta/superfluid systematics) cleanly bracket \texttt{SGR~1806-20} QPOs, with crust-breaking field $B_{\rm break}=2.14\times 10^{15}\,\mathrm{G}$, elastic mountain ceilings $\epsilon_{\max}^{\rm UCB}=7.48\times 10^{-6}$ ($\epsilon_{\max}^{\rm soft}=1.09\times 10^{-7}$), and LVK O3/O4 vs.\ Einstein Telescope continuous-GW bounds ($0.0$ fluid control).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+In \texttt{Papers~6}, \texttt{9}, and \texttt{11}~\cite{Paper6Zenodo,Paper9Zenodo,Paper11Zenodo}, zero-refit \texttt{NVG-Bridge8} Dirac--Hartree and deformed Strutinsky--Nilsson calculations established $Z=120$ ($N=172, 184$) as a dominant shell-stabilized island and predicted $^{50}\mathrm{Ti}+{}^{249}\mathrm{Cf} \to {}^{299}120^* + 4n$ at $138.5\,\mathrm{fb}$ ($3.1\,\mathrm{days/event}$ at $6\,\mathrm{p}\mu\mathrm{A}$). Concurrently, \texttt{Paper~1} (\texttt{Bridge-9A})~\cite{Paper1Zenodo} derived the dynamical core--crust transition ($n_t^{\rm dyn} = 0.0785\,\mathrm{fm}^{-3}$, $x_p^t = 0.0263$, $\Delta R_{\rm crust} = 1.265\,\mathrm{km}$, $I_{\rm crust}/I = 4.929\%$) across eight primary-gate survivors. Here I unify the experimental optimization of $Z=120$, the post-$Z=120$ end of the periodic table and $r$-process wall, and neutron-star crust elasticity (\texttt{Frontiers~21}, \texttt{25}, \texttt{26}; strictly \texttt{evidence\_weight = 0.0}, $k_{\rm fin,nuc}=0$).
+
+\section{Optimal $Z=120$ Routes, Oriented $^{249}\mathrm{Cf}$, and MNT Limits}\label{sec:f21}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper13_z120_beyond_magnetar/fig1_z120_ten_routes_and_oriented_249cf.pdf}
+\caption{(a) Comparison of nine hot-fusion routes to $Z=120$ (\texttt{Frontier~21}): pure nuclear peak cross section $\sigma_{\rm ER}$ (blue) vs.\ realistic laboratory production yield (orange) accounting for target availability and RIB intensity. $^{48}\mathrm{Ca}+{}^{257}\mathrm{Fm}$ ($103.4\,\mathrm{pb}$) wins pure cross section, while $^{50}\mathrm{Ti}+{}^{249}\mathrm{Cf}$ ($0.325\,\mathrm{events/day}$) wins practical rate today. (b) Exact 2D $(E^*, \theta)$ orientation scan for $^{50}\mathrm{Ti}+{}^{249}\mathrm{Cf}$ revealing tip-vs-belly crossover with quasi-fission steepness $\alpha_{\rm el}$.}
+\label{fig:f21_routes}
+\end{figure*}
+
+\begin{table*}[t]
+\caption{Selected $Z=120$ synthesis routes contrasting nuclear cross section with realistic laboratory event rates (\texttt{Frontier~21}, $k_{\rm fin,nuc}=0$, \texttt{evidence\_weight = 0.0}).}
+\label{tab:f21}
+\begin{ruledtabular}
+{\scriptsize
+\begin{tabular}{lccccccc}
+Reaction & Ch. & $E_{\rm lab}$ [MeV] & $\sigma_{\rm ER}^{\rm peak}$ [fb] & Ideal $6\,\mathrm{p}\mu\mathrm{A}$ [$\mathrm{day}^{-1}$] & Realistic Target / Beam & Real Yield [$\mathrm{day}^{-1}$] & Time / Event \\
+\hline
+$^{48}\mathrm{Ca}+{}^{257}\mathrm{Fm}$ & $3n$ & $223.4$ & $103{,}389$ & $235.2$ & $1\,\mathrm{pg}$ ($T_{1/2}=100.5\,\mathrm{d}$) & $7.84\times 10^{-4}$ & $1276\,\mathrm{d}$ \\
+$^{54}\mathrm{Ti}+{}^{249}\mathrm{Cf}$ & $3n$ & $249.4$ & $454.3$ & $1.07$ & FRIB RIB ($T_{1/2}=2.1\,\mathrm{s}$) & $2.85\times 10^{-5}$ & $96.1\,\mathrm{yr}$ \\
+$^{49}\mathrm{Sc}+{}^{254}\mathrm{Es}$ & $4n$ & $242.7$ & $194.6$ & $0.448$ & $\mu\mathrm{g}$ target + RIB & $3.99\times 10^{-8}$ & $>10^4\,\mathrm{yr}$ \\
+$^{50}\mathrm{Ti}+{}^{249}\mathrm{Cf}$ & $4n$ & $258.7$ & $138.55$ & $0.325$ & $0.3\,\mathrm{mg/cm^2}$, $6\,\mathrm{p}\mu\mathrm{A}$ & $\mathbf{0.325}$ & $\mathbf{3.07\,\mathrm{d}}$ \\
+$^{50}\mathrm{Ti}+{}^{252}\mathrm{Cf}$ & $4n$ & $252.4$ & $41.78$ & $0.0969$ & $0.3\,\mathrm{mg/cm^2}$, $6\,\mathrm{p}\mu\mathrm{A}$ & $0.0969$ & $10.3\,\mathrm{d}$ \\
+$^{54}\mathrm{Cr}+{}^{248}\mathrm{Cm}$ & $4n$ & $279.0$ & $1.512$ & $0.00356$ & $0.3\,\mathrm{mg/cm^2}$, $6\,\mathrm{p}\mu\mathrm{A}$ & $0.00356$ & $280.5\,\mathrm{d}$ \\
+$^{88}\mathrm{Sr}+{}^{208}\mathrm{Pb}$ (ctrl) & $4n$ & $477.5$ & $4.4\times 10^{-5}$ & $1.2\times 10^{-7}$ & $z_{\rm eff}=300.4$ cutoff & $1.2\times 10^{-7}$ & $>10^4\,\mathrm{yr}$ \\
+\end{tabular}}
+\end{ruledtabular}
+\end{table*}
+
+Auditing ten candidate channels to $Z=120$ using the \texttt{Frontier~20} DNS model~\cite{Paper11Zenodo} (Table~\ref{tab:f21} and Fig.~\ref{fig:f21_routes}(a)) resolves whether exotic beams or actinide targets can outperform $^{50}\mathrm{Ti}+{}^{249}\mathrm{Cf}$:
+\begin{enumerate}
+\item \emph{Cross section vs.\ luminosity inversion:} $^{48}\mathrm{Ca}+{}^{257}\mathrm{Fm}$ ($z_{\rm eff}=200.2$) and neutron-rich FRIB $^{54}\mathrm{Ti}+{}^{249}\mathrm{Cf}$ reach $103.4\,\mathrm{pb}$ and $454.3\,\mathrm{fb}$, respectively, yet femto/picogram $^{257}\mathrm{Fm}$ availability and $10^{8}\text{--}10^{9}\,\mathrm{pps}$ RIB fluxes leave them $10^2\text{--}10^4\times$ slower per event than stable $^{50}\mathrm{Ti}+{}^{249}\mathrm{Cf}$ at $6\,\mathrm{p}\mu\mathrm{A}$ ($3.07\,\mathrm{days/event}$). Cold fusion ($^{88}\mathrm{Sr}+{}^{208}\mathrm{Pb}$, $44\,\mathrm{zb}$) fails via quasi-fission ($z_{\rm eff}=300.4$).
+\item \emph{Oriented $^{249}\mathrm{Cf}$ ($\beta_2=0.25, \beta_4=0.05$) 2D crossover:} Integrating exact Bass barrier $B(\theta)$ over polar alignment $\theta \in [0,\pi/2]$ ($B_{\rm belly}=225.8\,\mathrm{MeV}$, $B_{\rm tip}=197.3\,\mathrm{MeV}$) shows opposing orientation trends controlled by the elongation quasi-fission steepness $\alpha_{\rm el}$ (Fig.~\ref{fig:f21_routes}(b)): for $\alpha_{\rm el} = 1\text{--}4\,\mathrm{fm}^{-1}$, cooler polar tip capture wins at $E^* = 38\text{--}42\,\mathrm{MeV}$ ($215.7\text{--}227.3\,\mathrm{fb}$, $1.4\text{--}2.1\times$ isotropic), whereas extreme compactness hindrance ($\alpha_{\rm el} = 6\,\mathrm{fm}^{-1}$) flips to belly collisions ($209.6\,\mathrm{fb}$ at $54\,\mathrm{MeV}$, $36\times$ above tip; spherical $\beta_2=\beta_4=0$ negative control $= 1.000000$).
+\item \emph{Algebraic multi-nucleon transfer (\texttt{MNT}) block:} Reaching $^{304}120$ via a doubly-magic $^{208}\mathrm{Pb}$ ($Z=82$) sink requires total entrance charge $Z_{\rm tot} = 202$, whereas actinide collisions ($^{238}\mathrm{U}+{}^{248}\mathrm{Cm}$ to $^{249}\mathrm{Cf}+{}^{249}\mathrm{Cf}$) provide $Z_{\rm tot} = 188\text{--}196$, leaving a $6\text{--}14$ proton deficit even before dynamics.
+\end{enumerate}
+
+\section{Beyond $Z=120$: Coulomb Cliff and $r$-Process Cutoff}\label{sec:f25}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper13_z120_beyond_magnetar/fig2_beyond_z120_coulomb_cliff_and_rprocess.pdf}
+\caption{(a) Calibrated fusion--evaporation Coulomb cliff from $Z=120$ ($138.5\,\mathrm{fb}$) to $Z=122$ ($30.2\,\mathrm{ab}$ on $^{252}\mathrm{Cf}$, $1.98\,\mathrm{ab}$ on $^{249}\mathrm{Cf}$) and $Z=124$ ($0.71\,\mathrm{ab}$), alongside no-shell LDM negative controls (black crosses). (b) BNS-merger $r$-process barrier $B_f(Z, 184)$ vs.\ neutron separation energy $S_n(Z, 184)$ crossing at $Z_{\rm wall}=116 < 120$.}
+\label{fig:f25_beyond}
+\end{figure*}
+
+Applying \texttt{Frontier~10}'s deformed potential-energy surfaces and \texttt{Frontier~20}'s frozen $P_{\rm CN,ref} = 4.626\times 10^{-4}$~\cite{Paper9Zenodo,Paper11Zenodo} beyond $Z=120$ uncovers a two-front barrier (Fig.~\ref{fig:f25_beyond} and Table~\ref{tab:f25}):
+\begin{itemize}
+\item \emph{Laboratory Coulomb cliff and lifetime decay:} Moving two protons above $Z=120$ drops $\sigma_{\rm ER}$ from $138.55\,\mathrm{fb}$ ($3.09\,\mathrm{d/event}$) to $30.2\,\mathrm{ab}$ ($^{54}\mathrm{Cr}+{}^{252}\mathrm{Cf}$, $38.8\,\mathrm{yr/event}$) and $1.98\,\mathrm{ab}$ ($^{54}\mathrm{Cr}+{}^{249}\mathrm{Cf}$, $592\,\mathrm{yr/event}$; no-shell LDM control collapses by $35.4\times = 1.55\,\mathrm{decades}$), and to $0.707\,\mathrm{ab}$ ($1657\,\mathrm{yr/event}$) for $^{58}\mathrm{Fe}+{}^{252}\mathrm{Cf} \to {}^{310}124^*$. Longest-lived frozen-\texttt{Bridge8} isotopes lose millisecond detectability immediately above $Z=120$ ($^{304}122$: $21\,\mu\mathrm{s}$, $^{318}124$: $7.6\,\mu\mathrm{s}$), and microsecond separator reach ($T_{1/2} \geq 1\,\mu\mathrm{s}$) terminates at $Z=130$ ($\log_{10}(T_{\rm SF}/\mathrm{s}) = -8.54$, $2.9\,\mathrm{ns}$). Adding a hypothetical $Z=126$ spherical shell ($-3.5\,\mathrm{MeV}$) would lift $B_f(^{310}126)$ from $2.67$ to $6.17\,\mathrm{MeV}$.
+\item \emph{BNS $r$-process cutoff at $Z_{\rm wall}=116$:} In \texttt{GW170817}-like merger ejecta ($0.031\text{--}0.076\,M_\odot$~\cite{Paper11Zenodo}), marching up the $N=184$ waiting shell hits $B_f(116, 184) = 6.05\,\mathrm{MeV} < S_n(116, 184) = 6.48\,\mathrm{MeV}$ at $Z_{\rm wall} = 116$ (Fig.~\ref{fig:f25_beyond}(b)), closing natural $r$-process access to $Z=120$ via neutron-induced fission cycling.
+\end{itemize}
+
+\begin{table}[t]
+\caption{Coulomb cliff from $Z=120$ to $Z=124$ on frozen $P_{\rm CN,ref} = 4.626\times 10^{-4}$ (\texttt{Frontier~25}, $k_{\rm fin,nuc}=0$).}
+\label{tab:f25}
+\begin{ruledtabular}
+{\scriptsize
+\begin{tabular}{lcccc}
+Reaction & $Z_{\rm CN}$ & Ch. ($E^*$) & $\sigma_{\rm ER}^{\rm peak}$ & Time ($6\,\mathrm{p}\mu\mathrm{A}$) \\
+\hline
+$^{50}\mathrm{Ti}+{}^{249}\mathrm{Cf}$ & $120$ & $4n$ ($42$ MeV) & $138.55\ \mathrm{fb}$ & $3.09\ \mathrm{d}$ \\
+$^{54}\mathrm{Cr}+{}^{252}\mathrm{Cf}$ & $122$ & $4n$ ($42$ MeV) & $30.21\ \mathrm{ab}$ & $38.8\ \mathrm{yr}$ \\
+$^{54}\mathrm{Cr}+{}^{249}\mathrm{Cf}$ & $122$ & $3n$ ($34$ MeV) & $1.980\ \mathrm{ab}$ & $591.5\ \mathrm{yr}$ \\
+$^{58}\mathrm{Fe}+{}^{252}\mathrm{Cf}$ & $124$ & $4n$ ($40$ MeV) & $0.707\ \mathrm{ab}$ & $1657\ \mathrm{yr}$ \\
+$^{58}\mathrm{Fe}+{}^{249}\mathrm{Cf}$ & $124$ & $3n$ ($36$ MeV) & $2.28\times 10^{-3}\ \mathrm{ab}$ & $5.1\times 10^5\ \mathrm{yr}$ \\
+\end{tabular}}
+\end{ruledtabular}
+\end{table}
+
+\section{Magnetar Torsional QPOs and Crust Mountains}\label{sec:f26}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper13_z120_beyond_magnetar/fig3_magnetar_torsional_qpos.pdf}
+\caption{(a) Fundamental torsional QPO frequencies $\nu_{0,\ell}$ ($\ell=2\text{--}10$) for the frozen \texttt{Bridge-9A} winner ($L=60\,\mathrm{MeV}, R_{1.4}=12.958\,\mathrm{km}, \Delta R_{\rm crust}=1.265\,\mathrm{km}$) with pasta-halved and superfluid-decoupled systematic band, confronted with \texttt{SGR~1806-20}. (b) Fundamental $\nu_{0,2}$ and radial overtone $\nu_{1,2}$ across all 8 \texttt{Bridge-8} survivors.}
+\label{fig:f26_qpo}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper13_z120_beyond_magnetar/fig4_crust_mountains_and_cw_gw.pdf}
+\caption{(a) Elastic mountain ellipticity ceilings ($\epsilon_{\max}^{\rm UCB} = 7.48\times 10^{-6}$, Gittins-softened $1.09\times 10^{-7}$) compared against \texttt{LVK O3/O4} implied upper bounds on four Galactic pulsars. (b) Predicted maximum continuous-GW strains $h_0$ relative to \texttt{LVK} limits and the $10^{-27}$ Einstein Telescope coherent reach (fluid control $\mu\to 0 \implies h_0\equiv 0$).}
+\label{fig:f26_cw}
+\end{figure*}
+
+Evaluating Strohmayer's Coulomb-crystal shear modulus~\cite{Strohmayer1991} at the \texttt{Bridge-9A} dynamical core--crust boundary ($L=60\,\mathrm{MeV}$, $n_t^{\rm dyn} = 0.0785\,\mathrm{fm}^{-3}$, $\varepsilon_t = 74.24\,\mathrm{MeV/fm^3}$, $x_p^t = 0.0263$) yields $\mu_t = 3.64\times 10^{30}\,\mathrm{erg/cm^3}$ and normal shear speed $v_s = 1.66\times 10^8\,\mathrm{cm/s}$. Using Samuelsson--Andersson GR redshifts~\cite{Samuelsson2007} at $1.4\,M_\odot$ ($R=12.958\,\mathrm{km}, \Delta R=1.265\,\mathrm{km}$):
+\begin{itemize}
+\item \emph{Magnetar QPOs:} Normal-crust fundamentals $\nu_{0,2} = 25.0\,\mathrm{Hz}$, $\nu_{0,3} = 39.5\,\mathrm{Hz}$, $\nu_{0,4} = 53.0\,\mathrm{Hz}$, and radial overtone $\nu_{1,2} = 446.2\,\mathrm{Hz}$ (ranging across $17.7\text{--}30.0\,\mathrm{Hz}$ and $315.5\text{--}536.3\,\mathrm{Hz}$ under pasta softening and dripped-neutron superfluid decoupling) bracket the observed \texttt{SGR~1806-20} (`18, 26, 30, 92.5, 150, 625 Hz`) and \texttt{SGR~1900+14} (`28, 53.5, 84, 155 Hz`) flare spectra~\cite{Israel2005,Strohmayer2006} (Fig.~\ref{fig:f26_qpo}), with a magnetar crust-breaking field $B_{\rm break} = 2.14\times 10^{15}\,\mathrm{G}$ ($\sigma_{\max} = 0.1$~\cite{Horowitz2009}).
+\item \emph{Mountains and continuous GWs:} Integrating elastic shear stress across the crust ($I_{zz}=1.625\times 10^{45}\,\mathrm{g\,cm^2}$) gives $\epsilon_{\max}^{\rm UCB} = 7.48\times 10^{-6}$ ($7.48\times 10^{-7}$ at $\sigma_{\max}=0.01$) and Gittins-softened~\cite{Ushomirsky2000,Gittins2021} $\epsilon_{\max}^{\rm soft} = 1.09\times 10^{-7}$. At these ceilings, `Crab` and `Vela` sit $5\text{--}7\times$ below current \texttt{LVK O3/O4} upper limits ($h_0^{\rm UCB} \approx 2.24\times 10^{-26}$ vs.\ $1.1\text{--}1.5\times 10^{-25}$) yet remain reachable for Einstein Telescope, whereas \texttt{LVK} already constrains MSPs `J0711-6830` and `J0437-4715` below $\epsilon < 5.6\times 10^{-9}$ (Fig.~\ref{fig:f26_cw}). Turning off crustal shear ($\mu \to 0$) sets all $\nu_{n,\ell}, B_{\rm break}, \epsilon_{\max}, h_0 \equiv 0.0$.
+\end{itemize}
+
+\section{Scientific Boundaries and Conclusions}\label{sec:concl}
+
+All computations enforce \texttt{evidence\_weight = 0.0}, \texttt{observed\_likelihood = None}, and $k_{\rm fin,nuc}=0$; verification code and JSON outputs reside in \texttt{verification/} (\nolinkurl{nvg_frontier21_z120_optimal_synthesis_routes.py}, \nolinkurl{nvg_frontier25_beyond_z120_end_periodic_table_rprocess.py}, \nolinkurl{nvg_frontier26_magnetar_qpos_crust_mountains_cw.py}, \nolinkurl{nvg_paper13_z120_beyond_magnetar_figures.py}, \nolinkurl{test_nvg_frontier21_z120_optimal_routes.py}, and \nolinkurl{test_nvg_cycle10_frontiers.py}). Zero-refit \texttt{NVG-Bridge8} predicts $^{50}\mathrm{Ti}+{}^{249}\mathrm{Cf}$ as today's fastest $Z=120$ laboratory route ($3.07\,\mathrm{d/event}$), quantifies the attobarn cliff past $Z=120$ and the $Z_{\rm wall}=116$ $r$-process barrier, and matches magnetar crustal QPO bands without additional parameters.
+
+\begin{thebibliography}{99}
+\bibitem{Paper1Zenodo} O.~Kirichenko, Zenodo preprint, \href{https://doi.org/10.5281/zenodo.24569907}{doi:10.5281/zenodo.24569907} (2026).
+\bibitem{Paper6Zenodo} O.~Kirichenko, Zenodo preprint, \href{https://doi.org/10.5281/zenodo.24633053}{doi:10.5281/zenodo.24633053} (2026).
+\bibitem{Paper9Zenodo} O.~Kirichenko, Zenodo preprint, \href{https://doi.org/10.5281/zenodo.24635518}{doi:10.5281/zenodo.24635518} (2026).
+\bibitem{Paper11Zenodo} O.~Kirichenko, Zenodo preprint, \href{https://doi.org/10.5281/zenodo.24677256}{doi:10.5281/zenodo.24677256} (2026).
+\bibitem{Oganessian2006} Yu.~Ts.~Oganessian \textit{et al.}, Phys. Rev. C \textbf{74}, 044602 (2006).
+\bibitem{Strohmayer1991} T.~Strohmayer \textit{et al.}, Astrophys. J. \textbf{375}, 679 (1991).
+\bibitem{Samuelsson2007} L.~Samuelsson and N.~Andersson, Mon. Not. R. Astron. Soc. \textbf{374}, 256 (2007).
+\bibitem{Israel2005} G.~L.~Israel \textit{et al.}, Astrophys. J. Lett. \textbf{628}, L53 (2005).
+\bibitem{Strohmayer2006} T.~E.~Strohmayer and A.~L.~Watts, Astrophys. J. \textbf{653}, 593 (2006).
+\bibitem{Horowitz2009} C.~J.~Horowitz and K.~Kadau, Phys. Rev. Lett. \textbf{102}, 191102 (2009).
+\bibitem{Ushomirsky2000} G.~Ushomirsky, C.~Cutler, and L.~Bildsten, Mon. Not. R. Astron. Soc. \textbf{319}, 902 (2000).
+\bibitem{Gittins2021} F.~Gittins, N.~Andersson, and D.~I.~Jones, Mon. Not. R. Astron. Soc. \textbf{500}, 5570 (2021).
+\end{thebibliography}
+
+\end{document}

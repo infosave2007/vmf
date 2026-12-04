@@ -1,0 +1,167 @@
+\documentclass[aps,prc,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\begin{document}
+
+\title{From Heavy-Ion Collisions to Binary Neutron-Star Mergers:\\
+Zero-Refit Net-Baryon Cumulants, Lattice-QCD Hadronic Thermodynamics,\\
+and Hot Post-Merger Thermal Support in a Bounded Two-Condensate Theory}
+
+\author{Oleg Kirichenko}
+\email{urevich55@gmail.com}
+\affiliation{Independent Researcher; Verification Archive: \texttt{github.com/infosave2007/vmf}}
+
+\date{November 28, 2026}
+
+\begin{abstract}
+Across Papers~1 and~2~\cite{Paper1Zenodo,Paper2Zenodo}, the frozen two-condensate chiral--gluon hadronic Lagrangian (\texttt{NVG-Bridge8}, fixed exclusively at nuclear saturation with $k_{\rm fin,nuc} = 0$) bridged finite nuclei, dynamical core--crust spinodals, and near-conformal $2.1\,M_\odot$ neutron stars without deconfinement. Here (\texttt{Bridge 11}), I subject the \emph{exact same un-refitted Lagrangian} to three high-energy and finite-temperature tests spanning relativistic heavy-ion collisions, lattice QCD at $\mu_B = 0$, and hot binary neutron-star (BNS) post-merger remnants: (i) Along the Cleymans chemical freeze-out curve ($\sqrt{s_{NN}} = 200 \to 3.0\,\mathrm{GeV}$), \texttt{NVG-Bridge8} predicts a monotonic repulsive suppression of net-baryon kurtosis $\kappa\sigma^2 = \chi_4^B/\chi_2^B$ from $0.904$ ($200\,\mathrm{GeV}$) to $0.661$ ($19.6\,\mathrm{GeV}$), $0.277$ ($7.7\,\mathrm{GeV}$), and $0.087$ ($3.0\,\mathrm{GeV}$)—strongly below the ideal quantum Fermi gas ($0.994 \to 0.885$)—alongside a non-monotonic skewness turnover $S\sigma = \chi_3^B/\chi_2^B$ peaking at $0.786$ ($11.5\,\mathrm{GeV}$), verified via thermodynamic susceptibility consistency $|\chi_2(\partial n_B/\partial\mu_B) - \chi_2(\partial^2 P/\partial\mu_B^2)| \le 3.4\times 10^{-5}$ and compared against five RMF functionals and STAR BES-I/BES-II net-proton data. (ii) Adding zero-refit Particle Data Group light mesons and vacuum-mass $SU(3)$ octet/decuplet baryons at $\mu_B=0$ reproduces continuum $(2+1)$-flavor HotQCD pressure and interaction measure below the pseudocritical temperature ($T = 130\,\mathrm{MeV}$: $P/T^4 = 0.422$ vs.\ $0.43\pm 0.06$, $I/T^4 = 0.889$ vs.\ $0.90\pm 0.12$; $T = 140\,\mathrm{MeV}$: $0.498$ vs.\ $0.52$, $1.156$ vs.\ $1.24$), while scanning baryon-resonance chiral couplings locates a tricritical boundary at $x_s^{\rm crit} \approx 0.68$, showing transparently why hadronic resonances alone cannot produce a smooth $156.5\,\mathrm{MeV}$ crossover without partonic degrees of freedom. (iii) For hot BNS post-merger matter ($T = 10\text{--}60\,\mathrm{MeV}$, $0.5\text{--}6\,n_0$), the thermal adiabatic index $\Gamma_{\rm th}(n_B, T) = 1 + P_{\rm th}/\varepsilon_{\rm th}$ peaks sharply at $\approx 2.09$ ($1.5\,n_0$) before softening toward $\approx 1.42$ ($6\,n_0$) via chiral restoration, matching the exact Constantinou--Muccioli--Prakash--Lattimer Fermi-liquid limit to $0.36\%$. Crucially, Stueckelberg gluon-gap hardening ($W/W_0 > 1$ for $n_B > 3.6\,n_0$) survives up to $T = 60\,\mathrm{MeV}$ in both symmetric and pure neutron matter ($W/W_0 = 1.0015$ at $6\,n_0$), supporting causal hot post-merger stars up to $M_{\max}(40\,\mathrm{MeV}) = 2.155\,M_\odot$ with positive central trace anomaly $\Delta = +0.0224$ (\texttt{evidence\_weight = 0.0}).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+A unified effective field theory of strong-interaction matter must be confronted not only with cold atomic nuclei and isolated neutron stars~\cite{Paper1Zenodo,Paper2Zenodo}, but also across the finite-temperature and moderate-chemical-potential domains probed by relativistic heavy-ion collisions, lattice QCD, and binary neutron-star (BNS) mergers. In Paper~2~\cite{Paper2Zenodo}, using the frozen two-condensate chiral--gluon Lagrangian \texttt{NVG-Bridge8} with zero parameter refitting ($k_{\rm fin,nuc} = 0$), I identified a sharp \emph{Stueckelberg gluon-gap protection separatrix} $W(T,\mu_B) = W_0$ separating thermal gluon softening at $\mu_B = 0$ from cold dense gluon-gap hardening above $n_{\rm lock} = 3.60\,n_0$, and noted honestly that a nucleon-only mean-field approximation places the $\mu_B = 0$ chiral crossover at $T_{\rm ch} = 200.8\,\mathrm{MeV}$ rather than the lattice QCD value $156.5\,\mathrm{MeV}$~\cite{Bazavov2014}.
+
+In this third paper (\texttt{Bridge 11}), I extend the \emph{exact same frozen Lagrangian}—altering zero saturation or stellar parameters—across the full $(T,\mu_B)$ landscape:
+\begin{enumerate}
+\item Along the heavy-ion chemical freeze-out curve measured by STAR BES-I/BES-II ($\sqrt{s_{NN}} = 200 \to 3.0\,\mathrm{GeV}$)~\cite{Cleymans2006,Abdallah2021,Abdallah2022}, computing equilibrium net-baryon susceptibility ratios $S\sigma = \chi_3^B/\chi_2^B$ and $\kappa\sigma^2 = \chi_4^B/\chi_2^B$ alongside five live RMF models and an ideal Fermi-gas baseline.
+\item Along the $\mu_B = 0$ lattice QCD axis against HotQCD continuum thermodynamics~\cite{Bazavov2014}, testing zero-refit hadron resonance gas (HRG) matching below $145\,\mathrm{MeV}$ and pinning down the tricritical boundary of hadronic chiral couplings.
+\item Across the hot, dense BNS post-merger regime ($T = 10\text{--}60\,\mathrm{MeV}$, $0.5\text{--}6\,n_0$)~\cite{Constantinou2015}, evaluating $\Gamma_{\rm th}(n_B, T)$, checking the exact relativistic Fermi-liquid limit, verifying survival of Stueckelberg gluon-gap hardening at $T = 60\,\mathrm{MeV}$, and solving hot post-merger TOV stars.
+\end{enumerate}
+
+\section{Heavy-Ion Freeze-Out Net-Baryon Cumulants}\label{sec:bes}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper3_hic_bns/fig1_rhic_bes_cumulants_zero_refit.pdf}
+\caption{(a) Zero-refit net-baryon kurtosis ratio $\kappa\sigma^2 = \chi_4^B/\chi_2^B$ along the Cleymans (2006) chemical freeze-out curve~\cite{Cleymans2006} for frozen \texttt{NVG-Bridge8}, the five live RMF comparators, the ideal non-interacting Fermi gas ($A_0 = \Phi_s = 0$), and the classical Boltzmann Skellam limit ($\equiv 1$), shown alongside STAR BES-I/BES-II central net-proton measurements~\cite{Abdallah2021,Abdallah2022} as non-likelihood reference benchmarks. (b) Skewness ratio $S\sigma = \chi_3^B/\chi_2^B$, exhibiting the zero-refit hadronic turnover peaking at $+0.786$ near $\sqrt{s_{NN}} = 11.5\,\mathrm{GeV}$.}
+\label{fig:1}
+\end{figure*}
+
+In grand-canonical equilibrium at temperature $T$ and baryon chemical potential $\mu_B$, the $n$-th order dimensionless baryon-number susceptibility is $\chi_n^B = \partial^n(P/T^4)/\partial(\mu_B/T)^n$. Using five-point central differences of $n_B(T,\mu_B)$ around the Cleymans chemical freeze-out parameterization~\cite{Cleymans2006}, $\mu_B(\sqrt{s_{NN}}) = 1.308/(1 + 0.273\sqrt{s_{NN}})\,\mathrm{GeV}$ and $T(\mu_B) = 0.166 - 0.139\mu_B^2 - 0.053\mu_B^4\,\mathrm{GeV}$, the thermodynamic identity connecting $\chi_2^B = T^{-2}\partial n_B/\partial\mu_B$ and $T^{-2}\partial^2 P/\partial\mu_B^2$ holds to relative error $\le 3.44\times 10^{-5}$. Table~\ref{tab:bes} and Fig.~\ref{fig:1} summarize the zero-refit predictions.
+
+\begin{table}[t]
+\caption{Zero-refit \texttt{NVG-Bridge8} net-baryon cumulants along the Cleymans chemical freeze-out curve vs.\ the ideal non-interacting Fermi gas ($A_0 = \Phi_s = 0$) and STAR net-proton benchmarks~\cite{Abdallah2021,Abdallah2022} (\texttt{evidence\_weight = 0.0}).}
+\label{tab:bes}
+\begin{ruledtabular}
+{\scriptsize\setlength{\tabcolsep}{1.4pt}
+\begin{tabular}{cccccccc}
+$\sqrt{s_{NN}}$ & $T$ & $\mu_B$ & $M^*/M_N$ & $S\sigma_{\rm NVG}$ & $\kappa\sigma^2_{\rm NVG}$ & $\kappa\sigma^2_{\rm Fermi}$ & $\kappa\sigma^2_{\rm STAR}$ \\
+(GeV) & (MeV) & (MeV) & & & & & (net-$p$) \\
+\hline
+200.0 & 165.9 & 23.5 & 0.944 & $+0.128$ & $+0.904$ & $+0.994$ & $+0.900\pm 0.165$ \\
+62.4 & 165.3 & 72.5 & 0.942 & $+0.373$ & $+0.871$ & $+0.992$ & $+0.961\pm 0.125$ \\
+39.0 & 164.2 & 112.3 & 0.940 & $+0.533$ & $+0.823$ & $+0.990$ & $+0.869\pm 0.105$ \\
+27.0 & 162.6 & 156.3 & 0.936 & $+0.660$ & $+0.753$ & $+0.987$ & $+0.875\pm 0.095$ \\
+19.6 & 160.0 & 206.0 & 0.929 & $+0.745$ & $+0.661$ & $+0.983$ & $+0.562\pm 0.115$ \\
+14.5 & 156.1 & 263.8 & 0.921 & $+0.785$ & $+0.548$ & $+0.977$ & $+0.435\pm 0.180$ \\
+11.5 & 151.6 & 316.0 & 0.912 & $+0.786$ & $+0.448$ & $+0.971$ & $+0.659\pm 0.215$ \\
+7.7 & 139.6 & 421.6 & 0.893 & $+0.745$ & $+0.277$ & $+0.956$ & $+1.33\pm 0.65$ \\
+4.5 & 111.8 & 586.9 & 0.869 & $+0.687$ & $+0.115$ & $+0.923$ & \text{---} \\
+3.0 & 80.0 & 719.1 & 0.869 & $+0.741$ & $+0.087$ & $+0.885$ & $-0.85\pm 0.75$ \\
+\end{tabular}}
+\end{ruledtabular}
+\end{table}
+
+Two clean physics lessons stand out in Fig.~\ref{fig:1}. First, whereas quantum Pauli blocking in the ideal non-interacting Fermi gas ($A_0 = \Phi_s = 0$) lowers $\kappa\sigma^2$ only modestly from $0.994$ ($200\,\mathrm{GeV}$) to $0.885$ ($3.0\,\mathrm{GeV}$), repulsive $\omega_\mu$ vector feedback in \texttt{NVG-Bridge8} suppresses $\kappa\sigma^2$ strongly across the entire BES range ($0.904 \to 0.661 \to 0.277 \to 0.087$) while generating a non-monotonic $S\sigma$ turnover peaking at $0.786$ ($11.5\,\mathrm{GeV}$) closely tracking the $200\text{--}11.5\,\mathrm{GeV}$ STAR envelope. Second, across the five live RMF comparators, all models show qualitatively similar vector suppression at $19.6\,\mathrm{GeV}$ ($\kappa\sigma^2 = 0.576\text{--}0.625$), diverging chiefly at $3.0\,\mathrm{GeV}$ where hard-\texttt{NL3} turns slightly negative ($-0.093$), soft-\texttt{FSUGold} plateaus higher ($+0.383$), and bounded \texttt{NVG-Bridge8} tracks $+0.087$ right alongside \texttt{FSUGarnet} ($+0.109$) and \texttt{FSUGold2} ($+0.114$). Notice honestly that equilibrium grand-canonical $\chi_4^B/\chi_2^B$ in any purely repulsive hadronic mean field remains positive down to $3\,\mathrm{GeV}$ and omits critical non-monotonic fluctuations and canonical global baryon conservation cuts relevant to experimental net-proton acceptance.
+
+\section{Lattice QCD at \texorpdfstring{$\mu_B = 0$}{mu\_B = 0} and the Resonance Tricritical Boundary}\label{sec:lattice}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper3_hic_bns/fig2_lattice_qcd_hrg_and_tricritical_boundary.pdf}
+\caption{(a) Zero-refit $\mu_B = 0$ pressure $P/T^4$ and trace-anomaly interaction measure $I/T^4 = (\varepsilon - 3P)/T^4$ versus continuum $(2+1)$-flavor HotQCD lattice data~\cite{Bazavov2014}. Adding PDG light mesons and ground-state $SU(3)$ octet/decuplet baryons matches lattice thermodynamics within $1.3\%\text{--}6.7\%$ for $T \le 140\,\mathrm{MeV}$ while keeping $T=0$ nuclear matter invariant. (b) Resonance chiral coupling scan ($x_s$) locating a tricritical threshold $x_s^{\rm crit} \approx 0.68$ separating smooth crossovers from unphysical first-order jumps.}
+\label{fig:2}
+\end{figure*}
+
+Because light thermal mesons carry zero baryon chemical potential and heavy baryons suppress exponentially as $e^{-M_i/T}$ at $T = 0$, adding the 19 PDG light meson multiplets ($\pi \dots K_2^*$) and vacuum-mass $SU(3)$ octet/decuplet baryons ($\Lambda, \Sigma, \Delta, \Xi, \Sigma^*, \Xi^*, \Omega$) leaves every $T = 0$ bridge in Papers~1 and~2 strictly invariant while enabling a direct zero-refit test at $\mu_B = 0$ against HotQCD continuum $(2+1)$-flavor lattice QCD~\cite{Bazavov2014}. As shown in Fig.~\ref{fig:2}(a):
+\begin{itemize}
+\item At $T = 130\,\mathrm{MeV}$, zero-refit \texttt{NVG+HRG} predicts $P/T^4 = 0.422$ (HotQCD: $0.43 \pm 0.06$, $1.8\%$ diff.) and $I/T^4 = 0.889$ ($0.90 \pm 0.12$, $1.3\%$ diff.).
+\item At $T = 140\,\mathrm{MeV}$, it gives $P/T^4 = 0.498$ ($0.52 \pm 0.06$, $4.3\%$ diff.) and $I/T^4 = 1.156$ ($1.24 \pm 0.13$, $6.7\%$ diff.).
+\item Above $T = 145\,\mathrm{MeV}$ ($T = 155\text{--}170\,\mathrm{MeV}$), lattice $I/T^4$ surges from $2.09$ to $3.35$ whereas the hadronic sum lags at $1.665\text{--}2.309$ ($20\text{--}31\%$ deficit), cleanly resolving the onset of deconfined quark--gluon degrees of freedom across $T_{\rm pc} = 156.5\,\mathrm{MeV}$.
+\end{itemize}
+Can coupling baryon resonances directly to the chiral scalar field $\Phi_s$ via $M_i^* = M_i (W/W_0) - x_s f_q \Phi_s$ ($f_q$ light-quark fraction) lower the smooth \texttt{NVG} crossover from $200.7\,\mathrm{MeV}$ down to $156.5\,\mathrm{MeV}$? Scanning $x_s \in [0, 0.80]$ (Fig.~\ref{fig:2}(b)) demonstrates an illuminating no-go boundary: $T_{\rm ch}$ drops smoothly from $200.7\,\mathrm{MeV}$ ($x_s = 0$) to $174.8\,\mathrm{MeV}$ ($x_s = 0.65$), but crossing $x_s^{\rm crit} \approx 0.68$ flips the transition into an unphysical first-order jump ($N_{\rm roots} = 3$ at $x_s = 0.70, 0.75, 0.80$ with $T_{\rm ch} = 171.0 \to 166.9\,\mathrm{MeV}$). Thus, hadronic mean-field chiral couplings alone cannot produce a smooth $156.5\,\mathrm{MeV}$ crossover at $\mu_B = 0$ without explicit Polyakov-loop or partonic dynamics.
+
+\section{Binary Neutron-Star Post-Merger Thermal EOS}\label{sec:bns}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper3_hic_bns/fig3_bns_post_merger_gamma_th_and_gluon_lock.pdf}
+\caption{(a) Thermal adiabatic index $\Gamma_{\rm th}(n_B, T) = 1 + P_{\rm th}/\varepsilon_{\rm th}$ in symmetric nuclear matter for $T = 10, 20, 40, 60\,\mathrm{MeV}$ compared with the exact Constantinou--Prakash--Lattimer (CPL) degenerate Fermi-liquid formula Eq.~\eqref{eq:cpl} ($0.36\%$ agreement at $T=10\,\mathrm{MeV}$) and the naive numerical-relativity proxy $\Gamma_{\rm th} = 1.75$. (b) Head-to-head $\Gamma_{\rm th}$ at $T = 30\,\mathrm{MeV}$ against five RMF models. (c) Survival of Stueckelberg gluon-gap hardening ($\delta W/W_0 > 0$) up to extreme post-merger core temperatures $T = 60\,\mathrm{MeV}$ in both symmetric (SNM) and pure neutron matter (PNM). (d) Hot $npe\mu$ post-merger TOV mass--radius sequences at $T_{\rm core} = 0, 20, 40\,\mathrm{MeV}$.}
+\label{fig:3}
+\end{figure*}
+
+In core-collapse supernovae and BNS mergers, shock heating raises interior temperatures to $T = 10\text{--}60\,\mathrm{MeV}$ across $n_B \sim 1\text{--}6\,n_0$. Separating thermal contributions $P_{\rm th} = P(n_B, T) - P(n_B, 0)$ and $\varepsilon_{\rm th} = \varepsilon(n_B, T) - \varepsilon(n_B, 0)$ defines the effective thermal index $\Gamma_{\rm th}(n_B, T) \equiv 1 + P_{\rm th}/\varepsilon_{\rm th}$ central to numerical-relativity merger simulations. As established by Constantinou, Muccioli, Prakash, and Lattimer (CPL)~\cite{Constantinou2015}, degenerate relativistic Fermi-liquid theory governs the $T \to 0$ limit:
+\begin{equation}
+\Gamma_{\rm th}^{\rm CPL}(n_B) = 1 + \frac{2 + x^2}{3(1 + x^2)} - \frac{1}{1 + x^2}\frac{\partial\ln M_{\rm eff}}{\partial\ln n_B}, \quad x \equiv \frac{k_F}{M_{\rm eff}}.
+\label{eq:cpl}
+\end{equation}
+
+Figure~\ref{fig:3}(a) and Table~\ref{tab:bns} show an extraordinary physical structure: because chiral symmetry restoration makes $-\partial\ln M_{\rm eff}/\partial\ln n_B$ reach $0.76\text{--}0.88$ around $1.5\text{--}2.5\,n_0$, $\Gamma_{\rm th}$ in \texttt{NVG-Bridge8} peaks sharply at $2.086$ ($1.5\,n_0$)—substantially exceeding the common numerical-relativity constant $\Gamma_{\rm th} = 1.75$—before dropping smoothly toward $1.42$ (approaching the ultrarelativistic limit $4/3$) at $6\,n_0$. At $T = 10\,\mathrm{MeV}$ across $1\text{--}5\,n_0$, the live full finite-$T$ solver matches Eq.~\eqref{eq:cpl} to within $0.36\%$ ($1.9791$ vs.\ $1.9803$ at $2\,n_0$; $1.5405$ vs.\ $1.5361$ at $4\,n_0$). At $T = 30\,\mathrm{MeV}$ (Fig.~\ref{fig:3}(b)), \texttt{NVG-Bridge8} predicts $\Gamma_{\rm th} = 1.973, 1.958, 1.689, 1.538, 1.463$ at $1\text{--}5\,n_0$, tracking \texttt{IU-FSU} ($1.964 \to 1.468$) closely while avoiding the steep \texttt{NL3} drop ($1.388$ at $5\,n_0$).
+
+\begin{table}[t]
+\caption{Zero-refit post-merger thermal index $\Gamma_{\rm th}$ (SNM \& PNM), exact CPL $T\to 0$ limit, and high-temperature gluon-gap shift $W/W_0$ at $T = 60\,\mathrm{MeV}$.}
+\label{tab:bns}
+\begin{ruledtabular}
+{\scriptsize\setlength{\tabcolsep}{1.8pt}
+\begin{tabular}{ccccccc}
+$n_B/n_0$ & $\Gamma_{\rm th}^{\rm CPL}$ & $\Gamma_{\rm th}^{\rm SNM}$ & $\Gamma_{\rm th}^{\rm SNM}$ & $\Gamma_{\rm th}^{\rm PNM}$ & $W/W_0$ & $W/W_0$ \\
+ & (SNM) & ($20\,\mathrm{MeV}$) & ($60\,\mathrm{MeV}$) & ($60\,\mathrm{MeV}$) & (SNM, 60) & (PNM, 60) \\
+\hline
+1.0 & 2.029 & 2.000 & 1.896 & 1.850 & 0.99942 & 0.99941 \\
+2.0 & 1.980 & 1.972 & 1.897 & 1.785 & 0.99940 & 0.99939 \\
+3.0 & 1.689 & 1.690 & 1.678 & 1.611 & 0.99974 & 0.99975 \\
+4.0 & 1.536 & 1.537 & 1.538 & 1.484 & 1.00028 & 1.00030 \\
+5.0 & 1.462 & 1.463 & 1.465 & 1.428 & 1.00087 & 1.00089 \\
+6.0 & 1.422 & 1.423 & 1.425 & 1.396 & 1.00149 & 1.00151 \\
+\end{tabular}}
+\end{ruledtabular}
+\end{table}
+
+Crucially, Stueckelberg gluon-gap hardening survives extreme post-merger core heating intact (Fig.~\ref{fig:3}(c)): at $T = 60\,\mathrm{MeV}$ and $6\,n_0$, $W/W_0 = 1.00149$ in SNM and $1.00151$ in PNM, slightly \emph{higher} than at $T = 0$ because thermal suppression of the scalar pull $n_s$ slightly relaxes downward tension on $W$. Solving hot $\beta$-equilibrated $npe\mu+\gamma$ post-merger TOV stars with core temperature smoothly ramped onto the \texttt{SLy4} crust above $0.08\,\mathrm{fm}^{-3}$ yields strictly monotone causal EOS ($\max c_s^2 = 0.437 \to 0.435$) and thermal maximum-mass support rising from $M_{\max}(0) = 2.096\,M_\odot$ ($\Delta_c = +0.0105$, $W/W_0 = 1.00143$) to $M_{\max}(20\,\mathrm{MeV}) = 2.110\,M_\odot$ ($\Delta_c = +0.0133$, $W/W_0 = 1.00136$) and $M_{\max}(40\,\mathrm{MeV}) = 2.155\,M_\odot$ ($\Delta_c = +0.0224$, $W/W_0 = 1.00114$, Fig.~\ref{fig:3}(d)).
+
+\section{Unified Trajectory Across \texorpdfstring{$(T,\mu_B)$}{(T, mu\_B)} and Honest Scope}\label{sec:unified}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\columnwidth]{figures_paper3_hic_bns/fig4_unified_hic_to_bns_trajectory_map.pdf}
+\caption{Unified QCD phase landscape of frozen \texttt{NVG-Bridge8} connecting HotQCD ($\mu_B=0$), STAR BES-I/II chemical freeze-out ($200 \to 3.0\,\mathrm{GeV}$), liquid--gas CP ($14.44\,\mathrm{MeV}$), BNS post-merger cores ($T = 15\text{--}60\,\mathrm{MeV}$), and cold neutron-star interiors ($T = 0$) across the Stueckelberg separatrix $W = W_0$.}
+\label{fig:4}
+\end{figure}
+
+Figure~\ref{fig:4} synthesizes Papers~1--3 onto a single parameter-free $(T, \mu_B)$ canvas: HotQCD thermodynamics and RHIC BES-I/II freeze-out probe the thermally softened strip ($W < W_0$) to the left of the Stueckelberg separatrix, whereas both cold neutron stars and $15\text{--}60\,\mathrm{MeV}$ BNS merger remnants cross deep into the chirally restored, gluon-gap-hardened core regime ($W > W_0$, $d_c < 0.12$).
+
+Four honest scientific boundaries remain explicit: (i) every check enforces \texttt{evidence\_weight = 0.0} and \texttt{observed\_likelihood = None}; (ii) STAR BES-I/BES-II cumulants depend on kinematic acceptance cuts and canonical baryon conservation absent in bulk equilibrium; (iii) above $T \approx 145\,\mathrm{MeV}$ at $\mu_B = 0$, missing partonic/Polyakov degrees of freedom become essential; and (iv) hot merger TOV profiles assume neutrino-free $\beta$-equilibrium ramped onto cold \texttt{SLy4}. Within these clear boundaries, the frozen \texttt{NVG-Bridge8} Lagrangian offers a continuous, quantitatively falsifiable bridge from heavy-ion accelerators to gravitational-wave post-merger remnants.
+
+\section*{Code and Data Availability}
+
+All scripts, tests, artifacts, and figures are released under the MIT license at \url{https://github.com/infosave2007/vmf} (Paper~1 DOI~\cite{Paper1Zenodo}, Paper~2 DOI~\cite{Paper2Zenodo}). Reproduced deterministically via:
+{\scriptsize
+\begin{verbatim}
+python3 -B verification/\
+  nvg_unified_hic_bns_thermal_bridge.py --write
+python3 -B verification/\
+  nvg_unified_hic_bns_thermal_bridge.py --validate
+python3 -B verification/\
+  nvg_paper3_hic_bns_figures.py
+python3 -B -m pytest -q verification/\
+  test_nvg_unified_hic_bns_thermal_bridge.py
+\end{verbatim}}
+
+\begin{thebibliography}{99}
+\bibitem{Paper1Zenodo} O.~Kirichenko, Preprint DOI: \texttt{10.5281/zenodo.24569907} (2026).
+\bibitem{Paper2Zenodo} O.~Kirichenko, Preprint DOI: \texttt{10.5281/zenodo.24628701} (2026).
+\bibitem{Cleymans2006} J.~Cleymans, H.~Oeschler, K.~Redlich, and S.~Wheaton, Phys.\ Rev.\ C \textbf{73}, 034905 (2006).
+\bibitem{Abdallah2021} M.~S.~Abdallah \textit{et al.} (STAR Collaboration), Phys.\ Rev.\ Lett.\ \textbf{127}, 262301 (2021).
+\bibitem{Abdallah2022} M.~S.~Abdallah \textit{et al.} (STAR Collaboration), Phys.\ Rev.\ Lett.\ \textbf{128}, 202303 (2022).
+\bibitem{Bazavov2014} A.~Bazavov \textit{et al.} (HotQCD Collaboration), Phys.\ Rev.\ D \textbf{90}, 094503 (2014).
+\bibitem{Constantinou2015} C.~Constantinou, B.~Muccioli, M.~Prakash, and J.~M.~Lattimer, Phys.\ Rev.\ C \textbf{92}, 025801 (2015).
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,346 @@
+{
+  "evidence_weight": 0.0,
+  "frontier_id": "FRONTIER6_NVG_BENCH_OPEN_SUITE_SCORECARD",
+  "gate_names": [
+    "G1_vacuum_bounded_and_unique",
+    "G2_saturation_in_empirical_window",
+    "G3_causality_up_to_10n0",
+    "G4_pulsar_mass_ge_2_08_Msun",
+    "G5_tidal_and_radius_GW170817_NICER",
+    "G6_zero_finite_nucleus_refit_k_fin_0",
+    "G7_finite_nuclei_Pb208_Ca48_converged",
+    "G8_ffm_positive_trace_anomaly_and_near_conformal",
+    "G9_physical_bns_thermal_index_gt_1_3",
+    "G10_rhic_bes_kurtosis_repulsive_suppression"
+  ],
+  "gates": {
+    "G1_all_six_models_evaluated": true,
+    "G2_nvg_bridge8_clears_all_10_gates": true,
+    "G3_nvg_strictly_outperforms_all_5_rmfs": true,
+    "all_gates_passed": true
+  },
+  "honest_caveats": [
+    "evidence_weight = 0.0: multi-scale mathematical, microphysical, and in-sample/forward consistency benchmark suite across 6 models.",
+    "G6 distinguishes zero finite-nucleus refitting (k_fin_nuc = 0) from standard RMF parameterizations calibrated to finite nuclear masses and radii."
+  ],
+  "observed_likelihood": null,
+  "runtime_seconds_by_model": {
+    "FSUGarnet": 14.770890292000004,
+    "FSUGold": 16.824826166999998,
+    "FSUGold2": 14.830546208000001,
+    "IU-FSU": 15.899140124999995,
+    "NL3": 19.289536834,
+    "NVG-Bridge8": 4.017979500000001
+  },
+  "schema_version": "nvg_frontier6_bench_scorecard.v1",
+  "scorecard": [
+    {
+      "family": "nvg_two_condensate",
+      "finite_nuclei": {
+        "Ca48_B_over_A_MeV": -8.381576039273114,
+        "Ca48_Delta_R_np_fm": 0.1903251103135637,
+        "Ca48_R_ch_fm": 3.425620617049507,
+        "Pb208_B_over_A_MeV": -7.6383497626590655,
+        "Pb208_Delta_R_np_fm": 0.1964385840075522,
+        "Pb208_R_ch_fm": 5.428266381396544
+      },
+      "gates": {
+        "G10_rhic_bes_kurtosis_repulsive_suppression": true,
+        "G1_vacuum_bounded_and_unique": true,
+        "G2_saturation_in_empirical_window": true,
+        "G3_causality_up_to_10n0": true,
+        "G4_pulsar_mass_ge_2_08_Msun": true,
+        "G5_tidal_and_radius_GW170817_NICER": true,
+        "G6_zero_finite_nucleus_refit_k_fin_0": true,
+        "G7_finite_nuclei_Pb208_Ca48_converged": true,
+        "G8_ffm_positive_trace_anomaly_and_near_conformal": true,
+        "G9_physical_bns_thermal_index_gt_1_3": true
+      },
+      "gates_passed": 10,
+      "gates_total": 10,
+      "k_bulk": 6,
+      "k_fin_nuc": 0,
+      "model": "NVG-Bridge8",
+      "neutron_star": {
+        "Delta_Mmax": 0.014738921588075366,
+        "Lambda_1_4": 577.0617785555334,
+        "M_DUrca_Msun": 1.916767124969348,
+        "M_max_Msun": 2.096056208486051,
+        "R_1_4_km": 12.957251530722397,
+        "d_c_Mmax": 0.11858221018874049,
+        "gamma_Mmax": 1.3693348858692707,
+        "max_cs2_up_to_10n0": 0.4370908840167207
+      },
+      "saturation": {
+        "B_over_A_MeV": -16.000000000000114,
+        "J_MeV": 31.000367367823856,
+        "K_MeV": 240.00000845794602,
+        "K_sym_MeV": -42.25386317102676,
+        "L_MeV": 60.001028074907474,
+        "M_eff_over_M_N": 0.62,
+        "n0_fm3": 0.16
+      },
+      "thermal_and_hic": {
+        "BNS_Gamma_th_2n0_T30MeV": 1.958272825077592,
+        "RHIC_BES_7_7GeV_kappa_sigma2": 0.2773932143539325
+      }
+    },
+    {
+      "family": "cp_rmf",
+      "finite_nuclei": {
+        "Ca48_B_over_A_MeV": -8.641419716002474,
+        "Ca48_Delta_R_np_fm": 0.22571859691095053,
+        "Ca48_R_ch_fm": 3.4820309095807693,
+        "Pb208_B_over_A_MeV": -7.878949641326612,
+        "Pb208_Delta_R_np_fm": 0.27982213292828106,
+        "Pb208_R_ch_fm": 5.524393275207397
+      },
+      "gates": {
+        "G10_rhic_bes_kurtosis_repulsive_suppression": true,
+        "G1_vacuum_bounded_and_unique": false,
+        "G2_saturation_in_empirical_window": false,
+        "G3_causality_up_to_10n0": true,
+        "G4_pulsar_mass_ge_2_08_Msun": true,
+        "G5_tidal_and_radius_GW170817_NICER": false,
+        "G6_zero_finite_nucleus_refit_k_fin_0": false,
+        "G7_finite_nuclei_Pb208_Ca48_converged": true,
+        "G8_ffm_positive_trace_anomaly_and_near_conformal": false,
+        "G9_physical_bns_thermal_index_gt_1_3": true
+      },
+      "gates_passed": 5,
+      "gates_total": 10,
+      "k_bulk": 2,
+      "k_fin_nuc": 4,
+      "model": "NL3",
+      "neutron_star": {
+        "Delta_Mmax": -0.18122158909789005,
+        "Lambda_1_4": 1275.2976820816439,
+        "M_DUrca_Msun": 0.7950479091980527,
+        "M_max_Msun": 2.773601027471736,
+        "R_1_4_km": 14.837552351831226,
+        "d_c_Mmax": 0.33348331653518615,
+        "gamma_Mmax": 1.544017621497401,
+        "max_cs2_up_to_10n0": 0.8717675786140933
+      },
+      "saturation": {
+        "B_over_A_MeV": -16.240174455593205,
+        "J_MeV": 37.285071686312676,
+        "K_MeV": 271.6021211485253,
+        "K_sym_MeV": 100.88569458193834,
+        "L_MeV": 118.18892462166005,
+        "M_eff_over_M_N": 0.5950989428492689,
+        "n0_fm3": 0.14820291550353773
+      },
+      "thermal_and_hic": {
+        "BNS_Gamma_th_2n0_T30MeV": 2.0148612227065703,
+        "RHIC_BES_7_7GeV_kappa_sigma2": 0.16549766042066447
+      }
+    },
+    {
+      "family": "cp_rmf",
+      "finite_nuclei": {
+        "Ca48_B_over_A_MeV": -8.584698760921583,
+        "Ca48_Delta_R_np_fm": 0.19729261697450484,
+        "Ca48_R_ch_fm": 3.4693859880371143,
+        "Pb208_B_over_A_MeV": -7.8898739540489675,
+        "Pb208_Delta_R_np_fm": 0.20691744026803072,
+        "Pb208_R_ch_fm": 5.533579393868832
+      },
+      "gates": {
+        "G10_rhic_bes_kurtosis_repulsive_suppression": true,
+        "G1_vacuum_bounded_and_unique": true,
+        "G2_saturation_in_empirical_window": true,
+        "G3_causality_up_to_10n0": true,
+        "G4_pulsar_mass_ge_2_08_Msun": false,
+        "G5_tidal_and_radius_GW170817_NICER": true,
+        "G6_zero_finite_nucleus_refit_k_fin_0": false,
+        "G7_finite_nuclei_Pb208_Ca48_converged": true,
+        "G8_ffm_positive_trace_anomaly_and_near_conformal": true,
+        "G9_physical_bns_thermal_index_gt_1_3": true
+      },
+      "gates_passed": 8,
+      "gates_total": 10,
+      "k_bulk": 3,
+      "k_fin_nuc": 5,
+      "model": "FSUGold",
+      "neutron_star": {
+        "Delta_Mmax": 0.08251288190350417,
+        "Lambda_1_4": 403.5332281382165,
+        "M_DUrca_Msun": 1.2846807356410521,
+        "M_max_Msun": 1.7218483424770896,
+        "R_1_4_km": 12.464472713693102,
+        "d_c_Mmax": 0.12328209686138511,
+        "gamma_Mmax": 1.3652281507622173,
+        "max_cs2_up_to_10n0": 0.34796347992845844
+      },
+      "saturation": {
+        "B_over_A_MeV": -16.300583793169267,
+        "J_MeV": 32.593495733692635,
+        "K_MeV": 230.0290708947345,
+        "K_sym_MeV": -51.30925134621816,
+        "L_MeV": 60.51675937563978,
+        "M_eff_over_M_N": 0.6099922464994256,
+        "n0_fm3": 0.14841236727650817
+      },
+      "thermal_and_hic": {
+        "BNS_Gamma_th_2n0_T30MeV": 1.8705794351316174,
+        "RHIC_BES_7_7GeV_kappa_sigma2": 0.4244236167337861
+      }
+    },
+    {
+      "family": "cp_rmf",
+      "finite_nuclei": {
+        "Ca48_B_over_A_MeV": -8.54734305074544,
+        "Ca48_Delta_R_np_fm": 0.17303748175594125,
+        "Ca48_R_ch_fm": 3.464359667378761,
+        "Pb208_B_over_A_MeV": -7.894098287650754,
+        "Pb208_Delta_R_np_fm": 0.16145109061461937,
+        "Pb208_R_ch_fm": 5.49536743304648
+      },
+      "gates": {
+        "G10_rhic_bes_kurtosis_repulsive_suppression": true,
+        "G1_vacuum_bounded_and_unique": false,
+        "G2_saturation_in_empirical_window": true,
+        "G3_causality_up_to_10n0": true,
+        "G4_pulsar_mass_ge_2_08_Msun": false,
+        "G5_tidal_and_radius_GW170817_NICER": true,
+        "G6_zero_finite_nucleus_refit_k_fin_0": false,
+        "G7_finite_nuclei_Pb208_Ca48_converged": true,
+        "G8_ffm_positive_trace_anomaly_and_near_conformal": true,
+        "G9_physical_bns_thermal_index_gt_1_3": true
+      },
+      "gates_passed": 7,
+      "gates_total": 10,
+      "k_bulk": 3,
+      "k_fin_nuc": 5,
+      "model": "IU-FSU",
+      "neutron_star": {
+        "Delta_Mmax": 0.04591301403529566,
+        "Lambda_1_4": 499.81888745351574,
+        "M_DUrca_Msun": 1.761477943089903,
+        "M_max_Msun": 1.939182472799711,
+        "R_1_4_km": 12.61063482744349,
+        "d_c_Mmax": 0.11126562033550254,
+        "gamma_Mmax": 1.3526658077738254,
+        "max_cs2_up_to_10n0": 0.38886718227802275
+      },
+      "saturation": {
+        "B_over_A_MeV": -16.39747378825848,
+        "J_MeV": 31.296877991167094,
+        "K_MeV": 231.36160625121647,
+        "K_sym_MeV": 28.5314502967482,
+        "L_MeV": 47.205410333600156,
+        "M_eff_over_M_N": 0.6092443183592127,
+        "n0_fm3": 0.15460986231775115
+      },
+      "thermal_and_hic": {
+        "BNS_Gamma_th_2n0_T30MeV": 1.9360803002976263,
+        "RHIC_BES_7_7GeV_kappa_sigma2": 0.28722696597735253
+      }
+    },
+    {
+      "family": "cp_rmf",
+      "finite_nuclei": {
+        "Ca48_B_over_A_MeV": -8.620414557444747,
+        "Ca48_Delta_R_np_fm": 0.23188476963478122,
+        "Ca48_R_ch_fm": 3.4608188198671237,
+        "Pb208_B_over_A_MeV": -7.872026694210245,
+        "Pb208_Delta_R_np_fm": 0.28637221317866945,
+        "Pb208_R_ch_fm": 5.507892815231771
+      },
+      "gates": {
+        "G10_rhic_bes_kurtosis_repulsive_suppression": true,
+        "G1_vacuum_bounded_and_unique": false,
+        "G2_saturation_in_empirical_window": false,
+        "G3_causality_up_to_10n0": true,
+        "G4_pulsar_mass_ge_2_08_Msun": false,
+        "G5_tidal_and_radius_GW170817_NICER": false,
+        "G6_zero_finite_nucleus_refit_k_fin_0": false,
+        "G7_finite_nuclei_Pb208_Ca48_converged": true,
+        "G8_ffm_positive_trace_anomaly_and_near_conformal": true,
+        "G9_physical_bns_thermal_index_gt_1_3": true
+      },
+      "gates_passed": 5,
+      "gates_total": 10,
+      "k_bulk": 3,
+      "k_fin_nuc": 5,
+      "model": "FSUGold2",
+      "neutron_star": {
+        "Delta_Mmax": 0.04270251380847017,
+        "Lambda_1_4": 873.7220038216525,
+        "M_DUrca_Msun": 0.7646619374973586,
+        "M_max_Msun": 2.0721809243060707,
+        "R_1_4_km": 14.128151748516636,
+        "d_c_Mmax": 0.11720723471029033,
+        "gamma_Mmax": 1.3756343195601148,
+        "max_cs2_up_to_10n0": 0.39983316533494806
+      },
+      "saturation": {
+        "B_over_A_MeV": -16.264882250076425,
+        "J_MeV": 37.57339892814571,
+        "K_MeV": 237.71569752508185,
+        "K_sym_MeV": 25.383203620025103,
+        "L_MeV": 112.68077381388511,
+        "M_eff_over_M_N": 0.5931383191866538,
+        "n0_fm3": 0.15040186459363267
+      },
+      "thermal_and_hic": {
+        "BNS_Gamma_th_2n0_T30MeV": 1.9346480929511303,
+        "RHIC_BES_7_7GeV_kappa_sigma2": 0.2562338290437657
+      }
+    },
+    {
+      "family": "cp_rmf",
+      "finite_nuclei": {
+        "Ca48_B_over_A_MeV": -8.61252558173995,
+        "Ca48_Delta_R_np_fm": 0.16652205588674862,
+        "Ca48_R_ch_fm": 3.4610608614793708,
+        "Pb208_B_over_A_MeV": -7.8925092498575395,
+        "Pb208_Delta_R_np_fm": 0.16118366973346188,
+        "Pb208_R_ch_fm": 5.50648786649416
+      },
+      "gates": {
+        "G10_rhic_bes_kurtosis_repulsive_suppression": true,
+        "G1_vacuum_bounded_and_unique": false,
+        "G2_saturation_in_empirical_window": true,
+        "G3_causality_up_to_10n0": true,
+        "G4_pulsar_mass_ge_2_08_Msun": false,
+        "G5_tidal_and_radius_GW170817_NICER": false,
+        "G6_zero_finite_nucleus_refit_k_fin_0": false,
+        "G7_finite_nuclei_Pb208_Ca48_converged": true,
+        "G8_ffm_positive_trace_anomaly_and_near_conformal": true,
+        "G9_physical_bns_thermal_index_gt_1_3": true
+      },
+      "gates_passed": 6,
+      "gates_total": 10,
+      "k_bulk": 3,
+      "k_fin_nuc": 5,
+      "model": "FSUGarnet",
+      "neutron_star": {
+        "Delta_Mmax": 0.033073501473075036,
+        "Lambda_1_4": 623.3191426764301,
+        "M_DUrca_Msun": 1.8397164669418156,
+        "M_max_Msun": 2.0657954287959917,
+        "R_1_4_km": 13.0093970613103,
+        "d_c_Mmax": 0.10516978792209535,
+        "gamma_Mmax": 1.332541356121409,
+        "max_cs2_up_to_10n0": 0.4005423325742612
+      },
+      "saturation": {
+        "B_over_A_MeV": -16.230514093110855,
+        "J_MeV": 30.917171727367077,
+        "K_MeV": 229.66041635865096,
+        "K_sym_MeV": 59.44721822544267,
+        "L_MeV": 50.959998436319516,
+        "M_eff_over_M_N": 0.5782964839638701,
+        "n0_fm3": 0.1531729070824607
+      },
+      "thermal_and_hic": {
+        "BNS_Gamma_th_2n0_T30MeV": 1.9259270002734843,
+        "RHIC_BES_7_7GeV_kappa_sigma2": 0.24094141878339198
+      }
+    }
+  ],
+  "source_sha256": "ad74f3cd5edb7a5ae9524918bc9f43637a9584e23c876ade075be3564c74b65c",
+  "status": "PASS_NVG_BENCH_10_GATE_MULTI_MODEL_SCORECARD_ZERO_EVIDENCE"
+}

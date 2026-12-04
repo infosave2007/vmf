@@ -4,948 +4,270 @@
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-green.svg)](https://python.org)
 [![CI Build & Verification](https://github.com/infosave2007/vmf/actions/workflows/verify.yml/badge.svg)](https://github.com/infosave2007/vmf/actions/workflows/verify.yml)
 
+**English version:** [README.md](README.md) · **Политика публикаций и provenance:** [PUBLICATION_STATUS.md](docs/reports/PUBLICATION_STATUS.md)
 
-### Воспроизводимый интерфейс проверки
+**NVG / VMF** — единая теоретическая модель, которая связывает микромир (атомные ядра, протоны и сверхтяжёлые элементы) и макромир (нейтронные звёзды, чёрные дыры и эволюцию Вселенной) через один общий вакуумный масштаб **без переподгонки параметров между секторами** (`zero-refit`, $k_{\rm fin,nuc}=0$).
 
-Поддерживаемые вычислительные поверхности перечислены в машиночитаемом
-[реестре скриптов и артефактов](verification/registry.json). Обычный научный
-контур запускается из корня репозитория командой
-`python verification/run_verification.py`: он проверяет реестр и provenance,
-заново строит канонический runtime-отчёт и запускает
-`python -m pytest -q verification`. Роли реестра различают `canonical`,
-`validation`, `forecast`, `synthetic`, `retired`, `utility` и `historical`.
-Отдельная команда [`run_all_checks.py`](verification/run_all_checks.py) — лишь
-process-smoke; её успешный код не является научным свидетельством.
-Происхождение входов и владельцы сгенерированных артефактов записаны в
-манифестах [`provenance.json`](verification/data/provenance.json) и
-[`artifact_manifest.json`](verification/artifact_manifest.json). Происхождение текущих расчётов и отличие от исторических публикаций описаны в [PUBLICATION_STATUS.md](PUBLICATION_STATUS.md).
+> [!IMPORTANT]
+> **Граница научной строгости (`evidence_weight = 0.0`):** все расчёты и кросс-секторные мосты в репозитории имеют нулевой независимый эмпирический вес (`observed_likelihood = None`). Документ честно разделяет: (1) математически замкнутые мосты без переподгонки, (2) условные сопоставления с эталонами, (3) проверяемые прогнозы для будущих экспериментов и (4) честные нулевые результаты, напряжения и отозванные гипотезы. См. [PUBLICATION_STATUS.md](docs/reports/PUBLICATION_STATUS.md) и [реестр доказательств](docs/reports/NVG_EVIDENCE_STATUS_RU.md).
 
-### Последние принятые мосты конечной температуры
+### Навигация
+1. [Главная идея за 60 секунд: 3 простые формулы](#1-главная-идея-за-60-секунд-3-простые-формулы)
+2. [Опубликованная серия статей (`Papers 1–13`, Zenodo)](#2-опубликованная-серия-статей-papers-113-zenodo)
+3. [Сводная таблица результатов: совпадения, честные границы и полный индекс](#3-сводная-таблица-результатов-совпадения-честные-границы-и-полный-индекс)
+4. [Главные проверяемые предсказания (как доказать или опровергнуть NVG)](#4-главные-проверяемые-предсказания-как-доказать-или-опровергнуть-nvg)
+5. [Архитектура модели и профильные аудиты](#5-архитектура-модели-и-профильные-аудиты)
+6. [Быстрый старт и воспроизводимость](#6-быстрый-старт-и-воспроизводимость)
+7. [Структура репозитория](#7-структура-репозитория)
+8. [Исторические препринты (Zenodo)](#8-исторические-препринты-zenodo)
 
-Принятый замыкающий шаг конечной температуры содержит два ограниченных живых
-расчёта. Единый отклик заново строит восемь состояний W8/U16 и публикует
-**160** комплексных внеполюсных/статических строк и **32** аналитические строки
-пространственно-подобного поглощающего разреза. В каждой строке сохранены все
-шесть компонент трёх операторов (плотность, скаляр и продольный ток), проверки
-Уорда и статического/динамического пределов, полное исключение седла 4×4 и оба
-заявленных масштаба без двойного применения. Composition-мост публикует **32**
-канонические строки с `mu_B`, `mu_D`, свободной энергией, давлением, полной
-матрицей Гессиана и обратной матрицей, а также картой координат `(B,Q)`.
-Фиксированный контакт `j=11.13601607117819 МэВ` — только условный известный
-вход: это локальные математические мосты, а не новая сила, доказательство
-положительной спектральной меры на всех частотах или экспериментальное
-подтверждение.
+---
 
-Отчёты: [единый тепловой отклик](NVG_THERMAL_MASTER_RESPONSE_RU.md),
-[тепловой composition-Hessian](NVG_THERMAL_COMPOSITION_HESSIAN_RU.md) и
-[принятая записка о замыкании](NVG_CLOSURE_ADHD_2026_09_20_RU.md).
+## 1. Главная идея за 60 секунд: 3 простые формулы
 
-Отдельно проверено согласование EOS с равновесным статическим откликом при
-`q=0`: термодинамическая восприимчивость совпала с ответом после релаксации
-скалярного и векторного средних полей на восьми состояниях (максимальное
-относительное расхождение `1.06×10⁻¹⁵`). Это ожидаемое внутримодельное
-тождество и нулевой независимый вес, а не новое физическое подтверждение;
-[метод, все точки и границы вывода](NVG_THERMO_STATIC_ZERO_MODE_RU.md).
-Из того же проверенного EOS-отклика выведено равновесное отношение флуктуаций
-`κ₂/κ₁ = Tχ/n`: на сетке оно лежит в диапазоне `0.532–1.130`, но варианты
-W8/U16 отличаются не более чем на `4.05×10⁻⁵`. Это ещё не сравнение с
-экспериментом из-за конечного принятия и неравновесной эволюции.
-Сводка того, что является математическим тождеством, ограниченным
-численным результатом, экспериментальным свидетельством и открытым
-вопросом, собрана в [статусе доказательств NVG](NVG_EVIDENCE_STATUS_RU.md).
+Чтобы понять суть всей теории за минуту и не утонуть в длинных уравнениях — посмотрите на **три короткие формулы**, из которых вырастают все 13 статей (`Papers 1–13`):
 
-Целенаправленное воспроизведение (JSON записывается вне checkout):
+### Формула 1 — Откуда берётся масса и почему звёзды не сжимаются в точку («пружина вакуума»)
+
+$$m_{\rm eff} = M_N \frac{W}{W_0} - g_s s, \qquad U_W(W) = \frac{\lambda_W}{4}\left(W^2 - W_0^2\right)^2$$
+
+* **Простыми словами:** Около **91% массы обычного вещества** (протонов и нейтронов) возникает из-за натяжения вакуумного конденсата КХД с масштабом $W_0 = 859\text{ МэВ}$ ($\lambda_W = 1.05$). У этого вакуума есть жёсткий предел плотности энергии $\rho_c = \frac{\lambda_W}{4} W_0^4 = 1.429 \times 10^{11}\text{ МэВ}^4$ — своеобразный «отбойник», который не даёт ни чёрным дырам, ни ранней Вселенной схлопнуться в бесконечную сингулярность.
+
+### Формула 2 — Гравитация без «призраков» (замок каскутона)
+
+$$\mathcal{L}_X + 2 X \mathcal{L}_{XX} \equiv 0$$
+
+* **Простыми словами:** Одно тождество автоматически убирает неустойчивые «духовые» моды гравитации, жёстко фиксирует скорость гравитационных волн на скорости света ($c_T = c$), разрешает неосингулярный космологический отскок, позволяет описать динамическую тёмную энергию `DESI DR2` $(w_0, w_a)$ без призраков и сохраняет квантовую запутанность в настольных экспериментах типа `BMV`.
+
+### Формула 3 — Мост «протон $\leftrightarrow$ чёрная дыра» (формула-визитка NVG)
+
+$$\boxed{\; M_{\rm vac} \equiv \frac{M_{\rm Pl}^3}{W_0^2} = 2.211\,M_\odot \quad \Longrightarrow \quad M_{\rm crit} = \frac{9}{4\sqrt{2\pi\lambda_W}}\,\frac{M_{\rm Pl}^3}{W_0^2} = 1.9369\,M_\odot \;}$$
+
+* **Простыми словами:** В натуральных единицах ($\hbar = c = 1$) единственная комбинация массы Планка и масштаба вакуума $W_0$ — прямой аналог предела Чандрасекара $M_{\rm Pl}^3/m_p^2$, но заданный **вакуумом КХД** — мгновенно порождает все главные пороговые массы Вселенной без единой подгонки:
+
+| Космический порог | Точная формула через $M_{\rm vac} = M_{\rm Pl}^3 / W_0^2$ | Значение | Смысл |
+|---|---|---|---|
+| **Дочерняя вселенная** (`Frontier 15`) | $\dfrac{\sqrt{3}}{2\sqrt{2\pi\lambda_W}}\,M_{\rm vac}$ | **$0.7455\,M_\odot$** | Минимальная масса ЧД для пережатия горловины в ядре Хейворда |
+| **Горизонт ЧД и остаток Пейджа** (`Frontiers 4, 16, 22`) | $\dfrac{9}{4\sqrt{2\pi\lambda_W}}\,M_{\rm vac}$ | **$1.9369\,M_\odot$** | Порог появления горизонта событий и вечный холодный остаток испарения ($T_H \to 0$) |
+| **Предел нейтронной звезды** (`Paper 1 / Bridge 8`) | $\approx 0.948\,M_{\rm vac}$ | **$2.097\,M_\odot$** | Максимальная масса холодной НЗ из уравнения ТОV (при $R_{1.4} = 12.96\text{ км}$, $\Lambda_{1.4} = 577.6$) |
+| **Пик Хокинга (точка Дэвиса)** (`Frontier 22`) | $\dfrac{27\sqrt{3}}{16\sqrt{2\pi\lambda_W}}\,M_{\rm vac}$ | **$2.5161\,M_\odot$** | Точка максимума $T_H(M)$, ниже которой ЧД перестаёт нагреваться и начинает остывать |
+
+> Именно поэтому самые тяжёлые нейтронные звёзды ($\sim 2.1\,M_\odot$) и самые лёгкие чёрные дыры ($\sim 1.94\,M_\odot$) лежат вплотную друг к другу — обоими масштабами управляет одна и та же величина $M_{\rm Pl}^3 / W_0^2$.
+
+---
+
+## 2. Опубликованная серия статей (`Papers 1–13`, Zenodo)
+
+Все тринадцать статей (`REVTeX 4.2`, двухколоночный формат, 52 векторных графика) опираются на **один и тот же замороженный двухконденсатный лагранжиан** (`NVG-Bridge8`, $k_{\rm fin,nuc} = 0$, нулевая переподгонка параметров между секторами). Все расчёты строго соблюдают контракт `evidence_weight = 0.0` (`observed_likelihood = None`).
+
+| № | Статья и охват | Главный результат без переподгонки | Препринт / Графики | Zenodo DOI |
+|---|---|---|---|---|
+| **Paper 1** | *Конечные ядра, тождества Уорда и нейтронные звёзды* (`Мосты 1–9B`) | Ограниченная снизу EOS (`M_max = 2.097 M_sun`, `R_1.4 = 12.96 км`, `Lambda_1.4 = 577.6`), 6 магических ядер при $k_{\rm fin,nuc}=0$, цепочка `Sn100..Sn134`, `I-Love-Q` и тождества Уорда ($4.4\times 10^{-15}$) | [PDF](preprints/NVG_Zero_Refit_Nuclear_NS_Paper.pdf) · [TeX](preprints/NVG_Zero_Refit_Nuclear_NS_Paper.tex) · [Графики](preprints/figures_unified_paper) | [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24569907-blue.svg)](https://doi.org/10.5281/zenodo.24569907) |
+| **Paper 2** | *Почти-конформные ядра нейтронных звёзд без деконфайнмента* (`Мост 10`) | Положительная следовая аномалия ($\Delta = +0.0108$), $d_c = 0.1138 < 0.20$, $\gamma = 1.351 < 1.75$ в адронной фазе, запирание $W$ Штюкельберга (0.14% vs 83% кирального падения), дилатон Янга–Миллса (`6/6` против 5 RMF) | [PDF](preprints/NVG_Near_Conformal_Cores_Without_Deconfinement_Paper2.pdf) · [TeX](preprints/NVG_Near_Conformal_Cores_Without_Deconfinement_Paper2.tex) · [Графики](preprints/figures_paper2_trace_anomaly) | [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24628701-blue.svg)](https://doi.org/10.5281/zenodo.24628701) |
+| **Paper 3** | *Кумулянты тяжёлых ионов, решётка HotQCD и горячие слияния НЗ* (`Мост 11`) | Подавление $\kappa\sigma^2: 0.904 \to 0.087$ и пик $S\sigma = 0.786$ на RHIC BES; согласие с HotQCD $\mu_B=0$ ($1.3\%\text{–}6.7\%$, $T \le 140$ МэВ); CPL $\Gamma_{\rm th}$ (`0.36%`), выживание $W/W_0>1$ при $T=60$ МэВ ($M_{\max}=2.155\,M_\odot$) | [PDF](preprints/NVG_HIC_Cumulants_Lattice_BNS_Merger_Paper3.pdf) · [TeX](preprints/NVG_HIC_Cumulants_Lattice_BNS_Merger_Paper3.tex) · [Графики](preprints/figures_paper3_hic_bns) | [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24630004-blue.svg)](https://doi.org/10.5281/zenodo.24630004) |
+| **Paper 4** | *Космологический отскок без No-Go и регулярные ЧД Хейворда* (`Фронтиры 1 + 4`) | Символьный обход запрета Хорндески ($\mathcal{L}_X + 2X\mathcal{L}_{XX} \equiv 0$, $Q_{S,\min}=1.505$, Вронскиан $<1.9\times 10^{-9}$), срез `LiteBIRD` $\ell < 10$; Хейворд $\ell_{\rm NVG}=2.202$ км ($M_{\rm crit}=1.937\,M_\odot$), сжатие тени `-5.03%`, QNM и нуль `LISA` | [PDF](preprints/NVG_Nonsingular_Bounce_Hayward_QNM_Paper4.pdf) · [TeX](preprints/NVG_Nonsingular_Bounce_Hayward_QNM_Paper4.tex) · [Графики](preprints/figures_paper4_nonsingular_gravity) | [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24633046-blue.svg)](https://doi.org/10.5281/zenodo.24633046) |
+| **Paper 5** | *Полные ОТО $f$-моды, гиперонный скачок $g_1$ и дилептоны HADES* (`Фронтиры 3 + 5`) | Полные ОТО $f$-моды ($1.598\text{–}1.993$ кГц, `0.01%–0.10%` $f$-Love); аудит гиперонов $SU(6)$ + скачок $g_1$ `+206.2 Гц`; матрица `5×5 Schur–Ward` ($<6\times 10^{-14}$), Архитектура A (`81.54×` Браун–Ро при $820$ МэВ) и $\zeta/\eta = 1.522$ | [PDF](preprints/NVG_Realtime_GR_Fmodes_HADES_Dileptons_Paper5.pdf) · [TeX](preprints/NVG_Realtime_GR_Fmodes_HADES_Dileptons_Paper5.tex) · [Графики](preprints/figures_paper5_realtime_fmodes_hades) | [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24633051-blue.svg)](https://doi.org/10.5281/zenodo.24633051) |
+| **Paper 6** | *Остров стабильности $Z=120$ (`zero-refit`) и пакет `NVG-Bench`* (`Фронтиры 2 + 6`) | Спектральный прогноз $Z=120$ на $N=184$ ($\delta_{2p}=4.613$ МэВ) и дважды магический $(120,172)$ ($\delta_{2p}=6.975$ МэВ) + $\alpha$-цепочки $^{304}120$; бенчмарк `nvg_bench`: **`NVG-Bridge8` `10/10` за `4.02 s`** против 5 RMF (`5–8/10`) | [PDF](preprints/NVG_Superheavy_Z120_NVGBench_Paper6.pdf) · [TeX](preprints/NVG_Superheavy_Z120_NVGBench_Paper6.tex) · [Графики](preprints/figures_paper6_superheavy_nvgbench) | [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24633053-blue.svg)](https://doi.org/10.5281/zenodo.24633053) |
+| **Paper 7** | *Гребёнки ГВ: `1+1D` эхо, 240-событийный стек `O1–O4b` и космо-гребень `448 мкГц`* (`Фронтиры 7 + 8`) | Эмерджентное отражение $R_{\rm eff}=0.35\text{–}0.59$ и порог спина Керра–Хейворда $M_{\rm crit}(0.9)=6.10\,M_\odot$ (`O1–O4b` $N=240$, $p_{\rm KS}=0.955$); точный $O(3)$-отскок $\beta/H=12{,}663$ с пиком на $447.7\text{ мкГц}$ для `μAres`/`LISA` | [PDF](preprints/NVG_GW_Combs_Echoes_O4Stack_muAres_LISA_Paper7.pdf) · [TeX](preprints/NVG_GW_Combs_Echoes_O4Stack_muAres_LISA_Paper7.tex) · [Графики](preprints/figures_paper7_gw_combs_echo_o4) | [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24635513-blue.svg)](https://doi.org/10.5281/zenodo.24635513) |
+| **Paper 8** | *Поляков-`HotQCD` (`9/9`), критическая точка КХД, гипероны `SU(3)`, `Cas A` и глитчи Велы* (`Фронтиры 9, 11–13`) | `9/9` согласие с `HotQCD` и CEP `(145, 600) МэВ`; теорема компромисса `SU(3)` ($1.966\,M_\odot$ vs $2.080\,M_\odot$); спад `Cas A` $3.78\%$/10 л. + $M_{\rm dUrca}=1.917\,M_\odot$; Кеплер $\ge 779.5$ Гц и кора Велы ($m_n^*/m_n \le 3.081$) | [PDF](preprints/NVG_Polyakov_QCD_CEP_NS_Cooling_Hyperons_Paper8.pdf) · [TeX](preprints/NVG_Polyakov_QCD_CEP_NS_Cooling_Hyperons_Paper8.tex) · [Графики](preprints/figures_paper8_qcd_cep_ns_dynamics) | [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24635516-blue.svg)](https://doi.org/10.5281/zenodo.24635516) |
+| **Paper 9** | *Деление деформированного $Z=120$ и лёгкий $\nu$–$\theta$ сектор* (`Фронтиры 10 + 14`) | Релаксация $\beta_2$ на $^{294}\text{Og}$ ($1.874$ МэВ RMS), $^{304}120$ ($B_f=8.365$ МэВ, $+40.3$ порядка от деления); $\Sigma m_\nu=58.68$ мэВ ($2.62\sigma$ тяга `DESI DR2`), галоскоп `12.802 ГГц` и суперрадианс ПЧД ($10^{-6}\,M_\odot$) | [PDF](preprints/NVG_Deformed_Z120_Fission_Light_Sector_Paper9.pdf) · [TeX](preprints/NVG_Deformed_Z120_Fission_Light_Sector_Paper9.tex) · [Графики](preprints/figures_paper9_deformed_z120_light_sector) | [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24635518-blue.svg)](https://doi.org/10.5281/zenodo.24635518) |
+| **Paper 10** | *Дочерние вселенные Израэля, предел $D\to\infty$, эргосфера Керра–Хейворда и каскутон `DESI DR2` + $S_8$* (`Фронтиры 15, 16, 19`) | $M_{\rm baby}=0.7455\,M_\odot < 1.937\,M_\odot$, древо энтропии, $V_{50}=1.73\times 10^{-13}$, $d_s: 4\to 2$; эргосфера с $1.937\,M_\odot$ и $\tau_{\rm ergo}=10.4\text{ с}\text{–}1.47\times 10^5\text{ с}$; каскутон ($w_0=-0.747, w_a=-0.915$) снимает `DESI` $\Sigma m_\nu$ `2.62σ -> 0.71σ` + ПЧД-трение $S_8=0.7850$ | [PDF](preprints/NVG_Baby_Universes_Ergoregion_DESI_Cuscuton_Paper10.pdf) · [TeX](preprints/NVG_Baby_Universes_Ergoregion_DESI_Cuscuton_Paper10.tex) · [Графики](preprints/figures_paper10_baby_universe_ergoregion_desi) | [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24677246-blue.svg)](https://doi.org/10.5281/zenodo.24677246) |
+| **Paper 11** | *Горячие протонейтронные звёзды (`SN 1987A`), пост-слияние `ET/CE` и сечения синтеза $Z=120$* (`Фронтиры 17, 18, 20`) | ПНЗ $M_{G,\max}(s=4)=2.302\,M_\odot$ и `SN 1987A` $2.07\text{–}2.94\times 10^{53}$ эрг (без 2-го всплеска); `GW170817` выживает ($M_{\rm thres}=3.190\,M_\odot$), `GW190425` коллапсирует, $f_{\rm peak}=2.478$ кГц; $^{50}\text{Ti}+{}^{249}\text{Cf}$ `138.5 фб` (`3.1 д/событие` при `6 pμA`) | [PDF](preprints/NVG_PNS_Supernovae_BNS_PostMerger_Z120_Synthesis_Paper11.pdf) · [TeX](preprints/NVG_PNS_Supernovae_BNS_PostMerger_Z120_Synthesis_Paper11.tex) · [Графики](preprints/figures_paper11_pns_bns_z120_synthesis) | [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24677256-blue.svg)](https://doi.org/10.5281/zenodo.24677256) |
+| **Paper 12** | *Испарение Хейворда (плато Пейджа), дрейф вакуума $^{229}\text{Th}$ и настольная КГ BMV / Пенроуз–Диоши* (`Фронтиры 22, 23, 24`) | Точка Дэвиса $2.516\,M_\odot$, замерзание на $1.937\,M_\odot$ (плато Пейджа `6.88%`) и безгоризонтные ПЧД; часы $^{229}\text{Th}$ (`3e5×` по $\zeta_{W,\rm DE}$, нуль для $\theta$-ТМ); BMV Белл $S_{\rm CHSH}=2.016\text{–}2.828$ vs LOCC-контроль и `LNGS` | [PDF](preprints/NVG_Hawking_Remnants_Th229_BMV_Quantum_Gravity_Paper12.pdf) · [TeX](preprints/NVG_Hawking_Remnants_Th229_BMV_Quantum_Gravity_Paper12.tex) · [Графики](preprints/figures_paper12_hawking_th229_bmv) | [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24680170-blue.svg)](https://doi.org/10.5281/zenodo.24680170) |
+| **Paper 13** | *Оптимальные маршруты `Z=120`, обрыв синтеза до `Z=130`, граница $r$-процесса и коры магнетаров* (`Фронтиры 21, 25, 26`) | $^{48}\text{Ca}+{}^{257}\text{Fm}$ `103.4 пб` vs $^{50}\text{Ti}+{}^{249}\text{Cf}$ `3.07 д`, кроссовер $^{249}\text{Cf}$ и дефицит MNT `Pb`; обрыв `138.5 фб -> 30.2 аб -> 0.71 аб` ($Z=124$) и стена $Z_{\rm wall}=116$; QPO магнетаров (`25.0 / 446.2 Гц`), $B_{\rm break}=2.14\times 10^{15}\text{ Гс}$ и `LVK/ET` | [PDF](preprints/NVG_Z120_Optimal_Beyond_Periodic_Table_Magnetar_QPOs_Paper13.pdf) · [TeX](preprints/NVG_Z120_Optimal_Beyond_Periodic_Table_Magnetar_QPOs_Paper13.tex) · [Графики](preprints/figures_paper13_z120_beyond_magnetar) | [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24680173-blue.svg)](https://doi.org/10.5281/zenodo.24680173) |
+
+---
+
+## 3. Сводная таблица результатов: совпадения, честные границы и полный индекс
+
+**Легенда статусов:** ✅ согласовано с данными/решёткой · 📐 точное математическое тождество · 📏 прогноз для будущих опытов · ⚙️ условный/внутривыборочный расчёт · ⚪ честный нуль · ⚠️ расхождение/проблема · ❌ отозванная гипотеза.
+
+### 3.1 Замороженный результат по всем масштабам (`NVG-Bridge8`, $k_{\rm fin,nuc}=0$)
+
+| Сектор | Что посчитано (простым языком) | Результат NVG (без переподгонки) | Сравнение с данными / эталоном | Статус и источник |
+|---|---|---|---|---|
+| **Ядра и КХД** | Вакуумный масштаб КХД $W_0$ | $W_0 = 859 \pm 8\text{ МэВ}$ ($\approx 91\%$ массы нуклона) | Вычет $\sigma_{\pi N}, \sigma_{sN}$ из $M_N$ | ⚙️ Заданный входной якорь |
+| **Ядра и КХД** | Масса скалярного глюбола ($0^{++}$) | $M_{\rm glueball} = 2 W_0 \approx 1.72\text{ ГэВ}$ | Решёточная КХД: $1.7 \pm 0.1\text{ ГэВ}$ | ✅ [nvg_glueball_mass.py](verification/nvg_glueball_mass.py) |
+| **Ядра и КХД** | 6 дважды магических ядер (`O16..Pb208`) | $\text{RMS}\,\Delta(B/A) = 0.236\text{ МэВ}$, $\text{RMS}\,R_{\rm ch} = 1.44\%$ | В 5 RMF лучше RMS, но за счёт $4\text{–}5$ подгонок | 📐 [Мост 4](verification/nvg_unified_dirac_hartree_probe.py) |
+| **Ядра и КХД** | Цепочка изотопов олова `Sn100..Sn134` | Коллапс спаривания на $N=50,82$, перегиб `Sn134` `+0.0173 фм` | `77%` от измеренного скачка (`+0.0224 фм`) | ✅ [Мост 9B](verification/nvg_unified_nuclear_benchmarks_bridge.py) |
+| **Ядра и КХД** | Кросс-тест `NVG-Bench` (вакуум + НЗ + ядра) | **`NVG-Bridge8`: `10/10`** (единственный победитель) | 5 классических RMF проходят лишь `5–8/10` | ✅ [nvg_bench](nvg_bench/__init__.py) |
+| **Ядра и КХД** | Решётка `HotQCD` ($\mu_B=0$) + критическая точка | `9/9` ($130\text{–}400\text{ МэВ}$); CEP `(145, 600) МэВ` | Внутри полосы решёточной КХД (`T_c ~ 156 МэВ`) | ✅ [Фронтир 13](verification/nvg_frontier13_polyakov_lattice_crossover.py) |
+| **Ядра и КХД** | Синтез `Z=120` и обрыв таблицы Менделеева | $^{50}\text{Ti}+{}^{249}\text{Cf}$: **`138.5 фб` (`3.07 д/соб.`)**; обрыв до `0.71 аб` на $Z=124$ | Калибровка $P_{\rm CN}$ только на $^{294}\text{Og}$ (`500 фб`) | 📏 [Фронтиры 20, 21, 25](verification/nvg_frontier21_z120_optimal_synthesis_routes.py) |
+| **НЗ и космос** | Холодная нейтронная звезда + `I-Love-Q` | $M_{\max} = 2.097\,M_\odot$, $R_{1.4} = 12.96\text{ км}$, $\Lambda_{1.4} = 577.6$ | `PSR J0740`, `NICER`, `GW170817` ($\le 580$), `Yagi–Yunes 0.2%` | ✅ [Мосты 3, 7](verification/nvg_unified_primary_gate_pairing_bridge.py) |
+| **НЗ и космос** | Охлаждение `Cas A` и кора глитчей Велы | Спад `3.78%`/10 л., $M_{\rm dUrca}=1.917\,M_\odot$; $I_{\rm crust}/I = 4.93\%$ | `Cas A` (`~2–4%`), условие Велы (`>1.4%`) | ✅ [Фронтиры 11, 12](verification/nvg_frontier11_ns_cooling_cas_a.py) |
+| **НЗ и космос** | Сверхновая `SN 1987A` (горячие ПНЗ) | $E_{\rm bind} = 2.07\text{–}2.94\times 10^{53}\text{ эрг}$, $M_{G,\max}=2.302\,M_\odot$ | Нейтринный бюджет `SN 1987A` (`2–4e53 эрг`) | ✅ [Фронтир 17](verification/nvg_frontier17_pns_supernova_neutrino_burst.py) |
+| **НЗ и космос** | Слияния ДНЗ (`GW170817` vs `GW190425`) | $M_{\rm thres}=3.190\,M_\odot$; выброс `0.031–0.076 M_sun`, $f_{\rm peak}=2.478\text{ кГц}$ | `GW170817` выживает (`AT2017gfo`), `GW190425` коллапс | ✅ [Фронтир 18](verification/nvg_frontier18_bns_postmerger_gw170817.py) |
+| **НЗ и космос** | Звон коры магнетаров (`SGR 1806-20`) и «горы» | $\nu_{0,2}=25.0\text{ Гц}$, $\nu_{1,2}=446.2\text{ Гц}$; $B_{\rm break}=2.14\times 10^{15}\text{ Гс}$ | Полосы `SGR 1806-20` (`18..30` и `625 Гц`), `LVK O3/O4` | ✅ [Фронтир 26](verification/nvg_frontier26_magnetar_qpos_crust_mountains_cw.py) |
+| **ЧД и Вселенная** | Слабое поле ОТО (PPN) и скорость ГВ | $\gamma_{\rm PPN} = \beta_{\rm PPN} = 1.0$, $c_T = c$ | `Cassini`, `LLR`, `GW170817` ($|c_T/c-1|<10^{-15}$) | ✅ [nvg_weak_field_ppn.py](verification/nvg_weak_field_ppn.py) |
+| **ЧД и Вселенная** | Горизонт Хейворда, замерзание и кривая Пейджа | $M_{\rm crit}=1.937\,M_\odot$, $M_{\rm D}=2.516\,M_\odot$, плато Пейджа `6.88%` | Без взрывного финала; ПЧД $<1.94\,M_\odot$ не излучают | 📐 [Фронтиры 4, 15, 22](verification/nvg_frontier22_hayward_hawking_page_remnants.py) |
+| **ЧД и Вселенная** | Стек 240 событий `LIGO O1–O4b` и эргосфера | $M_{\rm crit}(0.9)=6.10\,M_\odot$; $p_{\rm KS}=0.955$; $\tau_{\rm ergo}=10.4\text{ с}\text{–}1.5\times 10^5\text{ с}$ | Нуль эхо на `O1–O4b` при $M_f \ge 7.20\,M_\odot$ | ✅ [Фронтиры 7, 16](verification/nvg_frontier7_echo_comb_1p1d.py) |
+| **ЧД и Вселенная** | Снятие `DESI DR2` ($\Sigma m_\nu$) и $S_8$ | Каскутон $(w_0=-0.747, w_a=-0.915)$: **`2.62σ → 0.71σ`** + ПЧД $S_8=0.7850$ | `DESI DR2` + `CMB` + слабое линзирование (`0.00σ`) | ✅ [Фронтир 19](verification/nvg_frontier19_desi_w0wa_s8_cuscuton.py) |
+| **Квантовая КГ** | Настольный тест BMV и предел `LNGS` | $S_{\rm CHSH} = 2.016\text{–}2.828 > 2$ (LOCC-контроль $\le 2$); `LNGS` пройден | Ожидание `BMV` (2030-е), Гран-Сассо `LNGS` | 📐 [Фронтир 24](verification/nvg_frontier24_bmv_entanglement_penrose_diosi.py) |
+
+### 3.2 Честные границы: нулевые результаты, открытые напряжения и отозванные гипотезы
+
+| Категория | Наблюдаемая / Тема | Что честно показал расчёт | Статус и ссылка |
+|---|---|---|---|
+| **Честный нуль** | Второй КХД-всплеск нейтрино от сверхновой | Максимальная температура ядра $T_{\max} = 132.6\text{ МэВ} < T_{\rm CEP} = 145\text{ МэВ}$ — второго всплеска **нет** | ⚪ [Фронтир 17](verification/nvg_frontier17_pns_supernova_neutrino_burst.py) |
+| **Честный нуль** | Часы $^{229}\text{Th}$ на нашу $\theta$-ТМ (`53 мкэВ`) | Квадратичный сдвиг $3.74\times 10^{-36}$ на `14.4` порядка ниже порога `1e-21` — побеждают галоскопы `12.802 ГГц` | ⚪ [Фронтир 23](verification/nvg_frontier23_th229_nuclear_clock_vacuum_drift.py) |
+| **Честный нуль** | Природный $r$-процесс синтеза $Z=120$ в ДНЗ | Нейтронное деление ($B_f < S_n$) открывается на **$Z_{\rm wall} = 116$** — природа не дотягивает до $Z=120$ | ⚪ [Фронтир 25](verification/nvg_frontier25_beyond_z120_end_periodic_table_rprocess.py) |
+| **Честный нуль** | Канонический дрейф вакуума и белые карлики | Дрейф часов $\sim 2.7\times 10^{-52}\text{ год}^{-1}$, сдвиг возраста БК $-1.8\times 10^{-6}$ (ниже порога наблюдений) | ⚪ [Фронтир 23](verification/nvg_frontier23_th229_nuclear_clock_vacuum_drift.py) |
+| **Условно / Runtime** | Канонический runtime-контур НЗ и legacy `I-Love-Q` | Условный (внутривыборочный) контур: $M_{\max}=2.048\,M_\odot$, $R_{1.4}=12.550\text{ км}$, $\Lambda_{1.4}=519.4$, $\chi_\nu^2=0.684$; старый [nvg_iloveq_plot.py](verification/nvg_iloveq_plot.py) работает **только как преобразование** | ⚙️ [run_nvg_suite.py](verification/run_nvg_suite.py) · [nvg_joint_ns_inference.py](verification/nvg_joint_ns_inference.py) |
+| **Напряжение** | `PREX-2 / CREX`, контур $S_8$ и $H_0$ Генезиса | Полоса кож `0.17–0.20 фм` ($\chi^2 = 4.8\text{–}5.3$); без ПЧД-трения канонический runtime даёт $S_8 \approx 0.851$; lite-проверка CMB низких $\ell$ — **не likelihood Planck** | ⚠️ [Мост 9B](verification/nvg_unified_nuclear_benchmarks_bridge.py) · [nvg_s8_tension_check.py](verification/nvg_s8_tension_check.py) · [nvg_cmb_lowl_refit.py](verification/nvg_cmb_lowl_refit.py) |
+| **Условно / Пробел** | Событие `LZ 248 кэВ` и скан тёмного фотона SN1987A | Моды $0.78 / 1.25\text{ ГэВ}$ не объясняют `248 кэВ` (нужно $\ge 70.7\text{ ГэВ}$); скан SN1987A условный (без доказательств, нет транспортного решателя) | ⚙️ [LZ аудит](docs/reports/NVG_LZ_248KEV_AUDIT_RU.md) |
+| **Отозвано** | Претензии старой линейки на `PTA / NANOGrav` и `JWST` | Фон ГВ отскока сидит в мкГц (не в наноГц); **Объектное заявление JWST отозвано** (**нет машиночитаемого** каталога и отбора) | ❌ [P1-S3](verification/P1-S3-pbh-nanograv-audit.json) · [nvg_prospective_falsification_reach.py](verification/nvg_prospective_falsification_reach.py) |
+| **Отозвано** | Старое плавление $(w_0,w_a)$, баротропные $g$-моды, `FRB / ДНК` | Вынутые утверждения сняты; квантовые основания (Маделунг/Белл) — это представление КМ, а не её вывод | ❌ [nvg_cooling_gmode_dependency_audit.py](verification/nvg_cooling_gmode_dependency_audit.py) · [nvg_bell_from_action.py](verification/nvg_bell_from_action.py) |
+
+### 3.3 Полный индекс 12 мостов и 26 фронтиров (Циклы 1–10)
+
+<details>
+<summary>Развернуть детальный реестр всех мостов (Bridges 1–11) и фронтиров (Frontiers 1–26)</summary>
+
+Подробные сквозные отчёты: [Цикл 1 (мосты 1–4)](docs/unified/NVG_UNIFIED_SYSTEM_BRIDGE_2026_11_26_RU.md), [Цикл 2 (мосты 5–7)](docs/unified/NVG_UNIFIED_SYSTEM_CYCLE2_2026_11_26_RU.md), [Цикл 3 (Мост 8)](docs/unified/NVG_UNIFIED_SYSTEM_CYCLE3_2026_11_26_RU.md), [Цикл 4 (Мосты 9A–9B)](docs/unified/NVG_UNIFIED_SYSTEM_CYCLE4_2026_11_26_RU.md), [Цикл 5 / Статья 2 (Мост 10)](docs/unified/NVG_PAPER2_TRACE_ANOMALY_DILATON_2026_11_28_RU.md), [Цикл 6 / Статья 3 (Мост 11)](docs/unified/NVG_PAPER3_HIC_BNS_THERMAL_2026_11_28_RU.md), [Цикл 7 / Статьи 4–6 (`Фронтиры 1–6`)](docs/unified/NVG_SIX_FRONTIERS_CALCULATIONS_2026_11_28_RU.md), [Цикл 8 / Статьи 7–9 (`Фронтиры 7–14`)](docs/unified/NVG_CYCLE8_EIGHT_FRONTIERS_2026_11_28_RU.md), [Цикл 9 / Статьи 10–11 (`Фронтиры 15–20`)](docs/unified/NVG_CYCLE9_SIX_FRONTIERS_2026_11_30_RU.md), [Фронтир 21 (`Z=120`)](docs/unified/NVG_FRONTIER21_Z120_OPTIMAL_ROUTES_2026_11_30_RU.md), [Цикл 10 / Статьи 12–13 (`Фронтиры 22–26`)](docs/unified/NVG_CYCLE10_FIVE_FRONTIERS_2026_11_30_RU.md).
+
+| Мост / Цикл | Сектор | Ключевой результат | Скрипт / Тест |
+|---|---|---|---|
+| **Мосты 1–3** | Плавление вектора, bounded EOS и 8 выживших `Bridge 8` | $b_6 > 0$, $\zeta_{\rm RMF}=0.0165$, $M_{\max}=2.097\,M_\odot$, $\Lambda_{1.4}=577.6$, $c_s^2 \le 0.437$ | [nvg_unified_primary_gate_pairing_bridge.py](verification/nvg_unified_primary_gate_pairing_bridge.py) |
+| **Мосты 4–5, 9B** | Магические ядра, `Sn100..Sn134` и сравнение с 5 RMF | `O16..Pb208` при $k_{\rm fin,nuc}=0$; коллапс БКШ $N=50,82$; единственный `PASS Vac+NS` | [nvg_unified_dirac_hartree_probe.py](verification/nvg_unified_dirac_hartree_probe.py) · [nvg_unified_nuclear_benchmarks_bridge.py](verification/nvg_unified_nuclear_benchmarks_bridge.py) |
+| **Мосты 6–8, 9A** | Тепловой Schur–Ward, Хартл, ядро ЧД и кора НЗ | Тождества Уорда $4.4\times 10^{-15}$; `I-Love-Q` `0.07%–0.21%`; $n_t^{\rm dyn}=0.0785$, моды Коулинга | [nvg_unified_thermal_response_bridge.py](verification/nvg_unified_thermal_response_bridge.py) · [nvg_unified_ns_microphysics_bridge.py](verification/nvg_unified_ns_microphysics_bridge.py) |
+| **Мосты 10–11** | Аномалия следа, дилатон Я–М, `RHIC BES`, `HotQCD`, ДНЗ | $\Delta=+0.0108$, $d_c=0.1138 < 0.20$; $\kappa\sigma^2 \to 0.087$; $M_{\max}(40\,\text{МэВ})=2.155\,M_\odot$ | [nvg_unified_trace_anomaly_dilaton_bridge.py](verification/nvg_unified_trace_anomaly_dilaton_bridge.py) · [nvg_unified_hic_bns_thermal_bridge.py](verification/nvg_unified_hic_bns_thermal_bridge.py) |
+| **Фронтиры 1–6** | Отскок, $Z=120$, ОТО $f$-моды, Хейворд QNM, `HADES`, `NVG-Bench` | Обход No-Go; $Z=120$ лидирует; ОТО $f$-моды `1.6–2.0 кГц`; $\ell_{\rm NVG}=2.202$ км; `NVG-Bench 10/10` | [test_nvg_six_frontiers.py](verification/test_nvg_six_frontiers.py) |
+| **Фронтиры 7–14** | `O1–O4b` эхо, `448 мкГц`, `SU(3)`, деление `Z=120`, `Cas A`, `CEP`, $\nu$–$\theta$ | Стек `240` ($p_{\rm KS}=0.955$); гребень `447.7 мкГц`; $^{304}120$ $+40.3$ порядка; $\Sigma m_\nu=58.68$ мэВ | [test_nvg_cycle8_frontiers.py](verification/test_nvg_cycle8_frontiers.py) |
+| **Фронтиры 15–20** | Израэль/Большое-$D$, эргосфера, ПНЗ `SN 1987A`, `ET/CE`, `DESI`, сечения `Z=120` | $M_{\rm baby}=0.7455\,M_\odot$; `GW170817` vs `GW190425`; `DESI` `2.62σ -> 0.71σ`; `138.5 фб` для `Z=120` | [test_nvg_cycle9_frontiers.py](verification/test_nvg_cycle9_frontiers.py) |
+| **Фронтиры 21–26** | Маршруты `Z=120`, плато Пейджа, $^{229}\text{Th}$, `BMV/LNGS`, `Z=122–130`, QPO магнетаров | `3.07 д/соб.` (`50Ti+249Cf`); плато Пейджа `6.88%`; $S_{\rm CHSH}\to 2.828$; $Z_{\rm wall}=116$; QPO `25 / 446 Гц` | [test_nvg_frontier21_z120_optimal_routes.py](verification/test_nvg_frontier21_z120_optimal_routes.py) · [test_nvg_cycle10_frontiers.py](verification/test_nvg_cycle10_frontiers.py) |
+
+</details>
+
+---
+
+## 4. Главные проверяемые предсказания (как доказать или опровергнуть NVG)
+
+Все пункты ниже — **чёткие количественные прогнозы** (текущего эмпирического подтверждения нет):
+
+| # | Эксперимент / Обсерватория | Точный прогноз NVG | Что опровергнет модель (фальсификация) | Скрипт |
+|---|---|---|---|---|
+| 1 | **Дубна / LBNL (элемент $Z=120$)** | $^{50}\text{Ti}+{}^{249}\text{Cf}\to{}^{299}120^*+4n$: **`138.5 фб`** (`3.07 дня/соб.` при `6 pμA`), обрыв на $Z=122$ (`<= 30 аб`) | Устойчивое отсутствие событий $Z=120$ ниже `~20 фб` при расчётной экспозиции | [nvg_frontier20](verification/nvg_frontier20_z120_synthesis_cross_sections.py) · [nvg_frontier21](verification/nvg_frontier21_z120_optimal_synthesis_routes.py) · [nvg_frontier25](verification/nvg_frontier25_beyond_z120_end_periodic_table_rprocess.py) |
+| 2 | **Einstein Telescope / CE (слияния ДНЗ)** | Пост-слиятельный пик **`f_peak = 2.478 кГц`** (`ET` 27.8 Мпк / `CE` 32.2 Мпк), выброс `0.031–0.076 M_sun` | Прямое измерение $f_{\rm peak}$ заметно за пределами полосы $2.3\text{–}2.7\text{ кГц}$ | [nvg_frontier18](verification/nvg_frontier18_bns_postmerger_gw170817.py) |
+| 3 | **Галоскопы ТМ (`ORGAN` / диэл. стек)** | Узкая аксионная линия **$m_\theta = 52.95\text{ мкэВ}$**, **$f_\theta = 12.802\text{ ГГц}$** ($f_{\rm DM}=0.24$, KSVZ/DFSZ) | Целевое сканирование полосы $12.8\text{ ГГц}$, исключающее KSVZ-ориентир | [nvg_frontier14](verification/nvg_frontier14_neutrino_axion_light_sector.py) · [nvg_theta_haloscope_design.py](verification/nvg_theta_haloscope_design.py) |
+| 4 | **`CMB-S4` · `Project 8` · $0\nu\beta\beta$** | Треугольник масс: **$\Sigma m_\nu = 58.68\text{ мэВ}$**, $m_\beta = 8.82\text{ мэВ}$, $m_{\beta\beta} = 1.44\text{–}3.66\text{ мэВ}$ | Надёжное измерение $\Sigma m_\nu < 45\text{ мэВ}$ (уже с $w_0 w_a$) или инверсная иерархия | [nvg_frontier14](verification/nvg_frontier14_neutrino_axion_light_sector.py) · [nvg_frontier19](verification/nvg_frontier19_desi_w0wa_s8_cuscuton.py) |
+| 5 | **`μAres` / `LISA` и `LiteBIRD`** | Космологическая ГВ-гребёнка отскока **`447.7 мкГц`**; первичный тензорный сигнал **`r(l < 10) < 0.001`** | Детекция $r > 0.001$ в `LiteBIRD` или запрет гребёнки $\beta/H$ | [nvg_frontier8](verification/nvg_frontier8_cosmological_gw_comb_muares.py) · [nvg_litebird_prediction.py](verification/nvg_litebird_prediction.py) |
+| 6 | **Настольная КГ (`BMV`, 2030-е)** | Запутанность микроалмазов **$S_{\rm CHSH} = 2.016\text{–}2.828 > 2$**, ноль $U(1)_B$-поправок, нуль нагрева в `LNGS` | Отсутствие гравитационной запутанности ($S_{\rm CHSH} \le 2$) при идеальной изоляции | [nvg_frontier24](verification/nvg_frontier24_bmv_entanglement_penrose_diosi.py) |
+| 7 | **Ядерные часы $^{229}\text{Th}$ ($10^{-19}\text{ год}^{-1}$)** | Нуль для канонической NVG (`2.7e-52`), но охват смешивания с ТЭ до **$|\zeta_{W,\rm DE}| \ge 6.4\times 10^{-14}$** (`3e5×`) | Сигнал дрейфа при доказанном нуле смешивания или нарушение калибровки | [nvg_frontier23](verification/nvg_frontier23_th229_nuclear_clock_vacuum_drift.py) |
+| 8 | **Магнетары и непрерывные ГВ (`ET`)** | Корковые QPO **`25.0 Гц` / `446.2 Гц`** (`17.7–30.0 Гц`), $B_{\rm break}=2.14\times 10^{15}\text{ Гс}$; `Crab/Vela` $h_0 \le 2.2\times 10^{-26}$ | Полный отрыв спектра QPO от полосы коры или CW выше предела `UCB` | [nvg_frontier26](verification/nvg_frontier26_magnetar_qpos_crust_mountains_cw.py) |
+| 9 | **`HADES` / `CBM` / `NICA` и `RHIC BES-II`** | Полюс $\rho$-мезона $\ge 755\text{ МэВ}$ (Арх. A, `81.5×` Б–Р); падение $S_{\rm CHSH} \to 0$ выше $T_c=157\text{ МэВ}$ | Полюс $< 715\text{ МэВ}$ (без сдвига) или $S > 2$ выше деконфайнмента | [HADES_PREREGISTRATION.md](verification/HADES_PREREGISTRATION.md) · [nvg_rhic_bell_test.py](verification/nvg_rhic_bell_test.py) |
+| 10 | **`LISA EMRI`, `O4+` стек и `SKA`** | `0` циклов приливного нагрева (vs ~32 Керра); окно эргосферы $2.6\text{–}6.1\,M_\odot$; `I-Love-Q` `PSR J0737-3039A` | Обнаружение поглощения ~32 циклов у безгоризонтного кандидата в щели масс | [nvg_frontier4](verification/nvg_frontier4_hayward_qnm_shadow_lisa.py) · [nvg_frontier16](verification/nvg_frontier16_kerr_hayward_ergoregion_stability.py) |
+
+---
+
+## 5. Архитектура модели и профильные аудиты
+
+Теоретический каркас строится вокруг единого калибровочного масштаба $W_0 = 859 \pm 8$ МэВ и делится на три сектора, разделённых по степени математической замкнутости:
+
+1. **Плотная ядерная материя (VMF) и конечные ядра:** однокомпонентное `source_complete` действие строго не даёт насыщения и самосвязанных капель Томаса–Ферми ([аудит Q4](docs/reports/NVG_SOURCE_COMPLETE_Q4_DROPLET_AUDIT_RU.md), [NN-аудит](docs/reports/NVG_SOURCE_COMPLETE_NN_STATIC_AUDIT_RU.md), [S-wave порог](docs/reports/NVG_SOURCE_COMPLETE_FORMAL_SWAVE_THRESHOLD_AUDIT_RU.md)). Добавление скалярного потенциала с шестой степенью ($b_6 > 0$) и квартичного векторного плавления (**Мосты 1–5**) устраняет этот разрыв и воспроизводит 6 магических ядер + `Sn100..Sn134` при $k_{\rm fin,nuc}=0$.
+2. **Универсальность плотностного предела и конечные температуры:** для потенциалов $U \sim a W^p$ доказан предел $\lim (P/\varepsilon) = \lim (dP/d\varepsilon) = \max(1/3, (p-2)/(p+2))$ ([отчёт](docs/reports/NVG_DENSITY_UNIVERSALITY_RU.md)); при $T > 0$ построены 160+32 строк комплексного отклика и 32 строки composition-Гессиана, удовлетворяющих тождеству Уорда на уровне $10^{-15}$ ([тепловой отклик](docs/reports/NVG_THERMAL_MASTER_RESPONSE_RU.md), [Hessian](docs/reports/NVG_THERMAL_COMPOSITION_HESSIAN_RU.md), [статический предел](docs/reports/NVG_THERMO_STATIC_ZERO_MODE_RU.md)).
+3. **Космология, регулярное ядро и прикладная ветка:** проанализированы условный type-II вихревой сектор ($\beta = 2.53 > 1$, [отчёт](docs/reports/NVG_SOURCE_COMPLETE_CONDITIONAL_VORTEX_SECTOR_AUDIT_RU.md)), кинематическое замыкание минимального вакуума ([отчёт](docs/reports/NVG_SOURCE_COMPLETE_MINIMAL_VACUUM_CLOSURE_AUDIT_RU.md)) и **прикладной аудит генерации энергии** ([nvg_generator_practical_audit.py](verification/nvg_generator_practical_audit.py), [отчёт](verification/NVG_GENERATOR_PRACTICAL_AUDIT_RU.md)), который отбрасывает неподтверждённые вакуумные/over-unity схемы и оставляет расчётную инженерную модель термоэлектрического генератора (Seebeck) на отходящем тепле.
+
+---
+
+## 6. Быстрый старт и воспроизводимость
+
+Обычный научный контур поддерживается на **Python 3.12** с зафиксированными версиями в [requirements.txt](requirements.txt) и [constraints-python312.txt](constraints-python312.txt) (`NumPy 1.26.4`, `SciPy 1.13.1`, `mpmath 1.3.0`, `PyCBC`).
 
 ```bash
-PYTHONDONTWRITEBYTECODE=1 .venv-research/bin/python3.12 -B verification/nvg_thermal_master_response.py \
-  --output /tmp/nvg_thermal_master_response_results.json
-PYTHONDONTWRITEBYTECODE=1 .venv-research/bin/python3.12 -B verification/nvg_thermal_composition_hessian.py \
-  --output /tmp/nvg_thermal_composition_hessian_results.json
-PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=verification .venv-research/bin/python3.12 -B -m unittest \
-  verification.test_thermal_master_response \
-  verification.test_thermal_composition_hessian -v
-```
-
-Используйте Python 3.12 и новое окружение; CI применяет те же requirements и
-[зафиксированные версии](constraints-python312.txt). Из корня репозитория:
-
-```bash
+# 1. Создать окружение Python 3.12 и установить зафиксированные зависимости
 python3.12 -m venv .venv-research
 .venv-research/bin/python -m pip install -r requirements.txt -c constraints-python312.txt
 .venv-research/bin/python -m pip check
+
+# 2. Быстрый 10-тестовый кросс-масштабный бенчмарк NVG-Bench (~4 с для NVG-Bridge8)
+python3 -B -m nvg_bench
+
+# 3. Запустить каноническую научную верификацию (единая точка входа, как в GitHub Actions)
 .venv-research/bin/python verification/run_verification.py
 ```
 
-В constraints закреплены NumPy 1.26.4, SciPy 1.13.1, mpmath 1.3.0 и остальные
-зависимости проверки. Старые окружения Python 3.9, включая существующее
-`.venv`, не являются поддерживаемой конфигурацией. При необходимости сохраните
-их и используйте новое окружение выше. Из другого рабочего каталога указывайте
-абсолютные пути к Python этого окружения и к `run_verification.py`.
-PyCBC включён: семантические тесты импортируют модули поиска эха.
-Загрузка живых GW-данных дополнительно требует `gwosc` и доступа к внешним данным.
+### Что проверяет [`verification/run_verification.py`](verification/run_verification.py)
+1. **Целостность реестра и артефактов:** валидирует [реестр скриптов и артефактов](verification/registry.json) и манифесты [`verification/data/provenance.json`](verification/data/provenance.json) и [`verification/artifact_manifest.json`](verification/artifact_manifest.json).
+2. **Интеграционный реестр (`P4-S1`):** запускает [nvg_predictive_research_ledger.py](verification/nvg_predictive_research_ledger.py) с аутентификацией всех живых производителей и артефактов.
+3. **Канонический runtime-отчёт:** пересчитывает `M_max`, `R_1.4`, `Lambda_1.4` и `chi2` через [`verification/run_nvg_suite.py`](verification/run_nvg_suite.py) в [NVG_FINAL_REPORT.md](docs/reports/NVG_FINAL_REPORT.md).
+4. **Полный семантический `pytest`:** выполняет `python -m pytest -q verification` по всем тестовым наборам.
 
-В [описании модели source_complete](SOURCE_COMPLETE_MODEL_RU.md) приведены
-действие, происхождение параметров, EOS и независимо вычисленные следствия
-эффективной однокомпонентной модели. Её фиксированные параметры не воспроизводят
-насыщение симметричной ядерной материи: при опорной плотности давление
-положительно, а энергия на барион превышает массу покоя. Численная
-согласованность поэтому не устанавливает физическую модель нейтронной звезды
-или эмпирическое подтверждение. Вычислительная цепочка включает
-[аудит равновесия](verification/source_complete_solution_audit.py),
-[математическую звёздную последовательность](verification/source_complete_stellar_prediction.py)
-и [аудит вакуумного спектра/условного отклика](verification/source_complete_resonator_prediction.py).
-Текущий статус приёмки артефактов записан в реестре и манифесте выше;
-описание модели объясняет физические ограничения независимо от этого статуса.
-
-Две проверки без подгонки уточняют это ядерное ограничение. Для
-неизменённого статического нулетемпературного функционала Томаса—Ферми с
-`d=4`, `s=1` резкое неравенство даёт \(E>N_BM_N\) для любой конечной
-конфигурации: живой коэффициент
-\(C=3\pi^2\lambda W_0^4/(8M_N^4)=2.72164>1/4\), поэтому в этом ограниченном
-функционале нет самосвязанной капли. Независимо, ведущий tree/static-обмен
-между двумя одноимённо заряженными токами `N` отталкивающий при любом
-\(r>0\). Последнее **не** является расчётом дейтрона или полного NN-канала:
-\(g_\omega^2/(16\pi^2)=0.649\), поэтому петли, QCD-каналы и отсутствующие
-квантовые секторы не контролируются. Подробности: [аудит конечной
-капли](NVG_SOURCE_COMPLETE_Q4_DROPLET_AUDIT_RU.md) и [аудит статического
-двухбарионного обмена](NVG_SOURCE_COMPLETE_NN_STATIC_AUDIT_RU.md).
-Совмещение этих двух ограниченных расчётов даёт полезную карту масштаба без
-подгонки, но не исправленную теорию: при *формальной* деформации, меняющей
-только \(\lambda\), Q4-сертификат перестаёт быть строгим ниже
-\(\lambda_{Q4}=0.0964492\), а тот же tree/static-канал становится
-притягивающим при \(Q=0\) лишь ниже \(\lambda_{q0}=0.00484225\). Живое
-значение равно \(1.05\); это существенная смена скалярного действия, а не
-выбор параметра и не доказательство связи. Точные допущения, следствие для
-дальнего знака и границы записаны в [кросс-масштабном
-аудите](NVG_SOURCE_COMPLETE_SCALAR_CROSS_SCALE_GATE_RU.md).
-Более сильный следующий тест решает тот же **формальный** spinless
-tree/static S-wave гамильтониан: его первый нулевоэнергетический порог равен
-лишь \(0.0011028<\lambda_c^{\rm formal}<0.0011029\), то есть примерно в 952
-раза ниже живого значения. Это показывает, что отрицательный дальний хвост
-или отрицательный знак при \(Q=0\) сами по себе не являются критерием связи;
-это всё ещё не расчёт реального NN/deuteron-канала. См. [аудит формального
-S-wave порога](NVG_SOURCE_COMPLETE_FORMAL_SWAVE_THRESHOLD_AUDIT_RU.md).
-
-В отдельном source-free вакуумном тесте минимальный набор полей того же
-действия даёт строго закрытые tree-level двухчастичные срезы
-\(\sigma\to N\bar N\), \(A\to N\bar N\) и \(\sigma\to AA\): для них
-массовые пороги не достигнуты. Это лишь кинематическое отсутствие этих
-внутренних вакуумных ширин в показанном минимальном секторе — не предсказание
-времени жизни, \(Q\), тёмной материи, устройства или полной устойчивости.
-См. [аудит минимального вакуумного замыкания](NVG_SOURCE_COMPLETE_MINIMAL_VACUUM_CLOSURE_AUDIT_RU.md).
-
-Также выделен отдельный source-free локальный сектор: алгебра действия даёт
-\(\beta=m_\sigma^2/m_A^2=2.53003\ldots>1\), то есть type-II, non-BPS
-отношение Абелевой хиггсовской модели. Это только условное направление:
-без явно заданных компактности \(U(1)\), решётки зарядов и глобальных
-граничных условий нельзя заявлять физически защищённый вихрь или струну.
-Подробная развилка и уравнения BVP: [условный вихревой
-аудит](NVG_SOURCE_COMPLETE_CONDITIONAL_VORTEX_SECTOR_AUDIT_RU.md).
-
-Для ветки генератора доступны [продюсер практического аудита](verification/nvg_generator_practical_audit.py),
-[семантические тесты](verification/test_generator_practical_audit.py),
-[детерминированный JSON](verification/nvg_generator_practical_audit_results.json) и
-[русский отчёт](verification/NVG_GENERATOR_PRACTICAL_AUDIT_RU.md). Это утилита с
-нулевым весом и не свидетельство: неподдержанные вакуумные/CISS/over-unity
-каналы отклоняются, а сохраняется только настраиваемая обычная модель
-термоэлектрического генератора на отходящем тепле.
-
-**Препринты:** Опубликованные названия и ссылки сохранены как историческая библиография. Их выводы не становятся автоматически результатами текущей исполняемой модели.
-- [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.20214457-blue.svg)](https://doi.org/10.5281/zenodo.20214457) *Решёточные сигма-термы как якорь для уравнения состояния плотной ядерной материи*
-- [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.20269567-blue.svg)](https://doi.org/10.5281/zenodo.20269567) *Аналитический вывод уравнения состояния плотной материи и максимальной массы нейтронной звезды через фазовые переходы вакуумного конденсата КХД*
-- [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.20269725-blue.svg)](https://doi.org/10.5281/zenodo.20269725) *Геометрическое усечение мощности низких мультиполей реликтового излучения и предсказание нулевой B-моды от евклидова инстантонного отскока на масштабе КХД*
-- [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.20269816-blue.svg)](https://doi.org/10.5281/zenodo.20269816) *Дискретная циклическая иерархия масс 4^N для первичных чёрных дыр: связывая тёмную материю астероидной массы с ранними тяжелыми зародышами JWST*
-- [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.20270025-blue.svg)](https://doi.org/10.5281/zenodo.20270025) *Разрешение парадокса медленновращающихся магнетаров через фазовые переходы вакуумной проницаемости КХД*
-- [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.20270202-blue.svg)](https://doi.org/10.5281/zenodo.20270202) *Устранение эффекта наблюдателя: коллапс волновой функции как детерминированное топологическое пересоединение в конденсатном вакууме*
-- [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.20463836-blue.svg)](https://doi.org/10.5281/zenodo.20463836) *Структура нейтронных звезд на основе единственного параметра КХД: уравнение состояния, приливная деформируемость и порог охлаждения в рамках Гравитации Нулевого Вектора*
-  Исторический пакет публикации (не текущее runtime-свидетельство). Поддерживаемый код вычисляет прокси порога гиперонов, сырые RMF-сравнения и калиброванный порог охлаждения; полной beta-равновесной EOS и независимого likelihood нет, поэтому разрешение гиперонной загадки не заявляется.
-- [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.20473318-blue.svg)](https://doi.org/10.5281/zenodo.20473318) *Динамика амплитуды вакуумного конденсата КХД в плотной материи и космологии*
-  Историческое предложение о динамике радиального поля и FLRW-интерпретации плавления/отскока около $n_B\approx2.05\,n_0$. В поддерживаемом source-complete действии положительная векторная энергия расходится как $W^{-2}$ при фиксированной ненулевой барионной плотности, поэтому этот вывод о плавлении/отскоке текущей моделью не поддерживается.
-- [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.20476890-blue.svg)](https://doi.org/10.5281/zenodo.20476890) *Семь результатов вакуумного конденсата: от ядерной материи до квантовой механики*
-  Историческая подборка предложений на основе Маделунга, стохастической электродинамики и Эйнштейна–Картана. Тождества неопределённости Фурье и иллюстрации стандартных формул не выводят квантовое измерение, излучение Хокинга или космологический отскок из поддерживаемого source-complete действия; сектор кручения в нём отсутствует.
-- [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.20485836-blue.svg)](https://doi.org/10.5281/zenodo.20485836) *Разрешение гиперонной загадки через плавление вакуумного конденсата КХД в рамках Гравитации Нулевого Вектора / Вакуумной Массовой Фракции*
-  Исторический пакет публикации (не текущее runtime-свидетельство). Описывает предложенную фазу плавления в гиперонной материи; поддерживаемый репозиторий не содержит независимой EOS-конструкции и likelihood, необходимых для эмпирического разрешения.
-
-## Универсальность плотностного предела и границы калибровки
-
-Последний [расчёт и вывод формул](NVG_DENSITY_UNIVERSALITY_RU.md) посвящён
-однородной холодной материи, а не конечным каплям. Для регулярного
-положительного степенного потенциала `U ~ a W^p`, постоянных положительных
-связей и указанных в отчёте условий минимума и гладкости получено:
-
-`lim(P/ε) = lim(dP/dε) = max(1/3, (p−2)/(p+2))`.
-
-Построенная положительная добавка сохраняет потенциал и его производные
-до третьего порядка в вакууме и точке калибровки, но меняет формальный
-предел `3/5 → 7/9`. Первые локальные различающие коэффициенты для двух
-объявленных калиброванных примеров: `ΔZ=2.1207879107 МэВ` и
-`0.04849382613 МэВ`. Это математический результат внутри модели,
-не универсальный закон природы, измерение, новое физическое взаимодействие
-или доказательство отскока.
-
-Воспроизведение пяти случаев/35 состояний и 13 целевых тестов
-(требуется установленный `mpmath`):
-
-```bash
-PYTHONDONTWRITEBYTECODE=1 python -B verification/nvg_density_universality_audit.py
-PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=verification python -B -m unittest verification.test_nvg_density_universality_audit -v
-```
-
-Программа вычисляет результаты заново и отвергает повреждённые численные
-данные. Условия зафиксированы в [контракте проверки](verification/contracts/density_universality.md),
-полный отбор идей — в [исследовательском приложении](NVG_BEYOND_DROPLETS_ADHD_RU.md).
-Общий API `BulkModel`/`inverse_potential_jet` включён как зависимость;
-отдельный старый CLI этого модуля не входит в данный сценарий проверки.
-
-## Статическая ветка конечных ядер: слепая изовекторная проба и отождествление
-
-Статическая ветка W8.93 (без ро, s* = 0.2268, якорь Ca40) расширена
-пре-регистрированной цепочкой проб по конечным ядрам: изовекторный контакт
-с формфактором, внеконкурсный тест Ca48 и четырёхъядерный
-[дискриминирующий набор](NVG_SN132_DISCRIMINATING_SET_RU.md)
-{Zr90, Pb208, Ca48, Sn132}. Вердикт: **UNIVERSAL_CONSTANT_SUPPORTED** —
-единственная объёмная изовекторная константа j = 11.14 МэВ
-(J_design = 23.78 МэВ) схлопывает остаток по энергии связи
-202.7 → −3.4 МэВ (~60×) при дрейфе якоря −0.04%; четыре касательные
-лежат в диапазоне 10.44–12.38 МэВ (среднее 11.136 МэВ).
-
-Последующий [аудит отождествления](NVG_J_IDENTIFICATION_RU.md) показывает,
-что это за константа: **взаимодействительная (потенциальная) часть
-классической энергии симметрии ядра** — член асимметрии Бете–Вайцзеккера
-1935 года, в пределе нулевого радиуса совпадающий с ро-каналом КГД:
-
-| Величина модели | Значение | Литературный аналог | Отклонение |
-|---|---|---|---|
-| T_CONTACT = k_F²/(6 E_F) | 12.644 МэВ | кинетич. энергия симметрии Ферми-газа | полоса 11.0–13.0 |
-| J_design = T + j | 23.780 МэВ | a_sym ЖМК 22.90–23.7 МэВ | +0.3…+3.9% |
-| j (взаимодействительная часть) | 11.136 МэВ | a_sym − T_kin = 10.9–11.4 МэВ | в пределах 2.5% |
-| вытекающий g_ρ (τ/2) | 6.60 | опубликованный RMF-диапазон 4.1–6.8 | внутри |
-
-Ни о какой новой частице или силе заявление не делается. Новый элемент —
-метод: изоскалярное ядро измеряет взаимодействительную часть энергии
-симметрии вслепую, с пре-регистрацией, с точностью 1–3%. Радиусы и толщины
-кожи остаются вне статической ветки (оболочечная физика); включение
-изовекторного члена как элемента теории — открытое решение автора;
-все эти аудиты несут evidence_weight = 0.
-
-Замыкающая [проба переносимости](NVG_ISOVECTOR_TRANSFERABILITY_RU.md)
-проверяет константу с двух сторон. Часть A: секант-переанкеровка s\* по Ca40
-под ро-контакт даёт ds/s = −0.041% (s\*\_ρ = 0.2267063) — вердикт
-**REANCHORED_UNIVERSAL_J_SURVIVES**, коллапс остатков 202.7 → −2.6 МэВ
-переживает чистую перекалибровку якоря. Часть B: каноническая NS-цепочка
-однокомпонентна (изоскалярный EOS — ро-член в неё не входит), а перенос
-j = 11.136 МэВ в двухкомпонентное семейство насыщенного векторного EOS
-(C\_ρ → 2j/n₀ = 139.2 МэВ·фм³) даёт реалистичные J = 29.0 / L = 85 МэВ и
-РАСТЁТ M\_max 2.048 → 2.095 M☉ (вердикт **TRANSFERABLE_TO_NS_SECTOR**),
-но ломает вторичные полосы (R\_1.4 = 13.45 км > 13.2; Λ̃ ≈ 940/870 > 720):
-механизм — связанная калибровка насыщения компенсирует мягкий изоспин
-ростом c\_ω0 (1794 → 2074), ужесточая EOS. Вывод: j не является свободно
-переносимой константой drop-in — NS-семейство потребовало бы перевыбора,
-не одной замены.
-
-Этот перевыбор выполнен: пре-регистрированный [скан перевыбора с мягким
-изоспином](NVG_SOFT_ISOSPIN_RESELECTION_RU.md) (сетка 3150 точек по форме
-изоскалярного семейства и параметрам перехода при C\_ρ = 2j/n₀) отвечает в
-две стадии. Стадия 1 (только параметры перехода при базлайн-изоскалярной
-форме): 0 из 42 выживших — drop-in-перевыбор сдвиг не поглощает. Стадия 2
-(полное семейство): 75 выживших, вердикт **SOFT_ISOSPIN_SURVIVOR_FOUND**.
-Лучшая точка k1 = 0.20, k2 = 0.60, Cs = 900, n\_tr = 1.8, δϵ = 0.10:
-M\_max = 2.0405 M☉, R\_1.4 = 12.588 км, Λ̃ = 634/624 (отступ +0.431,
-связывающее — GW170817), UNIQUE\_STABLE\_BRANCH, подтверждено на 120-точечном
-разрешении; область выживания — широкое плато (k1 ∈ {0.20, 0.25}), а не
-игольное ушко. Умеренно более быстрое затухание скалярной массы (k1 0.25 →
-0.20) компенсирует изоспин-индуцированное ужесточение и восстанавливает все
-три полосы при сохранении отождествленного j — одна константа, оба сектора,
-внутри семейства (условно, in-sample, evidence\_weight = 0).
-
-Первый по-настоящему внешний тест — [проба согласованности с
-PREX-II/CREX](NVG_PREX_CREX_CONSISTENCY_RU.md) — сравнивает точечные
-нейтронные кожи Pb208/Ca48 на обеих ветвях с опубликованными полосами 2σ
-(пре-регистрация; ни j, ни s\* никогда не настраивались по кожам). Вердикт:
-**SKINS\_EXCLUDED\_BOTH\_BRANCHES** (Pb208: −5.1σ no\_rho / −4.4σ
-identified\_j; Ca48: −3.4σ / −2.8σ). Плосковолновые F\_W и A\_PV завышены
-тем же дефицитом компактности, а наивная сила контакта, требуемая кожами
-(58–72 МэВ), в ~5 раз превосходит отождествленную j. Проба чисто разделяет
-объёмный энергетический канал (где j работает на 1–3%) и поверхностный/
-оболочечный канал (направление IV): исключение подтверждает задокументированную
-границу статической TF-ветви, а не провал константы (evidence\_weight = 0).
-
-Воспроизведение проб, отождествления, переносимости, перевыбора
-и внешней согласованности (всего 141 целевой тест):
-
-```bash
-PYTHONDONTWRITEBYTECODE=1 python -B verification/nvg_sn132_discriminating_set_probe.py
-PYTHONDONTWRITEBYTECODE=1 python -B verification/nvg_j_identification_audit.py
-PYTHONDONTWRITEBYTECODE=1 python -B verification/nvg_isovector_transferability_probe.py
-PYTHONDONTWRITEBYTECODE=1 python -B verification/nvg_soft_isospin_ns_reselection_probe.py
-PYTHONDONTWRITEBYTECODE=1 python -B verification/nvg_prex_crex_external_consistency_probe.py
-PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=verification python -B -m unittest \
-  verification.test_nvg_sn132_discriminating_set_probe \
-  verification.test_nvg_j_identification_audit \
-  verification.test_nvg_isovector_transferability_probe \
-  verification.test_nvg_soft_isospin_ns_reselection_probe \
-  verification.test_nvg_prex_crex_external_consistency_probe -v
-```
-
-Контракты: [изоспиновый джет](verification/contracts/nuclear_isospin_jet.md),
-[ядерное замыкание](verification/contracts/nuclear_closure.md). Отчёты:
-[проба с формфактором](NVG_ISOVECTOR_FORMFACTOR_PROBE_RU.md),
-[внеконкурсная проба Ca48](NVG_CA48_QUANTUM_SURFACE_PROBE_RU.md),
-[дискриминирующий набор](NVG_SN132_DISCRIMINATING_SET_RU.md),
-[отождествление j](NVG_J_IDENTIFICATION_RU.md),
-[переносимость изовекторного контакта](NVG_ISOVECTOR_TRANSFERABILITY_RU.md),
-[перевыбор с мягким изоспином](NVG_SOFT_ISOSPIN_RESELECTION_RU.md),
-[согласованность с PREX/CREX](NVG_PREX_CREX_CONSISTENCY_RU.md). Полный научный
-фронт-дор (валидация реестра из 512 записей, предсказательный реестр,
-канонический набор, 1120 семантических тестов) на этом состоянии зелёный.
-
-## Обзор
-
-Репозиторий содержит теоретические предложения, численные модели, диагностические аудиты и иллюстративные эксперименты программы **Гравитации Нулевого Вектора (NVG)** и **Вакуумной Массовой Фракции (VMF)**. Их реализация и доказательный статус различаются; текущая source-complete модель и её ограничения описаны выше.
-
-В историческом соглашении о бюджете массы около 91% массы нуклона приходится на остаток после вычитания принятых сигма-членов. Значение $M_{\Omega,0}=859$ МэВ — производная величина бюджета и вход модели, а не прямое решёточное измерение макроскопического поля. Отождествление с $W_0$, выбор потенциала и связей требуют дополнительных допущений. Поддерживаемая модель не является безпараметрическим мостом от КХД к космологии.
-
-### Историческое предложение действия поля
-Следующее схематическое действие обобщает исторические расширения. Его электромагнитные и топологические члены не устанавливают три направления ниже как следствия поддерживаемого source-complete действия; нормировка, связь с материей и ограничение Гаусса заданы в описании модели.
-
-$$ S = \int d^4x \sqrt{-g} \left[ \frac{R}{16\pi G} - g^{\mu
-u} \partial_\mu \Phi^* \partial_
-u \Phi - V(|\Phi|) - \frac{1}{4} Z_{\rm EM}(\mathcal{W}) F_{\mu
-u} F^{\mu
-u} + \gamma_{\rm topo} \frac{\alpha_{\rm EM}}{8\pi} \theta F_{\mu
-u} \tilde{F}^{\mu
-u} \right] $$
-
-где $\Phi(x) = \mathcal{W}(x) e^{i\theta(x)}$ — комплексный параметр порядка вакуумного конденсата.
-* **Скалярная амплитуда ($\mathcal W$):** Историческое предложение связывает подавление поля с эффектами в плотной материи и космологии. В текущем однородном действии при фиксированной ненулевой плотности полное плавление исключено положительным векторным членом $W^{-2}$; разрешение сингулярностей из него не следует.
-* **Предложения о фазе и топологическом токе ($\theta$):** В расширении можно постулировать времениподобный градиент фазы и связь $\theta F\tilde F$. Эмерджентное время и усиление полей магнетаров требуют собственной динамики и согласования; калибровочная фаза поддерживаемого сектора Хиггса не является дополнительным физическим голдстоуновским осциллятором.
-
-##### Исторический анализ динамики и плавления поля
-Связанный препринт развивает полевой анзац и предложенную связь с сигма-членами КХД. Он не предоставляет отсутствующее согласование операторов, ошибки параметров или вывод космологической поправки $-\rho^2/\rho_c$ из текущего действия. Source-complete аудит равновесия сохраняет принятые параметры и устанавливает запрет полного плавления при фиксированной ненулевой плотности.
-
-Исторический вывод и его допущения: [NVG_VACUUM_W_FIELD_DERIVATION_RU.md](article/NVG_VACUUM_W_FIELD_DERIVATION_RU.md).
-
-В репозитории сохранены три исследовательских направления с разными допущениями и границами проверки:
-
-### Столп I: Плотная ядерная материя (VMF)
-Историческая программа EOS с плавлением (см. [Zenodo 20463836](https://doi.org/10.5281/zenodo.20463836)) и каноническая калиброванная TOV-цепочка отличаются от текущего однокомпонентного source-complete EOS. Поддерживаемые runtime-поверхности:
-- **Вычисляют прокси порога гиперонов и сырые кривые NL3+Lambda.** Полный бета-равновесный гиперонный EOS и независимый likelihood не реализованы, поэтому разрешение загадки не заявляется.
-- **Вычисляют калиброванный порог Direct Urca.** Порог выбран внутри выборки и не является независимым подтверждением популяции охлаждения.
-- **Вычисляет условную каноническую цепочку нейтронной звезды** (runtime $M_{\max}=2.048\,M_\odot$, CSS-фаза с $c_s^2=1/3$; параметры перехода выбраны внутри выборки и не являются независимым свидетельством).
-- **Вычисляет каноническую приливную цепочку и визуализацию I-Love-Q только как преобразование.** Точки $I(\Lambda)$ и $Q(\Lambda)$ получаются применением аппроксимаций Yagi–Yunes к вычисленным значениям $\Lambda$; независимого решения для момента инерции или квадруполя нет, поэтому это не проверка универсальности EOS. Канонический переход выбран внутри выборки по ограничениям J0740, GW170817 и NICER; последующие сравнения НЗ условны и не являются независимыми подтверждениями (`verification/nvg_iloveq_plot.py`; [отчёт выполнения](verification/fig_iloveq_universal_report.json)).
-- **Используют принятый масштаб бюджета массы $859$ МэВ** вместе с заданными связями и калибровками EOS; устранение вырождения параметров и независимая решёточная калибровка $W_0$ не установлены.
-- Дают форвардный шаблон массы/линейной формы $\rho$-мезона для FAIR/HADES; event-level likelihood отсутствует.
+*(Отдельная команда [`verification/run_all_checks.py`](verification/run_all_checks.py) является лишь process-smoke проверкой запускаемости скриптов и не считается научным свидетельством.)*
 
 <details>
-<summary><b>📊 Ключевые визуализации VMF EOS (нажмите для раскрытия)</b></summary>
+<summary>Точечные команды для Циклов 7–10 (Фронтиры 1–26) и генерации графиков Статей 4–13</summary>
 
-#### Рис. 1. Скорость звука $c_s^2(n_B)$: VMF vs NICER+LIGO
-Иллюстративное сопоставление отдельного EOS с заданными параметрами перехода и вручную оцифрованными в коде полосами из литературы NICER+LIGO. Это не повторный байесовский анализ и не независимая проверка source-complete EOS; $c_s^2=1/3$ задаётся CSS-ветвью.
+```bash
+# Циклы 7–10: регрессионные тесты по всем 26 фронтирам + 10-тестовый NVG-Bench
+python3 -B -m pytest -q verification/test_nvg_six_frontiers.py verification/test_nvg_cycle8_frontiers.py verification/test_nvg_cycle9_frontiers.py verification/test_nvg_frontier21_z120_optimal_routes.py verification/test_nvg_cycle10_frontiers.py
+python3 -B -m nvg_bench --models NVG-Bridge8 FSUGold IU-FSU FSUGarnet NL3 FSUGold2
 
-![Скорость звука в плотной материи: VMF vs NICER+LIGO](verification/fig_speed_of_sound_bayesian.png)
-
-#### Рис. 2. Кривая охлаждения Cas A: VMF vs Chandra
-В коде записаны 11 температур Chandra ACIS-S (2000–2019), иллюстративный наклон $-3650$ К/год и нормировка 2.010 MK. Тепловой решатель и спектральный likelihood Chandra отсутствуют; сравнение не является независимым предсказанием охлаждения Cas A.
-
-![Кривая охлаждения Cas A: VMF vs Chandra](verification/fig_cas_a_cooling.png)
-
-#### Рис. 3. I-Love-Q: преобразование без независимой проверки
-Визуализация использует вычисленную TOV/приливную последовательность и преобразования Yagi–Yunes. Независимого решения $I/Q$ нет: это только преобразование, а не проверка универсальности EOS. Максимальное описательное относительное отклонение радиусной оценки $I$ выводится в JSON-отчёте; порог допуска отсутствует. Выделяется вычисленное $\Lambda_{1.4}$.
-
-![I-Love-Q преобразование VMF EOS (без независимого решения I/Q)](verification/fig_iloveq_universal.png)
+# Перегенерация векторных графиков (PDF + 300 DPI PNG) для Статей 4–13
+python3 -B verification/nvg_paper4_nonsingular_gravity_figures.py
+python3 -B verification/nvg_paper5_realtime_fmodes_hades_figures.py
+python3 -B verification/nvg_paper6_superheavy_nvgbench_figures.py
+python3 -B verification/nvg_paper7_gw_combs_echo_o4_figures.py
+python3 -B verification/nvg_paper8_qcd_cep_ns_dynamics_figures.py
+python3 -B verification/nvg_paper9_deformed_z120_light_sector_figures.py
+python3 -B verification/nvg_paper10_baby_universe_ergoregion_desi_figures.py
+python3 -B verification/nvg_paper11_pns_bns_z120_synthesis_figures.py
+python3 -B verification/nvg_paper12_hawking_th229_bmv_figures.py
+python3 -B verification/nvg_paper13_z120_beyond_magnetar_figures.py
+```
 
 </details>
 
-<details>
-<summary><b>📊 Исторические гипотезы и математические иллюстрации (нажмите для раскрытия)</b></summary>
-
-#### Рис. 4. Иллюстрация условного CP-потенциала
-Минимум добавленного потенциала $\chi(1-\cos\theta)$ при $\theta=0$ следует из его формы. Отождествление этой фазы с физическим углом КХД — отдельный постулат; рисунок не решает проблему сильного CP и не описывает калибровочную фазу текущего source-complete действия.
-
-![Сильное CP-нарушение: V(W,θ)](verification/fig_strong_cp_potential.png)
-
-#### Рис. 5. Двухщелевая интерференция из W-гидродинамики Маделунга
-Корреляция $r=1.000$ относится к сопоставлению двух расчётов стандартной интерференционной картины. Это синтетическая иллюстрация Гюйгенса–Френеля/Маделунга, не независимый эксперимент или вывод квантовой механики из действия.
-
-![Двухщелевая интерференция из W-гидродинамики](verification/fig_double_slit_madelung.png)
-
-#### Рис. 6. Стрела времени из топологии вакуумной фазы
-Синтетическая иллюстрация заданной намотки $Q=1$ и выбранного роста энтропии. Направление фазовой намотки само по себе не задаёт статистическую динамику H-теоремы или количественный бюджет энтропии.
-
-![Стрела времени из топологии вакуумной фазы](verification/fig_arrow_of_time.png)
-
-#### Рис. 7. Почему W-поле НЕ является WIMP
-Скан предполагаемых связей с нуклонами: прямой QCD-канал, хиггсовский портал и экранирование. Экспериментальные кривые служат входами сравнения; без detector likelihood и согласованных связей рисунок не исключает частицы и не устанавливает природу тёмной материи.
-
-![W-поле ≠ WIMP: предсказание нулевого WIMP-сигнала](verification/fig_dm_no_wimp.png)
-
-#### Рис. 8. Синтетическая температурная модель корреляций Белла
-Форма $S(T)=2\sqrt2\,C(T)$ и её температурное подавление заданы в демонстрации. $T_c=157$ МэВ — принятый вход; исчезновение квантовых корреляций в КГП не выведено из поддерживаемого действия и не измерено этим кодом.
-
-![Нарушение Белла из когерентности вакуумной фазы](verification/fig_bell_inequality.png)
-
-#### Рис. 9. Принцип неопределённости Гейзенберга = теорема Коши-Буняковского
-Неравенство $\Delta x\,\Delta p\ge\hbar/2$ проверяется для выбранных волновых функций при принятом квантовом определении импульса. Это стандартное математическое тождество и синтетические примеры, не независимое подтверждение NVG.
-
-![Принцип Гейзенберга как теорема из NVG](verification/fig_heisenberg_proof.png)
-
-#### Рис. 10. «Коллапс» волновой функции = термализация фазы θ
-Иллюстрация предположения о термализации фазы с оценкой $\tau=\hbar/(k_BT)$. Она не выводит правило Борна из веса Больцмана, не задаёт выбор результата измерения и не закрывает проблему измерения.
-
-![Коллапс как термализация фазы θ](verification/fig_wavefunction_collapse.png)
-
-#### Рис. 11. Масса нейтрино из θ-seesaw без правых нейтрино
-Отдельный предполагаемый сектор использует $f_a=1.07\times10^{11}$ ГэВ вместе с осцилляционными и стандартными аксионными входами для масштабов $m_\theta\approx53$ мкэВ и $m_3\approx50.3$ мэВ. Это условная карта параметров; оператор нарушения лептонного числа и его согласование не выведены из текущего source-complete действия.
-
-![θ-seesaw: масса нейтрино из вакуумного конденсата](verification/fig_neutrino_seesaw.png)
-
-#### Рис. 12. Иллюстрация стандартных формул Хокинга и энтропии
-На рисунке вычисляются стандартные $T_H=\hbar c^3/(8\pi GMk_B)$ и $S_{BH}=A/(4l_{Pl}^2)$ с предложенной фазовой интерпретацией. По реестру это синтетическая иллюстрация; она не выводит спектр излучения или квантовую гравитацию из классического поля.
-
-![Квантовая гравитация без квантования](verification/fig_quantum_gravity.png)
-
-#### Рис. 13. КЭД-бег константы и историческая интерпретация обрезания
-Текущее вычисление использует $W_0=859$ МэВ; отметка 432.2 МэВ на старом рисунке относится к прежней шкале. Измеренное $\alpha_{\rm EM}$ — вход для обратного определения bare-параметра; стандартный однопетлевой КЭД-бег не является предсказанием $1/137$ из NVG.
-
-![Тонкая структура из вакуумной поляризации](verification/fig_fine_structure.png)
-
-#### Рис. 14. Антивещество как θ → −θ
-Синтетическая иллюстрация обращения фазы $\theta\to-\theta$. Источник нарушения барионного числа/CP и washout-динамика отсутствуют, поэтому асимметрия $\eta_B$ и закон аннигиляции этим рисунком не выведены.
-
-![Антивещество как топологически сопряжённая ветвь](verification/fig_antimatter_topology.png)
-
-#### Рис. 15. 🔥 RHIC Bell Test — Смерть запутанности при деконфайнменте
-Предложенный будущий протокол использует анзац $S_{\rm CHSH}(T>T_c=157\,\mathrm{МэВ})\to0$ и оценку $\sqrt{s}_{\rm crit}\approx7$ ГэВ. Детекторной выборки, демонстрации осуществимости полного теста Белла и независимого вывода температурного закона нет; исключительность относительно других теорий не установлена.
-
-![RHIC Bell Test: S → 0 при деконфайнменте](verification/fig_rhic_bell_test.png)
-
-</details>
-
-### Столп II: Циклическая космология и Генезис (NVG)
-
-Историческая космология задаёт $\rho_c=M_{\Omega,0}^4/(\hbar c)^3\approx7.09\times10^4$ МэВ/фм³ из принятого массового масштаба. Отношение $2.5\times10^{-77}$ к планковской плотности — размерностное сравнение, не доказательство отскока или контроля всех квантовых поправок.
-
-**Условный анзац отскока:** Исторические расчёты используют модифицированное уравнение Фридмана ниже. Его отрицательный квадратичный член — дополнительное допущение; текущее source-complete действие не содержит выведенного FLRW- или торсионного расширения Эйнштейна–Картана, порождающего этот член. Алгебраическая подстановка в уравнение не доказывает механизм отскока.
-
-$$H^2 = \frac{8\pi G}{3}\rho\left(1 - \frac{\rho}{\rho_c}\right),\qquad k=0$$
-
-Здесь ρ — массовый эквивалент энергии; отдельный Λ-член не добавлен. Для этого условного случая теперь проверены точное решение и независимое интегрирование через сам отскок. Давление не выбирается вручную: при εeff=F(ε) обязательно Peff=(ε+P)F′−F. Отскок всё ещё не выведен из действия NVG. [Формулы, проверки и ограничения](BLACK_HOLES_AND_CYCLES_RU.md).
-
-Условные масштабы, вычисленные из этого анзаца и его заданных входов:
-
-| Величина | Значение | Вывод |
-|----------|----------|-------|
-| Заданный энергетический масштаб $\varepsilon_c$ | $7.09 \times 10^4$ МэВ/фм³ | $M_{\Omega,0}^4/(\hbar c)^3$ |
-| $\rho_c / \rho_{\rm Planck}$ | $2.5 \times 10^{-77}$ | Только сравнение масштабов |
-| Время отскока $t_b$ | $3.76 \times 10^{-6}$ с | $(8\pi G\rho_c/3)^{-1/2}$ |
-| Тепловой масштаб $k_BT_b$ | 432 МэВ | Идеальный газ ($g_*=47.5$), не полноценная КХД EOS |
-| Условный площадной показатель | $2.15 \times 10^{91}$ | $4\pi r_0^2 / 4\ell_{\rm Pl}^2$, не выведенный перенос энтропии |
-| РИ/BAO $\delta H/H$ | $\sim 10^{-38}$ | Историческая оценка анзаца; без проверки по likelihood CMB/BAO |
-
-**Фаза Генезиса — Первый Цикл:**
-Историческая конструкция Генезиса предполагает евклидов инстантон, граничные условия типа Хартла–Хокинга и старт при заданной плотности с нулевой скоростью расширения. При этих допущениях радиус равен:
-
-$$r_c = \frac{c}{\sqrt{8\pi G \rho_c / 3}} \approx 1.13 \text{ км}$$
-
-Начальная масса составляет лишь $M_1 \approx 0.38\,M_\odot$, а время жизни первого цикла — **~5.9 микросекунд**. Предполагается, что время возникает как голдстоуновская мода ($dt \propto d\theta$) спонтанного нарушения $U(1)$-симметрии в вакуумном фазовом секторе.
-
-**Энтропийный снежный ком Толмана:**
-Сценарий роста циклов предполагает перенос произведённой энтропии через отскок и увеличение последующих циклов. Равновесное действие не задаёт механизм переноса или измеренное число циклов. Иллюстративная последовательность:
-- **Цикл 1:** $r_c \approx 1.13$ км, время жизни $\sim 5.9\,\mu$с
-- **Заданный элемент 77 (76 удвоений массы):** единый пересчёт даёт $M\approx5.7393\times10^{55}$ г и условный масштаб $\pi GM/c^3\approx14.1592$ млрд лет. Это не измеренный цикл и не оставшееся время до поворота; прежние 24.7 млрд не воспроизводятся с этими входами.
-
-**Предсказание для низких мультиполей РИ:**
-Конечный размер инстантона $r_c$, растянутый $N_e \approx 53$ е-фолдами (калибруется по локальному $H_0$), накрывает современный хаббловский горизонт по построению; фальсифицируемым содержанием является получающаяся детерминированная инфракрасная обрезка, подавляющая мультиполи РИ $\ell=2,3$. Поддерживаемый скрипт использует документированный lite-likelihood на вендорных массивах планкоподобных данных с неизвестной трассируемостью — это **не likelihood Planck**, а его $\Delta\chi^2$ (около $+0.9$ для базовой формы) имеет лишь описательный смысл и не является значением p или подтверждением Planck. Обрезка не сдвигает выводимый из РИ $H_0$ ([nvg_cmb_lowl_refit.py](verification/nvg_cmb_lowl_refit.py)).
-
-### Столп III: Геометрии регулярного ядра и гипотезы переноса информации
-Отдельный анзац метрики Хейворда задаёт регулярное ядро де Ситтера с $\ell=\sqrt{3c^2/(8\pi G\rho_c)}\approx1.128$ км из принятого масштаба плотности. Радиус $r_0=(3M/4\pi\rho_c)^{1/3}$ — другая величина: $3.35$ км при $10\,M_\odot$. Для указанного примера $10\,M_\odot$ получены горизонты 1.15 и 29.34 км и конечное $K(0)=24/\ell^4=14.86\,\mathrm{км}^{-4}$. Это свойства выбранной метрики, а не решение коллапса или измерение ядра.
-
-**Динамическая граница:** Напряжения типа де Ситтера или регулярная метрика сами по себе не показывают, что коллапсирующая материя достигает такого состояния. Поддерживаемое действие не выводит предложенный переход плавления, устойчивый внутренний горизонт или унитарную эволюцию через отскок. Для этого нужны отдельные расчёты динамики и устойчивости.
-
-Новый [аудит геометрии и источника](BLACK_HOLES_AND_CYCLES_RU.md) проверяет полный анизотропный стресс выбранной метрики, конечные инварианты кривизны и точный двойной горизонт. Исправленный старый массовый анзац даёт механическую неустойчивость при n0 и не ограничивает плотность сверху; это не физический источник регулярной метрики. Начальная сфера циклической схемы при том же масштабе имеет массу ниже порога горизонта Хейворда, поэтому её площадь явно обозначена как условный показатель, не энтропия его горизонта.
-
-**Гипотезы переноса информации:** Следующие идеи остаются предположениями; регулярность метрики сама по себе не устанавливает квантовую унитарность:
-- Голографическое сжатие: приведённый коэффициент $\sim10^{32}$ относится к модельному учёту, а не выведенному закону сохранения информации.
-- Унитарный перенос: $\mathcal I_{n+1}=\mathcal U_b\mathcal I_n$ обозначает предполагаемое отображение; его оператор и динамика не построены.
-- Два горизонта и конечная кривизна не доказывают отсутствие потери информации или неустойчивости внутреннего горизонта.
-
-**Условные масштабы эха:** Шаблон отражающего ядра даёт $\Delta t_{\rm echo}\approx22$ мс для примера $65\,M_\odot$ с указанной чувствительностью к обрезанию $\sim16$–$34$ мс. Отдельная игрушечная модель стоячих волн при постоянной плотности даёт $T_1\approx42\,\mu$s; отношение масштабов около 524. Ни это отношение, ни приведённые $\sim3.6$ мс керровского ringdown, обрезание $\sim2$ мм или температура внутреннего горизонта $\sim10^{-15}$ K не устанавливают физическую $W$-моду или отражательную способность. Один фактор Больцмана не рассчитывает поглощающую границу. Существование, амплитуда и длительность эха требуют модели возмущений и границы; они не следуют без параметров из текущего действия.
-
-**Граница сравнения с EHT:** Исторический пример даёт отклонение фотонной сферы $\sim-0.002\%$. Эта оценка чувствительности метрики не является likelihood EHT или доказательством точного совпадения с Керром/Шварцшильдом. Перед сравнением нужны фиксированные допущения; эхо — отдельный условный канал.
-
 ---
 
-## Наблюдательный статус и границы runtime-свидетельств (Май 2026)
+## 7. Структура репозитория
 
-Таблицы объединяют исторические предложения, заданные масштабы, калиброванные результаты и математические проверки. Это не единая безпараметрическая модель: масштаб бюджета массы, связи, выбор EOS, космологические нормировки и входы расширений имеют разное происхождение.
-Для соблюдения научной строгости, результаты разделены на: уникальные предсказания, проверки на совместимость (null tests) и фальсифицируемые гипотезы.
-
-### 1. Runtime-сравнения и реестр статусов модели
-Здесь собраны заявленные runtime-расчёты, формальные тождества, условные сравнения и форварды; это не агрегированный счёт подтверждений.
-
-**Легенда статусов:** ✅ совместимо с данными · 📏 интервальное предсказание · 🔭 форвардное предсказание (измерений ещё нет) · ⚙️ калибровка / проверка согласованности · ⚪ нуль-тест · 📐 математический результат (не экспериментальное подтверждение) · ❓ гипотеза · ❌ открытая проблема / отозвано · ⏳ ожидает эксперимента. Для фальсифицируемых строк указано измерение, которое исключит модель. Статусы даны построчно. Точка глобальной значимости вычисляет описательные условные пулы, но **удерживает глобальное p-значение**, поскольку нет трассируемого производителя отложенной выборки; таблица README — это только метаданные представления. Значения НЗ ниже — runtime-выводы канонической TOV-цепочки; все сравнения условны/внутривыборочны и имеют нулевой независимый вес доказательств. Замечание о происхождении: $T_c = 157$ МэВ во всех скриптах *принята* из решёточной КХД (HotQCD: $156.5 \pm 1.5$ МэВ) — это входное отождествление, а не предсказание NVG, и оно намеренно исключено из счёта тестов.
-
-| # | Предсказание NVG | Наблюдательные данные | Статус |
-|---|---|---|---|
-| 1 | Исторический остаток бюджета массы нуклона: около 91% ($M_{\Omega,0}=859\pm8$ МэВ) | Вычисляется вычитанием принятых сигма-членов, включая $\sigma_{\pi N}\approx44$ МэВ и $\sigma_{sN}\approx30$ МэВ; отождествление остатка с масштабом поля — допущение | ⚙️ Соглашение о входах; не независимое подтверждение |
-| 2 | $M_{\max} = 2.048\,M_\odot$ (runtime-каноническая TOV-цепочка; переход выбран внутри выборки) | PSR J0740+6620: $2.14 \pm 0.10\,M_\odot$ ($-0.92\sigma$). Сравнение условно/внутривыборочно, а не независимое подтверждение | ⚙️ Условно/внутривыборочно |
-| 3 | $R_{1.4} = 12.550$ км (runtime-каноническая TOV-цепочка) | NICER J0030: $12.2 \pm 0.5$ км ($+0.70\sigma$). Переход выбран по ограничениям J0740/GW170817/NICER; независимый вес доказательств равен нулю | ⚙️ Условно/внутривыборочно |
-| 4 | Инстантон Генезиса $r_c \to$ е-фолды ограничены интервалом $N_e \in [52.68, 53.38]$ для цикла $n=77$; положение внутри интервала $N_e = 53.08$ задаётся локальным $H_0$ | $R_{H0} = c/H_0 \approx 1.27 \times 10^{28}$ см; $N_e = \ln(R_{H0}/r_c)$ при $H_0 = 72.8$ км/с/Мпк ([nvg_hubble_tension.py](verification/nvg_hubble_tension.py) / [nvg_genesis_observable.py](verification/nvg_genesis_observable.py)) | 📏 Интервальное предсказание |
-| 5 | Дихотомия остывания НЗ через порог прямой Урки при $1.45 M_\odot$ (положение порога задаётся связью $\alpha_v$) | Cas A (медленное) vs Vela (быстрое): двухрежимное остывание воспроизводится ([nvg_direct_urca.py](verification/nvg_direct_urca.py)) | ⚙️ Калиброванный порог |
-| 6 | Приливная деформируемость: runtime $\Lambda_{1.4} = 519.4$ (TOV + Хиндерер) | Входные данные GW170817: $\Lambda_{1.4}=190^{+390}_{-120}$; runtime-пул $+0.84\sigma$. Строка условна/внутривыборочна, независимый вес не присваивается | ⚙️ Условно/внутривыборочно |
-| 7 | Исторические шаблоны формы $\rho$-спектра в среде сравнивают архитектуры A ($\approx 770$ МэВ, только уширение) и B ($\approx 735$ МэВ, скалярное поле); это не сдвиг массы, выведенный из текущей source-complete ветви | Окна селектора репозитория и условная осуществимость ($3\sigma$ при $\sim 3$–$4\times 10^3$ событий избытка): [HADES_PREREGISTRATION.md](verification/HADES_PREREGISTRATION.md), [nvg_hades_lineshape_feasibility.py](verification/nvg_hades_lineshape_feasibility.py); физический тест требует данных коллаборации и модели отклика | 🔭 Условный форвард формы спектра |
-| 8 | Заданный космологический масштаб плотности $\rho_c=7.09\times10^4$ МэВ/фм³ | Размерностный масштаб из принятой массы. Отрицательная поправка и торсионное расширение не выведены из поддерживаемого действия; алгебраическая точка H=0 не проверяет динамику коллапса/отскока. | ❓ Исторический анзац отскока |
-| 9 | Постоянная Хаббла: горизонты поворота цикла $n=77$ ограничивают $H_0 \in [54.3, 108.5]$ км/с/Мпк ($R_{77} = r_c \cdot 2^{76}$); середина цикла соответствует $H_0 = H_{77}/\sqrt{2} \approx 76.8$ км/с/Мпк (оценка центра зависит от выбора меры: $62$–$81$) | SH0ES ($73.04 \pm 1.04$) — в 5% от середины цикла; Planck ($67.4$) — внутри разброса мер. ИК-обрезание не смещает $H_0$ из фита CMB (количественный ре-фит: [nvg_cmb_lowl_refit.py](verification/nvg_cmb_lowl_refit.py)) | 📏 Интервальное предсказание |
-| 10 | Гравитационное красное смещение поверхности: $z_{\rm surf} \approx 0.222$ для $1.4\,M_\odot$ (вычислено из runtime $R_{1.4}=12.550$ км) | Прямые измерения отсутствуют; это форвардный расчёт, проверяемый STROBE-X/eXTP ([nvg_ns_redshift.py](verification/nvg_ns_redshift.py)) | 🔭 Форвардное предсказание |
-| 11 | Иерархия мгновенных сдвигов масс в историческом шаблоне при $2n_0$: $\rho, \omega$ ($-20\%$), $K^*$ ($-7.8\%$), $\phi$ ($-2.9\%$), $J/\psi$ ($-0.4\%$) — лёгкие не-голдстоуновские мезоны сдвигаются сильнее (наблюдаемые спектральные сдвиги меньше, см. строку 7) | Спектры инвариантных масс в среде от HADES, CBM (FAIR), NICA и LHC ([fair_hades_link.py](verification/nvg_fair_hades_link.py)) | ⏳ Ожидает верификации |
-| 12 | Температура космологического отскока: $T_b = 432$ МэВ (выводится из Стефана-Больцмана с $g_* = 47.5$) | Условный термодинамический масштаб для заданной плотности и $g_*=47.5$; сравнение с $T_c\approx155$–$175$ МэВ не является наблюдением отскока | ⚙️ Условный масштаб |
-| 13 | Эффективная диэлектрическая проницаемость вакуума: $\varepsilon_{\rm eff} \approx 0.135\,\varepsilon_0$ в ядрах НЗ (из $e^{-2\alpha_v f_{\rm melt}}$ с феноменологическими параметрами плавления $\kappa$) | Усиливает затравочные поля магнетаров в $1/\sqrt{\varepsilon_{\rm eff}} \approx 2.7\times$ | ⚙️ Оценка масштаба |
-| 14 | Legacy-инверсия реликтовой калибровки | В старый расчёт подаются неподтверждённые `Omega_DM=0.268` и `H0=72.8`, из них выводятся $\lambda_v$ и $m_W$; это не предсказание обилия и соответствует $\omega=0.14204$, на 18.36% выше reference Planck ([nvg_relic_dark_matter.py](verification/nvg_relic_dark_matter.py), [аудит бюджета](NVG_DARK_MATTER_BUDGET_AUDIT_RU.md)) | ⚙️ Только калибровка; предсказания обилия нет |
-| 15 | Скорость звука в ядре НЗ: кварковая фаза описывается CSS-анзацем с $c_{s}^2 = 1/3$ (конформный предел) | Согласуется с совместными пределами NICER+LIGO ([speed_of_sound_curve.py](verification/nvg_speed_of_sound_curve.py)) | ⚪ Параметр анзаца |
-| 16 | Длительность первого цикла: $\tau_1 = 5.9$ мкс | Время задаётся через $\rho_c\to t_b$ в исторической космологии; размерностный расчёт не решает граничную проблему CCC/LQC | ⚙️ Условный масштаб времени |
-| 17 | Совместное сравнение НЗ: условное/внутривыборочное редуцированное $\chi_\nu^2 = 0.684$ по 3 runtime-строкам (калибровочная цель исключена) | Runtime-выводы $M_{\max}=2.048$, $R_{1.4}=12.550$, $\Lambda_{1.4}=519.4$; переход выбран по J0740/GW170817/NICER ([nvg_joint_ns_inference.py](verification/nvg_joint_ns_inference.py)) | ⚙️ Условно/внутривыборочно |
-| 18 | Масса скалярного глюбола: $M_{\rm glueball} = 2 M_\Omega \approx 1.72$ ГэВ | Легчайший скалярный глюбол ($0^{++}$) как возбуждение след-аномалии против **решёточной КХД** $1.7 \pm 0.1$ ГэВ. Оговорка: это сравнение теория–решётка; *экспериментальная* идентификация глюбола не устоялась (кандидатура $f_0(1710)$ дискуссионна; $X(2370)$ от BESIII не подтверждён в других каналах) | ✅ Совместимо с решёткой (эксперимент не устоялся) |
-| 19 | Исторический ГВ-шаблон отскока: якорь $f_{77} = 62.8$ нГц и шаг гребёнки вычислены при заданном $t_b$, адиабатического красного смещения и закона Толмена ([primordial_gw_comb.py](verification/nvg_primordial_gw_comb.py)) | Принятые в анзаце реконденсации $(\alpha, \beta/H)$ помещают сигнал отскока на $18$–$42$ мкГц при $\Omega_{\rm GW} h^2 \sim 10^{-9}$ (полоса $\mu$Ares); хвост в полосе PTA пренебрежим — шаблон не отождествляет сигнал NANOGrav с отскоком ([nvg_recondensation_dynamics.py](verification/nvg_recondensation_dynamics.py)) | 🔭 Форвардное предсказание (мкГц) |
-| 20 | Сдвиг периастра в сильном поле и параметры PPN | Вакуумная NVG-поправка вакуумной поляризации составляет $\approx 1.6 \times 10^{-10}$ для двойного пульсара; параметры PPN Солнечной системы $\gamma_{\rm PPN} = 1.0$ и $\beta_{\rm PPN} = 1.0$ точно удовлетворяют ограничениям Cassini и Lunar Laser Ranging ([weak_field_ppn.py](verification/nvg_weak_field_ppn.py)) | ✅ В пределах точности измерений |
-| 21 | Спектр масс JWST SMBH (z = 6–15) | Шаблон роста для выбранной массовой ступени вычисляется условно, но машиночитаемый каталог JWST, модель заселённости и likelihood отбора отсутствуют | ❌ Отозвано (нет каталога/likelihood) |
-| 22 | Статистика DM-распределения FRB | Каталог DM/масс магнетаров, связанный с репитерами, и популяционный likelihood отсутствуют; прежнее синтетическое сравнение KS отозвано | ❌ Отозвано (нет каталога/likelihood) |
-| 23 | Бесхиггсовское отношение масс нуклона и пиона | Формальный вывод отношения масс бариона и пиона ($M_p \approx 941.4$ МэВ, $M_\pi \to 0$ в киральном пределе) с привязкой к $M_\Omega = 859$ МэВ без механизма Хиггса (масса адронов при этом генерируется стандартно через спонтанное нарушение киральной симметрии и след-аномалию/конфайнмент КХД, а не через электрослабый механизм) | 📐 Иллюстрация бюджета массы/кирального предела |
-| 24 | Вакуумное плавление на фазовой диаграмме КХД | Граница плавления вакуума при $T_{\rm melt}(\mu_B) = T_b (1 - (\mu_B/1200)^4)^{0.25}$ МэВ с $T_b \approx 432$ МэВ при $\mu_B=0$ | ❓ Заданный шаблон фазовой границы |
-| 25 | Кросс-корреляция PTA и LIGO O4 | Спад спектра первичного СГВ-фона при $f > 145$ нГц предсказывает высокочастотную амплитуду $\Omega_{\rm GW}(100\text{ Гц}) < 10^{-15}$ | 🔭 Условный спектральный шаблон; без совместного likelihood |
-| 26 | Радиусы NICER около $1.4\,M_\odot$ (J0437, J0614) | Runtime-каноническая цепочка даёт $R \approx 12.55$ км; J0437 $11.36 \pm 0.8$ км — пул $+1.49\sigma$, а сравнение с J0614 является отдельной наблюдательной проверкой. Сравнения условны/внутривыборочны и не имеют независимого веса ([nvg_ns_nicer_joint_audit.py](verification/nvg_ns_nicer_joint_audit.py)) | ⚙️ Условно/внутривыборочно |
-| 27 | Температура реликтового излучения $T_{\rm CMB} = 2.725$ K | Результат линейно зависит от произвольной нормировки $a_{\rm bounce} = 1$ см, поэтому численное совпадение не несёт предсказательного содержания; содержанием модели является лишь форма адиабатического скейлинга ([cmb_temperature.py](verification/nvg_cmb_temperature.py)) | ⚪ Без предсказательного содержания |
-| 28 | Барионная асимметрия | Формальный no-go аргумент для космологии с ограниченной температурой сохраняется, но источник нарушения барионного числа/CP, washout-сеть и независимый likelihood обилия не реализованы; прежнее эмпирическое замыкание cogenesis отозвано ([nvg_baryon_asymmetry.py](verification/nvg_baryon_asymmetry.py)) | 📐 Формальный no-go; эмпирическое замыкание отозвано |
-| 29 | Пост-мержерная пиковая частота $f_{\rm peak} \approx 2.42$ кГц | Выведена из runtime $R_{1.6}\approx12.65$ км с указанным численным релятивистским фитированием; сигнал ещё не наблюдался — проверяемо LIGO O5 / Einstein Telescope | 🔭 Форвардное предсказание |
-| 30 | Тепловая светимость и $T_s$ SGR 1935+2154 | При греющей светимости, взятой близко к наблюдаемой, и типичном размере пятна $T_{\rm spot}$ следует из закона Стефана-Больцмана по построению; содержание VMF — качественная дихотомия Урки (лёгкий магнетар сохраняет горячее пятно) ([sgr_temperature.py](verification/nvg_sgr_temperature.py)) | ⚙️ Иллюстрация согласованности |
-| 31 | Соответствие шкалы $r < 0.001$ для LiteBIRD | Ограничение тензорно-скалярного отношения $r(l) < 0.001$ на больших масштабах $l < 10$ ([litebird_prediction.py](verification/nvg_litebird_prediction.py)) | 🔭 Форвард при заданной обрезке |
-| 32 | Рост структуры $S_8$ | **Открытая проблема.** Поддерживаемый расчёт даёт $S_8 \approx 0.851$ ($4.4\sigma$ от входного значения слабого линзирования): зависящий от входов сдвиг $w_0/w_a$ уводит результат от линзирования. Прежнее разрешение через эмпирический коэффициент IDE отозвано и не является свидетельством ([nvg_s8_tension_check.py](verification/nvg_s8_tension_check.py)) | ⚠️ УХУДШАЕТ (не независимое предсказание) |
-| 33 | Стохастический ГВ-фон NANOGrav | Атрибуция отозвана. Runtime cross-check обилия ПЧД показывает большой дефицит амплитуды, а отскок излучает в мкГц-диапазоне; механизм для PTA-сигнала не заявляется ([nvg_nanograv_background.py](verification/nvg_nanograv_background.py)) | ❌ Отозвано (механизм отсутствует) |
-| 34 | Сдвиг массы бозона Хиггса $\delta m_H \approx 4.4$ МэВ | Пропагаторный сдвиг массы $\delta m_H = g_s^2 W_0^2 / 2m_H$ за счёт скалярного вакуумного конденсата КХД, в пределах погрешности LHC ([higgs_mass_shift.py](verification/nvg_higgs_mass_shift.py)) | ⚙️ Масштаб при заданной связи; без collider likelihood |
-| 35 | Лестница ПЧД / пик профиля | Дискретная лестница масс — заявленное отображение $0.38\times4^N\,M_\odot$; пик калиброванной формы обилия ($N=-21$, $\sim 10^{20}$ г) лежит в астероидном окне. Но профиль нормирован только как форма, а отдельный seed-trace PBH-B — лишь калибровка: solver образования и абсолютное $\omega_{\rm PBH}$ отсутствуют, поэтому единый состав тёмной материи не закрыт ([pbh_dark_matter.py](verification/nvg_pbh_dark_matter.py), [аудит бюджета](NVG_DARK_MATTER_BUDGET_AUDIT_RU.md)) | ⚙️ Отображение лестницы; обилие не нормировано |
-| 36 | Сдвиг возраста остывания белых карликов | Предсказанный эффект $\Delta t/t \approx -1.8 \times 10^{-6}$ на порядки меньше погрешностей возрастов Gaia/SDSS ($\sim 5\%$) — неотличим от нуля ([wd_cooling.py](verification/nvg_wd_cooling.py)) | ⚪ Нуль-тест (ненаблюдаемо мал) |
-| 37 | g-моды ядра нейтронной звезды | Runtime WKB-форвард по принятой сетке состава даёт периоды в диапазоне 50–150 мс; detector likelihood и подтверждение отсутствуют ([ns_g_modes.py](verification/nvg_ns_g_modes.py)) | 🔭 Форвард (принятый состав) |
-| 38 | Чувствительный скан тёмного фотона SN1987A | Текущий reference-скан содержит точку падения массы 19.8% с $L_A=8.265\times10^{55}$ эрг/с, выше указанного предела Раффельта. Без источникового likelihood SN1987A и проверенной транспортной модели скан не устанавливает границу падения массы или статус предела ([nvg_dark_photon_observables.py](verification/nvg_dark_photon_observables.py)) | ⚙️ Условный скан (без доказательств) |
-| 39 | Стоячие волны в de Sitter ядре | Игрушечная модель стоячих волн при постоянной плотности: $T_1\approx42\,\mu$s для $65\,M_\odot$; физическая $W$-мода, detector waveform и likelihood эха не построены ([ds_core_oscillations.py](verification/nvg_ds_core_oscillations.py)) | 🔭 Условный игрушечный спектр |
-| 40 | Условный потенциал сильного CP | Минимум добавленного члена $\chi(1-\cos\theta)$ находится при $\theta=0$ по модулю $2\pi$. Отождествление фазы с $\bar\theta_{\rm QCD}$ — отдельный физический постулат, не результат поддерживаемого действия Хиггса. ([strong_cp_solution.py](verification/nvg_strong_cp_solution.py)) | 📐 Условное тождество потенциала |
-| 41 | Стрела времени из топологии | Иллюстрация выбранной фазовой намотки $Q=1$ и закона роста энтропии. Знак намотки сам по себе не выводит статистическую H-теорему или бюджет энтропии. ([arrow_of_time.py](verification/nvg_arrow_of_time.py)) | 📐 Синтетическая иллюстрация |
-| 42 | Двухщелевая интерференция из вакуумной гидродинамики | Паттерн $|\psi|^2$ воспроизводится интегралом Гюйгенса-Френеля по фазе $\theta$ вакуумного конденсата (представление Маделунга), $r_{\rm Pearson} = 1.000$ ([double_slit_madelung.py](verification/nvg_double_slit_madelung.py)) | 📐 Воспроизводит стандартную КМ (Маделунг) |
-| 43 | Экран события LZ с ядерной отдачей 248 кэВ | Точный двухчастичный расчёт с выводимым конвертом связанного SHM `v_max<=824.355` км/с исключает упругий путь для 0.783-ГэВ вектора и 1.245-ГэВ скаляра связанного действия, а также для legacy χ 0.938 ГэВ и W-прокси 1.229 ГэВ; для 248 кэВ нужен новый упругий кандидат не легче 70.659 ГэВ. Действие не устанавливает ни одну из этих лёгких мод как население холодного гало. Это необходимое условие, не likelihood и не исключение всех вариантов NVG ([nvg_lz_248kev_kinematic_audit.py](verification/nvg_lz_248kev_kinematic_audit.py), [разбор](NVG_LZ_248KEV_AUDIT_RU.md)) | ⚙️ Кинематический отсев; LZ не объяснён текущей моделью |
-| 44 | Корреляции Белла-CHSH в конденсате | Форма корреляции $E = -\cos(a-b)$ постулирована (Limitations препринта: гипотеза); по теореме Белла локальный вывод невозможен — общая фаза, считываемая локально, есть скрытая переменная с $S \le 2$, так что вывод из действия обязан содержать явно нелокальный или контекстуальный элемент. **Решено как дихотомия** ([nvg_bell_from_action.py](verification/nvg_bell_from_action.py)): классическая пространственно-временная $\theta$ с любой динамикой даёт $S \le 2$ (проверено перебором) — исключено безлазейковыми экспериментами; квантованное W-поле даёт конфигурационную $\theta$ автоматически ([nvg_bell_contextual.py](verification/nvg_bell_contextual.py) воспроизводит $S = 2\sqrt{2}$), но тогда КМ — входное условие. Квантовый блок — согласованное гидродинамическое *представление*, а не вывод; фальсифицируемое содержание — $S(T > T_c) \to 0$ (строка 51) | 📐 Решено: представление, не вывод |
-| 45 | Принцип неопределённости | $\Delta x\,\Delta p\ge\hbar/2$ — стандартное тождество Фурье/Коши–Буняковского при заданных определениях волновой функции и импульса. Оно не выводит квантовую динамику из классического действия. | 📐 Стандартное тождество; синтетические примеры |
-| 46 | Иллюстрация термализации фазы | Игрушечная оценка $\tau=\hbar/(k_BT)\approx25$ фс при 300 K предполагает резервуар. Она не выводит правило Борна из веса Больцмана и не определяет исход измерения. ([wavefunction_collapse.py](verification/nvg_wavefunction_collapse.py)) | ❓ Механизм измерения не замкнут |
-| 47 | Масса нейтрино из θ-seesaw | Отдельный масштабный анзац $m_\nu=(\alpha_s/4\pi)^2v_{\rm EW}^2/f_a$ с принятым $f_a=1.07\times10^{11}$ ГэВ, осцилляционными входами и стандартным аксионным соотношением даёт указанные $m_3\approx50.3$ мэВ и $m_\theta\approx53$ мкэВ. Оператор нарушения лептонного числа и согласование не выведены из текущего действия; сравнение суммы масс с космологическим пределом условно. ([neutrino_seesaw.py](verification/nvg_neutrino_seesaw.py)) | ❓ Масштабный анзац отдельного расширения |
-| 48 | Иллюстрация формулы Хокинга | Вычисляет стандартные $T_H=\hbar c^3/(8\pi GMk_B)$ и площадную энтропию с предложенной стохастической фазовой интерпретацией. Спектр излучения и квантово-гравитационное расширение из текущего классического действия не выведены. | 📐 Синтетическая иллюстрация |
-| 49 | Постоянная тонкой структуры: интерпретация физического обреза | Пересчитано с $W_0 = 859$ МэВ: $1/\alpha(M_Z) = 126.6$ — стандартный однопетлевой QED-бег (от $W_0$ не зависит; двухпетлевые адронные поправки закрывают разрыв до $127.95$). Содержание NVG интерпретационное: УФ-обрез — физический масштаб конденсата, а $\alpha_{\rm bare} = 1/132.8$ выводится ИЗ измеренной $1/137$, а не наоборот ([fine_structure.py](verification/nvg_fine_structure.py)) | ⚙️ Переинтерпретация (независимого предсказания нет) |
-| 50 | Антивещество как $\theta \to -\theta$ | C-сопряжение и обращение фазы — формальные тождества. Поддерживаемый расчёт бариогенезиса отозван: отсутствуют динамика источника нарушения барионного числа/CP и washout-likelihood ([nvg_baryon_asymmetry.py](verification/nvg_baryon_asymmetry.py)) | 📐 Формальное тождество; бариогенезис отозван |
-| 51 | 🔥 RHIC Bell Test — смерть запутанности | $S_{\rm CHSH}(T > T_c = 157\text{ МэВ}) \to 0$ — будущий протокол без текущих detector-данных; это форвард, а не подтверждение ([nvg_rhic_bell_test.py](verification/nvg_rhic_bell_test.py)) | ⏳ Ожидает RHIC BES-II |
-| 52 | Гомохиральность из топологии КХД | Отсутствуют связь КХД с молекулярным PVED, кинетика реакции и независимый likelihood хиральности; прежнее утверждение $>99\%$ отозвано ([nvg_dna_chirality.py](verification/nvg_dna_chirality.py)) | ❌ Отозвано (нет связи/likelihood) |
-| 53 | Первичные гравитационные волны (BICEP/Keck) | Историческая размерностная оценка Генезиса $r\sim(E_{\rm bounce}/E_{\rm Planck})^4\sim10^{-76}$. Приведённый предел $r<0.033$ — внешний контекст; без вывода первичных возмущений и likelihood эта оценка не подтверждает отскок и не предсказывает измеренные B-моды. | ❓ Условная размерностная оценка |
-| 54 | Критическая масса горизонта | Указанный $M_{\rm crit}\in[0.97,1.01]\,M_\odot$ следует из принятого входа бюджета массы $859\pm8$ МэВ и анзаца семейства Хейворда: $M_{\rm crit}=\frac9{8\sqrt{2\pi}}M_{\rm Pl}^3/M_{\Omega,0}^2$. Это условный порог горизонтов, отличный от астрофизического зазора $2$–$5\,M_\odot$; образование или существование безгоризонтных остатков не установлено. ([nvg_mcrit_chandrasekhar.py](verification/nvg_mcrit_chandrasekhar.py)) ([nvg_mcrit_family.py](verification/nvg_mcrit_family.py)) | 🔭 Условное предсказание метрики |
-| 55 | Потолок хокинговской температуры | Для стационарного анзаца Хейворда с $l=1.128$ км указанная температура достигает $T_{\max}=3.6\times10^{-8}$ K при $M=1.29\,M_\odot$ и стремится к нулю у $M_{\rm crit}$. Перенос этого результата на космологическое время жизни или разрешённое окно тёмной материи $10^{10}$–$10^{17}$ г требует расчёта образования, переноса и обилия. Освобождение от наблюдательных ограничений не установлено. ([nvg_hayward_evaporation.py](verification/nvg_hayward_evaporation.py)) ([nvg_pbh_dark_matter.py](verification/nvg_pbh_dark_matter.py)) | 🔭 Условный расчёт стационарной метрики |
-
-
-
-### 2. Теоретические интерпретации и незамкнутые механизмы
-Здесь записаны модельные интерпретации и возможные направления исследования. Они не устанавливают решения соответствующих физических проблем.
-
-| Направление | Интерпретация в рамках NVG | Значение для физики |
-|---|---|---|
-| Происхождение Магнетаров | Указанные восстановленная корреляция $R\approx0.51$ и усиление $\sim7.4$ относятся к предложенной модели. | Реконструкция, связи и насыщение требуют независимой проверки; разрешение противоречия с $E_{\rm rot}\sim10^{52}$ эрг в SNR не установлено. |
-| Спектр масс ПЧД ($4^N$) | Исторический шаблон массовых ступеней от $10^{-14}M_\odot$ до $10^6M_\odot$; закон роста и нормировка заданы отдельно. | Без модели образования, обилия и отбора этот шаблон не объясняет тёмную материю или популяцию ранних СМЧД. |
-| Загадка СМЧД JWST | Условный шаблон роста по массовым ступеням ПЧД можно вычислить для выбранного цикла. | Объектное заявление JWST отозвано: нет машиночитаемого каталога, модели заселённости и likelihood отбора. |
-| Joint Multi-Messenger Inference | Условное/внутривыборочное reduced $\chi^2_\nu = 0.684$ по трём runtime-строкам; калибровочная строка охлаждения исключена. | Переход выбран по входам J0740, NICER и GW170817; это описательная проверка с нулевым независимым весом. |
-| Эмерджентное квантование и дуализм | Переменные Маделунга переписывают волновую функцию через амплитуду и фазу; квантовый потенциал $Q(x)$ входит в эту постановку. | Представление принятой квантовой динамики не выводит уравнение Шрёдингера из поддерживаемого классического действия. |
-| Эффект наблюдателя | Термализация фазы и топологическое пересоединение представлены как гипотезы и иллюстрации. | Вывод правила Борна, закон выбора результата и решение проблемы измерения отсутствуют. |
-
-### 3. Условные проверки согласованности (Null Tests & Consistency Checks)
-NVG обязана не ломать ОТО там, где она надёжно работает. Данные пункты суммируют формальные/process-проверки и заявленные сравнения; они не доказывают эмпирическое согласие и не заменяют detector likelihood.
-
-| Физический аспект | Предсказание NVG | Наблюдательные данные |
-|---|---|---|
-| Каузальность EOS | $c_s^2=1/3$ задаётся в CSS-ветви, а не ограничивает все EOS репозитория | Условие причинности $c_s^2\le1$ проверяется для конкретного EOS; само по себе это не likelihood NICER/LIGO |
-| Гравитационные волны | $\gamma_{\rm PPN} \equiv 1$, $c_T = c$ | Cassini, GW170817: $|c_T/c - 1| < 10^{-15}$ |
-| Внешняя метрика ЧД | Выбранная внешняя метрика/регулярное ядро задают формальное сравнение | Независимый merger-waveform likelihood не устанавливает точного совпадения с Керром/Шварцшильдом |
-| Приливная деформируемость | Runtime-каноническая $\Lambda_{1.4} = 519.4$ (условно/внутривыборочно) | Входные данные GW170817: $\Lambda_{1.4} = 190^{+390}_{-120}$; независимое подтверждение не заявляется |
-| Темная Энергия (DESI) | **Механизм в отставке.** Вывод $(w_0, w_a)$ через плавление был заякорен на сегодня; в системе с якорем на CMB он улучшает $\Lambda$CDM лишь на $\Delta\chi^2 \approx 1$ по DESI DR2, поднимая при этом $S_8$ до $\approx 0.86$–$0.90$ и $\Omega_m$ до $0.35$ — ни одна область параметров не удовлетворяет DESI и линзирование одновременно ([nvg_desi_s8_joint_map.py](verification/nvg_desi_s8_joint_map.py)). Сейчас NVG предсказывает $w = -1$; предпочтение DESI, если подтвердится, моделью не объясняется — открытая проблема |
-| Тени ЧД (EHT) | Историческая оценка $\sim10^{-70}$ использует иные допущения, чем пример макроскопического ядра выше | Это не обоснованный фит EHT или переносимый предел для source-complete действия |
-| Лоренц-инвариантность | $0.0$ вакуумной дисперсии и birefringence | GRB 041219A / 090510 (Fermi/Swift) |
-| QNM Ringdown | Историческая оценка сдвига $\sim10^{-105}$ при отдельном выборе обрезания | Выведенный спектр возмущений и detector likelihood для поддерживаемого макроскопического ядра отсутствуют |
-| Спектр CMB $P(k)$ | Заданная обрезка приближается к базовой форме на высоких мультиполях | Поддерживаемое lite-сравнение не является likelihood Planck и не устанавливает точного совпадения с данными |
-| BBN и Рекомбинация | Исторические оценки $\delta H/H\sim10^{-13}$, $\delta r_s/r_s\approx0$ | Малая оценка поправки не заменяет расчёт нуклеосинтеза/рекомбинации и не проверяет указанное $r_s=147.09$ Мпк |
-
-### 4. Ожидают проверки (Falsifiable Forecasts & Risk Claims)
-Самые рискованные проверяемые форварды теории. Будущие измерения могут ограничить или опровергнуть эти каналы; текущего подтверждения нет.
-
-| Направление | Проверяемая величина / Интерпретация | Эксперимент / Текущий статус |
-|---|---|---|
-| **Аномалия CMB $\ell<10$** | Заданная Genesis-обрезка — кандидатный шаблон; космическая дисперсия не исключена | Трассируемый likelihood Planck не устанавливает её происхождение; будущие данные могут сравнивать заданные альтернативы |
-| **Форма $\rho$-линии в среде** | Пререгистрированный селектор архитектур: фитированный внутрисредовый полюс $\geq 755$ МэВ $\Rightarrow$ арх. A; $715$–$755$ $\Rightarrow$ арх. B; $< 715$ $\Rightarrow$ обе исключены ([HADES_PREREGISTRATION.md](verification/HADES_PREREGISTRATION.md)) | Внутрисредовый анализ HADES анонсирован на 2026–27 |
-| **Гравитационное эхо** | Интервал эхо $\Delta t \approx 0.022$ с ($65\,M_\odot$) с затуханием амплитуды $A_n \propto (1 - \mathcal{T})^n$ | Поиск по открытым данным O1–O4b (когерентный time-slide, 89 событий): **свидетельств нет**, установлен верхний предел (эхо $\gtrsim 0.3\times$ сигнала GW150914 исключены). Наивный стэк O4 сначала дал ложный избыток $2.4\sigma$ — объяснён утечкой основного сигнала (ringdown) через gap-tooth дискриминант. |
-| **Красный сдвиг НЗ** | $z_{\rm surf}(1.4 M_\odot) \approx 0.222$ (runtime $R_{1.4}=12.550$ км; условная цепочка) | STROBE-X / eXTP (будущие рентгеновские обсерватории) |
-| **Пост-мержер $f_{\rm peak}$** | $f_{\rm peak} \approx 2420$ Гц из runtime $R_{1.6}\approx12.65$ км | LIGO O5 / Einstein Telescope (будущие детекторы) |
-| **Показатель плавления вакуума $\beta$** | $W\sim(1-\rho/\rho_c)^{\beta}$: $\sqrt{\;}$-закон — это mean-field $\beta=1/2$, но КХД-заякоренная 3D-критическая точка даёт $\beta=0.326$ (Изинг) или $0.349$ (XY), меняя член отскока на $(1-\rho/\rho_c)^{2\beta}$ | Скейлинг кумулянтов нетто-протонов RHIC **BES-II** у $T_c\approx157$ МэВ — *уже имеющиеся данные*. Вывод и следствия: [`NVG_MELTING_LAW_ANALYSIS.md`](NVG_MELTING_LAW_ANALYSIS.md) |
-
-### Внешняя верификация
-
-Репозиторий описывает предложение обратиться в **коллаборацию HADES** (GSI/FAIR, Prof. Dr. J. Stroth) по поводу диэлектронных данных Au+Au и Ag+Ag; это не результат или одобрение коллаборации. Исторические модельные значения $M_\rho^*\approx621$ МэВ при $2n_0$ и особенность интегрированного шаблона около $712$ МэВ не являются измеренными положениями пиков. Содержательный тест требует полной формы спектра избытка, эволюции файрбола и отклика установки.
-
-### 5. Количественные сравнения и границы свидетельств
-Поддерживаемые entry points разделяют runtime-вычисления, калибровки, форварды и отозванные эмпирические заявления; запуск процесса не является наблюдательной верификацией:
-- **Постоянная Хаббла ($H_0$):** Горизонты поворота цикла 77 ограничивают $H_0 \in [54.3, 108.5]$ км/с/Мпк, середина цикла $\approx 76.8$ (в 5% от SH0ES); точечное значение $72.8$ задаётся локальным измерением, а количественный CMB-рефит показывает, что ИК-обрезание Генезиса не смещает $H_0$ из фита CMB — натяжение этим механизмом не разрешается (`verification/nvg_cmb_lowl_refit.py`). Важно: $N_e = 53.08$, масштаб CMB-обрезки и точечное $H_0$ восходят к ОДНОЙ калибровке по локальному $H_0$ — это один подогнанный параметр, а не три независимых подтверждения. Космология NVG пока не имеет механизма разрешения Hubble Tension.
-- **Слабое линзирование $S_8$:** Открытая проблема. Поддерживаемый расчёт даёт $S_8 \approx 0.851$ ($4.4\sigma$ от линзирования): зависящий от входов сдвиг $w_0/w_a$ слегка усиливает рост, а прежний маршрут с эмпирическим коэффициентом IDE отозван (`verification/nvg_s8_tension_check.py`).
-- **Подавление низких мультиполей CMB:** Поддерживаемый расчёт использует описательный lite-likelihood на вендорных массивах неизвестной трассируемости (не likelihood Planck): $\ell_c = 3.42$ и значения $\chi^2$/выигрыша являются модельным bookkeeping, а не p-value Planck или независимым подтверждением. Сравнение форм обрезки остаётся описательным (`verification/nvg_cmb_lowl_refit.py`, `verification/nvg_cutoff_shape_derivation.py`).
-- **Темная энергия DESI 2024 $w(z)$:** Заявление отозвано. Вывод $(w_0, w_a)$ через плавление оказался зависящим от системы отсчёта: с якорем на CMB эффективные значения $(-0.813, -0.909)$ дают лишь $\Delta\chi^2 \approx 1$ против $\Lambda$CDM, поднимая $S_8$ до $\approx 0.86$–$0.90$; совместная карта исключает всю сетку $(\beta, a_{\rm on})$ (`verification/nvg_desi_s8_joint_map.py`). Тёмный сектор NVG сейчас предсказывает $w = -1$; динамическая ТЭ DESI остаётся открытым вызовом модели.
-- **Приливные деформации GW170817:** Runtime-канонический EOS даёт $\Lambda_{1.4}=519.4$ по сравнению с входным интервалом GW170817 $[70,720]$. Переход выбран по этому ограничению, поэтому независимое подтверждение не заявляется.
-- **Остывание молодых нейтронных звезд:** Поддерживается калиброванный порог Direct Urca; независимый likelihood популяции охлаждения отсутствует, поэтому прежнее объектное совпадение не является свидетельством.
-- **Зародыши черных дыр (JWST):** Шаблон роста массовой ступени сохраняется, но объектное заявление отозвано до появления машиночитаемого каталога, модели заселённости и likelihood отбора.
-- **Статистический зазор пульсаров:** Прежнее утверждение по ATNF/mock-популяции отозвано; likelihood масс/возрастов/светимостей отсутствует (`verification/nvg_pulsar_population_test.py`).
-- **Поиск ГВ-эха в LIGO O4:** Поддерживается только mass-only форвард-задержка по реальной строке GWTC; strain-likelihood и claim о matched-filter обнаружении не заявляются (`verification/nvg_new_directions_verification.py`).
-- **B-моды поляризации LiteBIRD:** Предсказывает падение тензорно-скалярного отношения $r < 0.001$ на больших угловых масштабах ($\ell < 10$) из-за Genesis-обрезания, что служит прямым шаблоном проверки для миссии LiteBIRD 2032 (`verification/nvg_litebird_prediction.py`).
-- **Радиус PSR J0437-4715 (NICER):** Runtime-канонический радиус $R\approx12.55$ км даёт условный пул $+1.5\sigma$ относительно измерения NICER 2024 ($11.36 \pm 0.8$ км при $1.418 M_\odot$). Переход выбран внутри выборки; независимое подтверждение не заявляется (`verification/nvg_nicer_j0437_check.py`).
-- **Стохастический ГВ-фон NANOGrav 15yr:** Атрибуция отозвана. Runtime cross-check обилия ПЧД показывает дефицит амплитуды, а отскок излучает вне полосы PTA; механизм сигнала не заявляется (`verification/nvg_nanograv_background.py`).
-- **Постоянная Хаббла (интервальная форма):** Цепочка $n=77 \to N_e \in [52.68, 53.38] \to H_0$ даёт интервал и середину цикла, указанные выше (`verification/nvg_hubble_tension.py`).
-- **FRB-активность SGR 1935+2154:** Вычисляет чувствительность масштабирования массы и частоты; каталог вспышек и популяционный likelihood отсутствуют, поэтому контраст $>3\times$ не является наблюдательным подтверждением (`verification/nvg_sgr_frb_rate.py`).
-- **S8 (дубль пункта выше):** см. честный расчёт — вычисленное $S_8 \approx 0.851$, $4.4\sigma$ от линзирования, открытая проблема (`verification/nvg_s8_tension_check.py`).
-- **Корреляция репитеров FRB (CHIME):** Отозвано до появления каталога DM/масс, связанного с репитерами, и популяционного likelihood; синтетические p-value не публикуются (`verification/nvg_chime_frb_check.py`).
-- **Кандидаты на ГВ-эхо в O4:** Предсказывает задержку эха $\Delta t \approx 0.021 - 0.024$ с для массивных событий слияния ($M \sim 65 M_\odot$, таких как GW230518, GW230615, GW230922, GW231215) в рамках модели регулярного Hayward-кора (`verification/nvg_ligo_o4_echo_candidates.py`).
-- **Расширенные расчёты:** Entry point выдаёт runtime ledger со статусами formal/forward и явно отозванными JWST, FRB, PTA и нейтринными строками; зелёный exit процесса не является наблюдательной верификацией (`verification/nvg_advanced_calculations.py`).
-- **Закон плавления вакуума $W(\rho)$ — идентифицируемость и критический индекс:** Фокусированное воспроизводимое исследование использует отдельную датированную калибровку для deep-core теста; это описательный материал с нулевым независимым весом и не текущая каноническая цепочка ([**NVG_MELTING_LAW_ANALYSIS.md**](NVG_MELTING_LAW_ANALYSIS.md)). Космологический закон $\sqrt{1-\rho/\rho_c}$ инертен при плотности НЗ, а КХД-заякоренная 3D-критическая точка даёт $\beta\approx0.326$ (`verification/nvg_melting_freeform_beta.py`, `verification/nvg_melting_identifiability.py`, `verification/nvg_melting_exponent.py`).
-
----
-
-### 6. Дополнительные расчёты (Август 2026)
-
-Поддерживаемые скрипты в `verification/` вычисляют формальные тождества, условные модельные результаты и форварды. Их зависимости устанавливаются по инструкции выше; успешный процесс не является наблюдательным подтверждением.
-
-#### Иерархия доказательной силы (аудит без натяжки)
-
-По контракту [NVG_RESEARCH_CONTRACT.md](NVG_RESEARCH_CONTRACT.md) (`SPEC-v2`) совместимость с данными никогда не называется «доказательством»; уровни ниже — максимум, который честный аудит может заявить:
-
-| Уровень | Содержание | Основание |
-|---------|------------|-----------|
-| **I. Точные тождества внутри определений** | $\rho_c r_c^2=3c^2/8\pi G$, $M_1=c^3t_b/(2G)$, $T_b/M_\Omega=(30/\pi^2g_*)^{1/4}$ и $M_{\rm crit}=(9/8\sqrt{2\pi})M_{\rm Pl}^3/M_\Omega^2$ замыкаются алгебраически при заданных определениях и входах, включая $M_\Omega=859\pm8$ МэВ | Алгебра и единицы; не измерения отскока или поля |
-| **II. Условные карты расширений** | Отдельный $\theta$-seesaw анзац даёт указанные $m_\theta=53.2$ мкэВ, $m_{\nu_3}\approx50$ мэВ и $\sum m_\nu=63.3$ мэВ при $f_a=1.07\times10^{11}$ ГэВ и дополнительных стандартных входах | Общая зависимость от параметра не является независимым свидетельством; согласование с source-complete действием отсутствует |
-| **III. Условные совместимости** | $2M_\Omega$ и скалярный глюбол (решёточная КХД), $M_{\rm crit} = 0.992\,M_\odot$ против отсутствия суб-солнечных горизонтов в GWTC, Cas A/Vela двухрежимность и runtime-каноническая $\Lambda_{1.4}=519.4$ | входные данные; НЗ-цепочка выбрана внутри выборки и имеет нулевой независимый вес (`SPEC-v2` C3) |
-| **IV. Калибровки (не доказательство)** | $H_0 = 72.8$, порог Direct Urca $1.45\,M_\odot$, параметры формы EOS | один подогнанный вход на блок |
-| **V. Гипотезы (CONJECTURED)** | связь $m_a \leftrightarrow \rho_{\rm DE}$ через $N_e$ (см. новую строку таблицы) | анзац + общая калибровка $H_0$ (структура обратного решения, пункт 2 границы отклонения `SPEC-v2`) |
-
-Алгебраические тождества проверяют заданные определения, а условные карты — выбранные допущения. Ни то ни другое не является эмпирическим подтверждением. Тождества тройной иерархии (`nvg_dual_hierarchy_identity.py`) также используют калиброванный вход Хаббла, поэтому их замыкание — проверка согласованности.
-
-
-| Скрипт | Результат | Статус |
-|--------|-----------|--------|
-| `nvg_anchor_identities.py` | 6 замкнутых тождеств из одного входа $M_\Omega$: $\rho_c r_c^2 = 3c^2/8\pi G$ (точность $2\times10^{-16}$), $M_1 = c^3 t_b/(2G) = 0.382\,M_\odot$, $T_b = 432.0$ МэВ, $M_{\rm crit} = 0.992\,M_\odot$, нагая планковская шкала $M_{\rm Pl}^3/M_\Omega^2 = 2.21\,M_\odot$ | PASS + аудит $S_{\rm GH}$ |
-| `nvg_cmb_birefringence.py` | Космическое двупреломление из $\theta F\tilde F$: $\beta = 0.033°$ на единицу $\gamma_{\rm topo}\Delta\theta$; статическая ветвь $\beta=0$ совместима с Planck/ACT; катящаяся ветвь ограничена $\|\gamma_{\rm topo}\Delta\theta\| < 7.2$ | forward нуль-тест (LiteBIRD $\sigma\sim0.03°$) |
-| `nvg_moment_of_inertia_j0737.py` | Исследовательский расчёт медленного вращения Хартле на отдельной датированной калибровке; его EOS-выводы не входят в runtime-каноническую цепочку | описательный материал, нулевой независимый вес; измерение J0737A остаётся форвардным тестом |
-| `nvg_theta_fifth_force.py` | $\lambda_\theta = 3.72$ мм; монопольный канал псевдоскаляра тождественно равен нулю (нуль-предсказание для Eöt-Wash); спин-дипольный канал ставит $f_a = 1.07\times10^{11}$ ГэВ на край текущих пределов | tension diagnostic |
-| `nvg_neutrinoless_dbeta.py` | $\theta$-seesaw: $\sum m_\nu = 63.3$ мэВ < 72 мэВ (DESI DR2); $m_\beta = 9.5$ мэВ; **$m_{\beta\beta} \in [0, 6.4]$ мэВ** — ниже чувствительности LEGEND-1000/nEXO | forward нуль-тест |
-| `nvg_spin_limits_rmodes.py` | Кеплеровы пределы и окно r-мод fork B получены в отдельной датированной калибровке; это не runtime-каноническая цепочка | описательный диагностический материал, нулевой независимый вес |
-| `nvg_theta_superradiance.py` | Полоса сверхизлучения $\theta$-моды: $M_{\rm BH} \in [5.0\times10^{-7}, 1.3\times10^{-6}]\,M_\odot$ (~0.3 массы Земли); ближайшая ступень лестницы $4^N$: $N=9$ (1.41× центра полосы); безгоризонтные остатки: канал закрыт | forward нуль-тест |
-| `nvg_tidal_heating_null.py` | Приливный нагрев: дефицит фазы ГВ ~32 цикла (EMRI, LISA) для керровской ЧД против 0 для безгоризонтного остатка | forward нуль-тест |
-| `nvg_de_axion_crosscheck.py` | Кросс-чек с окном «тёмного измерения» (0.2–100 мкм): $\Lambda_{\rm DE}^{1/4} = 2.28$ мэВ, КК-массы окна 2 мэВ–1 эВ; комптоновские радиусы псевдоскаляров NVG ($R_a = 23.5$ мм, $R_\theta = 3.71$ мм) вне окна в ×235–×3710 → геометрическая идентификация ОПРОВЕРГНУТА; внутренняя чувствительность анзаца $d\ln m_a/d\ln\rho_{\rm DE} = -2/N_e = -3.77\%$ с обратным якорем ($m_a$ к 1% → $H_0$ к ±0.18 км/с/Мпк); полосы галоскопов NVG (мкэВ) и КК-башни (мэВ–эВ) не пересекаются | CONJECTURED-диагностика (`SPEC-v2`) |
-| `nvg_dual_hierarchy_identity.py` | Тождество квадро-иерархии: $\rho_c r_c^2 = \rho_{\rm crit}R_{H0}^2 = 3c^2/8\pi G$ замыкает одним числом $e^{N_e} = R_{H0}/r_c$ плотность ($\rho_c/\rho_{\rm DE} = e^{2N_e}/\Omega_{\rm DE} = 1.85\times10^{46}$), энтропию ($S_{\rm now}/S_{\rm gen} = 4^n$), массу ($M_U = M_1 2^n = 4.30\times10^{22}\,M_\odot$) и время ($t_{H0}/t_b = e^{N_e}$, точность $2\times10^{-15}$) при $n = N_e/\ln2 = 76.58$; аудит п.15: «77.2» = $\log_4(2.6\times10^{122}/10^{76}) = 77.09$ по округлённым якорям, «±0.3» = $\ln2/2$ (полуширина интервала цикла, истинная КХД-чувствительность ±0.013) | замкнутое тождество (калиброванный $H_0$) |
-| `nvg_ns_mass_bound.py` | Параметр-фри размерностный масштаб $M_{\rm Pl}^3/M_\Omega^2$ и сравнение с живыми данными; это отдельный диагностический предел с собственными допущениями, а не runtime-результат канонической TOV-цепочки | зарегистрированный диагностический предел; не объединять с fork-B и не считать независимым свидетельством НЗ |
-| `nvg_sigma_mnu_corner.py` | Загнанное в угол предсказание $\theta$-seesaw: $\Sigma m_\nu = 59.0$ мэВ (минимум нормальной иерархии, $m_1\approx0$) против пределов, заданных в скрипте: Planck UL 120 (запас +61), DESI DR1 UL 72 (**запас всего +13 мэВ**), спорный DESI DR2 $-75\pm51$ (pull 2.6$\sigma$); прогноз CMB-S4 $\sigma\sim15$ мэВ — исключение $\sim4\sigma$ или условная совместимость, не идентификация $\theta$-сектора; фальсификатор: надёжное $\Sigma<45$ мэВ | диагностика при датированных входах |
-| `nvg_katrin_mbeta.py` | Кинематическая масса $m_\beta$: PMNS-взвешенная наблюдаемая $= 8.9$ мэВ (минимальная нормальная иерархия) — исправление прежних 29 мэВ (эквивзвешивание $m_3/\sqrt3$ не является наблюдаемой KATRIN); до проектной чувствительности KATRIN 200 мэВ фактор $\sim$20 — честно INSENSITIVE; фальсификатор: надёжное $m_\beta > 20$ мэВ исключает сектор (IO-порог 49.2 мэВ); двусторонний тест — только Project 8 ultimate ($\sigma\sim10$ мэВ) | зарегистрированный односторонний фальсификатор |
-| `nvg_echo_o4_observers.py` | Карточка наблюдателя для четырёх эхо-кандидатов O4 (GW230518/230615/230922/231215): интервал эхо $20.0$–$23.9$ мс (систематика массы остатка $\times0.95$ включена), несущая $f_{\rm QNM} = 245$–$278$ Гц, затухание $\tau = 3.3$–$3.7$ мс, 14–16 импульсов в гребёнке; протокол поиска согласован с пайплайном репозитория | карточка наблюдателя |
-
-Исторические условные предложения тестов отдельных дополнительных секторов (не предсказания, установленные текущим source-complete действием): (i) **момент инерции J0737A** — измерение орбитальной прецессии двойного пульсара даст $I$ с точностью ~10%, различающие жёсткие и мягкие EOS; (ii) **$m_{\beta\beta} > 10$ мэВ исключает минимальный $\theta$-seesaw**; (iii) **любой монопольный сигнал пятой силы на 3–4 мм исключает $\theta$-сектор**; (iv) подтверждённое космическое двупреломление $\beta \neq 0$ на уровне LiteBIRD фиксирует $\gamma_{\rm topo}\Delta\theta$; (v) сверхизлучение и приливный нагрев дают популяционные тесты безгоризонтных остатков; (vi) **детекция в полосе мкэВ vs мэВ–эВ** дискриминирует NVG от КК-тёмной материи «тёмного измерения», а DESI $w(z) \neq -1$ при росте значимости — самый острый живой фальсификатор тёмного сектора; (vii) KATRIN/Project 8: $m_\beta = 8.9$ мэВ (PMNS-взвешивание; прежние 29 мэВ исправлены — эквивзвешивание $m_3/\sqrt3$ не наблюдаемая KATRIN) — KATRIN честно нечувствителен (фактор $\sim$20), но любое надёжное $m_\beta > 20$ мэВ исключает $\theta$-seesaw (IO-порог 49.2 мэВ), а двусторонний тест принадлежит Project 8 ultimate ($\sigma\sim10$ мэВ); (viii) аудит PBH-лестницы $M_N = 0.38\times4^N\,M_\odot$: общий шаг ×4 структурен (горизонтные массы), но пик $N=-21$ калиброван под астероидное окно (эпоха образования $t = 8.5\times10^{-19}$ с, $T\approx642$ ТэВ не совпадает ни с одной естественной шкалой); гипотеза замыкания $\sqrt{m_{\rm Pl}M_1}$ ОПРОВЕРГНУТА (×1.3×10⁶); пик устойчив по Хокингу с запасом $\sim10^{18}$ по времени жизни, граница испарения на $N=-31$.
-
----
-
-## Аналоговая оптическая демонстрация
-
-В историческом оптическом упражнении выбранные формы формул NVG/VMF кодировались как входные сигналы; сообщены измерения аналогового канала (γ=1.56, DR=86:1, SNR=38). Это сравнение передачи входного сигнала, не измерение ядерной материи или космологической эволюции.
-
-| Тест | Предсказание NVG | Оптический результат | Корреляция |
-|------|-----------------|---------------------|------------|
-| Иерархия мезонов $\rho > K^* > \phi > J/\psi$ | $-20.0\%,\;-7.8\%,\;-2.9\%,\;-0.4\%$ | $-20.0\%,\;-8.8\%,\;-2.3\%,\;0.0\%$ | $r = 0.997$ |
-| Кривая плавления $W(\rho)=\sqrt{1-\rho/\rho_c}$ | $\sqrt{1-x}$ vs линейная | $\sqrt{1-x}$: $r=0.983$; линейная: $r=0.896$ | $r = 0.983$ |
-| Модиф. Фридман $H^2 \propto \rho(1-\rho/\rho_c)$ | Парабола, нули при $0$ и $\rho_c$ | Воспроизведены заданный максимум и нули на концах | $r = 0.983$ |
-| Закон роста Толмена | Условная проверка масштабирования: при $a_t \times 2$ и $S_{\rm GH}\propto a_t^2$ получаем $S_{\rm GH}\times4$; при $M\propto a_t$ — $M\times2$, тогда как $M\times4$ дал бы $S_{\rm GH}\times16$ ([nvg_tolman_law_derivation.py](verification/nvg_tolman_law_derivation.py)) | Алгебраическая согласованность, не оптическое измерение циклов | — |
-
-Указанное оптическое различие $\Delta r=0.087$ относится к двум закодированным формам: $\sqrt{1-x}$ и прямой. Оно не выбирает физический EOS и не выводит закодированный закон плавления. Масштабы и параметры сохраняют отдельное происхождение как заданные или калиброванные входы.
-
-**Исторические проверки гипотез:** (i) предложенный «золотой угол» / $\theta\approx52.8°$ зависит от конвенции (49.5°–54.4°), а иррациональная намотка несовместима с заданным целым зарядом $Q=1$; это не доказывает физическую стрелу времени; (ii) принятый шаблон реконденсации/GW помещает сигнал в мкГц, а не отождествляет NANOGrav с отскоком; текущее действие не устанавливает такую динамику отскока; (iii) предложенное объяснение $S_8$ ядрами де Ситтера не проходит оценку ёмкости репозитория примерно на 45 порядков.
-
-**Область применимости:** аналоговое упражнение проверяет передачу выбранных форм сигналов в установке. Оно не проверяет физическую модель и не доказывает всю её математическую структуру; независимые физические тесты требуют соответствующих данных и полной модели сравнения.
-
----
-
-## Структура репозитория
-
-```
+```text
 NVG-Research/
-├── article/
-│   ├── NVG_SCIENTIFIC_ARTICLE_EN.md        # Столп I: Плотная ядерная материя (VMF)
-│   ├── NVG_SCIENTIFIC_ARTICLE_RU.md        # Русская версия Столпа I
-│   ├── NVG_CYCLIC_COSMOLOGY_PREPRINT_EN.md # Столп II: Циклическая космология NVG
-│   ├── NVG_CYCLIC_COSMOLOGY_PREPRINT_RU.md # Русская версия
-│   ├── NVG_GENESIS_MODEL_EN.md             # Столп II: Первый цикл
-│   ├── NVG_GENESIS_MODEL_RU.md             # Русская версия
-│   ├── NVG_MAGNETAR_PREPRINT_V3.md         # Переработанный magnetar preprint с новыми quantitative checks
-│   ├── NVG_MAGNETAR_PREPRINT_V3.tex        # LaTeX-версия для публикации
-│   ├── NVG_MAGNETAR_PREPRINT_V3.pdf        # PDF-версия для публикации
-│   ├── NVG_MAGNETAR_PREPRINT_V4.md         # Препринт версии 4 со статистическим аудитом корреляции масс и предсказаниями
-│   ├── NVG_MAGNETAR_PREPRINT_V4.tex        # LaTeX-версия препринта V4
-│   ├── NVG_MAGNETAR_PREPRINT_V4.pdf        # PDF-версия препринта V4
-│   ├── NVG_MAGNETAR_POPULATION_APPENDIX.md # Appendix по популяции магнетаров по объектам
-│   ├── NVG_UNIFIED_FIELD_EQUATIONS.md      # Математический вывод действия и уравнений единого поля
-│   ├── NVG_UNIFIED_FIELD_EQUATIONS.tex      # LaTeX-версия уравнений единого поля
-│   ├── NVG_UNIFIED_FIELD_EQUATIONS.pdf      # PDF-версия уравнений единого поля
-│   ├── NVG_VACUUM_W_FIELD_DERIVATION_EN.md  # Математический вывод амплитуды вакуума W из КТП (EN)
-│   ├── NVG_VACUUM_W_FIELD_DERIVATION_RU.md  # Математический вывод амплитуды вакуума W из КТП (RU)
-│   └── *.pdf                               # PDF-рендеры всех статей
-├── verification/
-│   ├── nvg_verification_suite.py           # Мастер-набор автоматической верификации
-│   ├── nvg_advanced_calculations.py        # Runtime ledger; JWST/FRB/PTA/нейтрино отозваны, форварды без свидетельств
-│   ├── nvg_full_ns_eos.py                  # EOS НЗ + решатель TOV → M_max, R_1.4
-│   ├── nvg_hyperon_puzzle_solution.py      # Прокси порога гиперонов (без полного likelihood)
-│   ├── nvg_hyperon_puzzle_tov.py           # TOV-солвер для гиперонной загадки (базисы NL3/SLy и графики)
-│   ├── nvg_hadrons_magnetic_fields.py      # Сдвиг масс мезонов, магнитные поля
-│   ├── nvg_weak_field_ppn.py               # Верификация PPN параметра (γ=1)
-│   ├── nvg_cosmology_tensions.py           # Hubble/S8 tensions, BBN constraints
-│   ├── nvg_cooling_dark_matter.py          # ПЧД Тёмная материя, остывание НЗ (Direct Urca)
-│   ├── nvg_black_hole_entropy.py           # Регулярность ядра ЧД, баланс энтропии
-│   ├── nvg_cmb_smbh_cyclic.py              # Аномалии CMB, параметры цикла, ранние SMBH
-│   ├── nvg_iloveq_gw_echoes.py             # I-Love-Q преобразование, шаблоны эха ГВ
-│   ├── nvg_bbn_reionization.py             # BBN и реионизация
-│   ├── nvg_gravitational_waves_tests.py    # Дополнительные тесты гравитационных волн
-│   ├── nvg_advanced_observables_I.py       # Runtime ledger: HADES forward, каноническая НЗ-цепочка, циклы
-│   ├── nvg_advanced_observables_II.py      # Runtime forward ledger: CMB/EHT/PBH (без likelihood)
-│   ├── nvg_advanced_observables_III.py     # Runtime ledger: мезоны, Лоренц, охлаждение, QNM
-│   ├── nvg_em_maxwell_decoherence.py       # Уравнения Максвелла (eps_eff) и декогеренция
-│   ├── nvg_grmhd_surrogate.py              # Суррогатная EOB-модель слияния НЗ (GW Strain)
-│   ├── nvg_detector_forward_model.py       # Forward-модель детектора (HADES/CBM/NICA)
-│   ├── nvg_pulsar_population_test.py       # Отозвано: нет likelihood масс/возрастов/светимостей ATNF
-│   ├── nvg_magnetar_closure.py             # Closure checks для переработанного magnetar-сценария
-│   ├── nvg_1e161348_fallback_torque.py     # Модель fallback-disk torque для 1E 161348-5055
-│   ├── nvg_magnetar_population_scan.py     # Скан популяции магнетаров, gamma-fit и экспорт appendix
-│   ├── nvg_magnetar_mass_correlation.py    # Статистический аудит корреляции масс и полей реконструированных магнетаров
-│   ├── nvg_new_predictions.py              # Количественные мультимультимессенджерные предсказания (FAIR, GW, LMXB)
-│   ├── nvg_unified_field_equations.py      # Верификация уравнений единого поля и предельных режимов
-│   ├── nvg_hades_dielectron_sim.py         # Симуляция диэлектронных спектров e+e- и сдвига rho-мезона в среде (HADES/CBM)
-│   ├── nvg_gw_echo_waveforms.py            # Синтезатор волновых форм (шаблонов) послеслияния ЧД с гравитационным эхо
-│   ├── nvg_dark_energy_w0wa.py             # Вывод CPL параметров w0-wa из циклической космологии VMF
-│   ├── nvg_dark_energy_desi.py             # Сопоставление эволюции w0-wa темной энергии модели с ограничениями DESI DR2
-│   ├── nvg_pbh_jwst_seeds.py               # Моделирование эволюции ранних зародышей СМЧД для JWST
-│   ├── nvg_pbh_continuity_test.py          # Непрерывный спектр масс ПЧД по циклам
-│   ├── nvg_joint_ns_inference.py           # Joint NS Inference (Multi-Messenger Likelihood)
-│   ├── nvg_observational_data_fit.py       # Количественное сопоставление с данными Planck, DESI, GW170817 и охлаждения НЗ
-│   ├── nvg_new_directions_verification.py  # Runtime ledger; JWST/ATNF отозваны, эхо — mass-only форвард
-│   ├── nvg_litebird_prediction.py          # Предсказание тензорных B-мод поляризации для миссии LiteBIRD 2032
-│   ├── nvg_nicer_j0437_check.py            # Статистический аудит по ограничениям NICER 2024 для PSR J0437-4715
-│   ├── nvg_nanograv_background.py          # Отозванный канал ПЧД–NANOGrav и runtime cross-check дефицита
-│   ├── nvg_hubble_tension.py               # Расчет предсказания H_0 и разрешение Hubble Tension
-│   ├── nvg_sgr_frb_rate.py                 # Связь массы магнетара, стабильности поля и FRB-активности SGR 1935+2154
-│   ├── nvg_relic_dark_matter.py            # Legacy-инверсия цели обилия в связь/массу (не предсказание обилия)
-│   ├── nvg_glueball_mass.py                # Расчёт массы скалярного глюбола
-│   ├── nvg_neutrino_mass.py                # Расчёт майорановской массы нейтрино из see-saw
-│   ├── nvg_starquake_qpo.py                # Расчёт частот QPOs при звездотрясениях магнетаров
-│   ├── nvg_primordial_gw_comb.py           # Расчёт гребенки частот первичных гравитационных волн
-│   ├── nvg_axion_mass.py                   # Расчёт массы и шкалы топологического аксиона
-│   ├── nvg_de_axion_crosscheck.py          # Кросс-чек ТЭ/аксионов против окна «тёмного измерения» (CONJECTURED)
-│   ├── nvg_dual_hierarchy_identity.py      # Тождество тройной иерархии (плотность/энтропия/масса из 3c²/8πG)
-│   ├── nvg_ns_mass_bound.py                # Параметр-фри предел массы НЗ M_Pl³/M_Ω² = 2.21 M_⊙ + живой срез
-│   ├── nvg_sigma_mnu_corner.py             # Загнанная сумма Σm_ν = 59 мэВ против DESI/CMB-S4
-│   ├── nvg_katrin_mbeta.py                 # m_β = 8.9 мэВ против KATRIN/Project 8 (исправление 29 мэВ)
-│   ├── nvg_echo_o4_observers.py            # Карточка наблюдателя: эхо-параметры 4 кандидатов O4
-│   ├── nvg_perihelion_shift.py             # Расчёт сдвига периастра в сильном гравитационном поле
-│   ├── nvg_cmb_temperature.py              # Температура реликтового излучения CMB из масштаба отскока КХД
-│   ├── nvg_baryon_asymmetry.py            # Барионная асимметрия (eta_B) из отскока Генезиса
-│   ├── nvg_postmerger_fpeak.py            # Частота послеслияния f_peak из VMF TOV R_1.6
-│   ├── nvg_ns_redshift.py                 # Гравитационное красное смещение z_surf из VMF R_1.4
-│   ├── nvg_sgr_temperature.py             # Тепловое излучение спокойного пятна SGR 1935+2154
-│   ├── nvg_speed_of_sound_curve.py        # Профиль скорости звука c_s^2(n_B) и конформный предел
-│   ├── nvg_speed_of_sound_bayesian.py     # Рис. 1: c_s^2(n_B) с байесовскими контурами NICER+LIGO
-│   ├── nvg_cas_a_cooling_curve.py         # Рис. 2: Кривая охлаждения Cas A с точками Chandra
-│   ├── nvg_iloveq_plot.py                 # Рис. 3: I-Love-Q, только преобразование (без независимого решения I/Q)
-│   ├── nvg_ns_g_modes.py                  # Периоды g-мод колебаний ядра нейтронной звезды
-│   ├── nvg_higgs_mass_shift.py            # Сдвиг массы бозона Хиггса из вакуумного конденсата КХД
-│   ├── nvg_dna_chirality.py               # Биологическая гомохиральность и масштабы θ-когерентности ДНК
-│   ├── nvg_ds_core_oscillations.py        # Колебания стоячих волн de Sitter ядра
-│   ├── nvg_pbh_dark_matter.py             # Лестница ПЧД и нормированный профиль с benchmark-сравнениями
-│   ├── nvg_wd_cooling.py                  # Скорость охлаждения белых карликов под VMF
-│   ├── run_nvg_suite.py                    # МАСТЕР-СКРИПТ: генерация финального отчета с погрешностями
-│   ├── run_all_checks.py                   # Автоматический запуск всех физических проверок
-│   ├── nvg_genesis_observable.py           # Инстантон Генезиса → хаббловский горизонт
-│   ├── nvg_vacuum_w_field_derivation.py    # Численное моделирование фазового перехода W-поля
-│   ├── nvg_strong_cp_solution.py           # Решение проблемы сильного CP-нарушения из V(W,θ)
-│   ├── nvg_double_slit_madelung.py         # Двухщелевая интерференция из W-гидродинамики Маделунга
-│   ├── nvg_arrow_of_time.py                # Стрела времени из топологии фазы θ вакуумного конденсата
-│   ├── nvg_dm_direct_detection.py          # Доказательство W ≠ WIMP: null WIMP prediction из 3 каналов
-│   ├── nvg_bell_inequality.py              # Нарушение Белла из когерентности вакуумной фазы θ
-│   ├── nvg_heisenberg_proof.py             # Принцип Гейзенберга = неравенство Коши-Буняковского
-│   ├── nvg_wavefunction_collapse.py        # «Коллапс» = термализация фазы θ вакуумного конденсата
-│   ├── nvg_neutrino_seesaw.py              # Масса нейтрино из θ-seesaw без правых нейтрино
-│   ├── nvg_quantum_gravity.py             # Квантовая гравитация без квантования: T_Hawking из θ-термализации
-│   ├── nvg_fine_structure.py              # α_EM = 1/137 из вакуумной поляризации Z_EM(W₀)
-│   ├── nvg_antimatter_topology.py         # Антивещество как θ → −θ, аннигиляция = пересоединение вихрей
-│   └── nvg_rhic_bell_test.py              # 🔥 RHIC Bell Test: S_CHSH(T > T_c) → 0, протокол эксперимента
-├── visualization/
-│   ├── nvg_3d_viz_v2.html                  # 3D WebGL симулятор циклов Толмана
-│   ├── nvg_ns_merger_3d.html               # 3D симулятор слияния НЗ и массового плавления
-│   └── nvg_3d_viz_v2_ru.html              # Интерактивный 3D-симулятор Вселенной (RU)
-├── .docs/
-│   ├── NVG_VERIFICATION_MATRIX_RU.md       # Матрица фальсифицируемых предсказаний
-│   ├── NVG_EM_OBSERVABLES.md               # Чек-лист измеримых величин ЭМ-сектора
-│   ├── NVG_ELECTROMAGNETIC_EXTENSIONS.md   # ЭМ-волны, дуализм, направления исследований (RU)
-│   └── NVG_ELECTROMAGNETIC_EXTENSIONS_EN.md # English version
-├── README.md                               # English version
-└── README_RU.md                            # Русская версия (этот файл)
+├── README.md                              # Английская документация (зеркало)
+├── README_RU.md                           # Русская документация (этот файл)
+├── nvg_bench/                             # Открытый 10-тестовый пакет-бенчмарк (python -m nvg_bench)
+├── docs/
+│   ├── unified/                           # Отчёты сквозных циклов (Циклы 1–10: Мосты 1–11 и Фронтиры 1–26)
+│   └── reports/                           # Профильные аудиты, PUBLICATION_STATUS.md, NVG_FINAL_REPORT.md
+├── verification/                          # Код физики, Мосты 1–11, Фронтиры 1–26, генераторы графиков, тесты
+│   ├── run_verification.py                # Главная научная точка входа CI
+│   ├── run_nvg_suite.py                   # Канонический runtime-отчёт (TOV + Hinderer)
+│   ├── nvg_predictive_research_ledger.py  # Сводный fail-closed реестр P4-S1
+│   ├── registry.json                      # Индекс ролей скриптов, тестов и артефактов
+│   ├── artifact_manifest.json             # SHA-256 контрольные суммы сгенерированных артефактов
+│   ├── data/                              # Входные каталоги и provenance.json
+│   └── nvg_*.py / test_*.py               # Физические модули, мосты, фронтиры и pytest-наборы
+├── preprints/                             # Статьи 1–13 (REVTeX 4.2 TeX/PDF + 52 векторных/PNG графиков)
+├── article/                               # Опубликованные статьи и материалы
+├── visualization/                         # Интерактивные 3D HTML-визуализации
+├── requirements.txt                       # Зависимости Python
+└── constraints-python312.txt              # Зафиксированные версии (NumPy 1.26.4, SciPy 1.13.1 и др.)
 ```
 
-## Быстрый старт (автоматический In-Silico набор)
+---
 
-Репозиторий включает process-check набор и канонический runtime ledger. Они выполняют заявленные расчёты и показывают границы свидетельств; успешный exit процесса не является наблюдательным подтверждением.
+## 8. Исторические препринты (Zenodo)
 
-```bash
-# Установка зависимостей
-pip install numpy scipy
+<details>
+<summary>Библиография опубликованных препринтов (не текущее runtime-свидетельство)</summary>
 
-# Запуск мастер-наборов верификации
-python verification/nvg_verification_suite.py     # Только process checks (не научная верификация)
-python verification/nvg_advanced_calculations.py  # Runtime ledger; JWST/FRB/PTA/нейтрино отозваны, форварды без свидетельств
-python verification/run_all_checks.py             # Process harness (не научная верификация)
+Опубликованные названия и ссылки сохранены как историческая библиография (не текущее runtime-свидетельство). Их выводы не становятся автоматически результатами текущей исполняемой модели.
 
-# Запуск отдельных предсказательных скриптов
-python verification/nvg_gw_echoes.py               # Предсказание эха ГВ для LIGO/Virgo
-python verification/nvg_cyclic_lifetimes.py        # Расчёт длительности циклов Толмана
-python verification/nvg_hadron_mass_fractions.py   # 91% непертурбативная масса КХД
-python verification/nvg_full_ns_eos.py             # Решение EOS НЗ и уравнений TOV
-python verification/nvg_fair_hades_link.py         # Предсказание 20% падения массы ρ-мезона
-python verification/nvg_magnetar_closure.py        # Closure checks для revised magnetar scenario
-python verification/nvg_1e161348_fallback_torque.py # Fallback-disk braking для 1E 161348-5055
-python verification/nvg_magnetar_population_scan.py # Catalog scan и экспорт appendix по популяции магнетаров
-python verification/nvg_magnetar_mass_correlation.py # Статистический аудит корреляции восстановленных масс
-python verification/nvg_new_predictions.py          # Количественные предсказания (FAIR, сдвиг GW, LMXB)
-python verification/nvg_unified_field_equations.py  # Верификация уравнений единого поля (космологический отскок и магнетары)
-python verification/nvg_hades_dielectron_sim.py     # Симуляция спектра распада rho-мезона в среде для HADES/CBM
-python verification/nvg_gw_echo_waveforms.py        # Синтезатор волновых форм с гравитационным эхо для LIGO/ET
-python verification/nvg_dark_energy_desi.py         # Сопоставление эволюции w0-wa темной энергии с DESI DR2
-python verification/nvg_pbh_jwst_seeds.py           # Моделирование эволюции ранних зародышей СМЧД для JWST
+- [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.20214457-blue.svg)](https://doi.org/10.5281/zenodo.20214457) *Lattice Sigma Terms as an Anchor for the Dense Nuclear Matter Equation of State*
+- [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.20269567-blue.svg)](https://doi.org/10.5281/zenodo.20269567) *Analytic Derivation of the Dense Matter Equation of State and Maximum Neutron Star Mass via QCD Vacuum Condensate Phase Transitions*
+- [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.20269725-blue.svg)](https://doi.org/10.5281/zenodo.20269725) *Geometric Truncation of Low-Multipole CMB Power and Null B-Mode Prediction from a QCD-Scale Euclidean Instanton Bounce*
+- [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.20269816-blue.svg)](https://doi.org/10.5281/zenodo.20269816) *A Discrete Cyclic Mass Hierarchy 4^N for Primordial Black Holes: Bridging Asteroid-Mass Dark Matter to Early JWST Heavy Seeds*
+- [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.20270025-blue.svg)](https://doi.org/10.5281/zenodo.20270025) *Resolution of the Slow-Rotating Magnetar Paradox via QCD Vacuum Permeability Phase Transitions*
+- [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.20270202-blue.svg)](https://doi.org/10.5281/zenodo.20270202) *Eliminating the Observer Effect: Wave Function Collapse as Deterministic Topological Reconnection in a Condensate Vacuum*
+- [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.20463836-blue.svg)](https://doi.org/10.5281/zenodo.20463836) *Neutron Star Structure from a Single QCD Parameter: Equation of State, Tidal Deformability, and Cooling Threshold in the Null-Vector Gravity Framework*
+- [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.20473318-blue.svg)](https://doi.org/10.5281/zenodo.20473318) *Dynamics of the QCD Vacuum Condensate Amplitude in Dense Matter and Cosmology* (историческое предложение; в `source_complete` действии векторная энергия расходится как $W^{-2}$, плавление при $2.05\,n_0$ не поддерживается)
+- [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.20476890-blue.svg)](https://doi.org/10.5281/zenodo.20476890) *Seven Results of the Vacuum Condensate: From Nuclear Matter to Quantum Mechanics* (иллюстрации Маделунга и Эйнштейна–Картана; сектор кручения в поддерживаемом действии отсутствует)
+- [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.20485836-blue.svg)](https://doi.org/10.5281/zenodo.20485836) *Resolution of the Hyperon Puzzle via QCD Vacuum Condensate Melting in the NVG/VMF Framework* (полной $\beta$-равновесной EOS и likelihood в репозитории нет)
+- [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21812161-blue.svg)](https://doi.org/10.5281/zenodo.21812161) *A Point-Like Dark-Matter Target at 12.8 GHz from a QCD-Anchored Vacuum Condensate: Theory and Haloscope Test Protocol* (условный целевой протокол с параметром $c_\nu$; воспроизведён в [nvg_theta_haloscope_design.py](verification/nvg_theta_haloscope_design.py))
 
-# Электромагнитные расширения и вакуумные свойства
-python verification/nvg_em_extensions_proofs.py     # Лоренц-инвариантность W, вакуумная поляризация
-python verification/nvg_em_priority2_formal.py     # Максвелл из S[g,W,A], ε_eff, декогеренция
-
-# Астрофизические и космологические наблюдаемые
-python verification/nvg_cosmology_tensions.py      # Hubble/S8 tensions, BBN
-python verification/nvg_cooling_dark_matter.py     # ПЧД Тёмная материя, остывание НЗ
-python verification/nvg_iloveq_gw_echoes.py        # I-Love-Q, шаблоны эха ГВ
-python verification/nvg_cmb_smbh_cyclic.py         # Аномалии CMB, ранние SMBH
-python verification/nvg_black_hole_entropy.py      # Ядро ЧД, энтропия
-python verification/nvg_hyperon_puzzle_solution.py # Прокси порога гиперонов (без полного likelihood)
-python verification/nvg_hyperon_puzzle_tov.py      # Решатель TOV для гиперонной загадки (базисы NL3/SLy и графики)
-python verification/nvg_advanced_observables_I.py  # Спектр HADES, z_surf, циклы
-python verification/nvg_advanced_observables_II.py # Спектр CMB, EHT, массы ПЧД
-python verification/nvg_advanced_observables_III.py# Мезоны, Лоренц, популяция НЗ
-python verification/nvg_em_maxwell_decoherence.py  # Уравнения Максвелла, декогеренция
-python verification/nvg_grmhd_surrogate.py         # EOB суррогат слияния НЗ (GW170817)
-python verification/nvg_detector_forward_model.py  # Forward-модель HADES/CBM
-python verification/nvg_pulsar_population_test.py  # Отозвано: нет likelihood масс/возрастов/светимостей ATNF
-python verification/nvg_pbh_continuity_test.py     # Непрерывный спектр масс ПЧД
-python verification/nvg_joint_ns_inference.py      # Joint NS Inference (Likelihood)
-python verification/nvg_observational_data_fit.py   # Сопоставление с Planck PR4, DESI DR2, GW170817 и охлаждением
-python verification/nvg_new_directions_verification.py # Runtime ledger; JWST/ATNF отозваны, эхо — mass-only форвард
-python verification/nvg_litebird_prediction.py      # Расчет обрезания тензорных B-мод поляризации (LiteBIRD 2032)
-python verification/nvg_nicer_j0437_check.py        # Проверка радиуса по ограничениям NICER 2024 для PSR J0437-4715
-python verification/nvg_nanograv_background.py      # Отозванный канал ПЧД–NANOGrav и runtime cross-check дефицита
-python verification/nvg_hubble_tension.py           # Расчет предсказания H_0 и разрешение Hubble Tension
-python verification/nvg_sgr_frb_rate.py             # Моделирование связи массы магнетара, стабильности и FRB-активности
-python verification/nvg_dark_energy_w0wa.py         # Вывод CPL параметров темной энергии w0-wa
-python verification/nvg_dark_energy_desi.py         # Верификация соответствия w0-wa ограничениям DESI DR2
-python verification/nvg_s8_tension_check.py         # Честный учёт напряжения S8 (сейчас ухудшает)
-python verification/nvg_chime_frb_check.py          # Отозвано: нет связанного каталога DM/масс и likelihood
-python verification/nvg_ligo_o4_echo_candidates.py  # Расчет времени задержки эха для кандидатов O4 (M ~ 65 M_sun)
-python verification/nvg_relic_dark_matter.py        # Legacy-инверсия цели обилия в связь/массу (не предсказание обилия)
-python verification/nvg_glueball_mass.py           # Расчёт массы скалярного глюбола
-python verification/nvg_neutrino_mass.py           # Расчёт майорановской массы нейтрино
-python verification/nvg_starquake_qpo.py           # Проверка частот QPO при звездотрясениях
-python verification/nvg_primordial_gw_comb.py      # Расчёт bounce-частот для циклов Толмана
-python verification/nvg_axion_mass.py              # Расчёт топологической массы аксиона
-python verification/nvg_de_axion_crosscheck.py     # Кросс-чек ТЭ ↔ аксионный сектор (окно тёмного измерения)
-python verification/nvg_dual_hierarchy_identity.py # Тождество тройной иерархии + аудит числа циклов
-python verification/nvg_ns_mass_bound.py     # Параметр-фри предел массы НЗ + живой срез данных
-python verification/nvg_sigma_mnu_corner.py  # Σm_ν = 59 мэВ: загнанное предсказание θ-seesaw
-python verification/nvg_katrin_mbeta.py      # m_β = 8.9 мэВ против KATRIN/Project 8 (фальсификатор m_β > 20 мэВ)
-python verification/nvg_echo_o4_observers.py # Эхо-карточка наблюдателя для 4 кандидатов O4 (Δt = 20-24 мс)
-python verification/nvg_perihelion_shift.py        # Проверка сдвига периастра двойного пульсара
-python verification/nvg_vacuum_w_field_derivation.py # Моделирование фазового перехода W-поля КТП
-python verification/nvg_cmb_temperature.py      # Выводит температуру реликтового излучения $T_{\rm CMB} = 2.725$ К из масштаба отскока КХД
-python verification/nvg_baryon_asymmetry.py     # Расчёт первичной барионной асимметрии Вселенной $\eta_B \approx 6 \times 10^{-10}$
-python verification/nvg_postmerger_fpeak.py     # Моделирует пиковую частоту ГВ после слияния нейтронных звёзд
-python verification/nvg_ns_redshift.py          # Решает TOV для расчёта гравитационного красного смещения поверхности $z_{\rm surf} = 0.221$
-python verification/nvg_sgr_temperature.py      # Моделирует тепловое излучение полярного пятна легких магнетаров (SGR 1935+2154)
-python verification/nvg_ns_g_modes.py                  # WKB-форвард g-мод с принятым составом (без detector likelihood)
-python verification/nvg_ds_core_oscillations.py        # Вычисляет частоты стоячих волн в de Sitter ядре
-python verification/nvg_dna_chirality.py               # Вычисляет масштабы гомохиральности и θ-когерентности ДНК
-python verification/nvg_pbh_dark_matter.py             # Вычисляет нормированный профиль ПЧД и benchmark-сравнения
-python verification/nvg_wd_cooling.py                  # Вычисляет отклонение скорости остывания белых карликов
-python verification/run_nvg_suite.py               # Канонический runtime ledger (NVG_FINAL_REPORT.md)
-```
-
-## Ключевые проверяемые предсказания (фальсифицируемость)
-
-Следующий список сохраняет исторические предложения тестов и условные форварды. Каждый относится только к своему расширению, входам и модели наблюдений; это не перечень установленных следствий source-complete действия.
-
-1. **Эхо гравитационных волн:** Шаблон отражающего ядра даёт $\Delta t_{\rm echo}\approx22$ мс для $65\,M_\odot$ с чувствительностью к обрезанию $\sim16$–$34$ мс. Существование и амплитуда эха требуют отдельно заданного отклика границы; один принятый масштаб КХД их не определяет.
-2. **Столкновения тяжёлых ионов (FAIR/HADES/NICA):** Исторический шаблон даёт мгновенный сдвиг массы $\rho$ около 20% при $2n_0$. Детекторный тест требует полной формы спектра в среде, эволюции файрбола и отклика установки; текущая source-complete ветвь такого сдвига не даёт.
-3. **Обрезка Генезиса в РИ:** Историческая конструкция растягивает масштаб 1.13 км примерно на 53 калиброванных е-фолда и задаёт обрезку низких мультиполей. Это кандидатный шаблон, не установленное объяснение $\ell=2,3$ и не исключение космической дисперсии.
-4. **Нейтронные звёзды:** Runtime-каноническая цепочка достигает $M_{\max}=2.048 M_\odot$ с CSS-фазой $c_s^2=1/3$; переход выбран внутри выборки и не является независимым свидетельством.
-5. **Вход бюджета массы:** Пересмотр принятого интервала $M_{\Omega,0}=851$–$867$ МэВ изменит зависимые размерностные масштабы. Проверка отождествления бюджета с макроскопическим $W_0$ требует явного согласования операторов и ковариаций входов.
-6. **Сравнение с EHT:** Исторические оценки $\sim10^{-35}$ на горизонте и $\sim10^{-70}$ на фотонном кольце относятся к отдельным допущениям об обрезании; они не устанавливают точного совпадения для макроскопического ядра Хейворда или детекторного фальсификатора source-complete действия.
-7. **Номер цикла Толмана:** Индекс 77 задаётся входом. Единый пересчёт 76 удвоений даёт условный масштаб $\pi GM/c^3\approx14.1592$ млрд лет, а не измеренный возраст или оставшееся время Вселенной; механизм повторных циклов не выведен.
-8. **Приливная деформируемость (GW170817):** Runtime-каноническая цепочка вычисляет $\Lambda_{1.4}=519.4$; сравнение с входным интервалом GW170817 $[70,720]$ условно/внутривыборочно и не является независимым подтверждением.
-9. **Мульти-мезонная спектроскопия:** Исторический шаблон при $2n_0$ использует $\rho,\omega$ (-20.0%), $K^*$ (-7.8%), $\phi$ (-2.9%) и $J/\psi$ (-0.4%). Это зависящие от ветви модельные сдвиги для исследования формы спектра, а не измеренная иерархия или выходы текущего однокомпонентного EOS.
-10. **Количественный шаблон CMB:** Заданная обрезка стремится к отношению 1.000 с базовой формой выше $k\sim10^{-3}$ Mpc$^{-1}$ и подавляет мощность ниже примерно $3\times10^{-4}$ Mpc$^{-1}$. Форма по построению не устанавливает точного совпадения с данными Planck или своего физического происхождения.
-11. **Мультимассовый спектр ТМ (ПЧД):** Циклическая лестница даёт условный шаблон массовых ступеней от астероидного окна до тяжёлых кандидатов; объектное засеивание JWST отозвано до появления машиночитаемого каталога, модели заселённости и likelihood отбора.
-12. **Шаблон эхо ГВ:** Параметризованный поезд эхо-сигналов с затухающей амплитудой ($R_{\rm core}^n$) и чередующейся фазой — готовый шаблон для matched-filtering в данных LIGO.
-13. **Чувствительность охлаждения НЗ:** Порог $1.45M_\odot$ калиброван; режимы $10^{33}$ и $10^{31}$ эрг/с приведены иллюстративно. Состав, оболочка и нагрев существенны; независимого likelihood тепловой популяции для фальсификации всего EOS по одному горячему объекту нет.
-14. **Гравитационное красное смещение и f_peak:** Runtime-канонические расчёты дают $z_{surf} \approx 0.222$ при $1.4 M_\odot$ и $f_{peak} \approx 2.42$ кГц из $R_{1.6}\approx12.65$ км; это форвардные расчёты без наблюдаемой цели.
-15. **Устойчивость циклов и Генезиса:** Замкнутая форма $n = N_e/\ln 2 = 76.58 \pm 0.013$ (якорный $H_0 = 72.8$) попадает точно в целочисленный цикл 77 толмановской лестницы: интервал $N_e \in [76\ln2, 77\ln2] = [52.68, 53.38]$ (`verification/nvg_hubble_tension.py`). Аудит: ранее цитировавшееся «77.2» — это $\log_4(2.6\times10^{122}/10^{76}) = 77.09$ по округлённым энтропийным якорям E&L, а «±0.3» — полуширина циклового интервала $\ln2/2$, а не КХД-чувствительность (истинная ±0.013) (`verification/nvg_dual_hierarchy_identity.py`).
-16. **Чувствительность ЭМ-сектора:** $\epsilon_{\rm eff}=0.135\epsilon_0$ — условное значение феноменологического анзаца плавления/ЭМ. Это не вычисленный материальный коэффициент текущей source-complete ветви.
-17. **Проверка лоренцевой симметрии:** Заданный вакуумный анзац не вводит явного лоренц-нарушающего фотонного члена. Нулевой коэффициент в анзаце — формальная проверка, не новый фит времён прихода или поляризации GRB.
-18. **Граница QNM-расчёта:** Историческая оценка сдвига частоты $\sim10^{-105}$ предполагает отдельное планковское обрезание. Перед заявлением о неразличимости для детектора нужен расчёт возмущений макроскопической геометрии регулярного ядра.
-19. **Момент инерции J0737A:** Исследовательский Hartle-расчёт на отдельной датированной калибровке; его EOS-выводы не входят в runtime-каноническую цепочку и имеют нулевой независимый вес. Будущая прецессия орбиты остаётся форвардным тестом (`verification/nvg_moment_of_inertia_j0737.py`).
-20. **0νββ нуль-тест:** Минимальный $\theta$-seesaw предсказывает $m_{\beta\beta} \in [0, 6.4]$ мэВ; подтверждённый сигнал с $m_{\beta\beta} > 10$ мэВ исключает сектор (`verification/nvg_neutrinoless_dbeta.py`).
-21. **Пятая сила на 3.7 мм:** Монопольный канал $\theta$-моды тождественно нулевой (псевдоскаляр); любой неполяризованный сигнал Юкавы на 3–4 мм фальсифицирует сектор (`verification/nvg_theta_fifth_force.py`).
-22. **Космическое двупреломление:** Статическая ветвь $\beta = 0$; обнаружение $\beta \neq 0$ с точностью LiteBIRD фиксирует комбинацию $\gamma_{\rm topo}\Delta\theta$ ($0.033°$ на единицу) (`verification/nvg_cmb_birefringence.py`).
-23. **Сверхизлучение $\theta$-моды:** Полоса Керра $M_{\rm BH} \in [5\times10^{-7}, 1.3\times10^{-6}]\,M_\odot$; вращающаяся ПЧД в полосе с горизонтом исключает безгоризонтную интерпретацию соответствующих остатков (`verification/nvg_theta_superradiance.py`).
-24. **Приливный нагрев:** Безгоризонтные остатки предсказывают нулевой фазовый вклад поглощения в EMRI против ~32 циклов для керровской ЧД (LISA) (`verification/nvg_tidal_heating_null.py`).
-25. **Дискриминация полос тёмного сектора:** Полосы NVG (8–53 мкэВ) и КК-башни «тёмного измерения» (2 мэВ–1 эВ при $R\in[0.2,100]$ мкм) не пересекаются — детекция в одной из полос различает программы; живые фальсификаторы: DESI $w(z)\neq-1$ и кинематическая масса нейтрино — исправление 2026-08: наблюдаемая KATRIN есть $m_\beta = \sqrt{\sum|U_{ei}|^2m_i^2} = 8.9$ мэВ, а не 29 мэВ (эквивзвешивание $m_3/\sqrt3$); зарегистрированный фальсификатор $m_\beta > 20$ мэВ (`verification/nvg_de_axion_crosscheck.py`).
-26. **Тождество квадро-иерархии:** $\rho_c r_c^2 = \rho_{\rm crit}R_{H0}^2 = 3c^2/8\pi G$ → четыре иерархии суть степени одного числа $e^{N_e} = R_{H0}/r_c$: плотность $\rho_c/\rho_{\rm DE} = e^{2N_e}/\Omega_{\rm DE} = 1.85\times10^{46}$, энтропия $S_{\rm now}/S_{\rm gen} = e^{2N_e} = 4^n$, масса $M_U = M_1\times 2^n = 4.30\times10^{22}\,M_\odot$ (масса хаббловской сферы) и время $t_{H0}/t_b = e^{N_e} = 1.13\times10^{23}$ (точность $2\times10^{-15}$); энтропия на барион честно не замыкается (площадной закон против объёмного счёта). Статус: замкнутое тождество с калиброванным $H_0$ — согласованность, не доказательство (`verification/nvg_dual_hierarchy_identity.py`).
-27. **Размерностная диагностика массового масштаба:** $M_{\rm Pl}^3/M_\Omega^2 = 2.211^{+0.042}_{-0.041}\,M_\odot$ — отдельный размерностный диагностический предел из якоря $M_\Omega$, а не runtime-результат канонической TOV-цепочки. Сравнение с живыми данными и фальсификатор описаны в `verification/nvg_ns_mass_bound.py`; предел и все альтернативные выводы fork-B имеют собственные допущения и нулевой независимый вес относительно канона.
-28. **Загнанная сумма масс нейтрино:** $\Sigma m_\nu = 59.0$ мэВ — минимум нормальной иерархии при $m_1\approx0$, жёстко зафиксированный осцилляционными расщеплениями; DESI DR1 + CMB + SN (UL 72 мэВ) оставляет запас всего +13 мэВ; спорный отрицательный постериор DESI DR2 ($-75\pm51$ мэВ) даёт pull $2.6\sigma$; CMB-S4 ($\sigma\sim15$ мэВ) обеспечит двусторонний вердикт: исключение $\sim4\sigma$ при центральной около нуля или условную совместимость при попадании в 59 мэВ; согласие с этим стандартным пределом нормальной иерархии не идентифицирует механизм NVG. Фальсификатор: надёжное $\Sigma m_\nu < 45$ мэВ при заданном физическом космологическом likelihood исключают минимальный $\theta$-seesaw (`verification/nvg_sigma_mnu_corner.py`).
-29. **Исправление кинематической массы нейтрино и односторонний фальсификатор:** наблюдаемая KATRIN $m_\beta^2 = \sum_i|U_{ei}|^2m_i^2 = 8.9$ мэВ (минимальная NO; 9.0 мэВ для якорного спектра) — прежние цитаты «29 мэВ» были эквивзвешиванием $m_3/\sqrt3$, не наблюдаемой; KATRIN (проект 200 мэВ) честно нечувствителен, двусторонний тест — Project 8 ultimate ($\sigma\sim10$ мэВ); зарегистрированный фальсификатор: любое надёжное $m_\beta > 20$ мэВ исключает сектор, т.к. порог инверсной иерархии 49.2 мэВ; треугольник согласованности $\Sigma m_\nu = 59$ мэВ / $m_\beta = 8.9$ мэВ / $m_{\beta\beta}\le 6.4$ мэВ из одного якоря жёстко замкнут (`verification/nvg_katrin_mbeta.py`).
-30. **Карточка наблюдателя для эхо O4:** для четырёх кандидатов ROADMAP (GW230518/230615/230922/231215, $M_{\rm tot} = 61.8$–$70.2\,M_\odot$) предсказанный интервал эхо $\Delta t_{\rm echo} = 20.0$–$23.9$ мс (систематика массы остатка $\times0.95$ включена), несущая $f_{\rm QNM} = 245$–$278$ Гц, затухание $\tau = 3.3$–$3.7$ мс, 14–16 импульсов в гребёнке при $R_{\rm eff} = 0.95$; протокол (окно поиска, полоса, скан задержек $\times0.73$–$\times1.55$, когерентная статистика против time-slide фона) согласован с пайплайном репозитория; фальсификатор: нулевой глубокий стек полного каталога O4 на табличных задержках гонит $R_{\rm eff}\to0$ и фальсифицирует отражающее-ядерную картину остатка (`verification/nvg_echo_o4_observers.py`).
+</details>
 
 ---
 
-## Спекулятивные направления (Speculative Directions)
-
-### 1. Предложение о макроскопических фазовых корреляциях (КХД → квантовая оптика)
-Исторические предложения связывают макроскопические осцилляторы или атомные часы через когерентную фазу конденсата. Поддерживаемое действие не задаёт такие осцилляторы, измеримую связь, закон нелокальных корреляций или отклик детектора. Для проверяемого предложения нужны эти недостающие элементы; предсказанная аномалия Белла не установлена.
-
-### 2. Тёмная материя как реликтовый инстантонный конденсат VMF
-При расширении и охлаждении Вселенной после отскока ($T < T_b$) можно вычислить чувствительность игрушечного бюджета реликтовых инстантонов. Температура замерзания и самосвязь являются калибровочными входами; без модели образования/заселённости и likelihood результат $\Omega_{\rm def}$ условен и не является измеренной долей тёмной материи или верификацией (`verification/nvg_relic_dark_matter.py`).
-
----
-
-## Автоматическая проверка и отчёты (runtime ledger)
-
-Проект включает единый пайплайн: `verification/run_nvg_suite.py`. Он выполняет одну каноническую TOV+Hinderer цепочку и генерирует `NVG_FINAL_REPORT.md`:
-1. **Канонический runtime ledger:** $M_{max}$, $R_{1.4}$, $\Lambda_{1.4}$ и условное/внутривыборочное reduced $\chi^2$ с указанием происхождения.
-2. **Честная граница:** распространение неопределённости вне якоря и обратная задача QCD не реализованы и не выдаются за результаты.
-3. **Форварды:** будущие измерения перечислены как тесты, а код завершения процесса не является научным вердиктом.
-4. **Evidence ledger:** каждая строка связана с источником и статусом input/calibration/conditional.
-
----
-
-Автор
-
-**Олег Кириченко** — Независимый исследователь — urevich55@gmail.com
-
-## Лицензия
-
-MIT License — см. [LICENSE](LICENSE).
+**Автор:** Олег Кириченко (`Oleg Kirichenko`) — Независимый исследователь — urevich55@gmail.com  
+**Лицензия:** MIT License — см. [LICENSE](LICENSE).

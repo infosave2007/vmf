@@ -1933,6 +1933,17 @@ def recompute_scalar_block(result):
     return out
 
 
+def _close(a, b, rel=1e-10):
+    """Structural equality with a cross-platform float tolerance (libm/CPython ulp drift)."""
+    if isinstance(a, dict):
+        return isinstance(b, dict) and a.keys() == b.keys() and all(_close(a[k], b[k], rel) for k in a)
+    if isinstance(a, list):
+        return isinstance(b, list) and len(a) == len(b) and all(_close(x, y, rel) for x, y in zip(a, b))
+    if isinstance(a, float) and isinstance(b, (float, int)) and not isinstance(b, bool):
+        return math.isclose(a, b, rel_tol=rel, abs_tol=0.0) or a == b
+    return a == b
+
+
 def validate_result(result):
     """Fail-closed structural + partial-recompute check (the full band is too heavy to regenerate in a test)."""
     try:
@@ -1947,7 +1958,7 @@ def validate_result(result):
             return False
         fresh = recompute_scalar_block(result)
         for s in result["band"]["samples"]:
-            if fresh[s["id"]] != s["scalar"]:
+            if not _close(fresh[s["id"]], s["scalar"]):
                 return False
         if result["corner_and_author_points"]["corner"]["label"] != "star_selected_post_hoc":
             return False

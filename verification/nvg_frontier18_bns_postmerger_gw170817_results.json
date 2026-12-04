@@ -1,0 +1,217 @@
+{
+  "at2017gfo_kilonova_ejecta_budget": {
+    "AT2017gfo_inferred_band_Msun": [
+      0.03,
+      0.06
+    ],
+    "asymmetric_q0_75": {
+      "Lambda_tilde": 693.3207123422095,
+      "M_disk_Msun": 0.0017343054949422588,
+      "M_ej_disk_wind_30pct_Msun": 0.0005202916484826776,
+      "M_ej_dyn_Msun": 0.07592424117046813,
+      "M_ej_total_Msun": 0.0764445328189508,
+      "q": 0.7452229299363057
+    },
+    "equal_mass_q1_0": {
+      "Lambda_tilde": 657.0384823758001,
+      "M_disk_Msun": 0.08726810385329777,
+      "M_ej_disk_wind_30pct_Msun": 0.02618043115598933,
+      "M_ej_dyn_Msun": 0.0046161078824549125,
+      "M_ej_total_Msun": 0.030796539038444242,
+      "q": 1.0
+    }
+  },
+  "evidence_weight": 0.0,
+  "frontier_id": "FRONTIER18_BNS_POSTMERGER_GW170817_ET_CE",
+  "gates": {
+    "G1_gw170817_tidal_and_no_prompt_collapse_satisfied": true,
+    "G2_gw190425_prompt_collapse_predicted": true,
+    "G3_fpeak_quasi_universal_relations_consistent": true,
+    "G4_at2017gfo_ejecta_and_et_ce_horizon_verified": true,
+    "all_gates_passed": true
+  },
+  "gw170817_zero_refit_stars": {
+    "1.17_Msun": {
+      "C_comp": 0.13327603902158416,
+      "Lambda": 1610.4947952863279,
+      "M_Msun": 1.1699999942469796,
+      "R_km": 12.962735118690766,
+      "k2": 0.10158064580607307
+    },
+    "1.37_Msun": {
+      "C_comp": 0.15609180211034696,
+      "Lambda": 657.0384823758001,
+      "M_Msun": 1.3699999773740397,
+      "R_km": 12.959950101417986,
+      "k2": 0.09132349820006946
+    },
+    "1.40_Msun": {
+      "C_comp": 0.15955747190423517,
+      "Lambda": 577.2499195424056,
+      "M_Msun": 1.3999999797455074,
+      "R_km": 12.956083757286862,
+      "k2": 0.08954490351738302
+    },
+    "1.57_Msun": {
+      "C_comp": 0.17955992604822787,
+      "Lambda": 280.57482830803264,
+      "M_Msun": 1.5699999277690309,
+      "R_km": 12.910797773001367,
+      "k2": 0.0785573914919111
+    },
+    "1.60_Msun": {
+      "C_comp": 0.18317622917823972,
+      "Lambda": 247.23012081251875,
+      "M_Msun": 1.5999999547047146,
+      "R_km": 12.897743029845271,
+      "k2": 0.07647829770274178
+    },
+    "1.80_Msun": {
+      "C_comp": 0.20852989683899825,
+      "Lambda": 104.27537739713908,
+      "M_Msun": 1.7999999810627054,
+      "R_km": 12.74579814370352,
+      "k2": 0.061675782935916454
+    },
+    "LIGO_GW170817_UL_90pct": 720.0,
+    "Lambda_tilde_q0_75": 693.3207123422095,
+    "Lambda_tilde_q1_0": 657.0384823758001
+  },
+  "honest_caveats": [
+    "Zero empirical evidence weight (evidence_weight = 0.0); zero nuclear parameter refitting (k_fin_nuc = 0).",
+    "Post-merger observables (M_thres, f_peak, M_disk, M_dyn) use published NR quasi-universal fits evaluated on NVG-Bridge8 TOV profiles rather than full 3+1D GR-MHD simulations; typical quasi-universal scatter is +-0.10 M_sun on M_thres and +-150 Hz on f_peak.",
+    "Confirms why aLIGO O2/O4 does not detect the ~2.5 kHz GW170817 post-merger peak at 40 Mpc (SNR < 1), making ET/Cosmic Explorer the decisive post-merger discriminator."
+  ],
+  "inherited_winner_zero_refit": {
+    "L_MeV": 60.0,
+    "Lambda_1_4": 575.289393489635,
+    "M_eff_over_M_N": 0.62,
+    "M_max_Msun": 2.093313062031398,
+    "R_1_4_km": 12.949524635145597,
+    "V0_minus_S_MeV": 640.9740670005253,
+    "abs_j_eff_diff_MeV": 0.6725666387106166,
+    "b6_MeV_minus2": 1.7132267987396961e-09,
+    "causality_pass": true,
+    "global_stability_pass": true,
+    "j_eff_011_MeV": 11.808582709888807,
+    "max_cs2_up_to_10n0": 0.4368503035601129,
+    "n0_fm3": 0.16,
+    "passes_primary_gate": true,
+    "zeta_RMF": 0.0165
+  },
+  "k_fin_nuc": 0,
+  "negative_controls_soft_vs_stiff": {
+    "f_peak_soft_kHz": 3.6365000000000007,
+    "f_peak_stiff_kHz": 1.6645000000000003,
+    "soft_R10p5": {
+      "C_1_6_star": 0.2812571428571428,
+      "C_max_star": 0.307625,
+      "GW170817_margin_Msun": 0.01601424285714259,
+      "GW170817_survives_prompt_collapse": true,
+      "GW190425_prompt_collapse": true,
+      "M_max_Msun": 2.0,
+      "M_thres_B17_Msun": 2.7804550000000003,
+      "M_thres_BBJ13_Msun": 2.7315734857142857,
+      "M_thres_mean_Msun": 2.756014242857143,
+      "R_1_6_km": 10.5,
+      "R_Mmax_km": 9.6,
+      "eos_branch": "Control_Soft_R10p5"
+    },
+    "stiff_R14p5": {
+      "C_1_6_star": 0.22912758620689652,
+      "C_max_star": 0.2555653846153846,
+      "GW170817_margin_Msun": 0.7699492896551723,
+      "GW170817_survives_prompt_collapse": true,
+      "GW190425_prompt_collapse": false,
+      "M_max_Msun": 2.25,
+      "M_thres_B17_Msun": 3.5239252500000005,
+      "M_thres_BBJ13_Msun": 3.4959733293103445,
+      "M_thres_mean_Msun": 3.5099492896551725,
+      "R_1_6_km": 14.5,
+      "R_Mmax_km": 13.0,
+      "eos_branch": "Control_Stiff_R14p5"
+    }
+  },
+  "observed_likelihood": null,
+  "postmerger_gw_predictions": {
+    "assumed_E_GW_postmerger_Msun": 0.02,
+    "detector_network_forecasts": [
+      {
+        "ASD_at_fpeak_rtHz_inv": 1.2649972485811968e-23,
+        "SNR_at_40Mpc_GW170817": 0.48959590949401044,
+        "detection_horizon_SNR8_Mpc": 2.447979547470052,
+        "detector": "aLIGO_O4"
+      },
+      {
+        "ASD_at_fpeak_rtHz_inv": 4.855934472696304e-24,
+        "SNR_at_40Mpc_GW170817": 1.2754238796032165,
+        "detection_horizon_SNR8_Mpc": 6.377119398016083,
+        "detector": "aLIGO_Asharp"
+      },
+      {
+        "ASD_at_fpeak_rtHz_inv": 1.3630969687967643e-24,
+        "SNR_at_40Mpc_GW170817": 5.564757443728052,
+        "detection_horizon_SNR8_Mpc": 27.82378721864026,
+        "detector": "ET_D"
+      },
+      {
+        "ASD_at_fpeak_rtHz_inv": 9.603065277163653e-25,
+        "SNR_at_40Mpc_GW170817": 6.449372784118557,
+        "detection_horizon_SNR8_Mpc": 32.24686392059279,
+        "detector": "Cosmic_Explorer_40km"
+      }
+    ],
+    "f_peak_140_140_kHz": 2.5131236705884183,
+    "f_peak_270_kHz": 2.4544126862862816,
+    "f_peak_GW170817_137_137_kHz": 2.4779869002538883,
+    "nu_f_GR_140_kHz_from_F3": 1.6756615246952797,
+    "ratio_fpeak_over_nufGR": 1.478811122493555
+  },
+  "prompt_collapse_thresholds": [
+    {
+      "C_1_6_star": 0.2400176901540508,
+      "C_max_star": 0.26673600985900014,
+      "GW170817_margin_Msun": 0.4497442217683032,
+      "GW170817_survives_prompt_collapse": true,
+      "GW190425_prompt_collapse": true,
+      "M_max_Msun": 2.096496336329386,
+      "M_thres_B17_Msun": 3.204352689344995,
+      "M_thres_BBJ13_Msun": 3.1751357541916114,
+      "M_thres_mean_Msun": 3.1897442217683034,
+      "R_1_6_km": 12.897743029845271,
+      "R_Mmax_km": 11.60580639959482,
+      "eos_branch": "NVG_Bridge8_Cold_Nucleonic"
+    },
+    {
+      "C_1_6_star": 0.22389350830261223,
+      "C_max_star": 0.2512152132601025,
+      "GW170817_margin_Msun": 0.35962992905768765,
+      "GW170817_survives_prompt_collapse": true,
+      "GW190425_prompt_collapse": true,
+      "M_max_Msun": 1.965814427042911,
+      "M_thres_B17_Msun": 3.1077414397588,
+      "M_thres_BBJ13_Msun": 3.091518418356576,
+      "M_thres_mean_Msun": 3.099629929057688,
+      "R_1_6_km": 12.964742055175055,
+      "R_Mmax_km": 11.55472053345014,
+      "eos_branch": "Frontier9_Active_Hyperon_Lambda5p8pct"
+    },
+    {
+      "C_1_6_star": 0.24018348186558072,
+      "C_max_star": 0.25546787952294203,
+      "GW170817_margin_Msun": 0.5789573673424782,
+      "GW170817_survives_prompt_collapse": true,
+      "GW190425_prompt_collapse": true,
+      "M_max_Msun": 2.1548754217585775,
+      "M_thres_B17_Msun": 3.3756523582145834,
+      "M_thres_BBJ13_Msun": 3.2622623764703738,
+      "M_thres_mean_Msun": 3.3189573673424784,
+      "R_1_6_km": 13.247743029845271,
+      "R_Mmax_km": 12.455143299073608,
+      "eos_branch": "Bridge11_Hot_PostMerger_T40MeV"
+    }
+  ],
+  "schema_version": "nvg_frontier18_bns_postmerger_gw170817.v1",
+  "source_sha256": "b286a02e70038f6ada9bc172a9ca29a445685997c711d0b2c6931bea5c1ea213",
+  "status": "PASS_BNS_POSTMERGER_GW170817_ET_CE_ZERO_EVIDENCE"
+}

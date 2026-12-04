@@ -1,0 +1,191 @@
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\begin{document}
+
+\title{Gravitational-Wave Combs Across Compact and Cosmological Scales:\\
+Parameter-Free $1+1$D Hayward Echoes, the 240-Event O1--O4b Echo-Stack Reconciliation,\\
+Spin-Lifted Kerr--Hayward Thresholds, and a $448\,\mu\mathrm{Hz}$ Recondensation Comb for $\mu\mathrm{Ares}$ and LISA}
+
+\author{Oleg Kirichenko}
+\email{urevich55@gmail.com}
+\affiliation{Independent Researcher; Verification Archive: \texttt{github.com/infosave2007/vmf}}
+
+\date{November 28, 2026}
+
+\begin{abstract}
+Within the zero-refit Null-Vector Gravity / Vacuum Mass Fraction (\texttt{NVG/VMF}) effective field theory anchored to the frozen two-condensate saturation model \texttt{NVG-Bridge8} (\texttt{evidence\_weight = 0.0}, $k_{\rm fin,nuc} = 0$, vacuum condensate energy density $\rho_c = U_W(0) = 1.4292\times 10^{11}\,\mathrm{MeV}^4$), I unify two distinct gravitational-wave (GW) frequency-comb predictions (\texttt{Frontiers~7} and~\texttt{8}) and confront the compact-object branch directly against our archival 240-event O1--O4b residual-subtracted LVK echo stack and 259-event \texttt{P2-S3} hierarchical sensitivity audit: (i) In strong-field black-hole spectroscopy, direct $1+1$D axial Regge--Wheeler wave evolution on horizonless super-extremal Hayward cores ($\tilde{\ell} = 0.7715, 0.7735, 0.7775$, corresponding to $M = 1.9326, 1.9276, 1.9177\,M_\odot$ at $\ell_{\rm NVG} = 2.2017\,\mathrm{km}$) produces genuine multi-pulse echo trains ($3\text{--}6$ echoes, $\Delta t_{\rm echo} = 2.364, 1.667, 1.195\,\mathrm{ms}$) and uniform FFT comb teeth ($\Delta f = 423.0, 599.8, 836.6\,\mathrm{Hz}$) with \emph{emergent} core reflectivity $R_{\rm eff} = 0.353, 0.462, 0.585$ rather than an assumed $0.95$ wall, whereas a horizonful negative control ($\tilde{\ell}=0.50$) yields $0$ late echoes ($\max$ post-ringdown ratio $0.0032$). Across the archival 240-event O1--O4b residual-subtracted coherent search ($M_f \in [7.20, 222.00]\,M_\odot$, median $57.90\,M_\odot$), all tests are strictly null (Fisher $\chi^2 = 457.93$, $\mathrm{dof}=480$, $p = 0.7586$; KS $D = 0.0324$, $p = 0.9552$; median $\rho_{90} = 3.112$; loudest event GW250114\_082203 at $\mathrm{SNR}=78.6$, $p=0.6169$), supplemented by a synthetic-null \texttt{P2-S3} upper-limit sensitivity $A_{90} = 0.0333$ ($N=259$, raw-strain likelihood blocked). Extending the threshold calculation to spinning Kerr--Hayward remnants reveals that rotation lifts $M_{\rm crit}(a/M)$ from $1.937\,M_\odot$ ($a=0$) to $3.231\,M_\odot$ ($a/M=0.7$) and $6.095\,M_\odot$ ($a/M=0.9$). Consequently, $0/240$ O1--O4b remnants occupy the $M_f \le 6.10\,M_\odot$ horizonless echo window—reconciling the 240-event LVK null stack with the regular-core theory and isolating rapidly spinning lower-mass-gap binaries ($2\text{--}6\,M_\odot$) as the decisive future target. (ii) In cyclic bounce cosmology, exact smooth-origin $O(3)$ spherical shooting on the chiral-tilted Migdal--Shifman dilaton potential ($T_{\rm spin} = 163.13\,\mathrm{MeV}$, $T_* = T_{\rm reh} = 210.65\,\mathrm{MeV}$, $\alpha = 0.6660$, $\beta/H = 12663.4$) shifts the discrete Tolman $M \to 2M$ recondensation comb to a peak at $f_{\rm peak} = 447.7\,\mu\mathrm{Hz}$ ($0.448\,\mathrm{mHz}$) with $\Omega_{\rm peak}h^2 = 1.336\times 10^{-11}$, enforcing a strict Pulsar Timing Array null ($1.086\times 10^{-22}$ at $32\,\mathrm{nHz}$) while placing the comb inside both $\mu\mathrm{Ares}$ ($\gg 10^{-16}$) and LISA ($3.798\times 10^{-12}$ at $1\,\mathrm{mHz}$).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Discrete gravitational-wave frequency combs arise whenever wave propagation or vacuum phase transitions possess a periodic or resonant cavity scale~\cite{Cardoso2016,CardosoPani2019,Mark2017}. In the \texttt{NVG/VMF} framework (\texttt{Papers~1--6}~\cite{Paper1Zenodo,Paper2Zenodo,Paper3Zenodo,Paper4Zenodo,Paper5Zenodo,Paper6Zenodo}), the bounded QCD vacuum trace-anomaly energy density $\rho_c = U_W(0) = 1.4292\times 10^{11}\,\mathrm{MeV}^4$ fixed by nuclear saturation (\texttt{NVG-Bridge8}, $k_{\rm fin,nuc}=0$) governs both the macroscopic regularization scale of static Hayward compact cores ($\ell_{\rm NVG} = 2.2017\,\mathrm{km}$, $M_{\rm crit} = 1.9369\,M_\odot$) and the post-bounce dilaton recondensation epoch in cyclic cosmology.
+
+Earlier exploratory analyses of \texttt{NVG} echo searches~\cite{NVGEchoPreprint} encountered two central puzzles. First, toy echo-comb matched filters on binary black hole (BBH) ringdowns often assumed a phenomenological high surface reflectivity ($\mathcal{R}_{\rm eff} \simeq 0.95$) motivated by a cold inner Cauchy horizon~\cite{Hayward2006,Frolov2016}. Yet an archival coherent time-slide search across LIGO-Virgo-KAGRA (LVK) O1--O4b events found a statistically uniform null stack~\cite{Abbott2016,GWTC3,GWTC4O4}. Second, previous heuristic cosmological estimates placed the cyclic Tolman $M \to 2M$ comb near $20\text{--}40\,\mu\mathrm{Hz}$, relying on approximate thin-wall bounce actions.
+
+In this paper (\texttt{Frontiers~7} and~\texttt{8}), I resolve both questions quantitatively without altering a single parameter of frozen \texttt{NVG-Bridge8}:
+\begin{enumerate}
+\item Direct $1+1$D axial Regge--Wheeler PDE evolution demonstrates \emph{emergent} reflectivity ($R_{\rm eff} = 0.35\text{--}0.59$) purely in horizonless super-extremal Hayward cavities ($M < M_{\rm crit}(a)$), while horizonful cores yield $0$ late echoes. Computing the spinning Kerr--Hayward horizon boundary $M_{\rm crit}(a/M)$ explains why all $240$ archival O1--O4b events ($M_f \ge 7.20\,M_\odot$) lie in the echo-quiet horizonful regime.
+\item Exact smooth-origin $O(3)$ Euclidean bounce shooting on the frozen dilaton potential yields an even faster transition ($\beta/H = 1.27\times 10^4$), elevating the cosmological Tolman comb into both the $\mu\mathrm{Ares}$ and LISA bands ($f_{\rm peak} = 447.7\,\mu\mathrm{Hz}$) while strictly avoiding Pulsar Timing Array (PTA) constraints~\cite{NANOGrav2023}.
+\end{enumerate}
+
+\section{Parameter-Free 1+1D Hayward Echo Combs}\label{sec:echo1d}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper7_gw_combs_echo_o4/fig1_1p1d_echo_comb_and_reflectivity.pdf}
+\caption{(a) Direct $1+1$D axial Regge--Wheeler pulse envelope amplitudes $|\Psi_{\ell=2}(t)|$ extracted at $r_*^{\rm obs}=20M$ across three horizonless super-extremal Hayward cores ($\tilde{\ell} = 0.7715, 0.7735, 0.7775$) compared against the horizonful negative control ($\tilde{\ell} = 0.50$, zero late echoes). Core reflection $R_{\rm eff} = 0.353\text{--}0.585$ emerges naturally without a manual boundary wall. (b) Uniformly spaced FFT spectral comb teeth $M f_k$ corresponding to physical spacings $\Delta f = 423.0\text{--}836.6\,\mathrm{Hz}$.}
+\label{fig:f7_1p1d}
+\end{figure*}
+
+In tortoise coordinates $dr_* = dr / f(r)$ for the \texttt{NVG}-anchored static Hayward geometry $f(r) = 1 - 2 G M r^2/(r^3 + 2 G M \ell_{\rm NVG}^2)$~\cite{Hayward2006,CardosoPani2019,Paper4Zenodo}, the $\ell=2$ axial Regge--Wheeler potential reads
+\begin{equation}
+V_{\rm RW}(r) = f(r)\left[\frac{\ell(\ell+1)}{r^2} - \frac{6 G M r (r^3 - 2 G M \ell_{\rm NVG}^2)}{(r^3 + 2 G M \ell_{\rm NVG}^2)^2}\right],
+\label{eq:rw_hayward}
+\end{equation}
+which exhibits an outer photon-sphere barrier near $r_{\rm ph} \approx 2.88M$ ($V_{\rm ph} \simeq 0.168$). When the dimensionless compactness parameter $\tilde{\ell} \equiv \ell_{\rm NVG}/(GM\cdot 3\sqrt{3}/4)$ exceeds unity—equivalently when $\ell/M > 4/(3\sqrt{3}) \approx 0.7698$—no horizon forms ($f_{\min} > 0$), creating a deep tortoise cavity between $r=0$ and $r_{\rm ph}$~\cite{Mark2017,Cardoso2016}.
+
+Evolving $(\partial_t^2 - \partial_{r_*}^2 + V_{\rm RW})\Psi = 0$ on a second-order finite-difference light-cone grid ($dr_* = 0.04M$, $t_{\max} = 820M$, purely Sommerfeld outgoing boundaries) with an initial Gaussian wavepacket outside $r_{\rm ph}$ yields the spectrum summarized in Table~\ref{tab:echo1d} and Fig.~\ref{fig:f7_1p1d}. Across $\tilde{\ell} \in \{0.7715, 0.7735, 0.7775\}$, the cavity produces $3$ to $6$ distinct post-ringdown echoes separated by $\Delta t_{\rm echo} = 248.3M, 175.6M, 126.6M$ ($2.364, 1.667, 1.195\,\mathrm{ms}$ at physical mass $M = 1.933, 1.928, 1.918\,M_\odot$), matching the analytic tortoise round-trip delay within $13\%\text{--}22\%$ dispersive broadening~\cite{Mark2017}. Crucially, the effective pulse-to-pulse reflectivity emerges directly from wave-packet barrier transmission and core dispersion: $R_{\rm eff} = 0.3532, 0.4621, 0.5850$. Conversely, the horizonful control ($\tilde{\ell}=0.50$, representative of $M > M_{\rm crit}$) absorbs all ingoing radiation into the event horizon, producing strictly $0$ late echoes (maximum post-ringdown relative envelope amplitude $0.00317$).
+
+\begin{table}[t]
+\caption{Parameter-free $1+1$D axial Regge--Wheeler echo-comb observables for super-extremal horizonless Hayward cores vs.\ the horizonful control (\texttt{Frontier~7}, $\ell_{\rm NVG} = 2.2017\,\mathrm{km}$, \texttt{evidence\_weight = 0.0}).}
+\label{tab:echo1d}
+\begin{ruledtabular}
+{\scriptsize
+\begin{tabular}{cccccc}
+$\tilde{\ell}$ & $M\ [M_\odot]$ & $n_{\rm echo}$ & $R_{\rm eff}$ & $\Delta t_{\rm echo}\ [\mathrm{ms}]$ & $\Delta f_{\rm comb}\ [\mathrm{Hz}]$ \\
+\hline
+$0.5000$ (ctrl) & $2.982$ & $0$ & --- & --- & --- \\
+$0.7715$ & $1.9326$ & $3$ & $0.3532$ & $2.364$ & $423.0$ \\
+$0.7735$ & $1.9276$ & $4$ & $0.4621$ & $1.667$ & $599.8$ \\
+$0.7775$ & $1.9177$ & $6$ & $0.5850$ & $1.195$ & $836.6$ \\
+\end{tabular}}
+\end{ruledtabular}
+\end{table}
+
+\section{Kerr--Hayward Spin Thresholds and the 240-Event O1--O4b Echo-Stack Reconciliation}\label{sec:o1o4stack}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper7_gw_combs_echo_o4/fig2_kerr_hayward_spin_and_o1o4_240stack.pdf}
+\caption{(a) Kerr--Hayward horizonless critical mass $M_{\rm crit}(a/M)$ fixed by $\rho_c = U_W(0)$ ($\ell_{\rm NVG}=2.202\,\mathrm{km}$), lifting the static threshold $1.937\,M_\odot$ to $6.095\,M_\odot$ at $a/M=0.9$, compared against all 240 archival O1--O4b residual-subtracted remnants ($M_f \ge 7.20\,M_\odot$, $0/240$ in the $a/M \le 0.9$ horizonless band). (b) Empirical cumulative distribution of the 240 coherent time-slide $p$-values relative to exact uniformity ($p_{\rm Fisher} = 0.7586$, $p_{\rm KS} = 0.9552$), together with the 259-event \texttt{P2-S3} synthetic-null sensitivity $A_{90} = 0.0333$.}
+\label{fig:f7_spin_stack}
+\end{figure*}
+
+Astrophysical merger remnants carry substantial dimensionless spin $a/M$. In the rotating Kerr--Hayward spacetime~\cite{BambiModesto2013}, horizons vanish when the modified radial horizon polynomial $\Delta(r) = r^2 - 2 G M r^4/(r^3 + 2 G M \ell_{\rm NVG}^2) + a^2$ remains strictly positive for all $r > 0$. Table~\ref{tab:kerr_hayward} evaluates the exact extremal boundary $\tilde{\ell}_{\rm ext}(a/M)$ and physical critical mass $M_{\rm crit}(a/M)$ anchored to $\ell_{\rm NVG} = 2.2017\,\mathrm{km}$ (verifying $\min \Delta = -(1 - (a/M)^2) < 0$ in the $\ell_{\rm NVG} \to 0$ Kerr control). Rapid spin widens the horizonless echo window dramatically: $M_{\rm crit}$ climbs from $1.9369\,M_\odot$ ($a=0$) to $3.2308\,M_\odot$ ($a/M=0.7$), $6.0947\,M_\odot$ ($a/M=0.9$), and $20.8351\,M_\odot$ ($a/M=0.99$). Thus, spinning lower-mass-gap merger remnants ($2\text{--}6\,M_\odot$) can cross into the horizonless echo-comb regime even when their static mass exceeds $2\,M_\odot$.
+
+\begin{table}[t]
+\caption{Spinning Kerr--Hayward horizonless critical mass thresholds anchored to $\rho_c = U_W(0)$ ($\ell_{\rm NVG} = 2.2017\,\mathrm{km}$).}
+\label{tab:kerr_hayward}
+\begin{ruledtabular}
+{\scriptsize
+\begin{tabular}{cccc}
+Spin $a/M$ & $\tilde{\ell}_{\rm ext}$ & $r_{\rm ext}/M$ & $M_{\rm crit}(a)\ [M_\odot]$ \\
+\hline
+$0.00$ & $0.7698$ & $1.3333$ & $1.9369$ \\
+$0.30$ & $0.7120$ & $1.3302$ & $2.0941$ \\
+$0.50$ & $0.6114$ & $1.3119$ & $2.4386$ \\
+$0.70$ & $0.4615$ & $1.2590$ & $3.2308$ \\
+$0.90$ & $0.2446$ & $1.1344$ & $6.0947$ \\
+$0.99$ & $0.0716$ & $1.0189$ & $20.8351$ \\
+\end{tabular}}
+\end{ruledtabular}
+\end{table}
+
+This spin-mass threshold immediately reconciles the entire archival LVK echo-comb dataset stored in the repository:
+\begin{enumerate}
+\item \textbf{240-event O1--O4b residual-subtracted coherent stack} (\texttt{nvg\_residual\_stack\_results.csv}): Subtracting best-fit \texttt{IMRPhenomD} waveforms per detector to eliminate primary-signal leakage~\cite{NVGEchoPreprint} and evaluating $200$ coherent H1--L1 time slides yields $240$ dual-detector merger remnants spanning $M_f \in [7.20, 222.00]\,M_\odot$ (median $57.90\,M_\odot$). Zero events fall below $6.10\,M_\odot$ ($0/240$; lowest mass GW200115\_042309 at $7.20\,M_\odot$, $p=0.5224$, and GW230518\_125908 at $9.13\,M_\odot$, $p=0.9353$). Across all $240$ events, the Fisher combination gives $\chi^2 = 457.93$ ($\mathrm{dof}=480$, $p_{\rm Fisher} = 0.7586$), the Kolmogorov--Smirnov test against $U(0,1)$ gives $D = 0.0324$ ($p_{\rm KS} = 0.9552$), and $9/240$ ($3.75\%$) fall below $p=0.05$, with the loudest archival merger GW250114\_082203 ($\mathrm{SNR}=78.6$, $M_f=62.9\,M_\odot$) yielding $p=0.6169$ and median threshold $\rho_{90} = 3.112$ (range $2.312\text{--}11.360$).
+\item \textbf{259-event \texttt{P2-S3} hierarchical Bayesian sensitivity audit} (\texttt{nvg\_echo\_hierarchical\_upper\_limit\_p2s3}): Conditional on synthetic null draws ($N=259$ selected from $391$ GWTC rows), the calibrated hierarchical sensitivity upper limit is $A_{90,\rm raw} = 0.0333$ (reported $0.03$, strictly invariant across grid resolutions $15\text{--}1001$ and priors), while raw event-level strain/PSD/posterior promotion remains explicitly blocked (status \texttt{BLOCKED\_NO\_EVENT\_LEVEL\_} \texttt{STRAIN\_POSTERIOR\_NOISE}).
+\end{enumerate}
+Because all $240/240$ archival remnants ($M_f \ge 7.20\,M_\odot$) possess horizons for any spin $a/M \lesssim 0.92$, the $1+1$D PDE predicts strictly zero late echoes across that entire sample—turning the uniform O1--O4b null ($p_{\rm KS}=0.955$) into direct empirical consistency rather than tension. For completeness, updated bag-scale reference cards for O4 candidates~\cite{GWTC4O4} ($\mathrm{GW230518}$, $\mathrm{GW230615}$, $\mathrm{GW230922}$, $\mathrm{GW231215}$, $M_{\rm rem} = 58.7\text{--}66.7\,M_\odot$, $\tilde{\ell}_{\rm bag} \simeq 0.022\text{--}0.025$) place hypothetical sub-horizon perturbations at $\Delta f = 169.4\text{--}198.0\,\mathrm{Hz}$ ($\Delta t_{\rm bag} = 5.05\text{--}5.90\,\mathrm{ms}$).
+
+\section{Exact $O(3)$ Dilaton Bounce and the $448\,\mu\mathrm{Hz}$ Cosmological Comb}\label{sec:cosmo8}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper7_gw_combs_echo_o4/fig3_o3_bounce_and_nucleation_dynamics.pdf}
+\caption{(a) Exact smooth-origin $O(3)$ Euclidean bounce action $S_3(T)/T$ on the frozen chiral-tilted Migdal--Shifman dilaton potential compared against the Hubble nucleation target $4\ln(T/H) \approx 171$, crossing cleanly at $T_* = 210.65\,\mathrm{MeV}$ ($\alpha = 0.6660$, $\beta/H = 12663.4$) well above the spinodal temperature $T_{\rm spin} = 163.13\,\mathrm{MeV}$. (b) Sensitivity variations (\texttt{strong\_tilt\_3x}, \texttt{early\_onset\_Tchi150}) shifting the peak between $0.45\,\mathrm{mHz}$ and $13.1\,\mathrm{mHz}$ directly inside the LISA band.}
+\label{fig:f8_bounce}
+\end{figure*}
+
+In cyclic \texttt{NVG} cosmology~\cite{Tolman1931,Penrose2004,Paper1Zenodo,Paper4Zenodo}, holographic Bekenstein entropy growth across successive bounce cycles fixes the current epoch at cycle $k=77$, with each prior cycle redshifted geometrically by $2^{-1/3}$ ($f_k = f_{77}\times 2^{-(77-k)/3}$, spacing factor $\approx 0.7937$)~\cite{NVGCosmoCombPreprint}. Post-bounce vacuum recondensation of the Migdal--Shifman dilaton field $W$ ($W_0 = 859\,\mathrm{MeV}$, $\lambda_W = 1.05$) with chiral linear tilt $B_{\rm tilt} = \frac{2}{3}(272\,\mathrm{MeV})^3$~\cite{Paper2Zenodo} is governed at temperature $T$ by the $O(3)$-symmetric Euclidean bounce equation
+\begin{equation}
+\begin{split}
+\frac{d^2 W}{dr^2} + \frac{2}{r}\frac{dW}{dr} &= \frac{\partial V_{\rm eff}(W,T)}{\partial W}, \\
+W'(0) &= 0,\qquad W(\infty)=W_{\rm fv}(T),
+\end{split}
+\label{eq:o3_bounce}
+\end{equation}
+integrated via smooth-origin Taylor regularization ($W(dr)=W_0 + \frac{1}{6}V'(W_0)dr^2$) and Brent bracketing in \texttt{Frontier~8}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures_paper7_gw_combs_echo_o4/fig4_cosmological_gw_comb_muares_lisa.pdf}
+\caption{Full discrete Tolman $M \to 2M$ cosmological GW spectrum ($k=62\dots 77$) from exact $O(3)$ recondensation shooting, confirming a strict NANOGrav/PTA null ($1.09\times 10^{-22}$ at $32\,\mathrm{nHz}$) while placing the $447.7\,\mu\mathrm{Hz}$ peak ($\Omega_{\rm peak} h^2 = 1.34\times 10^{-11}$) inside both $\mu\mathrm{Ares}$ and LISA.}
+\label{fig:f8_comb}
+\end{figure}
+
+Table~\ref{tab:cosmo8} and Figs.~\ref{fig:f8_bounce}--\ref{fig:f8_comb} show the exact nucleation thermodynamics and resulting Caprini et al.~\cite{Caprini2016,Caprini2020} sound-wave spectrum. Because the chiral tilt triggers nucleation near $T_* = T_{\rm reh} = 210.65\,\mathrm{MeV}$ with $S_3/T_* = 43.33$ (crossing the rapid transition ramp above $T_{\rm spin} = 163.13\,\mathrm{MeV}$), the dimensionless inverse duration reaches $\beta/H = 12663.4$ at strong latent heat $\alpha = 0.6660$. Consequently:
+\begin{enumerate}
+\item All nanohertz pulsar-timing harmonics are suppressed by over nine orders of magnitude relative to current observations: $\Omega_{\rm GW}(32\,\mathrm{nHz})h^2 = 1.086\times 10^{-22}$, enforcing a strict PTA/NANOGrav null~\cite{NANOGrav2023}.
+\item Remarkably, the main comb peak ($k=77$) shifts into \textbf{$f_{\rm peak} = 447.69\,\mu\mathrm{Hz}$ ($0.448\,\mathrm{mHz}$)} at peak amplitude $\Omega_{\rm peak} h^2 = 1.336\times 10^{-11}$ (sound-wave envelope $8.875\times 10^{-12}$), placing the primary teeth ($k=72\dots 77$, $141\text{--}448\,\mu\mathrm{Hz}$) five orders of magnitude above the $\mu\mathrm{Ares}$ sensitivity floor ($\sim 10^{-16}$)~\cite{Sesana2021} and delivering $\Omega_{\rm GW}(1\,\mathrm{mHz})h^2 = 3.798\times 10^{-12}$ inside LISA~\cite{AmaroSeoane2017}! Varying the chiral tilt strength ($3\times$ tilt or early $T_\chi=150\,\mathrm{MeV}$ onset) shifts the peak deeper into LISA ($4.64\text{--}13.08\,\mathrm{mHz}$, $\Omega_{\rm peak} h^2 = 0.40\text{--}1.06\times 10^{-12}$).
+\end{enumerate}
+
+\begin{table}[t]
+\caption{Verified $O(3)$ dilaton recondensation and GW comb observables across baseline and tilt sensitivity variants (\texttt{Frontier~8}, \texttt{evidence\_weight = 0.0}).}
+\label{tab:cosmo8}
+\begin{ruledtabular}
+{\scriptsize
+\begin{tabular}{lcccc}
+Model Variant & $T_*\,[\mathrm{MeV}]$ & $\alpha$ & $\beta/H$ & $f_{\rm peak}\,[\mu\mathrm{Hz}]$ / $\Omega_{\rm peak}h^2$ \\
+\hline
+Frozen Baseline & $210.65$ & $0.666$ & $12{,}663$ & $447.7$ / $8.87\times 10^{-12}$ \\
+Strong Tilt ($3\times$) & $206.80$ & $0.739$ & $133{,}690$ & $4640.1$ / $1.06\times 10^{-12}$ \\
+Early Onset ($T_\chi{=}150$) & $205.42$ & $0.769$ & $379{,}385$ & $13079.7$ / $4.05\times 10^{-13}$ \\
+\end{tabular}}
+\end{ruledtabular}
+\end{table}
+
+\section{Scientific Boundaries and SPEC-v2 Provenance}\label{sec:bounds}
+
+All computations in this work enforce \texttt{evidence\_weight = 0.0} and \texttt{observed\_likelihood = None}. Specifically: (1) $1+1$D axial perturbations isolate the fundamental spin-$0/2$ tortoise cavity without coupled polar fluid modes or spinning Teukolsky metric evolution; (2) the 240-event O1--O4b residual stack evaluates a fixed-template time-slide summary, while full strain-posterior joint hierarchical likelihoods in \texttt{P2-S3} remain explicitly gated behind missing raw strain products; and (3) the cosmological sound-wave spectral normalization carries standard Caprini et al.\ $\mathcal{O}(10)$ finite-lifetime uncertainty~\cite{Caprini2020}. Reproducibility scripts and JSON/CSV artifacts are archived in \texttt{verification/} (\texttt{nvg\_frontier7\_echo\_comb\_1p1d.py}, \texttt{nvg\_frontier8\_cosmological\_gw\_comb\_muares.py}, \texttt{nvg\_paper7\_gw\_combs\_echo\_o4\_figures.py}, and \texttt{test\_nvg\_cycle8\_frontiers.py}, \texttt{8 passed}).
+
+\section{Conclusions}\label{sec:concl}
+
+By combining parameter-free $1+1$D Regge--Wheeler PDE evolution, spinning Kerr--Hayward horizon bounds, the 240-event O1--O4b LVK echo-stack archive, and exact $O(3)$ dilaton bounce shooting on frozen \texttt{NVG-Bridge8}, two coherent observational predictions emerge: (i) archival heavy BBH mergers ($M_f \ge 7.20\,M_\odot$) are consistently horizonful and echo-quiet, whereas spinning mass-gap mergers ($1.94\text{--}6.10\,M_\odot$) emit $423\text{--}837\,\mathrm{Hz}$ echo combs with self-consistently emergent reflectivity $R_{\rm eff} = 0.35\text{--}0.59$; and (ii) cyclic dilaton recondensation produces a $447.7\,\mu\mathrm{Hz}$ Tolman comb simultaneously testable by $\mu\mathrm{Ares}$ and LISA while leaving PTA/NANOGrav bands null.
+
+\begin{thebibliography}{99}
+\bibitem{Paper1Zenodo} O.~Kirichenko, Zenodo preprint, \href{https://doi.org/10.5281/zenodo.24569907}{doi:10.5281/zenodo.24569907} (2026).
+\bibitem{Paper2Zenodo} O.~Kirichenko, Zenodo preprint, \href{https://doi.org/10.5281/zenodo.24628701}{doi:10.5281/zenodo.24628701} (2026).
+\bibitem{Paper3Zenodo} O.~Kirichenko, Zenodo preprint, \href{https://doi.org/10.5281/zenodo.24630004}{doi:10.5281/zenodo.24630004} (2026).
+\bibitem{Paper4Zenodo} O.~Kirichenko, Zenodo preprint, \href{https://doi.org/10.5281/zenodo.24633046}{doi:10.5281/zenodo.24633046} (2026).
+\bibitem{Paper5Zenodo} O.~Kirichenko, Zenodo preprint, \href{https://doi.org/10.5281/zenodo.24633051}{doi:10.5281/zenodo.24633051} (2026).
+\bibitem{Paper6Zenodo} O.~Kirichenko, Zenodo preprint, \href{https://doi.org/10.5281/zenodo.24633053}{doi:10.5281/zenodo.24633053} (2026).
+\bibitem{NVGEchoPreprint} O.~Kirichenko, \nolinkurl{article/NVG_GW150914_ECHO_SEARCH_PREPRINT.pdf}, \nolinkurl{github.com/infosave2007/vmf} (2026).
+\bibitem{NVGCosmoCombPreprint} O.~Kirichenko, \nolinkurl{preprints/NVG_GW_Comb_muHz.pdf}, \nolinkurl{github.com/infosave2007/vmf} (2026).
+\bibitem{Hayward2006} S.~A.~Hayward, Phys. Rev. Lett. \textbf{96}, 031103 (2006).
+\bibitem{Frolov2016} V.~P.~Frolov, Phys. Rev. D \textbf{94}, 104056 (2016).
+\bibitem{BambiModesto2013} C.~Bambi and L.~Modesto, Phys. Lett. B \textbf{721}, 329 (2013).
+\bibitem{Cardoso2016} V.~Cardoso, E.~Franzin, and P.~Pani, Phys. Rev. Lett. \textbf{116}, 171101 (2016).
+\bibitem{CardosoPani2019} V.~Cardoso and P.~Pani, Living Rev. Relativ. \textbf{22}, 4 (2019).
+\bibitem{Mark2017} Z.~Mark, A.~Zimmerman, S.~M.~Du, and Y.~Chen, Phys. Rev. D \textbf{96}, 084002 (2017).
+\bibitem{Abbott2016} B.~P.~Abbott \textit{et al.} (LIGO Scientific and Virgo Collaborations), Phys. Rev. Lett. \textbf{116}, 061102 (2016).
+\bibitem{GWTC3} R.~Abbott \textit{et al.} (LVK Collaboration), Phys. Rev. X \textbf{13}, 041039 (2023).
+\bibitem{GWTC4O4} A.~G.~Abac \textit{et al.} (LVK Collaboration), GWOSC Open Data Catalog O4a/O4b (2025).
+\bibitem{Tolman1931} R.~C.~Tolman, Phys. Rev. \textbf{38}, 1758 (1931).
+\bibitem{Penrose2004} R.~Penrose, \textit{The Road to Reality} (Jonathan Cape, London, 2004).
+\bibitem{Caprini2016} C.~Caprini \textit{et al.}, JCAP \textbf{04}, 001 (2016).
+\bibitem{Caprini2020} C.~Caprini \textit{et al.}, JCAP \textbf{03}, 024 (2020).
+\bibitem{NANOGrav2023} G.~Agazie \textit{et al.} (NANOGrav Collaboration), Astrophys. J. Lett. \textbf{951}, L8 (2023).
+\bibitem{Sesana2021} A.~Sesana \textit{et al.}, Exp. Astron. \textbf{51}, 1333 (2021).
+\bibitem{AmaroSeoane2017} P.~Amaro-Seoane \textit{et al.} (LISA Collaboration), arXiv:1702.00786 (2017).
+\end{thebibliography}
+
+\end{document}

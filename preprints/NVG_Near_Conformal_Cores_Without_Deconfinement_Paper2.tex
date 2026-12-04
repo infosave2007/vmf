@@ -1,0 +1,250 @@
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\begin{document}
+
+\title{Near-Conformal Neutron-Star Cores Without Deconfinement:\\
+QCD Trace Anomaly, Chiral--Gluon Condensate Decoupling, and the Yang--Mills Dilaton Gap\\
+in a Globally Bounded Two-Condensate Theory}
+
+\author{Oleg Kirichenko}
+\email{urevich55@gmail.com}
+\affiliation{Independent Researcher; Verification Archive: \texttt{github.com/infosave2007/vmf}}
+
+\date{November 28, 2026}
+
+\begin{abstract}
+Two influential proposals in dense-matter astrophysics argue that positive normalized QCD trace anomaly $\Delta \equiv \frac{1}{3} - \frac{P}{\varepsilon} \ge 0$ inside stable neutron stars accompanied by a non-monotonic speed-of-sound peak (Fujimoto, Fukushima, and McLerran, 2022) and small central conformality distance $d_c \equiv \sqrt{\Delta^2 + (\Delta')^2} < 0.20$ with polytropic index $\gamma < 1.75$ (Annala \textit{et al.}, 2023) point toward deconfined quark matter in massive neutron-star cores. Here, using the frozen, zero-refit parameters of the globally bounded two-condensate chiral--gluon hadronic Lagrangian (\texttt{NVG-Bridge8}, fixed exclusively at nuclear saturation with $k_{\rm fin,nuc} = 0$~\cite{Paper1Zenodo}), I demonstrate an explicit purely hadronic counterexample: \emph{near-conformality without deconfinement}. Across all 8 pre-registered \texttt{Bridge 8} survivors, stable $2.1\,M_\odot$ neutron stars satisfy $\Delta(M_{\max}) \in [+0.0095,\,+0.0196] > 0$ (winner $+0.0108$ at $n_c = 0.951\,\mathrm{fm}^{-3}$, crossing $\Delta = 0$ immediately beyond gravitational stability at $1.026\,\mathrm{fm}^{-3}$), develop a non-monotonic speed-of-sound peak $c_s^2 = 0.425\text{--}0.437$ around $0.82\text{--}0.84\,\mathrm{fm}^{-3}$ relaxing back toward $1/3$, and clear $d_c(M_{\max}) = 0.110\text{--}0.114 < 0.20$ and $\gamma(M_{\max}) = 1.340\text{--}1.352 < 1.75$ with zero free quarks. Analytically, I prove an exact covariant trace decomposition ($\Theta^\mu_\mu = \varepsilon - 3P$ verified numerically to $1.1\times 10^{-15}$) in which both quartic vector self-coupling ($\zeta_g$) and vector-mixing ($\Lambda_v$) terms vanish identically from the trace anomaly ($\Theta_{\rm vec,4} \equiv \Theta_{\omega\rho} \equiv 0$), while the nucleon effective mass undergoes $\sim 83\%$ chiral restoration ($M_{\rm eff}/M_N: 1 \to 0.168$) yet the heavy gluon/dilaton condensate remains locked within $0.14\%$ ($W/W_0 = 1.0014$). A negative control removing Stueckelberg $W$--$\omega$ coupling reverses the sign of $\delta W$, proving Stueckelberg Higgsing protects the gluon gap above $n_{\rm lock} = 0.576\,\mathrm{fm}^{-3}$ ($3.60\,n_0$). Replacing the quartic dilaton potential with the 1-loop Yang--Mills Migdal--Shifman logarithmic potential from canonical Shifman--Vainshtein--Zakharov scales ($E_{\rm vac}^{1/4} = 250\,\mathrm{MeV}$) to $517\,\mathrm{MeV}$ preserves $W(n_c)/W_0 = 1.0220\text{--}1.0014$, $M_{\max} = 2.097\text{--}2.101\,M_\odot$, $\Delta(M_{\max}) > 0$, and $d_c < 0.115$. Extending the exact solver to finite $(T,\mu_B)$ uncovers a sharp Stueckelberg separatrix $W(T,\mu_B) = W_0$ dividing hot $\mu_B=0$ thermal gluon softening ($W < W_0$) from cold dense gluon-gap hardening ($W > W_0$). In head-to-head execution against five relativistic mean-field models (\texttt{NL3}, \texttt{FSUGold}, \texttt{IU-FSU}, \texttt{FSUGold2}, \texttt{FSUGarnet}), only \texttt{NVG-Bridge8} simultaneously satisfies global vacuum stability, $M_{\max} \ge 2.08\,M_\odot$, $\Lambda_{1.4} \le 580$, FFM positivity, Annala $d_c < 0.2$, and a non-monotonic $c_s^2$ peak, under an explicit non-evidence contract (\texttt{evidence\_weight = 0.0}).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Determining the microscopic degrees of freedom inside the cores of massive neutron stars ($M \approx 2.1\,M_\odot$) lies at the intersection of non-perturbative Yang--Mills dynamics and multi-messenger astrophysics. Recent analyses of chiral effective field theory, perturbative QCD, and gravitational-wave/NICER data have highlighted two dimensionless diagnostic observables constructed from the equation of state (EOS). First, Fujimoto, Fukushima, and McLerran (FFM) conjectured that the normalized QCD trace anomaly,
+\begin{equation}
+\Delta(\varepsilon) \equiv \frac{\Theta^\mu_\mu}{3\varepsilon} = \frac{1}{3} - \frac{P}{\varepsilon},
+\label{eq:delta_def}
+\end{equation}
+remains non-negative ($\Delta \ge 0$) throughout all gravitationally stable neutron stars, approaching zero near the Tolman--Oppenheimer--Volkoff (TOV) maximum mass $M_{\max}$ while driving a characteristic non-monotonic bump in the squared speed of sound $c_s^2 > 1/3$~\cite{Fujimoto2022}. Second, Annala \textit{et al.} introduced the logarithmic slope $\Delta' \equiv \mathrm{d}\Delta/\mathrm{d}\ln\varepsilon = P/\varepsilon - c_s^2$ together with the conformality distance
+\begin{equation}
+d_c \equiv \sqrt{\Delta^2 + (\Delta')^2}, \qquad c_s^2 = \frac{1}{3} - \Delta - \Delta',
+\label{eq:dc_def}
+\end{equation}
+arguing that reaching $d_c < 0.20$ alongside polytropic index $\gamma \equiv \mathrm{d}\ln P/\mathrm{d}\ln\varepsilon < 1.75$ inside massive stars provides probabilistic evidence for deconfined quark-matter cores~\cite{Annala2023}.
+
+In parallel, lattice QCD at zero baryon chemical potential ($\mu_B = 0$) demonstrates that chiral symmetry restoration and the thermal trace-anomaly peak occur near $T_{\rm ch} \approx 156.5\,\mathrm{MeV}$~\cite{Borsanyi2010,Bazavov2014}, whereas confinement-scale gluon dynamics is governed in effective field theory by the Yang--Mills scale anomaly and dilaton/glueball potentials of Migdal--Shifman form~\cite{SVZ1979,MigdalShifman1982,Schechter1980}. Whether high baryon density melts the gluon condensate similarly to high temperature, or instead decouples chiral restoration from gluon-gap survival as in quarkyonic matter~\cite{McLerranPisarski2007,Marczenko2023}, remains a central theoretical question.
+
+In Paper~1~\cite{Paper1Zenodo}, I evaluated the frozen, globally bounded two-condensate chiral--gluon Lagrangian \texttt{NVG-Bridge8} with zero finite-nucleus or neutron-star refitting ($k_{\rm fin,nuc} = 0$). In this follow-up study (\texttt{Bridge 10}), I investigate the \emph{exact same un-refitted Lagrangian} across trace-anomaly physics, dense conformality, Yang--Mills dilaton potentials, and the full $(T,\mu_B)$ phase plane. My central finding is a clean counterexample to identifying near-conformality with quark deconfinement: \texttt{NVG-Bridge8} reproduces FFM trace-anomaly positivity, the non-monotonic sound-speed bump, and $d_c < 0.12$ completely within a covariant confined hadronic phase via dynamical decoupling between chiral restoration and Stueckelberg-protected gluon condensation.
+
+\section{Covariant Action and Exact Trace-Anomaly Theorem}\label{sec:theory}
+
+The Lagrangian density couples Dirac nucleons $\psi = (p,n)^T$ to a scale-invariant gluon/dilaton scalar $W$, a sextic-stabilized chiral shift $s$, a Stueckelberg-Higgsed vector field $\omega_\mu$, an isovector $\boldsymbol{\rho}_\mu$, and electromagnetism $A_\mu$~\cite{Paper1Zenodo}:
+\begin{align}
+\mathcal{L} &= \bar{\psi}\!\left[i\gamma^\mu D_\mu - M_{\rm eff}(W,s)\right]\!\psi
++ \frac{1}{2}(\partial_\mu W)^2 - U_W(W) \nonumber\\
+&\quad + \frac{1}{2}(\partial_\mu s)^2 - U_{\rm ch}(s)
+- \frac{1}{4}\Omega_{\mu\nu}\Omega^{\mu\nu} + \frac{q_\phi^2}{2} W^2 \omega_\mu\omega^\mu \nonumber\\
+&\quad + \frac{\zeta_g}{4} q_\phi^4 (\omega_\mu\omega^\mu)^2
+- \frac{1}{4}\boldsymbol{R}_{\mu\nu}\cdot\boldsymbol{R}^{\mu\nu} + \frac{1}{2} m_\rho^2 \boldsymbol{\rho}_\mu\cdot\boldsymbol{\rho}^\mu \nonumber\\
+&\quad + \Lambda_v g_\omega^2 g_\rho^2 (\omega_\mu\omega^\mu)(\boldsymbol{\rho}_\nu\cdot\boldsymbol{\rho}^\nu)
+- \frac{1}{4}F_{\mu\nu}F^{\mu\nu},
+\label{eq:L}
+\end{align}
+where $M_{\rm eff}(W,s) = g_W W - g_{s,\mathrm{ch}} s$ with $g_W = M_N/W_0$, $m_\omega(W) = q_\phi W$ ($W_0 = 859.0\,\mathrm{MeV}$, $q_\phi = m_\omega/W_0 = 0.911059$), $U_W(W) = \frac{\lambda_W}{4}(W^2 - W_0^2)^2$ ($\lambda_W = 1.05$, $m_W = 1244.81\,\mathrm{MeV}$), and $\zeta_g = \frac{\zeta_{\rm RMF}}{6}(g_\omega/q_\phi)^4$. The chiral potential $U_{\rm ch}(s)$ contains a positive sextic stabilizer $b_6 > 0$ ensuring $U_{\rm ch}(s) > 0$ globally for all $s \neq 0$~\cite{Paper1Zenodo}. All saturation and symmetry couplings are frozen at the \texttt{NVG-Bridge8} winner ($n_0 = 0.160\,\mathrm{fm}^{-3}$, $M^*/M_N = 0.62$, $L = 60.0\,\mathrm{MeV}$, $\zeta_{\rm RMF} = 0.0165$).
+
+In homogeneous cold $npe\mu$ $\beta$-equilibrium ($\omega_0 \equiv A_0$, $\rho_0^3 \equiv \rho_0$), evaluating the canonical energy-momentum tensor yields an exact analytical decomposition of $\Theta^\mu_\mu \equiv \varepsilon - 3P$:
+\begin{equation}
+\Theta^\mu_\mu = \Theta_{\rm kin} + \Theta_{\rm ch} + \Theta_W + \Theta_{\rm vec,2} + \Theta_{\rm vec,4} + \Theta_{\omega\rho},
+\label{eq:trace_sum}
+\end{equation}
+with sector contributions:
+\begin{align}
+\Theta_{\rm kin} &= M_{\rm eff} n_s + m_e n_{s,e} + m_\mu n_{s,\mu}, \\
+\Theta_{\rm ch} &= 4 U_{\rm ch}(\Phi_s), \qquad \Theta_W = 4 U_W(W), \\
+\Theta_{\rm vec,2} &= -(q_\phi W)^2 A_0^2 - m_\rho^2 \rho_0^2,
+\end{align}
+and \emph{identically traceless} quartic vector sectors:
+\begin{align}
+\Theta_{\rm vec,4} &= \frac{3}{4}\zeta_g q_\phi^4 A_0^4 - 3\!\left(\frac{1}{4}\zeta_g q_\phi^4 A_0^4\right) \equiv 0, \\
+\Theta_{\omega\rho} &= 3\Lambda_v g_\omega^2 g_\rho^2 A_0^2 \rho_0^2 - 3\!\left(\Lambda_v g_\omega^2 g_\rho^2 A_0^2 \rho_0^2\right) \equiv 0.
+\label{eq:traceless}
+\end{align}
+Equations~\eqref{eq:trace_sum}--\eqref{eq:traceless} provide an exact scale-symmetry mechanism: at supranuclear density, the quartic $\zeta_g$ term dominates both $\varepsilon$ and $P$ with strict conformal ratio $P_{\rm vec,4}/\varepsilon_{\rm vec,4} = 1/3$, while chiral restoration suppresses $\Theta_{\rm kin}$ and vector mass term $\Theta_{\rm vec,2} < 0$ cancels $\Theta_{\rm ch} > 0$, driving $\Delta \to 0^+$ smoothly without quark deconfinement. Verified numerically from $0.5\,n_0$ to $20\,n_0$, Eqs.~\eqref{eq:trace_sum}--\eqref{eq:traceless} satisfy $|\sum_i \Theta_i - (\varepsilon - 3P)|/\varepsilon \le 1.12\times 10^{-15}$ and $|c_s^2 - (\frac{1}{3} - \Delta - \Delta')| \le 2.78\times 10^{-17}$.
+
+Meanwhile, the gluon-condensate equation of motion,
+\begin{equation}
+\frac{\mathrm{d}U_W}{\mathrm{d}W} = q_\phi^2 W A_0^2 - g_W n_s,
+\label{eq:Weom}
+\end{equation}
+exposes a tug-of-war between the scalar nucleon attraction $-g_W n_s$ (softening $W < W_0$) and the gauge-covariant Stueckelberg vector term $+q_\phi^2 W A_0^2$ (hardening $W > W_0$).
+
+\section{Near-Conformal Neutron-Star Cores Without Deconfinement}\label{sec:conformality}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper2_trace_anomaly/fig1_trace_anomaly_and_conformality_scorecard.pdf}
+\caption{(a) Normalized trace anomaly $\Delta = \frac{1}{3} - \frac{P}{\varepsilon}$ versus normalized baryon density for frozen \texttt{NVG-Bridge8} and five live Chen--Piekarewicz RMF comparators on identical \texttt{SLy4} crusts; stars/diamonds mark TOV maximum-mass centers $n_c(M_{\max})$ and the circle marks $1.4\,M_\odot$ for \texttt{NVG-Bridge8}. (b) Sound speed $c_s^2$ showing the non-monotonic bump peaking at $0.437$ ($0.84\,\mathrm{fm}^{-3}$) before relaxing toward $1/3$. (c) Density trajectories from $1.4\,M_\odot$ to $M_{\max}$ on the Annala $(\Delta,\Delta')$ plane; \texttt{NVG-Bridge8} enters deep inside the $d_c < 0.20$ near-conformal circle ($d_c = 0.114$) purely via hadronic degrees of freedom. (d) Exact covariant trace-anomaly decomposition Eq.~\eqref{eq:trace_sum} verified to $1.1\times 10^{-15}$.}
+\label{fig:1}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper2_trace_anomaly/fig4_8survivors_and_head_to_head_matrix.pdf}
+\caption{(a) All 8 \texttt{Bridge 8} primary-gate survivors cluster inside the joint FFM ($\Delta > 0$) $\cap$ Annala ($d_c < 0.20$) target box alongside boundedness and $M_{\max} \ge 2.08\,M_\odot$; hollow diamonds denote RMF models with unbounded ($\lambda < 0$) or broken vacua. (b) Six-criterion structural and conformality scorecard: \texttt{NVG-Bridge8} is the sole model scoring $6/6$.}
+\label{fig:4}
+\end{figure*}
+
+To test whether purely confined NVG hadronic stars mimic quark-core signatures, I compute $\Delta$, $\Delta'$, $d_c$, $\gamma$, and $c_s^2$ along cold $npe\mu$ $\beta$-equilibrium on an identical Douchin--Haensel \texttt{SLy4} crust/TOV pipeline across \texttt{NVG-Bridge8} and five widely used RMF functionals (\texttt{NL3}~\cite{Lalazissis1997}, \texttt{FSUGold}~\cite{ToddRutel2005}, \texttt{IU-FSU}~\cite{Fattoyev2010}, \texttt{FSUGold2}~\cite{Chen2014}, and \texttt{FSUGarnet}~\cite{Chen2015}). Table~\ref{tab:h2h} and Figs.~\ref{fig:1}--\ref{fig:4} present the exact head-to-head comparison.
+
+\begin{table*}[t]
+\caption{Head-to-head cold $npe\mu$ trace-anomaly, Annala conformality, sound-speed, and structural comparison executed on identical \texttt{SLy4} TOV solvers. Criteria for the $6/6$ score: (1) globally bounded unique vacuum, (2) $M_{\max} \ge 2.08\,M_\odot$, (3) $\Lambda_{1.4} \le 580$, (4) FFM $\Delta(M_{\max}) > 0$, (5) Annala $d_c(M_{\max}) < 0.20$, and (6) non-monotonic $c_s^2$ peak.}
+\label{tab:h2h}
+\begin{ruledtabular}
+{\scriptsize\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{lccccccccccccc}
+Model & Vac & $M_{\max}$ & $\Lambda_{1.4}$ & $n_c^{\max}$ & $\Delta(1.4)$ & $\Delta_{\max}$ & $n_{\Delta=0}$ & $\Delta'_{\max}$ & $d_c$ & $\gamma_{\max}$ & Peak $c_s^2$ ($n$) & NM & Score \\
+\hline
+\textbf{NVG-Bridge8} & \textbf{Yes} & \textbf{2.097} & \textbf{577.9} & 0.951 & $+0.2025$ & $\mathbf{+0.0108}$ & \textbf{1.026} & $-0.1133$ & \textbf{0.1138} & \textbf{1.351} & \textbf{0.437} (0.84) & \textbf{Yes} & \textbf{6/6} \\
+NL3 & No & 2.774 & 1274.4 & 0.661 & $+0.2235$ & $-0.1704$ & 0.461 & $-0.2868$ & 0.3336 & 1.569 & 0.892 (2.00) & No & 1/6 \\
+FSUGold & Yes & 1.722 & 404.0 & 1.151 & $+0.1975$ & $+0.0853$ & None & $-0.0935$ & 0.1265 & 1.377 & 0.351 (2.00) & No & 4/6 \\
+IU-FSU & No & 1.940 & 500.4 & 1.031 & $+0.2002$ & $+0.0450$ & 1.643 & $-0.1005$ & 0.1101 & 1.349 & 0.389 (1.06) & Yes & 4/6 \\
+FSUGold2 & No & 2.073 & 873.2 & 0.906 & $+0.2174$ & $+0.0398$ & 1.306 & $-0.1063$ & 0.1135 & 1.362 & 0.400 (0.92) & Yes & 3/6 \\
+FSUGarnet & No & 2.066 & 624.0 & 0.934 & $+0.2056$ & $+0.0344$ & 1.294 & $-0.1013$ & 0.1069 & 1.339 & 0.401 (0.86) & Yes & 3/6 \\
+\end{tabular}}
+\end{ruledtabular}
+\end{table*}
+
+Four structural conclusions emerge from Table~\ref{tab:h2h} and Fig.~\ref{fig:1}:
+\begin{enumerate}
+\item \textbf{Exact FFM realization:} \texttt{NVG-Bridge8} maintains $\Delta > 0$ throughout every stable stellar configuration ($\Delta(1.4) = +0.2025$, $\Delta(M_{\max}) = +0.0108 > 0$ at $n_c = 0.951\,\mathrm{fm}^{-3}$) and crosses zero immediately beyond the TOV stability limit at $n(\Delta=0) = 1.026\,\mathrm{fm}^{-3}$ (Fig.~\ref{fig:1}(a)). Simultaneously, $c_s^2$ crosses $1/3$ near $2.47\,n_0$, forms a smooth non-monotonic peak of $0.437$ at $0.84\,\mathrm{fm}^{-3}$ ($5.25\,n_0$), and relaxes back toward $1/3$ (Fig.~\ref{fig:1}(b)).
+\item \textbf{Near-conformality without free quarks:} In the $(\Delta, \Delta')$ plane (Fig.~\ref{fig:1}(c)), \texttt{NVG-Bridge8} attains $d_c(M_{\max}) = 0.1138 < 0.20$ and $\gamma(M_{\max}) = 1.351 < 1.75$, clearing both Annala \textit{et al.} quark-core thresholds despite containing strictly confined Dirac nucleons and leptons.
+\item \textbf{Ensemble robustness across all 8 survivors:} As listed in Table~\ref{tab:8surv} and plotted in Fig.~\ref{fig:4}(a), every one of the 8 pre-registered \texttt{Bridge 8} survivors independently satisfies $\Delta(M_{\max}) \in [+0.0095,\,+0.0196]$, $d_c(M_{\max}) \in [0.1099,\,0.1138]$, $\gamma(M_{\max}) \in [1.340,\,1.352]$, and non-monotonic $c_s^2 \in [0.425,\,0.437]$.
+\item \textbf{Uniqueness against standard RMF:} While \texttt{IU-FSU}, \texttt{FSUGold2}, and \texttt{FSUGarnet} also satisfy FFM and Annala bounds, all three fail global scalar vacuum boundedness ($\lambda < 0$ or deeper broken-symmetry false vacuum) and miss at least one astrophysical bound ($M_{\max} < 2.08\,M_\odot$ or $\Lambda_{1.4} > 580$). Conversely, \texttt{FSUGold} has a bounded vacuum but stalls at $M_{\max} = 1.722\,M_\odot$ with monotonic $c_s^2$, and \texttt{NL3} turns $\Delta$ strongly negative ($-0.1704$) above $0.461\,\mathrm{fm}^{-3}$. Thus \texttt{NVG-Bridge8} is the sole $6/6$ model (Fig.~\ref{fig:4}(b)).
+\end{enumerate}
+
+\begin{table}[t]
+\caption{Trace-anomaly conformality and dual condensate decoupling at $M_{\max}$ across all 8 \texttt{Bridge 8} primary-gate survivors ($\ast$ marks the winner).}
+\label{tab:8surv}
+\begin{ruledtabular}
+{\scriptsize\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{ccccccc}
+$(\zeta, n_0, y^*, L)$ & $M_{\max}$ & $\Delta_{\max}$ & $d_c$ & $\gamma_{\max}$ & $W/W_0$ & $M^*/M_N$ \\
+\hline
+$(.0165, .160, .61, 50)$ & 2.113 & $+0.0095$ & 0.1108 & 1.341 & 1.00145 & 0.1613 \\
+$(.0165, .160, .62, 50)$ & 2.097 & $+0.0105$ & 0.1136 & 1.351 & 1.00143 & 0.1683 \\
+$(.0165, .160, .62, 56)$ & 2.097 & $+0.0107$ & 0.1137 & 1.351 & 1.00143 & 0.1682 \\
+$\mathbf{(.0165, .160, .62, 60)^\ast}$ & \textbf{2.097} & $\mathbf{+0.0108}$ & \textbf{0.1138} & \textbf{1.351} & \textbf{1.00142} & \textbf{0.1680} \\
+$(.0175, .156, .62, 50)$ & 2.092 & $+0.0135$ & 0.1104 & 1.342 & 1.00136 & 0.1621 \\
+$(.0175, .160, .61, 50)$ & 2.095 & $+0.0127$ & 0.1099 & 1.340 & 1.00138 & 0.1602 \\
+$(.0175, .160, .61, 56)$ & 2.095 & $+0.0128$ & 0.1100 & 1.341 & 1.00137 & 0.1600 \\
+$(.0185, .160, .60, 50)$ & 2.094 & $+0.0196$ & 0.1121 & 1.352 & 1.00119 & 0.1585 \\
+\end{tabular}}
+\end{ruledtabular}
+\end{table}
+
+\section{Chiral--Gluon Decoupling and Yang--Mills Migdal--Shifman Dilaton Audit}\label{sec:dilaton}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper2_trace_anomaly/fig2_chiral_gluon_decoupling_and_stueckelberg_lock.pdf}
+\caption{(a) Simultaneous evolution of the chiral effective nucleon mass $M_{\rm eff}/M_N$ (falling by $83\%$) and gluon/dilaton condensate $W/W_0$ (locked within $0.14\%$ of vacuum up to $n_c(M_{\max})$). (b) Source force balance in Eq.~\eqref{eq:Weom}, pinning $n_{\rm lock} = 3.60\,n_0$; inset shows the fixed-$m_\omega$ negative control reversing the sign of $\delta W$. (c) Self-consistent effective dilaton gap $m_W^{\rm eff}(n_B)/m_W^{\rm vac}$ under the 1-loop Migdal--Shifman logarithmic potential from SVZ ($E_{\rm vac}^{1/4} = 250\,\mathrm{MeV}$) to NVG ($517\,\mathrm{MeV}$). (d) Stability of $M_{\max}$, $\Delta(M_{\max})$, $d_c(M_{\max})$, and core $\delta W/W_0$ across all five vacuum energy scales.}
+\label{fig:2}
+\end{figure*}
+
+Why does hadronic matter approach scale conformality without destroying its confining scale? Figure~\ref{fig:2}(a) reveals a dramatic decoupling between the two scalar order parameters across $0 \to 6\,n_0$: while the chiral scalar shift reduces $M_{\rm eff}/M_N$ from $1.00$ to $0.168$ ($83\%$ restoration), the dilaton condensate $W/W_0$ never drops below $0.9993$ and climbs back to $1.00142$ at $M_{\max}$. From Eq.~\eqref{eq:Weom}, the scalar pull $g_W n_s$ saturates as $M_{\rm eff} \to 0$ whereas the Stueckelberg source $+q_\phi^2 W A_0^2$ grows monotonically, overtaking $-g_W n_s$ at the exact crossover density $n_{\rm lock} = 0.5763\,\mathrm{fm}^{-3} = 3.60\,n_0$ (Fig.~\ref{fig:2}(b)). Switching off Stueckelberg $W$-coupling ($m_\omega \equiv q_\phi W_0 = \mathrm{const}$) provides a decisive negative control (Fig.~\ref{fig:2}(b) inset): $W_{\rm ctrl}/W_0$ decreases monotonically across every density ($-0.093\%$ at $n_0$, $-0.239\%$ at $6\,n_0$, $-0.259\%$ at $10\,n_0$), vs.\ $+0.146\%$ ($6\,n_0$) and $+0.387\%$ ($10\,n_0$) with Stueckelberg protection active.
+
+Because $U_W(W) = \frac{\lambda_W}{4}(W^2 - W_0^2)^2$ is a quartic effective potential, a sharp physical check is replacing it with the exact 1-loop 4D Yang--Mills trace-anomaly logarithmic dilaton potential of Migdal and Shifman~\cite{MigdalShifman1982}:
+\begin{equation}
+U_{\rm MS}(W) = E_{\rm vac}\!\left[\left(\frac{W}{W_0}\right)^4\!\left(\ln\frac{W^4}{W_0^4} - 1\right) + 1\right],
+\label{eq:UMS}
+\end{equation}
+where $\Theta^\mu_\mu\big|_{\rm YM} = \frac{\beta(g)}{2g}F^2 = -4 E_{\rm vac}(W/W_0)^4$, implying $m_W^{\rm vac} = 4\sqrt{E_{\rm vac}}/W_0$ and gluon condensate $\langle\frac{\alpha_s}{\pi}G^2\rangle = \frac{32}{b_0} E_{\rm vac}$ ($b_0 = 11$ for pure $SU(3)$ Yang--Mills). Fixing $W_0 = 859\,\mathrm{MeV}$ and all saturation couplings identically with zero refit, Table~\ref{tab:ms} and Figs.~\ref{fig:2}(c)--(d) test Eq.~\eqref{eq:UMS} self-consistently across $E_{\rm vac}^{1/4} \in [250, 517.03]\,\mathrm{MeV}$.
+
+\begin{table}[t]
+\caption{Self-consistent Migdal--Shifman 1-loop Yang--Mills dilaton scan (zero parameter refit) from the canonical SVZ gluon condensate ($0.0114\,\mathrm{GeV}^4$ at $b_0=11$) to exact NVG curvature matching ($m_W^{\rm vac} = 1244.8\,\mathrm{MeV}$).}
+\label{tab:ms}
+\begin{ruledtabular}
+{\scriptsize
+\begin{tabular}{cccccccc}
+$E_{\rm vac}^{1/4}$ & $m_W^{\rm vac}$ & $\langle\frac{\alpha_s}{\pi}G^2\rangle_{11}$ & $M_{\max}$ & $\Lambda_{1.4}$ & $\Delta_{\max}$ & $d_c$ & $W/W_0$ \\
+(MeV) & (MeV) & ($\mathrm{GeV}^4$) & ($M_\odot$) & & & & ($M_{\max}$) \\
+\hline
+250.00 & 291.0 & 0.01136 & 2.101 & 627.0 & $+0.0210$ & 0.1098 & 1.02202 \\
+300.00 & 419.1 & 0.02356 & 2.098 & 599.5 & $+0.0182$ & 0.1148 & 1.01108 \\
+350.00 & 570.4 & 0.04365 & 2.097 & 588.2 & $+0.0121$ & 0.1113 & 1.00663 \\
+400.00 & 745.1 & 0.07447 & 2.097 & 582.8 & $+0.0114$ & 0.1126 & 1.00393 \\
+517.03 & 1244.8 & 0.20788 & 2.097 & 577.9 & $+0.0108$ & 0.1138 & 1.00142 \\
+\end{tabular}}
+\end{ruledtabular}
+\end{table}
+
+Even at the softest canonical SVZ scale ($E_{\rm vac}^{1/4} = 250\,\mathrm{MeV}$, $\langle\frac{\alpha_s}{\pi}G^2\rangle = 0.0114\,\mathrm{GeV}^4$ vs.\ $0.012\,\mathrm{GeV}^4$~\cite{SVZ1979}), the dilaton never melts at high density: after dipping modestly to $m_W^{\rm eff}/m_W^{\rm vac} = 0.959$ around $1.8\,n_0$, Stueckelberg hardening lifts $W(n_c)/W_0$ to $1.0220$ and $m_W^{\rm eff}/m_W^{\rm vac}$ to $1.0229$ at $M_{\max} = 2.101\,M_\odot$, preserving $\Delta(M_{\max}) = +0.0210$ and $d_c = 0.1098$ (with only a mild softening of $\Lambda_{1.4}$ from $577.9$ to $627.0$ for $E_{\rm vac}^{1/4} \lesssim 350\,\mathrm{MeV}$). This realizes an explicit covariant realization of the quarkyonic window~\cite{McLerranPisarski2007}: chirally restored yet gluon-gap-protected nucleonic matter.
+
+\section{Finite-Temperature \texorpdfstring{$(T, \mu_B)$}{(T, mu\_B)} Phase Map and Hot--Cold Asymmetry}\label{sec:phase}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper2_trace_anomaly/fig3_phase_diagram_T_muB_asymmetry.pdf}
+\caption{(a) Exact physical-branch $(T,\mu_B)$ phase diagram of frozen \texttt{NVG-Bridge8}: background color maps $\delta W/W_0$ (\%), revealing the Stueckelberg separatrix $W = W_0$ (solid black) dividing thermal gluon softening ($W < W_0$) from dense Stueckelberg hardening ($W > W_0$), alongside the chiral crossover $M_{\rm eff}/M_N = 0.5$ (blue dashed), conformal contour $\Delta = 0$ (green dot-dashed), and liquid--gas critical point ($T_c = 14.44\,\mathrm{MeV}$, $\mu_{B,c} = 913.1\,\mathrm{MeV}$). (b) $\mu_B = 0$ axis ($A_0 \equiv 0$): smooth chiral crossover at $T_{\rm ch} = 200.8\,\mathrm{MeV}$, trace-anomaly peak $\Delta_{\rm peak} = +0.2608$ at $205\,\mathrm{MeV}$, and monotonic thermal softening $\delta W/W_0 < 0$ reaching $-4.46\%$ at $245\,\mathrm{MeV}$ under SVZ Migdal--Shifman ($250\,\mathrm{MeV}$).}
+\label{fig:3}
+\end{figure*}
+
+Why do heavy-ion colliders ($\mu_B \approx 0$) probe gluon-sector thermal softening while cold neutron stars exhibit gluon-gap hardening? Setting $\mu_B = 0$ enforces $A_0 \equiv 0$ identically by charge-conjugation symmetry, disabling the Stueckelberg protection term $+q_\phi^2 W A_0^2$ in Eq.~\eqref{eq:Weom}. Solving the grand-canonical mean-field equations via a nested monotone bracketed solver (verified against \texttt{Law 2}~\cite{Paper1Zenodo} at $T=70\,\mathrm{MeV},\,\mu_B=875\,\mathrm{MeV}$ to $2.24\times 10^{-12}$ relative difference) across the $(T,\mu_B)$ plane yields Fig.~\ref{fig:3}:
+\begin{itemize}
+\item \textbf{Hot $\mu_B = 0$ axis:} Thermal $N\bar{N}$ excitation produces a smooth chiral crossover at $T_{\rm ch} = 200.78\,\mathrm{MeV}$ ($M_{\rm eff}/M_N = 0.5$), a non-monotonic trace-anomaly peak $\Delta_{\rm peak} = +0.2608$ at $T = 205.0\,\mathrm{MeV}$, and strictly negative $\delta W/W_0$ reaching $-0.229\%$ (NVG quartic), $-1.105\%$ (MS $350\,\mathrm{MeV}$), and $-4.457\%$ (MS SVZ $250\,\mathrm{MeV}$) at $T = 245\,\mathrm{MeV}$ (Fig.~\ref{fig:3}(b)).
+\item \textbf{Protection separatrix $W(T,\mu_B) = W_0$:} Increasing $\mu_B$ activates $A_0 > 0$, creating a well-defined separatrix line $W(T,\mu_B) = W_0$ (solid black in Fig.~\ref{fig:3}(a)) extending from $\mu_B \approx 1200\,\mathrm{MeV}$ at low $T$ to $\mu_B \approx 930\,\mathrm{MeV}$ at $T = 230\,\mathrm{MeV}$, while the chiral crossover line $M_{\rm eff}/M_N = 0.5$ runs entirely inside the $W < W_0$ strip before dense Stueckelberg locking sets in. The nuclear liquid--gas critical point sits cleanly at $T_c = 14.44\,\mathrm{MeV}$, $\mu_{B,c} = 913.1\,\mathrm{MeV}$ ($n_c \approx 0.0475\,\mathrm{fm}^{-3}$).
+\end{itemize}
+
+\section{Honest Scope, Limitations, and the Yang--Mills Mass Gap Problem}\label{sec:honest}
+
+Scientific clarity requires three explicit boundaries:
+\begin{enumerate}
+\item \textbf{Not a Millennium Prize Yang--Mills proof:} While the dilaton condensate $W_0$ parameterizes the non-perturbative Yang--Mills mass gap and trace anomaly inside an effective hadronic Lagrangian, \emph{nothing in this work proves the Clay Millennium constructive 4D $SU(N)$ Yang--Mills Mass Gap theorem} ($\operatorname{spec}(H) \subset \{0\} \cup [\Delta,\infty)$ from pure gauge axioms). Rather, these results show how a stabilized gluon gap governs observable dense-matter and thermal QCD-like phenomenology.
+\item \textbf{Mean-field scope at finite $T$ and high $n_B$:} Because the $(T,\mu_B)$ calculation includes nucleons and anti-nucleons in the no-sea mean-field approximation without thermal pions, resonances, hyperons, or explicit partonic degrees of freedom, the $\mu_B=0$ chiral crossover sits at $T_{\rm ch} = 200.8\,\mathrm{MeV}$ rather than the $(2+1)$-flavor lattice QCD value $156.5\,\mathrm{MeV}$~\cite{Borsanyi2010,Bazavov2014}. Moreover, in Eq.~\eqref{eq:UMS}, matching the heavy NVG curvature $m_W = 1244.8\,\mathrm{MeV}$ corresponds to $E_{\rm vac}^{1/4} = 517\,\mathrm{MeV}$, whereas canonical SVZ scales ($250\,\mathrm{MeV}$) softly raise $\Lambda_{1.4}$ from $577.9$ to $627.0$ unless Stueckelberg couplings adjust.
+\item \textbf{Non-evidence contract:} All computations in \texttt{Bridge 10} enforce \texttt{evidence\_weight = 0.0} and \texttt{observed\_likelihood = None} as deterministic theoretical audits rather than Bayesian likelihood evidence claims.
+\end{enumerate}
+
+\section{Conclusion}\label{sec:conc}
+
+Evaluating the frozen, zero-refit two-condensate theory \texttt{NVG-Bridge8} without parameter tuning reveals that near-conformal neutron-star cores ($\Delta(M_{\max}) = +0.0108 > 0$, $d_c = 0.1138 < 0.20$, $\gamma = 1.351 < 1.75$, and non-monotonic $c_s^2 = 0.437$) arise naturally inside a purely confined hadronic phase via identically traceless quartic vector self-interactions and Stueckelberg-protected gluon-gap locking ($83\%$ chiral restoration paired with $0.14\%$ gluon-condensate variation). This mechanism survives replacement with the 1-loop Yang--Mills Migdal--Shifman dilaton potential across $E_{\rm vac}^{1/4} = 250\text{--}517\,\mathrm{MeV}$ and maps cleanly onto a Stueckelberg separatrix across the $(T,\mu_B)$ phase diagram.
+
+\section*{Code and Data Availability}
+
+All verification scripts, tests, machine-readable artifacts, and vector figures are openly available under the MIT license at \url{https://github.com/infosave2007/vmf} (Paper~1 archive DOI~\cite{Paper1Zenodo}). Every table and figure in this manuscript is deterministically reproduced via:
+{\scriptsize
+\begin{verbatim}
+python3 -B verification/\
+  nvg_unified_trace_anomaly_dilaton_bridge.py --write
+python3 -B verification/\
+  nvg_unified_trace_anomaly_dilaton_bridge.py --validate
+python3 -B verification/\
+  nvg_paper2_trace_anomaly_figures.py
+python3 -B -m pytest -q verification/\
+  test_nvg_unified_trace_anomaly_dilaton_bridge.py
+\end{verbatim}}
+
+\begin{thebibliography}{99}
+\bibitem{Paper1Zenodo} O.~Kirichenko, \textit{Bounded Two-Condensate Chiral--Gluon Hadronic Field Theory: A Zero-Refit Audit from Nuclear Matter Saturation to Finite Nuclei, Core--Crust Spinodals, and Neutron-Star Asteroseismology}, Preprint DOI: \texttt{10.5281/zenodo.24569907} (2026).
+\bibitem{Fujimoto2022} Y.~Fujimoto, K.~Fukushima, and L.~D.~McLerran, Phys.\ Rev.\ Lett.\ \textbf{129}, 252702 (2022).
+\bibitem{Annala2023} E.~Annala, T.~Gorda, J.~Hirvonen, O.~Komoltsev, A.~Kurkela, J.~N\"attil\"a, and A.~Vuorinen, Nat.\ Commun.\ \textbf{14}, 8451 (2023).
+\bibitem{McLerranPisarski2007} L.~McLerran and R.~D.~Pisarski, Nucl.\ Phys.\ A \textbf{796}, 83 (2007).
+\bibitem{Marczenko2023} M.~Marczenko, L.~McLerran, K.~Redlich, and C.~Sasaki, Phys.\ Rev.\ C \textbf{107}, 025802 (2023).
+\bibitem{SVZ1979} M.~A.~Shifman, A.~I.~Vainshtein, and V.~I.~Zakharov, Nucl.\ Phys.\ B \textbf{147}, 385 (1979).
+\bibitem{MigdalShifman1982} A.~A.~Migdal and M.~A.~Shifman, Phys.\ Lett.\ B \textbf{114}, 445 (1982).
+\bibitem{Schechter1980} J.~Schechter, Phys.\ Rev.\ D \textbf{21}, 3393 (1980).
+\bibitem{Borsanyi2010} S.~Bors\'anyi \textit{et al.}, J.\ High Energy Phys.\ \textbf{11}, 077 (2010).
+\bibitem{Bazavov2014} A.~Bazavov \textit{et al.} (HotQCD Collaboration), Phys.\ Rev.\ D \textbf{90}, 094503 (2014).
+\bibitem{Lalazissis1997} G.~A.~Lalazissis, J.~K\"onig, and P.~Ring, Phys.\ Rev.\ C \textbf{55}, 540 (1997).
+\bibitem{ToddRutel2005} B.~G.~Todd-Rutel and J.~Piekarewicz, Phys.\ Rev.\ Lett.\ \textbf{95}, 122501 (2005).
+\bibitem{Fattoyev2010} F.~J.~Fattoyev, C.~J.~Horowitz, J.~Piekarewicz, and G.~Shen, Phys.\ Rev.\ C \textbf{82}, 055803 (2010).
+\bibitem{Chen2014} W.-C.~Chen and J.~Piekarewicz, Phys.\ Rev.\ C \textbf{90}, 044305 (2014).
+\bibitem{Chen2015} W.-C.~Chen and J.~Piekarewicz, Phys.\ Lett.\ B \textbf{748}, 284 (2015).
+\end{thebibliography}
+
+\end{document}

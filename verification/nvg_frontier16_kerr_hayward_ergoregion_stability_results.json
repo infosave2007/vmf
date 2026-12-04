@@ -1,0 +1,254 @@
+{
+  "M_ergoregion_onset_Msun": 1.9368877622045966,
+  "all_unquenched_mass_gap_cores_unstable": false,
+  "ell_NVG_bag_km": 2.2016728785467903,
+  "evidence_weight": 0.0,
+  "frontier_id": "FRONTIER16_KERR_HAYWARD_ERGOREGION_INSTABILITY_MASS_GAP",
+  "gates": {
+    "G1_ergoregion_onset_theorem_exact_at_1_937_Msun": true,
+    "G2_wronskian_superradiant_flux_conserved_lt_1e4": true,
+    "G3_mass_gap_instability_and_rcrit_computed": true,
+    "G4_negative_controls_subcrit_and_horizonful_stable": true,
+    "all_gates_passed": true
+  },
+  "geometry_benchmarks": [
+    {
+      "M_Msun": 1.5,
+      "Omega_H": null,
+      "Omega_ergo_max": 0.2719245727031636,
+      "a_over_M": 0.9,
+      "delta_min": 0.8919126058721166,
+      "f_eq_min": 0.15668232531355897,
+      "has_ergoregion": false,
+      "is_horizonless": true,
+      "l_tilde": 0.9940112630212584,
+      "r_delta_min": 0.3000000051612341,
+      "r_ergo_in": null,
+      "r_ergo_out": null,
+      "r_f_min": 1.581057032915987,
+      "r_plus": null
+    },
+    {
+      "M_Msun": 2.2,
+      "Omega_H": null,
+      "Omega_ergo_max": 0.5209287685829542,
+      "a_over_M": 0.7,
+      "delta_min": 0.3458652918806339,
+      "f_eq_min": -0.08862628727089383,
+      "has_ergoregion": true,
+      "is_horizonless": true,
+      "l_tilde": 0.6777349520599488,
+      "r_delta_min": 1.3256727097910173,
+      "r_ergo_in": 0.9239879741446927,
+      "r_ergo_out": 1.6709987939599011,
+      "r_f_min": 1.224785152944203,
+      "r_plus": null
+    },
+    {
+      "M_Msun": 2.6,
+      "Omega_H": null,
+      "Omega_ergo_max": 0.6985361714508702,
+      "a_over_M": 0.7,
+      "delta_min": 0.17903910276005414,
+      "f_eq_min": -0.21687488699528457,
+      "has_ergoregion": true,
+      "is_horizonless": true,
+      "l_tilde": 0.5734680363584183,
+      "r_delta_min": 1.3012352243946794,
+      "r_ergo_in": 0.7156085283551679,
+      "r_ergo_out": 1.7961181136127826,
+      "r_f_min": 1.0957028985821493,
+      "r_plus": null
+    },
+    {
+      "M_Msun": 3.5,
+      "Omega_H": null,
+      "Omega_ergo_max": 0.8827284261513001,
+      "a_over_M": 0.85,
+      "delta_min": 0.17670340902420545,
+      "f_eq_min": -0.4835734734072712,
+      "has_ergoregion": true,
+      "is_horizonless": true,
+      "l_tilde": 0.42600482700911074,
+      "r_delta_min": 1.2423323586422361,
+      "r_ergo_in": 0.4903300536986845,
+      "r_ergo_out": 1.8993926966934167,
+      "r_f_min": 0.8987309067487894,
+      "r_plus": null
+    },
+    {
+      "M_Msun": 5.0,
+      "Omega_H": null,
+      "Omega_ergo_max": 0.9822761782233264,
+      "a_over_M": 0.9,
+      "delta_min": 0.07277396494368671,
+      "f_eq_min": -0.8818154627392651,
+      "has_ergoregion": true,
+      "is_horizonless": true,
+      "l_tilde": 0.2982033789063775,
+      "r_delta_min": 1.1699430008578258,
+      "r_ergo_in": 0.325943647542597,
+      "r_ergo_out": 1.9533902149565738,
+      "r_f_min": 0.7085356448957818,
+      "r_plus": null
+    },
+    {
+      "M_Msun": 10.0,
+      "Omega_H": 0.33171926605417884,
+      "Omega_ergo_max": 1.0790044190060992,
+      "a_over_M": 0.9,
+      "delta_min": -0.11016082411372707,
+      "f_eq_min": -1.9871958451623342,
+      "has_ergoregion": true,
+      "is_horizonless": false,
+      "l_tilde": 0.14910168945318875,
+      "r_delta_min": 1.0668962418697228,
+      "r_ergo_in": 0.15524895280398435,
+      "r_ergo_out": 1.9887583229689214,
+      "r_f_min": 0.4463494870783377,
+      "r_plus": 1.3795425182562362
+    }
+  ],
+  "honest_caveats": [
+    "Zero empirical evidence weight (evidence_weight = 0.0).",
+    "Key physical verdict: every spin-lifted horizonless Kerr-Hayward mass-gap core (1.937 M_sun < M < M_crit(a)) develops an equatorial ergoregion AND is unstable under Friedman's ergoregion instability if its core is purely elastic (R_core = 1), driving rapid GW spin-down until either spin drops below horizon formation or core dissipation A_core > A_crit quenches the cavity.",
+    "Scalar (s=0, l=m=2) radial ODE gives an exact lower bound A_crit^(s=0) on required core absorption; spin-2 gravitational Teukolsky superradiance reaches larger single-pass gain (up to ~138% at a/M->1, corresponding to A_crit^(s=2) ~ 0.58), and a full non-separable 2+1D time-domain metric perturbation of the Kerr-Hayward interior remains future work."
+  ],
+  "mass_gap_instability_audits": [
+    {
+      "A_crit_s2_teukolsky_upper_bound": 0.5798319327731092,
+      "M_Msun": 2.2,
+      "R_crit_s2_teukolsky_upper_bound": 0.6482037235521644,
+      "a_over_M": 0.7,
+      "l_tilde": 0.6777349520599488,
+      "r_ergo_in": 0.9239879741446927,
+      "r_ergo_out": 1.6709987939599011,
+      "superradiance_scalar_s0": {
+        "A_crit_min_core_absorption": 6.32514313148036e-08,
+        "R_crit_max_reflectivity": 0.9999999683742838,
+        "Z_SR_max": 6.325143520058418e-08,
+        "max_wronskian_rel_err": 6.347170361857272e-16,
+        "omega_peak_M": 0.675343398631951,
+        "omega_threshold_M": 0.7034827069082824
+      },
+      "unquenched_regular_core_mode": {
+        "M_omega_I": -0.07888509631547405,
+        "M_omega_R": 0.9726180641130968,
+        "cavity_round_trip_M": 24.101521925523436,
+        "converged": true,
+        "f_GW_quad_Hz": 28570.658658439945,
+        "f_mode_Hz": 14285.329329219972,
+        "is_unstable_omega_I_gt_0": false,
+        "residual_norm": 1.434591230164692e-13,
+        "tau_ergo_ms": 0.13736536545645764,
+        "tau_ergo_s": 0.00013736536545645763
+      }
+    },
+    {
+      "A_crit_s2_teukolsky_upper_bound": 0.5798319327731092,
+      "M_Msun": 2.6,
+      "R_crit_s2_teukolsky_upper_bound": 0.6482037235521644,
+      "a_over_M": 0.7,
+      "l_tilde": 0.5734680363584183,
+      "r_ergo_in": 0.7156085283551679,
+      "r_ergo_out": 1.7961181136127826,
+      "superradiance_scalar_s0": {
+        "A_crit_min_core_absorption": 3.695262117409115e-07,
+        "R_crit_max_reflectivity": 0.9999998152368771,
+        "Z_SR_max": 3.695263481873212e-07,
+        "max_wronskian_rel_err": 1.1140710923157994e-15,
+        "omega_peak_M": 0.151985401620263,
+        "omega_threshold_M": 0.8281255857514329
+      },
+      "unquenched_regular_core_mode": {
+        "M_omega_I": 8.687735277471326e-11,
+        "M_omega_R": 0.05818321310333967,
+        "cavity_round_trip_M": 31.983836101996886,
+        "converged": true,
+        "f_GW_quad_Hz": 1446.1886711265902,
+        "f_mode_Hz": 723.0943355632951,
+        "is_unstable_omega_I_gt_0": true,
+        "residual_norm": 2.6589941034707445e-12,
+        "tau_ergo_ms": 147406384.45374,
+        "tau_ergo_s": 147406.38445374
+      }
+    },
+    {
+      "A_crit_s2_teukolsky_upper_bound": 0.5798319327731092,
+      "M_Msun": 3.5,
+      "R_crit_s2_teukolsky_upper_bound": 0.6482037235521644,
+      "a_over_M": 0.85,
+      "l_tilde": 0.42600482700911074,
+      "r_ergo_in": 0.4903300536986845,
+      "r_ergo_out": 1.8993926966934167,
+      "superradiance_scalar_s0": {
+        "A_crit_min_core_absorption": 4.629590230709191e-05,
+        "R_crit_max_reflectivity": 0.9999768517809264,
+        "Z_SR_max": 4.629804571676388e-05,
+        "max_wronskian_rel_err": 2.1651273383944506e-15,
+        "omega_peak_M": 0.3189089668891948,
+        "omega_threshold_M": 1.1109533682615393
+      },
+      "unquenched_regular_core_mode": {
+        "M_omega_I": 7.85339397006499e-08,
+        "M_omega_R": 0.21050343433426696,
+        "cavity_round_trip_M": 32.66482351831896,
+        "converged": true,
+        "f_GW_quad_Hz": 3886.795966927915,
+        "f_mode_Hz": 1943.3979834639574,
+        "is_unstable_omega_I_gt_0": true,
+        "residual_norm": 3.820927534431438e-13,
+        "tau_ergo_ms": 219512.96957558056,
+        "tau_ergo_s": 219.51296957558057
+      }
+    },
+    {
+      "A_crit_s2_teukolsky_upper_bound": 0.5798319327731092,
+      "M_Msun": 5.0,
+      "R_crit_s2_teukolsky_upper_bound": 0.6482037235521644,
+      "a_over_M": 0.9,
+      "l_tilde": 0.2982033789063775,
+      "r_ergo_in": 0.325943647542597,
+      "r_ergo_out": 1.9533902149565738,
+      "superradiance_scalar_s0": {
+        "A_crit_min_core_absorption": 0.0001153629207704121,
+        "R_crit_max_reflectivity": 0.9999423168759434,
+        "Z_SR_max": 0.00011537623090918103,
+        "max_wronskian_rel_err": 6.3529224495461536e-15,
+        "omega_peak_M": 0.3938238711029155,
+        "omega_threshold_M": 1.3719274198257303
+      },
+      "unquenched_regular_core_mode": {
+        "M_omega_I": 2.3584777919765633e-06,
+        "M_omega_R": 0.5101295989426272,
+        "cavity_round_trip_M": 48.50652106316369,
+        "converged": true,
+        "f_GW_quad_Hz": 6593.42576445839,
+        "f_mode_Hz": 3296.712882229195,
+        "is_unstable_omega_I_gt_0": true,
+        "residual_norm": 1.654069496844354e-14,
+        "tau_ergo_ms": 10442.097365153004,
+        "tau_ergo_s": 10.442097365153003
+      }
+    }
+  ],
+  "max_wronskian_rel_err": 1.2393056772826805e-13,
+  "negative_controls": {
+    "horizonful_10_0_Msun_a09": {
+      "R_core_effective": 0.0,
+      "R_crit_scalar": 0.999800808304651,
+      "Z_SR_max_kerr_hayward": 0.0003985024543140536,
+      "is_horizonless": false,
+      "stable_against_ergoregion_instability": true
+    },
+    "subcritical_1_50_Msun": {
+      "has_ergoregion": false,
+      "min_f_eq": 0.15672390392589008,
+      "strictly_immune_to_friedman": true
+    }
+  },
+  "observed_likelihood": null,
+  "schema_version": "nvg_frontier16_kerr_hayward_ergoregion_stability.v1",
+  "source_sha256": "c1d6994c1dfb9bfe2b18896457c41b03b5236fcf729054033b9e63b4f4fd514b",
+  "status": "PASS_KERR_HAYWARD_ERGOREGION_INSTABILITY_AUDIT_ZERO_EVIDENCE"
+}

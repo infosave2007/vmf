@@ -1,0 +1,99 @@
+{
+  "M_DUrca_threshold_Msun": 1.917,
+  "cooling_sequences": [
+    {
+      "CasA_10yr_drop_percent": 0.14081263072320943,
+      "M_Msun": 1.2,
+      "T_s_inf_MK_at_1e4yr_Vela": 1.0255226679324725,
+      "T_s_inf_MK_at_1e5yr_B0656": 0.41283066411409336,
+      "T_s_inf_MK_at_330yr_CasA": 2.5538125074291154,
+      "energy_balance_rel_err": 0.0015826198984144639,
+      "has_direct_Urca": false,
+      "max_proton_frac": 0.10725527291995811
+    },
+    {
+      "CasA_10yr_drop_percent": 3.781419311922588,
+      "M_Msun": 1.4,
+      "T_s_inf_MK_at_1e4yr_Vela": 1.0305947401276057,
+      "T_s_inf_MK_at_1e5yr_B0656": 0.3950637977924265,
+      "T_s_inf_MK_at_330yr_CasA": 1.8256375091722459,
+      "energy_balance_rel_err": 6.980975486342853e-05,
+      "has_direct_Urca": false,
+      "max_proton_frac": 0.11544847352400593
+    },
+    {
+      "CasA_10yr_drop_percent": 0.4787808036529034,
+      "M_Msun": 1.6,
+      "T_s_inf_MK_at_1e4yr_Vela": 1.026396202242562,
+      "T_s_inf_MK_at_1e5yr_B0656": 0.37197665854814116,
+      "T_s_inf_MK_at_330yr_CasA": 1.4191388980735204,
+      "energy_balance_rel_err": 0.0007413763672290681,
+      "has_direct_Urca": false,
+      "max_proton_frac": 0.12373095691215204
+    },
+    {
+      "CasA_10yr_drop_percent": 0.41846487584360936,
+      "M_Msun": 1.8,
+      "T_s_inf_MK_at_1e4yr_Vela": 1.003591297833381,
+      "T_s_inf_MK_at_1e5yr_B0656": 0.3386573331397065,
+      "T_s_inf_MK_at_330yr_CasA": 1.406952422484112,
+      "energy_balance_rel_err": 0.00043410554101925517,
+      "has_direct_Urca": false,
+      "max_proton_frac": 0.13224474011760842
+    },
+    {
+      "CasA_10yr_drop_percent": 0.21461834657448695,
+      "M_Msun": 1.96,
+      "T_s_inf_MK_at_1e4yr_Vela": 0.460884639074135,
+      "T_s_inf_MK_at_1e5yr_B0656": 0.09299963019022618,
+      "T_s_inf_MK_at_330yr_CasA": 0.6085720347798546,
+      "energy_balance_rel_err": 0.0001715971625228229,
+      "has_direct_Urca": true,
+      "max_proton_frac": 0.13987823468216226
+    },
+    {
+      "CasA_10yr_drop_percent": 0.2516537135404221,
+      "M_Msun": 2.04,
+      "T_s_inf_MK_at_1e4yr_Vela": 0.36051125073175366,
+      "T_s_inf_MK_at_1e5yr_B0656": 0.05680360765577552,
+      "T_s_inf_MK_at_330yr_CasA": 0.5049211054514663,
+      "energy_balance_rel_err": 0.00018266961935778153,
+      "has_direct_Urca": true,
+      "max_proton_frac": 0.14455126612961988
+    }
+  ],
+  "evidence_weight": 0.0,
+  "frontier_id": "FRONTIER11_GR_ISOTHERMAL_COOLING_DURCA_AND_CASA_PBF",
+  "gates": {
+    "G1_isothermal_gr_cooling_energy_balance_lt_5pct": true,
+    "G2_minimal_cooling_below_durca_matches_middle_aged_band": true,
+    "G3_fast_durca_cooling_activates_above_1_92_Msun": true,
+    "G4_pbf_reproduces_cas_a_rapid_cooling_slope_window": true,
+    "all_gates_passed": true
+  },
+  "honest_caveats": [
+    "Zero empirical evidence weight (evidence_weight = 0.0).",
+    "Cas A ~2-4%/decade slope depends on assumed neutron 3P2 superfluidity Tc profile (4.02e8 K peak) and carbon envelope composition; this audit unblocks the GR thermal transport differential equation solver on NVG-Bridge8 profiles."
+  ],
+  "inherited_winner_zero_refit": {
+    "L_MeV": 60.0,
+    "Lambda_1_4": 575.289393489635,
+    "M_eff_over_M_N": 0.62,
+    "M_max_Msun": 2.093313062031398,
+    "R_1_4_km": 12.949524635145597,
+    "V0_minus_S_MeV": 640.9740670005253,
+    "abs_j_eff_diff_MeV": 0.6725666387106166,
+    "b6_MeV_minus2": 1.7132267987396961e-09,
+    "causality_pass": true,
+    "global_stability_pass": true,
+    "j_eff_011_MeV": 11.808582709888807,
+    "max_cs2_up_to_10n0": 0.4368503035601129,
+    "n0_fm3": 0.16,
+    "passes_primary_gate": true,
+    "zeta_RMF": 0.0165
+  },
+  "observed_likelihood": null,
+  "schema_version": "nvg_frontier11_ns_cooling_cas_a.v1",
+  "source_sha256": "a2fc12aaff3ed62392a83b83babed3d04115a503596ee5b97d4e223a59a3ebf2",
+  "status": "PASS_NS_COOLING_DURCA_AND_CASA_PBF_ZERO_EVIDENCE"
+}

@@ -1,0 +1,152 @@
+\documentclass[aps,prc,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\begin{document}
+
+\title{Zero-Refit Superheavy Shell Closures at $Z = 120$ and \texttt{NVG-Bench}:\\
+A Reproducible 10-Gate Cross-Scale Benchmark for Covariant Hadronic Field Theories}
+
+\author{Oleg Kirichenko}
+\email{urevich55@gmail.com}
+\affiliation{Independent Researcher; Verification Archive: \texttt{github.com/infosave2007/vmf}}
+
+\date{November 28, 2026}
+
+\begin{abstract}
+Predicting the center of the superheavy island of stability without refitting finite-nucleus shell parameters remains a decisive out-of-sample test for covariant hadronic energy density functionals. Simultaneously, comparing competing nuclear field theories across disjoint sectors requires an automated, standardized cross-scale suite. Combining \texttt{Frontiers~2} and~\texttt{6} (\texttt{evidence\_weight = 0.0}, $k_{\rm fin,nuc} = 0$), I present two tightly coupled results: (i) Solving self-consistent spherical Chebyshev-spectral Dirac--Hartree--BCS equations across $Z = 112\text{–}126$ ($N = 172, 184, 196$) with \emph{zero finite-nucleus parameter adjustments} singles out **$Z = 120$**—ahead of both $Z = 114$ and $Z = 126$—as the dominant proton shell closure along $N = 184$ ($\delta_{2p} = 4.613\,\mathrm{MeV}$, single-particle $2f_{5/2}\text{–}3p_{3/2}$ gap $\Delta\varepsilon_p^{\rm sp} = 2.009\,\mathrm{MeV}$ vs.\ $3.816/1.562\,\mathrm{MeV}$ at $Z=114$ and $1.831/0.604\,\mathrm{MeV}$ at $Z=126$), while predicting a strongly doubly-magic configuration at **$(Z = 120, N = 172)$** ($\delta_{2p} = 6.975\,\mathrm{MeV}$, $\delta_{2n} = 5.106\,\mathrm{MeV}$). Box-refinement checks on $^{304}120$ ($R_{\max} = 22$ vs.\ $25\,\mathrm{fm}$) converge to $|\Delta(B/A)| = 1.10\times 10^{-5}\,\mathrm{MeV}$ and $|\Delta R_{\rm ch}| = 8.45\times 10^{-8}\,\mathrm{fm}$, and all five live relativistic mean-field (RMF) baselines (\texttt{NL3}, \texttt{FSUGold}, \texttt{IU-FSU}, \texttt{FSUGold2}, \texttt{FSUGarnet}) also select $Z = 120$ at $N = 184$. Predicted spherical $\alpha$-decay chains are tabulated for $^{294}\mathrm{Og}$ and $^{304}120$ ($Q_\alpha = 12.10\,\mathrm{MeV}$, $\log_{10} T_{1/2}/\mathrm{s} = -3.30$). (ii) I release \texttt{nvg\_bench}, an open-source, reproducible 10-gate Python benchmark running in $4.02\,\mathrm{s}$ per model (via single-thread BLAS spectral stabilization), evaluating vacuum boundedness, empirical saturation, $10\,n_0$ causality, PSR~J0740+6620 mass, GW170817/NICER compactness, zero nuclear refitting ($k_{\rm fin,nuc} = 0$), finite-nuclei convergence ($^{208}\mathrm{Pb}$, $^{48}\mathrm{Ca}$), near-conformal positive trace anomaly, hot BNS $\Gamma_{\rm th} > 1.3$, and RHIC BES kurtosis suppression. Frozen \texttt{NVG-Bridge8} passes **10/10** gates cleanly, strictly outperforming \texttt{FSUGold} (`8/10`), \texttt{IU-FSU} (`7/10`), \texttt{FSUGarnet} (`6/10`), \texttt{NL3} (`5/10`), and \texttt{FSUGold2} (`5/10`).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Experimental synthesis programs at JINR/Dubna, GSI, and RIKEN have reached $^{294}\mathrm{Og}$ ($Z = 118$) and now target Elements $119$ and $120$~\cite{Oganessian2006,Oganessian2015}. Whereas nonrelativistic Skyrme parameterizations historically favored $Z = 114$ or $Z = 126$, relativistic mean-field (RMF) functionals with large spin--orbit splitting driven by small Dirac effective masses frequently shift the proton shell closure to $Z = 120$~\cite{Rutz1997,Bender1999,Agbemava2015}. However, standard RMF parameter sets are directly calibrated to finite-nucleus masses and charge radii ($k_{\rm fin,nuc} = 4\text{–}5$), making any superheavy shell prediction partially entangled with finite-nucleus surface fits~\cite{Lalazissis1997,ToddRutel2005,Fattoyev2010,ChenPiekarewicz2014,ChenPiekarewicz2015}.
+
+In \texttt{NVG-Bridge8} (Papers~1--3~\cite{Paper1Zenodo,Paper2Zenodo,Paper3Zenodo}), every parameter is locked strictly at infinite nuclear saturation ($k_{\rm bulk} = 6$, **$k_{\rm fin,nuc} = 0$**), transforming finite nuclei—and especially extrapolated superheavy isotopes—into pure zero-refit predictions. To formalize both this out-of-sample superheavy check (\texttt{Frontier~2}) and cross-sector benchmarking against established RMF Lagrangians (\texttt{Frontier~6}), this paper establishes the $Z = 120$ island structure and releases the open \texttt{nvg\_bench} package.
+
+\section{Zero-Refit Superheavy Island Around $Z = 120$}\label{sec:superheavy}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper6_superheavy_nvgbench/fig1_superheavy_proton_neutron_shell_gaps.pdf}
+\caption{(a) Zero-refit ($k_{\rm fin,nuc} = 0$) two-proton shell gap $\delta_{2p}(Z,N)$ across $Z = 112\text{–}126$ along $N = 184$ and $N = 172$, isolating a decisive proton closure peak at **$Z = 120$** ($\delta_{2p} = 4.613$ and $6.975\,\mathrm{MeV}$). (b) Simultaneous two-nucleon ($\delta_{2p}, \delta_{2n}$) and single-particle ($\Delta\varepsilon_p^{\rm sp}, \Delta\varepsilon_n^{\rm sp}$) gaps at $Z = 120$, revealing a strongly doubly-magic configuration at $(Z = 120, N = 172)$ alongside the canonical $N = 184$ isotone.}
+\label{fig:1}
+\end{figure*}
+
+Solving the spherical Chebyshev-spectral Dirac--Hartree--BCS equations (\texttt{EvenChebyshevGrid}, box $R_{\max} = 22\,\mathrm{fm}$, refined against $25\,\mathrm{fm}$) verifies all numerical invariants strictly: eigenvalue vs.\ direct energy density identity holds to $\le 2.47\times 10^{-7}\,\mathrm{MeV}/A$, relative field and particle residuals remain $< 8.28\times 10^{-8}$, and enlarging $R_{\max}$ from $22$ to $25\,\mathrm{fm}$ on $^{304}120$ shifts $B/A$ by just $1.10\times 10^{-5}\,\mathrm{MeV}$ and $R_{\rm ch}$ by $8.45\times 10^{-8}\,\mathrm{fm}$.
+
+\begin{table}[t]
+\caption{Zero-refit \texttt{NVG-Bridge8} spherical Dirac--Hartree properties along the $N = 184$ isotone chain (\texttt{Frontier~2}, $k_{\rm fin,nuc} = 0$).}
+\label{tab:superheavy}
+\begin{ruledtabular}
+{\scriptsize
+\begin{tabular}{cccccc}
+$Z$ & $B/A$ (MeV) & $R_{\rm ch}$ (fm) & $\Delta R_{np}$ (fm) & $\delta_{2p}$ (MeV) & $\Delta\varepsilon_p^{\rm sp}$ (MeV) [transition] \\
+\hline
+$112$ & $-6.899$ & $6.141$ & $0.212$ & $0.671$ & $0.000$ [$2f_{7/2}\text{--}2f_{5/2}$] \\
+$114$ & $-6.881$ & $6.156$ & $0.199$ & $3.816$ & $1.562$ [$2f_{7/2}\text{--}2f_{5/2}$] \\
+$118$ & $-6.819$ & $6.193$ & $0.174$ & $0.704$ & $0.000$ [$2f_{5/2}\text{--}3p_{3/2}$] \\
+$\mathbf{120}$ & $\mathbf{-6.785}$ & $\mathbf{6.210}$ & $\mathbf{0.162}$ & $\mathbf{4.613}$ & $\mathbf{2.009}$ [$2f_{5/2}\text{--}3p_{3/2}$] \\
+$124$ & $-6.687$ & $6.242$ & $0.136$ & $2.010$ & $0.715$ [$3p_{3/2}\text{--}3p_{1/2}$] \\
+$126$ & $-6.632$ & $6.260$ & $0.124$ & $1.831$ & $0.604$ [$3p_{1/2}\text{--}1i_{11/2}$] \\
+\end{tabular}}
+\end{ruledtabular}
+\end{table}
+
+Table~\ref{tab:superheavy} and Fig.~\ref{fig:1} establish a sharp hierarchy: along $N = 184$, **$Z = 120$** achieves the largest two-proton gap $\delta_{2p} = 4.613\,\mathrm{MeV}$ and largest single-particle gap $\Delta\varepsilon_p^{\rm sp} = 2.009\,\mathrm{MeV}$ ($2f_{5/2}\text{–}3p_{3/2}$), clearly beating $Z = 114$ ($3.816/1.562\,\mathrm{MeV}$) and strongly dominating $Z = 126$ ($1.831/0.604\,\mathrm{MeV}$). Moving to $N = 172$, the isotope $^{292}120$ forms an even deeper doubly-magic closure ($\delta_{2p} = 6.975\,\mathrm{MeV}$, $\delta_{2n} = 5.106\,\mathrm{MeV}$, $\Delta\varepsilon_n^{\rm sp} = 2.705\,\mathrm{MeV}$ vs.\ $1.561\,\mathrm{MeV}$ at $N = 184$).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper6_superheavy_nvgbench/fig2_superheavy_alpha_chains_and_rmf_comparison.pdf}
+\caption{(a) Spherical zero-refit $\alpha$-decay $Q_\alpha$ chains for $^{294}\mathrm{Og}$ (compared against Dubna measurements~\cite{Oganessian2006,Oganessian2015}) and predicted $^{304}120$. (b) Proton single-particle gap comparison at $Z = 114, 120, 126$ ($N = 184$) across \texttt{NVG-Bridge8} and five live RMF baselines, demonstrating unanimous relativistic $Z = 120$ selection.}
+\label{fig:2}
+\end{figure*}
+
+Spherical $\alpha$-decay $Q_\alpha$ values and Viola--Seaborg half-life estimates (Fig.~\ref{fig:2}(a)) track the $^{294}\mathrm{Og} \to {}^{290}\mathrm{Lv} \to {}^{286}\mathrm{Fl}$ decay energies ($12.67, 13.12\,\mathrm{MeV}$ vs.\ experimental $11.81, 11.00\,\mathrm{MeV}$, with spherical-shape underestimation at deformed $^{286}\mathrm{Fl} \to {}^{282}\mathrm{Cn}$: $7.65$ vs.\ $10.35\,\mathrm{MeV}$), while forecasting $Q_\alpha = 12.10, 11.10, 11.64\,\mathrm{MeV}$ ($\log_{10} T_{1/2}/\mathrm{s} = -3.30, -1.48, -3.36$) along the $^{304}120 \to {}^{300}\mathrm{Og} \to {}^{296}\mathrm{Lv} \to {}^{292}\mathrm{Fl}$ chain. Furthermore, across all six covariant functionals run in the same solver (Fig.~\ref{fig:2}(b)), $Z = 120$ uniformly beats $Z = 114$ and $Z = 126$, confirming this signature as a robust relativistic spin--orbit feature achieved here with zero finite-nucleus parameters ($k_{\rm fin,nuc}=0$).
+
+\section{\texttt{NVG-Bench}: An Open 10-Gate Cross-Scale Scorecard}\label{sec:nvgbench}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper6_superheavy_nvgbench/fig3_nvg_bench_10gate_matrix.pdf}
+\caption{Complete 10-gate \texttt{NVG-Bench} cross-scale scorecard comparing frozen \texttt{NVG-Bridge8} ($10/10$) against five standard covariant RMF models across vacuum stability, nuclear saturation, dense-matter causality, PSR~J0740+6620, GW170817/NICER, zero nuclear refit, finite nuclei, near-conformal trace anomaly, BNS post-merger $\Gamma_{\rm th}$, and RHIC BES kurtosis suppression.}
+\label{fig:3}
+\end{figure*}
+
+To eliminate selective sector-by-sector comparisons, I package all canonical cross-scale tests into the standalone Python suite \texttt{nvg\_bench} (\texttt{python3 -B -m nvg\_bench}). Pinning single-threaded BLAS/Accelerate execution (\texttt{VECLIB\_MAXIMUM\_THREADS=1}, \texttt{OPENBLAS\_NUM\_THREADS=1}) removes dense eigensolver thread contention, cutting full finite-nucleus plus EOS runtime to just **$4.02\,\mathrm{s}$** for \texttt{NVG-Bridge8} and $14.8\text{–}19.3\,\mathrm{s}$ for each RMF comparator.
+
+\begin{table}[t]
+\caption{\texttt{NVG-Bench} cross-scale summary across 10 standardized gates (\texttt{Frontier~6}, \texttt{evidence\_weight = 0.0}).}
+\label{tab:nvgbench}
+\begin{ruledtabular}
+{\scriptsize
+\begin{tabular}{lccccccc}
+Model & $k_{\rm fin}$ & Score & $M_{\max}$ & $\Lambda_{1.4}$ & $R_{1.4}$ & Time & Failed Gates \\
+ & & & $(M_\odot)$ & & (km) & (s) & \\
+\hline
+\textbf{NVG-Bridge8} & $\mathbf{0}$ & \textbf{10/10} & $2.096$ & $577.1$ & $12.957$ & $\mathbf{4.02}$ & \textbf{None} \\
+\texttt{FSUGold}~\cite{ToddRutel2005} & $5$ & $8/10$ & $1.722$ & $403.5$ & $12.464$ & $16.82$ & G4, G6 \\
+\texttt{IU-FSU}~\cite{Fattoyev2010} & $5$ & $7/10$ & $1.939$ & $499.8$ & $12.611$ & $15.90$ & G1, G4, G6 \\
+\texttt{FSUGarnet}~\cite{ChenPiekarewicz2015} & $5$ & $6/10$ & $2.066$ & $623.3$ & $13.009$ & $14.77$ & G1, G4, G5, G6 \\
+\texttt{NL3}~\cite{Lalazissis1997} & $4$ & $5/10$ & $2.774$ & $1275.3$ & $14.838$ & $19.29$ & G1, G2, G5, G6, G8 \\
+\texttt{FSUGold2}~\cite{ChenPiekarewicz2014} & $5$ & $5/10$ & $2.072$ & $873.7$ & $14.128$ & $14.83$ & G1, G2, G4, G5, G6 \\
+\end{tabular}}
+\end{ruledtabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper6_superheavy_nvgbench/fig4_nvg_bench_cross_scale_observables_and_runtime.pdf}
+\caption{(a) Simultaneous PSR~J0740+6620 ($M_{\max} \ge 2.08\,M_\odot$)~\cite{Fonseca2021} and GW170817 ($\Lambda_{1.4} \le 580$)~\cite{Abbott2018} acceptance window across all six models evaluated by \texttt{nvg\_bench}. (b) Wall-clock execution times demonstrating the $4.02\,\mathrm{s}$ full 10-gate passport for \texttt{NVG-Bridge8}.}
+\label{fig:4}
+\end{figure*}
+
+Figure~\ref{fig:3}, Table~\ref{tab:nvgbench}, and Fig.~\ref{fig:4} showcase the head-to-head verdict:
+\begin{itemize}
+\item \texttt{NVG-Bridge8} ($k_{\rm fin,nuc} = 0$) clears all **10/10** gates simultaneously: bounded-below vacuum (`G1`), exact saturation ($B/A = -16.000, K = 240.0, J = 31.00, L = 60.00\,\mathrm{MeV}$, `G2`), causality ($c_s^2 \le 0.437$ up to $10\,n_0$, `G3`), $M_{\max} = 2.096\,M_\odot$ (`G4`), $\Lambda_{1.4} = 577.1$ and $R_{1.4} = 12.957\,\mathrm{km}$ (`G5`), zero nuclear refit (`G6`), $^{208}\mathrm{Pb}/^{48}\mathrm{Ca}$ Dirac--Hartree convergence (`G7`), positive central trace anomaly $\Delta = +0.011$ (`G8`), BNS thermal index $\Gamma_{\rm th}(2n_0, 30\,\mathrm{MeV}) = 1.958$ (`G9`), and RHIC BES kurtosis suppression $\kappa\sigma^2(7.7\,\mathrm{GeV}) = 0.277$ (`G10`)~\cite{Fujimoto2022,Annala2023,Abdallah2021}.
+\item All five standard RMFs fail `G6` ($k_{\rm fin,nuc} = 4\text{–}5$), every RMF except \texttt{NL3} misses $M_{\max} \ge 2.08\,M_\odot$ (`G4`)—while \texttt{NL3} breaks vacuum boundedness (`G1`), empirical saturation (`G2`), GW170817 tidal limits (`G5`, $\Lambda_{1.4} = 1275.3$), and core near-conformality (`G8`).
+\end{itemize}
+
+\section{Honest Scientific Boundaries and Availability}\label{sec:scope}
+
+Every diagnostic maintains \texttt{evidence\_weight = 0.0} and \texttt{observed\_likelihood = None}. Specifically: (1) the superheavy Dirac--Hartree solver enforces spherical symmetry, so quadrupole deformation effects between $^{286}\mathrm{Fl}$ and $^{294}\mathrm{Og}$ remain outside its scope; (2) superheavy proton-drip and fission lifetimes require axially deformed calculations; and (3) \texttt{NVG-Bridge8} predicts $^{208}\mathrm{Pb}$ $\Delta R_{np} = 0.196\,\mathrm{fm}$ in the intermediate window between CREX~\cite{Adhikari2022} and PREX-2~\cite{Adhikari2021}.
+
+The \texttt{nvg\_bench} package and verification suite are openly archived at \url{https://github.com/infosave2007/vmf}:
+{\scriptsize
+\begin{verbatim}
+python3 -B -m nvg_bench
+python3 -B verification/nvg_frontier2_superheavy_island.py --write
+python3 -B verification/nvg_frontier6_bench_scorecard.py --write
+python3 -B -m pytest -q verification/test_nvg_six_frontiers.py
+\end{verbatim}}
+
+\begin{thebibliography}{99}
+\bibitem{Paper1Zenodo} O.~Kirichenko, Preprint DOI: \texttt{10.5281/zenodo.24569907} (2026).
+\bibitem{Paper2Zenodo} O.~Kirichenko, Preprint DOI: \texttt{10.5281/zenodo.24628701} (2026).
+\bibitem{Paper3Zenodo} O.~Kirichenko, Preprint DOI: \texttt{10.5281/zenodo.24630004} (2026).
+\bibitem{Oganessian2006} Yu.~Ts.~Oganessian \textit{et al.}, Phys.\ Rev.\ C \textbf{74}, 044602 (2006).
+\bibitem{Oganessian2015} Yu.~Ts.~Oganessian and V.~K.~Utyonkov, Rep.\ Prog.\ Phys.\ \textbf{78}, 036301 (2015).
+\bibitem{Rutz1997} K.~Rutz, M.~Bender, T.~B\"urvenich, T.~Schilling, P.-G.~Reinhard, J.~A.~Maruhn, and W.~Greiner, Phys.\ Rev.\ C \textbf{56}, 238 (1997).
+\bibitem{Bender1999} M.~Bender, K.~Rutz, P.-G.~Reinhard, J.~A.~Maruhn, and W.~Greiner, Phys.\ Rev.\ C \textbf{60}, 034304 (1999).
+\bibitem{Agbemava2015} S.~E.~Agbemava, A.~V.~Afanasjev, A.~Taninah, and A.~Gyawali, Phys.\ Rev.\ C \textbf{99}, 034316 (2019).
+\bibitem{Lalazissis1997} G.~A.~Lalazissis, J.~K\"onig, and P.~Ring, Phys.\ Rev.\ C \textbf{55}, 540 (1997).
+\bibitem{ToddRutel2005} B.~G.~Todd-Rutel and J.~Piekarewicz, Phys.\ Rev.\ Lett.\ \textbf{95}, 122501 (2005).
+\bibitem{Fattoyev2010} F.~J.~Fattoyev, C.~J.~Horowitz, J.~Piekarewicz, and G.~Shen, Phys.\ Rev.\ C \textbf{82}, 055803 (2010).
+\bibitem{ChenPiekarewicz2014} W.-C.~Chen and J.~Piekarewicz, Phys.\ Rev.\ C \textbf{90}, 044305 (2014).
+\bibitem{ChenPiekarewicz2015} W.-C.~Chen and J.~Piekarewicz, Phys.\ Lett.\ B \textbf{748}, 284 (2015).
+\bibitem{Adhikari2021} D.~Adhikari \textit{et al.} (PREX Collaboration), Phys.\ Rev.\ Lett.\ \textbf{126}, 172502 (2021).
+\bibitem{Adhikari2022} D.~Adhikari \textit{et al.} (CREX Collaboration), Phys.\ Rev.\ Lett.\ \textbf{129}, 042501 (2022).
+\bibitem{Abbott2018} B.~P.~Abbott \textit{et al.} (LIGO Scientific and Virgo Collaborations), Phys.\ Rev.\ Lett.\ \textbf{121}, 161101 (2018).
+\bibitem{Fonseca2021} E.~Fonseca \textit{et al.}, Astrophys.\ J.\ Lett.\ \textbf{915}, L12 (2021).
+\bibitem{Miller2021} M.~C.~Miller \textit{et al.}, Astrophys.\ J.\ Lett.\ \textbf{918}, L28 (2021).
+\bibitem{Fujimoto2022} Y.~Fujimoto, K.~Fukushima, L.~D.~McLerran, and M.~Praszalowicz, Phys.\ Rev.\ Lett.\ \textbf{129}, 252702 (2022).
+\bibitem{Annala2023} E.~Annala \textit{et al.}, Nature Commun.\ \textbf{14}, 8451 (2023).
+\bibitem{Abdallah2021} M.~S.~Abdallah \textit{et al.} (STAR Collaboration), Phys.\ Rev.\ Lett.\ \textbf{127}, 262301 (2021).
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,140 @@
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\begin{document}
+
+\title{Hayward Hawking Evaporation and Page-Curve Remnant Plateaus,\\
+$^{229}\mathrm{Th}$ Nuclear-Clock Vacuum-Drift Bounds, and Tabletop\\
+Quantum Gravity Tests in NVG/VMF}
+
+\author{Oleg Kirichenko}
+\email{urevich55@gmail.com}
+\affiliation{Independent Researcher; Verification Archive: \texttt{github.com/infosave2007/vmf}}
+
+\date{November 30, 2026}
+
+\begin{abstract}
+Within the zero-refit Null-Vector Gravity / Vacuum Mass Fraction (\texttt{NVG/VMF}) effective field theory anchored to frozen two-condensate saturation \texttt{NVG-Bridge8} (\texttt{evidence\_weight = 0.0}, $\rho_c = U_W(0) = 1.4292\times 10^{11}\,\mathrm{MeV}^4$, Hayward length $\ell_{\rm NVG} = 2.2017\,\mathrm{km}$, $M_{\rm crit} = 1.9369\,M_\odot$), I analyze three precision gravitational and quantum-frontier tests (\texttt{Frontiers~22}, \texttt{23}, and \texttt{24}): (i)~Evaluating exact Hayward black-hole thermodynamics proves an exact Davies heat-capacity phase transition at $r_+/\ell_{\rm NVG}=3$ ($M_{\rm Davies} = 2.5161\,M_\odot$, $T_{H,\max} = 1.839\times 10^{-8}\,\mathrm{K}$), where $C_V = dM/dT_H$ flips sign from $-8.52\times 10^{55}$ to $+1.78\times 10^{55}\,\mathrm{J/K}$. Integrating Stefan--Boltzmann evaporation from $5.0\,M_\odot$ demonstrates third-law asymptotic freezing onto the extremal remnant $M_{\rm crit} = 1.9369\,M_\odot$ ($r_+^{\rm ext} = \sqrt{3}\ell_{\rm NVG} = 3.8134\,\mathrm{km}$), with the Page entanglement curve saturating at a macroscopic remnant plateau $S_{\rm Page}/S_{\rm BH,0} = 6.88\%$ ($S_{\rm BH}(M_{\rm crit}) = 1.749\times 10^{77}$) rather than returning to zero as in the Schwarzschild control ($< 10^{-3}$). On the macroscopic $\ell_{\rm NVG}$ branch, compact primordial objects below $M_{\rm crit}$ are horizonless ($T_H \equiv 0$) and evade gamma-ray evaporation limits. (ii)~Bridging frozen \texttt{Frontier~14} ($\theta$-dark matter $m_\theta = 52.95\,\mu\mathrm{eV}$, $f_\theta = 12.802\,\mathrm{GHz}$, $f_a = 1.075\times 10^{11}\,\mathrm{GeV}$, $f_{\rm DM} = 0.24$) and \texttt{Frontier~19} (`DESI DR2` cuscuton $w_0=-0.747, w_a=-0.915$) to the $8.3557\,\mathrm{eV}$ $^{229}\mathrm{Th}$ nuclear clock establishes an exact scale-invariance cancellation theorem ($\delta m_q/m_q = \delta W_0/W_0 \implies \delta\omega_{\rm Th}\equiv 0$), an honest null signal for $52.95\,\mu\mathrm{eV}$ $\theta$-DM ($\theta_0 = 2.134\times 10^{-19}$, quadratic shift $3.74\times 10^{-36}$ at $25.605\,\mathrm{GHz}$, confirming microwave haloscopes decisively outperform nuclear clocks there), and a $3\times 10^5\times$ sharper nuclear-clock reach ($|\zeta_{W,\rm DE}| \geq 6.40\times 10^{-14}$) beyond optical atomic clocks above canonical \texttt{NVG}'s QCD-locked $2.73\times 10^{-52}\,\mathrm{yr}^{-1}$ baseline. (iii)~For tabletop Bose--Marletto--Vedral (\texttt{BMV}) micro-diamond interferometry ($m = 10^{-14}\,\mathrm{kg}, d = 200\,\mu\mathrm{m}, \Delta x = 250\,\mu\mathrm{m}$), \texttt{NVG}'s unitary quantum-constraint cuscuton sector ($\mathcal{L}_X + 2X\mathcal{L}_{XX} \equiv 0$) yields gravitational Bell violation $S_{\rm CHSH} = 2.0156$ at $\tau = 2.0\,\mathrm{s}$ and $2\sqrt{2} = 2.8284$ at $\tau_\pi = 25.02\,\mathrm{s}$ (with vanishing $U(1)_B$ Yukawa and $2.33\%$ Casimir--Polder floor), whereas classical/stochastic LOCC gravity fails entanglement strictly ($C \equiv 0, S_{\rm CHSH} \leq 2$). Pure unitary \texttt{NVG} likewise clears Gran Sasso (\texttt{LNGS}) X-ray heating bounds that exclude proton-scale Penrose--Di\'osi collapse by $4.12\times 10^9\times$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Across \texttt{Papers~1--11}~\cite{Paper1Zenodo,Paper4Zenodo,Paper7Zenodo,Paper9Zenodo,Paper10Zenodo,Paper11Zenodo}, the frozen \texttt{NVG-Bridge8} Lagrangian ($k_{\rm fin,nuc}=0$, vacuum scale $W_0 = 859.0\,\mathrm{MeV}$, $\lambda_W = 1.05$, $\rho_c = 1.4292\times 10^{11}\,\mathrm{MeV}^4$) has been tested across nuclear structure, neutron-star interiors, strong-field quasinormal ringdowns, and dynamic cosmology. Here I compute three forward precision probes (\texttt{Frontiers~22}, \texttt{23}, and \texttt{24}; strictly \texttt{evidence\_weight = 0.0}, \texttt{observed\_likelihood = None}) spanning black-hole quantum information, nuclear isomer metrology, and tabletop quantum gravity.
+
+\section{Hayward Hawking Evaporation, Davies Point, and Page-Curve Remnants}\label{sec:f22}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper12_hawking_th229_bmv/fig1_hayward_hawking_davies.pdf}
+\caption{(a) Exact Hayward Hawking temperature $T_H(M)$ for frozen $\ell_{\rm NVG} = 2.2017\,\mathrm{km}$ vs.\ Schwarzschild ($\ell=0$). $T_H$ peaks at the analytical Davies transition $M_{\rm Davies} = 2.5161\,M_\odot$ ($T_{H,\max} = 1.839\times 10^{-8}\,\mathrm{K}$) and drops cleanly to zero at $M_{\rm crit} = 1.9369\,M_\odot$. (b) Minimum metric lapse $f_{\min}(M) > 0$ across primordial compact masses $M < M_{\rm crit}$, confirming zero horizon and zero Hawking emission.}
+\label{fig:f22_th}
+\end{figure*}
+
+In geometric units ($G=c=1$), the regular Hayward metric~\cite{Hayward2006,Paper4Zenodo} satisfies $f(r) = 1 - 2M r^2/(r^3 + 2M\ell_{\rm NVG}^2)$. Parameterizing the outer horizon by $u \equiv r_+ / \ell_{\rm NVG} \geq \sqrt{3}$ yields the exact mass $M(u) = \ell_{\rm NVG} u^3/[2(u^2 - 1)]$ and surface gravity
+\begin{equation}
+\kappa(u) = \frac{1 - 3/u^2}{2 \ell_{\rm NVG}\, u}, \qquad
+T_H(u) = \frac{\hbar c}{2\pi k_B}\kappa_{\rm SI}(u).
+\label{eq:hay_kappa}
+\end{equation}
+Setting $d\kappa/du = 0$ establishes two exact analytic landmarks independent of numerical differentiation (Table~\ref{tab:f22} and Fig.~\ref{fig:f22_th}(a)):
+\begin{itemize}
+\item Extremality at $u_{\rm ext} = \sqrt{3}$ gives $r_+^{\rm ext} = \sqrt{3}\ell_{\rm NVG} = 3.8134\,\mathrm{km}$, $M_{\rm crit} = \frac{3\sqrt{3}}{4}\ell_{\rm NVG} = 1.9369\,M_\odot$, $T_H \to 0$ (third law), and finite extremal entropy $S_{\rm BH}(M_{\rm crit}) = 3\pi \ell_{\rm NVG}^2/\ell_{\rm Pl}^2 = 1.7489\times 10^{77}$.
+\item The Davies peak occurs at $u_{\rm D} = 3$ ($r_{+,{\rm D}} = 3\ell_{\rm NVG}$), i.e., $M_{\rm Davies} = \frac{27}{16}\ell_{\rm NVG} = 2.5161\,M_\odot$ ($T_{H,\max} = 1.8392\times 10^{-8}\,\mathrm{K}$, exactly $3/4$ of Schwarzschild at equal mass). Heat capacity $C_V = dM/dT_H$ switches sign from $-8.52\times 10^{55}\,\mathrm{J/K}$ ($M = 5\,M_\odot$) to $+1.78\times 10^{55}\,\mathrm{J/K}$ ($M_{\rm crit} < M < M_{\rm Davies}$), creating a thermodynamically stable cooling branch.
+\end{itemize}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper12_hawking_th229_bmv/fig2_evaporation_and_page_curve.pdf}
+\caption{(a) Stefan--Boltzmann evaporation trajectories $M(\tau)$ from $M_0 = 5.0\,M_\odot$ (photon-capture area $\pi b_c^2$, $t_{\rm Schw,0} = 1.552\times 10^{69}\,\mathrm{yr}$): \texttt{NVG} Hayward freezes onto $1.937\,M_\odot$ without an explosive flash, while the $\ell=0$ Schwarzschild negative control evaporates completely at $\tau=1$. (b) Fine-grained radiation entropy $S_{\rm Page}(\tau) = \min(S_{\rm emit}, S_{\rm BH}(M))$ saturates at the macroscopic remnant plateau $6.88\%$ instead of falling to zero.}
+\label{fig:f22_page}
+\end{figure*}
+
+Integrating the coupled Stefan--Boltzmann and radiation-entropy system ($dS_{\rm emit} = \frac{4}{3} dE / T_H$, $S_{\rm Page} = \min(S_{\rm emit}, S_{\rm BH})$~\cite{Page1993}) from $M_0 = 5.0\,M_\odot$ in normalized Schwarzschild lifetimes $\tau = t/t_{\rm Schw}(5\,M_\odot)$ demonstrates that \texttt{NVG} Hayward avoids runaway $T_H \to \infty$ (Fig.~\ref{fig:f22_page}). Because $T_H \propto \sqrt{M - M_{\rm crit}}$ near extremality, both evaporation freezes algebraically onto $1.9376\,M_\odot$ by $\tau = 20$ and emitted entropy converges while $S_{\rm Page}$ plateaus at $S_{\rm BH}(M_{\rm crit})/S_{\rm BH}(5\,M_\odot) = 6.88\%$ (Schwarzschild negative control drops to $<10^{-4}$). Furthermore, on the pure macroscopic QCD-core branch ($\ell = \ell_{\rm NVG}$), primordial black holes with $M < 1.9369\,M_\odot$ have $f_{\min}(M) > 0$ everywhere (e.g., $f_{\min} = 0.99994$ at $10^{-6}\,M_\odot$; Fig.~\ref{fig:f22_th}(b)), emitting zero Hawking gamma rays (with the caveat that an alternative microscopic Planck-core branch $\ell \sim \ell_{\rm Pl}$ would evaporate conventionally).
+
+\begin{table}[t]
+\caption{Exact Hayward thermodynamics, evaporation endpoint ($M_0 = 5\,M_\odot$), and Page-curve plateau vs.\ Schwarzschild control (\texttt{Frontier~22}, \texttt{evidence\_weight = 0.0}).}
+\label{tab:f22}
+\begin{ruledtabular}
+{\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccc}
+Quantity & \texttt{NVG} Hayward & Schw.\ ($\ell=0$) & Unit \\
+\hline
+$M_{\rm crit}$ / $r_+^{\rm ext}$ & $1.9369$ / $3.8134$ & $0$ / $0$ & $M_\odot$ / km \\
+$M_{\rm Davies}$ / $T_{H,\max}$ & $2.5161$ / $1.84\times 10^{-8}$ & None / $\infty$ & $M_\odot$ / K \\
+$M(\tau_{\rm end})$ & $1.9376$ ($\tau=20$) & $\leq 0.05$ ($\tau=1$) & $M_\odot$ \\
+$S_{\rm Page}(\tau_{\rm end})/S_{\rm BH,0}$ & $0.0688$ ($6.88\%$) & $1.00\times 10^{-4}$ & --- \\
+$S_{\rm BH}$ remnant & $1.7489\times 10^{77}$ & $0$ & --- \\
+\end{tabular}}
+\end{ruledtabular}
+\end{table}
+
+\section{$^{229}\mathrm{Th}$ Nuclear-Clock Vacuum Drift and $12.8\,\mathrm{GHz}$ Axion Audit}\label{sec:f23}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper12_hawking_th229_bmv/fig3_th229_nuclear_clock_drift.pdf}
+\caption{(a) Comparison of upper limits on dilaton--dark-energy mixing $|\zeta_{W,\rm DE}|$ from Oklo ($1.30\times 10^{-6}$), optical atomic clocks ($1.92\times 10^{-8}$), and projected $10^{-19}\,\mathrm{yr}^{-1}$ $^{229}\mathrm{Th}$ clocks ($6.40\times 10^{-14}$). (b) Honest null comparison showing that \texttt{Frontier~14}'s quadratic $52.95\,\mu\mathrm{eV}$ $\theta$-DM signal ($3.74\times 10^{-36}$) sits $14.4$ orders below $10^{-21}$ clock sensitivity, leaving $12.802\,\mathrm{GHz}$ haloscopes dominant.}
+\label{fig:f23_th}
+\end{figure*}
+
+Following the 2024 laser frequency-comb bridge to the $\omega_{\rm Th} = 8.355733\,\mathrm{eV}$ $^{229}\mathrm{Th}$ nuclear isomer ($\nu_{\rm Th} = 2.0204\times 10^{15}\,\mathrm{Hz}$, Coulomb sensitivity $K_\alpha \simeq 5900$, QCD sensitivity $K_{\rm QCD} \approx 3.0\times 10^4 \in [10^4, 10^5]$)~\cite{Tiedau2024,Zhang2024,Flambaum2006,Beeks2024}, I test \texttt{NVG}'s frozen light and dark-energy sectors (\texttt{Frontiers~14} and~\texttt{19}) against nuclear-clock metrology (Fig.~\ref{fig:f23_th}):
+\begin{enumerate}
+\item \emph{Exact scale-invariance null theorem:} Because \texttt{NVG-Bridge8} sets nucleon/hadron scales proportionally to $W_0$, a uniform rescaling $\delta m_q/m_q = \delta W_0/W_0$ produces $\delta\omega_{\rm Th}/\omega_{\rm Th} \equiv 0.0$ identically; nuclear clocks probe strictly differential shifts $\delta\ln(m_q/W_0)$.
+\item \emph{Honest null for $52.95\,\mu\mathrm{eV}$ $\theta$-dark matter:} Using \texttt{Frontier~14}'s halo fraction $f_{\rm DM} = 0.24$ ($\rho_\theta = 0.096\,\mathrm{GeV/cm^3}$) and $f_a = 1.075\times 10^{11}\,\mathrm{GeV}$, the galactic misalignment amplitude is $\theta_0 = \sqrt{2\rho_\theta}/(m_\theta f_a) = 2.134\times 10^{-19}$. Its quadratic pion-mass coupling oscillates at $2 f_\theta = 25.605\,\mathrm{GHz}$ with fractional nuclear-clock amplitude $3.743\times 10^{-36}$~\cite{KimPerez2022} --- $14.4$ decades below even $10^{-21}$ clock stability. Thus $12.802\,\mathrm{GHz}$ microwave haloscopes remain the primary discovery instrument for \texttt{NVG}'s QCD $\theta$-axion.
+\item \emph{Secular `DESI DR2` dark-energy drift reach:} At \texttt{Frontier~19}'s cuscuton optimum ($w_0 = -0.7474, w_a = -0.9151, H_0 = 67.18$), dark-energy density evolves at $\dot{\rho}_{\rm DE}/\rho_{\rm DE} = -5.207\times 10^{-11}\,\mathrm{yr}^{-1}$. In canonical scale-separated \texttt{NVG} ($m_W \sim 1.5\,\mathrm{GeV}$), QCD vacuum locking suppresses drift by $\rho_{\rm DE}/\rho_{\rm QCD} = 1.75\times 10^{-46}$ to $2.73\times 10^{-52}\,\mathrm{yr}^{-1}$, passing Oklo and atomic clocks cleanly. For phenomenological dark-energy--dilaton mixing $\zeta_{W,\rm DE} \equiv \delta\ln(m_q/W_0)/\delta\ln\rho_{\rm DE}$, a $10^{-19}\,\mathrm{yr}^{-1}$ $^{229}\mathrm{Th}$ clock tightens exclusion reach by $3.0\times 10^5\times$ relative to optical atomic clocks (down to $|\zeta_{W,\rm DE}| < 6.40\times 10^{-14}$).
+\end{enumerate}
+
+\section{BMV Quantum Entanglement vs.\ Penrose--Di\'osi Collapse}\label{sec:f24}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper12_hawking_th229_bmv/fig4_bmv_entanglement_and_penrose_diosi.pdf}
+\caption{(a) Exact \texttt{BMV} gravitational Bell parameter $S_{\rm CHSH}$ vs.\ separation $d$ ($m=10^{-14}\,\mathrm{kg}$, $\Delta x=250\,\mu\mathrm{m}$, $\tau=2\,\mathrm{s}$) comparing unitary \texttt{NVG} quantum-constraint gravity against the classical/LOCC negative control ($S_{\rm CHSH} \leq 2$) and the Casimir--Polder ratio $|V_{\rm CP}/V_G|$. (b) Penrose--Di\'osi gravitational collapse timescales $\tau_{\rm DP}$ from proton to macroscopic dust vs.\ the \texttt{LNGS} Gran Sasso X-ray bound ($R_0 > 0.54\,\mathrm{\AA}$).}
+\label{fig:f24_bmv}
+\end{figure*}
+
+In Bose--Marletto--Vedral (\texttt{BMV}) micro-diamond interferometry~\cite{Bose2017,Marletto2017}, two spatially superposed neutral spheres of mass $m$ separated by $\Delta x$ and closest approach $d$ accumulate the four-branch gravitational phase
+\begin{equation}
+\Delta\phi_{\rm BMV} = \frac{G_N m^2 \tau}{\hbar}\left(\frac{1}{d} + \frac{1}{d + 2\Delta x} - \frac{2}{d + \Delta x}\right).
+\label{eq:bmv_phi}
+\end{equation}
+Because \texttt{NVG}'s $U(1)_B$ vector boson is heavy ($m_\omega = 782.6\,\mathrm{MeV}$, $\lambda_\omega = 0.252\,\mathrm{fm}$), its Yukawa factor $\exp(-d/\lambda_\omega)$ at $d = 200\,\mu\mathrm{m}$ is identically zero, and for diamond ($\rho = 3510\,\mathrm{kg/m^3}, \varepsilon = 5.7$) the Casimir--Polder background stays at $|V_{\rm CP}/V_G| = 2.33\%$. Evaluating the two-qubit state for $m = 10^{-14}\,\mathrm{kg}, d = 200\,\mu\mathrm{m}, \Delta x = 250\,\mu\mathrm{m}$ yields a sharp binary discriminant (Fig.~\ref{fig:f24_bmv}(a)):
+\begin{itemize}
+\item \emph{\texttt{NVG} coherent quantum-constraint cuscuton:} $\mathcal{L}_X + 2X\mathcal{L}_{XX} \equiv 0$ propagates zero extra ghost degree of freedom while preserving unitary constraint entanglement. At $\tau = 2.0\,\mathrm{s}$ ($\Delta\phi_{\rm BMV} = 0.2511\,\mathrm{rad}$), Wootters concurrence reaches $C = 0.1252$, the partial-transpose minimum eigenvalue is $\lambda_{\min}^{\rm PT} = -0.0626 < 0$, and the Horodecki optimal Bell parameter hits $S_{\rm CHSH} = 2.0156 > 2$; at $\tau_\pi = 25.02\,\mathrm{s}$ ($\Delta\phi = \pi$), entanglement saturates Tsirelson's bound $S_{\rm CHSH} = 2\sqrt{2} = 2.8284$ ($C = 1.000, \lambda_{\min}^{\rm PT} = -0.500$).
+\item \emph{Classical / stochastic LOCC negative control:} Dephasing the gravitational channel via LOCC~\cite{Marletto2017} enforces $C \equiv 0.0$, $\lambda_{\min}^{\rm PT} = +0.25 \geq 0$, and $S_{\rm CHSH} \leq 2.0$. Future \texttt{BMV} detection would thus falsify purely classical/entropic gravity while supporting coherent quantum \texttt{NVG}.
+\end{itemize}
+
+Finally, evaluating Penrose--Di\'osi gravitational self-energy collapse times $\tau_{\rm DP} = \hbar/E_G$ across seven mass scales (from proton $3.96\times 10^{14}\,\mathrm{s}$ and $C_{60}$ $3.23\times 10^{14}\,\mathrm{s}$ to a `BMV` diamond $1.16\times 10^{-2}\,\mathrm{s}$ uniform sphere / $7.53\times 10^5\,\mathrm{s}$ lattice at $R_0 = 0.54\,\mathrm{\AA}$ and $1\,\mathrm{mg}$ dust $1.09\times 10^{-12}\,\mathrm{s}$; Fig.~\ref{fig:f24_bmv}(b)) shows that proton-scale DP collapse ($R_0 = 0.841\,\mathrm{fm}$) violates Gran Sasso \texttt{LNGS} underground X-ray limits ($R_0 > 0.54\,\mathrm{\AA}$)~\cite{Donadi2021} by a factor of $(0.54\,\mathrm{\AA}/r_p)^2 = 4.12\times 10^9$. Unitary \texttt{NVG} without objective collapse predicts zero spontaneous X-ray radiation and passes \texttt{LNGS} cleanly.
+
+\section{Scientific Boundaries and Conclusions}\label{sec:concl}
+
+All numerical results carry \texttt{evidence\_weight = 0.0} and \texttt{observed\_likelihood = None}; code and validated JSON artifacts reside in \texttt{verification/} (\nolinkurl{nvg_frontier22_hayward_hawking_page_remnants.py}, \nolinkurl{nvg_frontier23_th229_nuclear_clock_vacuum_drift.py}, \nolinkurl{nvg_frontier24_bmv_entanglement_penrose_diosi.py}, \nolinkurl{nvg_paper12_hawking_th229_bmv_figures.py}, and \nolinkurl{test_nvg_cycle10_frontiers.py}). Taken together, \texttt{NVG/VMF} predicts third-law extremal remnant freezing at $1.9369\,M_\odot$ with a $6.88\%$ Page plateau, favors $12.802\,\mathrm{GHz}$ haloscopes over $^{229}\mathrm{Th}$ clocks for $53\,\mu\mathrm{eV}$ QCD axions while boosting dilaton-DE sensitivity by $3\times 10^5\times$, and delivers coherent quantum entanglement in tabletop \texttt{BMV} interferometers without \texttt{LNGS}-excluded collapse heating.
+
+\begin{thebibliography}{99}
+\bibitem{Paper1Zenodo} O.~Kirichenko, Zenodo preprint, \href{https://doi.org/10.5281/zenodo.24569907}{doi:10.5281/zenodo.24569907} (2026).
+\bibitem{Paper4Zenodo} O.~Kirichenko, Zenodo preprint, \href{https://doi.org/10.5281/zenodo.24633046}{doi:10.5281/zenodo.24633046} (2026).
+\bibitem{Paper7Zenodo} O.~Kirichenko, Zenodo preprint, \href{https://doi.org/10.5281/zenodo.24635513}{doi:10.5281/zenodo.24635513} (2026).
+\bibitem{Paper9Zenodo} O.~Kirichenko, Zenodo preprint, \href{https://doi.org/10.5281/zenodo.24635518}{doi:10.5281/zenodo.24635518} (2026).
+\bibitem{Paper10Zenodo} O.~Kirichenko, Zenodo preprint, \href{https://doi.org/10.5281/zenodo.24677246}{doi:10.5281/zenodo.24677246} (2026).
+\bibitem{Paper11Zenodo} O.~Kirichenko, Zenodo preprint, \href{https://doi.org/10.5281/zenodo.24677256}{doi:10.5281/zenodo.24677256} (2026).
+\bibitem{Hayward2006} S.~A.~Hayward, Phys. Rev. Lett. \textbf{96}, 031103 (2006).
+\bibitem{Page1993} D.~N.~Page, Phys. Rev. Lett. \textbf{71}, 3743 (1993).
+\bibitem{Tiedau2024} J.~Tiedau \textit{et al.}, Phys. Rev. Lett. \textbf{132}, 182501 (2024).
+\bibitem{Zhang2024} C.~Zhang \textit{et al.}, Nature \textbf{633}, 63 (2024).
+\bibitem{Flambaum2006} V.~V.~Flambaum, Phys. Rev. Lett. \textbf{97}, 092502 (2006).
+\bibitem{Beeks2024} K.~Beeks \textit{et al.}, Nat. Commun. \textbf{15}, 6485 (2024).
+\bibitem{KimPerez2022} H.~Kim and G.~Perez, Phys. Rev. D \textbf{109}, 015005 (2024).
+\bibitem{Bose2017} S.~Bose \textit{et al.}, Phys. Rev. Lett. \textbf{119}, 240401 (2017).
+\bibitem{Marletto2017} C.~Marletto and V.~Vedral, Phys. Rev. Lett. \textbf{119}, 240402 (2017).
+\bibitem{Donadi2021} S.~Donadi \textit{et al.}, Nature Phys. \textbf{17}, 74 (2021).
+\end{thebibliography}
+
+\end{document}
