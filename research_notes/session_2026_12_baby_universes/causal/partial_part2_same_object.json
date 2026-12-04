@@ -1,0 +1,99 @@
+{
+  "Hayward_horizon_threshold_M_tilde_numeric": 1.299038105676658,
+  "Hayward_horizon_threshold_analytic_3sqrt3_over_4": 1.299038105676658,
+  "sharp_profile_horizon_threshold_M_tilde": 0.5,
+  "sharp_profile_note": "f_sharp = 1-r^2/ell^2 (r<r0), 1-2M/r (r>r0) is continuous at r0=(2M ell^2)^(1/3); min f = 1-(2M~)^(2/3) -> horizon iff M~>=1/2 = BGG gamma->0 threshold",
+  "rows": [
+    {
+      "M_Msun": 2.0,
+      "M_tilde": 1.3413664240390182,
+      "r_s_km": 5.906500152,
+      "r0_match_km": 3.0592286291566677,
+      "ell_km": 2.2016728785467903,
+      "order_ell_lt_r0_lt_rs": true,
+      "f_Schw_at_r0": -0.9307155064210528,
+      "f_Hayward_at_r0": 0.034642246789473585,
+      "f_dS_at_r0": -0.930715506421053,
+      "Hayward_minus_Schw_at_r0": 0.9653577532105264,
+      "Hayward_minus_Schw_at_rs": 0.12199502563243947
+    },
+    {
+      "M_Msun": 10.0,
+      "M_tilde": 6.706832120195092,
+      "r_s_km": 29.532500759999998,
+      "r0_match_km": 5.231207371242627,
+      "ell_km": 2.2016728785467903,
+      "order_ell_lt_r0_lt_rs": true,
+      "f_Schw_at_r0": -4.645446388217795,
+      "f_Hayward_at_r0": -1.8227231941088977,
+      "f_dS_at_r0": -4.645446388217796,
+      "Hayward_minus_Schw_at_r0": 2.8227231941088977,
+      "Hayward_minus_Schw_at_rs": 0.00552710972179371
+    },
+    {
+      "M_Msun": 1000000.0,
+      "M_tilde": 670683.2120195092,
+      "r_s_km": 2953250.076,
+      "r0_match_km": 242.8111372067263,
+      "ell_km": 2.2016728785467903,
+      "order_ell_lt_r0_lt_rs": true,
+      "f_Schw_at_r0": -12161.745539491627,
+      "f_Hayward_at_r0": -6080.372769745811,
+      "f_dS_at_r0": -12161.745539491618,
+      "Hayward_minus_Schw_at_r0": 6081.372769745816,
+      "Hayward_minus_Schw_at_rs": 5.557776461273534e-13
+    }
+  ],
+  "static_shell_examples": [
+    {
+      "M_tilde": 0.25,
+      "exists_static": true,
+      "surface_energy": 0.0,
+      "surface_pressure_G_ell": 0.07787248601118732,
+      "NEC_sigma_plus_p": 0.07787248601118732,
+      "DEC_sigma_ge_abs_p": false
+    },
+    {
+      "M_tilde": 0.45,
+      "exists_static": true,
+      "surface_energy": 0.0,
+      "surface_pressure_G_ell": 0.22125199703950846,
+      "NEC_sigma_plus_p": 0.22125199703950846,
+      "DEC_sigma_ge_abs_p": false
+    },
+    {
+      "M_tilde": 0.49,
+      "exists_static": true,
+      "surface_energy": 0.0,
+      "surface_pressure_G_ell": 0.5125406093049257,
+      "NEC_sigma_plus_p": 0.5125406093049257,
+      "DEC_sigma_ge_abs_p": false
+    }
+  ],
+  "fmm_layer_examples": [
+    {
+      "M_tilde": 0.6,
+      "spacelike_layer_possible": true,
+      "S_theta_theta_mixed": 0.17641732743641794,
+      "S_tt": 0.0,
+      "NEC_for_radial_null": "T_kk=0",
+      "NEC_for_tangential_null": "T_kk>0"
+    },
+    {
+      "M_tilde": 1.3413664240390182,
+      "spacelike_layer_possible": true,
+      "S_theta_theta_mixed": 0.08596112029826823,
+      "S_tt": 0.0,
+      "NEC_for_radial_null": "T_kk=0",
+      "NEC_for_tangential_null": "T_kk>0"
+    },
+    {
+      "M_tilde": 6.706832120195092,
+      "spacelike_layer_possible": true,
+      "S_theta_theta_mixed": 0.06579407975440327,
+      "S_tt": 0.0,
+      "NEC_for_radial_null": "T_kk=0",
+      "NEC_for_tangential_null": "T_kk>0"
+    }
+  ]
+}

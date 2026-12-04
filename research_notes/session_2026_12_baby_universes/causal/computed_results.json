@@ -1,0 +1,651 @@
+{
+  "scales": {
+    "rho_c_MeV4": 142922947167.2625,
+    "ell_NVG_km": 2.2016728785467903,
+    "ell_over_c_s": 7.3439902165477106e-06,
+    "M_crit_Hayward_Msun": 1.9368877622045966,
+    "M_baby_gamma0_Msun_equals_ell_over_2G": 0.7455084472659438,
+    "mass_of_ball_radius_ell_at_rho_c_Msun": 0.7455084472659437,
+    "sigma_wall_MeV3": 306173701.14034843,
+    "sigma_wall_J_per_m2": 1.2598108304276086e+21,
+    "kappa_4piGsigma_per_m": 1.308091469737947e-22,
+    "gamma_QCD": 1.4399945951850835e-19,
+    "gamma_check_kappa_ell_over_2": 1.4399947557902237e-19,
+    "sigma_over_rho_c_fm": 0.42271960606306175,
+    "gamma_check_0p75_sigma_over_rho_ell": 1.4399945951850835e-19,
+    "wall_mass_over_vacuum_mass_at_R_ell_equals_4gamma": 5.759978380740334e-19,
+    "W_tachyon_mass_MeV_at_W0_is_0": 880.2130707959295,
+    "W_tachyon_time_1_over_m_s": 7.47787074052319e-25,
+    "W_roll_time_from_dS_fluctuation_s": 3.4057613057131495e-23,
+    "W_roll_log_factor": 45.5445329812543,
+    "efolds_of_baby_before_W_rolls": 4.637480722726428e-18,
+    "S_dS_core_pi_ell2_over_lP2": 5.829558905013705e+76
+  },
+  "threshold": {
+    "threshold_rows": [
+      {
+        "gamma": 1.4399945951850835e-19,
+        "M_tilde_c": 0.5,
+        "one_minus_2Mtc": 2.76477924554967e-38,
+        "x_star": 1.0,
+        "z_star": 1.0,
+        "g_min": 1.0,
+        "g_min_minus_1": 1.84318616369978e-38,
+        "small_gamma_prediction_8g2_over_9": 1.84318616369978e-38,
+        "M_tilde_from_half_gmin_pow_m1p5": 0.5
+      },
+      {
+        "gamma": 1e-10,
+        "M_tilde_c": 0.5,
+        "one_minus_2Mtc": 1.3333333333333335e-20,
+        "x_star": 1.0,
+        "z_star": 1.0,
+        "g_min": 1.0,
+        "g_min_minus_1": 8.888888888888889e-21,
+        "small_gamma_prediction_8g2_over_9": 8.888888888888889e-21,
+        "M_tilde_from_half_gmin_pow_m1p5": 0.5
+      },
+      {
+        "gamma": 0.0001,
+        "M_tilde_c": 0.49999999333333345,
+        "one_minus_2Mtc": 1.3333333096296302e-08,
+        "x_star": 0.9999999911111112,
+        "z_star": 0.9999999955555555,
+        "g_min": 1.0000000088888887,
+        "g_min_minus_1": 8.888888829629631e-09,
+        "small_gamma_prediction_8g2_over_9": 8.88888888888889e-09,
+        "M_tilde_from_half_gmin_pow_m1p5": 0.49999999333333345
+      },
+      {
+        "gamma": 0.01,
+        "M_tilde_c": 0.499933345183254,
+        "one_minus_2Mtc": 0.000133309633492034,
+        "x_star": 0.9999111150643609,
+        "z_star": 0.9999555516083902,
+        "g_min": 1.000088882963197,
+        "g_min_minus_1": 8.888296319719582e-05,
+        "small_gamma_prediction_8g2_over_9": 8.888888888888889e-05,
+        "M_tilde_from_half_gmin_pow_m1p5": 0.499933345183254
+      },
+      {
+        "gamma": 0.05,
+        "M_tilde_c": 0.49834071064486685,
+        "one_minus_2Mtc": 0.0033185787102662768,
+        "x_star": 0.997780287584186,
+        "z_star": 0.9988864732708984,
+        "g_min": 1.0022185222237094,
+        "g_min_minus_1": 0.00221852222370938,
+        "small_gamma_prediction_8g2_over_9": 0.0022222222222222227,
+        "M_tilde_from_half_gmin_pow_m1p5": 0.49834071064486685
+      },
+      {
+        "gamma": 0.25,
+        "M_tilde_c": 0.46252419667486,
+        "one_minus_2Mtc": 0.07495160665028003,
+        "x_star": 0.9464688650783426,
+        "z_star": 0.9713703604200032,
+        "g_min": 1.0533119981474273,
+        "g_min_minus_1": 0.05331199814742717,
+        "small_gamma_prediction_8g2_over_9": 0.05555555555555555,
+        "M_tilde_from_half_gmin_pow_m1p5": 0.46252419667486
+      },
+      {
+        "gamma": 0.5,
+        "M_tilde_c": 0.3849001794597505,
+        "one_minus_2Mtc": 0.23019964108049898,
+        "x_star": 0.816496580927726,
+        "z_star": 0.8908987181403393,
+        "g_min": 1.1905507889761495,
+        "g_min_minus_1": 0.1905507889761496,
+        "small_gamma_prediction_8g2_over_9": 0.2222222222222222,
+        "M_tilde_from_half_gmin_pow_m1p5": 0.3849001794597505
+      },
+      {
+        "gamma": 1.0,
+        "M_tilde_c": 0.2562428503645039,
+        "one_minus_2Mtc": 0.4875142992709922,
+        "x_star": 0.5634980219758073,
+        "z_star": 0.7041499375942802,
+        "g_min": 1.5615126198482054,
+        "g_min_minus_1": 0.5615126198482054,
+        "small_gamma_prediction_8g2_over_9": 0.8888888888888888,
+        "M_tilde_from_half_gmin_pow_m1p5": 0.2562428503645039
+      }
+    ],
+    "comparison_with_author_scan": [
+      {
+        "gamma": 0.01,
+        "mine": 0.499933345183254,
+        "author": 0.4999333451832539,
+        "rel_diff": 2.220446049250313e-16
+      },
+      {
+        "gamma": 0.05,
+        "mine": 0.49834071064486685,
+        "author": 0.49834071064486685,
+        "rel_diff": 0.0
+      },
+      {
+        "gamma": 0.25,
+        "mine": 0.46252419667486,
+        "author": 0.4625241966748599,
+        "rel_diff": 2.220446049250313e-16
+      },
+      {
+        "gamma": 0.5,
+        "mine": 0.3849001794597505,
+        "author": 0.3849001794597506,
+        "rel_diff": 1.1102230246251565e-16
+      },
+      {
+        "gamma": 1.0,
+        "mine": 0.2562428503645039,
+        "author": 0.2562428503645038,
+        "rel_diff": 4.440892098500626e-16
+      }
+    ],
+    "identities": {
+      "betaD_minus_betaS_minus_kappaR": 0.0,
+      "same_xdot2_from_both_sides": 0.0,
+      "my_V_equals_minus_2Mt_pow_2_3_times_author_g": 0.0
+    },
+    "exact_gamma_half": {
+      "mine": 0.3849001794597505,
+      "analytic_2_over_3sqrt3": 0.3849001794597505
+    },
+    "M_tilde_baby_QCD": 0.5,
+    "M_baby_QCD_Msun": 0.7455084472659438,
+    "M_baby_over_M_crit_Hayward": 0.3849001794597505,
+    "r_s_at_threshold_over_ell": 1.0
+  },
+  "same_object": {
+    "Hayward_horizon_threshold_M_tilde_numeric": 1.299038105676658,
+    "Hayward_horizon_threshold_analytic_3sqrt3_over_4": 1.299038105676658,
+    "sharp_profile_horizon_threshold_M_tilde": 0.5,
+    "sharp_profile_note": "f_sharp = 1-r^2/ell^2 (r<r0), 1-2M/r (r>r0) is continuous at r0=(2M ell^2)^(1/3); min f = 1-(2M~)^(2/3) -> horizon iff M~>=1/2 = BGG gamma->0 threshold",
+    "rows": [
+      {
+        "M_Msun": 2.0,
+        "M_tilde": 1.3413664240390182,
+        "r_s_km": 5.906500152,
+        "r0_match_km": 3.0592286291566677,
+        "ell_km": 2.2016728785467903,
+        "order_ell_lt_r0_lt_rs": true,
+        "f_Schw_at_r0": -0.9307155064210528,
+        "f_Hayward_at_r0": 0.034642246789473585,
+        "f_dS_at_r0": -0.930715506421053,
+        "Hayward_minus_Schw_at_r0": 0.9653577532105264,
+        "Hayward_minus_Schw_at_rs": 0.12199502563243947
+      },
+      {
+        "M_Msun": 10.0,
+        "M_tilde": 6.706832120195092,
+        "r_s_km": 29.532500759999998,
+        "r0_match_km": 5.231207371242627,
+        "ell_km": 2.2016728785467903,
+        "order_ell_lt_r0_lt_rs": true,
+        "f_Schw_at_r0": -4.645446388217795,
+        "f_Hayward_at_r0": -1.8227231941088977,
+        "f_dS_at_r0": -4.645446388217796,
+        "Hayward_minus_Schw_at_r0": 2.8227231941088977,
+        "Hayward_minus_Schw_at_rs": 0.00552710972179371
+      },
+      {
+        "M_Msun": 1000000.0,
+        "M_tilde": 670683.2120195092,
+        "r_s_km": 2953250.076,
+        "r0_match_km": 242.8111372067263,
+        "ell_km": 2.2016728785467903,
+        "order_ell_lt_r0_lt_rs": true,
+        "f_Schw_at_r0": -12161.745539491627,
+        "f_Hayward_at_r0": -6080.372769745811,
+        "f_dS_at_r0": -12161.745539491618,
+        "Hayward_minus_Schw_at_r0": 6081.372769745816,
+        "Hayward_minus_Schw_at_rs": 5.557776461273534e-13
+      }
+    ],
+    "static_shell_examples": [
+      {
+        "M_tilde": 0.25,
+        "exists_static": true,
+        "surface_energy": 0.0,
+        "surface_pressure_G_ell": 0.07787248601118732,
+        "NEC_sigma_plus_p": 0.07787248601118732,
+        "DEC_sigma_ge_abs_p": false
+      },
+      {
+        "M_tilde": 0.45,
+        "exists_static": true,
+        "surface_energy": 0.0,
+        "surface_pressure_G_ell": 0.22125199703950846,
+        "NEC_sigma_plus_p": 0.22125199703950846,
+        "DEC_sigma_ge_abs_p": false
+      },
+      {
+        "M_tilde": 0.49,
+        "exists_static": true,
+        "surface_energy": 0.0,
+        "surface_pressure_G_ell": 0.5125406093049257,
+        "NEC_sigma_plus_p": 0.5125406093049257,
+        "DEC_sigma_ge_abs_p": false
+      }
+    ],
+    "fmm_layer_examples": [
+      {
+        "M_tilde": 0.6,
+        "spacelike_layer_possible": true,
+        "S_theta_theta_mixed": 0.17641732743641794,
+        "S_tt": 0.0,
+        "NEC_for_radial_null": "T_kk=0",
+        "NEC_for_tangential_null": "T_kk>0"
+      },
+      {
+        "M_tilde": 1.3413664240390182,
+        "spacelike_layer_possible": true,
+        "S_theta_theta_mixed": 0.08596112029826823,
+        "S_tt": 0.0,
+        "NEC_for_radial_null": "T_kk=0",
+        "NEC_for_tangential_null": "T_kk>0"
+      },
+      {
+        "M_tilde": 6.706832120195092,
+        "spacelike_layer_possible": true,
+        "S_theta_theta_mixed": 0.06579407975440327,
+        "S_tt": 0.0,
+        "NEC_for_radial_null": "T_kk=0",
+        "NEC_for_tangential_null": "T_kk>0"
+      }
+    ]
+  },
+  "causal": {
+    "rows": [
+      {
+        "M_Msun": 2.0,
+        "M_tilde": 1.3413664240390182,
+        "r_s_km": 5.906500152,
+        "r0_km": 3.0592286291566677,
+        "ell_km": 2.2016728785467903,
+        "schw_tau_horizon_to_r0_E1_s": 8.238649048899044e-06,
+        "schw_tau_horizon_to_r0_max_s": 2.496494085068117e-05,
+        "schw_tau_horizon_to_bridge_pinch_r0_E1_s": 1.3134642526597508e-05,
+        "schw_tau_horizon_to_bridge_pinch_max_s": 3.094777235181971e-05,
+        "control_4GM_over_3c3_s": 1.3134642526597516e-05,
+        "control_pi_GM_over_c3_s": 3.0947772351815133e-05,
+        "hayward_r_minus_km": 3.3400173567941684,
+        "hayward_r_plus_km": 4.479928052003525,
+        "hayward_tau_rplus_to_rminus_E1_s": 3.775476514362545e-06,
+        "hayward_tau_rplus_to_rminus_max_s": 4.0973697888620925e-05,
+        "hayward_core_note": "inside r_- the core is a static dS patch: an E=1 geodesic only approaches r=0 asymptotically (dS repulsion); no expanding T-region dS exists",
+        "hayward_r0_is_trapped": false,
+        "hayward_f_at_r0": 0.034642246789473585,
+        "hayward_kappa_minus_inv_s": 7.340412822562565e-05,
+        "hayward_kappa_plus_inv_s": 0.00010851273222662924,
+        "hayward_mass_inflation_efolds_per_second_exterior": 13623.211993285364,
+        "bgg_eps_out_flip_x": 1.3895018914780408,
+        "bgg_eps_in_flip_x": 1.3895018914780408,
+        "bgg_flip_gap_x": 7.683331982420994e-38,
+        "bgg_flip_inside_Schw_horizon": true,
+        "bgg_flip_outside_dS_horizon": true,
+        "bgg_min_xdot2_along_trajectory": 0.9307155064210529,
+        "bgg_unbounded_no_turning_point": true,
+        "bgg_wall_samples": {
+          "0.5_r0": {
+            "x_over_ell": 0.6947509457390204,
+            "dR_dtau": 8.443185544644466e+18,
+            "eps_out": 1,
+            "eps_in": 1,
+            "in_Schw_T_region": true,
+            "in_dS_T_region": false
+          },
+          "r0": {
+            "x_over_ell": 1.3895018914780408,
+            "dR_dtau": 0.9647359775716116,
+            "eps_out": -1,
+            "eps_in": 1,
+            "in_Schw_T_region": true,
+            "in_dS_T_region": true
+          },
+          "0.5(r0+rs)": {
+            "x_over_ell": 2.0361173697780384,
+            "dR_dtau": 2.411496481215737e+18,
+            "eps_out": -1,
+            "eps_in": -1,
+            "in_Schw_T_region": true,
+            "in_dS_T_region": true
+          },
+          "2_rs": {
+            "x_over_ell": 5.365465696156073,
+            "dR_dtau": 9.153293279496963e+18,
+            "eps_out": -1,
+            "eps_in": -1,
+            "in_Schw_T_region": false,
+            "in_dS_T_region": true
+          }
+        },
+        "bgg_wall_proper_time_R0_to_rs_s": 1.239939524534796e-22
+      },
+      {
+        "M_Msun": 10.0,
+        "M_tilde": 6.706832120195092,
+        "r_s_km": 29.532500759999998,
+        "r0_km": 5.231207371242626,
+        "ell_km": 2.2016728785467903,
+        "schw_tau_horizon_to_r0_E1_s": 6.07772191552891e-05,
+        "schw_tau_horizon_to_r0_max_s": 0.00014955475520028074,
+        "schw_tau_horizon_to_bridge_pinch_r0_E1_s": 6.567321263298752e-05,
+        "schw_tau_horizon_to_bridge_pinch_max_s": 0.00015473886175912442,
+        "control_4GM_over_3c3_s": 6.567321263298759e-05,
+        "control_pi_GM_over_c3_s": 0.00015473886175907563,
+        "hayward_r_minus_km": 2.2924449086172953,
+        "hayward_r_plus_km": 29.366503342227116,
+        "hayward_tau_rplus_to_rminus_E1_s": 6.939097955783182e-05,
+        "hayward_tau_rplus_to_rminus_max_s": 0.00016667115523094463,
+        "hayward_core_note": "inside r_- the core is a static dS patch: an E=1 geodesic only approaches r=0 asymptotically (dS repulsion); no expanding T-region dS exists",
+        "hayward_r0_is_trapped": true,
+        "hayward_f_at_r0": -1.8227231941088973,
+        "hayward_kappa_minus_inv_s": 8.654471325201018e-06,
+        "hayward_kappa_plus_inv_s": 0.00019927245723869757,
+        "hayward_mass_inflation_efolds_per_second_exterior": 115547.20819145735,
+        "bgg_eps_out_flip_x": 2.376014812289224,
+        "bgg_eps_in_flip_x": 2.376014812289224,
+        "bgg_flip_gap_x": 1.3138312880271682e-37,
+        "bgg_flip_inside_Schw_horizon": true,
+        "bgg_flip_outside_dS_horizon": true,
+        "bgg_min_xdot2_along_trajectory": 4.645446388217795,
+        "bgg_unbounded_no_turning_point": true,
+        "bgg_wall_samples": {
+          "0.5_r0": {
+            "x_over_ell": 1.188007406144612,
+            "dR_dtau": 1.4437644194670424e+19,
+            "eps_out": 1,
+            "eps_in": 1,
+            "in_Schw_T_region": true,
+            "in_dS_T_region": true
+          },
+          "r0": {
+            "x_over_ell": 2.376014812289224,
+            "dR_dtau": 2.155329763219029,
+            "eps_out": -1,
+            "eps_in": 1,
+            "in_Schw_T_region": true,
+            "in_dS_T_region": true
+          },
+          "0.5(r0+rs)": {
+            "x_over_ell": 7.8948395263397035,
+            "dR_dtau": 1.3332741594417986e+19,
+            "eps_out": -1,
+            "eps_in": -1,
+            "in_Schw_T_region": true,
+            "in_dS_T_region": true
+          },
+          "2_rs": {
+            "x_over_ell": 26.827328480780366,
+            "dR_dtau": 4.654304061147011e+19,
+            "eps_out": -1,
+            "eps_in": -1,
+            "in_Schw_T_region": false,
+            "in_dS_T_region": true
+          }
+        },
+        "bgg_wall_proper_time_R0_to_rs_s": 1.2798178724544207e-22
+      },
+      {
+        "M_Msun": 1000000.0,
+        "M_tilde": 670683.2120195092,
+        "r_s_km": 2953250.076,
+        "r0_km": 242.8111372067263,
+        "ell_km": 2.2016728785467903,
+        "schw_tau_horizon_to_r0_E1_s": 6.56731636730528,
+        "schw_tau_horizon_to_r0_max_s": 15.473881279794428,
+        "schw_tau_horizon_to_bridge_pinch_r0_E1_s": 6.567321263298765,
+        "schw_tau_horizon_to_bridge_pinch_max_s": 15.473886175892718,
+        "control_4GM_over_3c3_s": 6.5673212632987585,
+        "control_pi_GM_over_c3_s": 15.473886175907563,
+        "hayward_r_minus_km": 2.20167369923042,
+        "hayward_r_plus_km": 2953250.075998358,
+        "hayward_tau_rplus_to_rminus_E1_s": 6.567354300212453,
+        "hayward_tau_rplus_to_rminus_max_s": 15.473924302443063,
+        "hayward_core_note": "inside r_- the core is a static dS patch: an E=1 geodesic only approaches r=0 asymptotically (dS repulsion); no expanding T-region dS exists",
+        "hayward_r0_is_trapped": true,
+        "hayward_f_at_r0": -6080.372769745811,
+        "hayward_kappa_minus_inv_s": 7.344001166579053e-06,
+        "hayward_kappa_plus_inv_s": 19.701963789918175,
+        "hayward_mass_inflation_efolds_per_second_exterior": 136165.55571243397,
+        "bgg_eps_out_flip_x": 110.28483821220225,
+        "bgg_eps_in_flip_x": 110.28483821220225,
+        "bgg_flip_gap_x": 6.098264635757998e-36,
+        "bgg_flip_inside_Schw_horizon": true,
+        "bgg_flip_outside_dS_horizon": true,
+        "bgg_min_xdot2_along_trajectory": 12161.745539491625,
+        "bgg_unbounded_no_turning_point": true,
+        "bgg_wall_samples": {
+          "0.5_r0": {
+            "x_over_ell": 55.14241910610112,
+            "dR_dtau": 6.70136080776566e+20,
+            "eps_out": 1,
+            "eps_in": 1,
+            "in_Schw_T_region": true,
+            "in_dS_T_region": true
+          },
+          "r0": {
+            "x_over_ell": 110.28483821220225,
+            "dR_dtau": 110.28030440423905,
+            "eps_out": -1,
+            "eps_in": 1,
+            "in_Schw_T_region": true,
+            "in_dS_T_region": true
+          },
+          "0.5(r0+rs)": {
+            "x_over_ell": 670738.3544386153,
+            "dR_dtau": 1.164480680480303e+24,
+            "eps_out": -1,
+            "eps_in": -1,
+            "in_Schw_T_region": true,
+            "in_dS_T_region": true
+          },
+          "2_rs": {
+            "x_over_ell": 2682732.8480780367,
+            "dR_dtau": 4.6575397870382924e+24,
+            "eps_out": -1,
+            "eps_in": -1,
+            "in_Schw_T_region": false,
+            "in_dS_T_region": true
+          }
+        },
+        "bgg_wall_proper_time_R0_to_rs_s": 1.601822476411068e-22
+      }
+    ],
+    "Hubble_time_s": 4.5781566490969837e+17,
+    "T_H_max_NVG_K_Frontier22": 1.839e-08,
+    "T_CMB_K": 2.7255,
+    "horizon_persists": "Hayward evaporation freezes at M_crit (Frontier 22); T_H <= 1.84e-8 K << T_CMB, so the horizon never disappears"
+  },
+  "fgg": {
+    "validation_coleman_flat_limit": [
+      {
+        "eps": 0.0001,
+        "chi_R0": 0.028944050182330705,
+        "B_shell_WKB": 0.00016442452548816693,
+        "B_Coleman": 0.0001644934066848226,
+        "ratio": 0.9995812525374488
+      },
+      {
+        "eps": 1e-06,
+        "chi_R0": 0.0028944050182330705,
+        "B_shell_WKB": 1.6449271766004695e-06,
+        "B_Coleman": 1.6449340668482256e-06,
+        "ratio": 0.9999958112316506
+      },
+      {
+        "eps": 1e-08,
+        "chi_R0": 0.00028944050182330705,
+        "B_shell_WKB": 1.6449340012244797e-08,
+        "B_Coleman": 1.644934066848226e-08,
+        "ratio": 0.9999999601055461
+      }
+    ],
+    "fgg_moderate_gamma_numeric_vs_analytic": [
+      {
+        "gamma": 0.03,
+        "M_tilde": 0.25,
+        "x1": 0.7698420047252603,
+        "x2": 0.8184065189498945,
+        "B_wall_over_(ell^2/G)": 0.004753135581738309,
+        "analytic_8pi_3_g2_x0^2": 0.004749790457343447,
+        "ratio": 1.000704267782948,
+        "eps_out_flips_inside_barrier": true
+      },
+      {
+        "gamma": 0.03,
+        "M_tilde": 0.45,
+        "x1": 0.9548731431513015,
+        "x2": 0.9755539319013385,
+        "B_wall_over_(ell^2/G)": 0.007020380566338268,
+        "analytic_8pi_3_g2_x0^2": 0.007028394345864032,
+        "ratio": 0.9988597993892474,
+        "eps_out_flips_inside_barrier": true
+      },
+      {
+        "gamma": 0.01,
+        "M_tilde": 0.25,
+        "x1": 0.785639144597853,
+        "x2": 0.8018570062394721,
+        "B_wall_over_(ell^2/G)": 0.0005277963337639831,
+        "analytic_8pi_3_g2_x0^2": 0.0005277544952603831,
+        "ratio": 1.0000792764514101,
+        "eps_out_flips_inside_barrier": true
+      },
+      {
+        "gamma": 0.01,
+        "M_tilde": 0.45,
+        "x1": 0.9619892354849549,
+        "x2": 0.9689286408598554,
+        "B_wall_over_(ell^2/G)": 0.000780833935846608,
+        "analytic_8pi_3_g2_x0^2": 0.0007809327050960035,
+        "ratio": 0.9998735239941278,
+        "eps_out_flips_inside_barrier": true
+      },
+      {
+        "gamma": 0.001,
+        "M_tilde": 0.25,
+        "x1": 0.7928899256430847,
+        "x2": 0.7945120784747791,
+        "B_wall_over_(ell^2/G)": 5.277549143097637e-06,
+        "analytic_8pi_3_g2_x0^2": 5.277544952603831e-06,
+        "ratio": 1.0000007940233278,
+        "eps_out_flips_inside_barrier": true
+      },
+      {
+        "gamma": 0.001,
+        "M_tilde": 0.45,
+        "x1": 0.9651418267119617,
+        "x2": 0.9658363340761897,
+        "B_wall_over_(ell^2/G)": 7.80931717602418e-06,
+        "analytic_8pi_3_g2_x0^2": 7.809327050960035e-06,
+        "ratio": 0.9999987354946475,
+        "eps_out_flips_inside_barrier": true
+      }
+    ],
+    "ell2_over_G_hbar1": 1.855606231556616e+76,
+    "nvg_gamma_QCD_B_wall": [
+      {
+        "M_tilde": 0.1,
+        "M_Msun": 0.14910168945318877,
+        "B_wall": 1.1024176263131694e+39,
+        "log10_rate_per_object_per_Hubble_time": -4.787738918606906e+38
+      },
+      {
+        "M_tilde": 0.25,
+        "M_Msun": 0.3727542236329719,
+        "B_wall": 2.030670629997042e+39,
+        "log10_rate_per_object_per_Hubble_time": -8.819090491707152e+38
+      },
+      {
+        "M_tilde": 0.45,
+        "M_Msun": 0.6709576025393494,
+        "B_wall": 3.0048386560121794e+39,
+        "log10_rate_per_object_per_Hubble_time": -1.304984847315673e+39
+      },
+      {
+        "M_tilde": 0.4999,
+        "M_Msun": 0.7453593455764906,
+        "B_wall": 3.2230588814377727e+39,
+        "log10_rate_per_object_per_Hubble_time": -1.3997566870576916e+39
+      }
+    ],
+    "B_wall_max_at_threshold": 3.22348869425823e+39,
+    "literature_small_M_limit_B_equals_S_dS": 5.829558905013705e+76,
+    "log10_rate_with_B_S_dS": -2.5317452643774145e+76,
+    "attempt_frequency_c_over_ell_times_t_H": 6.233881737452941e+22,
+    "Hubble_time_s": 4.5781566490969837e+17
+  },
+  "energy_conditions": {
+    "hayward_sympy_checks": {
+      "eps_minus_eps0_over_(1+q)^2": true,
+      "Pr_plus_eps": true,
+      "Pt_minus_eps(2q-1)/(1+q)": true,
+      "eps_plus_Pt_equals_3q_eps/(1+q)": true,
+      "R_kk_radial_null_is_zero": true,
+      "cuscuton_L_X": "-sqrt(2)/(2*sqrt(X))"
+    },
+    "hayward_conditions": {
+      "NEC_radial": "eps + P_r = 0 identically (saturated, never violated)",
+      "NEC_tangential": "eps + P_t = 3 q eps/(1+q) >= 0 (zero only at r=0)",
+      "WEC": "holds everywhere (eps>0 plus NEC)",
+      "SEC": "eps+P_r+2P_t = 2 P_t: violated for q<1/2, i.e. r < (M ell^2)^(1/3)",
+      "DEC": "|P_t|<=eps only for q<=2, violated for r > (4 M ell^2)^(1/3) (incl. r_+ for M>M_crit)",
+      "same_inside_horizons": "T^t_t = T^r_r so the (t,r) block is boost invariant: the same values hold in the trapped region"
+    },
+    "radii_table": [
+      {
+        "M_Msun": 2.0,
+        "r_minus_km": 3.3400173567941756,
+        "r_plus_km": 4.479928052003525,
+        "r_SEC_violation_inside_km_q_half": 2.4281113720672636,
+        "r_DEC_violation_outside_km_q_2": 3.854386546315522,
+        "r_cuscuton_total_NEC_violation_inside_km_q_sqrt2m1": 2.280447296813968,
+        "q_at_r_plus": 3.1403446429483646,
+        "eps_over_rho_c_at_r_plus": 0.058334705979717856
+      },
+      {
+        "M_Msun": 10.0,
+        "r_minus_km": 2.2924449086172953,
+        "r_plus_km": 29.36650334222712,
+        "r_SEC_violation_inside_km_q_half": 4.152012042087173,
+        "r_DEC_violation_outside_km_q_2": 6.5909082833938095,
+        "r_cuscuton_total_NEC_violation_inside_km_q_sqrt2m1": 3.8995100252157795,
+        "q_at_r_plus": 176.9093985691215,
+        "eps_over_rho_c_at_r_plus": 3.159382563332997e-05
+      },
+      {
+        "M_Msun": 1000000.0,
+        "r_minus_km": 2.20167369923042,
+        "r_plus_km": 2953250.0759983575,
+        "r_SEC_violation_inside_km_q_half": 192.71932731577607,
+        "r_DEC_violation_outside_km_q_2": 305.9228629156667,
+        "r_cuscuton_total_NEC_violation_inside_km_q_sqrt2m1": 180.99922189602643,
+        "q_at_r_plus": 1799263883536.2217,
+        "eps_over_rho_c_at_r_plus": 3.0889457073571006e-25
+      }
+    ],
+    "max_over_M_ge_Mcrit_of_r_cuscNEC_over_r_plus": 0.5916345932156456,
+    "bgg_wall": {
+      "S_ab": "-sigma h_ab (domain wall), sigma>0",
+      "surface_energy": "+sigma > 0",
+      "surface_pressure": "-sigma < 0",
+      "NEC": "sigma + p = 0 (saturated)",
+      "WEC": "holds",
+      "DEC": "holds (sigma = |p|)",
+      "SEC": "violated (T - 1/2 T g contracted with u gives -sigma/2)",
+      "eps_out_minus_one_needs_NEC_violation": false
+    },
+    "cuscuton": {
+      "L": "-sqrt(2X) - V(Psi), signature +---, timelike grad Psi",
+      "T_kk": "L_X (k.dPsi)^2 = -(k.dPsi)^2/sqrt(2X) < 0 for EVERY null k (k.dPsi != 0 when dPsi is timelike)",
+      "homogeneous_rho_plus_P_cuscuton": "-Psi_dot = -2x(rho+P)",
+      "homogeneous_total": "(rho+P)(1-2x), x = rho/rho_c: violated only for x>1/2",
+      "max_effective_energy_F_max": "rho_c/4 at x=1/2: the completion never produces an effective dS core of density rho_c",
+      "x_half_zone_in_Hayward_variables": "eps/eps0 > 1/2 <=> q < sqrt(2)-1 = 0.4142"
+    }
+  }
+}

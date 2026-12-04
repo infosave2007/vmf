@@ -129,7 +129,7 @@ def part1_wormholes() -> dict:
     # ---- V2: GS half-wormhole action (M_p = f = n = 1) vs (sqrt6 pi/4)
     a0 = gs_a0(1.0, 1.0)
     big = 1.0e4 * a0
-    diff, _ = quad(lambda a: a * (math.sqrt(max(0.0, 1.0 - a0**4 / a**4)) - 1.0), a0, big, epsabs=0.0, epsrel=1e-12, limit=400)
+    diff, _ = quad(lambda a: a * (math.sqrt(max(0.0, 1.0 - a0**4 / a**4)) - 1.0), a0, big, epsabs=0.0, epsrel=1e-10, limit=400)
     tail = -a0**4 / (4.0 * big**2)
     bracket = diff + tail - 0.5 * a0**2             # [int a a'^2 dtau]_wh - [..]_flat
     s_half_num = -12.0 * math.pi**2 * bracket
@@ -233,8 +233,9 @@ def part1_wormholes() -> dict:
         "S_full_at_a0_eq_ell_over_S_dS_(=3pi/4)": s_ell / S_DS,
     }
     out["coleman_alpha"] = {
-        "NVG_core_global_U1_count": 0,
-        "selection_rule": "U(1) of Phi is local (D = d - i q A); any conserved current of a gauged U(1) obeys *J = d*F, so its flux through a closed S^3 throat or a closed baby slice vanishes (Stokes on a 3-manifold without boundary). Baby universes are U(1)-neutral and no GS saddle exists.",
+        "NVG_core_global_U1_count": 1,
+        "global_charge_identified": "baryon number B of the nucleon field N (U(1)_Phi x U(1)_N with the combination q_phi T_Phi + g_omega T_N gauged; the quotient is one unbroken global U(1) = B). Its carriers are massive fermions (939 MeV); there is no Goldstone, axion or 2-form to carry its flux, so no Giddings-Strominger saddle.",
+        "selection_rule": "U(1) of Phi is local (D = d - i q A); the gauge current obeys *J = d*F, so its flux through a closed S^3 throat or a closed baby slice vanishes (Stokes on a 3-manifold without boundary). Baby universes carry zero gauge charge; a net baryon number B_baby must be compensated by condensate charge Q_Phi = -g_omega B_baby/q_phi in the W != 0 wall region (the W = 0 de Sitter core holds no condensate).",
         "formal_fractional_shift_of_W0_lambda_g_omega_per_wormhole_end_log10": f_rows["core_theta_if_it_were_global_f_W0"]["log10_exp_minus_S_half"],
         "formal_shift_if_restricted_to_NVG_EFT_validity_log10": log10_exp_minus(0.5 * s_freeze),
     }
@@ -280,7 +281,7 @@ def tripartite(se: float, sb: float, su: float) -> dict:
     s_r = min(se, sb + su)
     s_u = min(su, se + sb)
     s_b = min(sb, se + su)
-    return {"S_R": s_r, "S_U": s_u, "S_B": s_b, "I_RU": s_r + s_u - s_b, "Ic_U_to_R": s_r - s_b}
+    return {"S_R": s_r, "S_U": s_u, "S_B": s_b, "I_RU": (s_r - s_b) + s_u, "Ic_U_to_R": s_r - s_b}
 
 
 def page_mean_entropy(m: int, n: int) -> float:
@@ -425,6 +426,16 @@ def part2_page() -> dict:
             },
         }
     out["cases"] = cases
+    # modified Page curve samples for M0 = 10 M_sun (S1: no independent baby; S2: independent baby factor)
+    u0 = hay_u(10.0); v0 = u0 * u0
+    curve = []
+    for frac in (0.999, 0.9, 0.8, 0.7, 0.6, 0.571, 0.5, 0.4, 0.3, 0.2, 0.1, 0.05, 0.03, 0.02, 0.018, 0.0171):
+        v = max(3.0 * (1 + 1e-9), frac * v0)
+        se, sb = s_emit(v, v0), S_DS * v
+        curve.append({"S_BH_over_S_BH0": sb / (S_DS * v0), "M_Msun": hay_m(math.sqrt(v)),
+                      "t_yr": t_years_hayward(u0, math.sqrt(v)),
+                      "S_R_S1": min(se, sb), "S_R_S2": min(se, sb + s_u)})
+    out["page_curve_10Msun_samples"] = curve
     out["ER_EPR_throat_entropy_A_pinch_over_4G_nats"] = math.pi * (X_PINCH * ELL_M) ** 2 / LP_M**2
     out["capacity_bound_bits"] = s_u / LN2
     out["remnant_over_baby_capacity_(r_ext/ell)^2"] = S_REM / s_u
@@ -529,6 +540,12 @@ def part4_imprint(p1: dict, p2: dict) -> dict:
         "remnant_line_wormhole_width_log10_fraction_(formal, if theta were global)": math.log10(2.0) + p1["gs_actions"]["core_theta_if_it_were_global_f_W0"]["log10_exp_minus_S_half"],
         "echo_channel": "none: every object that hosts a baby (M > M_crit, Hayward) has a horizon; horizonless objects (M < M_crit) have no ER bridge to pinch",
         "time_scale_yr_10Msun_turnover": c10["S2_turnover_time_yr"],
+        "baryon_number_violation_by_planck_wormholes": {
+            "note": "not NVG-specific; B is NVG's only global charge; coefficient e^{-S_P} with unknown Planck action S_P >= 0",
+            "tau_p_lower_estimate_yr_MPl_nonreduced": (M_PL_GEV**4 / 0.938272**5) * 6.582119569e-25 / YR_S,
+            "tau_p_lower_estimate_yr_Mp_reduced": (M_P_GEV**4 / 0.938272**5) * 6.582119569e-25 / YR_S,
+            "SuperK_bound_p_to_e_pi0_yr": 2.4e34,
+        },
     }
 
 

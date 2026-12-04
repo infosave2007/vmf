@@ -23,7 +23,7 @@
   "part1_wormholes": {
     "V1_S4_action_over_minus_S_GH": 0.9999999999999998,
     "V2_GS_half_action_formula_sqrt6pi_over4": 1.923824745242796,
-    "V2_GS_half_action_numeric": 1.9238247488988869,
+    "V2_GS_half_action_numeric": 1.923824748905969,
     "V2_einstein_second_eq_ratio": 1.0000000000000002,
     "V2_task_formula_equals_full_wormhole": 1.0,
     "V3_b_c_from_geodesic": 1.6329931618556395,
@@ -31,10 +31,11 @@
     "V3_geodesic_length_formula_sqrt6pi_over2": 3.847649490485592,
     "V3_geodesic_length_numeric_Mp": 3.847649490485151,
     "coleman_alpha": {
-      "NVG_core_global_U1_count": 0,
+      "NVG_core_global_U1_count": 1,
       "formal_fractional_shift_of_W0_lambda_g_omega_per_wormhole_end_log10": -2.368717838254242e+18,
       "formal_shift_if_restricted_to_NVG_EFT_validity_log10": -7.456605911652127e+75,
-      "selection_rule": "U(1) of Phi is local (D = d - i q A); any conserved current of a gauged U(1) obeys *J = d*F, so its flux through a closed S^3 throat or a closed baby slice vanishes (Stokes on a 3-manifold without boundary). Baby universes are U(1)-neutral and no GS saddle exists."
+      "global_charge_identified": "baryon number B of the nucleon field N (U(1)_Phi x U(1)_N with the combination q_phi T_Phi + g_omega T_N gauged; the quotient is one unbroken global U(1) = B). Its carriers are massive fermions (939 MeV); there is no Goldstone, axion or 2-form to carry its flux, so no Giddings-Strominger saddle.",
+      "selection_rule": "U(1) of Phi is local (D = d - i q A); the gauge current obeys *J = d*F, so its flux through a closed S^3 throat or a closed baby slice vanishes (Stokes on a 3-manifold without boundary). Baby universes carry zero gauge charge; a net baryon number B_baby must be compensated by condensate charge Q_Phi = -g_omega B_baby/q_phi in the W != 0 wall region (the W = 0 de Sitter core holds no condensate)."
     },
     "dilaton": {
       "S_full_at_a0_eq_a_freeze": 3.4338939233002925e+76,
@@ -138,7 +139,7 @@
         ]
       },
       {
-        "leading_order_I_RU": 0.0,
+        "leading_order_I_RU": 2.220446049250313e-16,
         "leading_order_Ic": -1.3862943611198904,
         "numeric_I_RU": 0.4646757766989129,
         "numeric_Ic": -0.9201014405825139,
@@ -150,7 +151,7 @@
         ]
       },
       {
-        "leading_order_I_RU": 2.772588722239781,
+        "leading_order_I_RU": 2.7725887222397807,
         "leading_order_Ic": 1.3862943611198904,
         "numeric_I_RU": 2.3023684515667697,
         "numeric_Ic": 0.9174733095436536,
@@ -162,7 +163,7 @@
         ]
       },
       {
-        "leading_order_I_RU": 2.7725887222397807,
+        "leading_order_I_RU": 2.772588722239781,
         "leading_order_Ic": 1.3862943611198906,
         "numeric_I_RU": 2.7413327348123397,
         "numeric_Ic": 1.3568869080696675,
@@ -194,7 +195,7 @@
         "S1_S_R_at_Page": 5.96376112245373e+78,
         "S1_S_R_end_remnant": 1.748867619720369e+77,
         "S2_at_Page": {
-          "I_RU": 5.829558732401237e+76,
+          "I_RU": 5.82955873240123e+76,
           "Ic_U_to_R": 0.0,
           "S_B": 5.96376112245373e+78,
           "S_R": 5.96376112245373e+78,
@@ -230,7 +231,7 @@
         "S1_S_R_at_Page": 5.993665419528631e+88,
         "S1_S_R_end_remnant": 1.748867619720369e+77,
         "S2_at_Page": {
-          "I_RU": 5.829888574942757e+76,
+          "I_RU": 5.82955873240123e+76,
           "Ic_U_to_R": 0.0,
           "S_B": 5.993665419528631e+88,
           "S_R": 5.993665419528631e+88,
@@ -303,6 +304,120 @@
         "t_evap_yr": 5.1451731787780644e+66
       }
     },
+    "page_curve_10Msun_samples": [
+      {
+        "M_Msun": 9.995055304088185,
+        "S_BH_over_S_BH0": 0.999,
+        "S_R_S1": 1.3985298418433774e+76,
+        "S_R_S2": 1.3985298418433774e+76,
+        "t_yr": 1.9332588496112846e+67
+      },
+      {
+        "M_Msun": 9.492795100209719,
+        "S_BH_over_S_BH0": 0.8999999999999999,
+        "S_R_S1": 1.3993699842041568e+78,
+        "S_R_S2": 1.3993699842041568e+78,
+        "t_yr": 1.8900047002499928e+69
+      },
+      {
+        "M_Msun": 8.95692941928319,
+        "S_BH_over_S_BH0": 0.8000000000000002,
+        "S_R_S1": 2.800707981212865e+78,
+        "S_R_S2": 2.800707981212865e+78,
+        "t_yr": 3.689925010717694e+69
+      },
+      {
+        "M_Msun": 8.386917972856642,
+        "S_BH_over_S_BH0": 0.7,
+        "S_R_S1": 4.204546896053888e+78,
+        "S_R_S2": 4.204546896053888e+78,
+        "t_yr": 5.39526103129923e+69
+      },
+      {
+        "M_Msun": 7.775267065481006,
+        "S_BH_over_S_BH0": 0.6,
+        "S_R_S1": 5.611670484626949e+78,
+        "S_R_S2": 5.611670484626949e+78,
+        "t_yr": 7.000852715202341e+69
+      },
+      {
+        "M_Msun": 7.5886824399901585,
+        "S_BH_over_S_BH0": 0.571,
+        "S_R_S1": 5.922031074507826e+78,
+        "S_R_S2": 5.9803266618318385e+78,
+        "t_yr": 7.446991428113999e+69
+      },
+      {
+        "M_Msun": 7.111265026280297,
+        "S_BH_over_S_BH0": 0.5,
+        "S_R_S1": 5.1856664400243665e+78,
+        "S_R_S2": 5.243962027348379e+78,
+        "t_yr": 8.500771716402882e+69
+      },
+      {
+        "M_Msun": 6.378639269417555,
+        "S_BH_over_S_BH0": 0.4000000000000001,
+        "S_R_S1": 4.148533152019494e+78,
+        "S_R_S2": 4.206828739343506e+78,
+        "t_yr": 9.888302488499162e+69
+      },
+      {
+        "M_Msun": 5.550432592240372,
+        "S_BH_over_S_BH0": 0.3,
+        "S_R_S1": 3.11139986401462e+78,
+        "S_R_S2": 3.1696954513386322e+78,
+        "t_yr": 1.1156405063174243e+70
+      },
+      {
+        "M_Msun": 4.575592123189578,
+        "S_BH_over_S_BH0": 0.20000000000000004,
+        "S_R_S1": 2.074266576009747e+78,
+        "S_R_S2": 2.1325621633337594e+78,
+        "t_yr": 1.2300792499673624e+70
+      },
+      {
+        "M_Msun": 3.3317768018724663,
+        "S_BH_over_S_BH0": 0.10000000000000002,
+        "S_R_S1": 1.0371332880048735e+78,
+        "S_R_S2": 1.0954288753288859e+78,
+        "t_yr": 1.3345070134617588e+70
+      },
+      {
+        "M_Msun": 2.5051165075902837,
+        "S_BH_over_S_BH0": 0.05000000000000001,
+        "S_R_S1": 5.185666440024367e+77,
+        "S_R_S2": 5.76862231326449e+77,
+        "t_yr": 1.392749668216719e+70
+      },
+      {
+        "M_Msun": 2.1194107486494347,
+        "S_BH_over_S_BH0": 0.03,
+        "S_R_S1": 3.11139986401462e+77,
+        "S_R_S2": 3.694355737254743e+77,
+        "t_yr": 1.437867185460398e+70
+      },
+      {
+        "M_Msun": 1.9559756637626518,
+        "S_BH_over_S_BH0": 0.020000000000000004,
+        "S_R_S1": 2.074266576009747e+77,
+        "S_R_S2": 2.65722244924987e+77,
+        "t_yr": 1.5959381803625435e+70
+      },
+      {
+        "M_Msun": 1.939856230009709,
+        "S_BH_over_S_BH0": 0.018,
+        "S_R_S1": 1.8668399184087717e+77,
+        "S_R_S2": 2.4497957916488946e+77,
+        "t_yr": 2.1919610897499452e+70
+      },
+      {
+        "M_Msun": 1.9370285182466633,
+        "S_BH_over_S_BH0": 0.0171,
+        "S_R_S1": 1.7734979224883335e+77,
+        "S_R_S2": 2.3564537957284567e+77,
+        "t_yr": 1.3900850986139348e+71
+      }
+    ],
     "remnant_over_baby_capacity_(r_ext/ell)^2": 3.0,
     "validation_pass": true
   },
@@ -391,6 +506,12 @@
     "validation_pass": true
   },
   "part4_imprint": {
+    "baryon_number_violation_by_planck_wormholes": {
+      "SuperK_bound_p_to_e_pi0_yr": 2.4e+34,
+      "note": "not NVG-specific; B is NVG's only global charge; coefficient e^{-S_P} with unknown Planck action S_P >= 0",
+      "tau_p_lower_estimate_yr_MPl_nonreduced": 6.372714240757087e+44,
+      "tau_p_lower_estimate_yr_Mp_reduced": 1.0088921091998287e+42
+    },
     "echo_channel": "none: every object that hosts a baby (M > M_crit, Hayward) has a horizon; horizonless objects (M < M_crit) have no ER bridge to pinch",
     "final_radiation_entropy_S1_no_independent_baby_nats": 1.748867619720369e+77,
     "final_radiation_entropy_S2_independent_baby_nats": 2.331823492960492e+77,
@@ -401,5 +522,5 @@
     "remnant_mass_line_Msun": 1.9368877622045966,
     "time_scale_yr_10Msun_turnover": 7.421974835811522e+69
   },
-  "source_sha256": "949264bdb92753e7348aeebb09859b87defd7188decdb69d3a22406c7e1a502e"
+  "source_sha256": "e9f369b3936e8900808397fdf070056061ec9974b4f5b2fc4370168e65151934"
 }
