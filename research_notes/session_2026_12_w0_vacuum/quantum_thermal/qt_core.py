@@ -328,7 +328,7 @@ class JTables:
 # ----------------------------------------------------------------------------- bounce solver
 def bounce(Vfun: Callable[[float], float], dVfun: Callable[[float], float], phi_esc: float, phi_true: float,
            d: int, phi_scale: float, r_scale: float, tol: float = 1e-10, max_iter: int = 200,
-           m2_true: float | None = None):
+           m2_true: float | None = None, rtol: float = 1e-11, r_max_factor: float = 1e4):
     """O(d) bounce for a false vacuum at phi = 0 (V(0) = 0 assumed by the caller) decaying to phi > 0.
 
     Shooting on phi(0) in (phi_esc, phi_true); bisection variable s = ln(phi_true - phi(0)).
@@ -349,27 +349,25 @@ def bounce(Vfun: Callable[[float], float], dVfun: Callable[[float], float], phi_
     ev_turn.terminal = True
     ev_turn.direction = 1
 
-    def shoot(phi0, full=False):
-        delta = phi0 - phi_true
+    def shoot(dpos, full=False):
+        """dpos = phi_true - phi(0) > 0, kept separately so that thin walls (dpos << ulp(phi_true)) are resolved."""
+        phi0 = phi_true - dpos
         r0 = 1e-6 * r_scale
-        if m2_true is not None and m2_true > 0 and abs(delta) < 1e-4 * phi_scale:
+        if m2_true is not None and m2_true > 0 and dpos < 1e-4 * phi_scale:
             m = math.sqrt(m2_true)
-            # linear solution phi - phi_t = delta * f(m r), f = Gamma(d/2) (2/(m r))^{d/2-1} I_{d/2-1}(m r)
-            from scipy.special import iv, gamma as G
+            # linear solution phi - phi_t = -dpos * f(m r), f = Gamma(d/2) (2/(m r))^{d/2-1} I_{d/2-1}(m r)
+            from scipy.special import ive, gamma as G
             nu = d / 2 - 1
-
-            def lin(r):
-                x = m * r
-                return delta * G(d / 2) * (2 / x) ** nu * iv(nu, x), delta * G(d / 2) * (2 / x) ** nu * iv(nu + 1, x) * m
-            # advance until deviation reaches 1e-4 phi_scale
-            x_target = math.log(1e-4 * phi_scale / abs(delta)) + 2.0
-            r0 = max(x_target, 1e-6) / m
-            p, dp = lin(r0)
+            x_target = max(math.log(1e-4 * phi_scale / dpos) + 2.0, 1e-3)
+            x = x_target
+            r0 = x / m
+            fac = G(d / 2) * (2 / x) ** nu * math.exp(x)
+            p, dp = -dpos * fac * ive(nu, x), -dpos * fac * ive(nu + 1, x) * m
             z0 = [phi_true + p, dp]
         else:
             a = dVfun(phi0) / d
             z0 = [phi0 + 0.5 * a * r0 * r0, a * r0]
-        sol = solve_ivp(rhs, (r0, 1e4 * r_scale), z0, method="DOP853", rtol=1e-11, atol=1e-13 * phi_scale,
+        sol = solve_ivp(rhs, (r0, r_max_factor * r_scale), z0, method="DOP853", rtol=rtol, atol=rtol * 1e-2 * phi_scale,
                         events=[ev_cross, ev_turn], dense_output=full, max_step=r_scale)
         if sol.t_events[0].size > 0:
             return +1, sol      # overshoot
@@ -379,19 +377,20 @@ def bounce(Vfun: Callable[[float], float], dVfun: Callable[[float], float], phi_
 
     s_hi = math.log(phi_true - phi_esc)          # phi0 = phi_esc  -> undershoot
     s_lo = math.log(1e-14 * phi_scale)           # phi0 near phi_true -> overshoot
-    if shoot(phi_true - math.exp(s_lo))[0] != +1:
-        s_lo = math.log(1e-30 * phi_scale)
+    if shoot(math.exp(s_lo))[0] != +1:
+        s_lo = math.log(1e-60 * phi_scale)
     it = 0
     while it < max_iter and s_hi - s_lo > tol:
         mid = 0.5 * (s_hi + s_lo)
-        k, _ = shoot(phi_true - math.exp(mid))
+        k, _ = shoot(math.exp(mid))
         if k == +1:
             s_lo = mid
         else:
             s_hi = mid
         it += 1
-    phi0 = phi_true - math.exp(0.5 * (s_lo + s_hi))
-    k, sol = shoot(phi0, full=True)
+    dbest = math.exp(0.5 * (s_lo + s_hi))
+    phi0 = phi_true - dbest
+    k, sol = shoot(dbest, full=True)
     r = sol.t
     # integrate up to the crossing/turn; tail beyond is negligible when converged
     rr = np.linspace(r[0], r[-1], 20001)
@@ -404,6 +403,7 @@ def bounce(Vfun: Callable[[float], float], dVfun: Callable[[float], float], phi_
     S_dir += omega / d * r[0] ** d * Vfun(phi0)
     half = np.argmin(np.abs(phi - 0.5 * phi0))
     return {"S": float(S_dir), "S_virial": float(S_vir), "phi0": float(phi0), "R_half": float(rr[half]),
+            "ln_phi_true_minus_phi0": float(math.log(dbest)), "r_start": float(r[0]),
             "converged_bracket": float(s_hi - s_lo), "last_shot": int(k), "iterations": it}
 
 

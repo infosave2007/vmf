@@ -1,0 +1,13 @@
+{
+ "static_scalar": {
+  "rho+p_r": "f(r)*Derivative(W(r), r)**2",
+  "rho+p_t": "0",
+  "T^t_t-T^theta_theta": "0"
+ },
+ "hayward": {
+  "rho+p_r": "0",
+  "rho+p_t": "9*M**2*l**2*r**3/(2*pi*(2*M*l**2 + r**3)**3)",
+  "rho+p_t_sign_r>0": "positive (product of positive factors)"
+ },
+ "verdict": "static W(r): T^t_t = T^theta_theta identically (rho + p_t = 0) and rho + p_r = f W'^2; Hayward: T^t_t = T^r_r (rho + p_r = 0) and rho + p_t = -(r/2) rho' > 0. Either identity alone excludes Hayward unless W' = 0, which gives constant rho (pure dS), not Hayward."
+}

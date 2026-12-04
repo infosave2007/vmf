@@ -113,7 +113,7 @@ class ThermalQuartic:
         if not loc:
             return None
         i = min(loc, key=lambda k: vals[k])      # interior local minimum (the broken phase)
-        r = minimize_scalar(lambda w: self.dV(w, T), bracket=(grid[i - 1], grid[i], grid[i + 1]), tol=1e-12)
+        r = minimize_scalar(lambda w: self.dV(w, T), bounds=(grid[i - 1], grid[i + 1]), method="bounded", options={"xatol": 1e-10 * grid[i]})
         wmin = float(r.x)
         # make sure there is a barrier between 0 and wmin when 0 is a local minimum
         return wmin, float(self.dV(wmin, T))
@@ -177,6 +177,7 @@ def analyse_variant(var: str) -> dict:
 
 
 def s3_over_T(th: ThermalQuartic, T: float):
+    from scipy.interpolate import CubicSpline
     bm = th.broken_min(T, wmax=min(1.2 * W0, 3.0 * T))
     wmin, vmin = bm
     if vmin >= 0:
@@ -186,14 +187,23 @@ def s3_over_T(th: ThermalQuartic, T: float):
     h = 1e-3 * wmin
     m2t = (th.dV(wmin + h, T) - 2 * th.dV(wmin, T) + th.dV(wmin - h, T)) / h ** 2
     m2b = abs((th.dV(wb + h, T) - 2 * th.dV(wb, T) + th.dV(wb - h, T)) / h ** 2)
-    b = Q.bounce(lambda w: th.dV(w, T), lambda w: th.dVdW(w, T), wesc, wmin, 3, wmin, 1 / math.sqrt(m2b),
-                 tol=1e-9, m2_true=m2t)
+    # spline the potential on [0, 1.05 wmin] (exact values; the bounce stays inside this range)
+    grid = np.linspace(0.0, 1.05 * wmin, 6001)
+    Vs = CubicSpline(grid, [th.dV(w, T) for w in grid])
+    dVs = CubicSpline(grid, [th.dVdW(w, T) if w > 0 else 0.0 for w in grid])
+    b = Q.bounce(lambda w: float(Vs(w)), lambda w: float(dVs(w)), wesc, wmin, 3, wmin, 1 / math.sqrt(m2b),
+                 tol=1e-9, m2_true=m2t, rtol=1e-10, r_max_factor=3e3)
     b["T"] = T
     b["S3_over_T"] = b["S"] / T
     b["W_min"] = wmin
     b["W_barrier"] = wb
     b["barrier_height"] = vb
     b["DeltaV"] = vmin
+    # thin-wall estimate: sigma from the Tc-like profile at this T, S3 = 16 pi sigma^3/(3 DeltaV^2)
+    ws = np.linspace(0.0, wmin, 4001)
+    vv = np.array([max(th.dV(w, T) - vmin * w / wmin, 0.0) for w in ws])     # tilt removed linearly
+    sigma = float(np.trapz(np.sqrt(2 * vv), ws))
+    b["thin_wall_S3_over_T"] = 16 * PI * sigma ** 3 / (3 * vmin ** 2) / T
     return b
 
 
@@ -220,7 +230,7 @@ for var in ("LO3", "LO2s", "AE_q", "AE_g"):
         out, th = {"variant": var, "error": repr(exc)}, None
     res["variants"][var] = out
     ths[var] = th
-    print(var, {k: v for k, v in out.items() if k in ("T0_MeV", "T1_MeV", "Tc_MeV", "Wc_over_Tc", "latent_heat_over_Tc4", "window_(Tc-T0)/Tc", "error")})
+    print(var, time.time() - t_start, {k: v for k, v in out.items() if k in ("T0_MeV", "T1_MeV", "Tc_MeV", "Wc_over_Tc", "latent_heat_over_Tc4", "window_(Tc-T0)/Tc", "error")})
     OUT.write_text(json.dumps(res, indent=1, default=float))
 
 # ---------------------------------------------------------------- nucleation (O(3) thermal bounce) per variant
@@ -229,7 +239,7 @@ for var, th in ths.items():
     if th is None or "Tc_MeV" not in out:
         continue
     T0, Tc = out["T0_MeV"], out["Tc_MeV"]
-    xs = [0.02, 0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 0.98]
+    xs = [0.5, 0.8, 0.9, 0.95, 0.97, 0.98, 0.985, 0.99, 0.995, 0.998]
     rows = []
     for x in xs:
         T = T0 + x * (Tc - T0)
@@ -242,7 +252,7 @@ for var, th in ths.items():
             if "S3_over_T" in b:
                 b["nucleation_rhs_gstar25"] = nucleation_rhs(T, b["S3_over_T"], G_STAR)
             rows.append(b)
-            print(var, "x=%.2f T=%.4f S3/T=%s rhs=%s vir=%s" % (x, T, b.get("S3_over_T"), b.get("nucleation_rhs_gstar25"),
+            print(var, "x=%.3f T=%.4f S3/T=%s thin=%s rhs=%s vir=%s" % (x, T, b.get("S3_over_T"), b.get("thin_wall_S3_over_T"), b.get("nucleation_rhs_gstar25"),
                                                                (b["S"] / b["S_virial"] - 1) if "S" in b else None))
         out["S3_rows"] = rows
         OUT.write_text(json.dumps(res, indent=1, default=float))

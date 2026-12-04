@@ -1,0 +1,57 @@
+{
+ "target": "research_notes/session_2026_12_w0_vacuum/structural/ (result.json, computed_results.json, structural_w0_audit.py): no NVG-family term makes W = 0 metastable with zero new parameters; quartic tachyon 880 MeV; MS = trace-anomaly dilaton (degenerate maximum); gauge route needs B >= B_c2 (>= 2.53 rho_c); cuscuton decouples, F <= rho_c/4, F(rho_c) = 0; xi R W^2: quartic needs xi > 8e36, MS + xi = 1/6 gives B = 0.27-0.58 / 5-11 vs 51-137; minimal one-parameter fix = sextic, U(0) <= 0.249 rho_c, ell >= 4.41 km, M_crit >= 3.88 Msun; D fails for any static scalar (eps + P_t = 0); side finding Frontier-8 S3/T = 24.5/20.6, not 54.2/41.3.",
+ "method": "Independent script refute/refute_compute.py (one process, ~55 s). Own O(d) shooting solver with an analytic Bessel-I1 (O(4)) / sinh (O(3)) start near the true vacuum and bisection in ln(delta), so arbitrarily thin walls are reachable; Derrick action 2T/d and direct action both recorded. Validated on Coleman thin wall: B/B_thin = 0.746, 0.936, 0.984, 0.994 at eps = 0.2, 0.1, 0.05, 0.03, (1 - ratio)/eps^2 -> 6.43; Derrick = direct to <= 1e-8. Sympy for the xi coupling (test field and Einstein frame), the sextic 1/3 condition, the static stress tensor (mostly-plus signature) and the Hayward source. Frontier 8 re-run through its own module and through a line-by-line replica of its _shoot with clip on/off and step dr = 0.06, 0.02, 0.006 / m. Raw numbers: refute_partial_*.json, run.log.",
+ "checks": [
+  {
+   "check": "1. Curvature coupling: condition for W = 0 to be a minimum in a de Sitter core, value 8e36, xi = 1/6 shortfall, Planck-mass argument",
+   "result": "holds",
+   "evidence": "With +(1/2) xi R W^2, R = 12 H^2, 3 M^2 H^2 = U(0) = lambda W0^4/4: m^2(0) = -lambda W0^2 + lambda xi W0^4/M^2, zero at xi = M^2/W0^2 = 8.0376e36 (M = reduced Planck mass, H^2 = 8 pi G rho/3; lambda cancels). xi = 1/6: 12 xi H^2/(lambda W0^2) = 2.074e-38, shortfall 4.82e37. The test-field result is exact: Einstein-frame V_E = U/F^2 with F = M^2 - xi W^2 gives V_E''(0) M^4 = -lambda W0^2 (M^2 - xi W0^2)/M^2, so W = 0 is a minimum iff F(W0) = M^2 - xi W0^2 < 0, i.e. iff gravity in the W0 vacuum has the wrong sign. With the observed M_P in the W0 vacuum, m^2(0) = -lambda W0^2 M_P^2/(M_P^2 + xi W0^2) < 0 for every xi (sympy). Planck-mass argument correct; negative xi makes it worse. MS + xi = 1/6 Hawking-Moss recomputed: B_HM = 0.2710 (matched) and 4.958 (SVZ), against ln(t_U H) = 52.1 / 50.6: reproduced."
+  },
+  {
+   "check": "2a. Sextic family at fixed m_W: 1/3 condition and the 0.249 bound with an independent bounce solver",
+   "result": "holds",
+   "evidence": "Sympy: U''(0) = -(W0^2/2)(12 A - lambda) at fixed m_W, so the condition is A < lambda/12, i.e. U(0) < rho_c/3. Own O(4) solver (thick wall here; thin-wall formula gives 522 at A = 0.065, numeric 236.6, so thin wall is not applicable): B(A) = 48.46, 118.0, 168.1, 213.7, 236.63, 333.0, 680.7 at A = 0.085 ... 0.05 (author's 236.6 at 0.065 reproduced). Root of B = ln(W0^4 (4 pi/3) ell^3 t_U): A* = 0.065368, U(0)/rho_c = 0.24902, ell = 4.412 km, M_crit(Hayward) = 3.881 Msun, sharp threshold 1.494 Msun. Prefactor m0^4 instead of W0^4: 0.2500; 1e20 cores: 0.2388. Within the sextic family the bound is right."
+  },
+  {
+   "check": "2b. Is the sextic bound a consequence of ANY minimal one-parameter fix (claim: 'U(0) = rho_c and m_W cannot both be kept'; 'octic keeping U(0), W0, m_W is unbounded below'; hence ell >= 4.41 km, M_crit >= 3.88 Msun)?",
+   "result": "refuted",
+   "evidence": "One-parameter, bounded-below degree-10 term U = W0^4 (1 - x^2)^2 [lambda/4 + b x^2 (1 - x^2)^2], x = W/W0 (sympy): U(0) = lambda W0^4/4 = rho_c, U(W0) = U'(W0) = 0, U''(W0) = 2 lambda W0^2 (m_W unchanged), U'''(W0) = 6 lambda W0 (cubic unchanged), U''''(W0) = 384 b + 6 lambda, U''(0) = (2b - lambda) W0^2, U >= 0 everywhere. Own O(4) bounce: B = 10.3, 36.9, 134.2, 278.3, 705, 1689 at b = 0.6, 1, 2, 3, 5, 8 (Derrick = direct to 1e-9). B = B_req(rho_c) = 228.69 at b* = 2.6903 (mass at W = 0: 1788 MeV); 1e20 cores: b* = 2.979. So with ONE parameter W = 0 is metastable for t_U at U(0) = rho_c, and the author's ell = 2.2017 km, M_crit = 1.9369 Msun, M_baby = 0.7455 Msun are kept. The cost is the quartic self-coupling at W0 (6.3 -> 1039), which is irrelevant at nuclear densities (W/W0 = 0.9976 at 2.5 n0 per the contract: quartic term / quadratic term ~ 2e-4), whereas the author's sextic changes U'''(W0) by x2.5 and U(0) by x4. The 0.249 rho_c bound and ell >= 4.41 km / M_crit >= 3.88 Msun hold only inside the sextic family; as consequences of 'the minimal one-parameter fix' they are refuted. b* is not a discrete or natural value, so it does not rescue the zero-parameter claim."
+  },
+  {
+   "check": "3. D fails for any static scalar profile because eps + P_t = 0 (Hayward needs rho + p_r = 0)",
+   "result": "holds",
+   "evidence": "Static W(r), ds^2 = -f dt^2 + dr^2/f + r^2 dOmega^2 (sympy): T^t_t = T^theta_theta identically, so rho + p_t = 0, and rho + p_r = f W'^2. Hayward (m = M r^3/(r^3 + 2 M l^2)): rho + p_r = 0 and rho + p_t = 9 M^2 l^2 r^3/(2 pi (r^3 + 2 M l^2)^3) > 0. Each identity alone excludes Hayward: rho + p_t = 0 contradicts rho + p_t > 0 for any W(r); rho + p_r = 0 forces W' = 0, hence constant rho (pure dS). The claim's identity (eps + P_t = 0, not eps + P_r = 0) is the right one, and result.json also states eps + P_r = f W'^2. Coordinate-robust (T^t_t = T^theta_theta holds also where f < 0). Limited to a single static scalar; a scalar plus a radial field or a time-dependent W(t, r) is not covered (author says so for the magnetic case)."
+  },
+  {
+   "check": "4. Frontier-8 O(3) side finding: S3/T = 24.5 and 20.6 instead of 54.2 and 41.3",
+   "result": "holds",
+   "evidence": "Frontier-8 module rerun: 54.168 (T = 225.31 MeV) and 41.298 (T = 208.49 MeV), reproduced. Independent O(3) solver on its potential: 24.4738 and 20.5648 (Derrick = direct to 1e-11, bracket 4e-11), identical to the author's numbers; bounce centres 611.5452 / 560.8329 MeV vs F8 611.5547 / 560.9331. The numbers in the side finding stand. The diagnosis is incomplete: on F8's own trajectory, removing the max(0, V - V_fv) clip gives 35.00 and 25.59, not 24.5 / 20.6; the rest comes from F8's fixed RK4 step and termination. F8 is not converged in step size: with clip, dr = 0.02/m gives 53.65 (225 MeV) but 783.3 (208 MeV); dr = 0.006/m gives 118.8 and 779.9. Its stored scan is also erratic (378, 3891, 9793 between neighbours of order 20-50). So Frontier-8's O(3) actions (and anything taken from them, T*, beta/H) are unreliable, not just shifted by the clip."
+  },
+  {
+   "check": "5. Missed options: W^2 F^2 coupling, running lambda turning negative, one-loop CW",
+   "result": "holds",
+   "evidence": "kappa W^2 F^2/4 changes m^2(0) by +kappa B^2 or -kappa E^2 only in a background field; F = 0 in a field-free dS core, so no effect (with a field it is part (b) plus a new parameter). Running lambda: U''(0) = -mu^2 = -lambda W0^2 is fixed by the vacuum condition; running changes only the W^4 (ln W) term, whose curvature at W = 0 is zero; m^2 runs multiplicatively; lambda < 0 at large W destabilises W0, not W = 0. One-loop CW with nucleon (M* = g_s W) and vector (m_A = q_phi W) loops, counterterms holding W0 and m_W: delta U''(0) = 2 (c_f + c_A) W0^2 = -0.023 W0^2 vs -1.05 W0^2 (makes it slightly worse). The real missed option is the bounded degree-10 one-parameter term of check 2b, which matters for the one-parameter claim, not the zero-parameter one."
+  },
+  {
+   "check": "Other claims (quartic tachyon, MS = trace-anomaly form, gauge B_c2 cost, cuscuton)",
+   "result": "holds",
+   "evidence": "sqrt(lambda) W0 = 880.2 MeV; B0 W0^4[x^4(ln x - 1/4) + 1/4] with B0 = 4 E_vac/W0^4 equals E_vac[x^4(4 ln x - 1) + 1] algebraically. B_c2 = sqrt(beta) H_c with H_c^2/2 = rho_c gives B_c2^2/2 = beta rho_c = 2.53 rho_c; this depends only on m_W/m_A, not on the charge normalisation (contract: Phi = W e^{i theta}/sqrt2, charge q_phi, m_A = q_phi W). Cuscuton L = -sqrt(2X) - V(Psi) contains no W; F = rho(1 - rho/rho_c) <= rho_c/4, F(rho_c) = 0. Not independently re-solved numerically (vortex BVP), checked analytically."
+  }
+ ],
+ "overall": "REFUTED",
+ "overall_note": "Partial refutation. The zero-parameter no-go (verdict does_not_stabilize) is confirmed: checks 1, 2a, 3, 4 (numbers), 5 hold. Refuted is the one-parameter consequence for cores: 'U(0) = rho_c and m_W cannot both be kept', 'the minimal fix forces U(0) <= 0.249 rho_c, ell >= 4.41 km, M_crit >= 3.88 Msun' (criterion H). A bounded one-parameter degree-10 term keeps U(0) = rho_c, W0, m_W and the cubic coupling and is metastable for t_U at b >= 2.69. The Frontier-8 side finding holds in its numbers, but its cause is only partly the clip; Frontier-8's O(3) solver is not step-converged.",
+ "corrected_statement": "Без новых параметров ни один член семейства NVG не делает W = 0 метастабильным: квартика даёт тахион 880 МэВ; Мигдал-Шифман совпадает с дилатоном следовой аномалии и имеет вырожденный максимум; магнитная стабилизация требует B >= B_c2 и стоит >= 2.53 rho_c; каскутон не содержит W, F <= rho_c/4 и F(rho_c) = 0. Связь xi R W^2 для квартики точно запрещена: в эйнштейновской системе V_E''(0) ∝ -(M^2 - xi W0^2), минимум возможен только при M^2 - xi W0^2 < 0 (обратный знак гравитации в вакууме W0), то есть xi > 8.04e36; xi = 1/6 не хватает 4.8e37. Для Мигдала-Шифмана xi = 1/6 даёт минимум, но B_HM = 0.27 / 4.96 при нужных ~51-137. Статический скалярный профиль не даёт Хейворда: rho + p_t = 0 тождественно и rho + p_r = f W'^2, а Хейворду нужно rho + p_r = 0 и rho + p_t > 0. С одним параметром вывод автора неверен: граница U(0) <= 0.249 rho_c (ell >= 4.41 км, M_crit >= 3.88 Msun) верна только внутри секстичного семейства с фиксированной m_W. Ограниченный снизу член десятой степени U = W0^4 (1 - x^2)^2 [lambda/4 + b x^2 (1 - x^2)^2] сохраняет U(0) = rho_c, W0, m_W и кубическую константу, а W = 0 метастабильно на возраст Вселенной при b >= 2.69 (масса в W = 0 1788 МэВ; при 1e20 ядрах b >= 2.98). Тогда ell = 2.2017 км, M_crit = 1.9369 Msun и M_baby = 0.7455 Msun сохраняются ценой одного неестественного параметра. Профиль ядра при этом остаётся резким (стенка порядка фм, sharp-core/BGG), а не гладким хейвордовским. Frontier 8: верные S3/T = 24.5 и 20.6 при T = 225 и 208 МэВ. Обрезка max(0, V - V_fv) объясняет только часть расхождения: без обрезки на траектории самого F8 получается 35.0 и 25.6. Решатель F8 не сходится по шагу: при dr = 0.02/m он даёт 783 при 208 МэВ.",
+ "files": {
+  "script": "research_notes/session_2026_12_w0_vacuum/structural/refute/refute_compute.py",
+  "log": "research_notes/session_2026_12_w0_vacuum/structural/refute/run.log",
+  "partials": [
+   "refute_partial_xi.json",
+   "refute_partial_static.json",
+   "refute_partial_missed.json",
+   "refute_partial_validate.json",
+   "refute_partial_sextic.json",
+   "refute_partial_decic.json",
+   "refute_partial_f8.json"
+  ]
+ }
+}
