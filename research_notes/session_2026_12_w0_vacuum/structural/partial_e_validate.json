@@ -1,0 +1,126 @@
+{
+ "coleman_thin_wall_O4": [
+  {
+   "eps": 0.3,
+   "dV": 0.2960904800694729,
+   "B_numeric": 441.1901514354628,
+   "B_direct": 441.1901514365749,
+   "B_thin_wall": 1013.9000518337792,
+   "ratio": 0.4351416598090798,
+   "R_wall": 5.608032616128942,
+   "R_thin_3sigma_over_dV": 6.754692010127215,
+   "bracket_rel": 1.6543195622071824e-13
+  },
+  {
+   "eps": 0.2,
+   "dV": 0.1989412785507488,
+   "B_numeric": 2493.7905659105763,
+   "B_direct": 2493.790565917715,
+   "B_thin_wall": 3342.6719998568487,
+   "ratio": 0.7460470444056054,
+   "R_wall": 9.275085589156646,
+   "R_thin_3sigma_over_dV": 10.053217786522927,
+   "bracket_rel": 1.3986387746341708e-13
+  },
+  {
+   "eps": 0.15,
+   "dV": 0.14956489120851033,
+   "B_numeric": 6736.392608918098,
+   "B_direct": 6736.392608944876,
+   "B_thin_wall": 7866.462911811045,
+   "ratio": 0.8563432745362326,
+   "R_wall": 12.902296793516637,
+   "R_thin_3sigma_over_dV": 13.372122186160484,
+   "bracket_rel": 2.739666103185395e-12
+  },
+  {
+   "eps": 0.1,
+   "dV": 0.09987331601312595,
+   "B_numeric": 24725.191852561147,
+   "B_direct": 24725.191917206168,
+   "B_thin_wall": 26419.22470544569,
+   "ratio": 0.9358787825240247,
+   "R_wall": 19.771295231226624,
+   "R_thin_3sigma_over_dV": 20.025368935754052,
+   "bracket_rel": 3.6044585449124205e-08
+  },
+  {
+   "eps": 0.08,
+   "dV": 0.07993545342000757,
+   "B_numeric": 49411.49679472539,
+   "B_direct": 49411.52360296147,
+   "B_thin_wall": 51528.81431121191,
+   "ratio": 0.9589100284027723,
+   "R_wall": 24.845241069756916,
+   "R_thin_3sigma_over_dV": 25.02018709384598,
+   "bracket_rel": 1.438756890737082e-06
+  },
+  {
+   "eps": 0.07,
+   "dV": 0.06995684575196359,
+   "B_numeric": 74454.06105759437,
+   "B_direct": 74454.05079382313,
+   "B_thin_wall": 76873.70608901528,
+   "ratio": 0.9685244129036904,
+   "R_wall": 28.520237049113536,
+   "R_thin_3sigma_over_dV": 28.589053415746132,
+   "bracket_rel": 1.0785814298275838e-06
+  }
+ ],
+ "frontier8_O3_crosscheck": [
+  {
+   "T_MeV": 225.31380638881245,
+   "S3_over_T_mine_Derrick": 24.473791243065243,
+   "S3_over_T_same_bounce_with_F8_clipped_integrand": 43.6380525862739,
+   "S3_over_T_mine_direct": 24.473791243087458,
+   "S3_over_T_Frontier8": 54.16829935400479,
+   "W_fv": 0.4347902366002919,
+   "W_top": 172.68324852884402,
+   "W_tv": 796.4857101339508,
+   "phi0": 611.545230331385,
+   "bracket_rel": 4.402262780723805e-12
+  },
+  {
+   "T_MeV": 208.4867951186299,
+   "S3_over_T_mine_Derrick": 20.56484501749096,
+   "S3_over_T_same_bounce_with_F8_clipped_integrand": 36.259076189619535,
+   "S3_over_T_mine_direct": 20.5648450175099,
+   "S3_over_T_Frontier8": 41.298150006098666,
+   "W_fv": 1.2859416567424626,
+   "W_top": 153.8877116783891,
+   "W_tv": 806.5301578796785,
+   "phi0": 560.8328714882125,
+   "bracket_rel": 8.219925587543234e-13
+  }
+ ],
+ "herranen_form_validation": {
+  "rows": [
+   {
+    "lambda": -0.01,
+    "N_efolds": 60,
+    "B_required_3N": 180,
+    "xi_min_HM": 0.04358637623494104,
+    "B_HM_numeric_at_xi_min": 180.0,
+    "CDL_exists(|V''top| > 4H^2)": false
+   },
+   {
+    "lambda": -0.013,
+    "N_efolds": 60,
+    "B_required_3N": 180,
+    "xi_min_HM": 0.049696115052204864,
+    "B_HM_numeric_at_xi_min": 180.0,
+    "CDL_exists(|V''top| > 4H^2)": false
+   },
+   {
+    "lambda": -0.02,
+    "N_efolds": 60,
+    "B_required_3N": 180,
+    "xi_min_HM": 0.061640444406149984,
+    "B_HM_numeric_at_xi_min": 180.00000000000003,
+    "CDL_exists(|V''top| > 4H^2)": false
+   }
+  ],
+  "literature": "Herranen, Markkanen, Nurmi, Rajantie, PRL 113, 211102 (2014), arXiv:1407.3141: curvature mass from xi R stabilises the SM Higgs during inflation for xi_EW >~ 0.06; earlier tree-level analyses quoted xi >~ 0.1",
+  "formula": "m^2 = xi R = 12 xi H^2; barrier phi_b^2 = 12 xi H^2/|lambda|; dV = 36 xi^2 H^4/|lambda|; B_HM = 8 pi^2 dV/(3 H^4) = 96 pi^2 xi^2/|lambda|"
+ }
+}

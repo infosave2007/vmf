@@ -1,0 +1,45 @@
+{
+  "direction": "1: quantum (one-loop Coleman-Weinberg) and thermal corrections that follow from the action with no new parameter: can they make W = 0 a local minimum (stable or metastable)?",
+  "written_before_any_NVG_number": true,
+  "action_inputs": {
+    "W0_MeV": 859.0,
+    "lambda": 1.05,
+    "U_quartic": "lambda (W^2 - W0^2)^2 / 4, U(0) = rho_c = 1.4292e11 MeV^4",
+    "U_MS_paper2": "E [y^4 (4 ln y - 1) + 1], y = W/W0; primary E = lambda W0^4 / 8 (E^(1/4) = 517.03 MeV, equal vacuum curvature); variant SVZ E^(1/4) = 250 MeV",
+    "M_N_MeV": 939.0, "m_omega_MeV": 782.6, "g_s": "M_N/W0", "q_phi": "m_omega/W0", "g_omega": 10.12,
+    "source_of_constants": "verification/nvg_two_condensate_unified_audit.py (W0_MEV, LAM_W, M_N_MEV, M_OMEGA_MEV, Q_PHI = M_OMEGA/W0, G_W = M_N/W0)"
+  },
+  "part_a_zero_T": {
+    "field_dependent_masses": "nucleon M* = g_s W (n = 8, Dirac doublet, sign -, c = 3/2); vector m_A = q_phi W (n = 3, Landau gauge, c = 5/6); radial m_h^2 = U''(W) (n = 1, c = 3/2); Goldstone m_G^2 = U'(W)/W (n = 1, c = 3/2); V1 = sum_i (+-) n_i m_i^4 [ln(|m_i^2|/mu^2) - c_i] / (64 pi^2); real part for tachyonic masses, imaginary part reported (Weinberg-Wu 1987)",
+    "schemes": {
+      "S3 (primary)": "U(1)-symmetric renormalisable counterterms a0 + a2 W^2 + a4 W^4 applied to ALL loops, fixed by U_eff(W0) = 0, U_eff'(W0) = 0, U_eff''(W0) = U''(W0) (tree vacuum scalar mass). Analytic in |Phi|^2, mu independent.",
+      "D3 (primary for the MS dilaton)": "scale-Ward-identity counterterms a0 + a4 W^4 + b4 W^4 ln(W/W0) (the only operators allowed when scale invariance is broken only by the anomaly), same three conditions",
+      "T4 (diagnostic only)": "Taylor polynomial through (W - W0)^4 subtracted from each loop (Chin 1977 form for the nucleon sea). Declared diagnostic because it contains odd powers of W (non-analytic in |Phi|) so W = 0 is not a stationary point; used only to reproduce the earlier round-3 U(0) numbers",
+      "Goldstone": "'drop' (primary, IR-safe conditions) and 'ms' (Goldstone kept with mu = vacuum scalar mass, excluded from the conditions)"
+    },
+    "outputs": "U_eff(0), U_eff''(0), every stationary point on 0 < W < 1.5 W0, local minimum / barrier positions and heights, coefficient of W^4 ln W at small W from each loop, Im V at W = 0"
+  },
+  "part_b_finite_T": {
+    "thermal_mass_high_T": "m^2_W(T) = U_eff''(0) + c T^2 with c = sum_b n_b d2(m_b^2)/dW2 / 24 + sum_f n_f d2(m_f^2)/dW2 / 48 (coefficient of W^2/2) -> c = lambda/3 + q_phi^2/4 + g_s^2/3 for the quartic",
+    "cubic": "E T W^3 from the vector: E = n_pol q_phi^3 / (12 pi), n_pol = 3 (no resummation) and n_pol = 2 (longitudinal Debye-screened: m_D^2 = (q_phi^2 + 2 g_omega^2) T^2/3)",
+    "full_potential": "one-loop T = 0 part (S3) + exact J_B, J_F thermal functions + Arnold-Espinosa daisy for scalars (Pi_s = c T^2) and the longitudinal vector (Pi_L as above)",
+    "outputs": "c, T0 (curvature at W = 0 vanishes), Tc (degenerate minima), T1 (broken minimum disappears), W_c/T_c, order, latent heat L = T dDeltaV/dT at Tc, nucleation T_n from Gamma = T^4 (S3/2 pi T)^(3/2) exp(-S3/T) = H^4, supercooling (Tc - Tn)/Tc, U(0)/rho_rad at Tc, T0, Tn",
+    "g_star": "primary 25.25 (model dof: Phi 2, massless vector 2, nucleons 7, photon 2, e and mu 7, neutrinos 5.25); variant 61.75 (QGP) only in logs",
+    "astrophysical_comparison": "Tc vs core-collapse T = 30-100 MeV; Gibbons-Hawking temperature of the Hayward core 1/(2 pi ell); temperature a thermal core of density rho_c would have; density needed to reach Tc",
+    "MS_dilaton_thermal": "evaluated with (i) fermion + vector thermal loops only and (ii) all loops including the scalar ones"
+  },
+  "part_c_bounce": "O(4) bounce B (T = 0) and O(3) bounce S3/T (finite T) by shooting, wherever a barrier exists; compared with criterion M thresholds",
+  "criteria": {
+    "M": "local minimum of U_eff at W = 0 AND bounce action above threshold: vacuum B > ln(W0^4 t_U^4) = 384.6 (t_U = 13.8 Gyr); core held hot: S3/T > ln[T^4 V_core t (S3/2 pi T)^(3/2)] with V_core = (4 pi/3) ell^3 and t = t_U (conservative)",
+    "D": "|1 + w| <= 0.01 for the W = 0 phase (w = p/rho) at the temperature where it is (meta)stable; otherwise report the EOS",
+    "H": "if M and D pass, recompute ell = sqrt(3/(8 pi G rho_c)), M_crit = (3 sqrt3/4) ell c^2/G, M_baby = ell c^2/(2G) with the one-loop rho_c; otherwise report the one-loop shift of rho_c as a diagnostic only"
+  },
+  "validation_before_NVG": {
+    "V1_CW_scalar_QED": "massless scalar + U(1) gauge boson (Coleman-Weinberg 1973): m_S^2/m_V^2 = 3 e^2/(8 pi^2) = 3 alpha/(2 pi), V''(0) = 0 with origin a maximum; accept to 1e-6",
+    "V2_EW_thermal": "SM: generic mass-list formula must reproduce D = (2 mW^2 + mZ^2 + 2 mt^2)/(8 v^2) (+ lambda/2 scalar term) and E = (2 mW^3 + mZ^3)/(4 pi v^3) to 1e-10; numerical high-T potential must give phi_c/T_c = 2E/lambda_T and T_c = T0/sqrt(1 - E^2/(lambda D)) to 1e-4",
+    "V3_thermal_functions": "J_B, J_F vs high-T expansions at m/T = 0.1 (1e-4) and Boltzmann tail at m/T = 20",
+    "V4_bounce": "O(4) cubic V = phi^2/2 - phi^3/3: B = 204.8-205 (Linde 1983, Adams 1993) within 1 percent; O(3) same V: S3 = 43.65 = 9 x 4.85 (Anderson-Hall 1992) within 1 percent",
+    "V5_round3": "reproduce round-3 U(0) = 19341.80 (T4_drop) and 18228.65 (S3_drop) MeV/fm^3 within 0.1 percent (tests the loop normalisation against the earlier computation)"
+  },
+  "new_parameters": "none; discrete choices listed above (scheme, Goldstone treatment, n_pol, g_star, E of the MS dilaton)"
+}

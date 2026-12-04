@@ -1,0 +1,465 @@
+{
+ "question": "Direction 3 (structural/): can a term ALREADY in the NVG theory family make W = 0 a local minimum (metastable for the age of the Universe), or give the core vacuum energy from another source? If not, what is the minimal one-parameter term?",
+ "declared_before_compute": {
+  "written": "2026-12-04 ~12:00 UTC, before any numerical run in structural/",
+  "subfolder": "structural/ (direction 3: terms already in the NVG family)",
+  "question": "Can a term already present in the NVG theory family make W = 0 a local minimum of the effective potential (metastable for the age of the Universe), or supply the core vacuum energy from another source? If not, what is the minimal one-parameter term?",
+  "inputs_frozen": {
+   "W0_MeV": 859.0,
+   "lambda_W": 1.05,
+   "m_omega_MeV": 782.6,
+   "q_phi": "m_omega / W0",
+   "g_omega": 10.12,
+   "M_N_MeV": 939.0,
+   "G_MeV^-2": 6.70883e-45,
+   "hbar_c_MeV_fm": 197.3269804,
+   "GM_sun_over_c2_km": 1.476625038,
+   "rho_c": "U_W(0) = lambda W0^4 / 4 (author)",
+   "t_U_s": 4.35e+17,
+   "new_continuous_parameters": 0
+  },
+  "discrete_choices_listed_not_fitted": [
+   "Potential forms audited: quartic (main action); Migdal-Shifman / trace-anomaly dilaton U = E_vac[x^4(4 ln x - 1) + 1] at E_vac^(1/4) = 250 (SVZ), 300, 350, 400, 517.03 MeV (curvature-matched, = lambda W0^4/8); Frontier-8 / recondensation CW form (lambda/4) W^4 (ln x - 1/4) with thermal mass and chiral tilt; recondensation branch A at T = 0.",
+   "Abelian-Higgs normalisation exactly as in verification/contracts/source_complete_action.md: beta = 2 lambda / q_phi^2.",
+   "Cuscuton: the sin^2 reconstruction of docs/reports/COVARIANT_BOUNCE_COMPLETION_RU.md, with its rho_c identified with U_W(0) as in Frontier 15 (alternative identifications reported separately).",
+   "Curvature coupling: +(1/2) xi R W^2 in the potential (mostly-plus sign), so m^2_eff = U''(0) + xi R, R = 12 H^2 in de Sitter; conformal value xi = 1/6 reported separately because it is not a free parameter.",
+   "One-parameter sextic family U = (W^2 - W0^2)^2 (A + B W^2) with either m_W = sqrt(2 lambda) W0 held fixed or U(0) = rho_c held fixed (both reported).",
+   "Lifetime requirement: core 4-volume (4 pi/3) ell^3 t_U (B_req = ln(prefactor x 4-volume)); for Hawking-Moss the rate per Hubble volume per Hubble time ~ e^-B, so B_req = ln(t_U H)."
+  ],
+  "planned_validations": [
+   "Scales: reproduce ell = 2.2017 km, M_crit = 1.9369 M_sun, M_baby = 0.7455 M_sun from rho_c = lambda W0^4/4.",
+   "Nielsen-Olesen BVP: BPS point beta = 1 must give T_n = pi W0^2 |n| (Bogomolny) for n = 1, 2, 3, and the 2D Derrick virial E_B = E_U must hold at every beta.",
+   "Ginzburg-Landau textbook relation H_c2 / H_c = sqrt(beta) (= sqrt(2) kappa) from the lowest-Landau-level criterion.",
+   "Flat O(4) bounce solver: Coleman thin-wall B = 27 pi^2 sigma^4 / (2 eps^3) approached as eps -> 0.",
+   "O(3) solver cross-check against Frontier-8's own S3/T at two temperatures on its own potential.",
+   "Fixed de Sitter: Hawking-Moss B = 8 pi^2 dV / (3 H^4) and the Herranen-Markkanen-Nurmi-Rajantie (2014) form m^2 = 12 xi H^2 against an SM-like lambda(H) ~ -0.01..-0.02: must give xi of order 0.05-0.1 (literature: xi_EW >~ 0.06).",
+   "Cuscuton: sympy re-derivation of H^2 = rho(1 - rho/rho_c)/(3 M^2), Psi_dot = 2 x (rho + P), rho_Psi = V, P_tot = (rho+P) F' - F.",
+   "Static scalar stress tensor: eps + P_t = 0, eps + P_r = f W'^2 (sympy)."
+  ],
+  "criteria_from_brief": {
+   "M": "local minimum of U_eff at W = 0 AND bounce action B larger than the task time scale (age of the Universe for a vacuum; lifetime of core / black hole for a core)",
+   "D": "core equation of state p ~ -rho accurately enough for the Hayward metric; otherwise name the metric obtained",
+   "H": "recompute ell, Hayward M_crit, baby threshold, compare with the author"
+  },
+  "pass_fail_declared": {
+   "a_potentials": "PASS only if some family potential has U''(0) > 0 (or a strict local minimum) at W = 0 with zero added parameters.",
+   "b_gauge": "PASS only if a finite-energy configuration with a macroscopic (>= km) W = 0 region is classically stable and has p ~ -rho.",
+   "c_cuscuton": "PASS only if the effective mass^2 of delta W around W = 0 is >= 0 with the cuscuton included, or the roll time exceeds ell/c by a large factor.",
+   "d_alt_source": "PASS only if a source with W = W0 gives p = -rho at density >= rho_c (or states the maximum density and ell').",
+   "e_minimal_term": "Report the smallest one-parameter term and the value needed for B > B_req; call it natural only if it is a discrete value (e.g. xi = 1/6) or O(1) without breaking anything else (e.g. sign of the effective Planck mass in the W0 vacuum)."
+  }
+ },
+ "derivation": {
+  "a_potentials": [
+   "Quartic U = (lambda/4)(W^2 - W0^2)^2: U(0) = rho_c = 1.429e11 MeV^4, U'(0) = 0, U''(0) = -lambda W0^2 = -7.748e5 MeV^2 (tachyon 880.2 MeV), U'''(0) = 0, U''''(0) = 6 lambda = 6.3. Non-degenerate maximum. Exact identity |U''(0)| = 4 U(0)/W0^2 (used in e).",
+   "Migdal-Shifman U = E_vac[x^4(4 ln x - 1) + 1] and the trace-anomaly dilaton B0 W0^4[x^4(ln x - 1/4) + 1/4] are the same function (sympy: identical for B0 = 4 E_vac/W0^4). U(0) = E_vac; U'(0+) = U''(0+) = U'''(0+) = 0; U''''(W) = 16 E_vac (6 ln x + 11)/W0^4 -> -infinity. U - U(0) = E_vac x^4 (4 ln x - 1) < 0 for 0 < x < e^(1/4): W = 0 is a STRICT but DEGENERATE maximum (flat to fourth order, with a log); U''(W) < 0 for 0 < x < e^(-1/3). Curvature-matched E_vac = lambda W0^4/8 = rho_c/2 exactly (E_vac^1/4 = 517.03 MeV).",
+   "Frontier-8 / recondensation CW form (lambda/4) W^4 (ln x - 1/4): same degenerate maximum, U(0) = 0, bag U(0) - U(W0) = lambda W0^4/16 = rho_c/4, U''(W0) = lambda W0^2 (half the NVG curvature). With the chiral tilt -b|W| (b = (2/3) 272^3 = 1.341e7 MeV^3, on at T << T_chi = 132 MeV) W = 0 is a cusp maximum, not stationary (U'(0+) = -b). At T > 0 with the tilt off, U''(0) = 2 d_cw T^2 > 0 (d_cw = 0.496): a local minimum, the only one already in the family (see e for its bounce).",
+   "Recondensation branch A at T = 0 reduces to the quartic (lambda = 1.02 there). Medium terms: fixed baryon density adds g_omega^2 n_B^2/(2 q_phi^2 W^2) -> +infinity (contract no-go, W = 0 needs n_B = 0); a timelike A0 lowers m^2(0) by (q_phi A0)^2; only a magnetic field raises it (b)."
+  ],
+  "b_gauge": [
+   "Abelian-Higgs normalisation of verification/contracts/source_complete_action.md; beta = m_W^2/m_A^2 = 2 lambda/q_phi^2 = 2.530032 (type II). Nielsen-Olesen BVP in x = m_A r: f'' + f'/x - n^2(1-a)^2 f/x^2 - (beta/2) f(f^2 - 1) = 0, a'' - a'/x + f^2(1 - a) = 0; T_n = pi W0^2 eps_n.",
+   "Unit vortex: eps_1 = 1.21599, T_1 = 2.8188e+06 MeV^2 = 1.4285e+04 MeV/fm = 2.289e+06 J/m, G mu = 1.89e-38; W = 0 only on the axis, f = 1/2 at r = 0.163 fm. Giant vortices: eps_2/2 = 1.29118, eps_3/3 = 1.33307 > eps_1, so an n-fold W = 0 tube splits (type II). On the axis q B(0) = 0.52 lambda W0^2: the core zero is topological, not a locally stable W = 0 phase.",
+   "Lowest Landau level: around W = 0 in a uniform field omega^2 = k_z^2 + (2l+1) q_phi B + U''(0), so W = 0 is locally stable iff q_phi B >= lambda W0^2, i.e. B >= B_c2 = 8.5041e+05 MeV^2 = sqrt(beta) H_c (textbook H_c2 = sqrt2 kappa H_c reproduced). The magnetic energy then is B^2/2 >= beta rho_c = 2.530 rho_c, larger than the vacuum energy it protects; core stress rho = 3.530 rho_c, p_par = -rho, p_perp = +1.530 rho_c (mean w = -0.044; tangled field w = -0.044).",
+   "Macroscopic tube of radius ell at B_c2: 4.82e+37 flux quanta, unstable to fragmentation (type II). Monopole: vacuum manifold S^1 has pi_2 = 0, no regular monopole; a Dirac charge n = 1.93e+38 would hold W = 0 out to r = ell, but its Reissner-Nordstrom term there is 3 beta = 7.59 times the de Sitter term (magnetic RN interior, eps ~ r^-4). A radial field does have the Hayward sign structure (eps + P_r = 0, eps + P_t = B^2) but not a de Sitter plateau. Coulomb-phase bag (massless vector as radiation inside W = 0): pressure balance gives rho_in = 4 U(0), p_in = 0 (MIT bag), not p = -rho."
+  ],
+  "c_cuscuton": [
+   "The cuscuton of COVARIANT_BOUNCE_COMPLETION_RU.md has no W in its action (L = -sqrt(2X) - V(Psi)); it reaches W only through the metric. Every term of delta T_mu nu linear in delta W carries dW/dt or U'(W), both zero at W = 0 (sympy: the linear delta T matrix is identically 0). Hence delta W decouples from metric and cuscuton perturbations at linear order and m^2_eff(W = 0) = U''(0) exactly, in any gauge: -lambda W0^2 = -(880.2 MeV)^2 for the quartic, 0 (still a maximum) for MS.",
+   "Friction: cuscuton H^2 = rho(1 - rho/rho_c)/(3 M^2) (sympy re-derived with Psidot = 2x(rho+P), V_Psi = 3H, P_tot = (rho+P)F' - F, L_X + 2X L_XX = 0). H_max = 4.481e-17 MeV, 3 H_max/m_tach = 1.53e-19; at rho = U(0) = rho_c the cuscuton gives H = 0 exactly. Roll-off time changes by < 8e-20 relative. The cuscuton constraint V_Psi = 3H fixes Psi, never W; 'infinite sound speed' is a property of its own (non-propagating) sector.",
+   "For a pure vacuum core (rho + P = 0) Psidot = 0, i.e. X = 0, where L = -sqrt(2X) is not differentiable: the completion sits at its singular point."
+  ],
+  "d_alternative_source": [
+   "Cuscuton alone: rho_Psi = V = -rho^2/rho_c <= 0, P_Psi = -(1 + 2w) rho^2/rho_c for matter P = w rho, w_Psi = 1 + 2w. It is a negative-energy component; p = -rho only if the matter already has w = -1. It cannot be the positive-energy source of a core.",
+   "Total: rho_tot = F(rho) = rho(1 - rho/rho_c) <= rho_c/4 (verified, maximum at rho = rho_c/2). At the maximum P_tot = -F for ANY matter EOS (F' = 0), but only instantaneously: |w_eff + 1| < 0.1 lasts dt = 0.1/(3 H_max (1+w)^2) = 0.275 us for w = 1/3. Maximum effective density rho_c/4 -> ell' = 2 ell = 4.4033 km, M_crit(Hayward) = 3.8738 M_sun, sharp-core threshold 1.4910 M_sun. A vacuum core at rho_v = U(0) = rho_c (the Frontier-15 identification) has F = 0: the cuscuton cancels it completely (flat interior). In general F(rho) <= rho: the cuscuton can only lower the core density.",
+   "Dense-matter trace anomaly with W at W0: U(W0) = 0, no bag term. Paper-2 Bridge-8 winner P/eps in [0.0044, 0.385]; thermal axis (mu_B = 0) P/eps in [0.040, 0.169]. p = -rho would need Delta = 1/3 - P/eps = 4/3."
+  ],
+  "e_minimal_term": [
+   "Curvature coupling +(1/2) xi R W^2, R = 12 H^2: quartic needs 12 xi H^2 > lambda W0^2 with 3 M^2 H^2 = lambda W0^4/4, i.e. xi > M^2/W0^2 = 8.0376e+36 (lambda cancels because |U''(0)| = 4 U(0)/W0^2). If M is the core Planck mass, the W0 vacuum then has M_eff^2 = M^2 - xi W0^2 <= 0 (antigravity / ghost). If M_P is the observed Planck mass in the W0 vacuum, M_core^2 = M_P^2 + xi W0^2 and m^2(0) = -lambda W0^2 M_P^2/(M_P^2 + xi W0^2) < 0 for EVERY xi > 0: exact no-go. Conformal xi = 1/6 gives 12 xi H^2/(lambda W0^2) = 2.07e-38 (short by 4.8e+37). xi < 0 destabilises further.",
+   "Migdal-Shifman / trace-anomaly dilaton + xi R W^2: since U''(0) = 0, ANY xi > 0 makes W = 0 a local minimum (conformal xi = 1/6 included). But the inverted log-quartic coupling at W ~ H is lambda_eff = 4(E_vac/W0^4)(4 ln(W0/W) + 1) ~ 95 (matched), so the decay exponent stays O(1): xi = 1/6 -> Hawking-Moss B = 0.271 (matched) / 4.96 (SVZ); xi in [0.5, 1e4] -> CDL in fixed dS B = 0.299-0.341 / 5.48-6.25 (agrees with flat O(4) to <0.5% for xi >= 10); xi = 1.16e17 (largest xi that keeps the W kinetic mixing 6 xi^2 W0^2/M_P^2 < 1%, i.e. the nuclear sector intact) -> B = 0.577 / 10.56. Required B for one core to survive t_U: 51-137. Core lifetime ~ (ell/c) e^B: 1.4e-05 s (matched, xi = 1/6), 6.3e-03 s (SVZ, xi = 1/6).",
+   "Mechanism-independent: MS + any core-only mass m: B(m) reaches B_req only at m* = 384.5 MeV (matched) / 24.81 MeV (SVZ); W = 0 becomes the global minimum at m = 484.7 / 113.3 MeV. Via xi R this needs xi* = 4.96e+36 / 2.41e+35 (xi W0^2/M_P^2 = 0.62 / 0.030), where the W kinetic term is enhanced by K - 1 = 6 xi^2 W0^2/M_P^2 = 1.8e+37 / 4.3e+34: the physical W mass drops from 1245 MeV to 2.9e-16 / 6.0e-15 MeV and W becomes a gravitational-strength km-range scalar. Excluded by the nuclear sector. For the quartic any core-only mass must exceed 880.2 MeV.",
+   "Thermal mass (Frontier-8 CW, T > T_chi so the tilt is off): local minimum, but S3/T = 24.5 at T = 225 MeV and 20.6 at T = 208 MeV (this solver on Frontier-8's own potential) against ln(T^4 ell^3 t_U) ~ 220; the hot core is also radiation-loaded (w ~ -0.45 at T = 200 MeV) and needs a heat source.",
+   "Potential deformations: a pure W^6 add-on leaves U''(0) = -lambda W0^2 (cannot work). Sextic family U = (W^2 - W0^2)^2 (A + B W^2) with m_W fixed (A + B W0^2 = lambda/4): U''(0) = 2 W0^2 (lambda/4 - 3A), so W = 0 is a local minimum iff A < lambda/12, i.e. U(0) < rho_c/3 (U(0) = rho_c and m_W cannot both be kept). Flat O(4) bounce (W0 scales out): B(A) = 34.1 (A = 0.087) ... 236.6 (A = 0.065) ... 7383 (A = 0.025). Metastable for t_U in one core iff A <= A* = 0.06537 -> U(0) <= 0.2490 rho_c (with ~1e20 cores: 0.2388 rho_c); mass at W = 0 is 313 MeV. Keeping U(0) = rho_c instead (A = lambda/4, B free) needs B >= 1.4496, i.e. m_W = 3179 MeV (x2.55 the frozen value). An octic keeping U(0), W0, m_W and U''(0) > 0 is unbounded below."
+  ],
+  "D_metric": [
+   "Static W(r): eps + P_t = 0 and eps + P_r = f W'^2 (sympy). Hayward needs eps + P_r = 0 with eps + P_t = 3q eps/(1+q) > 0. So no static scalar profile reproduces Hayward; a metastable W = 0 interior gives exact p = -rho inside, joined by an fm-thin wall to Schwarzschild: the sharp-core / BGG profile, static only at M~ = 1/2 and there unstable (maximum of the BGG potential, causal/ derivation)."
+  ]
+ },
+ "validation": [
+  {
+   "check": "Author scales from rho_c = lambda W0^4/4",
+   "result": {
+    "ell_km": 2.20167,
+    "M_crit": 1.93689,
+    "M_baby": 0.745508
+   },
+   "status": "pass (2.2017 km, 1.9369, 0.7455 M_sun)"
+  },
+  {
+   "check": "Nielsen-Olesen BPS point beta = 1: T_n = pi W0^2 n",
+   "result": [
+    {
+     "n": 1,
+     "eps": 0.9999997680893573,
+     "rel_err": 2.3191064268957007e-07,
+     "virial_E_B_over_E_U": 0.999999999998151
+    },
+    {
+     "n": 2,
+     "eps": 1.9999999772278774,
+     "rel_err": 1.1386061316009943e-08,
+     "virial_E_B_over_E_U": 0.9999999999954606
+    },
+    {
+     "n": 3,
+     "eps": 3.0000000290516633,
+     "rel_err": 9.683887765750873e-09,
+     "virial_E_B_over_E_U": 0.9999999999948994
+    }
+   ],
+   "status": "pass (rel err <= 2.3e-7; Derrick virial E_B = E_U to 1e-11 at beta = 1, 1e-7 at beta = 2.53)"
+  },
+  {
+   "check": "GL textbook H_c2/H_c = sqrt(2) kappa = sqrt(beta) from the LLL criterion",
+   "result": {
+    "ratio": 1.5906072866057663,
+    "sqrt_beta": 1.5906072866057663
+   },
+   "status": "pass (exact)"
+  },
+  {
+   "check": "Flat O(4) bounce vs Coleman thin wall 27 pi^2 sigma^4/(2 eps^3)",
+   "result": [
+    {
+     "eps": 0.3,
+     "B_num": 441.1902,
+     "B_thin": 1013.9,
+     "ratio": 0.43514,
+     "(1-ratio)/eps^2": 6.276
+    },
+    {
+     "eps": 0.2,
+     "B_num": 2493.791,
+     "B_thin": 3342.672,
+     "ratio": 0.74605,
+     "(1-ratio)/eps^2": 6.349
+    },
+    {
+     "eps": 0.15,
+     "B_num": 6736.393,
+     "B_thin": 7866.463,
+     "ratio": 0.85634,
+     "(1-ratio)/eps^2": 6.385
+    },
+    {
+     "eps": 0.1,
+     "B_num": 24725.19,
+     "B_thin": 26419.22,
+     "ratio": 0.93588,
+     "(1-ratio)/eps^2": 6.412
+    },
+    {
+     "eps": 0.08,
+     "B_num": 49411.5,
+     "B_thin": 51528.81,
+     "ratio": 0.95891,
+     "(1-ratio)/eps^2": 6.42
+    },
+    {
+     "eps": 0.07,
+     "B_num": 74454.06,
+     "B_thin": 76873.71,
+     "ratio": 0.96852,
+     "(1-ratio)/eps^2": 6.424
+    }
+   ],
+   "status": "pass: ratio -> 1 with (1 - ratio)/eps^2 converging to 6.42; Derrick (B = T/2) and direct action agree to <= 1e-6"
+  },
+  {
+   "check": "O(3) solver on Frontier-8's own potential (same bounce centre)",
+   "result": [
+    {
+     "T_MeV": 225.31380638881245,
+     "S3_over_T_mine_Derrick": 24.473791243065243,
+     "S3_over_T_same_bounce_with_F8_clipped_integrand": 43.6380525862739,
+     "S3_over_T_mine_direct": 24.473791243087458,
+     "S3_over_T_Frontier8": 54.16829935400479,
+     "W_fv": 0.4347902366002919,
+     "W_top": 172.68324852884402,
+     "W_tv": 796.4857101339508,
+     "phi0": 611.545230331385,
+     "bracket_rel": 4.402262780723805e-12
+    },
+    {
+     "T_MeV": 208.4867951186299,
+     "S3_over_T_mine_Derrick": 20.56484501749096,
+     "S3_over_T_same_bounce_with_F8_clipped_integrand": 36.259076189619535,
+     "S3_over_T_mine_direct": 20.5648450175099,
+     "S3_over_T_Frontier8": 41.298150006098666,
+     "W_fv": 1.2859416567424626,
+     "W_top": 153.8877116783891,
+     "W_tv": 806.5301578796785,
+     "phi0": 560.8328714882125,
+     "bracket_rel": 8.219925587543234e-13
+    }
+   ],
+   "status": "bounce centre reproduced (611.55 vs 611.545 MeV; 560.93 vs 560.83 MeV). Action differs: Frontier 8 integrates max(0, V - V_fv), which drops the negative interior energy; my Derrick and direct actions agree to 1e-12. Side finding, not used here."
+  },
+  {
+   "check": "Fixed-dS CDL solver -> flat O(4) as H/m -> 0",
+   "result": [
+    {
+     "xi": 0.5,
+     "B_dS": 0.2993662870595021,
+     "B_flat": 0.3009425197877631
+    },
+    {
+     "xi": 1.0,
+     "B_dS": 0.30274495916374355,
+     "B_flat": 0.30346191960184127
+    },
+    {
+     "xi": 3.0,
+     "B_dS": 0.30731223264837526,
+     "B_flat": 0.30754252345795774
+    },
+    {
+     "xi": 10.0,
+     "B_dS": 0.3120724872790662,
+     "B_flat": 0.31214220157677924
+    },
+    {
+     "xi": 100.0,
+     "B_dS": 0.32132557099216796,
+     "B_flat": 0.3213329038000685
+    },
+    {
+     "xi": 10000.0,
+     "B_dS": 0.3414365879074883,
+     "B_flat": 0.34143666716342114
+    }
+   ],
+   "status": "pass (0.30 vs 0.30 at xi = 0.5; identical to 1e-7 at xi = 1e4)"
+  },
+  {
+   "check": "Herranen-Markkanen-Nurmi-Rajantie form (m^2 = 12 xi H^2, Hawking-Moss), SM-like lambda",
+   "result": [
+    {
+     "lambda": -0.01,
+     "N_efolds": 60,
+     "B_required_3N": 180,
+     "xi_min_HM": 0.04358637623494104,
+     "B_HM_numeric_at_xi_min": 180.0,
+     "CDL_exists(|V''top| > 4H^2)": false
+    },
+    {
+     "lambda": -0.013,
+     "N_efolds": 60,
+     "B_required_3N": 180,
+     "xi_min_HM": 0.049696115052204864,
+     "B_HM_numeric_at_xi_min": 180.0,
+     "CDL_exists(|V''top| > 4H^2)": false
+    },
+    {
+     "lambda": -0.02,
+     "N_efolds": 60,
+     "B_required_3N": 180,
+     "xi_min_HM": 0.061640444406149984,
+     "B_HM_numeric_at_xi_min": 180.00000000000003,
+     "CDL_exists(|V''top| > 4H^2)": false
+    }
+   ],
+   "status": "pass: xi_min = 0.044-0.062 for lambda = -0.01..-0.02 and N = 60, vs literature xi_EW >~ 0.06 (PRL 113, 211102) and tree-level xi >~ 0.1; xi < 1/6 so Hawking-Moss is the right instanton there"
+  },
+  {
+   "check": "Cuscuton identities (sympy)",
+   "result": {
+    "H2_minus_rho(1-rho/rho_c)/(3M^2)": "0",
+    "Psidot_minus_2x(rho+P)": "0",
+    "V_Psi_minus_3H": "0",
+    "Friedmann_3M2H2_minus_(rho+V)": "0",
+    "V_plus_rho^2/rho_c": "0",
+    "P_tot_minus_((rho+P)F'-F)": "0",
+    "rho_Psi_from_L": "V",
+    "P_Psi_from_L": "-V - sqrt(2)*sqrt(X)",
+    "L_X+2X L_XX": "0"
+   },
+   "status": "pass (all residuals 0)"
+  },
+  {
+   "check": "Linear decoupling of delta W at W = 0 (sympy)",
+   "result": [
+    [
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "0"
+    ]
+   ],
+   "status": "pass (identically zero)"
+  },
+  {
+   "check": "Static scalar stress tensor (sympy)",
+   "result": {
+    "eps_plus_P_t": "0",
+    "eps_plus_P_r": "f(r)*Derivative(W(r), r)**2"
+   },
+   "status": "pass"
+  },
+  {
+   "check": "Trace-anomaly dilaton form = Migdal-Shifman form",
+   "result": true,
+   "status": "pass"
+  }
+ ],
+ "key_results": [
+  "[a] No potential form in the family has a minimum at W = 0. Quartic: U''(0) = -lambda W0^2 (880.2 MeV tachyon). Migdal-Shifman = trace-anomaly dilaton: U' = U'' = U''' = 0, U'''' -> -inf, U - U(0) = E_vac x^4(4 ln x - 1) < 0: strict degenerate maximum. Frontier-8 CW: same, plus a cusp from the chiral tilt at T = 0.",
+  "[b] The gauge sector stabilises W = 0 locally only in a magnetic field q_phi B >= lambda W0^2 (B_c2 = sqrt(beta) H_c), whose energy beta rho_c = 2.53 rho_c exceeds the vacuum energy; the stress is then anisotropic (p_perp = +1.53 rho_c), not de Sitter. beta = 2.53 vortices: T_1 = 1.216 pi W0^2 = 2.82e6 MeV^2 (1.43e4 MeV/fm), core 0.16 fm, eps_n/n rising (type II), so no macroscopic W = 0 tube; no regular monopole (pi_2 = 0); a Dirac-monopole core is magnetic RN, not dS.",
+  "[c] Cuscuton: m^2_eff(W = 0) = U''(0) exactly (delta W decouples at linear order; the cuscuton does not contain W). 3H/m_tach <= 1.5e-19; at rho = rho_c the cuscuton sets H = 0. No freezing.",
+  "[d] Cuscuton energy rho_Psi = -rho^2/rho_c <= 0; total F = rho(1 - rho/rho_c) <= rho_c/4 (verified) with p = -F only instantaneously (~0.28 us); max gives ell' = 2 ell = 4.4033 km, M_crit = 3.874 M_sun. With rho_v = U(0) = rho_c, F = 0 (no dS core). Dense matter at W0: P/eps in [0.004, 0.385].",
+  "[e] xi R W^2: quartic impossible for every xi (exact: m^2(0) = -lambda W0^2 M_P^2/(M_P^2 + xi W0^2)); conformal xi = 1/6 short by 4.8e37. MS dilaton: any xi > 0 gives a local minimum, but B <= 0.58 (matched) / 10.6 (SVZ) for all xi that keep the nuclear sector, vs B_req ~ 50-140; xi = 1/6 gives B_HM = 0.27 / 4.96, core lifetime ~14 us / ~6 ms.",
+  "[e] Minimal one-parameter term: sextic U = (W^2 - W0^2)^2 (A + B W^2) at fixed m_W. Metastable for t_U iff A <= 0.0654, i.e. U(0) <= 0.249 rho_c: ell >= 4.41 km, M_crit(Hayward) >= 3.88 M_sun, sharp-core threshold >= 1.49 M_sun. Not a discrete or natural value; it moves every rho_c-derived number by ~x2."
+ ],
+ "criteria": {
+  "M": "FAIL with zero new parameters: no family term gives U_eff''(0) > 0 with B > B_req. Local minima exist only for (i) MS + xi R (any xi > 0; xi R is not in the action, but the conformal xi = 1/6 is a discrete, parameter-free choice) with B <= 0.58 / 10.6, (ii) thermal CW with S3/T ~ 20-25, (iii) magnetic B >= B_c2 (not a vacuum). With one new parameter (sextic A <= 0.0654) M passes.",
+  "D": "FAIL: no zero-parameter route gives a long-lived p = -rho core. Magnetic cores: anisotropic (w_mean ~ -0.04) or magnetic RN; Coulomb bag: p = 0, rho = 4U(0); cuscuton: p = -F only instantaneously, F <= rho_c/4, F = 0 at rho_c. Even the one-parameter metastable W = 0 gives an exact dS interior with an fm-thin wall (sharp-core/BGG metric), not smooth Hayward.",
+  "H": "No zero-parameter route keeps the author's numbers. The only metastable variant (sextic) forces U(0) <= 0.249 rho_c: ell >= 4.41 km = 2.00 x 2.2017 km, M_crit(Hayward) >= 3.88 M_sun (author 1.9369), sharp-core/baby threshold >= 1.49 (author 0.7455). The thin-wall profile makes the relevant horizon threshold the sharp-core one (0.5 ell c^2/G), not Hayward's 1.299 ell c^2/G."
+ },
+ "verdict": "does_not_stabilize",
+ "verdict_text": [
+  "No term already in the NVG family makes W = 0 metastable or gives the core rho_c from another source.",
+  "(a) Every family potential has W = 0 as a maximum: non-degenerate for the quartic (U'' = -lambda W0^2), degenerate (flat to 4th order, U - U(0) ~ 4 E_vac x^4 ln x < 0) for Migdal-Shifman = trace-anomaly dilaton, a cusp for Frontier-8 with the chiral tilt.",
+  "(b) Gauge sector: W = 0 is locally stable only for q_phi B >= lambda W0^2, which costs >= 2.53 rho_c of magnetic energy and gives an anisotropic, non-de-Sitter core; type-II (beta = 2.53) vortices have W = 0 only on a 0.16 fm axis and giant tubes split; no regular monopoles.",
+  "(c) The cuscuton does not change U''(0): delta W decouples exactly at W = 0; it cannot freeze the roll.",
+  "(d) Cuscuton energy is negative (-rho^2/rho_c); total F <= rho_c/4 (confirmed), p = -F only instantaneously; F(rho_c) = 0, so with rho_c = U_W(0) the cuscuton removes the core energy entirely. ell' at the maximum = 4.40 km.",
+  "(e) xi R W^2 cannot stabilise the quartic for any xi (exact inequality); for the Migdal-Shifman dilaton any xi > 0 (including conformal 1/6) creates a minimum but with bounce action <= 0.6-11, lifetime <= ms-s. The minimal one-parameter fix is a sextic deformation with A <= 0.0654, forcing U(0) <= 0.249 rho_c (ell >= 4.41 km, M_crit >= 3.88 M_sun)."
+ ],
+ "new_parameters": {
+  "count_in_verdict": 0,
+  "list": [],
+  "minimal_parameter_if_one_is_admitted": {
+   "count": 1,
+   "parameter": "A in U = (W^2 - W0^2)^2 (A + B W^2), A + B W0^2 = lambda/4 (W0, lambda, m_W unchanged)",
+   "required_range": "0 < A <= 0.06537 (U(0) <= 0.2490 rho_c); A = 0.06269 with ~1e20 cores",
+   "natural": false,
+   "alternatives_rejected": [
+    "xi R W^2 (quartic): impossible for any xi",
+    "xi R W^2 (MS dilaton): local minimum for any xi > 0, metastable only at xi ~ 1e35-1e36 which destroys the nuclear W sector",
+    "A = lambda/4 with B free: needs m_W = 3179 MeV (x2.55)",
+    "pure W^6 add-on: cannot change U''(0)"
+   ]
+  }
+ },
+ "consequences_for_cores": [
+  {
+   "case": "author: quartic, rho_c = U_W(0)",
+   "rho_core_over_rho_c": 1.0,
+   "ell_km": 2.2017,
+   "M_crit_Hayward_Msun": 1.9369,
+   "M_sharp_core_Msun": 0.74551,
+   "metric": "would be dS + Hayward; but W = 0 is a hilltop (decay ~1e-24 s)",
+   "source": "Frontier 15",
+   "note": ""
+  },
+  {
+   "case": "Paper-2 Migdal-Shifman, curvature-matched (E_vac^1/4 = 517.03 MeV)",
+   "rho_core_over_rho_c": 0.5,
+   "ell_km": 3.1136,
+   "M_crit_Hayward_Msun": 2.7392,
+   "M_sharp_core_Msun": 1.0543,
+   "metric": "degenerate hilltop; roll-off ~1.5 e-folds (16 us)",
+   "source": "a",
+   "note": ""
+  },
+  {
+   "case": "Paper-2 Migdal-Shifman, SVZ (E_vac^1/4 = 250 MeV)",
+   "rho_core_over_rho_c": 0.027331,
+   "ell_km": 13.318,
+   "M_crit_Hayward_Msun": 11.716,
+   "M_sharp_core_Msun": 4.5094,
+   "metric": "degenerate hilltop",
+   "source": "a",
+   "note": ""
+  },
+  {
+   "case": "Frontier-8 CW bag lambda W0^4/16",
+   "rho_core_over_rho_c": 0.25,
+   "ell_km": 4.4033,
+   "M_crit_Hayward_Msun": 3.8738,
+   "M_sharp_core_Msun": 1.491,
+   "metric": "degenerate hilltop at T = 0 (cusp with chiral tilt)",
+   "source": "a",
+   "note": ""
+  },
+  {
+   "case": "cuscuton total, maximum F = rho_c/4 (transient)",
+   "rho_core_over_rho_c": 0.25,
+   "ell_km": 4.4033,
+   "M_crit_Hayward_Msun": 3.8738,
+   "M_sharp_core_Msun": 1.491,
+   "metric": "instantaneous dS only (|w+1| < 0.1 for ~0.28 us)",
+   "source": "d",
+   "note": ""
+  },
+  {
+   "case": "cuscuton total with vacuum core rho_v = U(0) = rho_c",
+   "rho_core_over_rho_c": 0.0,
+   "ell_km": null,
+   "M_crit_Hayward_Msun": null,
+   "M_sharp_core_Msun": null,
+   "metric": "F = 0: flat interior, no dS core",
+   "source": "d",
+   "note": ""
+  },
+  {
+   "case": "ONE-PARAMETER sextic, m_W fixed, A = A* (metastable for t_U)",
+   "rho_core_over_rho_c": 0.24902,
+   "ell_km": 4.412,
+   "M_crit_Hayward_Msun": 3.8814,
+   "M_sharp_core_Msun": 1.4939,
+   "metric": "interior exactly dS, but fm-thin scalar wall: sharp-core/BGG profile, not smooth Hayward",
+   "source": "e",
+   "note": "U(0) <= this value is required; 1e20-core variant gives 0.2388"
+  },
+  {
+   "case": "ONE-PARAMETER sextic, U(0) = rho_c fixed (m_W -> 3179 MeV)",
+   "rho_core_over_rho_c": 1.0,
+   "ell_km": 2.2017,
+   "M_crit_Hayward_Msun": 1.9369,
+   "M_sharp_core_Msun": 0.74551,
+   "metric": "interior dS, sharp-core/BGG profile",
+   "source": "e",
+   "note": "breaks the frozen W curvature (m_W x 2.55)"
+  }
+ ],
+ "caveats": [
+  "Bounce actions are for a test field (gravity of the W field neglected: W0/M_P ~ 3.5e-19); CDL in fixed de Sitter and flat O(4) agree where both apply. For xi ~ 1e35-1e36 the test-field treatment fails; the exclusion there rests on the kinetic-mixing factor K = 1 + 6 xi^2 W0^2/M_P^2, not on B.",
+  "B_req uses one core of volume (4 pi/3) ell^3 for t_U = 4.35e17 s with prefactor m^4 (or H^4 for Hawking-Moss); a population factor 1e20 shifts B_req by +46 and A* from 0.0654 to 0.0627. NVG black holes are eternal (evaporation freezes), so any finite lifetime is formally short; t_U is the brief's benchmark.",
+  "The Migdal-Shifman log is used down to W ~ 1e-17 MeV (ln(W0/W) ~ 44). This is outside any QCD justification; the conclusion (B = O(1)) only needs lambda_eff >~ 1 at W << W0, which holds for every E_vac in Paper 2's scan.",
+  "The xi-coupling sign convention: +(1/2) xi R W^2 in the potential (mostly-plus), R = 12 H^2 in de Sitter; xi = 1/6 is the Weyl-invariant value. Neither sign helps the quartic.",
+  "The vortex sector needs a compact U(1) with integer winding, which the bound contract does not declare (NVG_SOURCE_COMPLETE_CONDITIONAL_VORTEX_SECTOR_AUDIT_RU.md); the energies are conditional on that completion. The LLL statement does not need it.",
+  "The cuscuton analysis uses its homogeneous reconstruction; its rho_c is not derived from NVG (identified with U_W(0) as in Frontier 15). Any other identification still gives F(rho) <= rho.",
+  "Side finding (not used): Frontier 8's O(3) action integrates max(0, V - V_fv); on the same bounce the correct S3/T is 24.5 and 20.6 at T = 225 and 208 MeV instead of 54.2 and 41.3.",
+  "A W = 0 vacuum metastable enough for black-hole cores (sextic A*) would also be metastable in the early Universe; the QCD-era recondensation would then proceed by bubble nucleation with S4(T=0) ~ 230, which was not checked here."
+ ],
+ "files": {
+  "script": "research_notes/session_2026_12_w0_vacuum/structural/structural_w0_audit.py",
+  "assembler": "research_notes/session_2026_12_w0_vacuum/structural/build_result.py",
+  "numbers": "research_notes/session_2026_12_w0_vacuum/structural/computed_results.json",
+  "partials": [
+   "partial_a_potentials.json",
+   "partial_b_gauge.json",
+   "partial_c_cuscuton.json",
+   "partial_d_altsource.json",
+   "partial_e_mass.json",
+   "partial_e_refine.json",
+   "partial_e_sextic.json",
+   "partial_e_validate.json",
+   "partial_e_xi.json",
+   "partial_scales.json",
+   "partial_static.json"
+  ],
+  "declared_before_compute": "research_notes/session_2026_12_w0_vacuum/structural/declared_before_compute.json",
+  "run_log": "research_notes/session_2026_12_w0_vacuum/structural/run_full.log"
+ }
+}

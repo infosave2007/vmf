@@ -1,0 +1,39 @@
+{
+ "direction": "2 (dense_matter): can baryonic matter stabilise the W = 0 phase of the NVG action without a new parameter, so that a compact core is a bag of restored-symmetry matter instead of a de Sitter vacuum?",
+ "written": "2026-12-04, before any number of this subfolder was computed",
+ "functionals": {
+  "one_component_action": "eps(n, y) = F_F(n, M_N y) + U(y) + V(n, y), y = W/W0, W0 = 859 MeV, M_N = 939 MeV, F_F = T=0 relativistic Fermi gas (SNM: degeneracy 4; beta: p, n degeneracy 2 each, plus e and mu, charge neutral, mu_n - mu_p = mu_e). Vector: V = C_v n^2/(2 y^2) with C_v = g_omega^2/(q_phi W0)^2, q_phi W0 = m_omega = 782.6 MeV (the action: m_A = q_phi W, Stueckelberg/Higgs vector mass; this is verification/source_complete_solution_audit.energy_density).",
+  "C_v_values": "original action g_omega = 10.12 (source_complete_solution_audit.Params); Bridge8 g_omega = 12.2076, q_phi = 0.91106 (verification/nvg_unified_primary_gate_pairing_results.json winner_frozen_params, rebuilt live with nvg_unified_calibration_envelope_probe.calibrate_envelope_point(0.16, 0.62, 60, zeta_rmf = 0.0165)).",
+  "potentials": "U_quartic = (lambda/4)(W^2 - W0^2)^2, lambda = 1.05 (U(0) = 1.4292e11 MeV^4); Paper-2 Migdal-Shifman dilaton U_MS = E_vac [y^4 (ln y^4 - 1) + 1] at both ends used by the author: E_vac^(1/4) = 517.0282 MeV (curvature-matched) and 250 MeV (SVZ), from verification/nvg_unified_trace_anomaly_dilaton_bridge.py.",
+  "negative_control": "the author's own Paper-2 negative control (stueckelberg_on = False): vector mass frozen at q_phi W0, V = C_v n^2/2. It is NOT the action; it is computed only to show what a W-independent vector mass would do and is labelled conditional everywhere.",
+  "full_bridge8": "two-condensate Bridge8 functional of verification/nvg_two_condensate_unified_audit.py (W, chiral Phi with M = g_W W - Phi, A0 with quartic zeta_g, rho0, Lambda_v mixing); W-landscape: at fixed n minimise over M (equivalently Phi) and solve A0, rho0; Stueckelberg on (frozen model) and off (negative control); U_W quartic and U_MS."
+ },
+ "procedures": {
+  "a_global_minimum": "for each model and matter type, a log grid n/n0 = 0.05 ... 1e4 (one-component) and 0.1 ... 3000 (Bridge8 SNM landscape); at each n the global minimum of eps over y on a grid y in {0} U [1e-4, 15] refined by bounded minimisation; n_* = lowest n at which the global minimum has y <= 0.1 ('at or near y = 0'). If no such n exists up to the grid end, report the asymptotic argument and the minimum of y_glob over n.",
+  "a_transition_order_and_Maxwell": "if the global minimum jumps (two coexisting local minima), the transition is first order; Maxwell construction from the grand-canonical scan p(mu) = max_y max_n [mu n - eps(n, y)] (jump of y_opt(mu)), cross-checked by the common tangent of the two canonical branches. Report mu_t, p_t, n on both sides, energy-density jump Delta eps (the T = 0 'latent heat' in the neutron-star sense; T Delta s = 0 at T = 0, and the per-baryon heat Delta(eps/n) + p_t Delta(1/n) = 0 is checked).",
+  "b_bag_EOS": "W ~ 0 phase per the brief: eps = B + eps_matter, p = -B + p_matter with B = U(0) (quartic 1.4292e11 MeV^4; MS: E_vac), matter = massless nucleons (SNM and beta with leptons). Report zero-pressure energy density (4B for massless), baryon density and E/A at p = 0 (absolute-stability test against 930 MeV per baryon), c_s^2. Variants: with the negative-control vector term, and the Bridge8 W = 0 functional (quartic vector).",
+  "c_TOV": "own TOV integrator (r km, m Msun, P MeV/fm^3, author constants K = 1.3234e-6 km^-2 per MeV/fm^3, G Msun/c^2 = 1.4766 km, as the session's producers), piecewise across pressure jumps. Pure bag stars for each B; hybrid stars: Bridge8 beta-equilibrium hadronic EOS with the SLy crust of the session's producers (nvg_forward_band_propagation_audit.build_eos(crust='sly', match='eps')) up to the Maxwell pressure p_t, then the W ~ 0 phase. Stability: dM/dP_c > 0 (rapid conversion); Seidov: core of a denser phase stable at onset iff eps_Q/eps_H < 3/2 + 3 p_t/(2 eps_H); search for a third family up to P_c = 100 B.",
+  "c_Hayward_comparison": "criterion D tested by w = p/rho over the core region; de Sitter requires w ~ -1 (Hayward near r = 0).",
+  "d_consequences": "ell = sqrt(3/(8 pi G rho_c)), M_crit = (3 sqrt3/4) ell c^2/G, M_baby (r_s = ell) recomputed only if a phase with p ~ -rho exists; otherwise report what object replaces the core (bag-star scale M_max(B), R(M_max)) and whether the Frontier 4/15/16/22 inputs survive."
+ },
+ "validation_before_use": {
+  "V1_TOV_exact": "constant-density (Schwarzschild interior) star: central pressure p_c = eps0 (1 - sqrt(1 - 2GM/Rc^2))/(3 sqrt(1 - 2GM/Rc^2) - 1); accept rel. error < 1e-6.",
+  "V2_MIT_bag": "massless 3-flavour bag EOS p = (eps - 4B)/3, B^(1/4) = 145 MeV: accept M_max within 2.0 +- 0.06 Msun and R(M_max) in 10.5-11.5 km (Witten 1984; Alcock-Farhi-Olinto 1986; Haensel-Zdunik-Schaeffer 1986); and exact Witten scaling M_max sqrt(B) = const to 1e-4 across B.",
+  "V3_Walecka": "Serot-Walecka sigma-omega mean field C_s^2 = 357.4, C_v^2 = 273.8, M = 939 MeV: accept saturation k_F = 1.42 +- 0.01 fm^-1, E/A = -15.75 +- 0.15 MeV, M*/M = 0.556 +- 0.005; chiral-restoration limit M*/M -> 4 pi^2 M^2/(C_s^2 g k_F^2) (ratio -> 1 within 5% at k_F = 40 fm^-1) and p/eps -> 1 (vector dominance).",
+  "V4_Maxwell": "two analytic phases (free nucleon gas of mass M_N vs massless gas plus bag constant): mu_t from closed forms vs the general routine, accept 1e-8 relative; canonical jump density inside the Maxwell coexistence interval; GC and common-tangent constructions agree.",
+  "V5_producer_reproduction": "Bridge8 beta table + SLy crust + own TOV reproduces the session's M_max = 2.0967 Msun (inventory/c1_c2_results.json) within 3e-3; Frontier-15 ell = 2.2017 km and M_crit = 1.9369 Msun reproduced."
+ },
+ "criteria": {
+  "M": "W = 0 (or y <= 0.1) is a local minimum of the in-medium effective potential AND either the global minimum (stable phase) or long-lived; in a star it must also sit on a stable static branch.",
+  "D": "the core equation of state has p ~ -rho (|w + 1| < 0.1) somewhere in the core, as the Hayward metric needs; otherwise name the metric/object.",
+  "H": "recompute ell, M_crit, baby-universe threshold if D passes; otherwise state what replaces them."
+ },
+ "discrete_choices_declared": [
+  "Stueckelberg on (action) vs off (negative control only)",
+  "U quartic vs MS at 517.03 and 250 MeV",
+  "SNM vs beta equilibrium",
+  "Maxwell (local charge neutrality) rather than Gibbs: the W-wall tension sigma = (sqrt(2 lambda)/3) W0^3 = 3.0e8 MeV^3 is enormous, which favours Maxwell; Gibbs not computed",
+  "rapid-conversion stability criterion dM/dP_c > 0; slow-conversion extension mentioned only as a caveat"
+ ],
+ "new_parameters_allowed": 0
+}

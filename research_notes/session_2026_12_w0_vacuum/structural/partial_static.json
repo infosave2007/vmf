@@ -1,0 +1,13 @@
+{
+ "static_scalar_sympy": {
+  "eps_plus_P_t": "0",
+  "eps_plus_P_r": "f(r)*Derivative(W(r), r)**2"
+ },
+ "statement_scalar": "static W(r): eps + P_t = 0 and eps + P_r = f W'^2; Hayward needs eps + P_r = 0 and eps + P_t > 0, so a static scalar profile cannot source Hayward except W = const (pure de Sitter or pure vacuum)",
+ "radial_magnetic_field": {
+  "eps_plus_P_r": 0,
+  "eps_plus_P_t": "B**2"
+ },
+ "statement_magnetic": "a radial (monopole-like) field has exactly the Hayward sign structure (this is why nonlinear-electrodynamics monopoles source Hayward-type metrics), but in linear Maxwell eps ~ r^-4, not a de Sitter plateau",
+ "thin_wall_core": "W = 0 interior + wall of thickness ~1/m (fm) + Schwarzschild exterior = the sharp-core / BGG profile; static only at M~ = 1/2 and there at a maximum of the BGG potential (causal/result.json derivation 2-3): unstable"
+}

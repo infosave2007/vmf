@@ -1,0 +1,198 @@
+{
+ "V1_CW_scalar_QED": {
+  "setup": "V = lambda phi^4/24 + 3 m_V^4 [ln(m_V^2/mu^2) - 5/6]/(64 pi^2), m_V = e phi, e = 0.3, lambda fixed by V'(v) = 0 (v = 1)",
+  "lambda_over_e4": 0.2718122620503595,
+  "lambda_over_e4_CW_formula": 0.4179498825246433,
+  "mS2_over_mV2": 0.0034195899479289,
+  "3e2_over_8pi2": 0.0034195899479288997,
+  "rel_dev": 3.9145712050111696e-17,
+  "V_at_small_phi": [
+   -5.507232300392026e-16,
+   -3.735605511785017e-12,
+   -1.9639787231780088e-08,
+   -9.061453207913222e-07
+  ],
+  "V_curvature_at_0": -1.101446460078405e-09,
+  "origin": "maximum (V < 0 for 0 < phi < v e^-1/4): radiative symmetry breaking, boson log controls the sign",
+  "fermion_dominated_control": {
+   "B_coefficient_of_phi4_ln_phi2": -0.0007822312005887358,
+   "V_at_small_phi": [
+    1.1198039010797117e-14,
+    7.595731207296201e-11,
+    3.9934234037952846e-07
+   ],
+   "origin": "local minimum at fourth order (V > 0 near 0)"
+  },
+  "pass": true
+ },
+ "V2_EW_thermal": {
+  "inputs_GeV": {
+   "mW": 80.4,
+   "mZ": 91.19,
+   "mt": 173.0,
+   "mh": 125.0,
+   "v": 246.22
+  },
+  "c_gauge_top_over_2_vs_D_AH": [
+   0.1672224496164148,
+   0.16722244961641478,
+   2.220446049250313e-16
+  ],
+  "c_with_scalars_vs_textbook": [
+   0.3988786452295908,
+   0.3988786452295909,
+   -1.1102230246251565e-16
+  ],
+  "E_generic_vs_AH": [
+   0.00958399423763745,
+   0.009583994237637448,
+   2.220446049250313e-16
+  ],
+  "T0_GeV": 152.83848594627844,
+  "Tc_numeric_vs_analytic_GeV": [
+   153.16526103164563,
+   153.16526103164563,
+   0.0
+  ],
+  "phi_c_over_Tc_numeric_vs_2E_over_lambda": [
+   0.14874184465573523,
+   0.14874184465573656,
+   -8.992806499463768e-15
+  ],
+  "literature": "Anderson-Hall 1992 / Dine et al 1992 one-loop: D = (2mW^2+mZ^2+2mt^2)/8v^2, E = (2mW^3+mZ^3)/(4 pi v^3) ~ 0.01, phi_c/Tc = 2E/lambda ~ 0.15 at mh = 125 GeV (too weak); lattice: crossover at 159.5 GeV (D'Onofrio-Rummukainen 2014, recalled)",
+  "pass": true
+ },
+ "V3_thermal_functions": {
+  "highT_rows": [
+   {
+    "m_over_T": 0.1,
+    "JB_quad": -2.1569141055856655,
+    "JB_highT": -2.156914105586018,
+    "JF_quad": 1.8899759516674781,
+    "JF_highT": 1.889975951667478,
+    "dev_B": -3.526068326209497e-13,
+    "dev_F": -2.220446049250313e-16
+   },
+   {
+    "m_over_T": 0.5,
+    "JB_quad": -2.0112052518853774,
+    "JB_highT": -2.0112052518853956,
+    "JF_quad": 1.7991458057429208,
+    "JF_highT": 1.7991458058006151,
+    "dev_B": -1.8207657603852567e-14,
+    "dev_F": 5.7694293786880735e-11
+   },
+   {
+    "m_over_T": 1.0,
+    "JB_quad": -1.6964755691406577,
+    "JB_highT": -1.6964755686782496,
+    "JF_quad": 1.5673202547934948,
+    "JF_highT": 1.567320480326586,
+    "dev_B": 4.624081118009826e-10,
+    "dev_F": 2.2553309131367882e-07
+   },
+   {
+    "m_over_T": 2.0,
+    "JB_quad": -1.0332425147777373,
+    "JB_highT": -1.0332407068133085,
+    "JF_quad": 0.9983464283104488,
+    "JF_highT": 0.9991291937336424,
+    "dev_B": 1.8079644288349073e-06,
+    "dev_F": 0.0007827654231935544
+   }
+  ],
+  "boltzmann_tail": [
+   {
+    "m_over_T": 10.0,
+    "JB_quad": -0.0021509975247388413,
+    "minus_boltzmann_asym": -0.0021514857986262327,
+    "JF_quad": 0.00215096587708724,
+    "ratio_B": 0.9997730527026006,
+    "ratio_F": 0.9997583430300471
+   },
+   {
+    "m_over_T": 20.0,
+    "JB_quad": -2.53181634200854e-07,
+    "minus_boltzmann_asym": -2.531902045710634e-07,
+    "JF_quad": 2.531817444035121e-07,
+    "ratio_B": 0.9999661504669032,
+    "ratio_F": 0.9999665857233078
+   }
+  ],
+  "exact_zero": {
+   "JB(0)": -2.16464646742209,
+   "-pi^4/45": -2.164646467422276,
+   "JF(0)": 1.894065658994492,
+   "7pi^4/360": 1.8940656589944915
+  },
+  "pass": true
+ },
+ "V4_bounce": {
+  "O4_cubic": {
+   "S": 204.4284433461408,
+   "S_virial": 204.42844337663146,
+   "phi0": 8.671934300417426,
+   "R_half": 0.9150338423264313,
+   "converged_bracket": 6.603873003996341e-11,
+   "last_shot": 1,
+   "iterations": 39
+  },
+  "O4_cubic_reference": "205 (Linde 1983); 204.8 (Adams 1993 fit limit); round-3 numeric 204.43",
+  "O3_cubic": {
+   "S": 43.66023672126918,
+   "S_virial": 43.66023676772581,
+   "phi0": 4.191682955240317,
+   "R_half": 1.220807991506357,
+   "converged_bracket": 6.603873003996341e-11,
+   "last_shot": 1,
+   "iterations": 39
+  },
+  "O3_cubic_reference": "43.65 = 9 x 4.85 (Anderson-Hall 1992); round-3 numeric 43.66",
+  "O3_quartic_phi2_2_minus_phi4_4": {
+   "S": 18.897251303274132,
+   "S_virial": 18.897251309041078,
+   "phi0": 4.337387680231004,
+   "R_half": 0.5626543054307966,
+   "converged_bracket": 6.604139457522251e-11,
+   "last_shot": 1,
+   "iterations": 39
+  },
+  "O3_quartic_reference": "18.9 m/lambda (Linde 1983, recalled)",
+  "O4_quartic_phi2_2_minus_phi4_4": {
+   "S": 26.42006138116253,
+   "S_virial": 25.912016003213793,
+   "phi0": 60.0,
+   "R_half": 0.04716511361771691,
+   "converged_bracket": 6.653522177657578e-11,
+   "last_shot": -1,
+   "iterations": 40
+  },
+  "O4_quartic_note": "massive negative quartic has no O(4) bounce of finite size (Fubini limit 8pi^2/(3*lambda) approached as phi0 -> inf); reported for information",
+  "pass": true
+ },
+ "V5_round3_U0": {
+  "tree_U0_MeVfm3": 18601.26811587925,
+  "T4_drop_this_all_loops": 19225.870452514075,
+  "T4_drop_round3": 19341.80463489601,
+  "S3_drop_this_all_loops": 18112.718036827733,
+  "S3_drop_round3": 18228.652219209667,
+  "T4_drop_this_without_vector_loop": 19341.80463489601,
+  "S3_drop_this_without_vector_loop": 18228.652219209667,
+  "rel_dev_without_vector": [
+   0.0,
+   0.0
+  ],
+  "offset_equals_vector_loop_at_W0": [
+   115.93418238193408,
+   115.93418238193408,
+   115.93418238193512
+  ],
+  "finding": "round-3 U(0) is reproduced to machine precision with the nucleon and radial loops; the remaining 115.93 MeV/fm^3 (0.6 percent) is exactly the vector loop at W = 0, -3 m_omega^4/(128 pi^2), which the round-3 U(0) omits (its code is not in the repository, so the cause is not determinable). The nucleon and scalar loop normalisation and both schemes are thereby validated against the earlier computation; the vector normalisation is validated by V1.",
+  "S3_drop_mu_W0": 18112.718036827733,
+  "S3_mu_independence_rel": 0.0,
+  "S3_bosons_T4_nucleon_variant": 18112.71803682773,
+  "pass": true
+ },
+ "all_pass": true,
+ "wall_s": 1.1695706844329834
+}

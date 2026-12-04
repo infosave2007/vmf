@@ -1,0 +1,106 @@
+{
+ "cuscuton_alone": {
+  "rho_Psi": "V = -rho^2/rho_c <= 0 (negative for every rho > 0)",
+  "P_Psi": "-Psidot - V = -(1+2w) rho^2/rho_c for matter P = w rho",
+  "w_Psi": "1 + 2w; equals -1 only if matter already has w = -1",
+  "table": [
+   {
+    "x": 0.25,
+    "rho_Psi_over_rho_c": -0.0625,
+    "F_over_rho_c": 0.1875,
+    "P_Psi_over_rho_c_for_w=1/3": -0.10416666666666666,
+    "scales_vacuum_core": {
+     "rho_MeV4": 26798052593.86172,
+     "rho_over_rho_c": 0.1875,
+     "H_MeV": 3.880916632612328e-17,
+     "ell_km": 5.08454571638595,
+     "ell_over_c_s": 1.696021891379919e-05,
+     "M_crit_Hayward_Msun": 4.4730506835956625,
+     "M_sharp_core_threshold_Msun": 1.7216780108485301
+    }
+   },
+   {
+    "x": 0.5,
+    "rho_Psi_over_rho_c": -0.25,
+    "F_over_rho_c": 0.25,
+    "P_Psi_over_rho_c_for_w=1/3": -0.41666666666666663,
+    "scales_vacuum_core": {
+     "rho_MeV4": 35730736791.81563,
+     "rho_over_rho_c": 0.25,
+     "H_MeV": 4.4812965250824467e-17,
+     "ell_km": 4.4033457570935814,
+     "ell_over_c_s": 1.4687980433095423e-05,
+     "M_crit_Hayward_Msun": 3.8737755244091936,
+     "M_sharp_core_threshold_Msun": 1.4910168945318878
+    }
+   },
+   {
+    "x": 0.75,
+    "rho_Psi_over_rho_c": -0.5625,
+    "F_over_rho_c": 0.1875,
+    "P_Psi_over_rho_c_for_w=1/3": -0.9375,
+    "scales_vacuum_core": {
+     "rho_MeV4": 26798052593.86172,
+     "rho_over_rho_c": 0.1875,
+     "H_MeV": 3.880916632612328e-17,
+     "ell_km": 5.08454571638595,
+     "ell_over_c_s": 1.696021891379919e-05,
+     "M_crit_Hayward_Msun": 4.4730506835956625,
+     "M_sharp_core_threshold_Msun": 1.7216780108485301
+    }
+   },
+   {
+    "x": 1.0,
+    "rho_Psi_over_rho_c": -1.0,
+    "F_over_rho_c": 0.0,
+    "P_Psi_over_rho_c_for_w=1/3": -1.6666666666666665,
+    "scales_vacuum_core": {
+     "rho_MeV4": 0.0,
+     "rho_over_rho_c": 0.0,
+     "de_Sitter": false,
+     "note": "non-positive effective density: no de Sitter core, ell -> infinity"
+    }
+   }
+  ]
+ },
+ "total_effective": {
+  "F": "rho (1 - rho/rho_c)",
+  "F_max_over_rho_c": 0.25,
+  "at": "rho = rho_c/2",
+  "P_tot_at_F_max": "-F for every matter EOS (F'(rho_c/2) = 0): instantaneous de Sitter",
+  "vacuum_core_rho_v_eq_U0_eq_rho_c": "F = 0, P_tot = 0: flat interior, no de Sitter core",
+  "scales_at_F_max": {
+   "rho_MeV4": 35730736791.81563,
+   "rho_over_rho_c": 0.25,
+   "H_MeV": 4.4812965250824467e-17,
+   "ell_km": 4.4033457570935814,
+   "ell_over_c_s": 1.4687980433095423e-05,
+   "M_crit_Hayward_Msun": 3.8737755244091936,
+   "M_sharp_core_threshold_Msun": 1.4910168945318878
+  },
+  "ell_prime_over_ell": 2.0,
+  "duration_near_F_max": {
+   "w=0.3333": {
+    "dt_over_1/H_max": 0.018750000000000003,
+    "dt_s": 2.7539963312053923e-07
+   },
+   "w=0.3225": {
+    "dt_over_1/H_max": 0.019058441519767773,
+    "dt_s": 2.7993001612764246e-07
+   },
+   "w=0.0000": {
+    "dt_over_1/H_max": 0.03333333333333333,
+    "dt_s": 4.895993477698474e-07
+   }
+  },
+  "general": "F(rho) <= rho: the cuscuton can only lower the effective core density (ell' >= ell)"
+ },
+ "dense_matter_trace_anomaly": {
+  "Bridge8_winner_P_over_eps_min": 0.004351239229857747,
+  "Bridge8_winner_P_over_eps_max": 0.3845489422510867,
+  "thermal_axis_P_over_eps_min": 0.03991768167143238,
+  "thermal_axis_P_over_eps_max": 0.16941895883091695,
+  "needed": -1.0,
+  "statement": "with W at W0, U(W0) = 0 and there is no bag term; NVG matter has P/eps between the min and max above (all > 0), far from -1"
+ }
+}

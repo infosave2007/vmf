@@ -1,0 +1,179 @@
+{
+ "V1_constant_density": {
+  "rows": [
+   {
+    "P_c": 50.0,
+    "M": 0.21819398432479387,
+    "R": 3.87354523880373,
+    "rel_err_pc_vs_Schwarzschild_interior": -2.2648549702353193e-14
+   },
+   {
+    "P_c": 300.0,
+    "M": 1.2473643073973044,
+    "R": 6.926154033388899,
+    "rel_err_pc_vs_Schwarzschild_interior": -7.549516567451064e-15
+   },
+   {
+    "P_c": 1000.0,
+    "M": 2.088787056747592,
+    "R": 8.224807914649325,
+    "rel_err_pc_vs_Schwarzschild_interior": -5.995204332975845e-15
+   },
+   {
+    "P_c": 5000.0,
+    "M": 2.5619836029818583,
+    "R": 8.804130881543026,
+    "rel_err_pc_vs_Schwarzschild_interior": -5.295763827461997e-14
+   }
+  ],
+  "pass": true
+ },
+ "V2_MIT_bag": {
+  "rows": {
+   "145.0": {
+    "B_MeV_fm3": 57.532414209133115,
+    "M_max": 2.0057072049064453,
+    "R_Mmax_km": 10.939265388366993,
+    "Pc_over_B": 5.083522432493795,
+    "eps_c_over_B": 19.250567297481382,
+    "M_max_sqrtB": 15.213314165550885,
+    "R_sqrtB": 82.97446441158232,
+    "pc_over_epsc": 0.26407130522116556
+   },
+   "155.0": {
+    "B_MeV_fm3": 75.122041597092,
+    "M_max": 1.75525469232708,
+    "R_Mmax_km": 9.573280116369919,
+    "Pc_over_B": 5.083522431092165,
+    "eps_c_over_B": 19.250567293276493,
+    "M_max_sqrtB": 15.213314165550916,
+    "R_sqrtB": 82.97446441352007,
+    "pc_over_epsc": 0.2640713052060367
+   },
+   "614.86": {
+    "B_MeV_fm3": 18601.39660413747,
+    "M_max": 0.1115452439364852,
+    "R_Mmax_km": 0.6083754514392632,
+    "Pc_over_B": 5.083522432070558,
+    "eps_c_over_B": 19.250567296211678,
+    "M_max_sqrtB": 15.213314165550894,
+    "R_sqrtB": 82.97446441216687,
+    "pc_over_epsc": 0.2640713052165972
+   }
+  },
+  "witten_scaling_rel_spread": 1.9849761821250564e-15,
+  "pass": true,
+  "reference": "Witten 1984 PRD 30 272; Alcock, Farhi, Olinto 1986 ApJ 310 261; Haensel, Zdunik, Schaeffer 1986 A&A 160 121: M_max ~ 2.0 Msun, R ~ 11 km at B^(1/4) = 145 MeV (massless quarks)"
+ },
+ "V3_Walecka": {
+  "declared": "C_s^2 = 357.4, C_v^2 = 273.8 with kF = 1.42, M*/M = 0.556 (declared before compute)",
+  "deviation_from_declaration": "the declared pairing was wrong: 357.4/273.8 is the Serot-Walecka (Adv. Nucl. Phys. 16, 1986) MFT set at kF = 1.30 fm^-1 (M*/M = 0.541, K = 545 MeV); kF = 1.42 fm^-1, M*/M = 0.556 belong to Walecka's 1974 set C_s^2 = 267.1, C_v^2 = 195.9. Both sets are computed; each is checked against its own published saturation point.",
+  "SW1986_set": {
+   "Cs2": 357.4,
+   "Cv2": 273.8,
+   "kF_sat_fm": 1.300428053830835,
+   "EA_sat_MeV": -15.756191786219347,
+   "Mstar_over_M_sat": 0.5406209123935699,
+   "K_MeV": 546.9985429726877,
+   "pass_saturation_declared_tolerances_kF1.42_Ms0.556": false,
+   "pass_saturation_SW1986_kF1.30_Ms0.541_K545": true,
+   "high_density_chiral_restoration_limit": [
+    {
+     "kF_fm": 5.0,
+     "Mstar_over_M": 0.02445357807638278,
+     "asymptotic_4pi2M2_over_Cs2_g_kF2": 0.025012864635798278,
+     "ratio": 0.9776400437311346,
+     "p_over_eps": 0.9514494467771722
+    },
+    {
+     "kF_fm": 10.0,
+     "Mstar_over_M": 0.006214681427613097,
+     "asymptotic_4pi2M2_over_Cs2_g_kF2": 0.0062532161589495695,
+     "ratio": 0.993837614060195,
+     "p_over_eps": 0.9879266776048544
+    },
+    {
+     "kF_fm": 20.0,
+     "Mstar_over_M": 0.0015608656740136448,
+     "asymptotic_4pi2M2_over_Cs2_g_kF2": 0.0015633040397373924,
+     "ratio": 0.998440248562169,
+     "p_over_eps": 0.9969522367853185
+    },
+    {
+     "kF_fm": 40.0,
+     "Mstar_over_M": 0.0003906733332163337,
+     "asymptotic_4pi2M2_over_Cs2_g_kF2": 0.0003908260099343481,
+     "ratio": 0.9996093486253895,
+     "p_over_eps": 0.9992356279452655
+    }
+   ],
+   "pass_restoration_limit": true
+  },
+  "Walecka1974_set": {
+   "Cs2": 267.1,
+   "Cv2": 195.9,
+   "kF_sat_fm": 1.4207818683314766,
+   "EA_sat_MeV": -15.749835718813529,
+   "Mstar_over_M_sat": 0.5559237986549666,
+   "K_MeV": 545.6192390056458,
+   "pass_saturation_declared_tolerances_kF1.42_Ms0.556": true,
+   "pass_saturation_SW1986_kF1.30_Ms0.541_K545": false,
+   "high_density_chiral_restoration_limit": [
+    {
+     "kF_fm": 5.0,
+     "Mstar_over_M": 0.032495562108091354,
+     "asymptotic_4pi2M2_over_Cs2_g_kF2": 0.03346910453326209,
+     "ratio": 0.9709122057865871,
+     "p_over_eps": 0.9327042271791486
+    },
+    {
+     "kF_fm": 10.0,
+     "Mstar_over_M": 0.008298580809416744,
+     "asymptotic_4pi2M2_over_Cs2_g_kF2": 0.008367276133315522,
+     "ratio": 0.9917900015722849,
+     "p_over_eps": 0.9832227133891118
+    },
+    {
+     "kF_fm": 20.0,
+     "Mstar_over_M": 0.002087456469009976,
+     "asymptotic_4pi2M2_over_Cs2_g_kF2": 0.0020918190333288804,
+     "ratio": 0.997914463799499,
+     "p_over_eps": 0.9957476375885366
+    },
+    {
+     "kF_fm": 40.0,
+     "Mstar_over_M": 0.0005226814395502165,
+     "asymptotic_4pi2M2_over_Cs2_g_kF2": 0.0005229547583322201,
+     "ratio": 0.9994773567356472,
+     "p_over_eps": 0.9989321548491712
+    }
+   ],
+   "pass_restoration_limit": true
+  },
+  "pass": true
+ },
+ "V4_Maxwell_analytic": {
+  "B_test_MeV4": 30000000000.0,
+  "mu_t_exact": 1174.444598918469,
+  "mu_t_general_routine": 1174.4445989573346,
+  "rel_err": 3.309286178421189e-11,
+  "pass": true
+ },
+ "V5_frontier15_scales": {
+  "author": {
+   "rho_c_MeV4": 142922947167.2625,
+   "ell_inv_MeV": 8.962593050164895e-17,
+   "ell_NVG_km": 2.2016728785467903,
+   "M_crit_Hayward_Msun": 1.9368877622045966,
+   "sigma_wall_MeV3": 306173701.14034843,
+   "gamma_QCD": 1.4399945951850835e-19
+  },
+  "own": {
+   "rho_MeV4": 142922947167.2625,
+   "ell_km": 2.2016728785467903,
+   "M_crit_Hayward_Msun": 1.9368877622045966,
+   "M_baby_BGG_Msun": 0.7455084472659438
+  },
+  "pass": true
+ }
+}

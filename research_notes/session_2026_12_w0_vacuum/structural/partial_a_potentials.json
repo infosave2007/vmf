@@ -1,0 +1,217 @@
+{
+ "symbolic": {
+  "quartic_NVG": {
+   "U^(0)(0+)": "W0**4*lambda/4",
+   "U^(1)(0+)": "0",
+   "U^(2)(0+)": "-W0**2*lambda",
+   "U^(3)(0+)": "0",
+   "U^(4)(0+)": "6*lambda",
+   "U(W0)": "0",
+   "U''(W0)": "2*W0**2*lambda"
+  },
+  "Migdal_Shifman_Paper2": {
+   "U^(0)(0+)": "E_vac",
+   "U^(1)(0+)": "0",
+   "U^(2)(0+)": "0",
+   "U^(3)(0+)": "0",
+   "U^(4)(0+)": "-oo",
+   "U(W0)": "0",
+   "U''(W0)": "16*E_vac/W0**2"
+  },
+  "trace_anomaly_dilaton_B0": {
+   "U^(0)(0+)": "B0*W0**4/4",
+   "U^(1)(0+)": "0",
+   "U^(2)(0+)": "0",
+   "U^(3)(0+)": "0",
+   "U^(4)(0+)": "-oo",
+   "U(W0)": "0",
+   "U''(W0)": "4*B0*W0**2"
+  },
+  "CW_Frontier8_T0_no_tilt": {
+   "U^(0)(0+)": "0",
+   "U^(1)(0+)": "0",
+   "U^(2)(0+)": "0",
+   "U^(3)(0+)": "0",
+   "U^(4)(0+)": "-oo",
+   "U(W0)": "-W0**4*lambda/16",
+   "U''(W0)": "W0**2*lambda"
+  },
+  "CW_Frontier8_T0_with_tilt_W_gt_0": {
+   "U^(0)(0+)": "0",
+   "U^(1)(0+)": "-b",
+   "U^(2)(0+)": "0",
+   "U^(3)(0+)": "0",
+   "U^(4)(0+)": "-oo",
+   "U(W0)": "-W0*(W0**3*lambda/16 + b)",
+   "U''(W0)": "W0**2*lambda"
+  },
+  "CW_thermal_branchB_T_gt_0": {
+   "U^(0)(0+)": "0",
+   "U^(1)(0+)": "0",
+   "U^(2)(0+)": "2*D*T**2",
+   "U^(3)(0+)": "0",
+   "U^(4)(0+)": "-oo",
+   "U(W0)": "W0**2*(D*T**2 - W0**2*lambda/16)",
+   "U''(W0)": "2*D*T**2 + W0**2*lambda"
+  },
+  "MS_U_minus_U0": "E_vac*W**4*(4*log(W) - 4*log(W0) - 1)/W0**4"
+ },
+ "trace_anomaly_form_equals_MS_with_B0_eq_4Evac_over_W0^4": true,
+ "numeric": {
+  "quartic_NVG": {
+   "U0_MeV4": 142922947167.2625,
+   "U'(0)": 0.0,
+   "U''(0)_MeV2": -774775.05,
+   "U'''(0)": 0.0,
+   "U''''(0)": 6.300000000000001,
+   "tachyonic_mass_MeV": 880.2130707959295,
+   "classification": "non-degenerate maximum (hilltop), |U''(0)| = 4 U(0)/W0^2 exactly",
+   "scales": {
+    "rho_MeV4": 142922947167.2625,
+    "rho_over_rho_c": 1.0,
+    "H_MeV": 8.962593050164893e-17,
+    "ell_km": 2.2016728785467907,
+    "ell_over_c_s": 7.343990216547711e-06,
+    "M_crit_Hayward_Msun": 1.9368877622045968,
+    "M_sharp_core_threshold_Msun": 0.7455084472659439
+   }
+  },
+  "MS_variants": [
+   {
+    "E_vac_quarter_MeV": 250.0,
+    "U0_MeV4": 3906250000.0,
+    "U0_over_rho_c": 0.027331160442895998,
+    "U''(0)": 0.0,
+    "U'''(0)": 0.0,
+    "U''''(0)": "-infinity (16 E_vac/W0^4 (6 ln x + 11), x -> 0)",
+    "U''(W0)_MeV2": 84702.00479481109,
+    "m_W_MeV": 291.0360884749709,
+    "classification": "strict degenerate maximum: U - U(0) = E_vac x^4 (4 ln x - 1) < 0 for 0 < x < e^(1/4)",
+    "scales": {
+     "rho_MeV4": 3906250000.0,
+     "rho_over_rho_c": 0.027331160442895998,
+     "H_MeV": 1.48170829907938e-17,
+     "ell_km": 13.317532237796325,
+     "ell_over_c_s": 4.442250591172752e-05,
+     "M_crit_Hayward_Msun": 11.715893612305633,
+     "M_sharp_core_threshold_Msun": 4.509449553907783
+    }
+   },
+   {
+    "E_vac_quarter_MeV": 300.0,
+    "U0_MeV4": 8100000000.0,
+    "U0_over_rho_c": 0.05667389429438915,
+    "U''(0)": 0.0,
+    "U'''(0)": 0.0,
+    "U''''(0)": "-infinity (16 E_vac/W0^4 (6 ln x + 11), x -> 0)",
+    "U''(W0)_MeV2": 175638.07714252028,
+    "m_W_MeV": 419.0919674039581,
+    "classification": "strict degenerate maximum: U - U(0) = E_vac x^4 (4 ln x - 1) < 0 for 0 < x < e^(1/4)",
+    "scales": {
+     "rho_MeV4": 8100000000.0,
+     "rho_over_rho_c": 0.05667389429438915,
+     "H_MeV": 2.1336599506743072e-17,
+     "ell_km": 9.248286276247448,
+     "ell_over_c_s": 3.084896243869967e-05,
+     "M_crit_Hayward_Msun": 8.136037230767801,
+     "M_sharp_core_threshold_Msun": 3.1315621902137383
+    }
+   },
+   {
+    "E_vac_quarter_MeV": 350.0,
+    "U0_MeV4": 15006250000.0,
+    "U0_over_rho_c": 0.10499538595742927,
+    "U''(0)": 0.0,
+    "U'''(0)": 0.0,
+    "U''''(0)": "-infinity (16 E_vac/W0^4 (6 ln x + 11), x -> 0)",
+    "U''(W0)_MeV2": 325391.2216197463,
+    "m_W_MeV": 570.4307334109429,
+    "classification": "strict degenerate maximum: U - U(0) = E_vac x^4 (4 ln x - 1) < 0 for 0 < x < e^(1/4)",
+    "scales": {
+     "rho_MeV4": 15006250000.0,
+     "rho_over_rho_c": 0.10499538595742927,
+     "H_MeV": 2.904148266195585e-17,
+     "ell_km": 6.794659304998125,
+     "ell_over_c_s": 2.266454383251404e-05,
+     "M_crit_Hayward_Msun": 5.977496740972262,
+     "M_sharp_core_threshold_Msun": 2.300739568320297
+    }
+   },
+   {
+    "E_vac_quarter_MeV": 400.0,
+    "U0_MeV4": 25600000000.0,
+    "U0_over_rho_c": 0.17911749307856323,
+    "U''(0)": 0.0,
+    "U'''(0)": 0.0,
+    "U''''(0)": "-infinity (16 E_vac/W0^4 (6 ln x + 11), x -> 0)",
+    "U''(W0)_MeV2": 555103.058623274,
+    "m_W_MeV": 745.0523864959255,
+    "classification": "strict degenerate maximum: U - U(0) = E_vac x^4 (4 ln x - 1) < 0 for 0 < x < e^(1/4)",
+    "scales": {
+     "rho_MeV4": 25600000000.0,
+     "rho_over_rho_c": 0.17911749307856323,
+     "H_MeV": 3.793173245643213e-17,
+     "ell_km": 5.202161030389189,
+     "ell_over_c_s": 1.7352541371768564e-05,
+     "M_crit_Hayward_Msun": 4.576520942306888,
+     "M_sharp_core_threshold_Msun": 1.7615037319952276
+    }
+   },
+   {
+    "E_vac_quarter_MeV": 517.0326770344165,
+    "U0_MeV4": 71461473583.63123,
+    "U0_over_rho_c": 0.4999999999999998,
+    "U''(0)": 0.0,
+    "U'''(0)": 0.0,
+    "U''''(0)": "-infinity (16 E_vac/W0^4 (6 ln x + 11), x -> 0)",
+    "U''(W0)_MeV2": 1549550.0999999994,
+    "m_W_MeV": 1244.8092624976725,
+    "classification": "strict degenerate maximum: U - U(0) = E_vac x^4 (4 ln x - 1) < 0 for 0 < x < e^(1/4)",
+    "scales": {
+     "rho_MeV4": 71461473583.63123,
+     "rho_over_rho_c": 0.4999999999999998,
+     "H_MeV": 6.337510322787017e-17,
+     "ell_km": 3.113635644749884,
+     "ell_over_c_s": 1.03859705661771e-05,
+     "M_crit_Hayward_Msun": 2.739172942104216,
+     "M_sharp_core_threshold_Msun": 1.0543081569872055
+    }
+   }
+  ],
+  "MS_matched_Evac_equals_rho_c_over_2": 0.5,
+  "CW_Frontier8": {
+   "U0": 0.0,
+   "U(W0)": -35730736791.81563,
+   "bag_constant_U0_minus_UW0_MeV4": 35730736791.81563,
+   "bag_over_rho_c": 0.25,
+   "U''(W0)_MeV2": 774775.05,
+   "m_W_MeV": 880.2130707959295,
+   "classification_T0_no_tilt": "degenerate maximum (same shape as MS with E_vac = lambda W0^4/16)",
+   "chiral_tilt_T0_MeV3": 13415765.333333332,
+   "classification_T0_with_tilt": "V uses -b|W|: cusp maximum, U'(0+) = -b = -1.3416e+07 MeV^3, W = 0 not stationary",
+   "thermal_d_cw": 0.4959834924827536,
+   "classification_T_gt_0_tilt_off": "local minimum for every T > 0: U''(0) = 2 d_cw T^2 > 0 (U_CW'' -> 0)",
+   "scales_bag": {
+    "rho_MeV4": 35730736791.81563,
+    "rho_over_rho_c": 0.25,
+    "H_MeV": 4.4812965250824467e-17,
+    "ell_km": 4.4033457570935814,
+    "ell_over_c_s": 1.4687980433095423e-05,
+    "M_crit_Hayward_Msun": 3.8737755244091936,
+    "M_sharp_core_threshold_Msun": 1.4910168945318878
+   }
+  },
+  "recondensation_branchA_T0": {
+   "U''(0)": "-lambda W0^2 (lambda = 1.02 there; vacuum at W0 by construction)",
+   "quartic_thermal_restoration_T0_MeV": 883.7698966410587,
+   "rho_rad_at_T0_over_rho_c": 66.70017212068758,
+   "w_of_hot_core_at_T0": 0.3136386517458711,
+   "note": "a thermal core hot enough to restore W = 0 in the quartic is radiation dominated (not de Sitter)"
+  },
+  "medium_terms": {
+   "fixed_baryon_density": "U_eff = U + g_omega^2 n_B^2 / (2 q_phi^2 W^2) -> +infinity at W -> 0 (contract no-go): W = 0 needs n_B = 0",
+   "fixed_A0_background": "m^2_eff(0) = U''(0) - (q_phi A0)^2 : electric (timelike) vector field destabilises further",
+   "magnetic_background": "m^2_eff(0) = U''(0) + q_phi B (lowest Landau level): see part b"
+  }
+ }
+}

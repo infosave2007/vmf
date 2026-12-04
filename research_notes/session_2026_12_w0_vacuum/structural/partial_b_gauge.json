@@ -1,0 +1,123 @@
+{
+ "validation_BPS_beta1": [
+  {
+   "n": 1,
+   "eps": 0.9999997680893573,
+   "exact": 1,
+   "rel_err": 2.3191064268957007e-07,
+   "virial_E_B_over_E_U": 0.999999999998151
+  },
+  {
+   "n": 2,
+   "eps": 1.9999999772278774,
+   "exact": 2,
+   "rel_err": 1.1386061316009943e-08,
+   "virial_E_B_over_E_U": 0.9999999999954606
+  },
+  {
+   "n": 3,
+   "eps": 3.0000000290516633,
+   "exact": 3,
+   "rel_err": 9.683887765750873e-09,
+   "virial_E_B_over_E_U": 0.9999999999948994
+  }
+ ],
+ "NVG_beta": 2.5300315402033586,
+ "NVG_vortices": [
+  {
+   "beta": 2.5300315402033586,
+   "n": 1,
+   "eps_T_over_piW0^2": 1.2159854337290432,
+   "eps_per_n": 1.2159854337290432,
+   "virial_E_B_over_E_U": 1.0000000713178976,
+   "E_grad": 0.14766852606797448,
+   "E_cov": 0.2016482329569244,
+   "E_B": 0.12933798353186757,
+   "E_U": 0.12933797430775515,
+   "core_radius_f_half_x": 0.6470721947047788,
+   "core_radius_fm": 0.1631546157448184,
+   "a''(0)/2": 0.3309863132000484,
+   "qB0_over_lambdaW0^2": 0.5232919952823109,
+   "bvp_nodes": 2554,
+   "max_residual": 9.994227064743012e-10
+  },
+  {
+   "beta": 2.5300315402033586,
+   "n": 2,
+   "eps_T_over_piW0^2": 2.5823592770818475,
+   "eps_per_n": 1.2911796385409238,
+   "virial_E_B_over_E_U": 1.000000075529457,
+   "E_grad": 0.2331344407332904,
+   "E_cov": 0.3395951867275269,
+   "E_B": 0.3592250191060875,
+   "E_U": 0.3592249919740189,
+   "core_radius_f_half_x": 1.2755068876721918,
+   "core_radius_fm": 0.3216099190183434,
+   "a''(0)/2": 0.17470506544147918,
+   "qB0_over_lambdaW0^2": 0.5524201976626323,
+   "bvp_nodes": 3090,
+   "max_residual": 9.977559350254807e-10
+  },
+  {
+   "beta": 2.5300315402033586,
+   "n": 3,
+   "eps_T_over_piW0^2": 3.999195357229377,
+   "eps_per_n": 1.333065119076459,
+   "virial_E_B_over_E_U": 1.000000017817461,
+   "E_grad": 0.29942545107259155,
+   "E_cov": 0.44880266331001334,
+   "E_B": 0.6256847876900988,
+   "E_U": 0.6256847765419847,
+   "core_radius_f_half_x": 1.7735943398584966,
+   "core_radius_fm": 0.4471990998451424,
+   "a''(0)/2": 0.11938749153590826,
+   "qB0_over_lambdaW0^2": 0.5662577227459171,
+   "bvp_nodes": 2805,
+   "max_residual": 9.998829121152406e-10
+  }
+ ],
+ "type_II_giant_vortex_unstable": true,
+ "T1_MeV2": 2818802.0126630645,
+ "T1_MeV_per_fm": 14284.929546629117,
+ "T1_J_per_m": 2288698.0337945386,
+ "G_mu": 1.891086350661435e-38,
+ "flux_quantum_2pi_over_q": 6.896570634893003,
+ "LLL": {
+  "criterion": "delta W around W = 0 in uniform B: omega^2 = k_z^2 + (2l+1) q B + U''(0) -> stable iff q B >= lambda W0^2",
+  "B_c2_MeV2": 850411.1525044723,
+  "H_c_thermo_MeV2": 534645.5782427505,
+  "B_c2_over_H_c": 1.5906072866057663,
+  "sqrt_beta": 1.5906072866057663,
+  "validation_textbook_Hc2_over_Hc_eq_sqrt2_kappa": true,
+  "magnetic_energy_needed_over_rho_c": 2.5300315402033586,
+  "core_stress_uniform_B_c2": {
+   "rho_over_rho_c": 3.5300315402033586,
+   "p_parallel_over_rho_c": -3.5300315402033586,
+   "p_perp_over_rho_c": 1.5300315402033586,
+   "w_mean": -0.04437811715884059
+  },
+  "core_stress_tangled_B_c2": {
+   "rho_over_rho_c": 3.5300315402033586,
+   "p_over_rho_c": -0.15665615326554716,
+   "w": -0.044378117158840595
+  }
+ },
+ "macroscopic_tube_radius_ell": {
+  "ell_MeV^-1": 1.1157485276893188e+16,
+  "flux_quanta_needed": 4.822567065632944e+37,
+  "energy_per_length_MeV2": 1.97316346900467e+44,
+  "verdict": "type II: eps_n/n grows with n, so a giant W = 0 tube splits into n unit vortices (Abrikosov lattice); W = 0 in bulk only for B >= B_c2 where B^2/2 >= beta rho_c"
+ },
+ "monopole": {
+  "topology": "vacuum manifold S^1: pi_1 = Z (strings), pi_2 = 0 -> no regular monopole in the U(1) Higgs model",
+  "dirac_charge_needed_for_W0_region_radius_ell": 1.9290268262531775e+38,
+  "RN_charge_term_over_dS_term_at_ell_analytic_3beta": 7.590094620610076,
+  "RN_charge_term_numeric": 7.590094620610077,
+  "stress_radial_B": "eps + P_r = 0 (Hayward-like), eps + P_t = B^2 > 0, but eps = rho_c + B^2/2 with B^2/2 >= beta rho_c and ~ r^-4: magnetic RN-type, not de Sitter"
+ },
+ "coulomb_phase_bag": {
+  "statement": "massless vector inside W = 0: radiation-like (traceless) stress; pressure balance with the W0 exterior gives rho_in = 4 U(0), p_in = 0 (MIT bag)",
+  "rho_in_over_rho_c": 4.0,
+  "w_in": 0.0
+ }
+}
