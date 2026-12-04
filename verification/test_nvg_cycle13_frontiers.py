@@ -213,3 +213,57 @@ def test_frontier40_joint_heldout_bridge8_and_type2_hayward() -> None:
     assert 0.008 <= pc["sigma_half_height"]["kappa2_h50"] <= 0.020
     assert 0.008 <= pc["chiral_inflection"]["kappa2_h50"] <= 0.020
     assert pc["lattice_qcd_benchmarks"]["within_HotQCD_1sigma"] is True
+
+
+def test_frontier41_independent_heldout_omega_sigma_kappa2_and_cascade() -> None:
+    d = _check_spec_v2(
+        "nvg_frontier41_bridge8soft_heldout_and_vector_weakening_j0614_audit_results.json",
+        "nvg_frontier41_bridge8soft_heldout_and_vector_weakening_j0614_audit.py",
+    )
+    pa = d["part_a_independent_heldout_bridge8_soft"]
+    soft = pa["models"]["Bridge8_Soft"]
+    assert pa["soft_passes_genuine_independent_heldout_abs_z_lt_2"] is True
+    assert soft["all_independent_heldout_abs_z_lt_2"] is True
+    assert 1.1 < soft["J0737A_I_1e45_g_cm2"] < 2.0
+    assert 2.74 < soft["M_thres_mean_Msun"] < 3.40
+
+    pb = d["part_b_omega_sigma_vector_weakening"]
+    assert pb["saturation_invariance_n_le_n0_max_rel_diff"] < 1.0e-12
+    best = pb["best_causal_localized_full_audit"]
+    assert best["max_gibbs_duhem_rel"] < 1.0e-10
+    assert best["causal_core"] is True
+    assert best["spinodal_triggered"] is False
+    bf = best["full_8term"]
+    assert bf["ground_state_n_abnormal"] == 0
+    assert bf["passes_all_z_lt_2"] is True
+    assert bf["chi2_8"] < 10.0
+
+    pd = d["part_d_pnjl_kappa2_robustness_scan"]
+    assert len(pd["perturbations"]) == 9
+    assert pd["all_9_inside_lattice_band_0p008_to_0p018"] is True
+    assert pd["kappa2_fractional_spread"] < 0.15
+
+    pe = d["part_e_j0614_nicer_sensitivity"]
+    assert 0.4 < pe["critical_shift_for_z_eq_2_km"] < 0.8
+
+
+def test_frontier42_coupled_w_gauge_gr_monopole_nogo() -> None:
+    d = _check_spec_v2(
+        "nvg_frontier42_coupled_w_gauge_gr_monopole_nogo_audit_results.json",
+        "nvg_frontier42_coupled_w_gauge_gr_monopole_nogo_audit.py",
+    )
+    pa = d["part_a_zero_monopole_and_electric_nogo"]
+    assert pa["test_a1_neutral_sourceless_W_gr"]["all_fail_to_form_static_regular_core"] is True
+    assert pa["test_a2_electric_baryonic_A0_W_gr"]["A0_makes_W0_more_tachyonic_and_pushes_W_above_W0"] is True
+    assert pa["test_a3_abelian_maxwell_divB_constraint"]["spherical_B_r_possible_without_monopole"] is False
+
+    bfm = d["part_b_dirac_vs_nonabelian_bfm_monopole"]["test_b2_su2_bfm_monopole_beta_2p5300"]
+    assert bfm["max_bvp_rms_residual"] < 1.0e-5
+    assert bfm["continuation_rows"][-1]["min_N"] < 0.35
+    assert bfm["continuation_rows"][-1]["exterior_RN_metric_max_abs_err"] < 1.0e-4
+
+    ver = d["part_c_decisive_verdict"]
+    assert ver["abelian_zero_monopole_regular_bh_exists"] is False
+    assert ver["electric_baryonic_A0_stabilizes_W0"] is False
+    assert ver["nonabelian_su2_monopole_smooth_core_exists"] is True
+    assert ver["astrophysical_collapse_in_current_abelian_nvg_creates_regular_bh_or_baby_universe"] is False
