@@ -30,6 +30,8 @@ def test_frontier7_1p1d_echo_comb_and_kerr_hayward() -> None:
 
 def test_frontier8_cosmological_muhz_comb() -> None:
     d = _check_spec_v2(VER / "nvg_frontier8_cosmological_gw_comb_muares_results.json")
+    assert d["nucleation_summary"]["T_star_MeV"] > 250.0
+    assert abs(d["nucleation_summary"]["derrick_virial_rel_err"]) < 1.0e-2
     assert d["nucleation_summary"]["beta_over_H"] > 50.0
     assert d["detector_confrontation"]["PTA_null_confirmed"] is True
     assert d["detector_confrontation"]["muAres_detectable"] is True

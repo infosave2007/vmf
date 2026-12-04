@@ -1,0 +1,215 @@
+"""Regression test suite for Cycle 13 Frontiers 34-39 (strict SPEC-v2 zero-evidence)."""
+from __future__ import annotations
+
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+VER = ROOT / "verification"
+if str(VER) not in sys.path:
+    sys.path.insert(0, str(VER))
+
+
+def _sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _check_spec_v2(json_name: str, py_name: str) -> dict:
+    jp = VER / json_name
+    pp = VER / py_name
+    assert jp.is_file(), f"Missing artifact: {jp}"
+    assert pp.is_file(), f"Missing source: {pp}"
+    data = json.loads(jp.read_text(encoding="utf-8"))
+    assert data["evidence_weight"] == 0.0
+    assert data["observed_likelihood"] is None
+    assert data["gates"]["all_gates_passed"] is True, f"{json_name} failed gates: {data['gates']}"
+    assert data["source_sha256"] == _sha256(pp), f"Stale source_sha256 in {json_name}"
+    return data
+
+
+def test_frontier34_chi_direct_detection_overburden_cmb() -> None:
+    d = _check_spec_v2(
+        "nvg_frontier34_chi_direct_detection_overburden_cmb_audit_results.json",
+        "nvg_frontier34_chi_direct_detection_overburden_cmb_audit.py",
+    )
+    neg = d["negative_controls"]
+    assert neg["zero_coupling_cm2"] == 0.0
+    assert neg["perturbative_born_rel_err"] < 0.01
+
+    b = d["eos_benchmark"]
+    assert b["underground_overburden_blind"] is True
+    assert b["n_scatters_1p4km_rock"] > 500.0
+    assert b["passes_Planck_CMB_100pct"] is True
+    assert b["passes_MW_satellites_100pct"] is False
+    assert d["mesogenesis_fraction"]["max_f_chi_allowed_by_MW_satellites_if_SM_W0_coupled"] < 0.10
+
+
+def test_frontier35_nanograv_15yr_pta_o3_transition() -> None:
+    d = _check_spec_v2(
+        "nvg_frontier35_nanograv_15yr_pta_o3_phase_transition_audit_results.json",
+        "nvg_frontier35_nanograv_15yr_pta_o3_phase_transition_audit.py",
+    )
+    assert d["negative_control_alpha_0"]["Omega_peak_h2"] == 0.0
+    assert d["frozen_O3_explains_NANOGrav_15yr"] is False
+    o3 = d["frozen_O3_transition"]
+    assert 1.0e-4 < o3["f_sw_Hz"] < 1.0e-3
+    assert o3["Omega_10nHz_h2"] < 1.0e-24
+    assert any(r["reaches_PTA_band"] for r in d["counterfactual_supercooled_scan"])
+
+
+def test_frontier36_lower_mass_gap_gw230529_gw190814() -> None:
+    d = _check_spec_v2(
+        "nvg_frontier36_lower_mass_gap_gw230529_gw190814_audit_results.json",
+        "nvg_frontier36_lower_mass_gap_gw230529_gw190814_audit.py",
+    )
+    assert d["schwarzschild_negative_control_M_crit_Msun"] == 0.0
+    ns = d["neutron_star_limits"]
+    assert 350.0 < ns["M_1p4_Lambda"] < 700.0
+    evs = {r["event"]: r for r in d["event_classifications"]}
+    assert evs["GW170817_control_M1p4"]["predicted_nature"] == "Hadronic_Neutron_Star"
+    assert evs["GW190814_secondary_M2p59"]["exceeds_uniform_Kepler_NS_limit"] is True
+    assert evs["GW230529_median_M3p60"]["predicted_nature"] == "Regular_Hayward_BH"
+    assert evs["GW230529_median_M3p60"]["predicted_Lambda"] == 0.0
+
+
+def test_frontier37_void_intergalactic_magnetic_fields() -> None:
+    d = _check_spec_v2(
+        "nvg_frontier37_void_intergalactic_magnetic_fields_audit_results.json",
+        "nvg_frontier37_void_intergalactic_magnetic_fields_audit.py",
+    )
+    assert d["zero_efficiency_control"]["B_eff_blazar_G"] == 0.0
+    nh = d["non_helical_batchelor"]
+    mh = d["max_helical_benchmark"]
+    assert mh["passes_Fermi_lower_1e16G"] is True
+    assert mh["passes_Planck_upper_1e9G"] is True
+    assert mh["B_eff_blazar_G"] > 100.0 * nh["B_eff_blazar_G"]
+
+
+def test_frontier38_prex2_crex_neutron_skin_tension() -> None:
+    d = _check_spec_v2(
+        "nvg_frontier38_prex2_crex_neutron_skin_tension_audit_results.json",
+        "nvg_frontier38_prex2_crex_neutron_skin_tension_audit.py",
+    )
+    benches = {r["model"]: r for r in d["published_edf_benchmarks"]}
+    assert benches["Exp_Center_Control"]["joint_chi2_PREX2_CREX"] == 0.0
+    nvg = d["nvg_bridge8_eval"]
+    assert nvg["within_2sigma_individually"] is True
+    assert nvg["joint_chi2_PREX2_CREX"] < benches["NL3"]["joint_chi2_PREX2_CREX"]
+    assert nvg["reproduces_prex2_minus_crex_gap_within_1sigma"] is False
+
+
+def test_frontier39_positivity_bounds_and_lambda_ladder() -> None:
+    d = _check_spec_v2(
+        "nvg_frontier39_positivity_bounds_and_lambda_ladder_audit_results.json",
+        "nvg_frontier39_positivity_bounds_and_lambda_ladder_audit.py",
+    )
+    pa = d["part_a_s_matrix_positivity"]
+    assert abs(pa["cs2_at_X_cross"] - 1.0) < 1.0e-12
+    assert pa["negative_control_beta_neg"]["passes_adams_positivity"] is False
+    assert pa["physical_branch"]["passes_adams_positivity"] is True
+    assert d["part_b_cosmological_constant_ladder"]["integer_W0_ladder_explains_Lambda"] is False
+
+
+def test_frontier34b_dark_vector_wd_resolution() -> None:
+    d = _check_spec_v2(
+        "nvg_frontier34b_dark_vector_wd_resolution_audit_results.json",
+        "nvg_frontier34b_dark_vector_wd_resolution_audit.py",
+    )
+    neg = d["negative_controls"]
+    assert neg["GD0_M_max_Msun"] < 0.80
+    assert neg["epsilon0_sigma_chi_p_cm2"] == 0.0
+    assert neg["weak_born_rel_err"] < 0.01
+    assert neg["max_thermo_residual_MeV_fm3"] < 1.0e-7
+
+    pa = d["part_a_tov_dark_vector"]
+    b3000 = pa["benchmark_GD_3000"]
+    assert b3000["M_max_Msun"] >= 2.00
+    assert b3000["g_N_WD"] == 0.0
+
+    m_scan = {r["m_WD_MeV"]: r for r in d["part_b_sidm_mediator_scan"]["m_WD_scan"]}
+    assert m_scan[300.0]["passes_Bullet_100pct"] is True
+    assert m_scan[400.0]["passes_Bullet_100pct"] is True
+    assert m_scan[150.0]["perturbative_gD_lt_4pi"] is True
+    assert m_scan[150.0]["passes_Bullet_17pct_subdominant"] is True
+
+    c350 = {
+        r["epsilon"]: r
+        for r in d["part_c_kinetic_mixing_portal"]["benchmarks"]["dark_QCD_100pct_350MeV"]["epsilon_scan"]
+    }
+    eps1e8 = c350[1.0e-8]
+    assert eps1e8["passes_DarkSide50_proton_100pct"] is True
+    assert eps1e8["passes_CRESST3_100pct"] is True
+    assert eps1e8["passes_MW_satellites_100pct"] is True
+    assert eps1e8["passes_XQC_100pct"] is True
+    assert eps1e8["passes_Planck_CMB_100pct"] is True
+
+
+def test_frontier34c_wd_em_nuclear_magnetic_portals() -> None:
+    d = _check_spec_v2(
+        "nvg_frontier34c_wd_em_nuclear_magnetic_portals_audit_results.json",
+        "nvg_frontier34c_wd_em_nuclear_magnetic_portals_audit.py",
+    )
+    pa = d["part_a_electromagnetic_portal"]
+    assert pa["negative_controls"]["zero_eps_Gamma_ee_GeV"] == 0.0
+    assert pa["negative_controls"]["zero_eps_delta_a_mu"] == 0.0
+    for row in pa["mass_scan"]:
+        assert row["dark_decay_to_2chi_open"] is False
+        assert row["tau_WD_s_at_1e8"] < 0.01
+        assert row["delta_a_mu_at_1e8"] < 1.0e-18
+
+    pb = d["part_b_nuclear_portal"]
+    assert pb["negative_controls"]["zero_epsB_VMD_eps_eff"] == 0.0
+    assert pb["kinetic_mixing_cross_section_suppression_q4_mW04"] < 1.0e-12
+    assert 0.05 < pb["VMD_conversion_ratio_e_over_gNW"] < 0.08
+    b350 = pb["benchmarks"]["dark_QCD_350MeV"]
+    assert 1.0e-9 < b350["eps_eff_from_loop_epsB_1e7"] < 1.0e-8
+    assert b350["delta_V_pp_at_1p5fm_MeV_eps1e8"] < 1.0e-14
+
+    pc = d["part_c_magnetic_portal"]
+    assert pc["negative_control_zero_gD_zeeman_MeV"] == 0.0
+    c350 = pc["benchmarks"]["dark_QCD_350MeV"]
+    assert c350["ALPS_II_strictly_insensitive"] is True
+    assert c350["chi_Zeeman_splitting_magnetar_1e15G_MeV_eps1e8"] < 1.0e-8
+
+
+def test_frontier40_joint_heldout_bridge8_and_type2_hayward() -> None:
+    d = _check_spec_v2(
+        "nvg_frontier40_joint_heldout_bridge8_and_type2_hayward_audit_results.json",
+        "nvg_frontier40_joint_heldout_bridge8_and_type2_hayward_audit.py",
+    )
+    pa = d["part_a_joint_heldout_bridge8"]
+    m_base = pa["models"]["Bridge8_baseline"]
+    m_soft = pa["models"]["Bridge8_Soft"]
+    assert 24.0 < m_base["chi2_8"] < 26.5
+    assert m_base["p_value_nu8"] < 0.01
+    assert m_soft["chi2_8"] < 15.0
+    assert m_soft["p_value_nu8"] > 0.05
+    assert 0.03 < m_soft["p_value_nu6_2fitted"] < 0.05
+    assert m_soft["passes_strict_prereg_all_z_lt_2"] is False
+    assert m_soft["ground_state_audit"]["valid"] is True
+    assert m_soft["p_value_noJ0614_nu7"] > 0.40
+    assert m_soft["predictions"]["1_Mmax_J0740"] > 2.05
+
+    dhn = pa["dirac_hartree_finite_nuclei"]
+    assert 4.9 <= dhn["Bridge8_Soft"]["O16"]["spin_orbit_1p_neutron_MeV"] <= 7.4
+    assert dhn["Bridge8_Soft"]["Ca48"]["Delta_R_np_fm"] < dhn["Bridge8_baseline"]["Ca48"]["Delta_R_np_fm"]
+
+    pb = d["part_b_type2_abelian_higgs_hayward"]
+    assert pb["static_scalar_nogo_control"]["stably_supports_W0_without_gauge_field"] is False
+    assert pb["static_scalar_nogo_control"]["m_tachyon_MeV"] > 800.0
+    assert pb["type2_abelian_higgs"]["is_strictly_type2"] is True
+    assert pb["type2_abelian_higgs"]["kappa_GL"] > 1.0
+    assert pb["type2_abelian_higgs"]["landau_zero_mode_scan"][-1]["stable_symmetric_core"] is True
+    aniso = pb["anisotropic_hayward_stress_energy_at_Bc2"]
+    assert abs(aniso["rho_plus_pr_MeV4"]) < 1.0e-8
+    assert aniso["rho_plus_pt_MeV4"] > 0.0
+    assert -0.10 < aniso["uniform_field_w_avg"] < 0.0
+    assert 0.0 < aniso["anisotropy_pt_minus_pr_over_rho"] < 1.50
+
+    pc = d["part_c_polyakov_qcd_curvature_kappa2"]
+    assert abs(pc["mu_B_negative_control_odd_derivative_MeV_inv"]) < 1.0e-5
+    assert 0.008 <= pc["sigma_half_height"]["kappa2_h50"] <= 0.020
+    assert 0.008 <= pc["chiral_inflection"]["kappa2_h50"] <= 0.020
+    assert pc["lattice_qcd_benchmarks"]["within_HotQCD_1sigma"] is True

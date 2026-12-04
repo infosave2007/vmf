@@ -1,0 +1,187 @@
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\begin{document}
+
+\title{High-Redshift Halo Abundance, Black Hole Seeding, and Cosmic Birefringence Tomography in a Ricci-Triggered Acoustic Cuscuton Cosmology}
+
+\author{Oleg Kirichenko}
+\email{urevich55@gmail.com}
+\affiliation{Independent Researcher}
+
+\date{December 1, 2026}
+
+\begin{abstract}
+Building directly on a parameter-sparse Ricci-triggered extended acoustic cuscuton cosmology anchored to the QCD vacuum condensate scale $W_0 = 859.0\,\mathrm{MeV}$ ($V_0 = c_6 W_0^6 / M_{\rm Pl}^2$ with $c_6 = 2\pi$, adding zero extra cosmological parameters beyond $\Lambda$CDM), I investigate its out-of-sample predictions for early galaxy formation, supermassive black hole (\texttt{SMBH}) seeding, and parity-violating CMB polarization against \texttt{JWST} and \texttt{Planck PR4 + ACT} observations.
+(i)~\textbf{Early \texttt{JWST} galaxies:} Solving the full \texttt{CAMB 1.6.0} linear transfer equations with the dynamical acoustic-cuscuton fluid ($c_s^2 = 0.85$) and \texttt{Sheth--Tormen} halo mass functions yields an un-tuned abundance boost of $3.52\times$ at $z=10$, $5.47\times$ at $z=12$, $9.10\times$ at $z=14$, and $16.23\times$ at $z=16$ for massive halos $M_{\rm halo} > 10^{11}\,M_\odot$ relative to flat $\Lambda$CDM (corresponding to $\Delta M_{\rm UV} \approx -0.47$ to $-0.55\,\mathrm{mag}$). Crucially, the late-time covariant $S_8$ suppression mechanism ($\propto \beta\,\Omega_{\rm DE}(z)$) decouples naturally at $z \ge 10$ ($\Omega_{\rm DE}(10) = 1.73\times 10^{-3}$, linear suppression $< 0.014\%$), reconciling boosted high-$z$ halo formation with $S_8^{\rm WL} = 0.785$ at $z \sim 0$.
+(ii)~\textbf{Primordial black hole seeding:} Integrating exact cosmic time $t(z)$ from QCD-scale primordial black hole (\texttt{PBH}) remnants ($1.30$--$1.94\,M_\odot$ at $z = 30$) exposes a clear Eddington-limit bottleneck: continuous pure Eddington accretion ($f_{\rm Edd} = 1.0$, radiative efficiency $\varepsilon_r = 0.10$) reaches only $1.17\times 10^3$--$2.06\times 10^3\,M_\odot$ by $z \simeq 10$, requiring sustained super-Eddington phases ($f_{\rm Edd} \ge 2.13$ for \texttt{GN-z11} and $\ge 2.42$ for \texttt{UHZ1}) or heavier merged/direct-collapse seeds.
+(iii)~\textbf{Cosmic birefringence tomography:} The Ricci-triggered post-recombination scalar excursion $\Delta\phi(z_* \to 0) = 0.07171\,M_{\rm Pl}$ ($0.06479\,M_{\rm Pl}$ in the free-$V_0$ fit) reproduces the observed isotropic \texttt{EB} rotation $\beta_{\rm CB} = 0.30^\circ \pm 0.11^\circ$ with a natural Chern--Simons coupling $c_{\phi\gamma} = 0.1460$ ($1\sigma$ range $0.092$--$0.200$), while predicting a sharp falsifiable signature for \texttt{LiteBIRD} and \texttt{Simons Observatory}: because $\phi$ settles before reionization, $|\beta_{\rm reio}/\beta_{\rm rec}| = 1.91\%$ ($0.45\%$ in the free-$V_0$ model), contrasting cleanly with late-rolling quintessence ($30$--$90\%$). By contrast, a $52.95\,\mu\mathrm{eV}$ QCD-scale axion oscillates too rapidly ($m_\theta / H(z_*) = 1.53\times 10^{24}$) and washes out isotropic birefringence.
+(iv)~\textbf{Status of $c_6 \simeq 2\pi$:} While $c_6 = 2\pi = 6.283$ sits within $10.5\%$ of the unconstrained fit ($c_{6,\rm fit} = 5.688$) and matches strong-coupling $O(3)$ dimensional scaling ($g_{\rm eff} = 4\pi/\sqrt{3}$), perturbative 1-loop Coleman--Weinberg suppression $1/(16\pi^2)$ falls short by $898\times$, leaving exact non-perturbative matching open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+In a companion cosmological analysis~\cite{Paper14Zenodo}, a Ricci-triggered extended acoustic cuscuton model anchored to a bounded two-condensate QCD effective field theory~\cite{Paper1Zenodo,Paper10Zenodo} achieved a simultaneous fit across five correlated datasets---\texttt{PlanckActCut}, \texttt{ACT DR6 v1.0} ($\ell \le 6500$), \texttt{Planck 2018 Lensing}, \texttt{DESI DR2}, and $40$-bin compressed \texttt{Pantheon+}---without introducing an ad hoc trigger redshift $z_c$ or additional free parameters ($\Delta k = 0$). Coupling the scalar field ($c_s^2 = 0.85$ during acoustic oscillations, relaxing to $c_s^2 \gg 10$ at late times) to the spacetime Ricci curvature,
+\begin{equation}
+V_{\rm eff}(\phi,R) = V_0\left(1 - e^{-\phi^2/f^2}\right)^3 + \frac{1}{2}\xi R\phi^2, \qquad \xi = 0.70,
+\label{eq:ricci_pot_here}
+\end{equation}
+keeps $\phi$ frozen throughout radiation domination ($R_{\rm rad} \equiv 0$) and releases it dynamically at matter--radiation equality. Anchoring the plateau height to the leading Planck-suppressed dimension-6 operator built from the QCD vacuum condensate scale $W_0 = 859.0\,\mathrm{MeV}$,
+\begin{equation}
+V_0 = c_6 \frac{W_0^6}{M_{\rm Pl}^2}, \qquad c_6 = 2\pi, \qquad \left(\frac{W_0^6}{M_{\rm Pl}^2}\right)^{1/4} = 0.5102\,\mathrm{eV},
+\label{eq:dim6_anchor}
+\end{equation}
+gives $H_0 = 72.15\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$ ($0.86\sigma$ from \texttt{SH0ES}), \texttt{ACT DR6} $\chi^2 = 158.69$ (improving on $\Lambda$CDM+\texttt{SH0ES} by $-3.17$), and $\Delta\chi^2 = \Delta\mathrm{AIC} = \Delta\mathrm{BIC} = -15.74$.
+
+Once every cosmological parameter is frozen by Eqs.~\eqref{eq:ricci_pot_here}--\eqref{eq:dim6_anchor}, four independent, out-of-sample physical questions arise immediately:
+\begin{enumerate}
+\item Does the combination of higher cold dark matter density ($\omega_c h^2 = 0.1339$ vs.\ $0.1180$), bluer primordial tilt ($n_s = 0.9895$), and pre-recombination acoustic-cuscuton evolution mitigate or conflict with the apparent excess of luminous galaxies at $z \gtrsim 10$--$14$ observed by \texttt{JWST}~\cite{Harikane2023,Donnan2023}, while preserving late-time cosmic shear $S_8^{\rm WL} = 0.785$?
+\item Can QCD-scale $O(3)$ primordial black hole (\texttt{PBH}) / Hayward remnants ($1.30$--$1.94\,M_\odot$) accrete rapidly enough at the Eddington limit to produce \texttt{GN-z11} ($1.6\times 10^6\,M_\odot$) and \texttt{UHZ1} ($4\times 10^7\,M_\odot$)?
+\item Does the scalar excursion $\phi(z)$ between recombination and today connect naturally to the isotropic cosmic birefringence signal $\beta_{\rm CB} = 0.30^\circ \pm 0.11^\circ$ reported in \texttt{Planck PR4 + ACT} \texttt{EB} spectra~\cite{Minami2020,DiegoPalazuelos2022,Eskilt2022}, and yield a sharp tomographic test for \texttt{LiteBIRD}~\cite{LiteBIRD2023} and \texttt{Simons Observatory}~\cite{SO2019}?
+\item How does the fixed dimensionless Wilson prefactor $c_6 = 2\pi$ compare with perturbative 1-loop vs.\ strong-coupling dimensional expectations?
+\end{enumerate}
+
+Below, all cosmological parameters from Ref.~\cite{Paper14Zenodo} are held fixed ($\Delta k = 0$), every numerical step is cross-checked against explicit negative controls, and negative/null results are reported alongside successful predictions.
+
+\section{High-Redshift Galaxies in \texttt{JWST} and Decoupling from Late $S_8$}\label{sec:jwst}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper15_jwst_birefringence_c6/fig1_jwst_highz_halo_boost.pdf}
+\caption{High-redshift structure and black-hole growth predictions from the frozen parameter sets of Ref.~\cite{Paper14Zenodo}. (a) Exact \texttt{CAMB 1.6.0} + \texttt{Sheth--Tormen} cumulative dark-matter halo abundance boost $n(>M,z)/n_{\Lambda{\rm CDM}}(>M,z)$ across $z \in [8,16]$ for the fixed-scale model ($c_6=2\pi$, $\Delta k=0$, solid) and the free-$V_0$ fit (dashed). For $M_{\rm halo} > 10^{11}\,M_\odot$, the fixed-scale model predicts $3.52\times$ at $z=10$, $5.47\times$ at $z=12$, and $9.10\times$ at $z=14$ with zero parameter tuning. (b) Eddington/Salpeter growth of an $O(3)$ PBH seed ($1.94\,M_\odot$ at $z=30$) compared against \texttt{GN-z11} and \texttt{UHZ1}: continuous pure Eddington accretion ($f_{\rm Edd}=1.0$, $\varepsilon_r=0.10$) falls short by three orders of magnitude, requiring sustained super-Eddington phases ($f_{\rm Edd} \ge 2.13$--$2.42$) or heavier merged/direct-collapse seeds.}
+\label{fig:jwst_boost}
+\end{figure*}
+
+To evaluate early structure formation without any high-$z$ refit, I inject the baseline cosmological parameter vectors from Ref.~\cite{Paper14Zenodo}---flat $\Lambda$CDM ($H_0 = 68.19$, $\omega_c h^2 = 0.1180$, $n_s = 0.9765$, $\sigma_8 = 0.8098$), the free-$V_0$ Ricci-triggered fit ($H_0 = 71.99$, $\omega_c h^2 = 0.1331$, $n_s = 0.9888$, $\sigma_8 = 0.8444$), and the zero-extra-parameter fixed-scale realization ($c_6=2\pi$: $H_0 = 72.15$, $\omega_c h^2 = 0.1339$, $n_s = 0.9895$, $\sigma_8 = 0.8462$)---directly into \texttt{CAMB 1.6.0} up to $k_{\max} = 15\,h\,\mathrm{Mpc}^{-1}$ across $z \in \{0, 8, 10, 12, 14, 16\}$, retaining each model's full dynamical \texttt{DarkEnergyFluid} ($c_s^2 = 0.85$) equation-of-state evolution.
+
+From the resulting linear matter power spectrum $P(k,z)$, the spherical top-hat variance $\sigma^2(M,z) = (2\pi^2)^{-1}\int P(k,z) W^2(kR) k^2\,dk$ with $R = (3M/4\pi\bar{\rho}_{m,0})^{1/3}$ is evaluated on a $260$-point logarithmic mass grid $M \in [10^8, 10^{13}]\,M_\odot$, and integrated with the standard \texttt{Sheth--Tormen} multiplicity function ($A_{\rm ST}=0.3222$, $a_{\rm ST}=0.707$, $p_{\rm ST}=0.3$, $\delta_c = 1.686$)~\cite{Sheth1999} to obtain cumulative comoving number densities $n(>M,z)$. An explicit $\Lambda$CDM-vs.-$\Lambda$CDM identity control recovers $n/n = 1.000000000000$ across all redshifts and mass bins.
+
+Table~\ref{tab:jwst_hmf} and Fig.~\ref{fig:jwst_boost}(a) summarize the abundance boosts. Because halo formation in the high-$z$ Gaussian exponential tail is strongly sensitive to $\sigma(M,z)$, the higher matter density, bluer primordial tilt $n_s \simeq 0.99$, and pre-recombination cuscuton dynamics multiply rare massive halos substantially at cosmic dawn: at $M_{\rm halo} > 10^{11}\,M_\odot$, the fixed-scale model ($c_6 = 2\pi$) yields \textbf{3.52$\times$} at $z=10$, \textbf{5.47$\times$} at $z=12$, \textbf{9.10$\times$} at $z=14$, and \textbf{16.23$\times$} at $z=16$. Abundance matching at fixed cumulative number density $n(>M_{\rm matched}) = n_{\Lambda\rm CDM}(>M)$ implies halo masses larger by $1.54$--$1.65\times$, corresponding to an intrinsic UV luminosity brightening $\Delta M_{\rm UV} = -2.5\log_{10}(M_{\rm matched}/M) \approx -0.47$ to $-0.55\,\mathrm{mag}$ prior to astrophysical star-formation burstiness.
+
+\begin{table}[t]
+\caption{Un-tuned \texttt{CAMB 1.6.0} + \texttt{Sheth--Tormen} high-$z$ halo abundance boosts $n/n_{\Lambda\rm CDM}$ and abundance-matched UV shifts $\Delta M_{\rm UV}$. Identity control $\Lambda$CDM/$\Lambda$CDM $= 1.0000$ exact.}
+\label{tab:jwst_hmf}
+\begin{ruledtabular}
+{\scriptsize
+\begin{tabular}{ccccc}
+$z$ & $M_{\rm halo}\ [M_\odot]$ & Free-$V_0$ Boost & $c_6 = 2\pi$ Boost & $\Delta M_{\rm UV}$ (mag) \\
+\hline
+$8$ & $10^{10}$ & $1.81\times$ & $1.87\times$ & $-0.43$ \\
+$8$ & $10^{11}$ & $2.33\times$ & $2.43\times$ & $-0.43$ \\
+$10$ & $10^{10}$ & $2.30\times$ & $2.40\times$ & $-0.49$ \\
+$10$ & $10^{10.5}$ & $2.70\times$ & $2.84\times$ & $-0.49$ \\
+$10$ & $10^{11}$ & $3.31\times$ & $\mathbf{3.52\times}$ & $-0.47$ \\
+$12$ & $10^{10}$ & $3.05\times$ & $3.23\times$ & $-0.55$ \\
+$12$ & $10^{10.5}$ & $3.80\times$ & $4.07\times$ & $-0.54$ \\
+$12$ & $10^{11}$ & $5.04\times$ & $\mathbf{5.47\times}$ & $-0.50$ \\
+$14$ & $10^{10}$ & $4.22\times$ & $4.54\times$ & $-0.59$ \\
+$14$ & $10^{10.5}$ & $5.64\times$ & $6.16\times$ & $-0.57$ \\
+$14$ & $10^{11}$ & $8.17\times$ & $\mathbf{9.10\times}$ & $-0.53$ \\
+$16$ & $10^{11}$ & $14.17\times$ & $16.23\times$ & $-0.55$ \\
+\end{tabular}}
+\end{ruledtabular}
+\end{table}
+
+Importantly, this early enhancement does not conflict with low-redshift weak-lensing measurements ($S_8^{\rm WL} \approx 0.785$). In Ref.~\cite{Paper14Zenodo}, joint consistency with \texttt{Planck Lensing} ($9\times 9$), $8$-point \texttt{BOSS/eBOSS RSD} $f\sigma_8$, and cosmic shear is achieved by combining mild covariant dark-matter--cuscuton momentum drag $\propto \beta\,\Omega_{\rm DE}(z)$ ($S_8^{\rm lin} = 0.805$) with nonlinear halo-scale suppression above $k_* = 0.5\,h\,\mathrm{Mpc}^{-1}$. Evaluating $\Omega_{\rm DE}(z) = \Omega_{\rm DE,0}/[\Omega_m(1+z)^3 + \Omega_{\rm DE,0}]$ gives $\Omega_{\rm DE}(0) = 0.6978$, $\Omega_{\rm DE}(1) = 0.2240$, and $\Omega_{\rm DE}(10) = 1.73\times 10^{-3}$ [Fig.~\ref{fig:c6_decouple}(b)]. Thus linear late-time drag drops below $0.014\%$ at $z = 10$ and $0.005\%$ at $z = 14$, automatically decoupling early \texttt{JWST} galaxy growth from late-time suppression.
+
+\section{Supermassive Black Hole Seed Growth: \texttt{GN-z11} and \texttt{UHZ1}}\label{sec:smbh}
+
+In regular QCD-anchored black-hole and phase-transition solutions~\cite{Paper10Zenodo}, horizon formation and $O(3)$ transitions naturally populate compact remnants at $0.7455\,M_\odot$ and $1.9369\,M_\odot$ (alongside $1.30\,M_\odot$ stellar/PBH remnants). To test whether such light primordial seeds can reach high-redshift \texttt{JWST} active galactic nuclei---\texttt{GN-z11} ($z=10.6$, $M_{\rm BH} = 1.6\times 10^6\,M_\odot$)~\cite{Maiolino2024} and \texttt{UHZ1} ($z=10.1$, $M_{\rm BH} = 4.0\times 10^7\,M_\odot$)~\cite{Bogdan2023}---I integrate exact cosmic time $t(z)$ in the $c_6 = 2\pi$ background: $t(z=30) = 94.17\,\mathrm{Myr}$, providing $\Delta t = 319.91\,\mathrm{Myr}$ to $z=10.6$ and $348.27\,\mathrm{Myr}$ to $z=10.1$.
+
+With Eddington timescale $t_{\rm Edd} = \sigma_T c / (4\pi G m_p) = 450.0\,\mathrm{Myr}$ and radiative efficiency $\varepsilon_r = 0.10$, the Salpeter $e$-folding time is $t_e = [\varepsilon_r/(1-\varepsilon_r)] t_{\rm Edd} / f_{\rm Edd} = 50.0\,\mathrm{Myr} / f_{\rm Edd}$. As shown in Table~\ref{tab:smbh} and Fig.~\ref{fig:jwst_boost}(b), continuous pure Eddington accretion ($f_{\rm Edd} = 1.0$) from $M_{\rm seed} = 1.94\,M_\odot$ reaches only $1.17\times 10^3\,M_\odot$ at $z=10.6$ and $2.06\times 10^3\,M_\odot$ at $z=10.1$, three to four orders of magnitude below observations. Bridging this gap from solar-mass $O(3)$ PBH seeds therefore requires either sustained super-Eddington accretion ($f_{\rm Edd} \ge 2.13$ for \texttt{GN-z11} and $f_{\rm Edd} \ge 2.42$ for \texttt{UHZ1}, or lower radiative efficiency $\varepsilon_r < 0.05$ in radiatively trapped slim disks), rapid PBH cluster mergers, or heavy direct-collapse seeds. (A zero-accretion control $f_{\rm Edd} = 0$ reproduces $M_{\rm BH} = 1.94\,M_\odot$ identically.)
+
+\begin{table}[t]
+\caption{Salpeter/Eddington growth of $O(3)$ PBH/Hayward seeds from $z_{\rm start}=30$ ($\varepsilon_r = 0.10$, $t_e = 50\,\mathrm{Myr}/f_{\rm Edd}$) vs.\ \texttt{GN-z11} ($1.6\times 10^6\,M_\odot$) and \texttt{UHZ1} ($4.0\times 10^7\,M_\odot$). Pure $f_{\rm Edd}=1$ is insufficient.}
+\label{tab:smbh}
+\begin{ruledtabular}
+{\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{ccccc}
+Target & Seed $[M_\odot]$ & $M(f_{\rm Edd}=1)$ & $M(f_{\rm Edd}=2)$ & Req.\ $f_{\rm Edd}$ \\
+\hline
+\texttt{GN-z11} & $1.30$ & $781\,M_\odot$ & $4.69\times 10^5\,M_\odot$ & $\mathbf{2.19}$ \\
+\texttt{GN-z11} & $1.94$ & $1.17\times 10^3\,M_\odot$ & $7.00\times 10^5\,M_\odot$ & $\mathbf{2.13}$ \\
+\texttt{UHZ1} & $1.30$ & $1.38\times 10^3\,M_\odot$ & $1.46\times 10^6\,M_\odot$ & $\mathbf{2.48}$ \\
+\texttt{UHZ1} & $1.94$ & $2.06\times 10^3\,M_\odot$ & $2.18\times 10^6\,M_\odot$ & $\mathbf{2.42}$ \\
+\end{tabular}}
+\end{ruledtabular}
+\end{table}
+
+\section{Cosmic Birefringence Tomography from the Ricci Trigger}\label{sec:biref}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper15_jwst_birefringence_c6/fig2_cosmic_birefringence_tomography.pdf}
+\caption{(a) Exact solution $\phi(z)/M_{\rm Pl}$ of the Ricci-triggered Klein--Gordon ODE~\eqref{eq:ricci_pot_here} for the fixed-scale model ($c_6=2\pi$, red), free-$V_0$ fit (dashed blue), and uncoupled negative control $\xi=0$ (dotted gray). Because $R$ unlocks $\phi$ near $z_{\rm eq}$, the excursion $\Delta\phi(z_*\to 0) = 0.0717\,M_{\rm Pl}$ completes long before $z_{\rm reio}=8$. (b) Resulting tomographic birefringence ratio $|\beta_{\rm reio}/\beta_{\rm rec}|$: the Ricci-triggered cuscuton predicts $< 2\%$ ($0.45\%$ in free-$V_0$, $1.91\%$ at $c_6=2\pi$), cleanly falsifiable against late-rolling quintessence ($30$--$90\%$) by \texttt{LiteBIRD} and \texttt{Simons Observatory}.}
+\label{fig:biref}
+\end{figure*}
+
+Joint \texttt{Planck PR4 + ACT} polarization analyses report an isotropic cosmic birefringence angle $\beta_{\rm CB} = 0.30^\circ \pm 0.11^\circ$~\cite{Minami2020,DiegoPalazuelos2022,Eskilt2022}. A scalar field coupled to electromagnetism via the Chern--Simons operator $\mathcal{L}_{\rm CS} = -\frac{1}{4}(c_{\phi\gamma}/M_{\rm Pl})\,\phi F_{\mu\nu}\tilde{F}^{\mu\nu}$ rotates linear photon polarization between emission at $z$ and today by
+\begin{equation}
+\beta_{\rm rec} = \frac{c_{\phi\gamma}}{2}\frac{\phi(z_*) - \phi(0)}{M_{\rm Pl}}, \quad
+\beta_{\rm reio} = \frac{c_{\phi\gamma}}{2}\frac{\phi(z_{\rm reio}) - \phi(0)}{M_{\rm Pl}}.
+\label{eq:cs_beta}
+\end{equation}
+
+I first test the framework's $52.95\,\mu\mathrm{eV}$ QCD-like axion candidate~\cite{Paper9Zenodo} as a negative control. At recombination ($z_* = 1090$), the Hubble rate in the $c_6 = 2\pi$ cosmology is $H(z_*) = 3.463\times 10^{-29}\,\mathrm{eV}$, yielding $m_\theta / H(z_*) = 1.529\times 10^{24} \gg 1$. Because such an axion oscillates $\sim 10^{24}$ times during last scattering, net isotropic rotation washes out completely.
+
+By contrast, integrating the exact Ricci-trigger ODE~\eqref{eq:ricci_pot_here} produces a monotonic post-recombination excursion of the cuscuton scalar itself [Fig.~\ref{fig:biref}(a)]:
+\begin{itemize}
+\item Free-$V_0$ fit: $\phi(1090) = 0.06506\,M_{\rm Pl}$, $\phi(8) = -2.58\times 10^{-5}\,M_{\rm Pl}$, $\phi(0) = 2.68\times 10^{-4}\,M_{\rm Pl}$ $\implies \Delta\phi_{\rm rec} = 0.06479\,M_{\rm Pl}$.
+\item Fixed-scale ($c_6 = 2\pi$): $\phi(1090) = 0.07160\,M_{\rm Pl}$, $\phi(8) = -0.00148\,M_{\rm Pl}$, $\phi(0) = -1.12\times 10^{-4}\,M_{\rm Pl}$ $\implies \Delta\phi_{\rm rec} = 0.07171\,M_{\rm Pl}$.
+\end{itemize}
+Reproducing $\beta_{\rm CB} = 0.30^\circ$ requires a natural dimensionless coupling $c_{\phi\gamma} = 0.1460$ at $c_6=2\pi$ ($1\sigma$ interval $0.092$--$0.200$, and $0.1616$ in the free-$V_0$ model), while the $c_{\phi\gamma} = 0$ control returns $\beta = 0^\circ$ and the uncoupled $\xi = 0$ control fails to release ($f_{\rm EDE}(100) = 1.000$).
+
+Figure~\ref{fig:biref}(b) highlights a sharp observational discriminator. Because the curvature mass $m_{\rm eff}^2 = \xi R$ drives $\phi \to 0$ swiftly after equality, over $98\%$ of $\Delta\phi_{\rm rec}$ occurs between $z_* = 1090$ and $z \sim 20$. Consequently, the low-$\ell$ \texttt{EB} signal generated during reionization ($z_{\rm reio} \approx 8$) is almost absent: $|\beta_{\rm reio}| = 0.0014^\circ$ (free-$V_0$, ratio $0.45\%$) and $0.0057^\circ$ ($c_6 = 2\pi$, ratio $1.91\%$). Upcoming experiments \texttt{LiteBIRD} and \texttt{Simons Observatory} can separate reionization ($\ell \lesssim 10$) from recombination ($\ell \gtrsim 30$) \texttt{EB} spectra: detecting $|\beta_{\rm reio}/\beta_{\rm rec}| \gtrsim 10\%$ would immediately rule out the Ricci-triggered cuscuton as the origin of cosmic birefringence and favor late-rolling quintessence.
+
+\section{Theoretical Status of $c_6 \simeq 2\pi$ in $V_0 = c_6 W_0^6 / M_{\rm Pl}^2$}\label{sec:c6}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper15_jwst_birefringence_c6/fig3_c6_scale_and_highz_decoupling.pdf}
+\caption{(a) Logarithmic comparison of dimensionless Wilson prefactors $c_6$ in $V_0 = c_6 W_0^6 / M_{\rm Pl}^2$: perturbative weak-coupling 1-loop $1/(16\pi^2) = 0.00633$ suffers an $898\times$ deficit, whereas $c_6 = 2\pi = 6.283$ lies within $10.5\%$ of the unconstrained fit ($5.688$), matching strong-coupling $O(3)$ dimensional scaling. (b) Late covariant $S_8$ suppression ($\propto \beta\,\Omega_{\rm DE}(z)$) drops cleanly below $0.02\%$ for $z \ge 10$, protecting the high-$z$ halo boost.}
+\label{fig:c6_decouple}
+\end{figure*}
+
+Fixing $c_6 = 2\pi$ in Eq.~\eqref{eq:dim6_anchor} removes the last free cosmological parameter while preserving $\Delta\mathrm{BIC} = -15.74$ relative to $\Lambda$CDM~\cite{Paper14Zenodo}. Converting the unconstrained best-fit plateau height ($V_{0,\rm fit} = 0.3853\,\mathrm{eV}^4$) yields $c_{6,\rm fit} = 5.688$ ($10.5\%$ below $2\pi$, with $\Delta\chi^2 = +0.75$ and $\Delta\mathrm{AIC} = -1.25$ favoring fixed $c_6 = 2\pi$).
+
+Comparing theoretical expectations [Fig.~\ref{fig:c6_decouple}(a)] yields two clear conclusions:
+\begin{itemize}
+\item \emph{Weak-coupling 1-loop deficit:} A perturbative Coleman--Weinberg loop factor $1/(16\pi^2) = 6.333\times 10^{-3}$ falls short of $c_{6,\rm fit}$ by $898.2\times$. Weakly coupled loops cannot generate $V_0$.
+\item \emph{Strong-coupling $O(3)$ Naive Dimensional Analysis (\texttt{NDA}):} Since the $W_0$ condensate sector is strongly interacting, $O(3)$ NDA scaling gives $g_{\rm eff} \sim 4\pi/\sqrt{N} = 7.255$ ($N=3$), for which $(g_{\rm eff}^2 / 16\pi^2) = 1/3$ and non-perturbative matching of $\mathcal{L}_6 \sim c_6 W_0^6/M_{\rm Pl}^2$ naturally carries $c_6 \sim O(1\text{--}2\pi)$ (including $S^1$ phase-space factors of $2\pi$).
+\end{itemize}
+Thus $c_6 = 2\pi$ is consistent with strong-coupling $O(3)$ scaling, though a rigorous lattice or functional-renormalization-group derivation of the exact coefficient from the underlying condensate sector remains open.
+
+\section{Conclusions and Data Availability}\label{sec:concl}
+
+Holding all parameters fixed at the zero-extra-parameter Ricci-triggered cuscuton fit of Ref.~\cite{Paper14Zenodo} ($c_6 = 2\pi$, $\Delta k = 0$), \texttt{CAMB 1.6.0} + \texttt{Sheth--Tormen} predictions yield a $3.5\times$--$9.1\times$ abundance boost for massive \texttt{JWST} halos ($z = 10$--$14$) while automatically switching off late $S_8$ drag at $z \ge 10$, and account for $\beta_{\rm CB} = 0.30^\circ$ cosmic birefringence at $c_{\phi\gamma} = 0.146$ with a sharp falsifiable prediction $|\beta_{\rm reio}/\beta_{\rm rec}| < 2\%$ for \texttt{LiteBIRD} and \texttt{Simons Observatory}. At the same time, solar-mass $O(3)$ PBH seeds ($1.94\,M_\odot$) cannot explain \texttt{GN-z11} or \texttt{UHZ1} at pure Eddington rates ($f_{\rm Edd} \ge 2.13$--$2.42$ required), and a first-principles non-perturbative derivation of $c_6$ remains open. Companion paper~\cite{Paper16Companion} evaluates the dark-baryon self-interaction, CMB annihilation, and primordial nucleosynthesis bounds. In parallel, a production 4-chain \texttt{MPI Cobaya} MCMC sampling of the Ricci-triggered cuscuton cosmology across \texttt{PlanckActCut + ACTDR6CMBonly + Lensing + DESI DR2 + Pantheon+ + SH0ES} has completed burn-in and is accumulating post-burn-in chains.
+
+\paragraph*{Data and Code Availability.}
+All deterministic scripts, exact \texttt{JSON} tables, zero-evidence provenance checks (\nolinkurl{evidence_weight = 0.0}), and \texttt{pytest} regression suites (\texttt{26 passed}) are archived at \nolinkurl{github.com/infosave2007/vmf} (modules \nolinkurl{nvg_frontier30_jwst_highz_galaxies_bh_seeds_audit.py}, \nolinkurl{nvg_frontier33_cosmic_birefringence_and_c6_oneloop_audit.py}, \nolinkurl{nvg_papers15_16_cycle12_figures.py}, and \nolinkurl{test_nvg_cycle12_frontiers.py}).
+
+\begin{thebibliography}{99}
+\bibitem{Paper14Zenodo} O.~Kirichenko, Zenodo preprint, \href{https://doi.org/10.5281/zenodo.24715509}{doi:10.5281/zenodo.24715509} (2026).
+\bibitem{Paper16Companion} O.~Kirichenko, Zenodo preprint, \href{https://doi.org/10.5281/zenodo.24723228}{doi:10.5281/zenodo.24723228} (2026).
+\bibitem{Paper1Zenodo} O.~Kirichenko, Zenodo preprint, \href{https://doi.org/10.5281/zenodo.24569907}{doi:10.5281/zenodo.24569907} (2026).
+\bibitem{Paper9Zenodo} O.~Kirichenko, Zenodo preprint, \href{https://doi.org/10.5281/zenodo.24635518}{doi:10.5281/zenodo.24635518} (2026).
+\bibitem{Paper10Zenodo} O.~Kirichenko, Zenodo preprint, \href{https://doi.org/10.5281/zenodo.24677246}{doi:10.5281/zenodo.24677246} (2026).
+\bibitem{Harikane2023} Y.~Harikane \textit{et al.}, Astrophys. J. Suppl. Ser. \textbf{265}, 5 (2023).
+\bibitem{Donnan2023} C.~T.~Donnan \textit{et al.}, Mon. Not. R. Astron. Soc. \textbf{518}, 6011 (2023).
+\bibitem{Sheth1999} R.~K.~Sheth and G.~Tormen, Mon. Not. R. Astron. Soc. \textbf{308}, 119 (1999).
+\bibitem{Maiolino2024} R.~Maiolino \textit{et al.}, Nature \textbf{627}, 59 (2024).
+\bibitem{Bogdan2023} A.~Bogd\'an \textit{et al.}, Nat. Astron. \textbf{8}, 126 (2024).
+\bibitem{Minami2020} Y.~Minami and E.~Komatsu, Phys. Rev. Lett. \textbf{125}, 221301 (2020).
+\bibitem{DiegoPalazuelos2022} P.~Diego-Palazuelos \textit{et al.}, Phys. Rev. Lett. \textbf{128}, 091302 (2022).
+\bibitem{Eskilt2022} J.~R.~Eskilt \textit{et al.}, Astron. Astrophys. \textbf{662}, A10 (2022).
+\bibitem{LiteBIRD2023} E.~Allys \textit{et al.} (LiteBIRD Collaboration), Prog. Theor. Exp. Phys. \textbf{2023}, 042F01 (2023).
+\bibitem{SO2019} P.~Ade \textit{et al.} (Simons Observatory), J. Cosmol. Astropart. Phys. \textbf{02}, 056 (2019).
+\end{thebibliography}
+
+\end{document}

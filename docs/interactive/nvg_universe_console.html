@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NVG Universe Control Console (RU / EN / ZH)</title>
+  <style>
+    :root, html[data-theme="dark"] {
+      --background: #0b0f17;
+      --card: #111827;
+      --content: #161f30;
+      --border: #263248;
+      --card-border: #1e293b;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #38bdf8;
+      --primary-foreground: #082f49;
+      --chart-1: #38bdf8;
+      --chart-2: #34d399;
+      --chart-3: #facc15;
+      --chart-5: #fb7185;
+    }
+    html[data-theme="light"] {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --content: #f1f5f9;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #0284c7;
+      --primary-foreground: #ffffff;
+      --chart-1: #0284c7;
+      --chart-2: #059669;
+      --chart-3: #d97706;
+      --chart-5: #e11d48;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: var(--background);
+      color: var(--foreground);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .subcard { background: var(--content); border: 1px solid var(--card-border); border-radius: 8px; padding: 12px; }
+    .row-between { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    .btn-group { display: inline-flex; gap: 4px; background: var(--content); border: 1px solid var(--border); border-radius: 8px; padding: 3px; }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--content);
+      color: var(--foreground);
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--primary); }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted-foreground);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-btn.active { background: var(--primary); color: var(--primary-foreground); }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .grid-6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-2-1 { display: grid; grid-template-columns: 2fr 1fr; gap: 14px; }
+    @media (max-width: 960px) {
+      .grid-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-2, .grid-2-1, .grid-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .grid-6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    h1 { margin: 0; font-size: 18px; }
+    h2 { margin: 0; font-size: 14px; }
+    .muted { color: var(--muted-foreground); font-size: 12px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .kpi-val { font-size: 16px; font-weight: 700; margin: 4px 0; }
+    input[type="range"] { width: 100%; accent-color: var(--primary); margin: 6px 0; }
+    canvas { width: 100%; display: block; border-radius: 8px; border: 1px solid var(--card-border); }
+    .badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); background: var(--content); color: var(--muted-foreground); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="card row-between">
+      <div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+          <h1 id="t-title"></h1>
+          <span id="t-badge" class="badge mono"></span>
+        </div>
+        <p id="t-subtitle" class="muted" style="margin:6px 0 0 0;"></p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <div class="btn-group" role="group" aria-label="Language">
+          <button type="button" data-lang="ru" class="lang-btn">Русский</button>
+          <button type="button" data-lang="en" class="lang-btn">English</button>
+          <button type="button" data-lang="zh" class="lang-btn">中文</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn mono">☀ / ☾</button>
+      </div>
+    </header>
+
+    <section class="card" style="display:flex;flex-direction:column;gap:14px;">
+      <div class="row-between" style="padding-bottom:10px;border-bottom:1px solid var(--card-border);">
+        <span id="t-presets-label" class="muted" style="font-weight:700;text-transform:uppercase;"></span>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <button type="button" data-preset="canonical" id="p-canonical" class="btn"></button>
+          <button type="button" data-preset="soft" id="p-soft" class="btn"></button>
+          <button type="button" data-preset="heavy" id="p-heavy" class="btn"></button>
+          <button type="button" data-preset="stiff" id="p-stiff" class="btn"></button>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="subcard">
+          <div class="row-between" style="font-size:12px;">
+            <label for="s-w0" id="t-lbl-w0" style="font-weight:600;"></label>
+            <span id="v-w0" class="mono" style="color:var(--primary);font-weight:700;">859 MeV</span>
+          </div>
+          <input id="s-w0" type="range" min="300" max="2200" step="1" value="859" />
+          <div id="t-hint-w0" class="muted"></div>
+        </div>
+        <div class="subcard">
+          <div class="row-between" style="font-size:12px;">
+            <label for="s-lam" id="t-lbl-lam" style="font-weight:600;"></label>
+            <span id="v-lam" class="mono" style="color:var(--primary);font-weight:700;">1.05</span>
+          </div>
+          <input id="s-lam" type="range" min="0.30" max="3.50" step="0.01" value="1.05" />
+          <div id="t-hint-lam" class="muted"></div>
+        </div>
+        <div class="subcard">
+          <div class="row-between" style="font-size:12px;">
+            <label for="s-mass" id="t-lbl-mass" style="font-weight:600;"></label>
+            <span id="v-mass" class="mono" style="color:var(--primary);font-weight:700;">2.52 M☉</span>
+          </div>
+          <input id="s-mass" type="range" min="0.20" max="15.00" step="0.02" value="2.52" />
+          <div id="t-hint-mass" class="muted"></div>
+        </div>
+      </div>
+
+      <div class="subcard row-between" style="font-size:12px;">
+        <div class="mono">
+          M<sub>vac</sub> = M<sub>Pl</sub><sup>3</sup> / W<sub>0</sub><sup>2</sup> = <span id="eq-mvac" style="color:var(--primary);font-weight:700;">2.211 M☉</span>
+          &nbsp;|&nbsp;
+          &rho;<sub>c</sub> = (&lambda;<sub>W</sub>/4) W<sub>0</sub><sup>4</sup> = <span id="eq-rhoc" style="font-weight:700;">1.429e11 MeV<sup>4</sup></span>
+          &nbsp;|&nbsp;
+          &#8467;<sub>NVG</sub> = <span id="eq-ell" style="font-weight:700;">2.202 km</span>
+        </div>
+        <div id="t-regime-pill" class="badge"></div>
+      </div>
+    </section>
+
+    <section class="grid-6">
+      <div class="card"><div id="k-lbl-proton" class="muted"></div><div id="k-val-proton" class="kpi-val mono"></div><div id="k-sub-proton" class="muted"></div></div>
+      <div class="card"><div id="k-lbl-zmax" class="muted"></div><div id="k-val-zmax" class="kpi-val mono"></div><div id="k-sub-zmax" class="muted"></div></div>
+      <div class="card"><div id="k-lbl-baby" class="muted"></div><div id="k-val-baby" class="kpi-val mono"></div><div id="k-sub-baby" class="muted"></div></div>
+      <div class="card"><div id="k-lbl-mcrit" class="muted"></div><div id="k-val-mcrit" class="kpi-val mono"></div><div id="k-sub-mcrit" class="muted"></div></div>
+      <div class="card"><div id="k-lbl-mns" class="muted"></div><div id="k-val-mns" class="kpi-val mono"></div><div id="k-sub-mns" class="muted"></div></div>
+      <div class="card"><div id="k-lbl-davies" class="muted"></div><div id="k-val-davies" class="kpi-val mono"></div><div id="k-sub-davies" class="muted"></div></div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+        <div class="row-between">
+          <div><h2 id="c1-title"></h2><div id="c1-sub" class="muted"></div></div>
+          <span id="c1-readout" class="mono" style="font-size:12px;color:var(--primary);"></span>
+        </div>
+        <canvas id="canvas-metric" style="height:260px;"></canvas>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+        <div class="row-between">
+          <div><h2 id="c2-title"></h2><div id="c2-sub" class="muted"></div></div>
+          <span id="c2-readout" class="mono" style="font-size:12px;color:var(--primary);"></span>
+        </div>
+        <canvas id="canvas-hawking" style="height:260px;"></canvas>
+      </div>
+    </section>
+
+    <section class="grid-2-1">
+      <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+        <div class="row-between">
+          <div><h2 id="c3-title"></h2><div id="c3-sub" class="muted"></div></div>
+          <span id="c3-readout" class="mono" style="font-size:12px;color:var(--primary);"></span>
+        </div>
+        <canvas id="canvas-periodic" style="height:210px;"></canvas>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+        <div>
+          <h2 id="diag-title"></h2>
+          <div id="diag-body" class="muted" style="font-size:13px;margin-top:8px;"></div>
+        </div>
+        <div id="t-disclaimer" class="muted" style="padding-top:10px;border-top:1px solid var(--card-border);"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const W0_REF = 859.0;
+      const LAM_REF = 1.05;
+      const M_VAC_REF = 2.2110;
+      const R_S_SUN = 2.9533;
+      const TH_CONST = 182.2207;
+
+      const I18N = {
+        ru: {
+          title: "Пульт Вселенной NVG / VMF",
+          badge: "evidence_weight = 0.0 · 3 формулы",
+          subtitle: "Интерактивный симулятор кросс-масштабного моста от протона и сверхтяжёлых ядер до нейтронных звёзд и чёрных дыр Хейворда.",
+          presetsLabel: "Сценарии Вселенной:",
+          presets: {
+            canonical: "Наша Вселенная (W₀=859)",
+            soft: "Мягкий вакуум (W₀=520)",
+            heavy: "Жёсткий вакуум (W₀=1450)",
+            stiff: "Сверхжёсткое ядро (λ=2.50)"
+          },
+          lblW0: "Масштаб вакуума W₀ (МэВ)",
+          hintW0: "Даёт ~91% массы протона; в канонике W₀ = 859 МэВ.",
+          lblLam: "Жёсткость отбойника λ_W",
+          hintLam: "Задаёт ρ_c = (λ_W/4)W₀⁴; в канонике λ_W = 1.05.",
+          lblMass: "Тестовый объект M (M☉)",
+          hintMass: "Масса проверяемой звезды или чёрной дыры.",
+          kpis: {
+            proton: ["Масса протона", "МэВ", "глюбол 0++"],
+            zmax: ["Конец таблицы Менделеева", "Z", "остров / обрыв лаб."],
+            baby: ["Порог дочерней Вселенной", "M☉", "горловина Хейворда"],
+            mcrit: ["Горизонт и остаток Пейджа", "M☉", "при T_H → 0"],
+            mns: ["Предел нейтронной звезды", "M☉", "R₁.₄ оценка"],
+            davies: ["Пик Хокинга (Дэвис)", "M☉", "макс. T_H"]
+          },
+          c1Title: "Внутри объекта: регулярное ядро Хейворда vs сингулярность ОТО",
+          c1Sub: "Метрика f(r): в ОТО уходит в -∞ при r → 0; в NVG возвращается к +1 без бесконечной плотности.",
+          c2Title: "Температура Хокинга T_H(M) и замерзание остатка",
+          c2Sub: "После точки Дэвиса ЧД не взрывается (как 1/M в ОТО), а остывает и замирает на M_crit.",
+          c3Title: "Горизонт устойчивости химических элементов (Z = 1..140)",
+          c3Sub: "Каноника Z = 116 / 120 / 124 (при 859 МэВ) + оценочное GMOR-масштабирование радиуса ядерных сил.",
+          diagTitle: "Живой диагноз выбранной Вселенной",
+          disclaimer: "Учебный симулятор на замороженных соотношениях NVG-Bridge8. При уходе от каноники (859 МэВ, λ=1.05) масштабирование носит оценочный характер (evidence_weight = 0.0).",
+          regimes: {
+            soliton: "Безгоризонтный компактный объект (T_H = 0)",
+            ns: "Устойчивая нейтронная звезда / ПЧД-солитон",
+            coldBH: "Холодная ветвь Хейворда (остывает к Пейджу)",
+            hotBH: "Горячая ветвь (движется к пику Дэвиса)"
+          },
+          axis: {
+            rLabel: "Радиус r / ℓ_NVG",
+            mLabel: "Масса M / M☉",
+            zLabel: "Заряд ядра Z",
+            grCurve: "ОТО (сингулярность)",
+            nvgCurve: "NVG Хейворд",
+            horizonLine: "Горизонт f=0",
+            tSchw: "ОТО (~1/M)",
+            tNvg: "NVG (Пейдж)",
+            rPlus: "r₊",
+            rMinus: "r₋",
+            noHor: "Без горизонта",
+            stableChem: "Устойчивые + сверхтяжёлые",
+            rWall: "Стена r-процесса",
+            island: "Остров",
+            cliff: "Обрыв лаб."
+          },
+          diagFn: (s) => {
+            const pRatio = (s.W0 / W0_REF).toFixed(2);
+            const tStr = s.rPlus ? `${s.TH.toFixed(1)} nK` : "0 nK (горизонта нет)";
+            const lifeNote = s.W0 < 620
+              ? "Масштаб вакуума слишком мягок: тяжёлые элементы (включая уран и актиноиды) распадаются, а минимальные чёрные дыры раздуваются до нескольких масс Солнца."
+              : s.W0 > 1250
+              ? "Вакуум сверхтяжёлый: таблица Менделеева тянется далеко за Z=120, но нейтронные звёзды сжимаются ниже массы Солнца и легко схлопываются."
+              : "Сбалансированное окно рядом с нашей Вселенной: ядра вплоть до сверхтяжёлого острова Z=120 сосуществуют со звёздами до ~2 M☉.";
+            const objNote = s.rPlus
+              ? `У тестового объекта ${s.M.toFixed(2)} M☉ есть внешний горизонт r₊ = ${s.rPlus.toFixed(2)} км и внутренний горизонт Коши r₋ = ${s.rMinus.toFixed(2)} км вокруг регулярного ядра ℓ = ${s.ell.toFixed(2)} км (T_H = ${tStr}).`
+              : `Тестовый объект ${s.M.toFixed(2)} M☉ легче порога M_crit = ${s.Mcrit.toFixed(2)} M☉: горизонт событий не образуется — внутри сидит регулярное ядро или нейтронная звезда без сингулярности.`;
+            return `<p><strong>Масштаб сил (W₀ / 859 = ${pRatio}×):</strong> ${lifeNote}</p><p><strong>Тестовый объект:</strong> ${objNote}</p>`;
+          }
+        },
+        en: {
+          title: "NVG / VMF Universe Control Console",
+          badge: "evidence_weight = 0.0 · 3 Formulas",
+          subtitle: "Interactive simulator of the cross-scale bridge from protons and superheavy nuclei to neutron stars and regular Hayward black holes.",
+          presetsLabel: "Universe Presets:",
+          presets: {
+            canonical: "Our Universe (W₀=859)",
+            soft: "Soft Vacuum (W₀=520)",
+            heavy: "Heavy Vacuum (W₀=1450)",
+            stiff: "Ultra-Stiff Core (λ=2.50)"
+          },
+          lblW0: "Vacuum Scale W₀ (MeV)",
+          hintW0: "Generates ~91% of proton mass; canonical W₀ = 859 MeV.",
+          lblLam: "Core Stiffness λ_W",
+          hintLam: "Sets critical floor ρ_c = (λ_W/4)W₀⁴; canonical λ_W = 1.05.",
+          lblMass: "Test Object Mass M (M☉)",
+          hintMass: "Compact star or black hole mass under inspection.",
+          kpis: {
+            proton: ["Proton Mass", "MeV", "0++ glueball"],
+            zmax: ["Periodic Table Edge", "Z", "island / lab cliff"],
+            baby: ["Baby-Universe Threshold", "M☉", "Hayward throat"],
+            mcrit: ["Horizon & Page Remnant", "M☉", "freezes at T_H → 0"],
+            mns: ["Max Neutron Star Mass", "M☉", "R₁.₄ estimate"],
+            davies: ["Hawking Peak (Davies)", "M☉", "peak T_H"]
+          },
+          c1Title: "Inside the Object: Regular Hayward Core vs GR Singularity",
+          c1Sub: "Metric f(r): GR plunges to -∞ at r → 0; NVG bounces smoothly back to +1 with finite energy density.",
+          c2Title: "Hawking Temperature T_H(M) & Remnant Freezing",
+          c2Sub: "Below the Davies peak, NVG black holes cool down to zero instead of exploding like 1/M in GR.",
+          c3Title: "Periodic Table Stability Horizon (Z = 1..140)",
+          c3Sub: "Exact Z = 116 / 120 / 124 anchor at 859 MeV + GMOR-range pedagogical scaling across W₀.",
+          diagTitle: "Live Diagnosis of This Universe",
+          disclaimer: "Educational simulator built on frozen NVG-Bridge8 relations. Off-canonical scaling is illustrative (evidence_weight = 0.0; not a replacement for full Dirac-Hartree runs).",
+          regimes: {
+            soliton: "Horizonless Compact Soliton (T_H = 0)",
+            ns: "Stable Neutron Star / Horizonless Remnant",
+            coldBH: "Cold Hayward Branch (cooling toward Page plateau)",
+            hotBH: "Hot Evaporating Branch (heading to Davies peak)"
+          },
+          axis: {
+            rLabel: "Radius r / ℓ_NVG",
+            mLabel: "Mass M / M☉",
+            zLabel: "Atomic Number Z",
+            grCurve: "GR (singularity)",
+            nvgCurve: "NVG Hayward",
+            horizonLine: "Horizon f=0",
+            tSchw: "GR (~1/M)",
+            tNvg: "NVG (Page)",
+            rPlus: "r₊",
+            rMinus: "r₋",
+            noHor: "No horizon",
+            stableChem: "Stable + Superheavy",
+            rWall: "r-process wall",
+            island: "Island",
+            cliff: "Lab cliff"
+          },
+          diagFn: (s) => {
+            const pRatio = (s.W0 / W0_REF).toFixed(2);
+            const tStr = s.rPlus ? `${s.TH.toFixed(1)} nK` : "0 nK (no horizon)";
+            const lifeNote = s.W0 < 620
+              ? "Vacuum scale is too soft: heavy nuclei (even uranium and actinides) fission rapidly, while the smallest black holes balloon to several solar masses."
+              : s.W0 > 1250
+              ? "Ultra-heavy vacuum: chemistry extends well past Z=120, yet neutron stars shrink below 1 M☉ and collapse easily."
+              : "Balanced window near our Universe: nuclei up to the Z=120 island coexist cleanly with ~2 M☉ neutron stars.";
+            const objNote = s.rPlus
+              ? `Test object (${s.M.toFixed(2)} M☉) forms an outer horizon r₊ = ${s.rPlus.toFixed(2)} km and inner Cauchy horizon r₋ = ${s.rMinus.toFixed(2)} km shielding a finite core ℓ = ${s.ell.toFixed(2)} km (T_H = ${tStr}).`
+              : `Test object (${s.M.toFixed(2)} M☉) sits below M_crit = ${s.Mcrit.toFixed(2)} M☉: no event horizon forms—just a regular horizonless core or neutron star.`;
+            return `<p><strong>Force Balance (W₀ / 859 = ${pRatio}×):</strong> ${lifeNote}</p><p><strong>Test Object:</strong> ${objNote}</p>`;
+          }
+        },
+        zh: {
+          title: "NVG / VMF 宇宙控制台",
+          badge: "evidence_weight = 0.0 · 三大核心公式",
+          subtitle: "交互式跨尺度模拟器：从质子质量、超重元素稳定岛到中子星极限与无奇点海沃德黑洞。",
+          presetsLabel: "宇宙预设方案：",
+          presets: {
+            canonical: "我们的宇宙 (W₀=859)",
+            soft: "软真空宇宙 (W₀=520)",
+            heavy: "硬真空宇宙 (W₀=1450)",
+            stiff: "超硬核心 (λ=2.50)"
+          },
+          lblW0: "真空尺度 W₀ (MeV)",
+          hintW0: "贡献约 91% 质子质量；标准宇宙 W₀ = 859 MeV。",
+          lblLam: "真空弹性刚度 λ_W",
+          hintLam: "决定临界能量密度 ρ_c = (λ_W/4)W₀⁴；标准值 1.05。",
+          lblMass: "测试天体质量 M (M☉)",
+          hintMass: "正在观测的中子星或黑洞质量。",
+          kpis: {
+            proton: ["质子质量", "MeV", "0++ 胶球"],
+            zmax: ["元素周期表边界", "Z", "稳定岛 / 实验室悬崖"],
+            baby: ["子宇宙咽喉阈值", "M☉", "海沃德喉部"],
+            mcrit: ["视界阈值与佩奇残余", "M☉", "T_H → 0 冻结"],
+            mns: ["中子星最大质量", "M☉", "R₁.₄ 估算"],
+            davies: ["霍金峰值 (戴维斯点)", "M☉", "最高 T_H"]
+          },
+          c1Title: "天体内部结构：海沃德规则核心 vs 广义相对论奇点",
+          c1Sub: "度规 f(r)：在 r → 0 时 GR 跌向 -∞，而 NVG 平滑反弹回 +1，能量密度保持有限。",
+          c2Title: "霍金温度曲线 T_H(M) 与残余冻结",
+          c2Sub: "越过戴维斯峰值后，NVG 黑洞不会像 GR 那样按 1/M 爆炸，而是冷却冻结在 M_crit。",
+          c3Title: "化学元素周期表稳定边界 (Z = 1..140)",
+          c3Sub: "859 MeV 下精确锚定 Z = 116 / 120 / 124，并给出随 W₀ 变化的 GMOR 核力射程教学缩放。",
+          diagTitle: "当前宇宙实时诊断",
+          disclaimer: "基于 NVG-Bridge8 冻结公式的教学模拟器；偏离标准值 (859 MeV, λ=1.05) 时为启发式缩放 (evidence_weight = 0.0)。",
+          regimes: {
+            soliton: "无视界致密孤子 (T_H = 0)",
+            ns: "稳定中子星 / 无视界原初黑洞残余",
+            coldBH: "海沃德冷却分支（趋向佩奇冻结平台）",
+            hotBH: "高温蒸发分支（演化至戴维斯峰值）"
+          },
+          axis: {
+            rLabel: "半径 r / ℓ_NVG",
+            mLabel: "质量 M / M☉",
+            zLabel: "原子序数 Z",
+            grCurve: "广义相对论 (奇点)",
+            nvgCurve: "NVG 海沃德",
+            horizonLine: "视界 f=0",
+            tSchw: "GR (~1/M)",
+            tNvg: "NVG (佩奇平台)",
+            rPlus: "r₊",
+            rMinus: "r₋",
+            noHor: "无视界",
+            stableChem: "稳定元素 + 超重岛",
+            rWall: "r-过程裂变墙",
+            island: "稳定岛",
+            cliff: "实验合成悬崖"
+          },
+          diagFn: (s) => {
+            const pRatio = (s.W0 / W0_REF).toFixed(2);
+            const tStr = s.rPlus ? `${s.TH.toFixed(1)} nK` : "0 nK（无视界）";
+            const lifeNote = s.W0 < 620
+              ? "真空尺度过软：重核（甚至铀及锕系）极易自发裂变，而最小黑洞门槛膨胀到数倍太阳质量。"
+              : s.W0 > 1250
+              ? "真空尺度极硬：元素周期表可延伸至 Z=120 之后，但中子星质量上限降至 1 M☉ 以下且极易坍缩。"
+              : "处于与我们宇宙相近的平衡窗口：Z=120 超重稳定岛与约 2 M☉ 中子星可以稳定共存。";
+            const objNote = s.rPlus
+              ? `测试天体 (${s.M.toFixed(2)} M☉) 拥有外视界 r₊ = ${s.rPlus.toFixed(2)} km 与内柯西视界 r₋ = ${s.rMinus.toFixed(2)} km，包裹着尺度 ℓ = ${s.ell.toFixed(2)} km 的规则真空核 (T_H = ${tStr})。`
+              : `测试天体 (${s.M.toFixed(2)} M☉) 低于阈值 M_crit = ${s.Mcrit.toFixed(2)} M☉：不会形成事件视界，仅保留无奇点核心或稳定中子星。`;
+            return `<p><strong>尺度比例 (W₀ / 859 = ${pRatio}×)：</strong>${lifeNote}</p><p><strong>天体状态：</strong>${objNote}</p>`;
+          }
+        }
+      };
+
+      let lang = "ru";
+
+      function solveHaywardHorizons(M, ell) {
+        const Mg = 0.5 * R_S_SUN * M;
+        const rMin = Math.sqrt(3.0) * ell;
+        const g = (r) => r * r * r - 2.0 * Mg * r * r + 2.0 * Mg * ell * ell;
+        if (g(rMin) > 0) return { rPlus: null, rMinus: null, Mg };
+        let lo = rMin, hi = 2.0 * Mg;
+        for (let i = 0; i < 60; i++) {
+          const mid = 0.5 * (lo + hi);
+          if (g(mid) < 0) lo = mid; else hi = mid;
+        }
+        const rPlus = 0.5 * (lo + hi);
+        lo = 0.0; hi = rMin;
+        for (let i = 0; i < 60; i++) {
+          const mid = 0.5 * (lo + hi);
+          if (g(mid) > 0) lo = mid; else hi = mid;
+        }
+        const rMinus = 0.5 * (lo + hi);
+        return { rPlus, rMinus, Mg };
+      }
+
+      function computeState() {
+        const W0 = parseFloat(document.getElementById("s-w0").value);
+        const lam = parseFloat(document.getElementById("s-lam").value);
+        const M = parseFloat(document.getElementById("s-mass").value);
+
+        const scaleW = W0_REF / W0;
+        const Mvac = M_VAC_REF * scaleW * scaleW;
+        const rhoc = (lam / 4.0) * Math.pow(W0, 4);
+        const ell = 2.2017 * scaleW * scaleW * Math.sqrt(LAM_REF / lam);
+
+        const invSqrt = 1.0 / Math.sqrt(2.0 * Math.PI * lam);
+        const Mbaby = (Math.sqrt(3.0) / 2.0) * invSqrt * Mvac;
+        const Mcrit = (9.0 / 4.0) * invSqrt * Mvac;
+        const MDavies = (27.0 * Math.sqrt(3.0) / 16.0) * invSqrt * Mvac;
+        const Mns = 0.9484 * Mvac;
+        const R14 = 12.96 * scaleW * scaleW;
+
+        const hor = solveHaywardHorizons(M, ell);
+        const TH = hor.rPlus ? (TH_CONST / hor.rPlus) * (1.0 - 3.0 * Math.pow(ell / hor.rPlus, 2)) : 0.0;
+        const horD = solveHaywardHorizons(MDavies, ell);
+        const THpeak = horD.rPlus ? (TH_CONST / horD.rPlus) * (1.0 - 3.0 * Math.pow(ell / horD.rPlus, 2)) : 0.0;
+
+        const Mp = 938.9 * (0.09 + 0.91 * (W0 / W0_REF));
+        const Mgb = 2.0 * W0;
+        const rangeFactor = Math.sqrt(W0 / W0_REF);
+        const Zwall = Math.max(20, Math.min(138, Math.round(116 * rangeFactor)));
+        const Zisland = Math.max(22, Math.min(142, Math.round(120 * rangeFactor)));
+        const Zcliff = Math.max(24, Math.min(146, Math.round(124 * rangeFactor)));
+
+        let regimeKey = "soliton";
+        if (M >= MDavies) regimeKey = "hotBH";
+        else if (hor.rPlus !== null) regimeKey = "coldBH";
+        else if (M <= Mns && M >= 0.35 * Mvac) regimeKey = "ns";
+
+        return {
+          W0, lam, M, Mvac, rhoc, ell, Mbaby, Mcrit, MDavies, Mns, R14,
+          rPlus: hor.rPlus, rMinus: hor.rMinus, Mg: hor.Mg, TH, THpeak,
+          Mp, Mgb, Zwall, Zisland, Zcliff, regimeKey
+        };
+      }
+
+      function cssVar(name, fallback) {
+        const val = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+        return val || fallback;
+      }
+
+      function setupCanvas(canvas) {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.max(window.devicePixelRatio || 1, 1);
+        const w = Math.max(260, Math.floor(rect.width));
+        const h = Math.max(180, Math.floor(rect.height));
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        const ctx = canvas.getContext("2d");
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w, h };
+      }
+
+      function drawMetricCanvas(s, t) {
+        const canvas = document.getElementById("canvas-metric");
+        const { ctx, w, h } = setupCanvas(canvas);
+        const bg = cssVar("--content", "#161f30");
+        const fg = cssVar("--foreground", "#f1f5f9");
+        const muted = cssVar("--muted-foreground", "#94a3b8");
+        const border = cssVar("--border", "#263248");
+        const cNvg = cssVar("--chart-1", "#38bdf8");
+        const cGr = cssVar("--chart-5", "#fb7185");
+        const cWarn = cssVar("--chart-3", "#facc15");
+
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
+
+        const padL = 46, padR = 16, padT = 26, padB = 34;
+        const pw = w - padL - padR, ph = h - padT - padB;
+        const rMaxRatio = Math.max(3.6, (2.2 * s.Mg) / s.ell);
+        const fMin = -1.6, fMax = 1.25;
+        const xOf = (rr) => padL + (rr / rMaxRatio) * pw;
+        const yOf = (fv) => padT + ((fMax - Math.max(fMin, Math.min(fMax, fv))) / (fMax - fMin)) * ph;
+
+        ctx.strokeStyle = border;
+        ctx.lineWidth = 1;
+        ctx.setLineDash([4, 4]);
+        const yZero = yOf(0), yOne = yOf(1.0);
+        ctx.beginPath(); ctx.moveTo(padL, yZero); ctx.lineTo(w - padR, yZero); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(padL, yOne); ctx.lineTo(w - padR, yOne); ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = cWarn + "22";
+        ctx.fillRect(padL, padT, Math.max(2, xOf(1.0) - padL), ph);
+
+        ctx.strokeStyle = cGr;
+        ctx.lineWidth = 2;
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        let started = false;
+        for (let i = 1; i <= 160; i++) {
+          const rr = (i / 160) * rMaxRatio;
+          const rKm = rr * s.ell;
+          const fv = 1.0 - (2.0 * s.Mg) / rKm;
+          if (fv < fMin) continue;
+          const px = xOf(rr), py = yOf(fv);
+          if (!started) { ctx.moveTo(px, py); started = true; } else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.strokeStyle = cNvg;
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        for (let i = 0; i <= 200; i++) {
+          const rr = (i / 200) * rMaxRatio;
+          const rKm = rr * s.ell;
+          const fv = 1.0 - (2.0 * s.Mg * rKm * rKm) / (rKm * rKm * rKm + 2.0 * s.Mg * s.ell * s.ell);
+          const px = xOf(rr), py = yOf(fv);
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        if (s.rPlus !== null) {
+          [{ val: s.rMinus / s.ell, lbl: t.axis.rMinus }, { val: s.rPlus / s.ell, lbl: t.axis.rPlus }].forEach((pt) => {
+            const px = xOf(pt.val);
+            ctx.fillStyle = cWarn;
+            ctx.beginPath(); ctx.arc(px, yZero, 4.5, 0, Math.PI * 2); ctx.fill();
+            ctx.font = "12px monospace";
+            ctx.fillStyle = fg;
+            ctx.fillText(pt.lbl, Math.min(w - padR - 22, px + 5), yZero - 7);
+          });
+        }
+
+        ctx.strokeStyle = muted;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(padL, padT); ctx.lineTo(padL, h - padB); ctx.lineTo(w - padR, h - padB);
+        ctx.stroke();
+
+        ctx.font = "12px sans-serif";
+        ctx.fillStyle = muted;
+        ctx.fillText("1", 16, yOne + 4);
+        ctx.fillText("0", 16, yZero + 4);
+        ctx.fillText("-1", 12, yOf(-1.0) + 4);
+        ctx.fillText(t.axis.rLabel, w * 0.5 - 40, h - 8);
+
+        ctx.fillStyle = cNvg; ctx.fillRect(padL + 6, 8, 12, 3);
+        ctx.fillStyle = fg; ctx.fillText(t.axis.nvgCurve, padL + 22, 14);
+        ctx.fillStyle = cGr; ctx.fillRect(padL + 125, 8, 12, 3);
+        ctx.fillStyle = fg; ctx.fillText(t.axis.grCurve, padL + 141, 14);
+      }
+
+      function drawHawkingCanvas(s, t) {
+        const canvas = document.getElementById("canvas-hawking");
+        const { ctx, w, h } = setupCanvas(canvas);
+        const bg = cssVar("--content", "#161f30");
+        const fg = cssVar("--foreground", "#f1f5f9");
+        const muted = cssVar("--muted-foreground", "#94a3b8");
+        const border = cssVar("--border", "#263248");
+        const cNvg = cssVar("--chart-2", "#34d399");
+        const cGr = cssVar("--chart-5", "#fb7185");
+        const cWarn = cssVar("--chart-3", "#facc15");
+
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
+
+        const padL = 50, padR = 18, padT = 26, padB = 34;
+        const pw = w - padL - padR, ph = h - padT - padB;
+        const mMin = 0.25 * s.Mcrit;
+        const mMax = Math.max(10.0, 2.8 * s.MDavies, s.M * 1.15);
+        const tMax = Math.max(45.0, s.THpeak * 2.1);
+        const xOf = (mv) => padL + ((mv - mMin) / (mMax - mMin)) * pw;
+        const yOf = (tv) => padT + ((tMax - Math.min(tMax, Math.max(0, tv))) / tMax) * ph;
+
+        ctx.strokeStyle = border;
+        ctx.lineWidth = 1;
+        ctx.setLineDash([4, 4]);
+        [0.5, 1.0].forEach((frac) => {
+          const yv = padT + (1 - frac) * ph;
+          ctx.beginPath(); ctx.moveTo(padL, yv); ctx.lineTo(w - padR, yv); ctx.stroke();
+        });
+        ctx.setLineDash([]);
+
+        ctx.strokeStyle = cGr;
+        ctx.lineWidth = 2;
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        let grStart = false;
+        for (let i = 0; i <= 160; i++) {
+          const mv = mMin + (i / 160) * (mMax - mMin);
+          const tv = 61.7007 / mv;
+          if (tv > tMax) continue;
+          const px = xOf(mv), py = yOf(tv);
+          if (!grStart) { ctx.moveTo(px, py); grStart = true; } else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.strokeStyle = cNvg;
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        for (let i = 0; i <= 180; i++) {
+          const mv = mMin + (i / 180) * (mMax - mMin);
+          const hSol = solveHaywardHorizons(mv, s.ell);
+          const tv = hSol.rPlus ? (TH_CONST / hSol.rPlus) * (1.0 - 3.0 * Math.pow(s.ell / hSol.rPlus, 2)) : 0.0;
+          const px = xOf(mv), py = yOf(tv);
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        const pxCrit = xOf(s.Mcrit), pxDav = xOf(s.MDavies);
+        const pxCur = xOf(Math.max(mMin, Math.min(mMax, s.M))), pyCur = yOf(s.TH);
+        ctx.fillStyle = cWarn;
+        ctx.beginPath(); ctx.arc(pxCrit, yOf(0), 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(pxDav, yOf(s.THpeak), 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = fg;
+        ctx.beginPath(); ctx.arc(pxCur, pyCur, 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = cNvg; ctx.lineWidth = 2; ctx.stroke();
+
+        ctx.font = "12px monospace";
+        ctx.fillStyle = cWarn;
+        ctx.fillText("M_crit", Math.max(padL, pxCrit - 20), yOf(0) - 9);
+        ctx.fillText("M_D", Math.min(w - padR - 30, pxDav - 8), yOf(s.THpeak) - 9);
+
+        ctx.strokeStyle = muted;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(padL, padT); ctx.lineTo(padL, h - padB); ctx.lineTo(w - padR, h - padB);
+        ctx.stroke();
+
+        ctx.font = "12px sans-serif";
+        ctx.fillStyle = muted;
+        ctx.fillText(Math.round(tMax) + " nK", 4, padT + 10);
+        ctx.fillText("0 nK", 12, h - padB);
+        ctx.fillText(t.axis.mLabel, w * 0.5 - 38, h - 8);
+
+        ctx.fillStyle = cNvg; ctx.fillRect(padL + 6, 8, 12, 3);
+        ctx.fillStyle = fg; ctx.fillText(t.axis.tNvg, padL + 22, 14);
+        ctx.fillStyle = cGr; ctx.fillRect(padL + 135, 8, 12, 3);
+        ctx.fillStyle = fg; ctx.fillText(t.axis.tSchw, padL + 151, 14);
+      }
+
+      function drawPeriodicCanvas(s, t) {
+        const canvas = document.getElementById("canvas-periodic");
+        const { ctx, w, h } = setupCanvas(canvas);
+        const bg = cssVar("--content", "#161f30");
+        const fg = cssVar("--foreground", "#f1f5f9");
+        const muted = cssVar("--muted-foreground", "#94a3b8");
+        const cStable = cssVar("--chart-2", "#34d399");
+        const cIsland = cssVar("--chart-1", "#38bdf8");
+        const cWarn = cssVar("--chart-3", "#facc15");
+        const cDead = cssVar("--border", "#263248");
+
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
+
+        const padL = 36, padR = 16, padT = 30, padB = 34;
+        const pw = w - padL - padR, ph = h - padT - padB;
+        const zMax = 148, bw = pw / zMax;
+
+        for (let Z = 1; Z <= zMax; Z++) {
+          let heightFrac = 0.25, color = cDead;
+          if (Z <= 82) { heightFrac = 0.88 - 0.15 * (Z / 82); color = cStable; }
+          else if (Z <= s.Zwall) { heightFrac = 0.68 - 0.18 * ((Z - 82) / Math.max(1, s.Zwall - 82)); color = cStable; }
+          else if (Z <= s.Zisland + 1) { heightFrac = Math.abs(Z - s.Zisland) <= 2 ? 0.56 : 0.40; color = Math.abs(Z - s.Zisland) <= 1 ? cIsland : cWarn; }
+          else if (Z <= s.Zcliff) { heightFrac = 0.28 - 0.12 * ((Z - s.Zisland) / Math.max(1, s.Zcliff - s.Zisland)); color = cWarn; }
+          else { heightFrac = 0.08; color = cDead; }
+          const bh = Math.max(4, ph * heightFrac);
+          ctx.fillStyle = color;
+          ctx.fillRect(padL + (Z - 1) * bw, h - padB - bh, Math.max(1, bw - 0.5), bh);
+        }
+
+        const markers = [
+          { z: 92, lbl: "U(92)", col: muted },
+          { z: s.Zwall, lbl: "Z=" + s.Zwall, col: cWarn },
+          { z: s.Zisland, lbl: "Z=" + s.Zisland, col: cIsland },
+          { z: s.Zcliff, lbl: "Z=" + s.Zcliff, col: fg }
+        ];
+        ctx.font = "12px monospace";
+        markers.forEach((m, idx) => {
+          const mx = padL + (m.z - 0.5) * bw;
+          ctx.strokeStyle = m.col;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.moveTo(mx, padT + (idx % 2) * 14); ctx.lineTo(mx, h - padB); ctx.stroke();
+          ctx.fillStyle = m.col;
+          ctx.fillText(m.lbl, Math.min(w - padR - 44, Math.max(padL, mx - 14)), padT + 10 + (idx % 2) * 14);
+        });
+
+        ctx.font = "12px sans-serif";
+        ctx.fillStyle = muted;
+        ctx.fillText(t.axis.zLabel, w * 0.5 - 38, h - 8);
+        ctx.fillStyle = cStable; ctx.fillRect(padL, 8, 10, 10);
+        ctx.fillStyle = fg; ctx.fillText(t.axis.rWall + " (" + s.Zwall + ")", padL + 14, 17);
+        ctx.fillStyle = cIsland; ctx.fillRect(padL + 165, 8, 10, 10);
+        ctx.fillStyle = fg; ctx.fillText(t.axis.island + " (" + s.Zisland + ")", padL + 179, 17);
+      }
+
+      function renderAll() {
+        const s = computeState();
+        const t = I18N[lang];
+        document.documentElement.lang = lang;
+
+        document.getElementById("t-title").textContent = t.title;
+        document.getElementById("t-badge").textContent = t.badge;
+        document.getElementById("t-subtitle").textContent = t.subtitle;
+        document.getElementById("t-presets-label").textContent = t.presetsLabel;
+        document.getElementById("p-canonical").textContent = t.presets.canonical;
+        document.getElementById("p-soft").textContent = t.presets.soft;
+        document.getElementById("p-heavy").textContent = t.presets.heavy;
+        document.getElementById("p-stiff").textContent = t.presets.stiff;
+
+        document.getElementById("t-lbl-w0").textContent = t.lblW0;
+        document.getElementById("t-hint-w0").textContent = t.hintW0;
+        document.getElementById("t-lbl-lam").textContent = t.lblLam;
+        document.getElementById("t-hint-lam").textContent = t.hintLam;
+        document.getElementById("t-lbl-mass").textContent = t.lblMass;
+        document.getElementById("t-hint-mass").textContent = t.hintMass;
+
+        document.getElementById("v-w0").textContent = `${s.W0.toFixed(0)} MeV`;
+        document.getElementById("v-lam").textContent = s.lam.toFixed(2);
+        document.getElementById("v-mass").textContent = `${s.M.toFixed(2)} M☉`;
+
+        document.getElementById("eq-mvac").textContent = `${s.Mvac.toFixed(3)} M☉`;
+        document.getElementById("eq-rhoc").textContent = `${s.rhoc.toExponential(3)} MeV⁴`;
+        document.getElementById("eq-ell").textContent = `${s.ell.toFixed(3)} km`;
+        document.getElementById("t-regime-pill").textContent = t.regimes[s.regimeKey];
+
+        const setKpi = (id, lblArr, valStr, subStr) => {
+          document.getElementById("k-lbl-" + id).textContent = lblArr[0];
+          document.getElementById("k-val-" + id).textContent = valStr;
+          document.getElementById("k-sub-" + id).textContent = `${lblArr[2]}: ${subStr}`;
+        };
+        setKpi("proton", t.kpis.proton, `${s.Mp.toFixed(1)} ${t.kpis.proton[1]}`, `${s.Mgb.toFixed(0)} MeV`);
+        setKpi("zmax", t.kpis.zmax, `Z = ${s.Zwall}`, `Z=${s.Zisland} / ${s.Zcliff}`);
+        setKpi("baby", t.kpis.baby, `${s.Mbaby.toFixed(3)} ${t.kpis.baby[1]}`, `${(s.Mbaby / s.Mvac).toFixed(3)} M_vac`);
+        setKpi("mcrit", t.kpis.mcrit, `${s.Mcrit.toFixed(3)} ${t.kpis.mcrit[1]}`, `ℓ=${s.ell.toFixed(2)} km`);
+        setKpi("mns", t.kpis.mns, `${s.Mns.toFixed(3)} ${t.kpis.mns[1]}`, `${s.R14.toFixed(1)} km`);
+        setKpi("davies", t.kpis.davies, `${s.MDavies.toFixed(3)} ${t.kpis.davies[1]}`, `${s.THpeak.toFixed(1)} nK`);
+
+        document.getElementById("c1-title").textContent = t.c1Title;
+        document.getElementById("c1-sub").textContent = t.c1Sub;
+        document.getElementById("c1-readout").textContent = s.rPlus ? `r₊=${s.rPlus.toFixed(2)} km` : t.axis.noHor;
+
+        document.getElementById("c2-title").textContent = t.c2Title;
+        document.getElementById("c2-sub").textContent = t.c2Sub;
+        document.getElementById("c2-readout").textContent = `T_H=${s.TH.toFixed(2)} nK`;
+
+        document.getElementById("c3-title").textContent = t.c3Title;
+        document.getElementById("c3-sub").textContent = t.c3Sub;
+        document.getElementById("c3-readout").textContent = `Z=${s.Zwall}..${s.Zcliff}`;
+
+        document.getElementById("diag-title").textContent = t.diagTitle;
+        document.getElementById("diag-body").innerHTML = t.diagFn(s);
+        document.getElementById("t-disclaimer").textContent = t.disclaimer;
+
+        document.querySelectorAll(".lang-btn").forEach((btn) => {
+          btn.className = "lang-btn" + (btn.dataset.lang === lang ? " active" : "");
+        });
+
+        drawMetricCanvas(s, t);
+        drawHawkingCanvas(s, t);
+        drawPeriodicCanvas(s, t);
+      }
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.addEventListener("click", () => { lang = btn.dataset.lang; renderAll(); });
+      });
+
+      document.getElementById("theme-toggle").addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme") || "dark";
+        document.documentElement.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
+        renderAll();
+      });
+
+      const PRESETS = {
+        canonical: [859, 1.05, 2.52],
+        soft: [520, 1.05, 6.50],
+        heavy: [1450, 1.05, 0.90],
+        stiff: [859, 2.50, 1.80]
+      };
+      document.querySelectorAll(".preset-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const [w0, lam, m] = PRESETS[btn.dataset.preset];
+          document.getElementById("s-w0").value = w0;
+          document.getElementById("s-lam").value = lam;
+          document.getElementById("s-mass").value = m;
+          renderAll();
+        });
+      });
+
+      ["s-w0", "s-lam", "s-mass"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", renderAll);
+      });
+
+      window.addEventListener("resize", renderAll);
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

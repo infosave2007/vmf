@@ -1,0 +1,129 @@
+{
+  "eos_benchmark": {
+    "alpha_eff": 2.2926528946071634,
+    "energy_survival_factor_rock": 0.0,
+    "eta_chi": 1.2,
+    "g_NW": 4.899857647908164,
+    "is_runtime_EOS": true,
+    "n_scatters_1p4km_rock": 2162.5293095075867,
+    "n_scatters_atmosphere": 5.861592602086354,
+    "passes_MW_satellites_100pct": false,
+    "passes_MW_satellites_17pct_meso": false,
+    "passes_Planck_CMB_100pct": true,
+    "passes_Planck_CMB_17pct_meso": true,
+    "passes_XQC_100pct": false,
+    "passes_XQC_17pct_meso": true,
+    "sigma_chiN_born_cm2": 4.1624473461229703e-26,
+    "sigma_chiN_exact_cm2": 9.525201795722404e-27,
+    "underground_overburden_blind": true
+  },
+  "evidence_weight": 0.0,
+  "f27e_reference_sha256": "f9c38f953a7a32a3abafd714e78b5efeff92e2856ec8bdefaa87b901a0c7647d",
+  "frontier_id": "FRONTIER34_CHI_DIRECT_DETECTION_OVERBURDEN_CMB",
+  "g_NW_scan": [
+    {
+      "alpha_eff": 2.2926528946071634,
+      "energy_survival_factor_rock": 0.0,
+      "eta_chi": 1.2,
+      "g_NW": 4.899857647908164,
+      "is_runtime_EOS": true,
+      "n_scatters_1p4km_rock": 2162.5293095075867,
+      "n_scatters_atmosphere": 5.861592602086354,
+      "passes_MW_satellites_100pct": false,
+      "passes_MW_satellites_17pct_meso": false,
+      "passes_Planck_CMB_100pct": true,
+      "passes_Planck_CMB_17pct_meso": true,
+      "passes_XQC_100pct": false,
+      "passes_XQC_17pct_meso": true,
+      "sigma_chiN_born_cm2": 4.1624473461229703e-26,
+      "sigma_chiN_exact_cm2": 9.525201795722404e-27,
+      "underground_overburden_blind": true
+    },
+    {
+      "alpha_eff": 6.111549814728781,
+      "energy_survival_factor_rock": 0.0,
+      "eta_chi": 1.2,
+      "g_NW": 8.0,
+      "is_runtime_EOS": false,
+      "n_scatters_1p4km_rock": 5299.786839849865,
+      "n_scatters_atmosphere": 14.36521169748779,
+      "passes_MW_satellites_100pct": false,
+      "passes_MW_satellites_17pct_meso": false,
+      "passes_Planck_CMB_100pct": true,
+      "passes_Planck_CMB_17pct_meso": true,
+      "passes_XQC_100pct": false,
+      "passes_XQC_17pct_meso": false,
+      "sigma_chiN_born_cm2": 2.9578411658589576e-25,
+      "sigma_chiN_exact_cm2": 2.3343747944567126e-26,
+      "underground_overburden_blind": true
+    },
+    {
+      "alpha_eff": 9.549296585513721,
+      "energy_survival_factor_rock": 0.0,
+      "eta_chi": 1.2,
+      "g_NW": 10.0,
+      "is_runtime_EOS": false,
+      "n_scatters_1p4km_rock": 7352.403143413727,
+      "n_scatters_atmosphere": 19.928882204516157,
+      "passes_MW_satellites_100pct": false,
+      "passes_MW_satellites_17pct_meso": false,
+      "passes_Planck_CMB_100pct": true,
+      "passes_Planck_CMB_17pct_meso": true,
+      "passes_XQC_100pct": false,
+      "passes_XQC_17pct_meso": false,
+      "sigma_chiN_born_cm2": 7.221291908835347e-25,
+      "sigma_chiN_exact_cm2": 3.2384820550925247e-26,
+      "underground_overburden_blind": true
+    },
+    {
+      "alpha_eff": 16.138311229518187,
+      "energy_survival_factor_rock": 0.0,
+      "eta_chi": 1.2,
+      "g_NW": 13.0,
+      "is_runtime_EOS": false,
+      "n_scatters_1p4km_rock": 10302.80661360278,
+      "n_scatters_atmosphere": 27.926028452660162,
+      "passes_MW_satellites_100pct": false,
+      "passes_MW_satellites_17pct_meso": false,
+      "passes_Planck_CMB_100pct": true,
+      "passes_Planck_CMB_17pct_meso": true,
+      "passes_XQC_100pct": false,
+      "passes_XQC_17pct_meso": false,
+      "sigma_chiN_born_cm2": 2.0624731820824635e-24,
+      "sigma_chiN_exact_cm2": 4.5380338488552425e-26,
+      "underground_overburden_blind": true
+    }
+  ],
+  "gates": {
+    "G1_zero_and_perturbative_born_controls_pass": true,
+    "G2_underground_detectors_strictly_overburden_blind": true,
+    "G3_mesogenesis_fraction_consistent": true,
+    "G4_honest_tension_vs_XQC_and_MW_satellites_flagged": true,
+    "all_gates_passed": true
+  },
+  "honest_caveats": [
+    "Strict SPEC-v2 zero-evidence audit (evidence_weight = 0.0, observed_likelihood = None).",
+    "Because chi couples directly to nucleons via W0 (sigma_{chi N} ~ 1.0e-26 to 4.5e-26 cm^2), incoming halo particles scatter > 1,000 times in 1.4 km of rock overburden, rendering underground detectors (DarkSide-50, CRESST-III, XENONnT) blind.",
+    "While sigma_{chi N} = 1.0e-26 cm^2 passes Planck 2018 CMB proton-drag bounds (1.7e-25 cm^2), it violates XQC rocket and Milky Way satellite bounds (6e-28 cm^2) if chi makes up 100% (or even 17.1% mesogenesis) of dark matter while coupled directly to SM nucleons.",
+    "Resolution options remain strictly honest: either chi's neutron-star repulsion comes from a dark-sector vector W_D (suppressing SM nucleon scattering below 1e-35 cm^2 while preserving M_max >= 2.05 M_sun), or SM-coupled chi carries < 6% of dark matter."
+  ],
+  "mesogenesis_fraction": {
+    "f_chi_Omega_chi_over_Omega_c": 0.17038782530535118,
+    "max_f_chi_allowed_by_MW_satellites_if_SM_W0_coupled": 0.06299079146747832
+  },
+  "negative_controls": {
+    "perturbative_alpha1e3_born_cm2": 7.919032711665812e-33,
+    "perturbative_alpha1e3_exact_cm2": 7.910386541515124e-33,
+    "perturbative_born_rel_err": 0.0010918214970814496,
+    "zero_coupling_cm2": 0.0
+  },
+  "observed_likelihood": null,
+  "schema_version": "nvg_frontier34_chi_direct_detection_overburden_cmb_audit.v1",
+  "source_sha256": "0f28d82aef2db032a49af762fd7924c5ee4c4a1766f1b177414b72e13626f593",
+  "status": "PASS_OVERBURDEN_BLIND_AND_HONEST_DIRECT_TENSION_ZERO_EVIDENCE",
+  "zero_overburden_bounds_cm2": {
+    "MW_satellites": 6e-28,
+    "Planck_2018_CMB": 1.7e-25,
+    "XQC_rocket": 2e-27
+  }
+}

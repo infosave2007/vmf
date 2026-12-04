@@ -1,0 +1,230 @@
+{
+  "evidence_weight": 0.0,
+  "frontier_id": "FRONTIER34C_WD_EM_NUCLEAR_MAGNETIC_PORTALS",
+  "gates": {
+    "G1_zero_mixing_controls_exact": true,
+    "G2_kinematic_dark_decay_closed_and_bbn_safe_at_1e8": true,
+    "G3_vmd_bridge_links_nuclear_epsB_to_darkside20k": true,
+    "G4_em_nuclear_magnetic_precision_bounds_unperturbed": true,
+    "G5_finite_and_zero_evidence": true,
+    "all_gates_passed": true
+  },
+  "honest_caveats": [
+    "Strict SPEC-v2 zero-evidence audit (evidence_weight = 0.0, observed_likelihood = None).",
+    "Because m_{W_D} in [100, 450] MeV << 2 m_chi = 1877.0 MeV, W_D cannot decay invisibly into chi chi-bar; it must decay visibly into e+e-, mu+mu-, pi+pi-, giving a clean displaced-vertex search window (c tau ~ 0.13-8.1 km at eps = 1e-8) at SHiP and DarkQuest.",
+    "Thermal BBN decay constraint tau_{W_D} < 0.1 s imposes an honest lower bound eps >= (0.6-1.6)e-10 if W_D was ever thermally populated, cleanly framing the viable window eps in [2e-10, 2.8e-8].",
+    "Direct kinetic mixing eps_B between massive W0 (859 MeV) and W_D is suppressed by (q/m_{W_0})^4 = 4.14e-13 in direct detection, but Vector-Meson Dominance (gamma <-> W0 <-> W_D) induces photon kinetic mixing eps_eff = (e/g_NW)*eps_B = 0.0618 * eps_B \u2014 naturally predicting DarkSide-20k observability (eps_eff ~ 6e-9) from a 1-loop nuclear-dark vector mixing eps_B ~ 1e-7.",
+    "Magnetic, atomic, and precision EM probes (ALPS-II optical LSW with L_osc ~ 1e-23 m, muon g-2 ~ 1e-20, muonic H Lamb shift, magnetar 10^15 G Zeeman < 1e-9 MeV, and nuclear binding shifts < 1e-16 MeV) are all strictly unaffected."
+  ],
+  "observed_likelihood": null,
+  "part_a_electromagnetic_portal": {
+    "dark_decay_threshold_2mchi_MeV": 1877.0,
+    "mass_scan": [
+      {
+        "Br_eta_gamma_WD_at_1e8": 7.120156290823278e-17,
+        "Br_pi0_gamma_WD_at_1e8": 1.8144643480505297e-17,
+        "Gamma_ee_GeV_at_1e8": 2.4324508464763897e-20,
+        "Gamma_mumu_GeV_at_1e8": 0.0,
+        "Gamma_pipi_point_GeV_at_1e8": 0.0,
+        "Gamma_tot_GeV_at_1e8": 2.4324508464763897e-20,
+        "compton_range_fm": 1.973269804,
+        "ctau_WD_m_at_1e8": 8112.270006602018,
+        "dark_decay_to_2chi_open": false,
+        "delta_E_lamb_muH_meV_at_1e8": -1.2145226312934157e-14,
+        "delta_a_mu_at_1e8": 2.5708972490070617e-20,
+        "epsilon_max_DarkSide50_Ar40_100pct": 8.108432289344108e-09,
+        "epsilon_max_DarkSide50_Ar40_17pct_meso": 1.9643443156028784e-08,
+        "epsilon_min_thermal_BBN_tau0p1s": 1.6449808523977746e-10,
+        "lab_decay_length_20GeV_m_at_1e8": 1622454.0013204035,
+        "m_WD_MeV": 100.0,
+        "sn1987a_boltzmann_factor_T30MeV": 0.035673993347252395,
+        "tau_WD_s_at_1e8": 2.705962004755309e-05
+      },
+      {
+        "Br_eta_gamma_WD_at_1e8": 6.239005889919952e-17,
+        "Br_pi0_gamma_WD_at_1e8": 0.0,
+        "Gamma_ee_GeV_at_1e8": 3.6486762816933533e-20,
+        "Gamma_mumu_GeV_at_1e8": 0.0,
+        "Gamma_pipi_point_GeV_at_1e8": 0.0,
+        "Gamma_tot_GeV_at_1e8": 3.6486762816933533e-20,
+        "compton_range_fm": 1.3155132026666667,
+        "ctau_WD_m_at_1e8": 5408.179986646046,
+        "dark_decay_to_2chi_open": false,
+        "delta_E_lamb_muH_meV_at_1e8": -5.397878361304071e-15,
+        "delta_a_mu_at_1e8": 1.6368070086243305e-20,
+        "epsilon_max_DarkSide50_Ar40_100pct": 1.2162488119027086e-08,
+        "epsilon_max_DarkSide50_Ar40_17pct_meso": 2.946477635583854e-08,
+        "epsilon_min_thermal_BBN_tau0p1s": 1.3431212394695954e-10,
+        "lab_decay_length_20GeV_m_at_1e8": 721090.6648861396,
+        "m_WD_MeV": 150.0,
+        "sn1987a_boltzmann_factor_T30MeV": 0.006737946999085467,
+        "tau_WD_s_at_1e8": 1.8039746639143424e-05
+      },
+      {
+        "Br_eta_gamma_WD_at_1e8": 5.132095479950512e-17,
+        "Br_pi0_gamma_WD_at_1e8": 0.0,
+        "Gamma_ee_GeV_at_1e8": 4.864901711611959e-20,
+        "Gamma_mumu_GeV_at_1e8": 0.0,
+        "Gamma_pipi_point_GeV_at_1e8": 0.0,
+        "Gamma_tot_GeV_at_1e8": 4.864901711611959e-20,
+        "compton_range_fm": 0.986634902,
+        "ctau_WD_m_at_1e8": 4056.134987743829,
+        "dark_decay_to_2chi_open": false,
+        "delta_E_lamb_muH_meV_at_1e8": -3.0363065782335393e-15,
+        "delta_a_mu_at_1e8": 1.1313034316068134e-20,
+        "epsilon_max_DarkSide50_Ar40_100pct": 1.6216576011042242e-08,
+        "epsilon_max_DarkSide50_Ar40_17pct_meso": 3.928618722967665e-08,
+        "epsilon_min_thermal_BBN_tau0p1s": 1.1631771134218286e-10,
+        "lab_decay_length_20GeV_m_at_1e8": 405613.49877438287,
+        "m_WD_MeV": 200.0,
+        "sn1987a_boltzmann_factor_T30MeV": 0.0012726338013398079,
+        "tau_WD_s_at_1e8": 1.3529809971883378e-05
+      },
+      {
+        "Br_eta_gamma_WD_at_1e8": 2.7052955728236348e-17,
+        "Br_pi0_gamma_WD_at_1e8": 0.0,
+        "Gamma_ee_GeV_at_1e8": 7.297352568915239e-20,
+        "Gamma_mumu_GeV_at_1e8": 6.464769139885218e-20,
+        "Gamma_pipi_point_GeV_at_1e8": 8.971496478870852e-22,
+        "Gamma_tot_GeV_at_1e8": 1.3851836673589167e-19,
+        "compton_range_fm": 0.6577566013333334,
+        "ctau_WD_m_at_1e8": 1424.5546283423755,
+        "dark_decay_to_2chi_open": false,
+        "delta_E_lamb_muH_meV_at_1e8": -1.3494695903260178e-15,
+        "delta_a_mu_at_1e8": 6.299581292275401e-21,
+        "epsilon_max_DarkSide50_Ar40_100pct": 2.4324783858038666e-08,
+        "epsilon_max_DarkSide50_Ar40_17pct_meso": 5.8929086652917e-08,
+        "epsilon_min_thermal_BBN_tau0p1s": 6.893332109099084e-11,
+        "lab_decay_length_20GeV_m_at_1e8": 94970.30855615837,
+        "m_WD_MeV": 300.0,
+        "sn1987a_boltzmann_factor_T30MeV": 4.5399929762484854e-05,
+        "tau_WD_s_at_1e8": 4.751802756633643e-06
+      },
+      {
+        "Br_eta_gamma_WD_at_1e8": 1.6342756771164973e-17,
+        "Br_pi0_gamma_WD_at_1e8": 0.0,
+        "Gamma_ee_GeV_at_1e8": 8.51357799726567e-20,
+        "Gamma_mumu_GeV_at_1e8": 8.023699943357859e-20,
+        "Gamma_pipi_point_GeV_at_1e8": 4.672661283601212e-21,
+        "Gamma_tot_GeV_at_1e8": 1.700454406898365e-19,
+        "compton_range_fm": 0.5637913725714285,
+        "ctau_WD_m_at_1e8": 1160.4367611594255,
+        "dark_decay_to_2chi_open": false,
+        "delta_E_lamb_muH_meV_at_1e8": -9.914470459538093e-16,
+        "delta_a_mu_at_1e8": 4.951912315776898e-21,
+        "epsilon_max_DarkSide50_Ar40_100pct": 2.837889465222792e-08,
+        "epsilon_max_DarkSide50_Ar40_17pct_meso": 6.875055300943524e-08,
+        "epsilon_min_thermal_BBN_tau0p1s": 6.221575670767156e-11,
+        "lab_decay_length_20GeV_m_at_1e8": 66310.67206625288,
+        "m_WD_MeV": 350.0,
+        "sn1987a_boltzmann_factor_T30MeV": 8.574939102672297e-06,
+        "tau_WD_s_at_1e8": 3.870800382708178e-06
+      },
+      {
+        "Br_eta_gamma_WD_at_1e8": 8.024434300781333e-18,
+        "Br_pi0_gamma_WD_at_1e8": 0.0,
+        "Gamma_ee_GeV_at_1e8": 9.72980342555625e-20,
+        "Gamma_mumu_GeV_at_1e8": 9.414035151442232e-20,
+        "Gamma_pipi_point_GeV_at_1e8": 8.9376531180064e-21,
+        "Gamma_tot_GeV_at_1e8": 2.0037603888799122e-19,
+        "compton_range_fm": 0.493317451,
+        "ctau_WD_m_at_1e8": 984.7833181009504,
+        "dark_decay_to_2chi_open": false,
+        "delta_E_lamb_muH_meV_at_1e8": -7.590766445583848e-16,
+        "delta_a_mu_at_1e8": 3.990886930237457e-21,
+        "epsilon_max_DarkSide50_Ar40_100pct": 3.243300773665682e-08,
+        "epsilon_max_DarkSide50_Ar40_17pct_meso": 7.857202491427536e-08,
+        "epsilon_min_thermal_BBN_tau0p1s": 5.7313903764145874e-11,
+        "lab_decay_length_20GeV_m_at_1e8": 49239.16590504752,
+        "m_WD_MeV": 400.0,
+        "sn1987a_boltzmann_factor_T30MeV": 1.6195967923126097e-06,
+        "tau_WD_s_at_1e8": 3.2848835646857746e-06
+      },
+      {
+        "Br_eta_gamma_WD_at_1e8": 2.7143326685195213e-18,
+        "Br_pi0_gamma_WD_at_1e8": 0.0,
+        "Gamma_ee_GeV_at_1e8": 1.09460288538165e-19,
+        "Gamma_mumu_GeV_at_1e8": 1.0729611269582988e-19,
+        "Gamma_pipi_point_GeV_at_1e8": 1.320485898801257e-20,
+        "Gamma_tot_GeV_at_1e8": 2.2996126022200744e-19,
+        "compton_range_fm": 0.43850440088888887,
+        "ctau_WD_m_at_1e8": 858.0879242596737,
+        "dark_decay_to_2chi_open": false,
+        "delta_E_lamb_muH_meV_at_1e8": -5.99764262367119e-16,
+        "delta_a_mu_at_1e8": 3.2822419626606636e-21,
+        "epsilon_max_DarkSide50_Ar40_100pct": 3.648712234791435e-08,
+        "epsilon_max_DarkSide50_Ar40_17pct_meso": 8.839350051800208e-08,
+        "epsilon_min_thermal_BBN_tau0p1s": 5.3500217014152245e-11,
+        "lab_decay_length_20GeV_m_at_1e8": 38137.24107820772,
+        "m_WD_MeV": 450.0,
+        "sn1987a_boltzmann_factor_T30MeV": 3.059023205018258e-07,
+        "tau_WD_s_at_1e8": 2.862273220561385e-06
+      }
+    ],
+    "negative_controls": {
+      "zero_eps_Gamma_ee_GeV": 0.0,
+      "zero_eps_delta_a_mu": 0.0
+    },
+    "reference_epsilon": 1e-08
+  },
+  "part_b_nuclear_portal": {
+    "VMD_conversion_ratio_e_over_gNW": 0.061802228275148516,
+    "benchmarks": {
+      "dark_QCD_350MeV": {
+        "delta_V_pp_at_1p5fm_MeV_eps1e8": 6.711113909141871e-18,
+        "eps_B_max_VMD_DarkSide50_100pct": 4.591888584645005e-07,
+        "eps_B_max_VMD_DarkSide50_17pct_meso": 1.1124283853221638e-06,
+        "eps_B_max_direct_kinetic_no_VMD": 0.0012272453263701894,
+        "eps_eff_from_loop_epsB_1e7": 6.180222827514852e-09,
+        "m_WD_MeV": 350.0,
+        "theta_mass_max_DarkSide50_proton": 7.892439878116742e-10
+      },
+      "pert_meso_150MeV": {
+        "delta_V_pp_at_1p5fm_MeV_eps1e8": 3.069452069990319e-17,
+        "eps_B_max_VMD_DarkSide50_100pct": 1.9679691911558118e-07,
+        "eps_B_max_VMD_DarkSide50_17pct_meso": 4.767591262997666e-07,
+        "eps_B_max_direct_kinetic_no_VMD": 0.0005259622827300813,
+        "eps_eff_from_loop_epsB_1e7": 6.180222827514852e-09,
+        "m_WD_MeV": 150.0,
+        "theta_mass_max_DarkSide50_proton": 3.382474233478604e-10
+      }
+    },
+    "g_NW_runtime_EOS": 4.899857647908164,
+    "kinetic_mixing_cross_section_suppression_q4_mW04": 4.1358024940775967e-13,
+    "kinetic_mixing_q_over_mW0_sq": 6.431020520941911e-07,
+    "negative_controls": {
+      "zero_epsB_VMD_eps_eff": 0.0,
+      "zero_eps_delta_V_pp_MeV": 0.0
+    },
+    "q_halo_MeV": 0.6888634010464729
+  },
+  "part_c_magnetic_portal": {
+    "UCN_trap_1T_fractional_Q_shift": 1.4401910447759632e-13,
+    "benchmarks": {
+      "dark_QCD_350MeV": {
+        "ALPS_II_coherence_length_L_osc_m": 2.3582300592860317e-23,
+        "ALPS_II_strictly_insensitive": true,
+        "chi_Zeeman_splitting_magnetar_1e15G_MeV_eps1e8": 6.041787014683597e-10,
+        "delta_mu_p_over_mu_p_1loop_eps1e8": 8.358058303260046e-19,
+        "g_D": 19.170289512680814,
+        "m_WD_MeV": 350.0
+      },
+      "pert_meso_150MeV": {
+        "ALPS_II_coherence_length_L_osc_m": 1.2839252545001726e-22,
+        "ALPS_II_strictly_insensitive": true,
+        "chi_Zeeman_splitting_magnetar_1e15G_MeV_eps1e8": 2.589337292007256e-10,
+        "delta_mu_p_over_mu_p_1loop_eps1e8": 4.550498409552692e-18,
+        "g_D": 8.215838362577491,
+        "m_WD_MeV": 150.0
+      }
+    },
+    "induced_dark_B_gauss_at_eps1e8": {
+      "lab_magnet_10T_1e5G": 0.001,
+      "magnetar_1e15G": 10000000.0
+    },
+    "negative_control_zero_gD_zeeman_MeV": 0.0
+  },
+  "schema_version": "nvg_frontier34c_wd_em_nuclear_magnetic_portals_audit.v1",
+  "source_sha256": "356fd7589a4f9c15c717d454b81049b42ad52aaa7a9cbdcf2be98b00265c3a3f",
+  "status": "PASS_WD_VMD_LINK_VISIBLE_DECAY_AND_PRECISION_SAFE_ZERO_EVIDENCE"
+}

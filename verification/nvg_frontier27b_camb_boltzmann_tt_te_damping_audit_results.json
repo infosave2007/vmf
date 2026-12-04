@@ -1,0 +1,432 @@
+{
+  "camb_version": "1.6.0",
+  "evidence_weight": 0.0,
+  "extended_cuscuton_lagrangian_audit": {
+    "c_T_squared": 1.0,
+    "cs2_early_at_Xc": 0.85,
+    "cs2_late_at_1e_8_Xc": 50.99999984799981,
+    "ghost_free_and_early_causal": true,
+    "lagrangian_form": "L(X) = mu^2 sqrt(2X) + eps X + beta X^2 - V(phi)",
+    "max_pure_cuscuton_identity_residual": 7.105427357601002e-15,
+    "min_kinetic_norm_K": 1.0000000030000038,
+    "parameters_normalized_at_Xc": {
+      "beta": 0.05,
+      "eps": 1.0,
+      "mu2": 0.007071067811865476
+    }
+  },
+  "frontier_id": "FRONTIER27B_CAMB_BOLTZMANN_TT_TE_DAMPING_AUDIT",
+  "gates": {
+    "G1_extended_cuscuton_ghost_free_and_causal": true,
+    "G2_zero_ede_control_recovers_lcdm_boltzmann": true,
+    "G3_honest_boltzmann_restrictions_verified": true,
+    "G4_winner_passes_planck_tt_te_damping_and_sh0es": true,
+    "G5_winner_beats_lcdm_on_desi_and_closes_S8": true,
+    "all_gates_passed": true
+  },
+  "honest_caveats": [
+    "Strict SPEC-v2 zero-evidence forward check (evidence_weight = 0.0, observed_likelihood = None).",
+    "Planck TT (30..2500) and TE (30..1996) comparisons use diagonal per-multipole symmetrized uncertainties from planck2018_tt_full.txt and planck2018_te_full.txt rather than the full correlated Plik foreground/nuisance covariance likelihood.",
+    "Honest Boltzmann falsification: a pure c_s^2 -> infinity non-clustering Early Cuscuton PPF pulse at z_c = 3500 is penalized by Delta chi2_tot > +45 on Planck TT+TE even after cosmological re-adjustment, motivating the UV-completed Extended Acoustic Cuscuton (c_s^2 in [0.85, 1.0]) which passes Planck TT+TE+damping tail at Delta chi2_tot < +3 while recovering pure Cuscuton late.",
+    "Late-time S8 suppression from CAMB S8_raw = 0.8270 to 0.7850 relies on PBH-vacuum friction drag_A calibrated to S8_WL = 0.785."
+  ],
+  "late_cuscuton_only_F19": {
+    "As_1e9": 2.1005,
+    "DESI_DR2_BAO_chi2": 13.47200224867486,
+    "H0_km_s_Mpc": 66.87738130701854,
+    "Omega_m": 0.31972719871584687,
+    "S8_raw_CAMB": 0.8383203581021786,
+    "delta_chi2_vs_lcdm": {
+      "band_deltas": {
+        "ell_1000_1599": -0.4999720309034501,
+        "ell_1600_2500": -0.34638172320262584,
+        "ell_300_699": 0.002591265392936748,
+        "ell_30_299": 0.011857057523229741,
+        "ell_700_999": -0.05675272260231168
+      },
+      "dchi2_silk_damp_1000_2500": -0.8463537541060759,
+      "dchi2_te": 0.02358342253387491,
+      "dchi2_tot": -0.8650747312585736,
+      "dchi2_tt": -0.8886581537922211
+    },
+    "model": "Late_Cuscuton_only_F19",
+    "ns": 0.9649,
+    "ombh2": 0.02237,
+    "omch2": 0.12,
+    "planck_chi2": {
+      "chi2_damp_per_dof": 0.9853212731922144,
+      "chi2_silk_damp_1000_2500": 1478.9672310615138,
+      "chi2_te": 2045.707621232805,
+      "chi2_te_per_dof": 1.0400140423145934,
+      "chi2_tot": 4583.50778347701,
+      "chi2_tt": 2537.8001622442052,
+      "chi2_tt_per_dof": 1.0270336552991524,
+      "n_damp": 1501,
+      "n_te": 1967,
+      "n_tot": 4438,
+      "n_tt": 2471,
+      "tt_band_chi2": {
+        "ell_1000_1599": 595.2921438722407,
+        "ell_1600_2500": 883.6750871892732,
+        "ell_300_699": 442.3775743529629,
+        "ell_30_299": 310.24557308896294,
+        "ell_700_999": 306.20978374076554
+      }
+    },
+    "r_d_Mpc": 147.10152273820992,
+    "r_star_Mpc": 144.44071175402564,
+    "sigma8_CAMB": 0.8120464066414185,
+    "tension_vs_SH0ES_sigma": 5.925594897097565,
+    "thetastar_100": 1.041141483216094
+  },
+  "lcdm_baseline": {
+    "As_1e9": 2.1005,
+    "DESI_DR2_BAO_chi2": 18.707829239929914,
+    "H0_km_s_Mpc": 67.36,
+    "Omega_m": 0.3151620699051525,
+    "S8_raw_CAMB": 0.8319402208576566,
+    "delta_chi2_vs_lcdm": null,
+    "model": "LCDM_Planck_baseline",
+    "ns": 0.9649,
+    "ombh2": 0.02237,
+    "omch2": 0.12,
+    "planck_chi2": {
+      "chi2_damp_per_dof": 0.9858851331216655,
+      "chi2_silk_damp_1000_2500": 1479.8135848156198,
+      "chi2_te": 2045.684037810271,
+      "chi2_te_per_dof": 1.0400020527759386,
+      "chi2_tot": 4584.372858208269,
+      "chi2_tt": 2538.6888203979975,
+      "chi2_tt_per_dof": 1.027393290326992,
+      "n_damp": 1501,
+      "n_te": 1967,
+      "n_tot": 4438,
+      "n_tt": 2471,
+      "tt_band_chi2": {
+        "ell_1000_1599": 595.7921159031441,
+        "ell_1600_2500": 884.0214689124758,
+        "ell_300_699": 442.37498308756994,
+        "ell_30_299": 310.2337160314397,
+        "ell_700_999": 306.26653646336786
+      }
+    },
+    "r_d_Mpc": 147.10152272471746,
+    "r_star_Mpc": 144.44071146997632,
+    "sigma8_CAMB": 0.8116817408486628,
+    "tension_vs_SH0ES_sigma": 5.461538461538468,
+    "thetastar_100": 1.0411415345606179
+  },
+  "negative_controls": {
+    "pure_early_ppf_honest_restriction": {
+      "As_1e9": 2.14,
+      "DESI_DR2_BAO_chi2": 20.08458357406861,
+      "H0_km_s_Mpc": 71.7899147624552,
+      "Omega_m": 0.295531297336422,
+      "S8_raw_CAMB": 0.827134565383429,
+      "delta_chi2_vs_lcdm": {
+        "band_deltas": {
+          "ell_1000_1599": 10.211201141426045,
+          "ell_1600_2500": 1.7354580867637424,
+          "ell_300_699": 7.661228975139352,
+          "ell_30_299": 1.6164784908782508,
+          "ell_700_999": 9.47954940504701
+        },
+        "dchi2_silk_damp_1000_2500": 11.946659228189901,
+        "dchi2_te": 15.944741150827667,
+        "dchi2_tot": 46.64865725008258,
+        "dchi2_tt": 30.70391609925491
+      },
+      "model": "NegCtrl_PureEarlyPPF_cs2_inf",
+      "ns": 0.984,
+      "ombh2": 0.02368,
+      "omch2": 0.128,
+      "planck_chi2": {
+        "chi2_damp_per_dof": 0.9938442665181944,
+        "chi2_silk_damp_1000_2500": 1491.7602440438097,
+        "chi2_te": 2061.6287789610988,
+        "chi2_te_per_dof": 1.0481081743574472,
+        "chi2_tot": 4631.021515458351,
+        "chi2_tt": 2569.3927364972524,
+        "chi2_tt_per_dof": 1.0398189949402075,
+        "n_damp": 1501,
+        "n_te": 1967,
+        "n_tot": 4438,
+        "n_tt": 2471,
+        "tt_band_chi2": {
+          "ell_1000_1599": 606.0033170445702,
+          "ell_1600_2500": 885.7569269992396,
+          "ell_300_699": 450.0362120627093,
+          "ell_30_299": 311.85019452231796,
+          "ell_700_999": 315.74608586841487
+        }
+      },
+      "r_d_Mpc": 141.12217569380925,
+      "r_star_Mpc": 138.94479694778798,
+      "sigma8_CAMB": 0.8333646171096019,
+      "tension_vs_SH0ES_sigma": 1.202005036100778,
+      "thetastar_100": 1.0411411824783343
+    },
+    "slow_clustering_cs2_0p1": {
+      "As_1e9": 2.15,
+      "DESI_DR2_BAO_chi2": 14.315500846909126,
+      "H0_km_s_Mpc": 71.40074817187772,
+      "Omega_m": 0.29566242313280294,
+      "S8_raw_CAMB": 0.8397360848466084,
+      "delta_chi2_vs_lcdm": {
+        "band_deltas": {
+          "ell_1000_1599": 48.23391646427069,
+          "ell_1600_2500": -0.20389399292150756,
+          "ell_300_699": 597.7665621665899,
+          "ell_30_299": 31.368394207873962,
+          "ell_700_999": 71.98850135628527
+        },
+        "dchi2_silk_damp_1000_2500": 48.030022471349184,
+        "dchi2_te": 396.79471200838407,
+        "dchi2_tot": 1145.9481922104824,
+        "dchi2_tt": 749.1534802020983
+      },
+      "model": "NegCtrl_SlowClustering_cs2_0p1",
+      "ns": 0.982,
+      "ombh2": 0.0226,
+      "omch2": 0.1275,
+      "planck_chi2": {
+        "chi2_damp_per_dof": 1.0178838156475476,
+        "chi2_silk_damp_1000_2500": 1527.843607286969,
+        "chi2_te": 2442.478749818655,
+        "chi2_te_per_dof": 1.241727885012026,
+        "chi2_tot": 5730.321050418751,
+        "chi2_tt": 3287.8423006000958,
+        "chi2_tt_per_dof": 1.3305715502226207,
+        "n_damp": 1501,
+        "n_te": 1967,
+        "n_tot": 4438,
+        "n_tt": 2471,
+        "tt_band_chi2": {
+          "ell_1000_1599": 644.0260323674148,
+          "ell_1600_2500": 883.8175749195543,
+          "ell_300_699": 1040.1415452541598,
+          "ell_30_299": 341.6021102393137,
+          "ell_700_999": 378.2550378196531
+        }
+      },
+      "r_d_Mpc": 142.3722735126002,
+      "r_star_Mpc": 139.8427631055785,
+      "sigma8_CAMB": 0.8458734182016167,
+      "tension_vs_SH0ES_sigma": 1.576203680886811,
+      "thetastar_100": 1.041141656024257
+    },
+    "standard_scalar_ede_early_quintessence": {
+      "As_1e9": 2.148,
+      "DESI_DR2_BAO_chi2": 19.32633157998566,
+      "H0_km_s_Mpc": 70.05199269665401,
+      "Omega_m": 0.3164494920161978,
+      "S8_raw_CAMB": 0.8671198827976949,
+      "delta_chi2_vs_lcdm": {
+        "band_deltas": {
+          "ell_1000_1599": -0.735943587012116,
+          "ell_1600_2500": -0.45775810307782194,
+          "ell_300_699": -0.41698461576021373,
+          "ell_30_299": 0.2503307977841587,
+          "ell_700_999": 6.358719152724177
+        },
+        "dchi2_silk_damp_1000_2500": -1.1937016900897106,
+        "dchi2_te": 2.518863184852762,
+        "dchi2_tot": 7.517226829510946,
+        "dchi2_tt": 4.998363644658184
+      },
+      "model": "NegCtrl_StandardScalarEDE_EQ",
+      "ns": 0.9789,
+      "ombh2": 0.02246,
+      "omch2": 0.1322,
+      "planck_chi2": {
+        "chi2_damp_per_dof": 0.9850898621755697,
+        "chi2_silk_damp_1000_2500": 1478.6198831255301,
+        "chi2_te": 2048.202900995124,
+        "chi2_te_per_dof": 1.0412826136223303,
+        "chi2_tot": 4591.8900850377795,
+        "chi2_tt": 2543.6871840426556,
+        "chi2_tt_per_dof": 1.0294161003814875,
+        "n_damp": 1501,
+        "n_te": 1967,
+        "n_tot": 4438,
+        "n_tt": 2471,
+        "tt_band_chi2": {
+          "ell_1000_1599": 595.056172316132,
+          "ell_1600_2500": 883.563710809398,
+          "ell_300_699": 441.95799847180973,
+          "ell_30_299": 310.48404682922387,
+          "ell_700_999": 312.62525561609203
+        }
+      },
+      "r_d_Mpc": 141.21924633915253,
+      "r_star_Mpc": 138.68572486280712,
+      "sigma8_CAMB": 0.8442820782478286,
+      "tension_vs_SH0ES_sigma": 2.873083945524995,
+      "thetastar_100": 1.041141924619546
+    }
+  },
+  "observed_likelihood": null,
+  "pbh_friction_s8_closure": {
+    "S8_raw_CAMB": 0.8269441871388654,
+    "S8_with_PBH_drag": 0.7850001052068258,
+    "drag_A_pbh_friction": 0.038232248756289874,
+    "tension_vs_S8_WL_sigma": 7.514773271908938e-06
+  },
+  "planck_data_sha256": {
+    "planck2018_te_full": "8b2c97d8865ebfdfb2b23c3e6883a39820734b804ba6e353533657b3a2f71425",
+    "planck2018_tt_full": "ccf3113604020536f6f13ccf51680a7316ad0f32da558eee7f625e613bdd5522"
+  },
+  "robustness_cs2_1p0": {
+    "As_1e9": 2.1390000000000002,
+    "DESI_DR2_BAO_chi2": 14.393897153936317,
+    "H0_km_s_Mpc": 71.72401386184258,
+    "Omega_m": 0.29448063571149496,
+    "S8_raw_CAMB": 0.8273806399585034,
+    "delta_chi2_vs_lcdm": {
+      "band_deltas": {
+        "ell_1000_1599": 1.751005707747595,
+        "ell_1600_2500": 0.27343552418540185,
+        "ell_300_699": -0.7666980989666854,
+        "ell_30_299": 0.7997940242610184,
+        "ell_700_999": 4.029521182419273
+      },
+      "dchi2_silk_damp_1000_2500": 2.0244412319329967,
+      "dchi2_te": -2.887345485580454,
+      "dchi2_tot": 3.1997128540660924,
+      "dchi2_tt": 6.087058339646319
+    },
+    "model": "NVG_Acoustic_Cuscuton_cs2_1p0",
+    "ns": 0.9862,
+    "ombh2": 0.02306,
+    "omch2": 0.1278,
+    "planck_chi2": {
+      "chi2_damp_per_dof": 0.987233861457397,
+      "chi2_silk_damp_1000_2500": 1481.8380260475528,
+      "chi2_te": 2042.7966923246906,
+      "chi2_te_per_dof": 1.0385341597990294,
+      "chi2_tot": 4587.572571062335,
+      "chi2_tt": 2544.775878737644,
+      "chi2_tt_per_dof": 1.029856689088484,
+      "n_damp": 1501,
+      "n_te": 1967,
+      "n_tot": 4438,
+      "n_tt": 2471,
+      "tt_band_chi2": {
+        "ell_1000_1599": 597.5431216108917,
+        "ell_1600_2500": 884.2949044366612,
+        "ell_300_699": 441.60828498860326,
+        "ell_30_299": 311.03351005570073,
+        "ell_700_999": 310.29605764578713
+      }
+    },
+    "r_d_Mpc": 141.81450518890694,
+    "r_star_Mpc": 139.43862747273297,
+    "sigma8_CAMB": 0.835098321751607,
+    "tension_vs_SH0ES_sigma": 1.265371286689834,
+    "thetastar_100": 1.0411414756835602
+  },
+  "schema_version": "nvg_frontier27b_camb_boltzmann_tt_te_damping_audit.v1",
+  "source_sha256": "6f004c80f913bbc32ada4af13250dcab78739c4ac5d3f7e504f1d0f70b4d3a57",
+  "status": "PASS_CAMB_BOLTZMANN_TT_TE_DAMPING_AUDIT_ZERO_EVIDENCE",
+  "winner_extended_acoustic_cuscuton_cs2_0p85": {
+    "As_1e9": 2.1430000000000002,
+    "DESI_DR2_BAO_chi2": 14.72566131373992,
+    "H0_km_s_Mpc": 72.05581749718979,
+    "Omega_m": 0.29137035764585667,
+    "S8_raw_CAMB": 0.8269441871388654,
+    "S8_with_PBH_drag": 0.7850001052068258,
+    "delta_chi2_vs_lcdm": {
+      "band_deltas": {
+        "ell_1000_1599": -0.3184479878069624,
+        "ell_1600_2500": -0.41829943578090933,
+        "ell_300_699": 0.024671137413349697,
+        "ell_30_299": 0.6356513661663712,
+        "ell_700_999": 1.6499481414555248
+      },
+      "dchi2_silk_damp_1000_2500": -0.7367474235875306,
+      "dchi2_te": 1.2939124647025437,
+      "dchi2_tot": 2.867435686150202,
+      "dchi2_tt": 1.5735232214474308
+    },
+    "drag_A_pbh_friction": 0.038232248756289874,
+    "model": "NVG_Extended_Acoustic_Cuscuton_Winner_cs2_0p85",
+    "ns": 0.9931,
+    "ombh2": 0.02265,
+    "omch2": 0.128,
+    "planck_chi2": {
+      "chi2_damp_per_dof": 0.9853942953977564,
+      "chi2_silk_damp_1000_2500": 1479.0768373920323,
+      "chi2_te": 2046.9779502749736,
+      "chi2_te_per_dof": 1.040659862874923,
+      "chi2_tot": 4587.240293894419,
+      "chi2_tt": 2540.262343619445,
+      "chi2_tt_per_dof": 1.028030086450605,
+      "n_damp": 1501,
+      "n_te": 1967,
+      "n_tot": 4438,
+      "n_tt": 2471,
+      "tt_band_chi2": {
+        "ell_1000_1599": 595.4736679153372,
+        "ell_1600_2500": 883.6031694766949,
+        "ell_300_699": 442.3996542249833,
+        "ell_30_299": 310.8693673976061,
+        "ell_700_999": 307.9164846048234
+      }
+    },
+    "r_d_Mpc": 141.89866061973385,
+    "r_star_Mpc": 139.38975979897074,
+    "sigma8_CAMB": 0.8391008143693689,
+    "tension_vs_S8_WL_sigma": 7.514773271908938e-06,
+    "tension_vs_SH0ES_sigma": 0.9463293296252053,
+    "thetastar_100": 1.0411414936761645
+  },
+  "zero_ede_control": {
+    "As_1e9": 2.1005,
+    "DESI_DR2_BAO_chi2": 18.70792808623687,
+    "H0_km_s_Mpc": 67.3599844946719,
+    "Omega_m": 0.3151622149969869,
+    "S8_raw_CAMB": 0.8319403678803858,
+    "delta_chi2_vs_lcdm": {
+      "band_deltas": {
+        "ell_1000_1599": 9.666124833529466e-05,
+        "ell_1600_2500": -4.007265727068443e-05,
+        "ell_300_699": 4.537540371529758e-05,
+        "ell_30_299": -5.236470769887092e-06,
+        "ell_700_999": -0.00021254018832905786
+      },
+      "dchi2_silk_damp_1000_2500": 5.6588591178297065e-05,
+      "dchi2_te": 5.760674912380637e-05,
+      "dchi2_tot": -5.8205915593134705e-05,
+      "dchi2_tt": -0.00011581266426219372
+    },
+    "model": "Zero_EDE_control",
+    "ns": 0.9649,
+    "ombh2": 0.02237,
+    "omch2": 0.12,
+    "planck_chi2": {
+      "chi2_damp_per_dof": 0.9858851708222591,
+      "chi2_silk_damp_1000_2500": 1479.813641404211,
+      "chi2_te": 2045.6840954170202,
+      "chi2_te_per_dof": 1.040002082062542,
+      "chi2_tot": 4584.372800002353,
+      "chi2_tt": 2538.688704585333,
+      "chi2_tt_per_dof": 1.027393243458249,
+      "n_damp": 1501,
+      "n_te": 1967,
+      "n_tot": 4438,
+      "n_tt": 2471,
+      "tt_band_chi2": {
+        "ell_1000_1599": 595.7922125643925,
+        "ell_1600_2500": 884.0214288398186,
+        "ell_300_699": 442.37502846297366,
+        "ell_30_299": 310.23371079496894,
+        "ell_700_999": 306.2663239231795
+      }
+    },
+    "r_d_Mpc": 147.101522721853,
+    "r_star_Mpc": 144.44071147144047,
+    "sigma8_CAMB": 0.8116816974534627,
+    "tension_vs_SH0ES_sigma": 5.461553370507788,
+    "thetastar_100": 1.0411414882037209
+  }
+}

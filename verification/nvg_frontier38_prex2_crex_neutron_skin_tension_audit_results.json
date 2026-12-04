@@ -1,0 +1,128 @@
+{
+  "dirac_hartree_reference_sha256": "1a9aa3a1ba0baf3dc29120c685b61d7cf05860225636a1a3e3b41909dd1551d5",
+  "evidence_weight": 0.0,
+  "experimental_targets_fm": {
+    "CREX_Ca48": [
+      0.121,
+      0.03538361202590826
+    ],
+    "PREX2_Pb208": [
+      0.283,
+      0.071
+    ]
+  },
+  "frontier_id": "FRONTIER38_PREX2_CREX_NEUTRON_SKIN_TENSION",
+  "gates": {
+    "G1_exp_center_control_exact_zero_chi2": true,
+    "G2_nvg_within_2sigma_individually_and_beats_stiff_NL3": true,
+    "G3_honest_mean_field_gap_limitation_flagged": true,
+    "all_gates_passed": true
+  },
+  "honest_caveats": [
+    "Strict SPEC-v2 zero-evidence audit (evidence_weight = 0.0, observed_likelihood = None).",
+    "With zero finite-nucleus refits (k_fin_nuc = 0), frozen NVG-Bridge8 lands inside 2 sigma of both PREX-2 (-1.31 sigma) and CREX (+1.95 sigma) individually (joint chi2 = 5.51), matching DD-ME2 and outperforming stiff RMF parametrizations like NL3 (chi2 = 9.13) or FSUGold2 (9.81).",
+    "HONEST LIMITATION: Like virtually all standard covariant mean-field theories, NVG-Bridge8 predicts nearly equal skins in 208Pb (0.1903 fm) and 48Ca (0.1899 fm), falling -2.03 sigma short of the large observed difference (+0.162 +/- 0.079 fm) without extra isovector-tensor or three-body terms."
+  ],
+  "nvg_bridge8_eval": {
+    "Delta_R_np_Ca48_fm": 0.1898818549704342,
+    "Delta_R_np_Pb208_fm": 0.19026405400372415,
+    "joint_chi2_PREX2_CREX": 5.495706348468187,
+    "model": "NVG-Bridge8 (k_fin_nuc=0)",
+    "pull_CREX_sigma": 1.9467163194079269,
+    "pull_PREX2_sigma": -1.3061400844545892,
+    "pull_skin_gap_sigma": -2.037325060875938,
+    "reproduces_prex2_minus_crex_gap_within_1sigma": false,
+    "skin_gap_Pb_minus_Ca_fm": 0.00038219903328995386,
+    "within_2sigma_individually": true
+  },
+  "observed_likelihood": null,
+  "published_edf_benchmarks": [
+    {
+      "Delta_R_np_Ca48_fm": 0.121,
+      "Delta_R_np_Pb208_fm": 0.283,
+      "joint_chi2_PREX2_CREX": 0.0,
+      "model": "Exp_Center_Control",
+      "pull_CREX_sigma": 0.0,
+      "pull_PREX2_sigma": 0.0,
+      "pull_skin_gap_sigma": 0.0,
+      "reproduces_prex2_minus_crex_gap_within_1sigma": true,
+      "skin_gap_Pb_minus_Ca_fm": 0.16199999999999998,
+      "within_2sigma_individually": true
+    },
+    {
+      "Delta_R_np_Ca48_fm": 0.175,
+      "Delta_R_np_Pb208_fm": 0.16,
+      "joint_chi2_PREX2_CREX": 5.330263722459853,
+      "model": "SLy4",
+      "pull_CREX_sigma": 1.5261302311493978,
+      "pull_PREX2_sigma": -1.7323943661971828,
+      "pull_skin_gap_sigma": -2.2312303076646773,
+      "reproduces_prex2_minus_crex_gap_within_1sigma": false,
+      "skin_gap_Pb_minus_Ca_fm": -0.014999999999999986,
+      "within_2sigma_individually": true
+    },
+    {
+      "Delta_R_np_Ca48_fm": 0.185,
+      "Delta_R_np_Pb208_fm": 0.193,
+      "joint_chi2_PREX2_CREX": 4.878389538056308,
+      "model": "DD-ME2",
+      "pull_CREX_sigma": 1.8087469406215089,
+      "pull_PREX2_sigma": -1.2676056338028165,
+      "pull_skin_gap_sigma": -1.9412964258777416,
+      "reproduces_prex2_minus_crex_gap_within_1sigma": false,
+      "skin_gap_Pb_minus_Ca_fm": 0.008000000000000007,
+      "within_2sigma_individually": true
+    },
+    {
+      "Delta_R_np_Ca48_fm": 0.167,
+      "Delta_R_np_Pb208_fm": 0.162,
+      "joint_chi2_PREX2_CREX": 4.5944798974289425,
+      "model": "FSUGarnet",
+      "pull_CREX_sigma": 1.3000368635717099,
+      "pull_PREX2_sigma": -1.7042253521126758,
+      "pull_skin_gap_sigma": -2.1051720981920967,
+      "reproduces_prex2_minus_crex_gap_within_1sigma": false,
+      "skin_gap_Pb_minus_Ca_fm": -0.0050000000000000044,
+      "within_2sigma_individually": true
+    },
+    {
+      "Delta_R_np_Ca48_fm": 0.166,
+      "Delta_R_np_Pb208_fm": 0.161,
+      "joint_chi2_PREX2_CREX": 4.5700009126441135,
+      "model": "IU-FSU",
+      "pull_CREX_sigma": 1.2717751926244987,
+      "pull_PREX2_sigma": -1.7183098591549293,
+      "pull_skin_gap_sigma": -2.1051720981920967,
+      "reproduces_prex2_minus_crex_gap_within_1sigma": false,
+      "skin_gap_Pb_minus_Ca_fm": -0.0050000000000000044,
+      "within_2sigma_individually": true
+    },
+    {
+      "Delta_R_np_Ca48_fm": 0.232,
+      "Delta_R_np_Pb208_fm": 0.287,
+      "joint_chi2_PREX2_CREX": 9.844228286517017,
+      "model": "FSUGold2",
+      "pull_CREX_sigma": 3.1370454751404298,
+      "pull_PREX2_sigma": 0.05633802816901414,
+      "pull_skin_gap_sigma": -1.3488228413566132,
+      "reproduces_prex2_minus_crex_gap_within_1sigma": false,
+      "skin_gap_Pb_minus_Ca_fm": 0.054999999999999966,
+      "within_2sigma_individually": false
+    },
+    {
+      "Delta_R_np_Ca48_fm": 0.228,
+      "Delta_R_np_Pb208_fm": 0.28,
+      "joint_chi2_PREX2_CREX": 9.146354050143458,
+      "model": "NL3",
+      "pull_CREX_sigma": 3.0239987913515853,
+      "pull_PREX2_sigma": -0.04225352112675982,
+      "pull_skin_gap_sigma": -1.3866403041983868,
+      "reproduces_prex2_minus_crex_gap_within_1sigma": false,
+      "skin_gap_Pb_minus_Ca_fm": 0.05200000000000002,
+      "within_2sigma_individually": false
+    }
+  ],
+  "schema_version": "nvg_frontier38_prex2_crex_neutron_skin_tension_audit.v1",
+  "source_sha256": "d124a1ab1de9f81df40d232741d8c03b712ce180a92f685a707a06037f515696",
+  "status": "PASS_PREX2_CREX_2SIGMA_SURVIVAL_AND_HONEST_SLOPE_AUDIT_ZERO_EVIDENCE"
+}

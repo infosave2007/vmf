@@ -1,0 +1,135 @@
+{
+  "evidence_weight": 0.0,
+  "frontier_id": "FRONTIER28_MUON_G2_AND_NEUTRON_LIFETIME_NS_TOV",
+  "gates": {
+    "G1_qed_hvp_kernel_and_vmd_reproduce_700_scale": true,
+    "G2_theta_boson_g2_zero_control_and_honest_null": true,
+    "G3_free_chi_negative_control_reproduces_OV_0p7Msun_collapse": true,
+    "G4_nvg_W_lock_restores_Mmax_above_2p0Msun": true,
+    "G5_be9_kinematic_window_and_1percent_branching_consistent": true,
+    "all_gates_passed": true
+  },
+  "honest_caveats": [
+    "Zero empirical evidence weight (evidence_weight = 0.0); beam/bottle lifetimes and WP20/BMW HVP values are zero-fit reference benchmarks.",
+    "Part A honestly proves a NULL result for NVG resolving the muon (g-2) HVP discrepancy: the 52.9 ueV theta-boson shift is ~5.8e-27 (15 orders below FNAL uncertainty), and shifting omega(782.65) -> W0(859 MeV) reduces rather than increases a_mu^HVP.",
+    "Part B proves directly on the frozen NVG runtime EOS (2.048 M_sun) that a free dark fermion chi collapses M_max down to 0.702 M_sun (Baym-McKeen crisis), whereas coupling chi to the W0=859 MeV repulsive condensate at eta_chi >= 1.20 blocks dense-core dark condensation while leaving vacuum beam-vs-bottle n -> chi + theta decay unaffected at n_B = 0."
+  ],
+  "observed_likelihood": null,
+  "part_a_muon_g2_audit": {
+    "W0_859MeV_shift_if_replaced_e10": -9.069662464134375,
+    "kernel_check": {
+      "K_UV_asymptotic_at_800MeV": 0.00581442307984323,
+      "K_at_800MeV": 0.005131753671458024,
+      "UV_ratio": 0.8825903449042424
+    },
+    "omega_782p65_narrow_width_e10": 39.10439343779745,
+    "reference_benchmarks_e10": {
+      "BMW_lattice": 707.5,
+      "BMW_minus_WP20_gap": 14.399999999999977,
+      "WP2020_R_ratio": 693.1
+    },
+    "theta_52p9ueV_honest_null": {
+      "abs_delta_a_mu_theta": 5.842554333689683e-27,
+      "abs_delta_a_mu_theta_e10": 5.842554333689682e-17,
+      "explains_FNAL_BMW_anomaly": false,
+      "g_theta_mu_eff": 9.605306863636363e-13,
+      "zero_coupling_control_e10": 0.0
+    },
+    "vmd_pqcd_HVP_e10": 711.2718238886429
+  },
+  "part_b_neutron_lifetime_and_ns_tov": {
+    "W_locked_eta1p20": {
+      "M_max_Msun": 2.047449843501076,
+      "R_at_M_max_km": 11.72425707119368,
+      "eta_chi": 1.2,
+      "max_dark_fraction": 6.439512996426448e-05,
+      "passes_PSR_J0740_2Msun": true
+    },
+    "anomaly_targets": {
+      "Be9_stable_and_n_decay_open": true,
+      "delta_tau_s": 9.300000000000068,
+      "m_chi_benchmark_MeV": 938.5,
+      "m_chi_window_MeV": [
+        937.9929,
+        939.5654205
+      ],
+      "required_Br_dark": 0.010476512335248489,
+      "tau_beam_s": 887.7,
+      "tau_bottle_s": 878.4
+    },
+    "eta_chi_repulsion_scan": [
+      {
+        "M_max_Msun": 0.7016676370401339,
+        "R_at_M_max_km": 6.901544508755903,
+        "eta_chi": 0.0,
+        "max_dark_fraction": 0.9260112944580159,
+        "passes_PSR_J0740_2Msun": false
+      },
+      {
+        "M_max_Msun": 0.7972076821786278,
+        "R_at_M_max_km": 7.8101838028765505,
+        "eta_chi": 0.3,
+        "max_dark_fraction": 0.874803533454914,
+        "passes_PSR_J0740_2Msun": false
+      },
+      {
+        "M_max_Msun": 1.0186825931745027,
+        "R_at_M_max_km": 9.24526151550665,
+        "eta_chi": 0.6,
+        "max_dark_fraction": 0.7627410815688619,
+        "passes_PSR_J0740_2Msun": false
+      },
+      {
+        "M_max_Msun": 1.3126726120642869,
+        "R_at_M_max_km": 10.285154064708689,
+        "eta_chi": 0.8,
+        "max_dark_fraction": 0.6073826876363562,
+        "passes_PSR_J0740_2Msun": false
+      },
+      {
+        "M_max_Msun": 1.7581541242859922,
+        "R_at_M_max_km": 11.494922176283382,
+        "eta_chi": 1.0,
+        "max_dark_fraction": 0.323798556626942,
+        "passes_PSR_J0740_2Msun": false
+      },
+      {
+        "M_max_Msun": 2.037371651596874,
+        "R_at_M_max_km": 11.7163724338068,
+        "eta_chi": 1.15,
+        "max_dark_fraction": 0.05152299025115342,
+        "passes_PSR_J0740_2Msun": true
+      },
+      {
+        "M_max_Msun": 2.047449843501076,
+        "R_at_M_max_km": 11.72425707119368,
+        "eta_chi": 1.2,
+        "max_dark_fraction": 6.439512996426448e-05,
+        "passes_PSR_J0740_2Msun": true
+      },
+      {
+        "M_max_Msun": 2.047449843501076,
+        "R_at_M_max_km": 11.72425707119368,
+        "eta_chi": 1.25,
+        "max_dark_fraction": 0.0,
+        "passes_PSR_J0740_2Msun": true
+      }
+    ],
+    "free_chi_negative_control": {
+      "M_max_Msun": 0.7016676370401339,
+      "R_at_M_max_km": 6.901544508755903,
+      "eta_chi": 0.0,
+      "max_dark_fraction": 0.9260112944580159,
+      "passes_PSR_J0740_2Msun": false
+    },
+    "min_eta_chi_for_2Msun": 1.15,
+    "pure_nvg_control_no_chi": {
+      "M_max_Msun": 2.047449843501076,
+      "R_at_M_max_km": 11.72425707119368,
+      "p_c_at_M_max_MeV_fm3": 290.2662411980872
+    }
+  },
+  "schema_version": "nvg_frontier28_muon_g2_neutron_lifetime_audit.v1",
+  "source_sha256": "a25c58aa57242468a577dd975660bf65c1c53b3a66c4fef4150e520dbc5a1a9d",
+  "status": "PASS_MUON_G2_HONEST_AUDIT_AND_NEUTRON_LIFETIME_WLOCK_ZERO_EVIDENCE"
+}

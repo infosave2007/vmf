@@ -1,5 +1,16 @@
 {
   "entries": {
+    "act_dr6_v1_pantheon_plus.npz": {
+      "config": "Bundled official likelihood dataset: NASA LAMBDA ACT DR6 v1.0 CMB-only (dr6_data_cmbonly.fits, 135x135 TT+TE+EE ell in [600, 6500] bandpowers, window functions, and covariance) + Pantheon+ SH0ES SNe Ia (1590 Hubble-flow SNe zHD > 0.01 compressed via exact 40-bin GLS inverse-variance projection verified to <0.20 in Delta chi^2)",
+      "kind": "input",
+      "producer": null,
+      "sha256": "85d2e682513aeba4fe339af7e020a3acae9d2fa94af2649984e68a6e9d14ef3f",
+      "source": "ACT Collaboration (Louis et al. 2025, arXiv:2503.14452, NASA LAMBDA dr6_data_cmbonly.fits v1.0) and Pantheon+ Collaboration (Brout et al. 2022, arXiv:2202.04077 via CobayaSampler/sn_data)",
+      "source_url": "https://lambda.gsfc.nasa.gov/data/act/pspipe/sacc_files/dr6_data_cmbonly.tar.gz",
+      "status": "verified_primary_source",
+      "trust_status": "verified_primary_source",
+      "version": "ACT_DR6_v1.0 + PantheonPlus_1590_GLS40"
+    },
     "finite_static_observables_2026.json": {
       "config": "cited evaluated finite-system inputs for the conditional static bridge: AME2020/ENSDF binding energies, Angeli-Marinova charge radii with covariance, PREX/CREX PV skins and nucleon charge inputs",
       "kind": "input",
@@ -164,6 +175,17 @@
       "status": "verified_primary_source_comparison_reference",
       "trust_status": "verified_primary_source_with_declared_scope",
       "version": "arXiv v4, accessed 2026-10-01"
+    },
+    "planck2018_plik_lite_lensing_desi_dr2.npz": {
+      "config": "Bundled official likelihood matrices: Planck 2018 Plik_lite v22 (613x613 TT+TE+EE nuisance-marginalized covariance + low-ell TT 2 bins), Planck 2018 SMICA CMB-marginalized Lensing (9x9 covariance + window & linear N^(1) delta-windows), and DESI DR2 GCcomb ALL (13x13 mean + covariance)",
+      "kind": "input",
+      "producer": null,
+      "sha256": "339a1f0e99b78de36c1a3a62c327c2a9b8add6ab9dc521b1885f65f7f724cd53",
+      "source": "Planck Collaboration (Planck 2018 V arXiv:1907.12875, VIII arXiv:1807.06210 via planck-lite-py & CobayaSampler/planck_supp_data_and_covmats); DESI Collaboration (DR2 BAO arXiv:2503.14738 via CobayaSampler/bao_data)",
+      "source_url": "https://arxiv.org/abs/1907.12875",
+      "status": "verified_primary_source",
+      "trust_status": "verified_primary_source",
+      "version": "Plik_lite_v22 + Planck_2018_SMICA_CMBmarged + DESI_DR2_2025"
     },
     "planck2018_te_full.txt": {
       "config": null,

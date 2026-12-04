@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NVG 3D Cosmic Bounces, Baby Universes & Echo Combs (RU / EN / ZH)</title>
+  <style>
+    :root, html[data-theme="dark"] {
+      --background: #060913;
+      --card: #0f1626;
+      --content: #162035;
+      --border: #25344d;
+      --card-border: #1d293f;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #38bdf8;
+      --primary-foreground: #082f49;
+      --warning: #fbbf24;
+    }
+    html[data-theme="light"] {
+      --background: #f1f5f9;
+      --card: #ffffff;
+      --content: #f8fafc;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #0284c7;
+      --primary-foreground: #ffffff;
+      --warning: #d97706;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 14px;
+      background: var(--background);
+      color: var(--foreground);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    .wrap { max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .subcard { background: var(--content); border: 1px solid var(--card-border); border-radius: 8px; padding: 11px; }
+    .row-between { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    .main-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 14px; }
+    .bottom-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .stepper { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+    @media (max-width: 980px) {
+      .main-grid, .bottom-grid { grid-template-columns: 1fr; }
+      .stepper { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      .stepper { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    h1 { margin: 0; font-size: 18px; }
+    h2 { margin: 0; font-size: 15px; }
+    h3 { margin: 0; font-size: 14px; }
+    .muted { color: var(--muted-foreground); font-size: 12px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); background: var(--content); color: var(--muted-foreground); }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--content);
+      color: var(--foreground);
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--primary); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+    .lang-group { display: inline-flex; gap: 3px; background: var(--content); border: 1px solid var(--border); border-radius: 8px; padding: 3px; }
+    .lang-btn, .echo-btn { border: none; background: transparent; color: var(--muted-foreground); border-radius: 6px; padding: 4px 9px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .lang-btn.active, .echo-btn.active { background: var(--primary); color: var(--primary-foreground); }
+    .viewport-box { position: relative; width: 100%; height: 470px; border-radius: 9px; overflow: hidden; border: 1px solid var(--card-border); }
+    #scene3d { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+    #scene3d:active { cursor: grabbing; }
+    .osc-canvas { width: 100%; height: 210px; display: block; border-radius: 8px; border: 1px solid var(--card-border); }
+    .overlay-top-left { position: absolute; top: 10px; left: 12px; padding: 4px 9px; border-radius: 6px; font-size: 12px; background: rgba(6,10,22,0.75); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.28); pointer-events: none; }
+    .overlay-top-right { position: absolute; top: 10px; right: 12px; display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; max-width: 65%; }
+    .overlay-top-right button { background: rgba(6,10,22,0.8); color: #e2e8f0; border: 1px solid rgba(148,163,184,0.35); border-radius: 6px; padding: 4px 9px; font-size: 12px; cursor: pointer; }
+    .overlay-bottom { position: absolute; bottom: 10px; left: 12px; right: 12px; padding: 7px 11px; border-radius: 8px; font-size: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; background: rgba(6,10,22,0.8); color: #e2e8f0; border: 1px solid rgba(56,189,248,0.3); pointer-events: none; }
+    input[type="range"] { width: 100%; accent-color: var(--primary); }
+    select { background: var(--content); color: var(--foreground); border: 1px solid var(--border); border-radius: 7px; padding: 4px 8px; font-size: 12px; }
+    .kv-row { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; padding: 2px 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="card row-between">
+      <div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+          <h1 id="t-title"></h1>
+          <span id="t-badge" class="badge mono"></span>
+        </div>
+        <p id="t-subtitle" class="muted" style="margin:5px 0 0 0;"></p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <div class="lang-group" role="group" aria-label="Language">
+          <button type="button" data-lang="ru" class="lang-btn">Русский</button>
+          <button type="button" data-lang="en" class="lang-btn">English</button>
+          <button type="button" data-lang="zh" class="lang-btn">中文</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn mono">☀ / ☾</button>
+      </div>
+    </header>
+
+    <section class="main-grid">
+      <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="viewport-box">
+          <canvas id="scene3d"></canvas>
+          <div id="hud-hint" class="overlay-top-left mono"></div>
+          <div class="overlay-top-right">
+            <button type="button" id="btn-ripples" style="color:#67e8f9;border-color:rgba(56,189,248,0.45);"></button>
+            <button type="button" id="btn-orbit"></button>
+            <button type="button" id="btn-cam-reset"></button>
+          </div>
+          <div class="overlay-bottom mono">
+            <span id="hud-stage-badge" style="color:#38bdf8;font-weight:700;"></span>
+            <span id="hud-vars" style="color:#fde68a;"></span>
+          </div>
+        </div>
+
+        <div class="row-between">
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <button type="button" id="btn-play" class="btn btn-primary"></button>
+            <button type="button" id="btn-prev" class="btn"></button>
+            <button type="button" id="btn-next" class="btn"></button>
+            <button type="button" id="btn-speed" class="btn mono">1.0×</button>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:5px;">
+            <button type="button" data-cam="cinema" class="cam-preset btn"></button>
+            <button type="button" data-cam="core" class="cam-preset btn"></button>
+            <button type="button" data-cam="throat" class="cam-preset btn"></button>
+            <button type="button" data-cam="tree" class="cam-preset btn"></button>
+          </div>
+        </div>
+
+        <div class="row-between">
+          <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:200px;">
+            <input id="timeline" type="range" min="0" max="1000" value="0" />
+            <span id="t-pct" class="mono muted" style="width:40px;text-align:right;">0%</span>
+          </div>
+          <label class="muted" style="display:flex;align-items:center;gap:8px;">
+            <span id="t-parent-lbl"></span>
+            <select id="sel-mass" class="mono">
+              <option value="2">2 M☉</option>
+              <option value="5">5 M☉</option>
+              <option value="10">10 M☉</option>
+              <option value="30">30 M☉</option>
+              <option value="65" selected>65 M☉ (GW150914)</option>
+              <option value="1000000">10⁶ M☉ (SMBH)</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="stage-stepper" class="stepper"></div>
+      </div>
+
+      <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div>
+            <div id="t-stage-kicker" class="mono" style="font-size:12px;color:var(--primary);font-weight:700;"></div>
+            <h2 id="t-stage-title" style="margin-top:4px;"></h2>
+            <p id="t-stage-desc" class="muted" style="font-size:13px;margin:6px 0 0 0;"></p>
+          </div>
+
+          <div class="subcard">
+            <div id="t-cycle-hdr" style="font-size:12px;font-weight:700;margin-bottom:5px;"></div>
+            <div id="t-cycle-body" class="muted"></div>
+          </div>
+
+          <div class="subcard">
+            <div id="t-metrics-hdr" style="font-size:12px;font-weight:700;margin-bottom:6px;"></div>
+            <div class="kv-row"><span id="m-lbl-mbaby" class="muted"></span><span class="mono" style="font-weight:700;">0.7455 M☉</span></div>
+            <div class="kv-row"><span id="m-lbl-mcrit" class="muted"></span><span class="mono" style="font-weight:700;">1.9369 M☉</span></div>
+            <div class="kv-row"><span id="m-lbl-pinch" class="muted"></span><span id="m-val-pinch" class="mono" style="font-weight:700;color:var(--primary);"></span></div>
+            <div class="kv-row"><span id="m-lbl-ds" class="muted"></span><span id="m-val-ds" class="mono" style="font-weight:700;"></span></div>
+            <div class="kv-row"><span id="m-lbl-reset" class="muted"></span><span id="m-val-reset" class="mono" style="font-weight:700;color:var(--primary);"></span></div>
+            <div class="kv-row"><span id="m-lbl-tolman" class="muted"></span><span id="m-val-tolman" class="mono" style="color:var(--warning);"></span></div>
+          </div>
+        </div>
+
+        <div id="t-disclaimer" class="muted" style="padding-top:10px;border-top:1px solid var(--card-border);"></div>
+      </div>
+    </section>
+
+    <section class="bottom-grid">
+      <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+        <div class="row-between">
+          <div><h3 id="e1-title"></h3><div id="e1-sub" class="muted"></div></div>
+          <div class="lang-group">
+            <button type="button" data-echo="td" class="echo-btn">h(t)</button>
+            <button type="button" data-echo="fft" class="echo-btn">FFT Comb</button>
+          </div>
+        </div>
+        <canvas id="canvas-echo" class="osc-canvas"></canvas>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+        <div class="row-between">
+          <div><h3 id="e2-title"></h3><div id="e2-sub" class="muted"></div></div>
+          <span id="e2-readout" class="mono" style="font-size:12px;color:var(--primary);">447.7 μHz · μAres</span>
+        </div>
+        <canvas id="canvas-cosmo" class="osc-canvas"></canvas>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const PHYS = {
+        W0_MeV: 859.0,
+        lam_W: 1.05,
+        rho_c_MeV4: 1.42922947e11,
+        ell_km: 2.20167288,
+        M_baby_Msun: 0.74550845,
+        M_crit_Msun: 1.93688776,
+        S_dS_core: 5.82955891e76,
+        alpha_reh: 0.66603987,
+        beta_over_H: 12663.41,
+        T_reh_MeV: 210.65,
+        f_peak_uHz: 447.69,
+        Omega_muares: 1.336e-11,
+        Omega_lisa: 3.798e-12,
+        Omega_nanograv: 1.086e-22,
+        tolman_S_mult: 1.46643914,
+        tolman_20_S: 2114.8563,
+        Q_S_min: 1.505,
+        echo: {
+          R_eff: 0.46213,
+          dt_ms: 1.6672,
+          comb_Hz: 599.80,
+          r_ph_M: 2.881,
+          pulses: [
+            { tM: 15.27, amp: 0.2830 },
+            { tM: 183.51, amp: 0.1450 },
+            { tM: 368.91, amp: 0.0215 },
+            { tM: 539.55, amp: 0.0120 },
+            { tM: 710.31, amp: 0.0082 }
+          ],
+          fftTeethHz: [1420, 2020, 2620, 3220, 3820, 4420, 5020, 5620, 6220]
+        },
+        parents: {
+          "2":       { S_BH: 4.195566e77, reset: "7.20×", ratio: "0.1389" },
+          "5":       { S_BH: 2.622229e78, reset: "44.98×", ratio: "0.0222" },
+          "10":      { S_BH: 1.048891e79, reset: "179.9×", ratio: "0.00556" },
+          "30":      { S_BH: 9.440023e79, reset: "1619×", ratio: "0.000618" },
+          "65":      { S_BH: 4.431567e80, reset: "7602×", ratio: "0.000132" },
+          "1000000": { S_BH: 1.048891e89, reset: "1.80×10¹²×", ratio: "5.56e-13" }
+        }
+      };
+
+      const ACTS_T = [0.00, 0.14, 0.28, 0.42, 0.58, 0.72, 0.85, 1.00];
+
+      const I18N = {
+        ru: {
+          title: "3D Отскоки Вселенной, Дочерние Миры и Эхо-Гребёнки ГВ",
+          badge: "Frontiers 1, 7, 8, 15 · evidence_weight = 0.0",
+          subtitle: "От самого первого отскока Вселенной и рождения первых пузырей до запертого эха Хейворда (599.8 Гц), пика 447.7 мкГц для μAres и 3D-Древа энтропии.",
+          hintDrag: "Мышь/палец: орбита 360° · Колёсико: зум",
+          ripplesOn: "Волны ГВ: ВКЛ",
+          ripplesOff: "Волны ГВ: ВЫКЛ",
+          orbitOn: "Авто-облёт: ВКЛ",
+          orbitOff: "Авто-облёт: ВЫКЛ",
+          camReset: "Сброс",
+          camPresets: { cinema: "Авто-кино", core: "Ядро + Эхо", throat: "Горловина", tree: "3D Древо" },
+          play: "▶ Старт",
+          pause: "❚❚ Пауза",
+          prev: "← Акт",
+          next: "Акт →",
+          parentLbl: "Родительская ЧД:",
+          cycleHdr: "С какого цикла появляются дочерние вселенные?",
+          cycleBody: "От минимального зерна 0.38 M☉: Цикл 1 (0.38) и Цикл 2 (0.63 M☉) — чистые отскоки ниже порога. На <b>Цикле 3 (1.06 M☉ &gt; M_baby = 0.7455 M☉)</b> рождаются первые первичные пузыри; на <b>Цикле 5 (2.93 M☉ &gt; M_crit)</b> появляются первые горизонты ЧД и звёздные эхо-гребёнки! (Если начальный отскок сразу ≥ 0.7455 M☉ — ветвление идёт уже с Цикла 1.)",
+          metricsHdr: "Живые параметры NVG:",
+          lblMbaby: "Порог пузыря M_baby",
+          lblMcrit: "Горизонт / Пейдж M_crit",
+          lblPinch: "Горловина Израэля x/ℓ",
+          lblDs: "Спектральная размерность d_s",
+          lblReset: "Сброс энтропии ветви",
+          lblTolman: "Линия Толмена (20 цикл)",
+          tolmanVal: "×1.466/цикл (×2115)",
+          disclaimer: "Расчёты по замороженному лагранжиану NVG-Bridge8 (Frontiers 1, 7, 8, 15). Нулевой эмпирический вес (evidence_weight = 0.0).",
+          e1Title: "Эхо-гребёнка ЧД Хейворда (1+1D волновое уравнение, Frontier 7)",
+          e1Sub: "Запертый пакет многократно отражается между ядром (R_eff=0.462) и фотонной сферой (2.88 M) с шагом 599.8 Гц.",
+          e2Title: "Космологическая ГВ-гребёнка отскоков (O(3) переход, Frontier 8)",
+          e2Sub: "Каждый цикл отскока оставляет красную сдвинутую гребёнку; главный пик 447.7 мкГц виден в μAres/LISA (нуль в NANOGrav).",
+          canvasTxt: {
+            bouncePulse: "ОТСКОК",
+            firstBuds: "Первые пузыри (M > 0.7455 M☉)!",
+            core: "Ядро Хейворда (ℓ=2.20 км)",
+            echoTrap: "Запертое эхо ↔ 599.8 Гц",
+            pinch: "Пережим x/ℓ=1.000",
+            baby: "Дочерняя Вселенная",
+            cycleWord: "Цикл",
+            treeGood: "Древо NVG: локальный сброс + Global GSL",
+            tolmanBad: "Линия Толмена: энтропия растёт ×1.466^N",
+            peaksLbl: "Зубья гребёнки (Δf = 599.8 Гц)",
+            timeLbl: "Время t / M (Δt = 1.67 мс)",
+            freqLbl: "Частота f (Гц)",
+            uaresBox: "Окно μAres (пик 447.7 мкГц)"
+          },
+          acts: [
+            { short: "1. Отскок №1", kicker: "АКТ 1 / 7 · ЦИКЛ 1 (0.38 M☉)", title: "Первый отскок Вселенной (без дочерних миров)", desc: "Вселенная сжимается до предельной плотности ρ_c = 1.43×10¹¹ МэВ⁴ и упруго отскакивает без призраков (Q_S ≥ 1.505). Так как 0.38 M☉ < M_baby = 0.7455 M☉, дочерних вселенных ещё нет — в космосе разлетается первый зуб ГВ-гребёнки на 447.7 мкГц." },
+            { short: "2. Первые пузыри", kicker: "АКТ 2 / 7 · ЦИКЛЫ 2–3 (1.06 M☉ > M_baby)", title: "Цикл 3: рождаются самые первые дочерние вселенные!", desc: "После разогрева отскоков (α_reh = 0.666) масштаб массы вырастает до 1.06 M☉ и впервые перешагивает порог M_baby = 0.7455 M☉. Плотные узлы O(3)-реконденсации (T_* = 210.6 МэВ) отщёлкивают первые мини-пузыри!" },
+            { short: "3. Галактики и ЧД", kicker: "АКТ 3 / 7 · ЦИКЛ 5+ (M > 1.937 M☉)", title: "Появление звёзд, галактик и первых горизонтов ЧД", desc: "Начиная с 5-го цикла (или сразу в зрелом пузыре) масса переходит порог M_crit = 1.9369 M☉. Загораются спиральные галактики, а коллапс массивных звёзд открывает главный «конвейер» рождения новых миров — чёрные дыры Хейворда." },
+            { short: "4. Ядро + Эхо-гребёнка", kicker: "АКТ 4 / 7 · FRONTIER 7 (R_eff = 0.462)", title: "Запертое гравитационное эхо между ядром и фотонной сферой", desc: "Гравитационные волны отражаются от упругого ядра Хейворда (R_eff = 0.462) внутрь и обратно к барьеру фотонной сферы (r_ph = 2.88 M), выпуская наружу серию импульсов (t/M = 15.3, 183.5, 368.9...) — в спектре это чёткая гребёнка каждые 599.8 Гц." },
+            { short: "5. Пузырь и Отрыв", kicker: "АКТ 5 / 7 · FRONTIER 15 (x_pinch / ℓ = 1.000)", title: "Горловина Израэля, переворот нормалей и отрыв", desc: "Внутри ЧД доменная стенка раздувает пространство с другой стороны горловины. При x_pinch = ℓ_NVG перетяжка с вспышкой разрывается: снаружи ЧД остывает к остатку Пейджа (M_crit), а внутри пузыря энтропия падает в 7602× раз (для 65 M☉)." },
+            { short: "6. Новый мир", kicker: "АКТ 6 / 7 · КАСКУТОННАЯ ИНФЛЯЦИЯ", title: "Разогрев 210.6 МэВ, 4D-мир и свежая ГВ-гребёнка", desc: "Отделившаяся дочерняя Вселенная взрывается инфляцией, проходит O(3)-переход (испуская собственную волну на 447.7 мкГц), возвращает размерность d_s: 2 → 4 и зажигает собственные звёзды." },
+            { short: "7. Древо + Отскоки", kicker: "АКТ 7 / 7 · ПОЛНАЯ 3D МУЛЬТИВСЕЛЕННАЯ", title: "Ствол Отскоков + Ветвящееся Древо vs Тупик Толмена", desc: "Ствол первых отскоков переходит в 3D-Древо вселенных (Gen 0 → Gen 3), где каждая новая ветвь обнуляет локальную энтропию и запускает свой цикл со своими эхо-гребёнками — в отличие от красной неветвящейся линии Толмена (×2115 энтропии к 20-му циклу)." }
+          ]
+        },
+        en: {
+          title: "NVG 3D Cosmic Bounces, Baby Universes & Echo Combs",
+          badge: "Frontiers 1, 7, 8, 15 · evidence_weight = 0.0",
+          subtitle: "From Bounce Cycle 1 and the first threshold baby bubbles to trapped Hayward echoes (599.8 Hz), the 447.7 μHz μAres bounce comb, and the 3D cosmic entropy tree.",
+          hintDrag: "Drag: 360° orbit · Wheel: zoom",
+          ripplesOn: "GW Ripples: ON",
+          ripplesOff: "GW Ripples: OFF",
+          orbitOn: "Auto-Orbit: ON",
+          orbitOff: "Auto-Orbit: OFF",
+          camReset: "Reset",
+          camPresets: { cinema: "Auto Cinema", core: "Core + Echo", throat: "Throat Neck", tree: "3D Tree" },
+          play: "▶ Play",
+          pause: "❚❚ Pause",
+          prev: "← Act",
+          next: "Act →",
+          parentLbl: "Parent BH:",
+          cycleHdr: "Which cycle starts spawning baby universes?",
+          cycleBody: "Starting from the minimal 0.38 M☉ seed: Cycle 1 (0.38) and Cycle 2 (0.63 M☉) are pure bounces below threshold. On <b>Cycle 3 (1.06 M☉ &gt; M_baby = 0.7455 M☉)</b> the first primordial buds pinch off; by <b>Cycle 5 (2.93 M☉ &gt; M_crit)</b> full BH horizons and stellar echo combs turn on! (If Cycle 1 begins ≥ 0.7455 M☉, branching starts on Cycle 1.)",
+          metricsHdr: "Live NVG Telemetry:",
+          lblMbaby: "Nucleation threshold M_baby",
+          lblMcrit: "Horizon / Page M_crit",
+          lblPinch: "Israel neck x/ℓ",
+          lblDs: "Spectral dimension d_s",
+          lblReset: "Local entropy reset",
+          lblTolman: "Linear Tolman (cycle 20)",
+          tolmanVal: "×1.466/cycle (×2115)",
+          disclaimer: "Frozen NVG-Bridge8 physics (Frontiers 1, 7, 8, 15). Theoretical status with zero empirical evidence weight (evidence_weight = 0.0).",
+          e1Title: "Hayward BH Echo Comb (1+1D Wave Solver, Frontier 7)",
+          e1Sub: "Wave packet bounces inside the cavity between the core (R_eff=0.462) and photon sphere (2.88 M), creating 599.8 Hz FFT teeth.",
+          e2Title: "Cosmological Bounce GW Comb (O(3) Transition, Frontier 8)",
+          e2Sub: "Each bounce cycle stamps a redshifted tooth; the 447.7 μHz main peak sits inside μAres/LISA (zero NANOGrav signal).",
+          canvasTxt: {
+            bouncePulse: "BOUNCE",
+            firstBuds: "First baby buds (M > 0.7455 M☉)!",
+            core: "Hayward Core (ℓ=2.20 km)",
+            echoTrap: "Trapped echoes ↔ 599.8 Hz",
+            pinch: "Pinch x/ℓ=1.000",
+            baby: "Baby Universe",
+            cycleWord: "Cycle",
+            treeGood: "NVG Tree: local reset + Global GSL",
+            tolmanBad: "Tolman Line: entropy diverges ×1.466^N",
+            peaksLbl: "FFT Comb Teeth (Δf = 599.8 Hz)",
+            timeLbl: "Time t / M (Δt = 1.67 ms)",
+            freqLbl: "Frequency f (Hz)",
+            uaresBox: "μAres Band (447.7 μHz peak)"
+          },
+          acts: [
+            { short: "1. Bounce #1", kicker: "ACT 1 / 7 · CYCLE 1 (0.38 M☉)", title: "Primordial Bounce (Sub-Threshold for Baby Buds)", desc: "The universe contracts to finite core density ρ_c = 1.43×10¹¹ MeV⁴ and bounces ghost-free (Q_S ≥ 1.505). Because 0.38 M☉ < M_baby = 0.7455 M☉, no baby universes pinch off yet—emitting the first cosmological GW tooth at 447.7 μHz." },
+            { short: "2. First Buds", kicker: "ACT 2 / 7 · CYCLES 2–3 (1.06 M☉ > M_baby)", title: "Cycle 3: The Very First Baby Universes Nucleate!", desc: "Reheating across bounces (α_reh = 0.666) boosts mass to 1.06 M☉, crossing M_baby = 0.7455 M☉ for the first time. Dense O(3) recondensation knots (T_* = 210.6 MeV) sprout the first primordial baby bubbles while GW bounce rings expand." },
+            { short: "3. Galaxies & BHs", kicker: "ACT 3 / 7 · CYCLE 5+ (M > 1.937 M☉)", title: "First Galaxies, Stars & Hayward Event Horizons", desc: "By Cycle 5 (2.93 M☉ > M_crit = 1.9369 M☉), true event horizons and swirling spiral galaxies ignite, launching stellar-collapse Hayward black holes as prolific baby-universe factories." },
+            { short: "4. Core + Echo Comb", kicker: "ACT 4 / 7 · FRONTIER 7 (R_eff = 0.462)", title: "Trapped Gravitational Echoes & 599.8 Hz Comb", desc: "Infalling GWs reflect off the elastic Hayward core (R_eff = 0.462) and bounce between core and photon sphere (r_ph = 2.88 M), leaking periodic bursts (t/M = 15.3, 183.5, 368.9...) synced directly to the 599.8 Hz FFT comb below." },
+            { short: "5. Throat Pinch-Off", kicker: "ACT 5 / 7 · FRONTIER 15 (x_pinch / ℓ = 1.000)", title: "Israel Bubble Inflation, Normal Flip & Detachment", desc: "A thin domain wall inflates behind the throat. At x_pinch = ℓ_NVG the neck pinches off with a flare: outside cools toward a Page remnant (M_crit), while inside local entropy resets 7602× (for 65 M☉)." },
+            { short: "6. Baby Cosmos", kicker: "ACT 6 / 7 · CUSCUTON INFLATION", title: "210.6 MeV Reheating, 4D Recovery & New Stars", desc: "The detached baby universe inflates rapidly, emits its own 447.7 μHz O(3) gravitational wave shell, flows IR back to d_s = 4, and condenses brand-new galaxies." },
+            { short: "7. Cosmic Tree", kicker: "ACT 7 / 7 · BOUNCES + TREE VS TOLMAN", title: "Bounce Spine + 3D Entropy Tree vs Tolman Failure", desc: "The initial bounce cycles feed into a 3D branching tree (Gen 0 → Gen 3), keeping Global GSL intact while refreshing every child branch—contrasted against the diverging red Tolman chain (×2115 by Cycle 20)." }
+          ]
+        },
+        zh: {
+          title: "NVG 3D 宇宙反弹、子宇宙诞生与引力波回声梳",
+          badge: "Frontiers 1, 7, 8, 15 · evidence_weight = 0.0",
+          subtitle: "全景展示从第一次宇宙反弹与首批阈上子宇宙萌芽，到海沃德受困回声梳 (599.8 Hz)、μAres 447.7 μHz 频谱与 3D 宇宙熵树。",
+          hintDrag: "拖动：360° 旋转 · 滚轮：缩放",
+          ripplesOn: "引力波纹：开",
+          ripplesOff: "引力波纹：关",
+          orbitOn: "自动环绕：开",
+          orbitOff: "自动环绕：关",
+          camReset: "重置",
+          camPresets: { cinema: "自动运镜", core: "核心+回声", throat: "虫洞咽喉", tree: "3D 宇宙树" },
+          play: "▶ 播放",
+          pause: "❚❚ 暂停",
+          prev: "← 上一幕",
+          next: "下一幕 →",
+          parentLbl: "母体黑洞：",
+          cycleHdr: "从第几个反弹周期开始产生子宇宙？",
+          cycleBody: "若从最小种子 0.38 M☉ 起步：第 1 周期 (0.38) 与第 2 周期 (0.63 M☉) 低于阈值，仅纯反弹；到<b>第 3 周期 (1.06 M☉ &gt; M_baby = 0.7455 M☉)</b> 首批原始子宇宙芽首次夹断脱落；到<b>第 5 周期 (2.93 M☉ &gt; M_crit)</b> 出现首批真视界黑洞与回声梳！（若初始质量 ≥ 0.7455 M☉，则第 1 周期即刻开始分支。）",
+          metricsHdr: "NVG 实时物理量：",
+          lblMbaby: "成核阈值 M_baby",
+          lblMcrit: "视界 / 佩奇 M_crit",
+          lblPinch: "以色列咽喉 x/ℓ",
+          lblDs: "谱维度流 d_s",
+          lblReset: "局域熵重置倍数",
+          lblTolman: "线性托尔曼链 (20周期)",
+          tolmanVal: "每周期 ×1.466 (×2115)",
+          disclaimer: "基于 NVG-Bridge8 冻结方程 (Frontiers 1, 7, 8, 15)。纯理论计算，零独立观测权重 (evidence_weight = 0.0)。",
+          e1Title: "海沃德黑洞引力波回声梳 (1+1D 波形与 FFT, Frontier 7)",
+          e1Sub: "波包在海沃德核心 (R_eff=0.462) 与光子球 (2.88 M) 间来回反射，形成间距 599.8 Hz 的频率梳。",
+          e2Title: "宇宙学反弹引力波频率梳 (O(3) 相变, Frontier 8)",
+          e2Sub: "每次反弹在红移谱中留下梳齿；447.7 μHz 主峰落入 μAres/LISA 灵敏度区间 (NANOGrav 零信号)。",
+          canvasTxt: {
+            bouncePulse: "宇宙反弹",
+            firstBuds: "首批子宇宙芽 (M > 0.7455 M☉)!",
+            core: "海沃德核 (ℓ=2.20 km)",
+            echoTrap: "受困回声 ↔ 599.8 Hz",
+            pinch: "夹断 x/ℓ=1.000",
+            baby: "新生子宇宙",
+            cycleWord: "周期",
+            treeGood: "NVG 宇宙树：局域熵重置 + 全局 GSL",
+            tolmanBad: "托尔曼单链：熵随周期发散 ×1.466^N",
+            peaksLbl: "FFT 回声频率梳 (Δf = 599.8 Hz)",
+            timeLbl: "时间 t / M (Δt = 1.67 ms)",
+            freqLbl: "频率 f (Hz)",
+            uaresBox: "μAres 频段 (447.7 μHz 峰值)"
+          },
+          acts: [
+            { short: "1. 初次反弹", kicker: "第 1 / 7 幕 · 周期 1 (0.38 M☉)", title: "宇宙第一次无奇点反弹（尚无子宇宙）", desc: "宇宙收缩至临界密度 ρ_c = 1.43×10¹¹ MeV⁴ 并无鬼态弹性反弹 (Q_S ≥ 1.505)。由于 0.38 M☉ < M_baby = 0.7455 M☉，此时尚未萌生子宇宙，但辐射出第一枚 447.7 μHz 引力波峰。" },
+            { short: "2. 首批萌芽", kicker: "第 2 / 7 幕 · 周期 2–3 (1.06 M☉ > M_baby)", title: "第 3 周期：首批原始子宇宙正式诞生！", desc: "经过重加热积累 (α_reh = 0.666)，第 3 周期达到 1.06 M☉ 并首次越过 M_baby = 0.7455 M☉ 阈值。O(3) 相变团块直接萌发出首批子宇宙微泡，伴随宇宙尺度引力波纹扩散。" },
+            { short: "3. 星系与视界", kicker: "第 3 / 7 幕 · 周期 5+ (M > 1.937 M☉)", title: "星系凝聚与首批黑洞事件视界形成", desc: "进入第 5 周期后质量跨越 M_crit = 1.9369 M☉，旋涡星系与大质量恒星诞生并坍缩成海沃德黑洞，开启高产的子宇宙孕育通道。" },
+            { short: "4. 核心与回声梳", kicker: "第 4 / 7 幕 · FRONTIER 7 (R_eff = 0.462)", title: "核心与光子球之间的受困引力波回声梳", desc: "引力波被海沃德弹性核反射 (R_eff = 0.462)，在核与光子球 (r_ph = 2.88 M) 间往返震荡并周期性透射脉冲，在下方实时同步出 599.8 Hz 等间距频率梳。" },
+            { short: "5. 咽喉夹断", kicker: "第 5 / 7 幕 · FRONTIER 15 (x_pinch / ℓ = 1.000)", title: "以色列气泡膨胀、法向翻转与因果分离", desc: "虫洞咽喉外侧域壁迅速膨胀，在 x_pinch = ℓ_NVG 处闪光夹断：外部演化为佩奇冷残余 (M_crit)，内部子宇宙局域熵重置降低 7602 倍 (65 M☉)。" },
+            { short: "6. 暴胀新生", kicker: "第 6 / 7 幕 · 卡斯库顿暴胀与星系", title: "210.6 MeV 重加热、恢复 4D 与新一代恒星", desc: "独立子宇宙暴胀释放出属于自己的 447.7 μHz 引力波壳层，谱维度恢复 d_s: 2 → 4，并孕育出新一代星系。" },
+            { short: "7. 反弹+宇宙树", kicker: "第 7 / 7 幕 · 全景 3D 多重宇宙", title: "初始反弹脊柱 + 3D 熵树 vs 托尔曼发散", desc: "早期反弹周期生长出 3D 分支树 (Gen 0 → Gen 3)，每条新分支重置局域熵且满足全局第二定律；红色线性托尔曼链则在第 20 周期发散至 2115 倍。" }
+          ]
+        }
+      };
+
+      let lang = "ru";
+      let tGlobal = 0.0;
+      let playing = true;
+      let speed = 1.0;
+      let autoOrbit = true;
+      let showRipples = true;
+      let echoView = "td";
+      let yaw = -0.55;
+      let pitch = 0.40;
+      let camDist = 375;
+      let dragging = false;
+      let lastX = 0, lastY = 0;
+
+      function makeStars(count, spread, seed) {
+        let s = seed;
+        const rand = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+        const arr = [];
+        for (let i = 0; i < count; i++) {
+          const theta = rand() * Math.PI * 2, phi = Math.acos(2 * rand() - 1), r = spread * (0.38 + 0.62 * rand());
+          arr.push({ x: r * Math.sin(phi) * Math.cos(theta), y: r * Math.cos(phi) * 0.72, z: r * Math.sin(phi) * Math.sin(theta), size: 0.7 + rand() * 1.9, alpha: 0.22 + rand() * 0.72, tw: rand() * 6.28, hue: rand() > 0.68 ? "#bae6fd" : (rand() > 0.38 ? "#fde68a" : "#ffffff") });
+        }
+        return arr;
+      }
+      const BG_STARS = makeStars(320, 680, 7771);
+
+      const GALAXY_STARS = (() => {
+        let s = 31415;
+        const rand = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+        const arr = [];
+        for (let i = 0; i < 180; i++) {
+          const arm = i % 2, u = Math.sqrt(rand()), r = 24 + u * 130, ang = arm * Math.PI + u * 3.4 + (rand() - 0.5) * 0.55;
+          arr.push({ r, ang, y: (rand() - 0.5) * (10 - 6 * u), col: rand() > 0.4 ? "#7dd3fc" : "#fcd34d", sz: 1.0 + rand() * 1.8 });
+        }
+        return arr;
+      })();
+
+      const TREE_NODES = (() => {
+        const nodes = [];
+        const add = (id, gen, x, y, z, r, col, parentIdx) => nodes.push({ id, gen, x, y, z, r, col, parentIdx });
+        add("G0", 0, 0, -95, 0, 14, "#fbbf24", -1);
+        [[-88, -28, -32], [14, -22, 84], [82, -26, -46]].forEach((p, i) => {
+          const idx1 = nodes.length;
+          add("G1-" + i, 1, p[0], p[1], p[2], 10.2, "#38bdf8", 0);
+          for (let j = 0; j < 2; j++) {
+            const a = (i * 2.1 + j * 1.1) + 0.4, x2 = p[0] + Math.cos(a) * 46, z2 = p[2] + Math.sin(a) * 46, y2 = 34 + (j - 0.5) * 14;
+            const idx2 = nodes.length;
+            add("G2-" + i + j, 2, x2, y2, z2, 7.2, "#34d399", idx1);
+            for (let k = 0; k < 2; k++) {
+              const a3 = a + (k - 0.5) * 0.9;
+              add("G3-" + i + j + k, 3, x2 + Math.cos(a3) * 28, 86 + k * 12, z2 + Math.sin(a3) * 28, 4.6, "#c084fc", idx2);
+            }
+          }
+        });
+        return nodes;
+      })();
+
+      const clamp01 = (v) => Math.max(0, Math.min(1, v));
+      const smooth = (a, b, x) => { const u = clamp01((x - a) / (b - a)); return u * u * (3 - 2 * u); };
+
+      function getActIndex(t) {
+        for (let i = 0; i < 7; i++) {
+          if (t < ACTS_T[i + 1] || i === 6) return i;
+        }
+        return 6;
+      }
+
+      function cssVar(name, fallback) {
+        const val = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+        return val || fallback;
+      }
+
+      function setupCanvas(id) {
+        const canvas = document.getElementById(id);
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.max(260, Math.floor(rect.width)), h = Math.max(180, Math.floor(rect.height));
+        if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+          canvas.width = Math.floor(w * dpr); canvas.height = Math.floor(h * dpr);
+        }
+        const ctx = canvas.getContext("2d");
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w, h };
+      }
+
+      function project3D(x, y, z, cx, cy, fov) {
+        const cyaw = Math.cos(yaw), syaw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+        const x1 = x * cyaw - z * syaw, z1 = x * syaw + z * cyaw;
+        const y2 = y * cp - z1 * sp, z2 = y * sp + z1 * cp;
+        const dz = z2 + camDist;
+        if (dz < 22) return null;
+        const scale = fov / dz;
+        return { sx: cx + x1 * scale, sy: cy + y2 * scale, s: scale, depth: dz };
+      }
+
+      function drawBloom(ctx, sx, sy, radius, innerCol, outerCol) {
+        if (radius <= 0.8) return;
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+        const g = ctx.createRadialGradient(sx, sy, radius * 0.06, sx, sy, radius);
+        g.addColorStop(0, innerCol); g.addColorStop(0.45, outerCol); g.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(sx, sy, radius, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+
+      function drawWireSphere(ctx, cx, cy, centerX, centerY, centerZ, radius, fov, strokeStyle, rings = 6, segs = 20) {
+        ctx.strokeStyle = strokeStyle; ctx.lineWidth = 1;
+        for (let r = 1; r < rings; r++) {
+          const phi = (r / rings) * Math.PI, yr = centerY + radius * Math.cos(phi), rr = radius * Math.sin(phi);
+          ctx.beginPath(); let started = false;
+          for (let s = 0; s <= segs; s++) {
+            const th = (s / segs) * Math.PI * 2;
+            const p = project3D(centerX + rr * Math.cos(th), yr, centerZ + rr * Math.sin(th), cx, cy, fov);
+            if (!p) { started = false; continue; }
+            if (!started) { ctx.moveTo(p.sx, p.sy); started = true; } else ctx.lineTo(p.sx, p.sy);
+          }
+          ctx.stroke();
+        }
+        for (let m = 0; m < 6; m++) {
+          const th = (m / 6) * Math.PI;
+          ctx.beginPath(); let started = false;
+          for (let s = 0; s <= segs; s++) {
+            const phi = (s / segs) * Math.PI * 2;
+            const p = project3D(centerX + radius * Math.sin(phi) * Math.cos(th), centerY + radius * Math.cos(phi), centerZ + radius * Math.sin(phi) * Math.sin(th), cx, cy, fov);
+            if (!p) { started = false; continue; }
+            if (!started) { ctx.moveTo(p.sx, p.sy); started = true; } else ctx.lineTo(p.sx, p.sy);
+          }
+          ctx.stroke();
+        }
+      }
+
+      function draw3DRing(ctx, cx, cy, ox, oy, oz, rad, fov, col, width = 1.5) {
+        ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = width; ctx.beginPath();
+        let started = false;
+        for (let s = 0; s <= 40; s++) {
+          const th = (s / 40) * Math.PI * 2;
+          const p = project3D(ox + rad * Math.cos(th), oy, oz + rad * Math.sin(th), cx, cy, fov);
+          if (!p) { started = false; continue; }
+          if (!started) { ctx.moveTo(p.sx, p.sy); started = true; } else ctx.lineTo(p.sx, p.sy);
+        }
+        ctx.stroke(); ctx.restore();
+      }
+
+      function computeTelemetry(t) {
+        const massKey = document.getElementById("sel-mass").value;
+        const pInfo = PHYS.parents[massKey];
+        const uvDown = smooth(0.18, 0.45, t) + smooth(0.02, 0.08, t) * (1 - smooth(0.08, 0.14, t)) * 0.5;
+        const uvUp = smooth(0.73, 0.85, t);
+        const ds = Math.max(2.0, Math.min(4.0, 4.0 - 2.0 * clamp01(uvDown) * (1.0 - uvUp)));
+        let xOverEll = "—";
+        if (t >= 0.55 && t < 0.73) {
+          const u = clamp01((t - 0.55) / 0.16);
+          xOverEll = (t >= 0.62 && t <= 0.68) ? "1.000 (pinch!)" : (0.35 + 1.25 * u).toFixed(3);
+        } else if (t >= 0.73) { xOverEll = "detached"; }
+        return { pInfo, ds, xOverEll };
+      }
+
+      function render3DScene(nowSec) {
+        const { ctx, w, h } = setupCanvas("scene3d");
+        const cx = w * 0.5, cy = h * 0.49, fov = Math.min(w, h) * 0.94, tr = I18N[lang], actIdx = getActIndex(tGlobal);
+        const bgGrad = ctx.createRadialGradient(cx, cy * 0.8, 15, cx, cy, Math.max(w, h) * 0.85);
+        bgGrad.addColorStop(0, "#101b3b"); bgGrad.addColorStop(0.5, "#060b1a"); bgGrad.addColorStop(1, "#010308");
+        ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, w, h);
+
+        BG_STARS.forEach((st) => {
+          const p = project3D(st.x, st.y, st.z, cx, cy, fov);
+          if (!p) return;
+          ctx.globalAlpha = st.alpha * (0.65 + 0.35 * Math.sin(nowSec * 1.8 + st.tw));
+          ctx.fillStyle = st.hue; ctx.beginPath(); ctx.arc(p.sx, p.sy, Math.max(0.6, st.size * p.s * 0.8), 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+
+        const bouncePhaseAlpha = 1.0 - smooth(0.26, 0.34, tGlobal);
+        const mainBhAlpha = smooth(0.25, 0.33, tGlobal) * (1.0 - smooth(0.83, 0.90, tGlobal));
+        const treeAlpha = smooth(0.83, 0.90, tGlobal);
+
+        if (bouncePhaseAlpha > 0.01) {
+          ctx.save(); ctx.globalAlpha = bouncePhaseAlpha;
+          const phase = clamp01(tGlobal / 0.28) * 3.0, cycIdx = Math.min(3, Math.floor(phase) + 1), cycFrac = phase - Math.floor(phase);
+          const crunch = Math.abs(cycFrac - 0.5) * 2.0, rUniverse = 34 + 92 * crunch * (0.75 + 0.25 * (cycIdx / 3));
+          const pCenter = project3D(0, 0, 0, cx, cy, fov);
+          if (pCenter) {
+            const atBounce = Math.exp(-Math.pow((cycFrac - 0.5) / 0.12, 2));
+            drawBloom(ctx, pCenter.sx, pCenter.sy, (55 + 95 * atBounce) * pCenter.s, atBounce > 0.3 ? "rgba(255,255,255,0.95)" : "rgba(254,240,138,0.85)", "rgba(249,115,22,0.35)");
+            drawWireSphere(ctx, cx, cy, 0, 0, 0, rUniverse, fov, "rgba(56,189,248,0.36)", 7, 20);
+          }
+          if (showRipples) {
+            for (let wv = 0; wv < 3; wv++) {
+              const rWave = ((nowSec * 65 + wv * 68) % 210), al = Math.max(0, 0.7 - rWave / 210);
+              draw3DRing(ctx, cx, cy, 0, 0, 0, rWave, fov, `rgba(103,232,249,${al.toFixed(2)})`, 1.6);
+            }
+          }
+          const budShow = smooth(0.15, 0.25, tGlobal);
+          if (budShow > 0.02) {
+            [[76, -32, 30], [-72, 24, -44], [28, 64, 66]].forEach((b, bi) => {
+              const pBud = project3D(b[0] * budShow, b[1] * budShow, b[2] * budShow, cx, cy, fov);
+              if (!pBud) return;
+              drawBloom(ctx, pBud.sx, pBud.sy, 26 * budShow * pBud.s, "rgba(167,243,208,0.95)", "rgba(16,185,129,0.4)");
+              drawWireSphere(ctx, cx, cy, b[0] * budShow, b[1] * budShow, b[2] * budShow, 14 * budShow, fov, "rgba(52,211,153,0.6)", 4, 12);
+              if (bi === 0) { ctx.font = "12px sans-serif"; ctx.fillStyle = "#6ee7b7"; ctx.fillText(tr.canvasTxt.firstBuds, pBud.sx + 16, pBud.sy - 8); }
+            });
+          }
+          if (pCenter) { ctx.font = "12px monospace"; ctx.fillStyle = "#fde68a"; ctx.fillText(`${tr.canvasTxt.cycleWord} ${cycIdx}: M ≈ ${(0.38 * Math.pow(1.666, cycIdx - 1)).toFixed(2)} M☉`, pCenter.sx + 20, pCenter.sy - 46); }
+          ctx.restore();
+        }
+
+        if (mainBhAlpha > 0.01) {
+          ctx.save(); ctx.globalAlpha = mainBhAlpha;
+          const echoMode = smooth(0.40, 0.46, tGlobal) * (1.0 - smooth(0.56, 0.62, tGlobal));
+          const bubbleGrow = smooth(0.56, 0.68, tGlobal), pinchProg = smooth(0.62, 0.72, tGlobal), detached = smooth(0.66, 0.76, tGlobal), inflateProg = smooth(0.72, 0.85, tGlobal);
+          const parentY = -48 - 22 * detached, rCore = 19 + 8 * echoMode, rPh = 56 + 14 * echoMode, wellDepth = 46;
+          for (let ri = 1; ri <= 11; ri++) {
+            const rr = 14 + (ri / 11) * 155, yW = parentY + wellDepth * (1.0 - (rr * rr * rr) / (rr * rr * rr + 32000));
+            draw3DRing(ctx, cx, cy, 0, yW, 0, rr, fov, "rgba(56,189,248,0.23)", 1);
+          }
+          const galAlpha = 1.0 - smooth(0.45, 0.62, tGlobal);
+          if (galAlpha > 0.02) {
+            GALAXY_STARS.forEach((gs) => {
+              const ang = gs.ang + nowSec * (0.35 + 14 / gs.r), rr = gs.r, yG = parentY + wellDepth * (1.0 - (rr * rr * rr) / (rr * rr * rr + 32000)) + gs.y;
+              const p = project3D(rr * Math.cos(ang), yG, rr * Math.sin(ang), cx, cy, fov);
+              if (!p) return;
+              ctx.globalAlpha = mainBhAlpha * galAlpha * 0.85; ctx.fillStyle = gs.col;
+              ctx.beginPath(); ctx.arc(p.sx, p.sy, Math.max(0.9, gs.sz * p.s), 0, Math.PI * 2); ctx.fill();
+            });
+            ctx.globalAlpha = mainBhAlpha;
+          }
+          const coreY = parentY + wellDepth * 0.62, pCore = project3D(0, coreY, 0, cx, cy, fov);
+          if (pCore) {
+            drawWireSphere(ctx, cx, cy, 0, coreY, 0, rPh, fov, "rgba(251, 113, 133, 0.34)", 5, 16);
+            drawBloom(ctx, pCore.sx, pCore.sy, rCore * pCore.s * 2.4, "rgba(254, 240, 138, 0.96)", "rgba(249, 115, 22, 0.36)");
+            drawWireSphere(ctx, cx, cy, 0, coreY, 0, rCore, fov, "rgba(253, 224, 71, 0.58)", 4, 14);
+            if (echoMode > 0.05 && showRipples) {
+              for (let e = 0; e < 3; e++) {
+                const ph = (nowSec * 1.15 + e / 3) % 1.0, ping = ph < 0.5 ? ph * 2 : 2 - ph * 2;
+                draw3DRing(ctx, cx, cy, 0, coreY, 0, rCore + ping * (rPh - rCore), fov, "rgba(253, 224, 71, 0.85)", 2.2);
+              }
+              for (let out = 0; out < 4; out++) {
+                const phOut = (nowSec * 0.72 + out / 4) % 1.0, alphaOut = (1.0 - phOut) * 0.78 * echoMode;
+                draw3DRing(ctx, cx, cy, 0, coreY, 0, rPh + phOut * 135, fov, `rgba(56, 189, 248, ${alphaOut.toFixed(2)})`, 1.8);
+              }
+              ctx.font = "12px monospace"; ctx.fillStyle = "#fde047";
+              ctx.fillText(tr.canvasTxt.echoTrap, pCore.sx + rPh * pCore.s * 0.7, pCore.sy - 14);
+            } else { ctx.font = "12px sans-serif"; ctx.fillStyle = "#fde68a"; ctx.fillText(tr.canvasTxt.core, pCore.sx + 18, pCore.sy - 12); }
+          }
+          if (bubbleGrow > 0.01) {
+            const topNeckY = coreY + 12, babyY = topNeckY + 56 + 40 * detached + 22 * inflateProg, neckFactor = Math.max(0.0, 1.0 - 1.15 * pinchProg);
+            if (neckFactor > 0.03) {
+              const col = pinchProg > 0.15 ? "rgba(192, 132, 252, 0.75)" : "rgba(52, 211, 153, 0.60)";
+              for (let k = 0; k <= 9; k++) {
+                const u = k / 9, yRing = topNeckY + u * (babyY - topNeckY - 12), waist = 1.0 - 0.76 * Math.sin(u * Math.PI);
+                draw3DRing(ctx, cx, cy, 0, yRing, 0, 16 * neckFactor * waist + 26 * (1 - waist) * bubbleGrow * (u > 0.5 ? 1.2 : 0.7), fov, col, 1.2);
+              }
+            }
+            if (pinchProg > 0.08 && pinchProg < 0.92) {
+              const pFlash = project3D(0, topNeckY + 34, 0, cx, cy, fov);
+              if (pFlash) { const pulse = Math.sin(((pinchProg - 0.08) / 0.84) * Math.PI); drawBloom(ctx, pFlash.sx, pFlash.sy, 54 * pulse * pFlash.s, "rgba(255,255,255,0.98)", "rgba(192,132,252,0.65)"); }
+            }
+            const rBaby = (26 + 34 * bubbleGrow) * (1.0 + 1.4 * inflateProg), pBaby = project3D(0, babyY, 0, cx, cy, fov);
+            if (pBaby) {
+              const warmMix = smooth(0.72, 0.79, tGlobal) * (1.0 - smooth(0.79, 0.86, tGlobal));
+              drawBloom(ctx, pBaby.sx, pBaby.sy, rBaby * pBaby.s * 1.5, warmMix > 0.2 ? "rgba(253,186,116,0.9)" : "rgba(103,232,249,0.8)", warmMix > 0.2 ? "rgba(249,115,22,0.34)" : "rgba(16,185,129,0.28)");
+              drawWireSphere(ctx, cx, cy, 0, babyY, 0, rBaby, fov, "rgba(52,211,153,0.48)", 6, 18);
+              if (inflateProg > 0.15) {
+                GALAXY_STARS.slice(0, 90).forEach((gs) => {
+                  const ang = gs.ang + nowSec * 0.6, rad = (gs.r / 155) * rBaby * 0.75 * inflateProg;
+                  const p = project3D(rad * Math.cos(ang), babyY + gs.y * 0.8, rad * Math.sin(ang), cx, cy, fov);
+                  if (!p) return;
+                  ctx.globalAlpha = mainBhAlpha * inflateProg * 0.9; ctx.fillStyle = gs.col;
+                  ctx.beginPath(); ctx.arc(p.sx, p.sy, Math.max(0.9, gs.sz * p.s), 0, Math.PI * 2); ctx.fill();
+                });
+                ctx.globalAlpha = mainBhAlpha;
+                if (showRipples) draw3DRing(ctx, cx, cy, 0, babyY, 0, rBaby * (0.9 + 0.55 * ((nowSec * 0.8) % 1.0)), fov, "rgba(103,232,249,0.5)", 1.5);
+              }
+              ctx.font = "12px sans-serif"; ctx.fillStyle = "#6ee7b7"; ctx.fillText(tr.canvasTxt.baby, pBaby.sx + 20, pBaby.sy + 14);
+            }
+          }
+          ctx.restore();
+        }
+
+        if (treeAlpha > 0.01) {
+          ctx.save(); ctx.globalAlpha = treeAlpha;
+          const spinePts = [
+            { x: -125, y: -115, z: -20, r: 5.5, col: "#f97316", lbl: "C1" },
+            { x: -75, y: -108, z: -10, r: 7.5, col: "#fbbf24", lbl: "C2" },
+            { x: -28, y: -100, z: 0,   r: 10.5, col: "#34d399", lbl: "C3 (M_baby)" }
+          ].map((sp) => ({ sp, p: project3D(sp.x, sp.y, sp.z, cx, cy, fov) }));
+          ctx.strokeStyle = "rgba(251, 191, 36, 0.55)"; ctx.lineWidth = 1.6; ctx.beginPath();
+          let sFirst = true;
+          spinePts.forEach(({ p }) => { if (!p) return; if (sFirst) { ctx.moveTo(p.sx, p.sy); sFirst = false; } else ctx.lineTo(p.sx, p.sy); });
+          const pG0 = project3D(TREE_NODES[0].x, TREE_NODES[0].y, TREE_NODES[0].z, cx, cy, fov);
+          if (pG0) ctx.lineTo(pG0.sx, pG0.sy);
+          ctx.stroke();
+          spinePts.forEach(({ sp, p }) => {
+            if (!p) return;
+            drawBloom(ctx, p.sx, p.sy, sp.r * 2.2 * p.s, "#ffffff", sp.col + "77");
+            ctx.fillStyle = sp.col; ctx.beginPath(); ctx.arc(p.sx, p.sy, Math.max(2.5, sp.r * 0.7 * p.s), 0, Math.PI * 2); ctx.fill();
+            ctx.font = "12px monospace"; ctx.fillStyle = "#fde68a"; ctx.fillText(sp.lbl, p.sx - 12, p.sy - 12);
+          });
+          const projNodes = TREE_NODES.map((nd) => ({ nd, p: project3D(nd.x, nd.y, nd.z, cx, cy, fov) }));
+          ctx.lineWidth = 1.6;
+          projNodes.forEach(({ nd, p }) => {
+            if (nd.parentIdx < 0 || !p) return;
+            const pp = projNodes[nd.parentIdx].p; if (!pp) return;
+            const grad = ctx.createLinearGradient(pp.sx, pp.sy, p.sx, p.sy);
+            grad.addColorStop(0, "rgba(251, 191, 36, 0.65)"); grad.addColorStop(0.5, "rgba(192, 132, 252, 0.55)"); grad.addColorStop(1, "rgba(56, 189, 248, 0.75)");
+            ctx.strokeStyle = grad; ctx.beginPath(); ctx.moveTo(pp.sx, pp.sy); ctx.lineTo(p.sx, p.sy); ctx.stroke();
+          });
+          projNodes.filter((item) => item.p).sort((a, b) => b.p.depth - a.p.depth).forEach(({ nd, p }) => {
+            const rad = nd.r * p.s * (1.0 + 0.08 * Math.sin(nowSec * 2.4 + nd.gen));
+            drawBloom(ctx, p.sx, p.sy, rad * 2.3, "#ffffff", nd.col + "88");
+            ctx.fillStyle = nd.col; ctx.beginPath(); ctx.arc(p.sx, p.sy, Math.max(2.6, rad * 0.72), 0, Math.PI * 2); ctx.fill();
+            if (nd.gen <= 1) { ctx.font = "12px monospace"; ctx.fillStyle = "#e2e8f0"; ctx.fillText(`${tr.canvasTxt.gen} ${nd.gen}`, p.sx + rad + 4, p.sy + 4); }
+          });
+          ctx.font = "12px sans-serif";
+          ctx.fillStyle = "#34d399"; ctx.fillText("✓ " + tr.canvasTxt.treeGood, 14, h - 56);
+          ctx.fillStyle = "#fb7185"; ctx.fillText("✗ " + tr.canvasTxt.tolmanBad, 14, h - 38);
+          ctx.restore();
+        }
+
+        const tel = computeTelemetry(tGlobal), actObj = tr.acts[actIdx];
+        document.getElementById("hud-stage-badge").textContent = actObj.short;
+        document.getElementById("hud-vars").textContent = `d_s=${tel.ds.toFixed(2)} · x/ℓ=${tel.xOverEll} · f_echo=${PHYS.echo.comb_Hz} Hz · f_bounce=${PHYS.f_peak_uHz} μHz`;
+      }
+
+      function renderEchoOscilloscope(nowSec) {
+        const { ctx, w, h } = setupCanvas("canvas-echo");
+        const tr = I18N[lang], bg = cssVar("--content", "#162035"), fg = cssVar("--foreground", "#f1f5f9"), muted = cssVar("--muted-foreground", "#94a3b8"), border = cssVar("--border", "#25344d");
+        const cWave = "#38bdf8", cPeak = "#fbbf24";
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+        const padL = 40, padR = 14, padT = 22, padB = 30, pw = w - padL - padR, ph = h - padT - padB;
+        if (echoView === "td") {
+          const yMid = padT + ph * 0.5;
+          ctx.strokeStyle = border; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(padL, yMid); ctx.lineTo(w - padR, yMid); ctx.stroke();
+          ctx.strokeStyle = cWave; ctx.lineWidth = 1.8; ctx.beginPath();
+          for (let i = 0; i <= 320; i++) {
+            const tM = (i / 320) * 780.0; let amp = 0.0;
+            PHYS.echo.pulses.forEach((p, idx) => { const dt = tM - p.tM, width = 9.0 + idx * 5.0; amp += p.amp * Math.exp(-(dt * dt) / (2 * width * width)) * Math.cos(dt * 0.55); });
+            const px = padL + (i / 320) * pw, py = yMid - amp * (ph * 1.45);
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+          const scanFrac = (tGlobal >= 0.40 && tGlobal <= 0.62) ? ((tGlobal - 0.40) / 0.22) : ((nowSec * 0.18) % 1.0), scanX = padL + scanFrac * pw;
+          ctx.strokeStyle = cPeak; ctx.lineWidth = 1.6; ctx.setLineDash([4, 3]);
+          ctx.beginPath(); ctx.moveTo(scanX, padT); ctx.lineTo(scanX, h - padB); ctx.stroke(); ctx.setLineDash([]);
+          ctx.font = "12px monospace"; ctx.fillStyle = cPeak;
+          PHYS.echo.pulses.slice(0, 3).forEach((p, i) => { ctx.fillText(i === 0 ? "RD" : `E${i}`, padL + (p.tM / 780.0) * pw - 6, padT + 10); });
+          ctx.font = "12px sans-serif"; ctx.fillStyle = muted; ctx.fillText(tr.canvasTxt.timeLbl, w * 0.5 - 55, h - 8);
+        } else {
+          ctx.strokeStyle = border; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(padL, h - padB); ctx.lineTo(w - padR, h - padB); ctx.stroke();
+          PHYS.echo.fftTeethHz.forEach((fz, idx) => {
+            const px = padL + ((fz - 1000) / 5800) * pw, env = Math.exp(-Math.pow((fz - 3400) / 1700, 2)), barH = ph * 0.85 * env * (0.85 + 0.15 * Math.sin(nowSec * 3.0 + idx));
+            ctx.strokeStyle = cPeak; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(px, h - padB); ctx.lineTo(px, h - padB - barH); ctx.stroke();
+            ctx.fillStyle = cWave; ctx.beginPath(); ctx.arc(px, h - padB - barH, 3.5, 0, Math.PI * 2); ctx.fill();
+          });
+          ctx.font = "12px sans-serif"; ctx.fillStyle = fg; ctx.fillText(tr.canvasTxt.peaksLbl, padL + 8, padT + 6);
+          ctx.fillStyle = muted; ctx.fillText(tr.canvasTxt.freqLbl, w * 0.5 - 35, h - 8);
+        }
+      }
+
+      function renderCosmoComb(nowSec) {
+        const { ctx, w, h } = setupCanvas("canvas-cosmo");
+        const tr = I18N[lang], bg = cssVar("--content", "#162035"), muted = cssVar("--muted-foreground", "#94a3b8"), border = cssVar("--border", "#25344d");
+        const cSpec = "#34d399", cBand = "#38bdf8";
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+        const padL = 44, padR = 14, padT = 22, padB = 30, pw = w - padL - padR, ph = h - padT - padB;
+        const lfMin = -8.0, lfMax = -1.5, loMin = -23.0, loMax = -9.5;
+        const xOf = (lf) => padL + ((lf - lfMin) / (lfMax - lfMin)) * pw;
+        const yOf = (lo) => padT + ((loMax - Math.max(loMin, Math.min(loMax, lo))) / (loMax - loMin)) * ph;
+        const xU1 = xOf(-5.2), xU2 = xOf(-2.2), yU = yOf(-16.0);
+        ctx.fillStyle = "rgba(56, 189, 248, 0.13)"; ctx.fillRect(xU1, padT, xU2 - xU1, yU - padT);
+        ctx.strokeStyle = cBand; ctx.lineWidth = 1; ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.moveTo(xU1, yU); ctx.lineTo(xU2, yU); ctx.stroke(); ctx.setLineDash([]);
+        const nTeethActive = tGlobal < 0.08 ? 1 : (tGlobal < 0.16 ? 2 : (tGlobal < 0.25 ? 4 : 6)), lfMain = Math.log10(447.69e-6);
+        ctx.strokeStyle = border; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(padL, h - padB); ctx.lineTo(w - padR, h - padB); ctx.stroke();
+        for (let k = 0; k < 6; k++) {
+          const lfTooth = lfMain - k * 0.22, loPeak = -10.87 - k * 0.58, active = k < nTeethActive;
+          ctx.strokeStyle = active ? cSpec : border; ctx.lineWidth = active ? 2.4 : 1.2; ctx.beginPath();
+          for (let i = 0; i <= 50; i++) {
+            const lf = lfTooth - 0.8 + (i / 50) * 1.6, d = lf - lfTooth, lo = loPeak - 1.6 * d * d - (d > 0 ? 3.5 * d : 0);
+            if (lo < loMin - 1) continue;
+            const px = xOf(lf), py = yOf(lo);
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+          if (active) {
+            ctx.fillStyle = k === 0 ? "#fbbf24" : cSpec;
+            ctx.beginPath(); ctx.arc(xOf(lfTooth), yOf(loPeak), k === 0 ? 4.5 : 3.2, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+        const pNanoX = xOf(-7.5), pNanoY = yOf(-22.0);
+        ctx.fillStyle = "#fb7185"; ctx.beginPath(); ctx.arc(pNanoX, pNanoY, 4, 0, Math.PI * 2); ctx.fill();
+        ctx.font = "12px monospace"; ctx.fillText("NANOGrav ≈0", pNanoX - 4, pNanoY - 8);
+        ctx.font = "12px sans-serif"; ctx.fillStyle = cBand; ctx.fillText(tr.canvasTxt.uaresBox, xU1 + 6, padT + 12);
+        ctx.fillStyle = muted; ctx.fillText("f (10 nHz → 30 mHz)", w * 0.5 - 50, h - 8);
+        ctx.fillText("10⁻¹¹", 4, yOf(-11) + 4); ctx.fillText("10⁻¹⁶", 4, yOf(-16) + 4);
+      }
+
+      function syncUI() {
+        const tr = I18N[lang], actIdx = getActIndex(tGlobal), actObj = tr.acts[actIdx], tel = computeTelemetry(tGlobal);
+        document.documentElement.lang = lang;
+        document.getElementById("t-title").textContent = tr.title;
+        document.getElementById("t-badge").textContent = tr.badge;
+        document.getElementById("t-subtitle").textContent = tr.subtitle;
+        document.getElementById("hud-hint").textContent = tr.hintDrag;
+        document.getElementById("btn-ripples").textContent = showRipples ? tr.ripplesOn : tr.ripplesOff;
+        document.getElementById("btn-orbit").textContent = autoOrbit ? tr.orbitOn : tr.orbitOff;
+        document.getElementById("btn-cam-reset").textContent = tr.camReset;
+        document.getElementById("btn-play").textContent = playing ? tr.pause : tr.play;
+        document.getElementById("btn-prev").textContent = tr.prev;
+        document.getElementById("btn-next").textContent = tr.next;
+        document.getElementById("t-parent-lbl").textContent = tr.parentLbl;
+        document.querySelectorAll(".cam-preset").forEach((b) => { b.textContent = tr.camPresets[b.dataset.cam]; });
+        document.getElementById("t-stage-kicker").textContent = actObj.kicker;
+        document.getElementById("t-stage-title").textContent = actObj.title;
+        document.getElementById("t-stage-desc").textContent = actObj.desc;
+        document.getElementById("t-cycle-hdr").textContent = tr.cycleHdr;
+        document.getElementById("t-cycle-body").innerHTML = tr.cycleBody;
+        document.getElementById("t-metrics-hdr").textContent = tr.metricsHdr;
+        document.getElementById("m-lbl-mbaby").textContent = tr.lblMbaby;
+        document.getElementById("m-lbl-mcrit").textContent = tr.lblMcrit;
+        document.getElementById("m-lbl-pinch").textContent = tr.lblPinch;
+        document.getElementById("m-lbl-ds").textContent = tr.lblDs;
+        document.getElementById("m-lbl-reset").textContent = tr.lblReset;
+        document.getElementById("m-lbl-tolman").textContent = tr.lblTolman;
+        document.getElementById("m-val-pinch").textContent = tel.xOverEll;
+        document.getElementById("m-val-ds").textContent = tel.ds.toFixed(2);
+        document.getElementById("m-val-reset").textContent = tel.pInfo.reset;
+        document.getElementById("m-val-tolman").textContent = tr.tolmanVal;
+        document.getElementById("t-disclaimer").textContent = tr.disclaimer;
+        document.getElementById("e1-title").textContent = tr.e1Title;
+        document.getElementById("e1-sub").textContent = tr.e1Sub;
+        document.getElementById("e2-title").textContent = tr.e2Title;
+        document.getElementById("e2-sub").textContent = tr.e2Sub;
+        document.getElementById("timeline").value = Math.round(tGlobal * 1000);
+        document.getElementById("t-pct").textContent = Math.round(tGlobal * 100) + "%";
+        document.querySelectorAll(".lang-btn").forEach((btn) => { btn.className = "lang-btn" + (btn.dataset.lang === lang ? " active" : ""); });
+        document.querySelectorAll(".echo-btn").forEach((btn) => { btn.className = "echo-btn" + (btn.dataset.echo === echoView ? " active" : ""); });
+
+        const stepper = document.getElementById("stage-stepper");
+        if (stepper.children.length !== 7) {
+          stepper.innerHTML = "";
+          for (let i = 0; i < 7; i++) {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.addEventListener("click", () => { tGlobal = ACTS_T[i] + 0.02; syncUI(); });
+            stepper.appendChild(b);
+          }
+        }
+        Array.from(stepper.children).forEach((b, i) => {
+          b.textContent = tr.acts[i].short;
+          b.className = "btn" + (i === actIdx ? " btn-primary" : "");
+          b.style.overflow = "hidden"; b.style.textOverflow = "ellipsis"; b.style.whiteSpace = "nowrap";
+        });
+      }
+
+      const canvasEl = document.getElementById("scene3d");
+      canvasEl.addEventListener("pointerdown", (e) => { dragging = true; lastX = e.clientX; lastY = e.clientY; canvasEl.setPointerCapture(e.pointerId); });
+      canvasEl.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        yaw += (e.clientX - lastX) * 0.008;
+        pitch = Math.max(-1.35, Math.min(1.35, pitch + (e.clientY - lastY) * 0.008));
+        lastX = e.clientX; lastY = e.clientY;
+      });
+      const stopDrag = () => { dragging = false; };
+      canvasEl.addEventListener("pointerup", stopDrag); canvasEl.addEventListener("pointercancel", stopDrag);
+      canvasEl.addEventListener("wheel", (e) => { e.preventDefault(); camDist = Math.max(175, Math.min(720, camDist + e.deltaY * 0.35)); }, { passive: false });
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => { btn.addEventListener("click", () => { lang = btn.dataset.lang; syncUI(); }); });
+      document.querySelectorAll(".echo-btn").forEach((btn) => { btn.addEventListener("click", () => { echoView = btn.dataset.echo; syncUI(); }); });
+      document.querySelectorAll(".cam-preset").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const c = btn.dataset.cam;
+          if (c === "cinema") { yaw = -0.55; pitch = 0.40; camDist = 375; }
+          if (c === "core")   { tGlobal = 0.48; yaw = -0.35; pitch = 0.55; camDist = 270; syncUI(); }
+          if (c === "throat") { tGlobal = 0.63; yaw = -0.20; pitch = 0.18; camDist = 320; syncUI(); }
+          if (c === "tree")   { tGlobal = 0.90; yaw = -0.55; pitch = 0.32; camDist = 415; syncUI(); }
+        });
+      });
+
+      document.getElementById("theme-toggle").addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme") || "dark";
+        document.documentElement.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
+      });
+      document.getElementById("btn-ripples").addEventListener("click", () => { showRipples = !showRipples; syncUI(); });
+      document.getElementById("btn-orbit").addEventListener("click", () => { autoOrbit = !autoOrbit; syncUI(); });
+      document.getElementById("btn-cam-reset").addEventListener("click", () => { yaw = -0.55; pitch = 0.40; camDist = 375; });
+      document.getElementById("btn-play").addEventListener("click", () => { playing = !playing; syncUI(); });
+      document.getElementById("btn-prev").addEventListener("click", () => { const cur = getActIndex(tGlobal); tGlobal = ACTS_T[Math.max(0, cur - 1)] + 0.02; syncUI(); });
+      document.getElementById("btn-next").addEventListener("click", () => { const cur = getActIndex(tGlobal); tGlobal = ACTS_T[Math.min(6, cur + 1)] + 0.02; syncUI(); });
+      document.getElementById("btn-speed").addEventListener("click", () => { speed = speed === 1.0 ? 2.0 : (speed === 2.0 ? 0.5 : 1.0); document.getElementById("btn-speed").textContent = speed.toFixed(1) + "×"; });
+      document.getElementById("timeline").addEventListener("input", (e) => { tGlobal = parseFloat(e.target.value) / 1000.0; syncUI(); });
+      document.getElementById("sel-mass").addEventListener("change", syncUI);
+
+      let lastTs = performance.now(), lastSyncedAct = -1;
+      function frame(ts) {
+        const dt = Math.min(0.05, (ts - lastTs) / 1000.0); lastTs = ts;
+        if (playing) {
+          tGlobal += dt * 0.032 * speed; if (tGlobal > 1.0) tGlobal = 0.0;
+          document.getElementById("timeline").value = Math.round(tGlobal * 1000);
+          document.getElementById("t-pct").textContent = Math.round(tGlobal * 100) + "%";
+        }
+        if (autoOrbit && !dragging) yaw += dt * 0.22;
+        const curAct = getActIndex(tGlobal);
+        if (curAct !== lastSyncedAct) { lastSyncedAct = curAct; syncUI(); }
+        const nowSec = ts * 0.001;
+        render3DScene(nowSec); renderEchoOscilloscope(nowSec); renderCosmoComb(nowSec);
+        requestAnimationFrame(frame);
+      }
+      syncUI();
+      requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+</html>
