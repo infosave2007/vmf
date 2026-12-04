@@ -14261,7 +14261,13 @@
         "verification/nvg_frontier41_bridge8soft_heldout_and_vector_weakening_j0614_audit.py",
         "verification/nvg_frontier41_bridge8soft_heldout_and_vector_weakening_j0614_audit_results.json",
         "verification/nvg_frontier42_coupled_w_gauge_gr_monopole_nogo_audit.py",
-        "verification/nvg_frontier42_coupled_w_gauge_gr_monopole_nogo_audit_results.json"
+        "verification/nvg_frontier42_coupled_w_gauge_gr_monopole_nogo_audit_results.json",
+        "verification/nvg_frontier43_microphysical_j0614_delta_isobar_w_portal_audit.py",
+        "verification/nvg_frontier43_microphysical_j0614_delta_isobar_w_portal_audit_results.json",
+        "verification/nvg_frontier44_rhf_one_pion_exchange_symmetry_energy_audit.py",
+        "verification/nvg_frontier44_rhf_one_pion_exchange_symmetry_energy_audit_results.json",
+        "verification/nvg_frontier45_dark_sector_w_phase_transition_gw_baryo_wd_unification.py",
+        "verification/nvg_frontier45_dark_sector_w_phase_transition_gw_baryo_wd_unification_results.json"
       ],
       "outputs": [],
       "tests": [],
@@ -14547,6 +14553,142 @@
         "verification/test_nvg_cycle13_frontiers.py"
       ],
       "deprecation": "Cycle-13 zero-evidence artifact (nvg_frontier42_coupled_w_gauge_gr_monopole_nogo_audit_results.json).",
+      "quarantine": null
+    },
+    "verification/nvg_frontier43_microphysical_j0614_delta_isobar_w_portal_audit.py": {
+      "kind": "script",
+      "role": "validation",
+      "status": "maintained",
+      "evidence_weight": 0.0,
+      "description": "Frontier 43: Microphysical Delta(1232) isobar quartet vs monotonic two-condensate portal audit for PSR J0614-3329 on Bridge8-Soft.",
+      "producer": null,
+      "consumers": [
+        "verification/test_nvg_cycle13_frontiers.py"
+      ],
+      "inputs": [
+        "verification/nvg_frontier40_joint_heldout_bridge8_and_type2_hayward_audit.py",
+        "verification/nvg_frontier41_bridge8soft_heldout_and_vector_weakening_j0614_audit.py",
+        "verification/nvg_frontier41_bridge8soft_heldout_and_vector_weakening_j0614_audit_results.json",
+        "verification/nvg_two_condensate_unified_audit.py"
+      ],
+      "outputs": [
+        "verification/nvg_frontier43_microphysical_j0614_delta_isobar_w_portal_audit_results.json"
+      ],
+      "tests": [
+        "verification/test_nvg_cycle13_frontiers.py"
+      ],
+      "deprecation": "Cycle-13 zero-evidence module (nvg_frontier43_microphysical_j0614_delta_isobar_w_portal_audit.py).",
+      "quarantine": null
+    },
+    "verification/nvg_frontier43_microphysical_j0614_delta_isobar_w_portal_audit_results.json": {
+      "kind": "artifact",
+      "role": "validation",
+      "status": "maintained",
+      "evidence_weight": 0.0,
+      "description": "Cycle-13 generated artifact for verification/nvg_frontier43_microphysical_j0614_delta_isobar_w_portal_audit.py (SPEC-v2).",
+      "producer": "verification/nvg_frontier43_microphysical_j0614_delta_isobar_w_portal_audit.py",
+      "consumers": [
+        "verification/test_nvg_cycle13_frontiers.py"
+      ],
+      "inputs": [
+        "verification/nvg_frontier43_microphysical_j0614_delta_isobar_w_portal_audit.py"
+      ],
+      "outputs": [],
+      "tests": [
+        "verification/test_nvg_cycle13_frontiers.py"
+      ],
+      "deprecation": "Cycle-13 zero-evidence artifact (nvg_frontier43_microphysical_j0614_delta_isobar_w_portal_audit_results.json).",
+      "quarantine": null
+    },
+    "verification/nvg_frontier44_rhf_one_pion_exchange_symmetry_energy_audit.py": {
+      "kind": "script",
+      "role": "validation",
+      "status": "maintained",
+      "evidence_weight": 0.0,
+      "description": "Frontier 44: Exact 3D relativistic Hartree-Fock pseudovector 1-pion exchange symmetry energy (J, L, K_sym) and Lambda_v=0 parameter-reduction audit.",
+      "producer": null,
+      "consumers": [
+        "verification/test_nvg_cycle13_frontiers.py"
+      ],
+      "inputs": [
+        "verification/nvg_frontier41_bridge8soft_heldout_and_vector_weakening_j0614_audit.py",
+        "verification/nvg_two_condensate_unified_audit.py"
+      ],
+      "outputs": [
+        "verification/nvg_frontier44_rhf_one_pion_exchange_symmetry_energy_audit_results.json"
+      ],
+      "tests": [
+        "verification/test_nvg_cycle13_frontiers.py"
+      ],
+      "deprecation": "Cycle-13 zero-evidence module (nvg_frontier44_rhf_one_pion_exchange_symmetry_energy_audit.py).",
+      "quarantine": null
+    },
+    "verification/nvg_frontier44_rhf_one_pion_exchange_symmetry_energy_audit_results.json": {
+      "kind": "artifact",
+      "role": "validation",
+      "status": "maintained",
+      "evidence_weight": 0.0,
+      "description": "Cycle-13 generated artifact for verification/nvg_frontier44_rhf_one_pion_exchange_symmetry_energy_audit.py (SPEC-v2).",
+      "producer": "verification/nvg_frontier44_rhf_one_pion_exchange_symmetry_energy_audit.py",
+      "consumers": [
+        "verification/test_nvg_cycle13_frontiers.py"
+      ],
+      "inputs": [
+        "verification/nvg_frontier44_rhf_one_pion_exchange_symmetry_energy_audit.py"
+      ],
+      "outputs": [],
+      "tests": [
+        "verification/test_nvg_cycle13_frontiers.py"
+      ],
+      "deprecation": "Cycle-13 zero-evidence artifact (nvg_frontier44_rhf_one_pion_exchange_symmetry_energy_audit_results.json).",
+      "quarantine": null
+    },
+    "verification/nvg_frontier45_dark_sector_w_phase_transition_gw_baryo_wd_unification.py": {
+      "kind": "script",
+      "role": "validation",
+      "status": "maintained",
+      "evidence_weight": 0.0,
+      "description": "Frontier 45: Secluded dark-QCD sector unification (O(3) pure-glue transition T_D*=316.71 MeV, m_WD=300-350 MeV, two-bath Delta N_eff, GW dilution, baryogenesis, void B, and DarkSide-20k/SHiP).",
+      "producer": null,
+      "consumers": [
+        "verification/test_nvg_cycle13_frontiers.py"
+      ],
+      "inputs": [
+        "verification/nvg_frontier8_cosmological_gw_comb_muares_results.json",
+        "verification/nvg_frontier13_polyakov_lattice_crossover_results.json",
+        "verification/nvg_frontier29_o3_baryogenesis_cp_audit_results.json",
+        "verification/nvg_frontier34b_dark_vector_wd_resolution_audit_results.json",
+        "verification/nvg_frontier34c_wd_em_nuclear_magnetic_portals_audit_results.json",
+        "verification/nvg_frontier35_nanograv_15yr_pta_o3_phase_transition_audit_results.json",
+        "verification/nvg_frontier37_void_intergalactic_magnetic_fields_audit_results.json"
+      ],
+      "outputs": [
+        "verification/nvg_frontier45_dark_sector_w_phase_transition_gw_baryo_wd_unification_results.json"
+      ],
+      "tests": [
+        "verification/test_nvg_cycle13_frontiers.py"
+      ],
+      "deprecation": "Cycle-13 zero-evidence module (nvg_frontier45_dark_sector_w_phase_transition_gw_baryo_wd_unification.py).",
+      "quarantine": null
+    },
+    "verification/nvg_frontier45_dark_sector_w_phase_transition_gw_baryo_wd_unification_results.json": {
+      "kind": "artifact",
+      "role": "validation",
+      "status": "maintained",
+      "evidence_weight": 0.0,
+      "description": "Cycle-13 generated artifact for verification/nvg_frontier45_dark_sector_w_phase_transition_gw_baryo_wd_unification.py (SPEC-v2).",
+      "producer": "verification/nvg_frontier45_dark_sector_w_phase_transition_gw_baryo_wd_unification.py",
+      "consumers": [
+        "verification/test_nvg_cycle13_frontiers.py"
+      ],
+      "inputs": [
+        "verification/nvg_frontier45_dark_sector_w_phase_transition_gw_baryo_wd_unification.py"
+      ],
+      "outputs": [],
+      "tests": [
+        "verification/test_nvg_cycle13_frontiers.py"
+      ],
+      "deprecation": "Cycle-13 zero-evidence artifact (nvg_frontier45_dark_sector_w_phase_transition_gw_baryo_wd_unification_results.json).",
       "quarantine": null
     }
   },

@@ -267,3 +267,51 @@ def test_frontier42_coupled_w_gauge_gr_monopole_nogo() -> None:
     assert ver["electric_baryonic_A0_stabilizes_W0"] is False
     assert ver["nonabelian_su2_monopole_smooth_core_exists"] is True
     assert ver["astrophysical_collapse_in_current_abelian_nvg_creates_regular_bh_or_baby_universe"] is False
+
+
+def test_frontier43_microphysical_delta1232_j0614() -> None:
+    d = _check_spec_v2(
+        "nvg_frontier43_microphysical_j0614_delta_isobar_w_portal_audit_results.json",
+        "nvg_frontier43_microphysical_j0614_delta_isobar_w_portal_audit.py",
+    )
+    scan = d["part_a_delta1232_quartet_scan"]
+    assert len(scan) == 8
+    assert scan[0]["spinodal_triggered"] is True
+    best = d["best_microphysical_delta_candidate"]
+    assert best["max_gibbs_duhem_rel"] < 1.0e-10
+    assert best["max_delta_fraction_at_n_le_n0"] < 1.0e-9
+    assert best["causal_core"] is True
+    assert 2.02 <= best["M_max_Msun"] <= 2.15
+    assert 12.0 <= best["R_144_static_km"] <= 12.40
+    assert best["full_8term"]["chi2_8"] < 10.0
+
+
+def test_frontier44_exact_1pi_rhf_symmetry_energy() -> None:
+    d = _check_spec_v2(
+        "nvg_frontier44_rhf_one_pion_exchange_symmetry_energy_audit_results.json",
+        "nvg_frontier44_rhf_one_pion_exchange_symmetry_energy_audit.py",
+    )
+    pa = d["part_a_exact_1pi_fock"]
+    assert pa["quadrature_rel_diff_nq14_vs_nq22"] < 1.0e-3
+    assert pa["isospin_exchange_symmetry_rel_err"] < 1.0e-12
+    canon = pa["canonical_gp_one_third"]
+    assert -12.0 < canon["Delta_L_1pi_MeV"] < -9.0
+    b8 = pa["bridge8_L60_shifted_by_canonical_1pi"]
+    assert 47.0 < b8["L_shifted_MeV"] < 52.0
+    pb = d["part_b_lambda_v_zero_parameter_reduction"]
+    assert pb["RHF_1pi_gp_one_third_Lambda_v_0"]["predicted_L_MeV"] < pb["Hartree_no_pions_Lambda_v_0"]["predicted_L_MeV"] - 2.0
+
+
+def test_frontier45_dark_sector_w_phase_transition_unification() -> None:
+    d = _check_spec_v2(
+        "nvg_frontier45_dark_sector_w_phase_transition_gw_baryo_wd_unification_results.json",
+        "nvg_frontier45_dark_sector_w_phase_transition_gw_baryo_wd_unification.py",
+    )
+    pa = d["part_a_scale_and_lattice_decoupling"]
+    assert pa["lattice_Nf2p1_smooth_crossover_undisturbed"] is True
+    assert 0.85 <= pa["ratio_m_WD_over_T_D_star"][0] <= 1.05
+    assert pa["wd_350MeV_decays_well_before_BBN_1s"] is True
+    rows = d["part_b_two_bath_xi_D_scan"]
+    assert all(r["Delta_Neff_post_WD_decay_at_BBN"] < 0.12 for r in rows)
+    assert len(d["joint_viable_xi_D_values"]) >= 2
+    assert 0.8 in d["joint_viable_xi_D_values"]
