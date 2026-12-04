@@ -361,3 +361,50 @@ def test_frontier47_dynamic_bh_interior_bounce_no_monopole() -> None:
     assert 0.31 < pc["fitted_R_min_scaling_exponent_vs_M"] < 0.36
     assert pc["K_bounce_fractional_spread"] < 0.10
     assert all(r["white_hole_horizon_reached"] and r["max_abs_H_eff"] < 1.0e-9 for r in pc["rows"])
+
+
+def test_frontier48_polymer_bh_exterior_ppn_shadow() -> None:
+    d = _check_spec_v2(
+        "nvg_frontier48_polymer_bh_exterior_ppn_shadow_qnm_audit_results.json",
+        "nvg_frontier48_polymer_bh_exterior_ppn_shadow_qnm_audit.py",
+    )
+    ctrl0 = d["control0_schwarzschild_exterior"]
+    assert abs(ctrl0["R_ph_over_M"] - 3.0) < 1.0e-3
+    assert ctrl0["max_abs_H_ext"] < 1.0e-11
+    pa = d["part_a_global_aos_ell_nvg_exterior"]
+    assert len(pa) == 4
+    assert all(r["max_abs_H_ext"] < 1.0e-9 for r in pa)
+    pb = d["part_b_cassini_ppn_constraint"]
+    assert pb["global_ell_poly_max_km"] < 1.0e-5
+    assert pb["planck_scale_passes_Cassini"] is True
+
+
+def test_frontier49_full_4meson_rhf_symmetry_energy() -> None:
+    d = _check_spec_v2(
+        "nvg_frontier49_full_rhf_sigma_omega_rho_pi_symmetry_audit_results.json",
+        "nvg_frontier49_full_rhf_sigma_omega_rho_pi_symmetry_audit.py",
+    )
+    pa = d["part_a_channel_decomposition_bridge8"]
+    assert pa["quadrature_rel_diff_nq14_vs_nq22"] < 1.0e-4
+    assert pa["channels"]["sigma"]["Delta_L_MeV"] > 40.0
+    pb = d["part_b_zero_isovector_discovery"]
+    assert 26.0 < pb["J_generated_MeV"] < 33.0
+    pc = d["part_c_lambda_v_zero_stiffness_audit"]
+    assert pc["Full_RHF_Lambda_v_0"]["g_rho"] < 4.0
+    assert pc["Full_RHF_Lambda_v_0"]["L_MeV"] > pc["Hartree_Lambda_v_0"]["L_MeV"]
+
+
+def test_frontier50_bounce_compression_rd_and_lossless() -> None:
+    d = _check_spec_v2(
+        "nvg_frontier50_bounce_compression_rd_and_lossless_audit_results.json",
+        "nvg_frontier50_bounce_compression_rd_and_lossless_audit.py",
+    )
+    gp16 = d["part_a_gish_pierce_uniform_vs_hayward_lut"]["levels_16"]
+    assert gp16["Block_Uniform"]["mse"] < gp16["Block_Hayward_LUT"]["mse"]
+    assert gp16["Block_Uniform"]["split_bytes"] < gp16["Block_Hayward_LUT"]["split_bytes"]
+    pb = d["part_b_lossy_upgrades"]
+    assert pb["outlier_split_heavy_q4"]["mse_improvement_factor"] > 3.0
+    assert pb["cumulant_adaptive_routing_12layers"]["size_savings_vs_fixed_q5_concat_pct"] > 5.0
+    pc = d["part_c_lossless_rotate_left1"]
+    assert all(r["F32_bit_exact_roundtrip"] and r["BF16_bit_exact_roundtrip"] for r in pc)
+    assert all(r["BF16_size_reduction_pct"] > 0.5 for r in pc)

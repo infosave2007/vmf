@@ -1,0 +1,60 @@
+{
+  "evidence_weight": 0.0,
+  "frontier_id": "FRONTIER49_FULL_RHF_SIGMA_OMEGA_RHO_PI_SYMMETRY",
+  "gates": {
+    "G1_fock_3d_quadrature_converged": true,
+    "G2_zero_isovector_fock_generates_majority_of_J": true,
+    "G3_full_rhf_reduces_needed_g_rho_by_over_2x": true,
+    "G4_honest_sigma_fock_slope_stiffens_L_without_Lv_or_DD": true,
+    "all_gates_passed": true
+  },
+  "observed_likelihood": null,
+  "part_a_channel_decomposition_bridge8": {
+    "channels": {
+      "W_dilaton": {
+        "Delta_J_MeV": 0.09472057224890544,
+        "Delta_L_MeV": 0.2179046311387378
+      },
+      "omega": {
+        "Delta_J_MeV": -17.06988261699525,
+        "Delta_L_MeV": 3.9862134028322056
+      },
+      "one_pion_gp_1_3": {
+        "Delta_J_MeV": -2.3005888548675877,
+        "Delta_L_MeV": -10.331833233273445
+      },
+      "rho": {
+        "Delta_J_MeV": 5.991618890838343,
+        "Delta_L_MeV": 15.111203285808193
+      },
+      "sigma": {
+        "Delta_J_MeV": 30.397855597695372,
+        "Delta_L_MeV": 50.69684054261642
+      }
+    },
+    "quadrature_rel_diff_nq14_vs_nq22": 1.697741259249055e-15
+  },
+  "part_b_zero_isovector_discovery": {
+    "J_generated_MeV": 29.17310674523762,
+    "L_generated_MeV": 100.27020721425222,
+    "Lambda_v": 0.0,
+    "g_rho": 0.0
+  },
+  "part_c_lambda_v_zero_stiffness_audit": {
+    "Full_RHF_Lambda_v_0": {
+      "J_MeV": 31.49999999999981,
+      "Ksym_MeV": 218.48301759646918,
+      "L_MeV": 107.0385475659453,
+      "g_rho": 2.713663058508731
+    },
+    "Hartree_Lambda_v_0": {
+      "J_MeV": 31.5,
+      "L_MeV": 96.04733680634679,
+      "g_rho": 7.253059355065737
+    },
+    "honest_conclusion": "Exact 4-meson relativistic Fock exchange solves the mystery of why J ~ 31.5 MeV does not even require strong rho repulsion: at g_rho = 0 and Lambda_v = 0, purely isoscalar sigma + omega + 1-pion Fock exchange already generates J_0 = 29.17 MeV! However, adding sigma-Fock (Delta_L_sigma = +50.70 MeV) stiffens the slope to L = 107.04 MeV when Lambda_v = 0 and couplings are density-independent, proving rigorously why realistic RHF models require either moderate Lambda_v > 0 or density-dependent meson couplings g_s(n), g_w(n) to reach L ~ 48 MeV."
+  },
+  "schema_version": "nvg_frontier49_full_rhf_sigma_omega_rho_pi_symmetry_audit.v1",
+  "source_sha256": "86c7c2e552bbcc18c2710f8055def413ba972033a257efaa542629d9dc59ad0c",
+  "status": "PASS_FULL_4MESON_RHF_SYMMETRY_AUDIT_ZERO_EVIDENCE"
+}

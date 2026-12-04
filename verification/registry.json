@@ -14287,7 +14287,13 @@
         "verification/nvg_frontier46_practical_applications_benchmarks_audit.py",
         "verification/nvg_frontier46_practical_applications_benchmarks_audit_results.json",
         "verification/nvg_frontier47_dynamic_bh_interior_bounce_no_monopole_audit.py",
-        "verification/nvg_frontier47_dynamic_bh_interior_bounce_no_monopole_audit_results.json"
+        "verification/nvg_frontier47_dynamic_bh_interior_bounce_no_monopole_audit_results.json",
+        "verification/nvg_frontier48_polymer_bh_exterior_ppn_shadow_qnm_audit.py",
+        "verification/nvg_frontier48_polymer_bh_exterior_ppn_shadow_qnm_audit_results.json",
+        "verification/nvg_frontier49_full_rhf_sigma_omega_rho_pi_symmetry_audit.py",
+        "verification/nvg_frontier49_full_rhf_sigma_omega_rho_pi_symmetry_audit_results.json",
+        "verification/nvg_frontier50_bounce_compression_rd_and_lossless_audit.py",
+        "verification/nvg_frontier50_bounce_compression_rd_and_lossless_audit_results.json"
       ],
       "outputs": [],
       "tests": [],
@@ -14789,6 +14795,130 @@
         "verification/test_nvg_cycle13_frontiers.py"
       ],
       "deprecation": "Cycle-13 zero-evidence artifact (nvg_frontier47_dynamic_bh_interior_bounce_no_monopole_audit_results.json).",
+      "quarantine": null
+    },
+    "verification/nvg_frontier48_polymer_bh_exterior_ppn_shadow_qnm_audit.py": {
+      "kind": "script",
+      "role": "validation",
+      "status": "maintained",
+      "evidence_weight": 0.0,
+      "description": "Frontier 48: Exact Ashtekar-Olmedo-Singh polymer black hole exterior metric, Cassini PPN constraint, photon-sphere shadow, and eikonal QNM shifts.",
+      "producer": null,
+      "consumers": [
+        "verification/test_nvg_cycle13_frontiers.py"
+      ],
+      "inputs": [],
+      "outputs": [
+        "verification/nvg_frontier48_polymer_bh_exterior_ppn_shadow_qnm_audit_results.json"
+      ],
+      "tests": [
+        "verification/test_nvg_cycle13_frontiers.py"
+      ],
+      "deprecation": "Cycle-13 zero-evidence module (nvg_frontier48_polymer_bh_exterior_ppn_shadow_qnm_audit.py).",
+      "quarantine": null
+    },
+    "verification/nvg_frontier48_polymer_bh_exterior_ppn_shadow_qnm_audit_results.json": {
+      "kind": "artifact",
+      "role": "validation",
+      "status": "maintained",
+      "evidence_weight": 0.0,
+      "description": "Cycle-13 generated artifact for verification/nvg_frontier48_polymer_bh_exterior_ppn_shadow_qnm_audit.py (SPEC-v2).",
+      "producer": "verification/nvg_frontier48_polymer_bh_exterior_ppn_shadow_qnm_audit.py",
+      "consumers": [
+        "verification/test_nvg_cycle13_frontiers.py"
+      ],
+      "inputs": [
+        "verification/nvg_frontier48_polymer_bh_exterior_ppn_shadow_qnm_audit.py"
+      ],
+      "outputs": [],
+      "tests": [
+        "verification/test_nvg_cycle13_frontiers.py"
+      ],
+      "deprecation": "Cycle-13 zero-evidence artifact (nvg_frontier48_polymer_bh_exterior_ppn_shadow_qnm_audit_results.json).",
+      "quarantine": null
+    },
+    "verification/nvg_frontier49_full_rhf_sigma_omega_rho_pi_symmetry_audit.py": {
+      "kind": "script",
+      "role": "validation",
+      "status": "maintained",
+      "evidence_weight": 0.0,
+      "description": "Frontier 49: Exact 3D Relativistic Hartree-Fock (sigma + omega + rho + W + 1-pion) symmetry energy decomposition and zero-isovector J generation.",
+      "producer": null,
+      "consumers": [
+        "verification/test_nvg_cycle13_frontiers.py"
+      ],
+      "inputs": [
+        "verification/nvg_frontier41_bridge8soft_heldout_and_vector_weakening_j0614_audit.py",
+        "verification/nvg_frontier44_rhf_one_pion_exchange_symmetry_energy_audit.py",
+        "verification/nvg_two_condensate_unified_audit.py"
+      ],
+      "outputs": [
+        "verification/nvg_frontier49_full_rhf_sigma_omega_rho_pi_symmetry_audit_results.json"
+      ],
+      "tests": [
+        "verification/test_nvg_cycle13_frontiers.py"
+      ],
+      "deprecation": "Cycle-13 zero-evidence module (nvg_frontier49_full_rhf_sigma_omega_rho_pi_symmetry_audit.py).",
+      "quarantine": null
+    },
+    "verification/nvg_frontier49_full_rhf_sigma_omega_rho_pi_symmetry_audit_results.json": {
+      "kind": "artifact",
+      "role": "validation",
+      "status": "maintained",
+      "evidence_weight": 0.0,
+      "description": "Cycle-13 generated artifact for verification/nvg_frontier49_full_rhf_sigma_omega_rho_pi_symmetry_audit.py (SPEC-v2).",
+      "producer": "verification/nvg_frontier49_full_rhf_sigma_omega_rho_pi_symmetry_audit.py",
+      "consumers": [
+        "verification/test_nvg_cycle13_frontiers.py"
+      ],
+      "inputs": [
+        "verification/nvg_frontier49_full_rhf_sigma_omega_rho_pi_symmetry_audit.py"
+      ],
+      "outputs": [],
+      "tests": [
+        "verification/test_nvg_cycle13_frontiers.py"
+      ],
+      "deprecation": "Cycle-13 zero-evidence artifact (nvg_frontier49_full_rhf_sigma_omega_rho_pi_symmetry_audit_results.json).",
+      "quarantine": null
+    },
+    "verification/nvg_frontier50_bounce_compression_rd_and_lossless_audit.py": {
+      "kind": "script",
+      "role": "validation",
+      "status": "maintained",
+      "evidence_weight": 0.0,
+      "description": "Frontier 50: Equal-entropy R-D and lossless compression audit for bounce (Gish-Pierce check, sparse outlier split, cumulant adaptive routing, and rotate_left(1)).",
+      "producer": null,
+      "consumers": [
+        "verification/test_nvg_cycle13_frontiers.py"
+      ],
+      "inputs": [],
+      "outputs": [
+        "verification/nvg_frontier50_bounce_compression_rd_and_lossless_audit_results.json"
+      ],
+      "tests": [
+        "verification/test_nvg_cycle13_frontiers.py"
+      ],
+      "deprecation": "Cycle-13 zero-evidence module (nvg_frontier50_bounce_compression_rd_and_lossless_audit.py).",
+      "quarantine": null
+    },
+    "verification/nvg_frontier50_bounce_compression_rd_and_lossless_audit_results.json": {
+      "kind": "artifact",
+      "role": "validation",
+      "status": "maintained",
+      "evidence_weight": 0.0,
+      "description": "Cycle-13 generated artifact for verification/nvg_frontier50_bounce_compression_rd_and_lossless_audit.py (SPEC-v2).",
+      "producer": "verification/nvg_frontier50_bounce_compression_rd_and_lossless_audit.py",
+      "consumers": [
+        "verification/test_nvg_cycle13_frontiers.py"
+      ],
+      "inputs": [
+        "verification/nvg_frontier50_bounce_compression_rd_and_lossless_audit.py"
+      ],
+      "outputs": [],
+      "tests": [
+        "verification/test_nvg_cycle13_frontiers.py"
+      ],
+      "deprecation": "Cycle-13 zero-evidence artifact (nvg_frontier50_bounce_compression_rd_and_lossless_audit_results.json).",
       "quarantine": null
     }
   },
