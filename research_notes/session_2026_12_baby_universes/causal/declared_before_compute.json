@@ -1,0 +1,34 @@
+{
+  "written": "2026-12-04, before any numerical run in causal/",
+  "question": "Is there a classical causal connection parent<->baby and sibling<->sibling for an NVG baby universe born inside a Hayward-type black hole?",
+  "inputs_frozen": {
+    "W0_MeV": 859.0,
+    "lambda_W": 1.05,
+    "rho_c": "U_W(0) = (lambda_W/4) W0^4",
+    "G_MeV^-2": 6.70883e-45,
+    "hbar_c_MeV_fm": 197.3269804,
+    "GM_sun_over_c2_km": 1.476625038,
+    "new_continuous_parameters": 0
+  },
+  "discrete_choices": [
+    "Thin-wall exterior: exact Schwarzschild (as in Frontier 15) AND, separately, the Hayward metric used in Frontiers 4/16/22. Both reported, not mixed.",
+    "Interior regularisation models compared: BGG timelike wall (author's model), FMM spacelike transition layer at r0=(2GM l^2)^(1/3), Hayward smooth core. Listed with consequences; no model selected by fit.",
+    "Masses for the operational table: M = 2, 10, 1e6 M_sun (from the brief).",
+    "Hubble time for rates: 1/H0 with H0 = 67.4 km/s/Mpc (order-of-magnitude only; result insensitive)."
+  ],
+  "planned_validations": [
+    "BGG potential re-derived from the junction condition beta_D - beta_S = kappa R; compare against the author's g(z;gamma).",
+    "Exact analytic point: gamma = 1/2 gives M_tilde_c = 2/(3 sqrt 3).",
+    "Small-gamma expansion g_min = 1 + 8 gamma^2/9 checked numerically.",
+    "Hayward stress tensor from the Einstein tensor (sympy) vs eps0/(1+q)^2, P_r=-eps, P_t=eps(2q-1)/(1+q).",
+    "Shell WKB momentum P=(R/G)[artanh(Rdot/beta_out)-artanh(Rdot/beta_in)] checked against Coleman flat-space thin wall B = 27 pi^2 sigma^4/(2 eps^3) in the G->0 limit.",
+    "Schwarzschild interior proper times 4GM/3c^3 (E=1) and pi GM/c^3 (max) as textbook controls for the Hayward integrals."
+  ],
+  "pass_fail_criteria_declared": {
+    "parent_to_baby_signal": "YES only if some future-directed causal curve from the static exterior region crosses into the de Sitter side of the junction; report the set of exterior times for which this holds.",
+    "baby_to_parent_signal": "YES only if a causal curve from the de Sitter side reaches the exterior static region for a black hole formed by collapse (no white-hole region).",
+    "sibling_link": "Report J+(baby1) cap J+(baby2) and J-(baby1) cap J-(baby2) separately.",
+    "traversable_throat": "Requires strict NEC violation (T_kk<0 for a radial null k) at a radius outside the event horizon; marginal T_kk=0 does not count.",
+    "tunnelling": "Report the exponent B and log10(rate per object per Hubble time); unfavourable if B >> 1."
+  }
+}

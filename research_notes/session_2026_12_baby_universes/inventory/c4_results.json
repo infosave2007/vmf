@@ -1,0 +1,200 @@
+{
+ "ell_NVG_km": 2.2016728785467903,
+ "validation_vs_frontier7": [
+  {
+   "a": 0.0,
+   "stored": 1.9368877622045966,
+   "recomputed": 1.9368877622045966,
+   "rel": 0.0
+  },
+  {
+   "a": 0.3,
+   "stored": 2.0941352634361086,
+   "recomputed": 2.0941352634654105,
+   "rel": 1.3992362823955773e-11
+  },
+  {
+   "a": 0.5,
+   "stored": 2.438573458264147,
+   "recomputed": 2.438573458264147,
+   "rel": 0.0
+  },
+  {
+   "a": 0.7,
+   "stored": 3.230831722815762,
+   "recomputed": 3.230831722852274,
+   "rel": 1.1300960167659468e-11
+  },
+  {
+   "a": 0.9,
+   "stored": 6.0946543333029135,
+   "recomputed": 6.0946543333029135,
+   "rel": 0.0
+  },
+  {
+   "a": 0.99,
+   "stored": 20.835080959429046,
+   "recomputed": 20.835080960262275,
+   "rel": 3.999156561462769e-11
+  }
+ ],
+ "max_abs_rel_validation": 3.999156561462769e-11,
+ "M_crit_of_a": {
+  "0.00": 1.9368877622045966,
+  "0.40": 2.2329016022920007,
+  "0.50": 2.438573458264147,
+  "0.60": 2.7461836365410983,
+  "0.65": 2.958763900598932,
+  "0.70": 3.230831722852274,
+  "0.75": 3.590394972225051,
+  "0.80": 4.088630657811713,
+  "0.85": 4.83205412960445,
+  "0.90": 6.0946543333029135
+ },
+ "remnants": {
+  "GW190425_prompt_collapse": {
+   "M_range": [
+    3.1,
+    3.3
+   ],
+   "chi_range": [
+    0.7,
+    0.85
+   ],
+   "note": "M_tot 3.4 Msun (LVK 2020); prompt-collapse BH keeps ~0.1-0.2 Msun less and chi ~0.7-0.85 (numerical-relativity range, quoted from memory)",
+   "a_needed_for_horizonless_at_Mlo": 0.6775725349084307,
+   "a_needed_for_horizonless_at_Mhi": 0.7108290474439808,
+   "M_crit_at_chi_lo": 3.230831722852274,
+   "M_crit_at_chi_hi": 4.83205412960445,
+   "horizonless_corners": [
+    [
+     3.1,
+     0.7,
+     true
+    ],
+    [
+     3.1,
+     0.85,
+     true
+    ],
+    [
+     3.3,
+     0.7,
+     false
+    ],
+    [
+     3.3,
+     0.85,
+     true
+    ]
+   ],
+   "verdict": "depends on (M, chi) within the range"
+  },
+  "GW170817_delayed_collapse": {
+   "M_range": [
+    2.4,
+    2.65
+   ],
+   "chi_range": [
+    0.6,
+    0.8
+   ],
+   "note": "M_tot 2.74 Msun; if/when the HMNS collapsed: M ~2.4-2.65, chi ~0.6-0.8 (from memory)",
+   "a_needed_for_horizonless_at_Mlo": 0.48398926772640083,
+   "a_needed_for_horizonless_at_Mhi": 0.5730160993490157,
+   "M_crit_at_chi_lo": 2.7461836365410983,
+   "M_crit_at_chi_hi": 4.088630657811713,
+   "horizonless_corners": [
+    [
+     2.4,
+     0.6,
+     true
+    ],
+    [
+     2.4,
+     0.8,
+     true
+    ],
+    [
+     2.65,
+     0.6,
+     true
+    ],
+    [
+     2.65,
+     0.8,
+     true
+    ]
+   ],
+   "verdict": "horizonless over the whole range"
+  },
+  "GW230529_remnant": {
+   "M_range": [
+    4.5,
+    5.5
+   ],
+   "chi_range": [
+    0.45,
+    0.65
+   ],
+   "note": "NSBH-like, primary 2.5-4.5 Msun; remnant mass/spin ranges from memory",
+   "a_needed_for_horizonless_at_Mlo": 0.8303881748733207,
+   "a_needed_for_horizonless_at_Mhi": 0.880235138289183,
+   "M_crit_at_chi_lo": 2.3257389998524514,
+   "M_crit_at_chi_hi": 2.958763900598932,
+   "horizonless_corners": [
+    [
+     4.5,
+     0.45,
+     false
+    ],
+    [
+     4.5,
+     0.65,
+     false
+    ],
+    [
+     5.5,
+     0.45,
+     false
+    ],
+    [
+     5.5,
+     0.65,
+     false
+    ]
+   ],
+   "verdict": "horizon over the whole range"
+  }
+ },
+ "vacuum_form_sensitivity": {
+  "quartic_U_W(0)=lam W0^4/4 (Frontiers 7,15,16,22)": {
+   "rho_c_MeV4": 142922947167.2625,
+   "rho_c_quarter_MeV": 614.8589382182321,
+   "ell_km": 2.2016728785467903,
+   "M_crit_a0_Msun": 1.9368877622045966,
+   "M_crit_a0.7_Msun": 3.230831722852274,
+   "M_Davies_Msun": 2.5160910095225604,
+   "M_baby_Msun (0.5 x 2 ell/r_s scaling, ~ ell)": 0.7455
+  },
+  "Migdal-Shifman with NVG curvature, E_vac = lam W0^4/8 (Paper 2, E_vac^1/4 = 517.0 MeV)": {
+   "rho_c_MeV4": 71461473583.63126,
+   "rho_c_quarter_MeV": 517.0326770344165,
+   "ell_km": 3.113635644749883,
+   "M_crit_a0_Msun": 2.7391729421042146,
+   "M_crit_a0.7_Msun": 4.569086040202919,
+   "M_Davies_Msun": 3.5582900298318174,
+   "M_baby_Msun (0.5 x 2 ell/r_s scaling, ~ ell)": 1.0542962107491425
+  },
+  "Migdal-Shifman with SVZ normalisation E_vac^1/4 = 250 MeV (Paper 2)": {
+   "rho_c_MeV4": 3906250000.0,
+   "rho_c_quarter_MeV": 250.0,
+   "ell_km": 13.317532237796321,
+   "M_crit_a0_Msun": 11.715893612305628,
+   "M_crit_a0.7_Msun": 19.542733184041342,
+   "M_Davies_Msun": 15.219392244438763,
+   "M_baby_Msun (0.5 x 2 ell/r_s scaling, ~ ell)": 4.509398457880927
+  }
+ },
+ "MS_over_quartic_check": "U_MS''(W0) = 16 E_vac / W0^2 = U_quartic''(W0) = 2 lam W0^2  =>  E_vac = lam W0^4 / 8 (exact)"
+}
