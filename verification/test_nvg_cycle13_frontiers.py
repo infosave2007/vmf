@@ -577,3 +577,158 @@ def test_frontier60_submm_wh_grb170817_wd_roadmap() -> None:
     assert pc["negative_control_eps0_Nsig"] == 0.0
     assert pc["negative_control_Ldec0_Pdec"] == 0.0
     assert pc["roadmap_by_mass"]["mWD_350MeV"]["coverage_summary"]["joint_corridor_coverage_fraction"] >= 0.99
+
+
+def test_frontier61_tokamak_disruption_cuscuton_control() -> None:
+    d = _check_spec_v2(
+        "nvg_frontier61_tokamak_disruption_cuscuton_control_audit_results.json",
+        "nvg_frontier61_tokamak_disruption_cuscuton_control_audit.py",
+    )
+    pa = d["part_a_disruption_precursor"]
+    ng = pa["negative_control_gaussian_AUC"]
+    assert 0.42 <= ng["ExcessKurtosis"] <= 0.58 and 0.42 <= ng["RMS"] <= 0.58
+    s3_35 = next(r for r in pa["snr_benchmarks"]["SNR_-3dB"]["lead_time_scan"] if abs(r["lead_before_TQ_ms"] - 35.0) < 0.1)
+    assert s3_35["KappaSig2_ROC_AUC"] > s3_35["RMS_ROC_AUC"] + 0.15
+    pb = d["part_b_vde_elm_cuscuton_control"]
+    assert max(v["max_wall_displacement_mm"] for v in pb["negative_control_zero_disturbance"].values()) < 1.0e-12
+    assert pb["cuscuton_vs_linear_coil_energy_reduction_x"] > 10.0
+
+
+def test_frontier62_aneutronic_pb11_and_spin_polarized_dhe3() -> None:
+    d = _check_spec_v2(
+        "nvg_frontier62_aneutronic_pB11_and_spin_polarized_DHe3_fusion_audit_results.json",
+        "nvg_frontier62_aneutronic_pB11_and_spin_polarized_DHe3_fusion_audit.py",
+    )
+    assert d["negative_controls"]["zero_T_pb11_sigmav"] == 0.0
+    fb = d["fuel_benchmarks"]
+    assert fb["pB11_Nevins_TeTi1p0"]["clears_bremsstrahlung_barrier"] is False
+    assert fb["pB11_Putvinski_TeTi0p35"]["clears_bremsstrahlung_barrier"] is True
+    assert fb["DHe3_spinpol_TeTi1p0"]["peak_Q_rad"] > fb["DHe3_unpol_TeTi1p0"]["peak_Q_rad"] > 1.0
+
+
+def test_frontier63_smart_bms_linkk_grid_storage_lcos() -> None:
+    d = _check_spec_v2(
+        "nvg_frontier63_smart_bms_linkk_grid_storage_lcos_audit_results.json",
+        "nvg_frontier63_smart_bms_linkk_grid_storage_lcos_audit.py",
+    )
+    nc = d["negative_controls"]
+    assert nc["zero_plating_std_cycles"] == nc["zero_plating_kk_cycles"]
+    cb = d["cycling_benchmarks"]
+    assert cb["LFP_LinKK_BMS"]["cycles_to_80pct_SOH"] > 3.0 * cb["LFP_Standard"]["cycles_to_80pct_SOH"]
+    assert cb["NaIon_LinKK_BMS"]["cycles_to_80pct_SOH"] > 2.0 * cb["NaIon_Standard"]["cycles_to_80pct_SOH"]
+    le = d["lcos_economics"]
+    assert le["LFP_LinKK_BMS"]["SolarPlus4h_dispatchable_LCOE_USD_MWh"] < 60.0
+    assert le["NaIon_LinKK_BMS"]["SolarPlus4h_dispatchable_LCOE_USD_MWh"] < 60.0
+
+
+def test_frontier64_hybrid_mucf_thorium_and_isomer_batteries() -> None:
+    d = _check_spec_v2(
+        "nvg_frontier64_hybrid_muon_catalysis_and_isomer_batteries_audit_results.json",
+        "nvg_frontier64_hybrid_muon_catalysis_and_isomer_batteries_audit.py",
+    )
+    assert d["negative_controls"]["zero_keff_fissions"] == 0.0
+    assert d["negative_controls"]["zero_energy_isomer"] == 0.0
+    pa = d["part_a_mucf_and_thorium_hybrid"]
+    assert pa["pure_5GeV"]["Q_thermal"] < 1.0
+    hyb_96 = next(r for r in pa["subcritical_thorium_5GeV_scan"] if abs(r["k_eff"] - 0.96) < 1e-6)
+    assert hyb_96["Q_engineering_net"] > 5.0
+    th229 = d["part_b_isomer_batteries"][0]
+    assert 2.0 < th229["energy_density_MJ_kg"] < 5.0
+
+
+def test_frontier65_fusion_transmutation_gold_and_isotopes() -> None:
+    d = _check_spec_v2(
+        "nvg_frontier65_fusion_transmutation_gold_and_isotopes_economics_audit_results.json",
+        "nvg_frontier65_fusion_transmutation_gold_and_isotopes_economics_audit.py",
+    )
+    assert d["negative_controls"]["zero_fhg_yield"] == 0.0
+    assert d["part_a_pb_to_au_nogo"]["cost_over_gold_market_ratio"] > 1.0e4
+    hg25 = next(r for r in d["part_b_hg198_to_au197_blanket"] if abs(r["f_Hg"] - 0.25) < 1e-6)
+    assert hg25["Au197_yield_kg_yr"] > 1000.0
+    assert hg25["LCOE_subsidy_USD_MWh"] > 5.0
+
+
+def test_frontier66_practical_spin_polarized_DHe3_reactor() -> None:
+    d = _check_spec_v2(
+        "nvg_frontier66_practical_spin_polarized_DHe3_reactor_audit_results.json",
+        "nvg_frontier66_practical_spin_polarized_DHe3_reactor_audit.py",
+    )
+    neg = d["negative_controls"]
+    assert neg["P0_zero_pol_product"] == 0.0
+    assert neg["zero_burn_zero_wall_pol_product"] == 0.0
+    assert neg["B_zero_larmor_He3_MHz"] == 0.0
+    assert neg["zero_D_ratio_P_fus"] == 0.0
+    pa = d["part_a_fuel_supply_and_breeding"]
+    assert 60.0 < pa["He3_burn_kg_per_yr"] < 90.0
+    assert pa["lunar_regolith_megatonnes_per_yr"] > 5.0
+    assert pa["clean_burner_MWth_per_1MWth_breeder_tdecay"] > 4.5
+    pc = d["part_c_dec_and_compact_reactors"]
+    assert pc["Q_plasma_min_for_Qeng5_DHe3_DEC"] < 15.0
+    assert pc["compact_1GWe_designs"][-1]["LCOE_total_USD_MWh"] < 55.0
+
+
+def test_frontier67_th229_nuclear_isomer_practical_applications() -> None:
+    d = _check_spec_v2(
+        "nvg_frontier67_th229_nuclear_isomer_practical_applications_audit_results.json",
+        "nvg_frontier67_th229_nuclear_isomer_practical_applications_audit.py",
+    )
+    neg = d["negative_controls"]
+    assert neg["zero_doping_gravimetric_J_kg"] == 0.0
+    assert neg["zero_Eiso_nu0_Hz"] == 0.0
+    assert neg["zero_Kalpha_dalpha_sensitivity"] == 0.0
+    assert neg["zero_doping_QPN_Allan_dev"] == 0.0
+    pa = d["part_a_crystal_host_and_energy_reality"]
+    assert pa["CaF2_IC_blocked"] is True
+    assert 400.0 < pa["CaF2_radiative_half_life_s"] < 500.0
+    assert pa["doping_scan"][-1]["ratio_to_Li_ion"] < 0.01
+    pb = d["part_b_four_microgram_applications"]
+    assert pb["app1_nuclear_clock_geodesy_nav"]["geodesy_height_resolution_mm_at_1e19"] < 1.5
+    assert pb["app1_nuclear_clock_geodesy_nav"]["nuclear_chip_100day_range_error_cm"] < 5.0
+    assert pb["app4_alpha_and_dark_matter_sensor"]["min_detectable_dalpha_over_alpha_at_1e19"] < 5.0e-23
+
+
+def test_frontier68_ai_datacenter_negawatts_stack() -> None:
+    d = _check_spec_v2(
+        "nvg_frontier68_ai_datacenter_negawatts_stack_audit_results.json",
+        "nvg_frontier68_ai_datacenter_negawatts_stack_audit.py",
+    )
+    neg = d["negative_controls"]
+    assert neg["no_compression_decode_saved"] == 0.0
+    assert neg["zero_stack_campus_GWh_saved"] == 0.0
+    assert neg["prefill_only_inf_compression_saved"] == 0.0
+    assert neg["fpr_1_false_alarm_dominated_inf_loop"] < 0.0
+    ctx32k = next(r for r in d["part_a_inference_decode_roofline"] if r["context_length"] == 32768)
+    assert ctx32k["decode_energy_saved_vs_BF16"] > 0.70
+    assert ctx32k["decode_energy_saved_vs_FP8"] > 0.40
+    assert ctx32k["GPU_count_reduction_vs_FP8"] >= 2.0
+    pb = d["part_b_cumulant_failure_negawatts"]
+    assert pb["net_training_energy_saved_frac"] > 0.05
+    assert pb["net_inference_loop_saved_frac"] > 0.03
+    fp8_32k = d["part_c_cluster_and_global_rollup"]["incremental_vs_FP8_32k"]
+    assert fp8_32k["campus_100MW_IT"]["GWh_saved_per_yr"] > 250.0
+    assert fp8_32k["global_50GW_IT"]["TWh_saved_per_yr"] > 120.0
+    assert fp8_32k["global_50GW_IT"]["equivalent_1GWe_plants_avoided"] > 15.0
+
+
+def test_frontier69_ferromagnon_yig_ferrite_haloscope_12p8ghz() -> None:
+    d = _check_spec_v2(
+        "nvg_frontier69_ferromagnon_yig_ferrite_haloscope_12p8ghz_audit_results.json",
+        "nvg_frontier69_ferromagnon_yig_ferrite_haloscope_12p8ghz_audit.py",
+    )
+    neg = d["negative_controls"]
+    assert neg["g_zero_b_a_T"] == 0.0
+    assert neg["rho_zero_b_a_T"] == 0.0
+    assert neg["V_zero_P_out_W"] == 0.0
+    assert neg["Ms_zero_P_out_W"] == 0.0
+    pa = d["part_a_axion_wind_and_calibration"]
+    assert 12.7 < pa["f_theta_GHz"] < 12.9
+    assert 0.40 < pa["tuning_B0_tesla"] < 0.50
+    mats = {r["material"]: r for r in d["part_b_ferrite_material_comparison"]}
+    assert mats["Polycrystal_YIG"]["P_out_practical_DFSZ_W"] > 2.0 * mats["SingleCrystal_YIG"]["P_out_practical_DFSZ_W"]
+    assert mats["Power_MnZn_Ferrite_NOGO"]["eddy_safe_for_bulk"] is False
+    pc = d["part_c_receiver_tiers_and_bounds"]
+    tiers = pc["Polycrystal_YIG_1L"]["tiers"]
+    assert tiers[1]["g_aee_min_SNR5"] < pc["quax_published_g_aee_bound"]
+    assert tiers[3]["g_aee_min_SNR5"] < pc["white_dwarf_g_aee_bound"]
+    assert pc["poly_YIG_liters_needed_for_DFSZ_100h_SPD"] > 500.0
+

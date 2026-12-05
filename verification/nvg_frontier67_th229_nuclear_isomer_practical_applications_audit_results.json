@@ -1,0 +1,114 @@
+{
+  "evidence_weight": 0.0,
+  "frontier_id": "FRONTIER67_TH229_NUCLEAR_ISOMER_PRACTICAL_APPLICATIONS",
+  "gates": {
+    "all_gates_passed": true,
+    "caf2_blocks_ic_and_gives_min_scale_decay": true,
+    "crystal_doping_too_dilute_for_battery": true,
+    "negative_controls_zero": true,
+    "nuclear_clock_sub_mm_geodesy_and_cm_100day_nav": true,
+    "spin_qubit_suppression_over_1e8": true,
+    "vuv_litho_beats_193nm_and_alpha_beats_1e22": true
+  },
+  "negative_controls": {
+    "zero_Eiso_nu0_Hz": 0.0,
+    "zero_Kalpha_dalpha_sensitivity": 0.0,
+    "zero_doping_QPN_Allan_dev": 0.0,
+    "zero_doping_gravimetric_J_kg": 0.0
+  },
+  "observed_likelihood": null,
+  "part_a_crystal_host_and_energy_reality": {
+    "CaF2_IC_blocked": true,
+    "CaF2_bandgap_eV": 12.1,
+    "CaF2_radiative_half_life_s": 436.1035616683093,
+    "CaF2_radiative_lifetime_s": 629.164445732884,
+    "E_iso_eV": 8.35573,
+    "Li_ion_benchmark_MJ_per_kg": 0.9,
+    "doping_scan": [
+      {
+        "Th229_mass_ug_per_1mm3": 0.003803161851035843,
+        "alpha_activity_kBq_per_1mm3": 0.027873742037601686,
+        "crystal_gravimetric_J_per_kg": 4.209860177991453,
+        "n_Th_cm3": 1e+16,
+        "ratio_to_Li_ion": 4.6776224199905026e-06
+      },
+      {
+        "Th229_mass_ug_per_1mm3": 0.38031618510358434,
+        "alpha_activity_kBq_per_1mm3": 2.7873742037601685,
+        "crystal_gravimetric_J_per_kg": 420.9860177991452,
+        "n_Th_cm3": 1e+18,
+        "ratio_to_Li_ion": 0.0004677622419990502
+      },
+      {
+        "Th229_mass_ug_per_1mm3": 3.8031618510358443,
+        "alpha_activity_kBq_per_1mm3": 27.87374203760169,
+        "crystal_gravimetric_J_per_kg": 4209.8601779914525,
+        "n_Th_cm3": 1e+19,
+        "ratio_to_Li_ion": 0.004677622419990503
+      }
+    ],
+    "lambda_vac_nm": 148.3822459955028,
+    "metal_IC_allowed": true,
+    "metal_IC_half_life_s": 7e-06,
+    "nu0_Hz": 2020406524976621.0,
+    "pure_theoretical_MJ_per_kg": 3.520059332307035
+  },
+  "part_b_four_microgram_applications": {
+    "app1_nuclear_clock_geodesy_nav": {
+      "CSAC_100day_range_error_km": 25.9020683712,
+      "QPN_Allan_deviation_1s": 1.5651689999392434e-19,
+      "chip_ruggedized_floor": 1e-17,
+      "crystal_Q_effective": 20204065249766.21,
+      "geodesy_height_resolution_mm_at_1e19": 0.9164752272558088,
+      "lab_systematic_floor": 1e-19,
+      "natural_radiative_linewidth_mHz": 0.2529623919013784,
+      "nuclear_chip_100day_drift_ns": 0.0864,
+      "nuclear_chip_100day_range_error_cm": 2.59020683712
+    },
+    "app2_vuv_laser_lithography": {
+      "areal_transistor_density_gain_vs_193nm": 1.691806686120483,
+      "lambda_vac_nm": 148.3822459955028,
+      "linear_resolution_gain_vs_193nm_ArF": 1.3006946936619996,
+      "small_signal_gain_regimes": [
+        {
+          "linewidth_Hz": 100.0,
+          "regime": "crystal_100Hz",
+          "sigma_stim_cm2": 3.5239813864328776e-17,
+          "small_signal_gain_per_cm": 17.619906932164387
+        },
+        {
+          "linewidth_Hz": 10000.0,
+          "regime": "cryo_10kHz",
+          "sigma_stim_cm2": 3.5239813864328773e-19,
+          "small_signal_gain_per_cm": 0.17619906932164386
+        },
+        {
+          "linewidth_Hz": 1000000.0,
+          "regime": "broad_1MHz",
+          "sigma_stim_cm2": 3.5239813864328776e-21,
+          "small_signal_gain_per_cm": 0.0017619906932164388
+        }
+      ]
+    },
+    "app3_nuclear_spin_qubit_memory": {
+      "Th229_gamma_MHz_per_T": 1.0976529599999998,
+      "electron_gamma_MHz_per_T": 28024.95,
+      "linear_B_noise_suppression_vs_electron": 25531.70357232035,
+      "linear_B_noise_suppression_vs_proton_spin": 38.78958333333334,
+      "magnetic_noise_power_suppression_vs_electron": 651867887.3048358,
+      "optical_readout_wavelength_nm": 148.3822459955028,
+      "proton_magneton_vs_Bohr_benchmark": 1836.15267
+    },
+    "app4_alpha_and_dark_matter_sensor": {
+      "K_alpha": -5900.0,
+      "min_detectable_dalpha_over_alpha_at_1e19": 1.6949152542372882e-23,
+      "sensitivity_gain_vs_Sr_clock": 98333.33333333334,
+      "sensitivity_gain_vs_Yb_E3_clock": 991.5966386554621,
+      "ultralight_DM_mass_max_eV": 4.135667696923859e-15,
+      "ultralight_DM_mass_min_eV": 1.3105140114976609e-22
+    }
+  },
+  "schema_version": "nvg_frontier67_th229_nuclear_isomer_practical_applications_audit.v1",
+  "source_sha256": "47a9316b4dd203d5189242352857a548b51ad2ba7272a3aa698dde1961cdfaf6",
+  "status": "PASS_TH229_NUCLEAR_ISOMER_PRACTICAL_APPLICATIONS_ZERO_EVIDENCE"
+}

@@ -1,0 +1,233 @@
+{
+  "evidence_weight": 0.0,
+  "frontier_id": "FRONTIER68_AI_DATACENTER_NEGAWATTS_STACK",
+  "gates": {
+    "all_gates_passed": true,
+    "campus_100mw_saves_over_250_gwh_vs_fp8": true,
+    "decode_beats_bf16_and_fp8": true,
+    "failure_monitor_net_positive_with_fp_penalty": true,
+    "global_50gw_avoids_over_15_power_plants_vs_fp8": true,
+    "negative_controls_fail_closed": true
+  },
+  "negative_controls": {
+    "fpr_1_false_alarm_dominated_inf_loop": -0.40016,
+    "no_compression_decode_saved": 0.0,
+    "prefill_only_inf_compression_saved": 0.0,
+    "zero_stack_campus_GWh_saved": 0.0
+  },
+  "observed_likelihood": null,
+  "part_a_inference_decode_roofline": [
+    {
+      "BF16": {
+        "J_per_token": 2.6360164537313433,
+        "context_length": 4096,
+        "decode_throughput_tok_s": 1062.2088477621353,
+        "effective_read_GB_per_step": 161.47483648,
+        "kv_cache_GB": 21.47483648,
+        "min_GPUs_80GB": 4,
+        "total_HBM_GB": 161.47483648,
+        "weights_GB": 140.0
+      },
+      "FP8_modern": {
+        "J_per_token": 1.3180082268656717,
+        "context_length": 4096,
+        "decode_throughput_tok_s": 1062.2088477621353,
+        "effective_read_GB_per_step": 80.73741824,
+        "kv_cache_GB": 10.73741824,
+        "min_GPUs_80GB": 2,
+        "total_HBM_GB": 80.73741824,
+        "weights_GB": 70.0
+      },
+      "GPU_count_reduction_vs_BF16": 4.0,
+      "GPU_count_reduction_vs_FP8": 2.0,
+      "NVG_H3_bounce": {
+        "J_per_token": 0.7630420064339462,
+        "context_length": 4096,
+        "decode_throughput_tok_s": 917.3806869053369,
+        "effective_read_GB_per_step": 46.74177319412515,
+        "kv_cache_GB": 5.36870912,
+        "min_GPUs_80GB": 1,
+        "total_HBM_GB": 44.096012447287876,
+        "weights_GB": 38.72730332728788
+      },
+      "context_length": 4096,
+      "decode_energy_saved_vs_BF16": 0.710532153411318,
+      "decode_energy_saved_vs_FP8": 0.42106430682263596
+    },
+    {
+      "BF16": {
+        "J_per_token": 5.089997301492537,
+        "context_length": 32768,
+        "decode_throughput_tok_s": 1100.197046933191,
+        "effective_read_GB_per_step": 311.79869184,
+        "kv_cache_GB": 171.79869184,
+        "min_GPUs_80GB": 8,
+        "total_HBM_GB": 311.79869184,
+        "weights_GB": 140.0
+      },
+      "FP8_modern": {
+        "J_per_token": 2.5449986507462685,
+        "context_length": 32768,
+        "decode_throughput_tok_s": 1100.197046933191,
+        "effective_read_GB_per_step": 155.89934592,
+        "kv_cache_GB": 85.89934592,
+        "min_GPUs_80GB": 4,
+        "total_HBM_GB": 155.89934592,
+        "weights_GB": 70.0
+      },
+      "GPU_count_reduction_vs_BF16": 4.0,
+      "GPU_count_reduction_vs_FP8": 2.0,
+      "NVG_H3_bounce": {
+        "J_per_token": 1.4133469310906628,
+        "context_length": 32768,
+        "decode_throughput_tok_s": 990.5565075374925,
+        "effective_read_GB_per_step": 86.57759486452517,
+        "kv_cache_GB": 42.94967296,
+        "min_GPUs_80GB": 2,
+        "total_HBM_GB": 81.67697628728789,
+        "weights_GB": 38.72730332728788
+      },
+      "context_length": 32768,
+      "decode_energy_saved_vs_BF16": 0.7223285500217794,
+      "decode_energy_saved_vs_FP8": 0.44465710004355885
+    },
+    {
+      "BF16": {
+        "J_per_token": 13.50364592238806,
+        "context_length": 131072,
+        "decode_throughput_tok_s": 829.4056334394267,
+        "effective_read_GB_per_step": 827.19476736,
+        "kv_cache_GB": 687.19476736,
+        "min_GPUs_80GB": 16,
+        "total_HBM_GB": 827.19476736,
+        "weights_GB": 140.0
+      },
+      "FP8_modern": {
+        "J_per_token": 6.75182296119403,
+        "context_length": 131072,
+        "decode_throughput_tok_s": 829.4056334394267,
+        "effective_read_GB_per_step": 413.59738368,
+        "kv_cache_GB": 343.59738368,
+        "min_GPUs_80GB": 8,
+        "total_HBM_GB": 413.59738368,
+        "weights_GB": 70.0
+      },
+      "GPU_count_reduction_vs_BF16": 4.0,
+      "GPU_count_reduction_vs_FP8": 2.0,
+      "NVG_H3_bounce": {
+        "J_per_token": 3.642963815627976,
+        "context_length": 131072,
+        "decode_throughput_tok_s": 768.6049441359423,
+        "effective_read_GB_per_step": 223.15755487732517,
+        "kv_cache_GB": 171.79869184,
+        "min_GPUs_80GB": 4,
+        "total_HBM_GB": 210.52599516728787,
+        "weights_GB": 38.72730332728788
+      },
+      "context_length": 131072,
+      "decode_energy_saved_vs_BF16": 0.7302236865091221,
+      "decode_energy_saved_vs_FP8": 0.46044737301824423
+    }
+  ],
+  "part_b_cumulant_failure_negawatts": {
+    "effective_fpr": 0.03150625,
+    "effective_tpr": 0.8742250000000001,
+    "net_inference_loop_saved_frac": 0.04870396250000001,
+    "net_training_energy_saved_frac": 0.06699247325532055,
+    "train_checkpoint_io_saved_frac": 0.0006093447553205457,
+    "train_failure_saved_frac": 0.06638312850000001,
+    "two_window_confirmation": true
+  },
+  "part_c_cluster_and_global_rollup": {
+    "incremental_vs_FP8_128k": {
+      "campus_100MW_IT": {
+        "GWh_saved_per_yr": 298.7005198295325,
+        "USD_M_saved_per_yr": 23.8960415863626,
+        "baseline_GWh_per_yr": 1051.2,
+        "grid_power_MW": 120.0,
+        "ktCO2_saved_per_yr": 119.480207931813,
+        "negawatts_avg_MW": 34.09823285725256
+      },
+      "cluster_total_saved_frac": 0.2841519404771047,
+      "decode_share_of_inference": 0.75,
+      "global_50GW_IT": {
+        "MtCO2_saved_per_yr": 59.7401039659065,
+        "TWh_saved_per_yr": 149.35025991476624,
+        "USD_B_saved_per_yr": 11.948020793181302,
+        "baseline_TWh_per_yr": 525.6,
+        "equivalent_1GWe_plants_avoided": 20.05778403367798,
+        "grid_power_GW": 60.0,
+        "negawatts_avg_GW": 17.04911642862628
+      },
+      "inference_compression_saved_frac": 0.3453355297636832,
+      "inference_share_of_cluster": 0.7,
+      "inference_total_saved_frac": 0.3772202835721551,
+      "training_total_saved_frac": 0.06699247325532055
+    },
+    "incremental_vs_FP8_32k": {
+      "campus_100MW_IT": {
+        "GWh_saved_per_yr": 290.4106066666784,
+        "USD_M_saved_per_yr": 23.23284853333427,
+        "baseline_GWh_per_yr": 1051.2,
+        "grid_power_MW": 120.0,
+        "ktCO2_saved_per_yr": 116.16424266667137,
+        "negawatts_avg_MW": 33.1518957382053
+      },
+      "cluster_total_saved_frac": 0.27626579781837746,
+      "decode_share_of_inference": 0.75,
+      "global_50GW_IT": {
+        "MtCO2_saved_per_yr": 58.082121333335685,
+        "TWh_saved_per_yr": 145.2053033333392,
+        "USD_B_saved_per_yr": 11.616424266667137,
+        "baseline_TWh_per_yr": 525.6,
+        "equivalent_1GWe_plants_avoided": 19.501115140120763,
+        "grid_power_GW": 60.0,
+        "negawatts_avg_GW": 16.57594786910265
+      },
+      "inference_compression_saved_frac": 0.33349282503266914,
+      "inference_share_of_cluster": 0.7,
+      "inference_total_saved_frac": 0.365954365488259,
+      "training_total_saved_frac": 0.06699247325532055
+    },
+    "vs_BF16_32k": {
+      "campus_100MW_IT": {
+        "GWh_saved_per_yr": 436.1884669869881,
+        "USD_M_saved_per_yr": 34.89507735895905,
+        "baseline_GWh_per_yr": 1051.2,
+        "grid_power_MW": 120.0,
+        "ktCO2_saved_per_yr": 174.47538679479524,
+        "negawatts_avg_MW": 49.79320399394841
+      },
+      "cluster_total_saved_frac": 0.41494336661623676,
+      "decode_share_of_inference": 0.75,
+      "global_50GW_IT": {
+        "MtCO2_saved_per_yr": 87.23769339739762,
+        "TWh_saved_per_yr": 218.09423349349404,
+        "USD_B_saved_per_yr": 17.44753867947952,
+        "baseline_TWh_per_yr": 525.6,
+        "equivalent_1GWe_plants_avoided": 29.290119996440243,
+        "grid_power_GW": 60.0,
+        "negawatts_avg_GW": 24.896601996974205
+      },
+      "inference_compression_saved_frac": 0.5417464125163346,
+      "inference_share_of_cluster": 0.7,
+      "inference_total_saved_frac": 0.5640651780566295,
+      "training_total_saved_frac": 0.06699247325532055
+    }
+  },
+  "schema_version": "nvg_frontier68_ai_datacenter_negawatts_stack_audit.v1",
+  "source_sha256": "a65011b5cdf7a5f567e541e177bbd8102a639d9b15f121ea24af13223b8fc46d",
+  "status": "PASS_AI_DATACENTER_NEGAWATTS_STACK_ZERO_EVIDENCE",
+  "upstream_benchmarks_f46_f50": {
+    "f46_cumulant_auc": 0.91659375,
+    "f46_cumulant_fpr": 0.1775,
+    "f46_cumulant_tpr": 0.935,
+    "f46_kv4_h3_overall_sqnr_db": 13.641326684827389,
+    "f46_kv4_h3_sqnr_gain_db": 3.1839453823105632,
+    "f46_kv4_uniform_overall_sqnr_db": 10.457381302516826,
+    "f50_adaptive_savings_vs_q5_pct": 11.480449537627702,
+    "f50_bf16_rotate_left1_mean_pct": 1.5233618883013644,
+    "f50_nvg_effective_bpw": 4.425977523118615,
+    "f50_outlier_split_mse_gain": 4.763957921104896
+  }
+}
