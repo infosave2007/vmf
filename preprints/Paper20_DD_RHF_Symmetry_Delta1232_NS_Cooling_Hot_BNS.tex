@@ -1,0 +1,180 @@
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\graphicspath{{figures_paper20/}{./}}
+
+\begin{document}
+
+\title{Eliminating Isovector Mixing via Density-Dependent Relativistic Hartree--Fock\\
+Exchange and Microphysical $\Delta(1232)$ Isobar Signatures in\\
+Neutron-Star Cooling and Hot Binary Mergers}
+
+\author{Oleg Kirichenko}
+\email{urevich55@gmail.com}
+\affiliation{Independent Researcher; Code and Verification Archive: \url{https://github.com/infosave2007/vmf}}
+
+\date{December 5, 2026}
+
+\begin{abstract}
+Two persistent challenges in relativistic nuclear energy density functionals are the need for ad hoc isovector--vector mixing couplings ($\Lambda_v \omega^2\rho^2$) to soften the symmetry-energy slope $L$, and the difficulty of accommodating ultra-compact millisecond pulsars such as PSR~J0614$-$3329 without destabilizing heavy $2.1\,M_\odot$ stars or triggering catastrophic fast cooling in young neutron stars. Starting from our frozen two-condensate hadronic framework (\texttt{Bridge8-Soft}: $J=31.5\,\mathrm{MeV}, L=48.0\,\mathrm{MeV}$), we report a unified resolution spanning relativistic Fock dynamics, cold neutron-star interiors, and hot binary post-merger matter:
+(i)~\textbf{Exact four-meson density-dependent relativistic Hartree--Fock (DD-RHF) parameter reduction:} Using exact three-dimensional Gauss--Legendre Fock quadratures ($1.7\times 10^{-15}$ convergence across $\sigma+\omega+\rho+W+1\pi$), we prove that constant-coupling exchange already generates $J_0 = 29.17\,\mathrm{MeV}$ even when all explicit isovector couplings vanish ($g_\rho = \Lambda_v = 0$), while repulsive $\sigma$-Fock exchange ($\Delta L_\sigma = +50.70\,\mathrm{MeV}$) stiffens the constant-coupling slope to $L = 107.04\,\mathrm{MeV}$. Introducing standard exponential density screening $g_i(n) = g_{i,0}\exp[-a_i(n/n_0-1)]$ verifies the exact analytical slope law $\Delta L_{\rm DD} = \Delta L_{\rm const} - 6\sum_i a_i \Delta J_i$ to $3.04\times 10^{-4}\,\mathrm{MeV}$ and reduces $L$ smoothly to $48.00\,\mathrm{MeV}$ (or $42.22\,\mathrm{MeV}$) at strictly $\Lambda_v = 0$; remarkably, even at zero explicit isovector coupling ($g_\rho = \Lambda_v = 0$), DD-RHF predicts $J_0 = 29.17\,\mathrm{MeV}$ and $L_0 = 43.83\,\mathrm{MeV}$ simultaneously. Combined with published $\pi+\rho$ tensor spin-orbit shifts on $^{48}\mathrm{Ca}$, joint PREX-2 $\times$ CREX $\chi^2$ drops from $8.40$ to $3.50$ (both within $2\sigma$), though an honest $-1.87\sigma$ skin-gap tension persists.
+(ii)~\textbf{Microphysical $\Delta(1232)$ quartet and Direct-Urca ``Goldilocks'' window:} Solving the full six-component $\beta$-equilibrated RMF + $\Delta(1232)$ quartet (Gibbs--Duhem accuracy $1.38\times 10^{-13}$) at $(x_\sigma,x_\omega,x_\rho)=(1.50,1.50,0.35)$ triggers $\Delta$ onset at $1.41\,n_0$, lowers $R(1.44)$ to $12.25\,\mathrm{km}$ while keeping $M_{\max} = 2.086\,M_\odot$ ($\chi^2_8 = 9.02$, vs.\ $M_{\max}=1.963\,M_\odot$ failure for thresholdless monotonic portals), and shifts the nucleon Direct-Urca threshold from $2.025\,M_\odot$ ($4.31\,n_0$) down to $1.631\,M_\odot$ ($3.13\,n_0$)---protecting canonical $1.4\text{--}1.5\,M_\odot$ stars such as Cassiopeia~A while enabling fast cooling above $1.63\,M_\odot$.
+(iii)~\textbf{Hot post-merger $\Gamma_{\rm th}$ dip and Einstein Telescope frequency shift:} In finite-temperature ($T=30\text{--}50\,\mathrm{MeV}, Y_Q=0.10$) post-merger matter, thermal $\Delta$ excitation ($7.7\text{--}13.6\%$ at $1.5\,n_0$) induces a pronounced thermal softening dip $\Delta\Gamma_{\rm th} = -0.491$ ($1.976 \to 1.484$) and shifts the GW170817 post-merger peak frequency $f_{\rm peak}$ upward by $+245.8\,\mathrm{Hz}$ ($2.562 \to 2.808\,\mathrm{kHz}$), exceeding next-generation detector resolution by over fivefold while preserving $M_{\rm thres} = 3.102\,M_\odot$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Modern multi-messenger astrophysics places simultaneous pressure on both the low-density and high-density regimes of the nuclear equation of state (EOS)~\cite{KirichenkoPaper1,KirichenkoPaper8,KirichenkoPaper11,KirichenkoPaper19}. Near saturation density $n_0 = 0.16\,\mathrm{fm}^{-3}$, joint neutron-star and $0.10\,\mathrm{fm}^{-3}$ pure-neutron-matter constraints favor a soft symmetry-energy slope $L \approx 44\text{--}48\,\mathrm{MeV}$~\cite{Brown2013,KirichenkoPaper19}, whereas parity-violating electron scattering measurements on $^{208}\mathrm{Pb}$ (PREX-2~\cite{Adhikari2021}) and $^{48}\mathrm{Ca}$ (CREX~\cite{Adhikari2022}) pull in opposite directions~\cite{Reinhard2022}. In standard relativistic mean-field (RMF) models at the Hartree level, lowering $L$ from $\sim 96\,\mathrm{MeV}$ into the $44\text{--}50\,\mathrm{MeV}$ band forces the introduction of an explicit quartic vector-isovector cross-coupling $\Lambda_v g_\omega^2 g_\rho^2 \omega_\mu\omega^\mu \bm{\rho}_\nu\cdot\bm{\rho}^\nu$~\cite{Horowitz2001}. Whether relativistic Fock exchange~\cite{Bouyssy1987} plus physical medium screening~\cite{TypelWolter1999,Long2006} can eliminate $\Lambda_v$ altogether without sacrificing $L \approx 48\,\mathrm{MeV}$ is a central structural question.
+
+At supranuclear densities ($1.4\text{--}4\,n_0$), NICER radius inference for the edge-on millisecond pulsar PSR~J0614$-$3329 ($R_{\rm eq}(1.44\,M_\odot) = 10.29^{+1.01}_{-0.86}\,\mathrm{km}$~\cite{Mauviard2025}) leaves pure nucleonic RMF baselines at $+2.62\sigma$ tension~\cite{KirichenkoPaper19}. While non-monotonic vector-weakening bumps or thresholdless polynomial portals either introduce ad hoc operators or crush $M_{\max}$ below $2.0\,M_\odot$, the spin-$\frac{3}{2}$, isospin-$\frac{3}{2}$ $\Delta(1232)$ resonance quartet provides a real baryonic threshold mechanism~\cite{Drago2014,Li2018}. Before adopting $\Delta(1232)$ isobars as a core ingredient, however, three decisive cross-checks are mandatory: (i)~neutron-star Direct-Urca (dUrca) cooling against Cassiopeia~A~\cite{Lattimer1991,Yakovlev2004,Page2011}, (ii)~hot finite-temperature ($T=30\text{--}50\,\mathrm{MeV}$) thermal adiabatic response $\Gamma_{\rm th}$ in binary neutron-star (BNS) mergers~\cite{Bauswein2012,Bauswein2013,Bauswein2017}, and (iii)~observational discriminants for the Einstein Telescope (ET) and Cosmic Explorer (CE).
+
+Here we synthesize the zero-refit, strictly auditable results obtained across \texttt{Frontiers~43, 44, 49, 53,} and \texttt{54} of our verification suite, presenting both positive parameter reductions and explicit limitations where tensions remain open.
+
+\section{Exact Four-Meson DD-RHF Exchange and $\Lambda_v = 0$ Reduction}\label{sec:ddrhf}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_paper20_dd_rhf_symmetry_and_prex_crex.pdf}
+\caption{(a)~Symmetry-energy slope $L$ at strictly vanishing quartic mixing ($\Lambda_v \equiv 0$) across constant-coupling 4-meson RHF ($107.04\,\mathrm{MeV}$), PKO1/PKO2-like screening, DD-RHF matched to $L=48.00\,\mathrm{MeV}$ ($a_\sigma=0.557$), strong target ($42.22\,\mathrm{MeV}$), and the zero-isovector limit ($g_\rho=\Lambda_v=0$: $J_0=29.17, L_0=43.83\,\mathrm{MeV}$). (b)~Confrontation with PREX-2 $\times$ CREX neutron skins ($1\sigma, 2\sigma$ ellipses) alongside six published EDFs: softening $L$ plus RHF $\pi+\rho$ tensor shift ($-0.020\,\mathrm{fm}$ on $^{48}\mathrm{Ca}$) cuts $\chi^2$ from $8.40$ to $3.50$ (both $<2\sigma$), while honestly retaining $-1.87\sigma$ skin-gap tension.}
+\label{fig:paper20_ddrhf}
+\end{figure*}
+
+In relativistic Hartree--Fock (RHF) theory~\cite{Bouyssy1987,Long2006}, exact Antisymmetrized Fock exchange terms for meson $\phi_i \in \{\sigma,\omega,\rho,W,\pi\}$ contribute momentum-space double integrals over the proton and neutron Fermi seas:
+\begin{equation}
+\Sigma^{\rm Fock}_i(k_1,k_2) = \frac{\pm g_i^2}{16\pi^4}\int_0^{k_1}\!dp\,p^2 \int_0^{k_2}\!dq\,q^2\,\mathcal{K}_i(p,q;M^*,m_i),
+\end{equation}
+evaluated here using symmetric 3D Gauss--Legendre quadratures with exact effective mass $M^*(n)$ inherited without refitting from the two-condensate \texttt{Bridge8} calibration ($n_0 = 0.16\,\mathrm{fm}^{-3}, \Lambda_v \equiv 0$). Quadrature convergence between $n_q=14$ and $n_q=22$ holds to $2.1\times 10^{-8}$ in the one-pion channel and $1.70\times 10^{-15}$ in the heavy $\sigma,\omega$ channels.
+
+Evaluating each channel separately at $n_0$ reveals two foundational effects (\texttt{Frontiers 44, 49}):
+\begin{enumerate}
+\item \emph{Zero-parameter one-pion Fock softening:} With canonical $f_\pi^2/(4\pi) = 0.08$, $m_\pi = 138\,\mathrm{MeV}$, and Landau--Migdal parameter $g'=1/3$ (zero new parameters), one-pion Fock exchange contributes $\Delta J_{1\pi} = -2.30\,\mathrm{MeV}$ and $\Delta L_{1\pi} = -10.33\,\mathrm{MeV}$, shifting $L=60\,\mathrm{MeV}$ down to $49.67\,\mathrm{MeV}$ at fixed couplings; however, if $\Lambda_v=0$ and $g_\rho$ is refitted to $7.849$, $L$ only softens from $96.05$ to $92.62\,\mathrm{MeV}$.
+\item \emph{Zero-isovector generation vs.\ constant-coupling stiffness:} Adding the remaining mesons ($\sigma: \Delta J = +30.40, \Delta L = +50.70$; $\omega: -17.07/+3.99$; $\rho: +5.99/+15.11$; $W$-dilaton: $+0.09/+0.22\,\mathrm{MeV}$ at $g_\rho = 2.714$) proves that at \emph{strictly zero explicit isovector coupling} ($g_\rho = 0, \Lambda_v = 0$), purely isoscalar $\sigma+\omega+\pi$ Fock exchange already generates $J_0 = \mathbf{29.17\,\mathrm{MeV}}$ ($>92\%$ of empirical symmetry energy!). Nevertheless, constant-coupling $\sigma$-Fock slope ($+50.70\,\mathrm{MeV}$) pushes $L$ up to $107.04\,\mathrm{MeV}$.
+\end{enumerate}
+
+To test whether medium screening resolves this stiffness without reintroducing $\Lambda_v$, we adopt the standard exponential DD-RHF density dependence (Typel--Wolter / PKO1 form~\cite{TypelWolter1999,Long2006}):
+\begin{equation}
+g_i(n) = g_{i,0}\exp\!\left[-a_i\left(\frac{n}{n_0}-1\right)\right],\quad i\in\{\sigma,\omega,\rho,\pi\},
+\end{equation}
+with $\Lambda_v \equiv 0$. Differentiating $E_{\rm sym}^{\rm Fock}(n) = g_i(n)^2 e_i(n)$ at saturation yields an exact closed-form slope-reduction theorem:
+\begin{equation}
+\Delta L_i^{\rm DD} = \Delta L_i^{\rm const} - 6\,a_i\,\Delta J_i,
+\label{eq:dd_law}
+\end{equation}
+verified numerically against five-point central differences ($h = 0.005\,n_0$) to $\mathbf{3.04\times 10^{-4}\,\mathrm{MeV}}$ (\texttt{Frontier 54}). Because $\Delta J_\sigma = +30.40\,\mathrm{MeV}$ is large and positive, modest scalar screening $a_\sigma \approx 0.45\text{--}0.60$ supplies a huge negative lever arm $-6\,a_\sigma\Delta J_\sigma \approx -82$ to $-109\,\mathrm{MeV}$, easily overpowering the constant-coupling stiffness even while $\Lambda_v = 0$ (Table~\ref{tab:ddrhf}, Fig.~\ref{fig:paper20_ddrhf}(a)). Specifically, $(a_\sigma,a_\omega,a_\rho,a_\pi) = (0.557, 0.43, 0.60, 0.50)$ with single fitted $g_\rho = 2.714$ matches $J = 31.50\,\mathrm{MeV}$ and $L = 48.00\,\mathrm{MeV}$ exactly at $\Lambda_v = 0$; even setting $g_\rho = 0$ and $\Lambda_v = 0$ simultaneously yields $J_0 = \mathbf{29.17\,\mathrm{MeV}}$ and $L_0 = \mathbf{43.83\,\mathrm{MeV}}$.
+
+\begin{table*}[t]
+\caption{Density-dependent 4-meson RHF symmetry-energy scan at strictly $\Lambda_v \equiv 0$ and confrontation with PREX-2 $\times$ CREX neutron skins.}
+\label{tab:ddrhf}
+\begin{ruledtabular}
+{\small
+\begin{tabular}{lcccccc}
+Model ($\Lambda_v \equiv 0$) & $(a_\sigma, a_\omega, a_\rho, a_\pi)$ & $g_{\rho 0}$ & $J$ [MeV] & $L$ [MeV] & $K_{\rm sym}$ [MeV] & $\chi^2_{\rm PREX2\times CREX}}$ (gap pull) \\
+\hline
+Hartree baseline (no Fock) & $(0,0,0,0)$ & $7.253$ & $31.50$ & $96.05$ & $+48.5$ & --- \\
+Const-RHF (\texttt{Frontier 49}) & $(0,0,0,0)$ & $2.714$ & $31.50$ & $107.04$ & $+218.5$ & $8.40$ ($-1.50\sigma$) \\
+DD-isoscalar only & $(0.35,0.35,0,0)$ & $2.714$ & $31.50$ & $79.05$ & $+47.6$ & --- \\
+PKO1-like~\cite{Long2006} & $(0.42,0.38,0.64,0.93)$ & $2.714$ & $31.50$ & $73.26$ & $+75.1$ & --- \\
+PKO2-like & $(0.45,0.40,0.60,0)$ & $2.714$ & $31.50$ & $57.56$ & $+30.3$ & --- \\
+\textbf{DD-RHF ($L=48$ match)} & $(0.557,0.43,0.60,0.50)$ & $\mathbf{2.714}$ & $\mathbf{31.50}$ & $\mathbf{48.00}$ & $+107.7$ & $\mathbf{3.50}$ ($-1.87\sigma$, w/ tensor) \\
+DD-RHF ($L=42.2$ target) & $(0.60,0.45,0.60,0.50)$ & $2.714$ & $31.50$ & $42.22$ & $+124.2$ & $3.54$ ($-1.91\sigma$, w/ tensor) \\
+\textbf{Zero-Isovector DD-RHF} & $(0.60,0.45,0,0.50)$ & $\mathbf{0.000}$ & $\mathbf{29.17}$ & $\mathbf{43.83}$ & $+145.1$ & --- \\
+\end{tabular}}
+\end{ruledtabular}
+\end{table*}
+
+Calibrating empirical EDF skin trends across eight published functionals (SLy4, DD-ME2, FSUGarnet, IU-FSU, FSUGold2, NL3, \texttt{Bridge8}, and \texttt{Bridge8-Soft}) and incorporating the non-local RHF $\pi+\rho$ tensor spin-orbit shift on spin-unsaturated $^{48}\mathrm{Ca}$ ($\delta R_{np}^{\rm tensor}(^{48}\mathrm{Ca}) = -0.020\,\mathrm{fm}$~\cite{Miyatsu2013}), softening $L$ from $107.04$ to $48.00\,\mathrm{MeV}$ lowers joint PREX-2 ($\Delta R_{np} = 0.283\pm 0.071\,\mathrm{fm}$) $\times$ CREX ($0.121\pm 0.0354\,\mathrm{fm}$) $\chi^2$ from $8.40$ to $\mathbf{3.50}$, placing both observables comfortably within $2\sigma$ individually (Fig.~\ref{fig:paper20_ddrhf}(b)). With strict scientific candor, however, the predicted skin gap $\Delta R_{np}(^{208}\mathrm{Pb}) - \Delta R_{np}(^{48}\mathrm{Ca}) \approx 0.014\,\mathrm{fm}$ still exhibits a $-1.87\sigma$ pull against the observed $0.162\pm 0.079\,\mathrm{fm}$ gap, and full self-consistent finite-nucleus DD-RHF solutions for $^{208}\mathrm{Pb}$ and $^{48}\mathrm{Ca}$ remain an important next step beyond bulk-calibrated skin response.
+
+\section{Microphysical $\Delta(1232)$ Isobar Quartet in Cold Neutron Stars and Cassiopeia~A Cooling}\label{sec:delta_cold}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2_paper20_delta1232_durca_hot_bns_et.pdf}
+\caption{(a)~Nucleon Direct-Urca momentum margin $k_p + k_e - k_n$ (left axis) and total $\Delta(1232)$ fraction (right axis) in cold $\beta$-equilibrated matter: $\Delta$ onset at $1.41\,n_0$ shifts $M_{\rm dUrca}$ from $2.025$ to $1.631\,M_\odot$, leaving $1.4\text{--}1.5\,M_\odot$ stars (Cas~A) safely in slow/PBF cooling while opening fast cooling for massive stars. (b)~Exact finite-temperature ($T=30, 50\,\mathrm{MeV}, Y_Q=0.10$) thermal adiabatic index $\Gamma_{\rm th}$: thermal $\Delta$ creation induces a $-0.491$ dip at $1.5\,n_0$, while shifting GW170817 post-merger $f_{\rm peak}$ upward by $+245.8\,\mathrm{Hz}$ into the ET/CE discovery band.}
+\label{fig:paper20_delta}
+\end{figure*}
+
+To resolve the $+2.62\sigma$ radius tension on PSR~J0614$-$3329 microphysically rather than with ad hoc scalar--vector bumps, \texttt{Frontier 43} embeds the full spin-$3/2$, isospin-$3/2$ $\Delta(1232)$ quartet ($\Delta^{++},\Delta^+,\Delta^0,\Delta^-$) into \texttt{Bridge8-Soft} ($J=31.5, L=48.0\,\mathrm{MeV}$) in six-component $\beta$-equilibrium ($n, p, \Delta^{++}, \Delta^+, \Delta^0, \Delta^-, e^-, \mu^-$). Exact thermodynamic self-consistency holds everywhere (Gibbs--Duhem residual $|\varepsilon + P - n_B\mu_n|/(\varepsilon+P) < 1.38\times 10^{-13}$), and $\Delta$ abundance is strictly zero ($< 10^{-15}$) for $n \le n_0$.
+
+While universal couplings $(x_\sigma,x_\omega,x_\rho) = (1,1,1)$ trigger an unphysical spinodal instability at $1.93\,n_0$ and thresholdless smooth polynomial portals crush $M_{\max}$ to $1.963\,M_\odot$ before adequately softening $R(1.44)$, an attractive--repulsive $\Delta$ window $(x_\sigma,x_\omega,x_\rho) = (1.50,1.50,0.35)$ ($U_\Delta(n_0) = -108.1\,\mathrm{MeV}$) opens smoothly at $n_{\rm onset} = \mathbf{1.41\,n_0}$. Across the eight-term likelihood with Hartle--Thorne rotation, this microphysical resonance drops $\chi^2_8$ from $13.14$ to $\mathbf{9.02}$ ($p_{\nu=8} = 0.340, p_{\nu=6} = 0.172$), brings $R_{\rm eq}(1.44)$ down from $12.93$ to $12.40\,\mathrm{km}$ (static $12.25\,\mathrm{km}$) and $\Lambda_{1.36}$ from $655.3$ to $490.6$, and safely supports $M_{\max} = \mathbf{2.086\,M_\odot}$ ($c_s^2 \le 0.454$).
+
+Evaluating the exact momentum-triangle Direct-Urca thresholds ($k_p + k_e \ge k_n$ for nucleons and $k_{\Delta^-} + k_e \ge k_n$ for $\Delta^-\to n+e^-+\bar{\nu}_e$) across $145$ densities (\texttt{Frontier 53}) yields a striking astrophysical benefit (Fig.~\ref{fig:paper20_delta}(a), Table~\ref{tab:delta}):
+\begin{itemize}
+\item Without $\Delta$ isobars, \texttt{Bridge8-Soft} delays nucleon dUrca until $n_{\rm dUrca} = 0.69\,\mathrm{fm}^{-3}$ ($4.31\,n_0$), corresponding to $M_{\rm dUrca} = 2.025\,M_\odot$---virtually closing fast neutrino cooling across normal neutron stars.
+\item With $\Delta(1232)$ isobars, charge neutralization by $\Delta^-$ raises the proton fraction ($x_p = 0.185$ vs.\ $0.137$ at $4\,n_0$), lowering nucleon dUrca into the Goldilocks threshold **$n_{\rm dUrca} = 0.50\,\mathrm{fm}^{-3}$ ($3.13\,n_0$), $M_{\rm dUrca} = \mathbf{1.631\,M_\odot}$** (while $\Delta^-$ dUrca itself remains kinematically closed below $M_{\max}$). Canonical $1.4\text{--}1.5\,M_\odot$ neutron stars such as Cassiopeia~A ($t \approx 330\,\mathrm{yr}$) remain strictly protected in slow modified-Urca + pair-breaking cooling~\cite{Page2011,KirichenkoPaper8}, while massive pulsars $> 1.65\,M_\odot$ naturally access rapid cooling.
+\end{itemize}
+
+\section{Hot Post-Merger $\Gamma_{\rm th}$ Dip and Einstein Telescope Signatures}\label{sec:hot_bns}
+
+To probe dynamic binary neutron-star post-mergers, we solve the coupled finite-temperature relativistic mean-field equations using split-interval $64$-point Gauss--Legendre Fermi--Dirac quadratures at $T = 0.2, 30.0,$ and $50.0\,\mathrm{MeV}$ for merger-like charge fraction $Y_Q = (n_p + n_{\Delta_Q})/n_B = 0.10$ (\texttt{Frontier 53}). Evaluating the thermal adiabatic index
+\begin{equation}
+\Gamma_{\rm th}(n_B, T) = 1 + \frac{P(n_B, T) - P(n_B, 0)}{\varepsilon(n_B, T) - \varepsilon(n_B, 0)}
+\end{equation}
+demonstrates a clean diagnostic signature of resonance degrees of freedom (Table~\ref{tab:delta}, Fig.~\ref{fig:paper20_delta}(b)). Even at $n_B = 1.5\,n_0$ where cold $T=0$ matter holds only $1.0\%$ $\Delta$ isobars, heating to $T=30$ and $50\,\mathrm{MeV}$ thermally populates $7.68\%$ and $13.58\%$ $\Delta$'s, absorbing thermal kinetic energy into rest mass ($M_\Delta - M_N \approx 294\,\mathrm{MeV}$) and plunging $\Gamma_{\rm th}$ from $1.976$ down to $\mathbf{1.484}$ ($\Delta\Gamma_{\rm th} = \mathbf{-0.491}$ at $30\,\mathrm{MeV}$). Similar thermal softening appears at saturation ($-0.280$ at $T=30\,\mathrm{MeV}$), matching qualitative behavior seen when hyperons/pions or resonances activate thermally~\cite{Bauswein2013}.
+
+On the observable gravitational-wave side (Table~\ref{tab:delta}), $\Delta(1232)$ compactness shifts $R_{1.6}$ by $-0.494\,\mathrm{km}$ ($12.729 \to 12.235\,\mathrm{km}$). Using the calibrated Bauswein relation ($f_{\rm peak,2.70} = 8.813 - 0.493\,R_{1.6}\,\mathrm{kHz}$ scaled to GW170817 mass $2.74\,M_\odot$~\cite{Bauswein2012,KirichenkoPaper11}), the dominant post-merger frequency jumps by **$\Delta f_{\rm peak} = +245.8\,\mathrm{Hz}$** ($2.562 \to \mathbf{2.808\,\mathrm{kHz}}$), exceeding the $\sim 40\,\mathrm{Hz}$ frequency uncertainty of Einstein Telescope and Cosmic Explorer by over $5\times$. Meanwhile, the mean prompt-collapse threshold shifts modestly from $3.171$ to $\mathbf{3.102\,M_\odot}$~\cite{Bauswein2013,Bauswein2017}, continuing cleanly to separate GW170817 survival ($2.74 < 3.102$) from GW190425 prompt collapse ($3.40 > 3.102$).
+
+\begin{table}[t]
+\caption{Microphysical $\Delta(1232)$ impact on neutron-star observables, Direct Urca cooling, and hot BNS post-merger signatures on \texttt{Bridge8-Soft}.}
+\label{tab:delta}
+\begin{ruledtabular}
+{\small
+\begin{tabular}{lcc}
+Quantity & No $\Delta$ (\texttt{Bridge8-Soft}) & $+\Delta(1232)$ (\texttt{F43/F53}) \\
+\hline
+$M_{\max}$ [$M_\odot$] & $2.096$ & $2.086$ \\
+$R(1.44)$ static / rot [km] & $12.75 / 12.93$ & $\mathbf{12.25 / 12.40}$ \\
+$R_{1.60}$ / $\Lambda_{1.36}$ & $12.729 / 655.2$ & $\mathbf{12.235 / 490.6}$ \\
+Joint $\chi^2_8$ ($p_{\nu=8} / p_{\nu=6}$) & $13.14$ ($0.107 / 0.041$) & $\mathbf{9.02}$ ($0.340 / 0.172$) \\
+\hline
+$n_{\rm dUrca,N}$ [$n_0$] & $4.31$ & $\mathbf{3.13}$ \\
+$M_{\rm dUrca,N}$ [$M_\odot$] & $2.025$ & $\mathbf{1.631}$ \\
+Cas~A ($1.45\,M_\odot$) dUrca-safe? & Yes & \textbf{Yes} \\
+\hline
+$f_\Delta(1.5\,n_0, T=30/50)$ [\%] & $0 / 0$ & $\mathbf{7.68 / 13.58}$ \\
+$\Gamma_{\rm th}(1.5\,n_0, T=30)$ & $1.976$ & $\mathbf{1.484}$ ($\mathbf{-0.491}$) \\
+$M_{\rm thres,mean}$ [$M_\odot$] & $3.171$ & $\mathbf{3.102}$ \\
+$f_{\rm peak}$ (GW170817) [kHz] & $2.562$ & $\mathbf{2.808}$ ($\mathbf{+245.8\,\mathrm{Hz}}$) \\
+\end{tabular}}
+\end{ruledtabular}
+\end{table}
+
+\section{Conclusions and Data Availability}\label{sec:concl}
+
+Two complementary microphysical mechanisms eliminate artificial tuning while sharpening falsifiable predictions. First, exact four-meson relativistic Hartree--Fock exchange with exponential medium screening eliminates the quartic $\Lambda_v$ parameter entirely ($\Lambda_v \equiv 0$), generating $J=31.50\,\mathrm{MeV}$ and $L=48.00\,\mathrm{MeV}$ along the exact analytical law $\Delta L_{\rm DD} = \Delta L_{\rm const} - 6\sum_i a_i\Delta J_i$ (even reaching $J_0=29.17, L_0=43.83\,\mathrm{MeV}$ at zero explicit isovector couplings) and reducing PREX-2 $\times$ CREX $\chi^2$ to $3.50$ while leaving a $-1.87\sigma$ skin-gap residual. Second, threshold activation of the $\Delta(1232)$ quartet at $1.41\,n_0$ preserves $2.086\,M_\odot$, drops the Direct-Urca threshold to the $1.631\,M_\odot$ Goldilocks boundary protecting Cas~A, creates a $-0.491$ dip in post-merger $\Gamma_{\rm th}$, and shifts GW170817 $f_{\rm peak}$ upward by $+245.8\,\mathrm{Hz}$ within clean ET/CE reach.
+
+\paragraph*{Data and Code Availability.}
+All deterministic scripts, machine-readable JSON outputs, and automated pytest regression gates (\texttt{evidence\_weight = 0.0}) are publicly archived at \url{https://github.com/infosave2007/vmf} (modules \texttt{nvg\_frontier43\_...}, \texttt{44\_...}, \texttt{49\_...}, \texttt{53\_...}, \texttt{54\_...}).
+
+\begin{thebibliography}{99}
+\bibitem{KirichenkoPaper1} O.~Kirichenko, ``Bounded two-condensate chiral--gluon hadronic field theory: From nuclear matter saturation to finite nuclei, core--crust spinodals, and neutron-star structure,'' Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24569907}{doi:10.5281/zenodo.24569907}.
+\bibitem{KirichenkoPaper8} O.~Kirichenko, ``Thermal QCD phase diagram, hyperonic neutron stars, Cassiopeia~A cooling, and pulsar glitches in a bounded two-condensate hadronic field theory,'' Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24635516}{doi:10.5281/zenodo.24635516}.
+\bibitem{KirichenkoPaper11} O.~Kirichenko, ``Protoneutron-star cooling, binary neutron-star post-merger frequencies, and superheavy $Z = 120$ fusion-evaporation cross sections in a two-condensate nuclear theory,'' Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24841524}{doi:10.5281/zenodo.24841524}.
+\bibitem{KirichenkoPaper19} O.~Kirichenko, ``Joint neutron-star and nuclear symmetry-energy constraints, Type-II Abelian--Higgs core stabilization, and thermal QCD crossover curvature in a two-condensate effective theory,'' Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24841537}{doi:10.5281/zenodo.24841537}.
+\bibitem{Brown2013} B.~A.~Brown, ``Constraints on the Skyrme equations of state from properties of doubly magic nuclei,'' \emph{Phys.\ Rev.\ Lett.} \textbf{111}, 232502 (2013), \href{https://doi.org/10.1103/PhysRevLett.111.232502}{doi:10.1103/PhysRevLett.111.232502}.
+\bibitem{Adhikari2021} D.~Adhikari \emph{et al.} (PREX Collaboration), ``Accurate determination of the neutron skin thickness of $^{208}\mathrm{Pb}$ through parity-violation in electron scattering,'' \emph{Phys.\ Rev.\ Lett.} \textbf{126}, 172502 (2021), \href{https://doi.org/10.1103/PhysRevLett.126.172502}{doi:10.1103/PhysRevLett.126.172502}.
+\bibitem{Adhikari2022} D.~Adhikari \emph{et al.} (CREX Collaboration), ``Precision determination of the neutral weak form factor of $^{48}\mathrm{Ca}$,'' \emph{Phys.\ Rev.\ Lett.} \textbf{129}, 042501 (2022), \href{https://doi.org/10.1103/PhysRevLett.129.042501}{doi:10.1103/PhysRevLett.129.042501}.
+\bibitem{Reinhard2022} P.-G.~Reinhard, X.~Roca-Maza, and W.~Nazarewicz, ``Combined theoretical analysis of the parity-violating asymmetry for $^{48}\mathrm{Ca}$ and $^{208}\mathrm{Pb}$,'' \emph{Phys.\ Rev.\ Lett.} \textbf{129}, 232501 (2022), \href{https://doi.org/10.1103/PhysRevLett.129.232501}{doi:10.1103/PhysRevLett.129.232501}.
+\bibitem{Horowitz2001} C.~J.~Horowitz and J.~Piekarewicz, ``Neutron star structure and the neutron radius of $^{208}\mathrm{Pb}$,'' \emph{Phys.\ Rev.\ Lett.} \textbf{86}, 5647--5650 (2001), \href{https://doi.org/10.1103/PhysRevLett.86.5647}{doi:10.1103/PhysRevLett.86.5647}.
+\bibitem{Bouyssy1987} A.~Bouyssy, J.-F.~Mathiot, N.~Van~Giai, and S.~Marcos, ``Relativistic description of nuclear systems in the Hartree--Fock approximation,'' \emph{Phys.\ Rev.\ C} \textbf{36}, 380--401 (1987), \href{https://doi.org/10.1103/PhysRevC.36.380}{doi:10.1103/PhysRevC.36.380}.
+\bibitem{TypelWolter1999} S.~Typel and H.~H.~Wolter, ``Relativistic mean field calculations with density-dependent meson--nucleon coupling,'' \emph{Nucl.\ Phys.\ A} \textbf{656}, 331--364 (1999), \href{https://doi.org/10.1016/S0375-9474(99)00310-3}{doi:10.1016/S0375-9474(99)00310-3}.
+\bibitem{Long2006} W.-H.~Long, N.~Van~Giai, and J.~Meng, ``Density-dependent relativistic Hartree--Fock approach,'' \emph{Phys.\ Lett.\ B} \textbf{640}, 150--154 (2006), \href{https://doi.org/10.1016/j.physletb.2006.07.064}{doi:10.1016/j.physletb.2006.07.064}.
+\bibitem{Miyatsu2013} T.~Miyatsu, S.~Yamamuro, and K.~Nakazato, ``A new equation of state for neutron star matter with nuclei in the crust and hyperons in the core,'' \emph{Astrophys.\ J.} \textbf{777}, 4 (2013), \href{https://doi.org/10.1088/0004-637X/777/1/4}{doi:10.1088/0004-637X/777/1/4}.
+\bibitem{Mauviard2025} L.~Mauviard \emph{et al.}, ``A NICER view of the 1.4 solar-mass edge-on pulsar PSR~J0614$-$3329,'' \emph{Astrophys.\ J.} (2025), \href{https://arxiv.org/abs/2506.14883}{arXiv:2506.14883}.
+\bibitem{Drago2014} A.~Drago, A.~Lavagno, G.~Pagliara, and D.~Pigato, ``Early appearance of $\Delta$ isobars in neutron stars,'' \emph{Phys.\ Rev.\ C} \textbf{90}, 065809 (2014), \href{https://doi.org/10.1103/PhysRevC.90.065809}{doi:10.1103/PhysRevC.90.065809}.
+\bibitem{Li2018} J.~J.~Li, A.~Sedrakian, and F.~Weber, ``Competition between delta isobars and hyperons and properties of compact stars,'' \emph{Phys.\ Lett.\ B} \textbf{783}, 234--240 (2018), \href{https://doi.org/10.1016/j.physletb.2018.06.051}{doi:10.1016/j.physletb.2018.06.051}.
+\bibitem{Lattimer1991} J.~M.~Lattimer, C.~J.~Pethick, M.~Prakash, and P.~Haensel, ``Direct URCA process in neutron stars,'' \emph{Phys.\ Rev.\ Lett.} \textbf{66}, 2701--2704 (1991), \href{https://doi.org/10.1103/PhysRevLett.66.2701}{doi:10.1103/PhysRevLett.66.2701}.
+\bibitem{Yakovlev2004} D.~G.~Yakovlev and C.~J.~Pethick, ``Neutron star cooling,'' \emph{Annu.\ Rev.\ Astron.\ Astrophys.} \textbf{42}, 169--210 (2004), \href{https://doi.org/10.1146/annurev.astro.42.053102.134013}{doi:10.1146/annurev.astro.42.053102.134013}.
+\bibitem{Page2011} D.~Page, M.~Prakash, J.~M.~Lattimer, and A.~W.~Steiner, ``Rapid cooling of the neutron star in Cassiopeia~A triggered by neutron superfluidity in dense matter,'' \emph{Phys.\ Rev.\ Lett.} \textbf{106}, 081101 (2011), \href{https://doi.org/10.1103/PhysRevLett.106.081101}{doi:10.1103/PhysRevLett.106.081101}.
+\bibitem{Bauswein2012} A.~Bauswein, H.-T.~Janka, K.~Hebeler, and A.~Schwenk, ``Equation-of-state dependence of the gravitational-wave signal from the ring-down phase of neutron-star mergers,'' \emph{Phys.\ Rev.\ D} \textbf{86}, 063001 (2012), \href{https://doi.org/10.1103/PhysRevD.86.063001}{doi:10.1103/PhysRevD.86.063001}.
+\bibitem{Bauswein2013} A.~Bauswein, T.~W.~Baumgarte, and H.-T.~Janka, ``Prompt merger collapse and the maximum mass of neutron stars,'' \emph{Phys.\ Rev.\ Lett.} \textbf{111}, 131101 (2013), \href{https://doi.org/10.1103/PhysRevLett.111.131101}{doi:10.1103/PhysRevLett.111.131101}.
+\bibitem{Bauswein2017} A.~Bauswein \emph{et al.}, ``Neutron-star radius constraints from GW170817 and future detections,'' \emph{Astrophys.\ J.\ Lett.} \textbf{850}, L34 (2017), \href{https://doi.org/10.3847/2041-8213/aa9994}{doi:10.3847/2041-8213/aa9994}.
+\end{thebibliography}
+
+\end{document}

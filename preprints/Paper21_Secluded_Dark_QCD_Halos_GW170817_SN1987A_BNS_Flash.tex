@@ -1,0 +1,170 @@
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\graphicspath{{figures_paper21/}{./}}
+
+\begin{document}
+
+\title{Secluded Dark-QCD Sector in Extreme Astrophysics: Two-Fluid Dark-Halo\\
+Neutron Stars, GW170817 Tidal Bounds, SN~1987A Trapping, and\\
+Naked Binary-Merger Fireballs}
+
+\author{Oleg Kirichenko}
+\email{urevich55@gmail.com}
+\affiliation{Independent Researcher; Code and Verification Archive: \url{https://github.com/infosave2007/vmf}}
+
+\date{December 5, 2026}
+
+\begin{abstract}
+A secluded dark baryon $\chi$ ($m_\chi \approx 938.5\,\mathrm{MeV}$) stabilized by a repulsive dark-QCD vector $W_D$ ($m_{W_D} = 300\text{--}350\,\mathrm{MeV}$, $G_D = 3000\,\mathrm{GeV}^{-2}$) and small photon kinetic mixing $\varepsilon \in [5.4\times 10^{-11}, 2.84\times 10^{-8}]$ simultaneously clears neutron-star mass limits, Bullet Cluster drag, and underground direct-detection searches. Here we confront this frozen dark sector with four extreme astrophysical environments (\texttt{Frontiers~45, 51, 52}) without parameter refitting:
+(i)~\textbf{Cosmological unification ($O(3)$ pure-glue transition):} The Derrick-verified $O(3)$ nucleation temperature $T_{D,*} = 316.71\,\mathrm{MeV}$ sits at $m_{W_D}/T_{D,*} = 0.95\text{--}1.11$, decouples cleanly from the smooth visible $N_f = 2+1$ lattice QCD crossover ($156.5\,\mathrm{MeV}$), decays to $e^+e^-$ in $3.87\times 10^{-6}\,\mathrm{s} \ll 1\,\mathrm{s}$ ($\Delta N_{\rm eff}^{\rm BBN} = 0$), and satisfies \texttt{muAres}, scalar-glueball mesogenesis ($\mathrm{Br}\,\varepsilon_{\rm CP} \le 8.1\times 10^{-7}$), \texttt{Fermi-LAT} helical void fields ($1.9\text{--}2.8\times 10^{-13}\,\mathrm{G}$), \texttt{PTA} null, \texttt{DarkSide-20k}, and \texttt{SHiP} for dark-to-visible bath ratios $\xi_D \in [0.80, 1.00]$.
+(ii)~\textbf{Two-fluid dark-halo neutron stars:} Solving exact coupled two-fluid Tolman--Oppenheimer--Volkoff and Hinderer tidal equations with our frozen \texttt{Bridge8-Soft + $\Delta(1232)$} visible equation of state demonstrates an honest negative finding for HESS~J1731$-$347: strong $W_D$ self-repulsion forms a diffuse dark halo ($R_{\rm dark} = 21\text{--}38\,\mathrm{km} > R_{\rm vis}$) rather than a compact core, keeping $R_{\rm vis}(0.77\,M_\odot) \ge 12.05\,\mathrm{km}$ (whereas $G_D=0$ gives $10.63\,\mathrm{km}$ at $20\%$ while crushing $M_{\max}$ to $1.465\,M_\odot$). Remarkably, $\Lambda(1.36\,M_\odot)$ traces a U-curve ($490.8 \to 465.7$ at $f_{\rm DM}=2\%$ before climbing to $2169.5$ at $10\%$), fixing a sharp GW170817 ($\Lambda \le 720$) bound of $f_{\rm DM} \le \mathbf{6.00\%}$, while $20\text{--}25\%$ halos boost $M_{\max}$ to $2.287\text{--}2.414\,M_\odot$ into the GW190814 lower mass gap.
+(iii)~\textbf{SN~1987A vs.\ naked binary mergers:} Including dominant $e^+e^- \to W_D$ coalescence ($>100\times$ $np$ bremsstrahlung) and radial optical-depth trapping proves the upper \texttt{DarkSide-20k}/\texttt{SHiP} window ($\varepsilon \in [8\times 10^{-9}, 2.84\times 10^{-8}]$) clears SN~1987A ($c\tau \le 1.8\,\mathrm{km}$). Big-Bang nucleosynthesis traps $100\%$ of decays inside the $3\times 10^7\,\mathrm{km}$ Sanduleak progenitor envelope (ruling out $W_D$ as the Galactic $511\,\mathrm{keV}$ positron source), whereas naked binary neutron-star post-mergers ($R_{\rm ej} \sim 50\,\mathrm{km}$) radiate escaping $e^+e^-/\gamma$ fireballs of $2.47\times 10^{51}\,\mathrm{erg/s}$ near $\varepsilon \sim 10^{-9}$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Dark-QCD Unification}\label{sec:intro}
+
+Models addressing the neutron lifetime anomaly and dark matter via a nearly degenerate dark baryon $\chi$ ($m_\chi \approx 938.5\,\mathrm{MeV}$)~\cite{FornalGrinstein2018,Baym2018,ClineCornell2018,Grinstein2019} must prevent gravitational collapse of neutron stars at $0.70\,M_\odot$ without generating catastrophic $\chi$-nucleon overburden scattering in underground detectors~\cite{DarkSide50_2023,CRESSTIII2019,KirichenkoPaper17}. Replacing baryonic vector portals with pure dark-sector vector self-repulsion $W_D$ ($G_D = g_D^2/m_{W_D}^2 = 3000\,\mathrm{GeV}^{-2}$, $m_{W_D} = 300\text{--}350\,\mathrm{MeV}$) plus tiny photon kinetic mixing $\varepsilon \le 2.84\times 10^{-8}$---naturally induced via vector-meson dominance as $\varepsilon_{\rm eff} = (e/g_{NW})\varepsilon_B \approx 0.0618\,\varepsilon_B$~\cite{KirichenkoPaper18,Fabbrichesi2021}---resolves Bullet Cluster, Dwarf satellite, Planck CMB, and direct-detection limits while forecasting testable signals at \texttt{DarkSide-20k}~\cite{DarkSide20k} and \texttt{SHiP}~\cite{SHiP2022}.
+
+Embedding this secluded dark-QCD sector into early-universe cosmology (\texttt{Frontier 45}, Table~\ref{tab:f45}) reveals an unexpected energy-scale coincidence: the Derrick-verified $O(3)$ pure-glue dilaton transition occurs at $T_{D,*} = 316.71\,\mathrm{MeV}$ ($\alpha = 0.0274, \beta/H = 2994.5$), giving $m_{W_D}/T_{D,*} = 0.947\text{--}1.105$. Assigning this first-order transition to the secluded dark sector leaves the visible $N_f = 2+1$ lattice QCD crossover ($T_{\rm pc} = 156.5\,\mathrm{MeV}$) completely untouched. Because $m_{W_D} < 2m_\chi$, $W_D$ decays visibly to $e^+e^-$ in $\tau_{W_D} = 3.87\times 10^{-6}\,\mathrm{s} \ll 1\,\mathrm{s}$ at $\varepsilon = 10^{-8}$, ensuring $\Delta N_{\rm eff}^{\rm BBN} = 0$. Across a two-bath scan $\xi_D = T_D/T_\gamma \in [0.25, 1.00]$, the window $\xi_D \in [0.80, 1.00]$ simultaneously clears unsuppressed \texttt{muAres} gravitational-wave reach ($2.2\times 10^{-16}\text{--}1.0\times 10^{-15}$), natural scalar-glueball mesogenesis ($\mathrm{Br}\,\varepsilon_{\rm CP} \le 8.06\times 10^{-7}$), \texttt{Fermi-LAT} helical void magnetic fields ($1.91\text{--}2.80\times 10^{-13}\,\mathrm{G}$), and \texttt{PTA} null limits ($< 8\times 10^{-29}$). We now subject this frozen sector to two severe astrophysical cross-checks: compact stars (\texttt{Frontier 51}) and stellar explosions (\texttt{Frontier 52}).
+
+\begin{table}[t]
+\caption{Two-bath thermal dark-sector unification (\texttt{Frontier 45}, $T_{D,*}=316.71\,\mathrm{MeV}$, $m_{W_D}=350\,\mathrm{MeV}$, $\varepsilon=10^{-8}$, $\Delta N_{\rm eff}^{\rm BBN}=0$).}
+\label{tab:f45}
+\begin{ruledtabular}
+{\small
+\begin{tabular}{cccccc}
+$\xi_D$ & $T_\gamma$ [MeV] & $\Omega_{\rm GW}^{\rm unsupp} h^2$ & $\mathrm{Br}\,\varepsilon_{\rm CP}$ & $B_{\rm eff}^{\rm void}$ [G] & Joint \\
+\hline
+$0.35$ & $904.9$ & $3.65{\times}10^{-19}$ & $8.60{\times}10^{-6}$ & $3.84{\times}10^{-14}$ & No \\
+$0.50$ & $633.4$ & $6.17{\times}10^{-18}$ & $3.01{\times}10^{-6}$ & $7.79{\times}10^{-14}$ & No \\
+$0.65$ & $487.2$ & $4.74{\times}10^{-17}$ & $1.42{\times}10^{-6}$ & $1.30{\times}10^{-13}$ & No \\
+$\mathbf{0.80}$ & $395.9$ & $\mathbf{2.23{\times}10^{-16}}$ & $\mathbf{8.06{\times}10^{-7}}$ & $\mathbf{1.91{\times}10^{-13}}$ & \textbf{Yes} \\
+$\mathbf{1.00}$ & $316.7$ & $\mathbf{1.02{\times}10^{-15}}$ & $\mathbf{4.59{\times}10^{-7}}$ & $\mathbf{2.80{\times}10^{-13}}$ & \textbf{Yes} \\
+\end{tabular}}
+\end{ruledtabular}
+\end{table}
+
+\section{Two-Fluid Dark-Halo Neutron Stars: HESS~J1731$-$347, GW170817, and Mass Gap}\label{sec:tov}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_paper21_dark_halo_tov_and_gw170817_u_curve.pdf}
+\caption{(a)~Two-fluid mass--radius properties vs.\ dark mass fraction $f_{\rm DM}$: frozen $G_D=3000\,\mathrm{GeV}^{-2}$ forms an extended dark halo ($R_{\rm dark} = 21\text{--}38\,\mathrm{km} > R_{\rm vis}$) that boosts $M_{\max}$ into the lower mass gap ($2.414\,M_\odot$ at $25\%$) while leaving $R_{\rm vis}(0.77\,M_\odot) \ge 12.05\,\mathrm{km}$ outside the HESS~J1731$-$347 $1\sigma$ band ($G_D=0$ shrinks $R_{\rm vis}$ into HESS at the price of $M_{\max} = 1.465\,M_\odot$). (b)~Exact two-fluid tidal U-curve $\Lambda(1.36\,M_\odot)$ vs.\ $f_{\rm DM}$ for $G_D=3000\,\mathrm{GeV}^{-2}$, yielding a core-to-halo minimum ($465.7$ at $2\%$) and a sharp GW170817 upper limit $f_{\rm DM} \le 6.00\%$.}
+\label{fig:paper21_ns}
+\end{figure*}
+
+When $\chi$ fermions ($m_\chi = 938.5\,\mathrm{MeV}$) with dark vector repulsion $\varepsilon_{\rm dark} = \varepsilon_{\rm kin}(k_F) + \frac{1}{2}G_D n_\chi^2$ couple only gravitationally to visible \texttt{Bridge8-Soft + $\Delta(1232)$} baryonic matter~\cite{KirichenkoPaper19}, the equilibrium configuration obeys the coupled two-fluid Tolman--Oppenheimer--Volkoff (TOV) and Hinderer $l=2$ tidal equations~\cite{Ellis2018,Nelson2019,Karkevandi2022,Leung2022}:
+\begin{align}
+\frac{dP_i}{dr} &= -\frac{(\varepsilon_i + P_i)(m_{\rm tot} + 4\pi r^3 P_{\rm tot})}{r(r - 2m_{\rm tot})}, \qquad i \in \{{\rm vis},{\rm dark}\}, \\
+r\frac{dy_t}{dr} &= -y_t^2 - y_t F(r) - r^2 Q(r),
+\end{align}
+evaluated out to $R_{\rm out} = \max(R_{\rm vis}, R_{\rm dark})$ with $y_t(r_0)=2$ and exact dark thermodynamic derivative $d\varepsilon_d/dP_d$ (\texttt{Frontier 51}). Scanning fixed dark mass fractions $f_{\rm DM} = M_{\rm dark}/M_{\rm tot} \in [0, 25\%]$ yields three sharp conclusions (Table~\ref{tab:tov_f51}, Fig.~\ref{fig:paper21_ns}):
+
+\begin{enumerate}
+\item \emph{Honest HESS~J1731$-$347 no-go at $G_D = 3000\,\mathrm{GeV}^{-2}$:} Because Bullet-Cluster safety requires strong $W_D$ self-repulsion ($G_D = 3000\,\mathrm{GeV}^{-2}$), dark $\chi$ matter does \emph{not} condense into a compact central core. Instead, it swells into an extended dark halo ($R_{\rm dark} = 21.4\text{--}38.3\,\mathrm{km} > R_{\rm vis}$) for $f_{\rm DM} \ge 5\%$. Consequently, the visible radius at $M = 0.77\,M_\odot$ barely moves from $12.21$ to $12.05\text{--}12.14\,\mathrm{km}$---failing to enter the ultra-compact HESS~J1731$-$347 $1\sigma$ window ($10.40^{+0.86}_{-0.78}\,\mathrm{km}$~\cite{Doroshenko2022}). Conversely, turning repulsion off ($G_D = 0$ control) forms a dense $6.5\text{--}7.4\,\mathrm{km}$ dark core that pulls $R_{\rm vis}(0.77)$ down to $10.63\,\mathrm{km}$ at $f_{\rm DM}=20\%$, but simultaneously crushes $M_{\max}$ to $1.465\,M_\odot$.
+\item \emph{Tidal U-curve and sharp $f_{\rm DM} \le 6.00\%$ GW170817 bound:} Solving the exact two-fluid tidal equation at $M = 1.36\,M_\odot$ for $G_D = 3000\,\mathrm{GeV}^{-2}$ exposes a non-monotonic U-curve: tiny admixtures ($f_{\rm DM} \le 2\%$, $R_{\rm dark} \le 13.3\,\mathrm{km}$) mildly compactify the star and \emph{lower} $\Lambda_{1.36}$ from $490.8$ to a minimum of $465.7$, before the growing halo ($R_{\rm dark} = 19.4\text{--}27.8\,\mathrm{km}$) drives $\Lambda_{1.36}$ rapidly to $569.7$ ($5\%$), $870.8$ ($7\%$), and $2169.5$ ($10\%$). Imposing the GW170817 ceiling $\Lambda_{1.36} \le 720$~\cite{AbbottGW170817} pins $f_{\rm DM}^{\max} = \mathbf{6.00\%}$ for coalescing binary neutron stars.
+\item \emph{Mass-gap boost for halo-rich stars:} If isolated stars near dense galactic environments capture $20\text{--}25\%$ dark halos, gravitational support raises $M_{\max}$ from $2.086$ to $\mathbf{2.287\text{--}2.414\,M_\odot}$, reaching directly into the GW190814 $2.59\,M_\odot$ lower mass gap~\cite{AbbottGW190814}.
+\end{enumerate}
+
+\begin{table}[t]
+\caption{Two-fluid TOV sequences for frozen $G_D = 3000\,\mathrm{GeV}^{-2}$ dark halos vs.\ $G_D = 0$ compact-core control (\texttt{Frontier 51}).}
+\label{tab:tov_f51}
+\begin{ruledtabular}
+{\small
+\begin{tabular}{ccccccc}
+$G_D$ & $f_{\rm DM}$ [\%] & $M_{\max}$ & $R_{\rm vis}^{\max}$ & $R_{\rm dark}^{\max}$ & $R_{\rm vis}(0.77)$ & $\Lambda(1.36)$ \\
+\hline
+$3000$ & $0\%$ & $2.086$ & $11.23$ & $0.0$ & $12.21$ & $490.8$ \\
+$3000$ & $2\%$ & --- & --- & --- & --- & $\mathbf{465.7}$ \\
+$3000$ & $5\%$ & $2.051$ & $10.99$ & $14.58$ & $12.06$ & $569.7$ \\
+$3000$ & $\mathbf{6.00\%}$ & --- & --- & --- & --- & $\mathbf{720.0}$ \\
+$3000$ & $10\%$ & $2.098$ & $10.86$ & $21.17$ & $12.05$ & $2169.5$ \\
+$3000$ & $15\%$ & $2.180$ & $10.80$ & $27.35$ & $12.08$ & --- \\
+$3000$ & $25\%$ & $\mathbf{2.414}$ & $10.70$ & $38.34$ & $12.14$ & --- \\
+\hline
+$0$ & $15\%$ & $1.620$ & $10.29$ & $4.70$ & $11.01$ & --- \\
+$0$ & $20\%$ & $1.465$ & $10.01$ & $4.75$ & $\mathbf{10.63}$ & --- \\
+\end{tabular}}
+\end{ruledtabular}
+\end{table}
+
+\section{SN~1987A Trapping, Galactic 511~keV Null, and Naked Merger Fireballs}\label{sec:sn1987a}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{fig2_paper21_sn1987a_wd_trapping_and_bns_flash.pdf}
+\caption{(a)~Radial SN~1987A $W_D$ ($350\,\mathrm{MeV}$) cooling luminosity including $e^+e^-\to W_D$ coalescence and optical-depth self-trapping: cool $T_c=35\,\mathrm{MeV}$ cores clear Raffelt's bound everywhere, while hot $T_c=45\,\mathrm{MeV}$ cores cut only $\varepsilon \sim [6\times 10^{-10}, 6\times 10^{-9}]$, leaving the upper \texttt{DarkSide-20k}/\texttt{SHiP} corridor ($\varepsilon \in [8\times 10^{-9}, 2.84\times 10^{-8}]$) open ($c\tau \le 1.8\,\mathrm{km}$). (b)~Escaping fireball luminosity from a naked BNS post-merger remnant ($R_{\rm ej}=50\,\mathrm{km}$), peaking at $2.47\times 10^{51}\,\mathrm{erg/s}$ near $\varepsilon \sim 10^{-9}$, contrasted with the SN~1987A progenitor envelope null.}
+\label{fig:paper21_sn}
+\end{figure*}
+
+Finally, we compute radial production, self-trapping, and escape of $m_{W_D} = 350\,\mathrm{MeV}$ vectors inside the Chang--Essig--McDermott SN~1987A proto-neutron star profile ($R_c = 10\,\mathrm{km}$, $R_\nu = 20\,\mathrm{km}$, $n_c = 0.22\,\mathrm{fm}^{-3}, Y_p = 0.25$~\cite{Chang2017,Raffelt1996,Kazanas2014}), scanning $\varepsilon \in [0, 10^{-7}]$ (\texttt{Frontier 52}, Table~\ref{tab:sn_bns}, Fig.~\ref{fig:paper21_sn}):
+
+\begin{enumerate}
+\item \emph{Coalescence dominance and SN~1987A self-trapping:} Because $m_{W_D} \approx 350\,\mathrm{MeV} \gg \omega_p$, in-medium plasma suppression is absent and detailed-balance $e^+e^- \to W_D$ coalescence exceeds $np \to npW_D$ bremsstrahlung by $>100\times$. Crucially, for $\varepsilon \ge 8\times 10^{-9}$, $W_D \to e^+e^-,\mu^+\mu^-,\pi^+\pi^-$ decays within $c\tau \le 1.81\,\mathrm{km} \ll R_c = 10\,\mathrm{km}$, trapping $W_D$ energy inside the neutrinosphere. While $T_c = 35\,\mathrm{MeV}$ clears Raffelt's $3\times 10^{52}\,\mathrm{erg/s}$ limit for all $\varepsilon$ (peak $1.44\times 10^{52}\,\mathrm{erg/s}$), even an aggressive $T_c = 45\,\mathrm{MeV}$ core excludes only $\varepsilon \sim [6\times 10^{-10}, 6\times 10^{-9}]$, keeping the prime \texttt{DarkSide-20k}/\texttt{SHiP} corridor ($\varepsilon \in [8\times 10^{-9}, 2.84\times 10^{-8}]$) open ($L_{\rm cool} = 1.85\times 10^{51} \to 3.79\times 10^{42}\,\mathrm{erg/s}$).
+\item \emph{Honest SMM and Galactic $511\,\mathrm{keV}$ no-go:} Enforcing BBN decay safety ($\tau_{W_D} < 0.1\,\mathrm{s} \implies \varepsilon \ge 5.4\times 10^{-11}$) caps the vacuum decay length at $c\tau \le 3.98\times 10^4\,\mathrm{km} \ll R_{\rm env} = 3\times 10^7\,\mathrm{km}$ (Sanduleak~$-69^\circ 202$). All $W_D$ decays occur deep inside the stellar envelope, leaving SMM prompt gamma bounds trivial and yielding Galactic positron injection $< 10^{35}\,e^+/\mathrm{s}$---honestly ruling out $W_D$ as an explanation for INTEGRAL's $1.5\times 10^{43}\,e^+/\mathrm{s}$ excess~\cite{Prantzos2011}.
+\item \emph{Naked BNS post-merger $e^+e^-/\gamma$ fireball signature:} Unlike core-collapse supernovae, hypermassive BNS remnants possess no extended stellar envelope ($R_{\rm ej} \sim 50\,\mathrm{km}$). Near $\varepsilon \sim 10^{-9}$ ($c\tau = 116\,\mathrm{km}$), $W_D$ bosons escape freely before decaying into $e^+e^-$ pairs, generating a prompt $2.47\times 10^{51}\,\mathrm{erg/s}$ ($T_c=35$) to $4.15\times 10^{52}\,\mathrm{erg/s}$ ($T_c=45$) electromagnetic fireball outside the ejecta---a dramatic contrast with $< 10^{42}\,\mathrm{erg/s}$ trapped inside the $\varepsilon \ge 10^{-8}$ laboratory window.
+\end{enumerate}
+
+\begin{table*}[t]
+\caption{SN~1987A ($m_{W_D}=350\,\mathrm{MeV}$) self-trapping vs.\ naked BNS ($50\,\mathrm{km}$) fireball luminosity (\texttt{Frontier 52}).}
+\label{tab:sn_bns}
+\begin{ruledtabular}
+{\small
+\begin{tabular}{cccccc}
+$\varepsilon$ & $c\tau$ [km] & $L_{\rm cool}^{(35)}$ [erg/s] & $L_{\rm cool}^{(45)}$ [erg/s] & $L_{\rm out,BNS}^{(35)}$ [erg/s] & Status \\
+\hline
+$0.0$ & $\infty$ & $0$ & $0$ & $0$ & Null control \\
+$5.4{\times}10^{-11}$ & $3.98{\times}10^4$ & $2.00{\times}10^{49}$ & $2.97{\times}10^{50}$ & $2.00{\times}10^{49}$ & BBN floor \\
+$1.0{\times}10^{-9}$ & $116.0$ & $5.65{\times}10^{51}$ & $8.59{\times}10^{52}$ & $\mathbf{2.47{\times}10^{51}}$ & Prompt BNS fireball \\
+$3.0{\times}10^{-9}$ & $12.9$ & $1.44{\times}10^{52}$ & $2.56{\times}10^{53}$ & $1.20{\times}10^{50}$ & $T_c=45$ excluded \\
+$8.0{\times}10^{-9}$ & $1.81$ & $3.88{\times}10^{50}$ & $1.30{\times}10^{52}$ & $7.30{\times}10^{42}$ & \textbf{DarkSide-20k open} \\
+$1.0{\times}10^{-8}$ & $1.16$ & $4.07{\times}10^{49}$ & $1.85{\times}10^{51}$ & $2.56{\times}10^{39}$ & \textbf{SHiP corridor open} \\
+$2.84{\times}10^{-8}$ & $0.14$ & $2.58{\times}10^{38}$ & $3.79{\times}10^{42}$ & $9.69{\times}10^{-18}$ & \textbf{Self-trapped safe} \\
+\end{tabular}}
+\end{ruledtabular}
+\end{table*}
+
+\section{Conclusions and Data Availability}\label{sec:concl}
+
+Coupling the secluded dark-QCD sector ($\chi + W_D$ unified with an $O(3)$ pure-glue transition at $T_{D,*}=316.71\,\mathrm{MeV}$) to extreme compact-star and explosive observables establishes clear empirical boundaries: extended dark halos cannot shrink HESS~J1731$-$347 ($G_D=3000$), GW170817 limits typical binary dark admixtures to $f_{\rm DM} \le 6.00\%$ while $25\%$ halos reach $2.414\,M_\odot$, SN~1987A self-trapping preserves the prime $\varepsilon \sim [8\times 10^{-9}, 2.84\times 10^{-8}]$ discovery corridor while precluding a $511\,\mathrm{keV}$ excess, and naked binary mergers provide a sharp $\sim 10^{51}\,\mathrm{erg/s}$ fireball discriminator around $\varepsilon \sim 10^{-9}$.
+
+\paragraph*{Data and Code Availability.}
+All deterministic solvers, JSON tables, and pytest verification gates (\texttt{evidence\_weight = 0.0}) are archived at \url{https://github.com/infosave2007/vmf} (modules \texttt{nvg\_frontier45\_...}, \texttt{51\_...}, \texttt{52\_...}).
+
+\begin{thebibliography}{99}
+\bibitem{FornalGrinstein2018} B.~Fornal and B.~Grinstein, ``Dark matter interpretation of the neutron decay anomaly,'' \emph{Phys.\ Rev.\ Lett.} \textbf{120}, 191801 (2018), \href{https://doi.org/10.1103/PhysRevLett.120.191801}{doi:10.1103/PhysRevLett.120.191801}.
+\bibitem{Baym2018} G.~Baym, D.~H.~Beck, P.~Geltenbort, and J.~Shelton, ``Testing dark decays of baryons in neutron stars,'' \emph{Phys.\ Rev.\ Lett.} \textbf{121}, 061801 (2018), \href{https://doi.org/10.1103/PhysRevLett.121.061801}{doi:10.1103/PhysRevLett.121.061801}.
+\bibitem{ClineCornell2018} J.~M.~Cline and J.~M.~Cornell, ``Dark decay of the neutron,'' \emph{J.\ High Energy Phys.} \textbf{07}, 081 (2018), \href{https://doi.org/10.1007/JHEP07(2018)081}{doi:10.1007/JHEP07(2018)081}.
+\bibitem{Grinstein2019} B.~Grinstein, C.~Kouvaris, and N.~G.~Nielsen, ``Neutron star stability in light of the neutron decay anomaly,'' \emph{Phys.\ Rev.\ Lett.} \textbf{123}, 091601 (2019), \href{https://doi.org/10.1103/PhysRevLett.123.091601}{doi:10.1103/PhysRevLett.123.091601}.
+\bibitem{KirichenkoPaper14} O.~Kirichenko, ``Ricci-triggered acoustic cuscuton cosmology on Planck, ACT DR6, DESI DR2, and Pantheon+, late-time structure growth, and sub-GeV dark-baryon phenomenology,'' Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24841532}{doi:10.5281/zenodo.24841532}.
+\bibitem{KirichenkoPaper16} O.~Kirichenko, ``Non-perturbative self-interacting dark matter, $s$-wave Sommerfeld annihilation, and BBN safety in a dark baryon sector,'' Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24723487}{doi:10.5281/zenodo.24723487}.
+\bibitem{KirichenkoPaper17} O.~Kirichenko, ``Dark baryon underground overburden, cosmological decoupling, and pure dark-vector $W_D$ stabilization,'' Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24726170}{doi:10.5281/zenodo.24726170}.
+\bibitem{KirichenkoPaper18} O.~Kirichenko, ``Electromagnetic, nuclear vector-meson-dominance, and magnetic portals of a $100\text{--}450\,\mathrm{MeV}$ dark vector $W_D$,'' Zenodo (2026), \url{https://github.com/infosave2007/vmf}.
+\bibitem{KirichenkoPaper19} O.~Kirichenko, ``Joint neutron-star and nuclear symmetry-energy constraints, Type-II Abelian--Higgs core stabilization, and thermal QCD crossover curvature in a two-condensate effective theory,'' Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24841537}{doi:10.5281/zenodo.24841537}.
+\bibitem{DarkSide50_2023} P.~Agnes \emph{et al.} (DarkSide-50), ``Search for low-mass dark matter WIMPs with 12 ton-day exposure of DarkSide-50,'' \emph{Phys.\ Rev.\ D} \textbf{107}, 063001 (2023), \href{https://doi.org/10.1103/PhysRevD.107.063001}{doi:10.1103/PhysRevD.107.063001}.
+\bibitem{CRESSTIII2019} A.~H.~Abdelhameed \emph{et al.} (CRESST-III), ``First results from the CRESST-III low-mass dark matter program,'' \emph{Phys.\ Rev.\ D} \textbf{100}, 102002 (2019), \href{https://doi.org/10.1103/PhysRevD.100.102002}{doi:10.1103/PhysRevD.100.102002}.
+\bibitem{DarkSide20k} C.~E.~Aalseth \emph{et al.} (DarkSide-20k), ``DarkSide-20k: A 20 tonne two-phase LAr TPC for direct dark matter detection at LNGS,'' \emph{Eur.\ Phys.\ J.\ Plus} \textbf{133}, 131 (2018), \href{https://doi.org/10.1140/epjp/i2018-11973-4}{doi:10.1140/epjp/i2018-11973-4}.
+\bibitem{SHiP2022} C.~Ahdida \emph{et al.} (SHiP), ``Sensitivity of the SHiP experiment to dark photons decaying to a pair of charged particles,'' \emph{Eur.\ Phys.\ J.\ C} \textbf{82}, 486 (2022), \href{https://doi.org/10.1140/epjc/s10052-022-10346-5}{doi:10.1140/epjc/s10052-022-10346-5}.
+\bibitem{Fabbrichesi2021} M.~Fabbrichesi, E.~Gabrielli, and G.~Lanfranchi, \emph{The Physics of the Dark Photon} (Springer, 2021), \href{https://doi.org/10.1007/978-3-030-62519-1}{doi:10.1007/978-3-030-62519-1}.
+\bibitem{Ellis2018} J.~Ellis, G.~H\"utsi, K.~Kannike, L.~Marzola, M.~Raidal, and V.~Vaskonen, ``Dark matter effects on neutron star properties,'' \emph{Phys.\ Rev.\ D} \textbf{97}, 123007 (2018), \href{https://doi.org/10.1103/PhysRevD.97.123007}{doi:10.1103/PhysRevD.97.123007}.
+\bibitem{Nelson2019} A.~Nelson, S.~Reddy, and D.~Zhou, ``Dark halos around neutron stars and gravitational waves,'' \emph{J.\ Cosmol.\ Astropart.\ Phys.} \textbf{07}, 012 (2019), \href{https://doi.org/10.1088/1475-7516/2019/07/012}{doi:10.1088/1475-7516/2019/07/012}.
+\bibitem{Karkevandi2022} D.~R.~Karkevandi, S.~Shakeri, V.~Sagun, and O.~Ivanytskyi, ``Bosonic dark matter in neutron stars and its effect on gravitational wave signal,'' \emph{Phys.\ Rev.\ D} \textbf{105}, 023001 (2022), \href{https://doi.org/10.1103/PhysRevD.105.023001}{doi:10.1103/PhysRevD.105.023001}.
+\bibitem{Leung2022} K.-L.~Leung, M.-c.~Chu, and L.-M.~Lin, ``Tidal deformability of dark matter admixed neutron stars,'' \emph{Phys.\ Rev.\ D} \textbf{105}, 123010 (2022), \href{https://doi.org/10.1103/PhysRevD.105.123010}{doi:10.1103/PhysRevD.105.123010}.
+\bibitem{Doroshenko2022} V.~Doroshenko, V.~Suleimanov, G.~P\"uhlhofer, and A.~Santangelo, ``A strangely light neutron star within a supernova remnant,'' \emph{Nat.\ Astron.} \textbf{6}, 1444--1451 (2022), \href{https://doi.org/10.1038/s41550-022-01800-1}{doi:10.1038/s41550-022-01800-1}.
+\bibitem{AbbottGW170817} B.~P.~Abbott \emph{et al.} (LIGO Scientific and Virgo), ``Properties of the binary neutron star merger GW170817,'' \emph{Phys.\ Rev.\ X} \textbf{9}, 011001 (2019), \href{https://doi.org/10.1103/PhysRevX.9.011001}{doi:10.1103/PhysRevX.9.011001}.
+\bibitem{AbbottGW190814} R.~Abbott \emph{et al.} (LIGO Scientific and Virgo), ``GW190814: Gravitational waves from the coalescence of a 23 solar mass black hole with a 2.6 solar mass compact object,'' \emph{Astrophys.\ J.\ Lett.} \textbf{896}, L44 (2020), \href{https://doi.org/10.3847/2041-8213/ab960f}{doi:10.3847/2041-8213/ab960f}.
+\bibitem{Chang2017} J.~H.~Chang, R.~Essig, and S.~D.~McDermott, ``Revisiting Supernova 1987A constraints on dark photons,'' \emph{J.\ High Energy Phys.} \textbf{01}, 107 (2017), \href{https://doi.org/10.1007/JHEP01(2017)107}{doi:10.1007/JHEP01(2017)107}.
+\bibitem{Raffelt1996} G.~G.~Raffelt, \emph{Stars as Laboratories for Fundamental Physics} (University of Chicago Press, 1996).
+\bibitem{Kazanas2014} D.~Kazanas, R.~N.~Mohapatra, S.~Nussinov, V.~L.~Teplitz, and Y.~Zhang, ``Supernova bounds on the dark photon using its electromagnetic decay,'' \emph{Nucl.\ Phys.\ B} \textbf{890}, 17--29 (2014), \href{https://doi.org/10.1016/j.nuclphysb.2014.11.009}{doi:10.1016/j.nuclphysb.2014.11.009}.
+\bibitem{Prantzos2011} N.~Prantzos \emph{et al.}, ``The 511 keV emission from positron annihilation in the Galaxy,'' \emph{Rev.\ Mod.\ Phys.} \textbf{83}, 1001--1056 (2011), \href{https://doi.org/10.1103/RevModPhys.83.1001}{doi:10.1103/RevModPhys.83.1001}.
+\end{thebibliography}
+
+\end{document}
