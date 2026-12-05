@@ -9278,7 +9278,7 @@
         "verification/test_nvg_source_complete_formal_swave_threshold_audit.py"
       ],
       "deprecation": "Formal vacuum tree/static spinless S-wave calculation only. It neither selects a changed action nor establishes NN/deuteron/nuclear/QCD binding or any energy mechanism.",
-      "description": "Fail-closed numerical/analytic audit of the first formal S-wave threshold in the source action\u2019s one-parameter scalar Yukawa deformation, using no empirical target or fit.",
+      "description": "Fail-closed numerical/analytic audit of the first formal S-wave threshold in the source action’s one-parameter scalar Yukawa deformation, using no empirical target or fit.",
       "evidence_weight": 0.0,
       "inputs": [
         "verification/contracts/source_complete_action.md",
@@ -9324,7 +9324,7 @@
       "role": "validation",
       "status": "maintained",
       "evidence_weight": 0.0,
-      "description": "Fail-closed exact threshold audit of the displayed source action\u2019s minimal source-free vacuum two-body cuts; it reads no empirical width or damping input.",
+      "description": "Fail-closed exact threshold audit of the displayed source action’s minimal source-free vacuum two-body cuts; it reads no empirical width or damping input.",
       "producer": null,
       "consumers": [
         "verification/test_nvg_source_complete_minimal_vacuum_closure_audit.py"
@@ -9371,7 +9371,7 @@
         "verification/nvg_source_complete_formal_swave_threshold_audit.py"
       ],
       "deprecation": "Tree/static nonrelativistic exchange only; no all-orders NN/QCD/deuteron or empirical nuclear claim is licensed, especially because the vector loop-counting diagnostic is not small.",
-      "description": "No-fit exact-sign audit of the bound action\u2019s leading vacuum tree/static nonrelativistic same-sign two-N exchange kernel.",
+      "description": "No-fit exact-sign audit of the bound action’s leading vacuum tree/static nonrelativistic same-sign two-N exchange kernel.",
       "evidence_weight": 0.0,
       "inputs": [
         "verification/source_complete_solution_audit.py",
@@ -9459,7 +9459,7 @@
         "verification/nvg_source_complete_formal_swave_threshold_audit.py"
       ],
       "deprecation": "A zero-evidence algebraic entry-gate only. It does not select a new action parameter, establish binding, or supply an NN/nuclear prediction.",
-      "description": "Fail-closed cross-scale classification of the source action\u2019s Q4 TF certificate, zero-momentum tree/static Yukawa sign, and coordinate-range sign under an explicitly symbolic one-parameter lambda deformation.",
+      "description": "Fail-closed cross-scale classification of the source action’s Q4 TF certificate, zero-momentum tree/static Yukawa sign, and coordinate-range sign under an explicitly symbolic one-parameter lambda deformation.",
       "evidence_weight": 0.0,
       "inputs": [
         "verification/contracts/source_complete_action.md",
@@ -14293,7 +14293,17 @@
         "verification/nvg_frontier49_full_rhf_sigma_omega_rho_pi_symmetry_audit.py",
         "verification/nvg_frontier49_full_rhf_sigma_omega_rho_pi_symmetry_audit_results.json",
         "verification/nvg_frontier50_bounce_compression_rd_and_lossless_audit.py",
-        "verification/nvg_frontier50_bounce_compression_rd_and_lossless_audit_results.json"
+        "verification/nvg_frontier50_bounce_compression_rd_and_lossless_audit_results.json",
+        "verification/nvg_frontier51_dark_core_halo_hess_j1731_gw170817_audit.py",
+        "verification/nvg_frontier51_dark_core_halo_hess_j1731_gw170817_audit_results.json",
+        "verification/nvg_frontier52_sn1987a_wd_emission_bns_flash_511kev_audit.py",
+        "verification/nvg_frontier52_sn1987a_wd_emission_bns_flash_511kev_audit_results.json",
+        "verification/nvg_frontier53_delta1232_durca_cooling_hot_bns_gamma_th_audit.py",
+        "verification/nvg_frontier53_delta1232_durca_cooling_hot_bns_gamma_th_audit_results.json",
+        "verification/nvg_frontier54_dd_rhf_lambda_v_zero_and_prex2_crex_audit.py",
+        "verification/nvg_frontier54_dd_rhf_lambda_v_zero_and_prex2_crex_audit_results.json",
+        "verification/nvg_frontier55_airbag_bh_wh_tunneling_echoes_frb_audit.py",
+        "verification/nvg_frontier55_airbag_bh_wh_tunneling_echoes_frb_audit_results.json"
       ],
       "outputs": [],
       "tests": [],
@@ -14919,6 +14929,206 @@
         "verification/test_nvg_cycle13_frontiers.py"
       ],
       "deprecation": "Cycle-13 zero-evidence artifact (nvg_frontier50_bounce_compression_rd_and_lossless_audit_results.json).",
+      "quarantine": null
+    },
+    "verification/nvg_frontier51_dark_core_halo_hess_j1731_gw170817_audit.py": {
+      "kind": "script",
+      "role": "validation",
+      "status": "maintained",
+      "evidence_weight": 0.0,
+      "description": "Frontier 51: Two-fluid dark-core/halo neutron stars (Bridge8-Soft + Delta1232 vs chi + W_D): HESS J1731-347, GW170817 tidal U-curve, and lower mass gap.",
+      "producer": null,
+      "consumers": [
+        "verification/test_nvg_cycle13_frontiers.py"
+      ],
+      "inputs": [],
+      "outputs": [
+        "verification/nvg_frontier51_dark_core_halo_hess_j1731_gw170817_audit_results.json"
+      ],
+      "tests": [
+        "verification/test_nvg_cycle13_frontiers.py"
+      ],
+      "deprecation": "Cycle-13 zero-evidence module (nvg_frontier51_dark_core_halo_hess_j1731_gw170817_audit.py).",
+      "quarantine": null
+    },
+    "verification/nvg_frontier51_dark_core_halo_hess_j1731_gw170817_audit_results.json": {
+      "kind": "artifact",
+      "role": "validation",
+      "status": "maintained",
+      "evidence_weight": 0.0,
+      "description": "Cycle-13 generated artifact for verification/nvg_frontier51_dark_core_halo_hess_j1731_gw170817_audit.py (SPEC-v2).",
+      "producer": "verification/nvg_frontier51_dark_core_halo_hess_j1731_gw170817_audit.py",
+      "consumers": [
+        "verification/test_nvg_cycle13_frontiers.py"
+      ],
+      "inputs": [
+        "verification/nvg_frontier51_dark_core_halo_hess_j1731_gw170817_audit.py"
+      ],
+      "outputs": [],
+      "tests": [
+        "verification/test_nvg_cycle13_frontiers.py"
+      ],
+      "deprecation": "Cycle-13 zero-evidence artifact (nvg_frontier51_dark_core_halo_hess_j1731_gw170817_audit_results.json).",
+      "quarantine": null
+    },
+    "verification/nvg_frontier52_sn1987a_wd_emission_bns_flash_511kev_audit.py": {
+      "kind": "script",
+      "role": "validation",
+      "status": "maintained",
+      "evidence_weight": 0.0,
+      "description": "Frontier 52: Dark vector W_D (300-350 MeV) radial SN 1987A transport, trapping corridor, Galactic 511 keV / SMM bounds, and naked BNS fireball flash.",
+      "producer": null,
+      "consumers": [
+        "verification/test_nvg_cycle13_frontiers.py"
+      ],
+      "inputs": [],
+      "outputs": [
+        "verification/nvg_frontier52_sn1987a_wd_emission_bns_flash_511kev_audit_results.json"
+      ],
+      "tests": [
+        "verification/test_nvg_cycle13_frontiers.py"
+      ],
+      "deprecation": "Cycle-13 zero-evidence module (nvg_frontier52_sn1987a_wd_emission_bns_flash_511kev_audit.py).",
+      "quarantine": null
+    },
+    "verification/nvg_frontier52_sn1987a_wd_emission_bns_flash_511kev_audit_results.json": {
+      "kind": "artifact",
+      "role": "validation",
+      "status": "maintained",
+      "evidence_weight": 0.0,
+      "description": "Cycle-13 generated artifact for verification/nvg_frontier52_sn1987a_wd_emission_bns_flash_511kev_audit.py (SPEC-v2).",
+      "producer": "verification/nvg_frontier52_sn1987a_wd_emission_bns_flash_511kev_audit.py",
+      "consumers": [
+        "verification/test_nvg_cycle13_frontiers.py"
+      ],
+      "inputs": [
+        "verification/nvg_frontier52_sn1987a_wd_emission_bns_flash_511kev_audit.py"
+      ],
+      "outputs": [],
+      "tests": [
+        "verification/test_nvg_cycle13_frontiers.py"
+      ],
+      "deprecation": "Cycle-13 zero-evidence artifact (nvg_frontier52_sn1987a_wd_emission_bns_flash_511kev_audit_results.json).",
+      "quarantine": null
+    },
+    "verification/nvg_frontier53_delta1232_durca_cooling_hot_bns_gamma_th_audit.py": {
+      "kind": "script",
+      "role": "validation",
+      "status": "maintained",
+      "evidence_weight": 0.0,
+      "description": "Frontier 53: Delta(1232) isobar signatures in Cas A Direct-Urca cooling threshold, hot BNS thermal index Gamma_th, ET/CE f_peak shift, and M_thres.",
+      "producer": null,
+      "consumers": [
+        "verification/test_nvg_cycle13_frontiers.py"
+      ],
+      "inputs": [],
+      "outputs": [
+        "verification/nvg_frontier53_delta1232_durca_cooling_hot_bns_gamma_th_audit_results.json"
+      ],
+      "tests": [
+        "verification/test_nvg_cycle13_frontiers.py"
+      ],
+      "deprecation": "Cycle-13 zero-evidence module (nvg_frontier53_delta1232_durca_cooling_hot_bns_gamma_th_audit.py).",
+      "quarantine": null
+    },
+    "verification/nvg_frontier53_delta1232_durca_cooling_hot_bns_gamma_th_audit_results.json": {
+      "kind": "artifact",
+      "role": "validation",
+      "status": "maintained",
+      "evidence_weight": 0.0,
+      "description": "Cycle-13 generated artifact for verification/nvg_frontier53_delta1232_durca_cooling_hot_bns_gamma_th_audit.py (SPEC-v2).",
+      "producer": "verification/nvg_frontier53_delta1232_durca_cooling_hot_bns_gamma_th_audit.py",
+      "consumers": [
+        "verification/test_nvg_cycle13_frontiers.py"
+      ],
+      "inputs": [
+        "verification/nvg_frontier53_delta1232_durca_cooling_hot_bns_gamma_th_audit.py"
+      ],
+      "outputs": [],
+      "tests": [
+        "verification/test_nvg_cycle13_frontiers.py"
+      ],
+      "deprecation": "Cycle-13 zero-evidence artifact (nvg_frontier53_delta1232_durca_cooling_hot_bns_gamma_th_audit_results.json).",
+      "quarantine": null
+    },
+    "verification/nvg_frontier54_dd_rhf_lambda_v_zero_and_prex2_crex_audit.py": {
+      "kind": "script",
+      "role": "validation",
+      "status": "maintained",
+      "evidence_weight": 0.0,
+      "description": "Frontier 54: Density-dependent 4-meson RHF (sigma+omega+rho+pi) at Lambda_v = 0 and PREX-2 x CREX neutron-skin tension audit.",
+      "producer": null,
+      "consumers": [
+        "verification/test_nvg_cycle13_frontiers.py"
+      ],
+      "inputs": [],
+      "outputs": [
+        "verification/nvg_frontier54_dd_rhf_lambda_v_zero_and_prex2_crex_audit_results.json"
+      ],
+      "tests": [
+        "verification/test_nvg_cycle13_frontiers.py"
+      ],
+      "deprecation": "Cycle-13 zero-evidence module (nvg_frontier54_dd_rhf_lambda_v_zero_and_prex2_crex_audit.py).",
+      "quarantine": null
+    },
+    "verification/nvg_frontier54_dd_rhf_lambda_v_zero_and_prex2_crex_audit_results.json": {
+      "kind": "artifact",
+      "role": "validation",
+      "status": "maintained",
+      "evidence_weight": 0.0,
+      "description": "Cycle-13 generated artifact for verification/nvg_frontier54_dd_rhf_lambda_v_zero_and_prex2_crex_audit.py (SPEC-v2).",
+      "producer": "verification/nvg_frontier54_dd_rhf_lambda_v_zero_and_prex2_crex_audit.py",
+      "consumers": [
+        "verification/test_nvg_cycle13_frontiers.py"
+      ],
+      "inputs": [
+        "verification/nvg_frontier54_dd_rhf_lambda_v_zero_and_prex2_crex_audit.py"
+      ],
+      "outputs": [],
+      "tests": [
+        "verification/test_nvg_cycle13_frontiers.py"
+      ],
+      "deprecation": "Cycle-13 zero-evidence artifact (nvg_frontier54_dd_rhf_lambda_v_zero_and_prex2_crex_audit_results.json).",
+      "quarantine": null
+    },
+    "verification/nvg_frontier55_airbag_bh_wh_tunneling_echoes_frb_audit.py": {
+      "kind": "script",
+      "role": "validation",
+      "status": "maintained",
+      "evidence_weight": 0.0,
+      "description": "Frontier 55: Curvature-threshold (airbag) BH-to-WH regularization vs Cassini PPN, LIGO/ET echo cavity delays, and Rovelli-Vidotto FRB bounds.",
+      "producer": null,
+      "consumers": [
+        "verification/test_nvg_cycle13_frontiers.py"
+      ],
+      "inputs": [],
+      "outputs": [
+        "verification/nvg_frontier55_airbag_bh_wh_tunneling_echoes_frb_audit_results.json"
+      ],
+      "tests": [
+        "verification/test_nvg_cycle13_frontiers.py"
+      ],
+      "deprecation": "Cycle-13 zero-evidence module (nvg_frontier55_airbag_bh_wh_tunneling_echoes_frb_audit.py).",
+      "quarantine": null
+    },
+    "verification/nvg_frontier55_airbag_bh_wh_tunneling_echoes_frb_audit_results.json": {
+      "kind": "artifact",
+      "role": "validation",
+      "status": "maintained",
+      "evidence_weight": 0.0,
+      "description": "Cycle-13 generated artifact for verification/nvg_frontier55_airbag_bh_wh_tunneling_echoes_frb_audit.py (SPEC-v2).",
+      "producer": "verification/nvg_frontier55_airbag_bh_wh_tunneling_echoes_frb_audit.py",
+      "consumers": [
+        "verification/test_nvg_cycle13_frontiers.py"
+      ],
+      "inputs": [
+        "verification/nvg_frontier55_airbag_bh_wh_tunneling_echoes_frb_audit.py"
+      ],
+      "outputs": [],
+      "tests": [
+        "verification/test_nvg_cycle13_frontiers.py"
+      ],
+      "deprecation": "Cycle-13 zero-evidence artifact (nvg_frontier55_airbag_bh_wh_tunneling_echoes_frb_audit_results.json).",
       "quarantine": null
     }
   },

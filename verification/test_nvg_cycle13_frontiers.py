@@ -408,3 +408,88 @@ def test_frontier50_bounce_compression_rd_and_lossless() -> None:
     pc = d["part_c_lossless_rotate_left1"]
     assert all(r["F32_bit_exact_roundtrip"] and r["BF16_bit_exact_roundtrip"] for r in pc)
     assert all(r["BF16_size_reduction_pct"] > 0.5 for r in pc)
+
+
+def test_frontier51_dark_core_halo_hess_gw170817() -> None:
+    d = _check_spec_v2(
+        "nvg_frontier51_dark_core_halo_hess_j1731_gw170817_audit_results.json",
+        "nvg_frontier51_dark_core_halo_hess_j1731_gw170817_audit.py",
+    )
+    pa = d["part_a_frozen_GD3000_sequences"]
+    assert abs(pa[0]["M_max_Msun"] - 2.086) < 0.015
+    assert pa[-1]["halo_formed_at_Mmax"] is True and pa[-1]["M_max_Msun"] > 2.35
+    assert all(r["hess_j1731_1sigma_hit"] is False for r in pa)
+    pb_zero = d["part_b_compact_core_controls"]["GD_0_free_fermion"]
+    assert any(r["hess_j1731_1sigma_hit"] is True for r in pb_zero)
+    pc = d["part_c_gw170817_tidal_u_curve_GD3000"]
+    assert 0.04 < pc["f_DM_max_GW170817"] < 0.085
+    assert pc["rows"][2]["Lambda_1p36"] < pc["rows"][0]["Lambda_1p36"]
+    assert pc["rows"][-1]["Lambda_1p36"] > 1500.0
+
+
+def test_frontier52_sn1987a_wd_emission_bns_flash_511kev() -> None:
+    d = _check_spec_v2(
+        "nvg_frontier52_sn1987a_wd_emission_bns_flash_511kev_audit_results.json",
+        "nvg_frontier52_sn1987a_wd_emission_bns_flash_511kev_audit.py",
+    )
+    pa = d["part_a_sn1987a_transport_350MeV"]
+    assert pa["T_c_35MeV_cool"][0]["L_cool_erg_s"] == 0.0
+    pb = d["part_b_refined_darkside20k_ship_corridor"]
+    assert pb["cool_PNS_35MeV_max_L_erg_s"] < 3.0e52
+    assert pb["upper_DarkSide20k_SHiP_corridor_eps_8e_9_to_2p84e_8_open"] is True
+    pc = d["part_c_511kev_smm_nogo_vs_bns_flash"]
+    assert pc["W_D_explains_511keV_excess"] is False
+    assert pc["max_W_D_Galactic_positron_rate_per_s_eps_ge_BBN"] < 1.0e35
+    assert pc["BNS_naked_fireball_L_out_50km_eps_1e_9_erg_s"] > 1.0e51
+    assert pc["BNS_naked_fireball_L_out_50km_eps_1e_8_erg_s"] < 1.0e42
+
+
+def test_frontier53_delta1232_durca_cooling_hot_bns() -> None:
+    d = _check_spec_v2(
+        "nvg_frontier53_delta1232_durca_cooling_hot_bns_gamma_th_audit_results.json",
+        "nvg_frontier53_delta1232_durca_cooling_hot_bns_gamma_th_audit.py",
+    )
+    pa = d["part_a_durca_cooling_comparison"]
+    assert pa["Bridge8Soft_no_Delta"]["M_dUrca_N_Msun"] > 1.95
+    assert 1.55 < pa["Bridge8Soft_with_Delta1232"]["M_dUrca_N_Msun"] < 1.75
+    assert pa["Bridge8Soft_with_Delta1232"]["Cas_A_1p45Msun_safe_below_dUrca"] is True
+    pb = d["part_b_hot_bns_thermal_gamma_th"]["rows"]
+    row_15_30 = next(r for r in pb if abs(r["n_over_n0"] - 1.5) < 1.0e-6 and abs(r["T_MeV"] - 30.0) < 1.0e-6)
+    assert row_15_30["Delta_Gamma_th"] < -0.35
+    pc = d["part_c_et_ce_fpeak_and_collapse"]
+    assert pc["Delta_f_peak_GW170817_Hz"] > 180.0
+    assert 2.74 < pa["Bridge8Soft_with_Delta1232"]["M_thres_mean_Msun"] < 3.40
+
+
+def test_frontier54_dd_rhf_lambda_v_zero_prex2_crex() -> None:
+    d = _check_spec_v2(
+        "nvg_frontier54_dd_rhf_lambda_v_zero_and_prex2_crex_audit_results.json",
+        "nvg_frontier54_dd_rhf_lambda_v_zero_and_prex2_crex_audit.py",
+    )
+    assert d["part_a_analytic_dd_slope_theorem"]["abs_diff_MeV"] < 1.0e-3
+    pb = d["part_b_dd_rhf_lambda_v_zero_scan"]
+    assert all(r["Lambda_v"] == 0.0 for r in pb)
+    assert abs(pb[4]["L_MeV"] - 48.0) < 0.05
+    assert 27.0 < pb[6]["J_MeV"] < 32.0 and 40.0 < pb[6]["L_MeV"] < 55.0
+    pc = d["part_c_prex2_crex_skin_evaluation"]
+    assert pc["DD_RHF_48_with_tensor"]["joint_chi2_PREX2_CREX"] < pc["Const_RHF_107"]["joint_chi2_PREX2_CREX"] - 3.0
+    assert abs(pc["DD_RHF_48_with_tensor"]["pull_skin_gap_sigma"]) > 1.2
+
+
+def test_frontier55_airbag_bh_wh_echoes_frb() -> None:
+    d = _check_spec_v2(
+        "nvg_frontier55_airbag_bh_wh_tunneling_echoes_frb_audit_results.json",
+        "nvg_frontier55_airbag_bh_wh_tunneling_echoes_frb_audit.py",
+    )
+    pa = d["part_a_curvature_gated_airbag"]
+    assert pa["log10_S_at_Sun_surface"] < -120.0
+    assert pa["photon_sphere_rel_shift_10Msun"] < 1.0e-10
+    assert abs(pa["K_core_over_analytic"] - 1.0) < 1.0e-3
+    assert pa["canonical_postbounce_squeezing_check"]["squeezing_obstruction_confirmed"] is True
+    pb = d["part_b_ligo_et_echo_cavities"]
+    assert 200.0 < pb[0]["dt_echo_lPlanck_ms"] < 250.0
+    assert 10.0 < pb[1]["dt_echo_lQCD_ms"] < 25.0
+    pc = d["part_c_rovelli_vidotto_tunneling_and_frb_bounds"]
+    assert pc["tau_HR_10Msun_yr"] > 1.0e25
+    assert 1.0e11 < pc["BRV_exploding_today_freq_Hz"] < 3.0e12
+    assert pc["FRB_1GHz_lifetime_over_universe_age"] > 1.0e4

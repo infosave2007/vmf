@@ -1,0 +1,80 @@
+{
+  "evidence_weight": 0.0,
+  "frontier_id": "FRONTIER55_AIRBAG_BH_WH_TUNNELING_ECHOES_FRB",
+  "gates": {
+    "G1_airbag_clears_cassini_and_regularizes_core": true,
+    "G2_canonical_postbounce_squeezing_detected": true,
+    "G3_echo_delays_in_ligo_et_band": true,
+    "G4_honest_stellar_stability_and_frb_nogo": true,
+    "all_gates_passed": true
+  },
+  "observed_likelihood": null,
+  "part_a_curvature_gated_airbag": {
+    "Cassini_gamma_PPN_minus_1_proxy": 2.80338553744088e-145,
+    "K_core_at_0p01ell_km_inv4": 1.0214713757275296,
+    "K_core_over_analytic": 1.0000601675277385,
+    "K_deSitter_analytic_24_ell4": 1.0214099200178344,
+    "K_th_km_inv4": 0.10214099200178345,
+    "R_ph_10Msun_over_M": 3.000000000109244,
+    "S_at_Sun_surface": 6.602444183004713e-129,
+    "canonical_postbounce_squeezing_check": {
+      "R_end": 9.313246814793992,
+      "R_min": 1.5101286310807247,
+      "c_initial": 0.05101520253035404,
+      "c_post_bounce_max": 31415926535.79062,
+      "squeezing_obstruction_confirmed": true
+    },
+    "ell_NVG_km": 2.2016728785467903,
+    "log10_S_at_Sun_surface": -128.1802952616266,
+    "photon_sphere_rel_shift_10Msun": 3.641464907389036e-11
+  },
+  "part_b_ligo_et_echo_cavities": [
+    {
+      "M_Msun": 62.0,
+      "R_min_NVG_km": 7.627622086149929,
+      "dt_echo_lPlanck_ms": 226.77486893867666,
+      "dt_echo_lQCD_ms": 120.22830633802309,
+      "f_echo_lPlanck_Hz": 4.409659697655542,
+      "f_echo_lQCD_Hz": 8.317508833472958,
+      "label": "GW150914_remnant_62Msun",
+      "r_H_km": 183.1015047182155
+    },
+    {
+      "M_Msun": 10.0,
+      "R_min_NVG_km": 4.152012042134153,
+      "dt_echo_lPlanck_ms": 35.857647682580875,
+      "dt_echo_lQCD_ms": 18.672718230862554,
+      "f_echo_lPlanck_Hz": 27.88805358489217,
+      "f_echo_lQCD_Hz": 53.55406682821276,
+      "label": "Stellar_10Msun",
+      "r_H_km": 29.5325007610025
+    },
+    {
+      "M_Msun": 2.7,
+      "R_min_NVG_km": 2.683571633101183,
+      "dt_echo_lPlanck_ms": 9.542264110932296,
+      "dt_echo_lQCD_ms": 4.902333158968347,
+      "f_echo_lPlanck_Hz": 104.7969316689033,
+      "f_echo_lQCD_Hz": 203.9845044334851,
+      "label": "BNS_remnant_2p7Msun",
+      "r_H_km": 7.973775205470675
+    }
+  ],
+  "part_c_rovelli_vidotto_tunneling_and_frb_bounds": {
+    "BRV_exploding_today_freq_Hz": 364828612610.8238,
+    "BRV_exploding_today_lambda_m": 0.0008217350493827625,
+    "BRV_exploding_today_mass_kg": 2.7663523934431792e+23,
+    "BRV_exploding_today_rH_m": 0.00041086752469138125,
+    "FRB_1GHz_BRV_lifetime_yr": 1839322880165507.0,
+    "FRB_1GHz_lifetime_over_universe_age": 133284.26667865991,
+    "FRB_1GHz_required_mass_kg": 1.0099431911250817e+26,
+    "Hawking_exploding_today_mass_kg": 172996339975.9346,
+    "honest_conclusion": "Curvature-threshold gating (K > K_th = 0.05 * 48 / ell_NVG^4) reconciles Frontier 47's macroscopic interior bounce (K_core = 24 / ell_NVG^4, R_min ~ (M ell_NVG^2)^(1/3)) with Frontier 48's Solar-System Cassini bound (log10 |gamma_PPN - 1| < -120). Echo cavities yield 5-227 ms (4-204 Hz) delays inside the LIGO/ET band if near-horizon quantum reflectivity operates outside r_H. For Rovelli-Vidotto BH -> WH tunneling, astrophysical BHs live > 1e27 yr (safe today), while primordial explosions today emit at lambda ~ 0.82 mm (365 GHz sub-mm), honestly ruling out standard quadratic BH -> WH tunneling as the source of 1 GHz Fast Radio Bursts (which would require M ~ 1e26 kg and tau ~ 1.8e15 yr).",
+    "macroscopic_Euclidean_action_1p5Msun": 1.8781464961775127e+76,
+    "tau_HR_10Msun_yr": 1.426041499258864e+27,
+    "tau_Hawking_10Msun_yr": 2.0956824232325804e+70
+  },
+  "schema_version": "nvg_frontier55_airbag_bh_wh_tunneling_echoes_frb_audit.v1",
+  "source_sha256": "a9faa4f2f2f88580244d6c232ce220517dab23a9da168e5a6729cc1cffa56dee",
+  "status": "PASS_AIRBAG_BH_WH_ECHOES_AND_FRB_NOGO_ZERO_EVIDENCE"
+}
