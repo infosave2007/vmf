@@ -49,14 +49,14 @@ Resolving singularity avoidance without magnetic monopoles therefore shifts the 
 \label{fig:paper22_bounce}
 \end{figure*}
 
-Inside a spherically symmetric black hole ($r < 2M$), the interior geometry is homogeneous Kantowski--Sachs spacetime $ds^2 = -d\tau^2 + A(\tau)^2 dx^2 + R(\tau)^2 d\Omega^2$ with expansion rates $H_R = \dot{R}/R$ and $H_A = \dot{A}/A$. After verifying exact Schwarzschild vacuum evolution (`DOP853`, relative Hamiltonian error $< 7.2\times 10^{-15}$, Kretschmann $K = 48M^2/R^6$), \texttt{Frontier 47} proves two dynamical results:
+Inside a spherically symmetric black hole ($r < 2M$), the interior geometry is homogeneous Kantowski--Sachs spacetime $ds^2 = -d\tau^2 + A(\tau)^2 dx^2 + R(\tau)^2 d\Omega^2$ with expansion rates $H_R = \dot{R}/R$ and $H_A = \dot{A}/A$. After verifying exact Schwarzschild vacuum evolution (\texttt{DOP853}, relative Hamiltonian error $< 7.2\times 10^{-15}$, Kretschmann $K = 48M^2/R^6$), \texttt{Frontier 47} proves two dynamical results:
 
 \begin{enumerate}
 \item \emph{Anisotropic Shear-Singularity Theorem:} Adding dynamical scalar $W(\tau)$ (hilltop or bag potentials) or an isotropic mimetic/cuscuton limiting-trace constraint capping $|\chi| = |H_A + 2H_R| \le \chi_m$~\cite{Chamseddine2017,Afshordi2007} fails to prevent collapse. While trace $|\chi|$ stays strictly bounded ($|\chi|/\chi_m \le 1.00$), tidal anisotropy amplifies shear $\Sigma = H_A - H_R$ to $|\Sigma| = 1732$ and drives $R \to 0$ with diverging Kretschmann invariant $K \sim 10^{13}\text{--}10^{21}$.
 \item \emph{Monopole-Free Anisotropic Polymer Bounce:} Replacing isotropic trace bounds by anisotropic holonomy/polymer corrections along both Kantowski--Sachs phase-space connections $(b, c)$ (Ashtekar--Olmedo--Singh scaling tied to $\ell_{\rm NVG} = 2.201673\,\mathrm{km}$~\cite{AOS2018PRL,AOS2018PRD}) produces smooth, monopole-free bounces across $M/\ell_{\rm NVG} \in \{2, 5, 10, 50, 100\}$ ($2.98\text{--}149.1\,M_\odot$, Table~\ref{tab:f47}, Fig.~\ref{fig:paper22_bounce}(a)). All five trajectories satisfy the effective Hamiltonian constraint to $|H_{\rm eff}| < 2.6\times 10^{-11}$, reach $R_{\min} = 2.47\text{--}9.11\,\mathrm{km} \propto M^{0.3333}$ at universal mass-independent bounce curvature $K_{\rm bounce} = \mathbf{146.2\,\ell_{\rm NVG}^{-4}}$ ($5.1\%$ spread across $50\times$ mass), and expand smoothly into a future white-hole horizon.
 \end{enumerate}
 
-\begin{table}[t]
+\begin{table*}[t]
 \caption{Monopole-free anisotropic polymer Kantowski--Sachs bounces across $50\times$ black-hole mass (\texttt{Frontier 47}, $\ell_{\rm NVG}=2.202\,\mathrm{km}$).}
 \label{tab:f47}
 \begin{ruledtabular}
@@ -71,19 +71,20 @@ $50$ & $74.55$ & $7.228$ & $146.7$ & $342.46$ & $7.7\times 10^{-12}$ \\
 $100$ & $149.10$ & $9.107$ & $142.5$ & $715.07$ & $2.5\times 10^{-11}$ \\
 \end{tabular}}
 \end{ruledtabular}
-\end{table}
+\end{table*}
 
 \section{Cassini PPN Bound and Curvature-Gated ``Airbag'' Exterior}\label{sec:airbag}
 
-Extending the canonical polymer Hamiltonian analytically outside the event horizon ($b \to i\tilde{b}, p_b \to -i\tilde{p}_b$, integrating to $R=200\,M$ with $|H_{\rm ext}| < 3\times 10^{-15}$, \texttt{Frontier 48}) exposes a critical phenomenology constraint: if polymer parameters $(\delta_b, \delta_c)$ act \emph{globally} outside horizons at macroscopic QCD length $\ell_{\rm NVG} = 2.201673\,\mathrm{km}$, asymptotic spatial-curvature drift $\varepsilon \approx \sqrt{1+\delta_b^2}-1$ reaches $0.350$ for $1\,M_\odot$, violating the \texttt{Cassini} Shapiro time-delay limit $|\gamma_{\rm PPN}-1| < 2.3\times 10^{-5}$~\cite{Bertotti2003} by **$1.52\times 10^4\times$** and capping any global polymer scale at **$\ell_{\rm poly,max} = 0.921\,\mathrm{mm}$** (Fig.~\ref{fig:paper22_bounce}(b); Planck-scale $\ell_P$ clears \texttt{Cassini} by $>21$ orders of magnitude).
+Extending the canonical polymer Hamiltonian analytically outside the event horizon ($b \to i\tilde{b}, p_b \to -i\tilde{p}_b$, integrating to $R=200\,M$ with $|H_{\rm ext}| < 3\times 10^{-15}$, \texttt{Frontier 48}) exposes a critical phenomenology constraint: if polymer parameters $(\delta_b, \delta_c)$ act \emph{globally} outside horizons at macroscopic QCD length $\ell_{\rm NVG} = 2.201673\,\mathrm{km}$, asymptotic spatial-curvature drift $\varepsilon \approx \sqrt{1+\delta_b^2}-1$ reaches $0.350$ for $1\,M_\odot$, violating the \texttt{Cassini} Shapiro time-delay limit $|\gamma_{\rm PPN}-1| < 2.3\times 10^{-5}$~\cite{Bertotti2003} by $\mathbf{1.52\times 10^4\times}$ and capping any global polymer scale at $\mathbf{\ell_{\rm poly,max} = 0.921\,\mathrm{mm}}$ (Fig.~\ref{fig:paper22_bounce}(b); Planck-scale $\ell_P$ clears \texttt{Cassini} by $>21$ orders of magnitude).
 
 To retain macroscopic bounce physics strictly inside black holes without modifying weak-field gravity, \texttt{Frontier 55} activates regularization through a covariant Kretschmann ``airbag'' gate,
-\begin{equation}
-S(K) = \frac{(K/K_{\rm th})^4}{1 + (K/K_{\rm th})^4}, \quad f(r) = 1 - \frac{2Mr^2}{r^3 + 2M\ell_{\rm NVG}^2 S(K_{\rm cl}(r))},
-\end{equation}
-with $K_{\rm cl}(r) = 48M^2/r^6$ and $K_{\rm th} = 0.05\times 48/\ell_{\rm NVG}^4$ (Table~\ref{tab:airbag}). At the Solar surface, $\log_{10} S_\odot = -128.2$, yielding $|\gamma_{\rm PPN}-1| \sim 2.8\times 10^{-145}$, leaving the $10\,M_\odot$ photon sphere undisturbed to $3.6\times 10^{-11}$, while regularizing $r \to 0$ to an exact de~Sitter core $K(0) = 24/\ell_{\rm NVG}^4$ (`ratio = 1.00006`). Simultaneously, we verify an instructive canonical subtlety: simply making $\delta_c(R)$ vanish continuously post-bounce inside a single Kantowski--Sachs phase chart drives $c \sim \pi / (\delta_c S) > 3.1\times 10^{10}$, confirming that a dynamical polymer transition must glue onto a separate external white-hole chart across the future trapping horizon.
+\begin{align}
+S(K) &= \frac{(K/K_{\rm th})^4}{1 + (K/K_{\rm th})^4}, \\
+f(r) &= 1 - \frac{2Mr^2}{r^3 + 2M\ell_{\rm NVG}^2 S(K_{\rm cl}(r))},
+\end{align}
+with $K_{\rm cl}(r) = 48M^2/r^6$ and $K_{\rm th} = 0.05\times 48/\ell_{\rm NVG}^4$ (Table~\ref{tab:airbag}). At the Solar surface, $\log_{10} S_\odot = -128.2$, yielding $|\gamma_{\rm PPN}-1| \sim 2.8\times 10^{-145}$, leaving the $10\,M_\odot$ photon sphere undisturbed to $3.6\times 10^{-11}$, while regularizing $r \to 0$ to an exact de~Sitter core $K(0) = 24/\ell_{\rm NVG}^4$ (\texttt{ratio = 1.00006}). Simultaneously, we verify an instructive canonical subtlety: simply making $\delta_c(R)$ vanish continuously post-bounce inside a single Kantowski--Sachs phase chart drives $c \sim \pi / (\delta_c S) > 3.1\times 10^{10}$, confirming that a dynamical polymer transition must glue onto a separate external white-hole chart across the future trapping horizon.
 
-\begin{table}[t]
+\begin{table*}[t]
 \caption{Curvature-gated ``airbag'' vs.\ global polymer exterior (\texttt{Frontiers 48, 55}).}
 \label{tab:airbag}
 \begin{ruledtabular}
@@ -97,7 +98,7 @@ $10\,M_\odot$ $R_{\rm ph}/M$ shift & $+0.0106$ ($+1.06\%$) & $\mathbf{3.64{\time
 Central core Kretschmann & Bounce $146.2/\ell_{\rm NVG}^4$ & Regular $24/\ell_{\rm NVG}^4$ \\
 \end{tabular}}
 \end{ruledtabular}
-\end{table}
+\end{table*}
 
 \section{Echo Cavities and White-Hole FRB Bounds}\label{sec:echo_frb}
 
@@ -118,12 +119,12 @@ Finally, comparing Rovelli--Vidotto / Haggard--Rovelli quadratic black-hole-to-w
 \end{itemize}
 
 \begin{table}[t]
-\caption{Tortoise echo cavity delays and fundamental echo frequencies for LIGO and Einstein Telescope (\texttt{Frontier 55}).}
+\caption{Tortoise echo cavity delays [ms] and frequencies [Hz] for LIGO/ET (\texttt{Frontier 55}).}
 \label{tab:echo}
 \begin{ruledtabular}
-{\small
+{\scriptsize\setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{lcccc}
-Remnant & $\Delta t_{\rm echo}(\ell_P)$ [ms] & $f_{\rm echo}(\ell_P)$ [Hz] & $\Delta t_{\rm echo}(\ell_{\rm QCD})$ [ms] & $f_{\rm echo}(\ell_{\rm QCD})$ [Hz] \\
+Remnant & $\Delta t(\ell_P)$ & $f(\ell_P)$ & $\Delta t(\ell_{\rm QCD})$ & $f(\ell_{\rm QCD})$ \\
 \hline
 GW150914 ($62\,M_\odot$) & $226.8$ & $4.41$ & $120.2$ & $8.32$ \\
 Stellar ($10\,M_\odot$) & $35.86$ & $27.89$ & $18.67$ & $53.55$ \\

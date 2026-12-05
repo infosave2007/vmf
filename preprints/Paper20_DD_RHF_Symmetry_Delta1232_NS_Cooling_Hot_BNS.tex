@@ -48,7 +48,7 @@ Here we synthesize the zero-refit, strictly auditable results obtained across \t
 
 In relativistic Hartree--Fock (RHF) theory~\cite{Bouyssy1987,Long2006}, exact Antisymmetrized Fock exchange terms for meson $\phi_i \in \{\sigma,\omega,\rho,W,\pi\}$ contribute momentum-space double integrals over the proton and neutron Fermi seas:
 \begin{equation}
-\Sigma^{\rm Fock}_i(k_1,k_2) = \frac{\pm g_i^2}{16\pi^4}\int_0^{k_1}\!dp\,p^2 \int_0^{k_2}\!dq\,q^2\,\mathcal{K}_i(p,q;M^*,m_i),
+\Sigma^{\rm Fock}_i(k_1,k_2) = \frac{\pm g_i^2}{16\pi^4}\!\int_0^{k_1}\!\!dp\,p^2 \!\int_0^{k_2}\!\!dq\,q^2\,\mathcal{K}_i(p,q;M^*\!,m_i),
 \end{equation}
 evaluated here using symmetric 3D Gauss--Legendre quadratures with exact effective mass $M^*(n)$ inherited without refitting from the two-condensate \texttt{Bridge8} calibration ($n_0 = 0.16\,\mathrm{fm}^{-3}, \Lambda_v \equiv 0$). Quadrature convergence between $n_q=14$ and $n_q=22$ holds to $2.1\times 10^{-8}$ in the one-pion channel and $1.70\times 10^{-15}$ in the heavy $\sigma,\omega$ channels.
 
@@ -75,7 +75,7 @@ verified numerically against five-point central differences ($h = 0.005\,n_0$) t
 \begin{ruledtabular}
 {\small
 \begin{tabular}{lcccccc}
-Model ($\Lambda_v \equiv 0$) & $(a_\sigma, a_\omega, a_\rho, a_\pi)$ & $g_{\rho 0}$ & $J$ [MeV] & $L$ [MeV] & $K_{\rm sym}$ [MeV] & $\chi^2_{\rm PREX2\times CREX}}$ (gap pull) \\
+Model ($\Lambda_v \equiv 0$) & $(a_\sigma, a_\omega, a_\rho, a_\pi)$ & $g_{\rho 0}$ & $J$ [MeV] & $L$ [MeV] & $K_{\rm sym}$ [MeV] & $\chi^2_{\rm PREX2\times CREX}$ (gap pull) \\
 \hline
 Hartree baseline (no Fock) & $(0,0,0,0)$ & $7.253$ & $31.50$ & $96.05$ & $+48.5$ & --- \\
 Const-RHF (\texttt{Frontier 49}) & $(0,0,0,0)$ & $2.714$ & $31.50$ & $107.04$ & $+218.5$ & $8.40$ ($-1.50\sigma$) \\
@@ -107,7 +107,7 @@ While universal couplings $(x_\sigma,x_\omega,x_\rho) = (1,1,1)$ trigger an unph
 Evaluating the exact momentum-triangle Direct-Urca thresholds ($k_p + k_e \ge k_n$ for nucleons and $k_{\Delta^-} + k_e \ge k_n$ for $\Delta^-\to n+e^-+\bar{\nu}_e$) across $145$ densities (\texttt{Frontier 53}) yields a striking astrophysical benefit (Fig.~\ref{fig:paper20_delta}(a), Table~\ref{tab:delta}):
 \begin{itemize}
 \item Without $\Delta$ isobars, \texttt{Bridge8-Soft} delays nucleon dUrca until $n_{\rm dUrca} = 0.69\,\mathrm{fm}^{-3}$ ($4.31\,n_0$), corresponding to $M_{\rm dUrca} = 2.025\,M_\odot$---virtually closing fast neutrino cooling across normal neutron stars.
-\item With $\Delta(1232)$ isobars, charge neutralization by $\Delta^-$ raises the proton fraction ($x_p = 0.185$ vs.\ $0.137$ at $4\,n_0$), lowering nucleon dUrca into the Goldilocks threshold **$n_{\rm dUrca} = 0.50\,\mathrm{fm}^{-3}$ ($3.13\,n_0$), $M_{\rm dUrca} = \mathbf{1.631\,M_\odot}$** (while $\Delta^-$ dUrca itself remains kinematically closed below $M_{\max}$). Canonical $1.4\text{--}1.5\,M_\odot$ neutron stars such as Cassiopeia~A ($t \approx 330\,\mathrm{yr}$) remain strictly protected in slow modified-Urca + pair-breaking cooling~\cite{Page2011,KirichenkoPaper8}, while massive pulsars $> 1.65\,M_\odot$ naturally access rapid cooling.
+\item With $\Delta(1232)$ isobars, charge neutralization by $\Delta^-$ raises the proton fraction ($x_p = 0.185$ vs.\ $0.137$ at $4\,n_0$), lowering nucleon dUrca into the Goldilocks threshold $\mathbf{n_{\rm dUrca} = 0.50\,\mathrm{fm}^{-3}}$ ($3.13\,n_0$), $\mathbf{M_{\rm dUrca} = 1.631\,M_\odot}$ (while $\Delta^-$ dUrca itself remains kinematically closed below $M_{\max}$). Canonical $1.4\text{--}1.5\,M_\odot$ neutron stars such as Cassiopeia~A ($t \approx 330\,\mathrm{yr}$) remain strictly protected in slow modified-Urca + pair-breaking cooling~\cite{Page2011,KirichenkoPaper8}, while massive pulsars $> 1.65\,M_\odot$ naturally access rapid cooling.
 \end{itemize}
 
 \section{Hot Post-Merger $\Gamma_{\rm th}$ Dip and Einstein Telescope Signatures}\label{sec:hot_bns}
@@ -118,9 +118,9 @@ To probe dynamic binary neutron-star post-mergers, we solve the coupled finite-t
 \end{equation}
 demonstrates a clean diagnostic signature of resonance degrees of freedom (Table~\ref{tab:delta}, Fig.~\ref{fig:paper20_delta}(b)). Even at $n_B = 1.5\,n_0$ where cold $T=0$ matter holds only $1.0\%$ $\Delta$ isobars, heating to $T=30$ and $50\,\mathrm{MeV}$ thermally populates $7.68\%$ and $13.58\%$ $\Delta$'s, absorbing thermal kinetic energy into rest mass ($M_\Delta - M_N \approx 294\,\mathrm{MeV}$) and plunging $\Gamma_{\rm th}$ from $1.976$ down to $\mathbf{1.484}$ ($\Delta\Gamma_{\rm th} = \mathbf{-0.491}$ at $30\,\mathrm{MeV}$). Similar thermal softening appears at saturation ($-0.280$ at $T=30\,\mathrm{MeV}$), matching qualitative behavior seen when hyperons/pions or resonances activate thermally~\cite{Bauswein2013}.
 
-On the observable gravitational-wave side (Table~\ref{tab:delta}), $\Delta(1232)$ compactness shifts $R_{1.6}$ by $-0.494\,\mathrm{km}$ ($12.729 \to 12.235\,\mathrm{km}$). Using the calibrated Bauswein relation ($f_{\rm peak,2.70} = 8.813 - 0.493\,R_{1.6}\,\mathrm{kHz}$ scaled to GW170817 mass $2.74\,M_\odot$~\cite{Bauswein2012,KirichenkoPaper11}), the dominant post-merger frequency jumps by **$\Delta f_{\rm peak} = +245.8\,\mathrm{Hz}$** ($2.562 \to \mathbf{2.808\,\mathrm{kHz}}$), exceeding the $\sim 40\,\mathrm{Hz}$ frequency uncertainty of Einstein Telescope and Cosmic Explorer by over $5\times$. Meanwhile, the mean prompt-collapse threshold shifts modestly from $3.171$ to $\mathbf{3.102\,M_\odot}$~\cite{Bauswein2013,Bauswein2017}, continuing cleanly to separate GW170817 survival ($2.74 < 3.102$) from GW190425 prompt collapse ($3.40 > 3.102$).
+On the observable gravitational-wave side (Table~\ref{tab:delta}), $\Delta(1232)$ compactness shifts $R_{1.6}$ by $-0.494\,\mathrm{km}$ ($12.729 \to 12.235\,\mathrm{km}$). Using the calibrated Bauswein relation ($f_{\rm peak,2.70} = 8.813 - 0.493\,R_{1.6}\,\mathrm{kHz}$ scaled to GW170817 mass $2.74\,M_\odot$~\cite{Bauswein2012,KirichenkoPaper11}), the dominant post-merger frequency jumps by $\mathbf{\Delta f_{\rm peak} = +245.8\,\mathrm{Hz}}$ ($2.562 \to \mathbf{2.808\,\mathrm{kHz}}$), exceeding the $\sim 40\,\mathrm{Hz}$ frequency uncertainty of Einstein Telescope and Cosmic Explorer by over $5\times$. Meanwhile, the mean prompt-collapse threshold shifts modestly from $3.171$ to $\mathbf{3.102\,M_\odot}$~\cite{Bauswein2013,Bauswein2017}, continuing cleanly to separate GW170817 survival ($2.74 < 3.102$) from GW190425 prompt collapse ($3.40 > 3.102$).
 
-\begin{table}[t]
+\begin{table*}[t]
 \caption{Microphysical $\Delta(1232)$ impact on neutron-star observables, Direct Urca cooling, and hot BNS post-merger signatures on \texttt{Bridge8-Soft}.}
 \label{tab:delta}
 \begin{ruledtabular}
@@ -143,7 +143,7 @@ $M_{\rm thres,mean}$ [$M_\odot$] & $3.171$ & $\mathbf{3.102}$ \\
 $f_{\rm peak}$ (GW170817) [kHz] & $2.562$ & $\mathbf{2.808}$ ($\mathbf{+245.8\,\mathrm{Hz}}$) \\
 \end{tabular}}
 \end{ruledtabular}
-\end{table}
+\end{table*}
 
 \section{Conclusions and Data Availability}\label{sec:concl}
 

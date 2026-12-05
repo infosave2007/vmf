@@ -39,9 +39,9 @@ Embedding this secluded dark-QCD sector into early-universe cosmology (\texttt{F
 \caption{Two-bath thermal dark-sector unification (\texttt{Frontier 45}, $T_{D,*}=316.71\,\mathrm{MeV}$, $m_{W_D}=350\,\mathrm{MeV}$, $\varepsilon=10^{-8}$, $\Delta N_{\rm eff}^{\rm BBN}=0$).}
 \label{tab:f45}
 \begin{ruledtabular}
-{\small
+{\scriptsize\setlength{\tabcolsep}{3pt}
 \begin{tabular}{cccccc}
-$\xi_D$ & $T_\gamma$ [MeV] & $\Omega_{\rm GW}^{\rm unsupp} h^2$ & $\mathrm{Br}\,\varepsilon_{\rm CP}$ & $B_{\rm eff}^{\rm void}$ [G] & Joint \\
+$\xi_D$ & $T_\gamma$ & $\Omega_{\rm GW}^{\rm unsupp} h^2$ & $\mathrm{Br}\,\varepsilon_{\rm CP}$ & $B_{\rm eff}^{\rm void}$ [G] & Joint \\
 \hline
 $0.35$ & $904.9$ & $3.65{\times}10^{-19}$ & $8.60{\times}10^{-6}$ & $3.84{\times}10^{-14}$ & No \\
 $0.50$ & $633.4$ & $6.17{\times}10^{-18}$ & $3.01{\times}10^{-6}$ & $7.79{\times}10^{-14}$ & No \\
@@ -63,10 +63,10 @@ $\mathbf{1.00}$ & $316.7$ & $\mathbf{1.02{\times}10^{-15}}$ & $\mathbf{4.59{\tim
 
 When $\chi$ fermions ($m_\chi = 938.5\,\mathrm{MeV}$) with dark vector repulsion $\varepsilon_{\rm dark} = \varepsilon_{\rm kin}(k_F) + \frac{1}{2}G_D n_\chi^2$ couple only gravitationally to visible \texttt{Bridge8-Soft + $\Delta(1232)$} baryonic matter~\cite{KirichenkoPaper19}, the equilibrium configuration obeys the coupled two-fluid Tolman--Oppenheimer--Volkoff (TOV) and Hinderer $l=2$ tidal equations~\cite{Ellis2018,Nelson2019,Karkevandi2022,Leung2022}:
 \begin{align}
-\frac{dP_i}{dr} &= -\frac{(\varepsilon_i + P_i)(m_{\rm tot} + 4\pi r^3 P_{\rm tot})}{r(r - 2m_{\rm tot})}, \qquad i \in \{{\rm vis},{\rm dark}\}, \\
+\frac{dP_i}{dr} &= -\frac{(\varepsilon_i + P_i)(m_{\rm tot} + 4\pi r^3 P_{\rm tot})}{r(r - 2m_{\rm tot})}, \\
 r\frac{dy_t}{dr} &= -y_t^2 - y_t F(r) - r^2 Q(r),
 \end{align}
-evaluated out to $R_{\rm out} = \max(R_{\rm vis}, R_{\rm dark})$ with $y_t(r_0)=2$ and exact dark thermodynamic derivative $d\varepsilon_d/dP_d$ (\texttt{Frontier 51}). Scanning fixed dark mass fractions $f_{\rm DM} = M_{\rm dark}/M_{\rm tot} \in [0, 25\%]$ yields three sharp conclusions (Table~\ref{tab:tov_f51}, Fig.~\ref{fig:paper21_ns}):
+for $i \in \{{\rm vis},{\rm dark}\}$, evaluated out to $R_{\rm out} = \max(R_{\rm vis}, R_{\rm dark})$ with $y_t(r_0)=2$ and exact dark thermodynamic derivative $d\varepsilon_d/dP_d$ (\texttt{Frontier 51}). Scanning fixed dark mass fractions $f_{\rm DM} = M_{\rm dark}/M_{\rm tot} \in [0, 25\%]$ yields three sharp conclusions (Table~\ref{tab:tov_f51}, Fig.~\ref{fig:paper21_ns}):
 
 \begin{enumerate}
 \item \emph{Honest HESS~J1731$-$347 no-go at $G_D = 3000\,\mathrm{GeV}^{-2}$:} Because Bullet-Cluster safety requires strong $W_D$ self-repulsion ($G_D = 3000\,\mathrm{GeV}^{-2}$), dark $\chi$ matter does \emph{not} condense into a compact central core. Instead, it swells into an extended dark halo ($R_{\rm dark} = 21.4\text{--}38.3\,\mathrm{km} > R_{\rm vis}$) for $f_{\rm DM} \ge 5\%$. Consequently, the visible radius at $M = 0.77\,M_\odot$ barely moves from $12.21$ to $12.05\text{--}12.14\,\mathrm{km}$---failing to enter the ultra-compact HESS~J1731$-$347 $1\sigma$ window ($10.40^{+0.86}_{-0.78}\,\mathrm{km}$~\cite{Doroshenko2022}). Conversely, turning repulsion off ($G_D = 0$ control) forms a dense $6.5\text{--}7.4\,\mathrm{km}$ dark core that pulls $R_{\rm vis}(0.77)$ down to $10.63\,\mathrm{km}$ at $f_{\rm DM}=20\%$, but simultaneously crushes $M_{\max}$ to $1.465\,M_\odot$.
