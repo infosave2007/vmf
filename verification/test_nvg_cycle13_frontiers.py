@@ -493,3 +493,87 @@ def test_frontier55_airbag_bh_wh_echoes_frb() -> None:
     assert pc["tau_HR_10Msun_yr"] > 1.0e25
     assert 1.0e11 < pc["BRV_exploding_today_freq_Hz"] < 3.0e12
     assert pc["FRB_1GHz_lifetime_over_universe_age"] > 1.0e4
+
+
+def test_frontier56_hyperon_puzzle_delta1232_phi_meson() -> None:
+    d = _check_spec_v2(
+        "nvg_frontier56_hyperon_puzzle_delta1232_and_phi_meson_audit_results.json",
+        "nvg_frontier56_hyperon_puzzle_delta1232_and_phi_meson_audit.py",
+    )
+    bm = d["benchmarks"]
+    assert abs(bm["N_Delta"]["M_max_Msun"] - 2.086) < 0.015
+    assert bm["N_Y_no_phi"]["M_max_Msun"] < 1.75
+    assert bm["N_Delta_Y_phi_SU6"]["onsets_n_over_n0"]["Xi-"] > bm["N_Y_phi_SU6"]["onsets_n_over_n0"]["Xi-"]
+    assert bm["N_Delta_Y_phi_SU6"]["mu_e_at_4n0_MeV"] < bm["N_Y_phi_SU6"]["mu_e_at_4n0_MeV"]
+    assert d["summary"]["min_alpha_phi_for_Mmax_2p00"] >= 2.0
+
+
+def test_frontier57_delta_bulk_viscosity_and_cooling_curves() -> None:
+    d = _check_spec_v2(
+        "nvg_frontier57_delta_bulk_viscosity_and_ns_cooling_curves_audit_results.json",
+        "nvg_frontier57_delta_bulk_viscosity_and_ns_cooling_curves_audit.py",
+    )
+    pa = d["part_a_hot_bns_bulk_viscosity"]
+    assert pa["negative_controls"]["zero_gamma_zeta"] == 0.0
+    r15 = next(r for r in pa["summary_by_density"] if abs(r["n_over_n0"] - 1.5) < 0.01)
+    assert r15["peak_zeta_ratio_Delta_over_NoDelta"] > 2.0
+    pb = d["part_b_1d_ns_cooling_curves"]
+    assert pb["negative_controls"]["zero_nu_L_nu_erg_s"] == 0.0
+    assert pb["negative_controls"]["M_1p45_has_dUrca"] is False
+    assert pb["negative_controls"]["M_1p65_has_dUrca"] is True
+    obs = pb["observational_comparison"]
+    assert 1.4e6 < obs["Cas_A_1p45_Fe_K"] < 3.0e6
+    assert obs["fast_vs_slow_ratio_at_11kyr"] > 2.0
+
+
+def test_frontier58_sidm_gravothermal_ns_capture_adm() -> None:
+    d = _check_spec_v2(
+        "nvg_frontier58_sidm_gravothermal_jwst_bh_seeds_and_adm_coincidence_audit_results.json",
+        "nvg_frontier58_sidm_gravothermal_jwst_bh_seeds_and_adm_coincidence_audit.py",
+    )
+    pa = d["part_a_sidm_gravothermal_collapse"]
+    assert pa["negative_control_sigma0_tc_is_inf"] is True
+    v4000 = next(r for r in pa["velocity_scan"] if abs(r["v_km_s"] - 4000.0) < 1.0)
+    assert v4000["m350_sigma_T_cm2_g"] < 0.50
+    pb = d["part_b_ns_dark_capture_and_self_capture"]
+    assert pb["negative_control_eps0_sigma_cm2"] == 0.0
+    assert pb["max_f_DM_accreted"] < 1.0e-4
+    pc = d["part_c_adm_coincidence_and_relic_clearance"]
+    assert pc["symmetric_component_cleanly_annihilated"] is True
+    assert 0.15 < pc["equal_asymmetry_Omega_chi_over_Omega_DM"] < 0.22
+
+
+def test_frontier59_kerr_airbag_pg_and_rw_echoes() -> None:
+    d = _check_spec_v2(
+        "nvg_frontier59_kerr_airbag_cauchy_stability_and_rw_echo_waveforms_audit_results.json",
+        "nvg_frontier59_kerr_airbag_cauchy_stability_and_rw_echo_waveforms_audit.py",
+    )
+    pa = d["part_a_kerr_airbag_cauchy_stability"]
+    assert abs(pa["negative_control_a0_b_over_M"] - pa["exact_schwarzschild_3sqrt3"]) < 1.0e-7
+    m87 = next(r for r in pa["kerr_airbag_scan"] if r["target"] == "M87_star_6p5e9Msun" and abs(r["a_over_M"] - 0.9) < 0.01)
+    assert m87["cauchy_mass_inflation_faster_than_freefall"] is True
+    assert m87["ngEHT_shadow_rel_shift"] < 1.0e-6
+    pb = d["part_b_painleve_gullstrand_regularity"]
+    assert all(r["pg_det_nonzero_and_smooth_bounce"] and r["max_energy_constraint_drift"] < 1.0e-8 for r in pb["pg_geodesics"])
+    pc = d["part_c_regge_wheeler_echo_waveforms"]
+    assert pc["negative_control_Rwall0_echo_max"] == 0.0
+    assert pc["max_RW_flux_unitarity_err"] < 1.0e-5
+
+
+def test_frontier60_submm_wh_grb170817_wd_roadmap() -> None:
+    d = _check_spec_v2(
+        "nvg_frontier60_submm_whitehole_365ghz_and_wd_discovery_roadmap_audit_results.json",
+        "nvg_frontier60_submm_whitehole_365ghz_and_wd_discovery_roadmap_audit.py",
+    )
+    pa = d["part_a_submm_whiteholes_365ghz"]
+    assert pa["negative_control_fPBH0_I353_MJy_sr"] == 0.0
+    cib01 = next(r for r in pa["diffuse_CIB_bounds"] if abs(r["eta_submm"] - 0.1) < 1e-9)
+    assert 0.0 < cib01["f_PBH_max_Planck353_CIB"] < 1.0e-4
+    pb = d["part_b_grb170817a_fireball_bound"]
+    assert pb["negative_control_eps0_Eiso_erg"] == 0.0
+    assert pb["excluded_low_eps_benchmark_1e9"]["excluded_by_GRB170817A_10x_Eiso"] is True
+    assert pb["safe_corridor_edge_8e9"]["excluded_by_GRB170817A_10x_Eiso"] is False
+    pc = d["part_c_wd_discovery_roadmap"]
+    assert pc["negative_control_eps0_Nsig"] == 0.0
+    assert pc["negative_control_Ldec0_Pdec"] == 0.0
+    assert pc["roadmap_by_mass"]["mWD_350MeV"]["coverage_summary"]["joint_corridor_coverage_fraction"] >= 0.99
