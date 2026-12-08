@@ -1,0 +1,72 @@
+{
+  "evidence_weight": 0.0,
+  "frontier_id": "FRONTIER116_LHC_UPC_GLUEX_PHOTOPRODUCTION_WD",
+  "gates": {
+    "G1_negative_controls_landau_yang_and_zero_eps_exact_zero": true,
+    "G2_honest_prompt_photoproduction_blind_at_1e8_floor_above_1e4": true,
+    "G3_displaced_vertex_ship_darkquest_uniquely_needed_below_1e5": true,
+    "all_gates_passed": true
+  },
+  "honest_verdict": [
+    "Honest collider No-Go for prompt photoproduction: Landau-Yang forbids gamma gamma -> W_D strictly, while Bethe-Heitler backgrounds in LHC Pb+Pb UPC (10 nb^-1) and JLab GlueX (100 pb^-1) clamp 3-sigma prompt VMD reach at epsilon >= 3.19e-04 (>3,500x above DarkSide-50's 2.84e-8 ceiling).",
+    "At surviving epsilon = 1e-8, expected prompt yields in UPC and GlueX sit below 1.11e-03 events \u2014 cleanly proving why displaced-vertex beam dumps (SHiP / DarkQuest) are irreplaceable."
+  ],
+  "landau_yang_on_shell_gamma_gamma_to_WD": 0.0,
+  "negative_control_zero_eps": [
+    {
+      "N_background_BH_win": 39999999999.99999,
+      "N_signal_e+e-": 0.0,
+      "epsilon": 0.0,
+      "epsilon_3sigma_prompt_floor": 0.0008368943897786626,
+      "experiment": "LHC_PbPb_UPC_10nbInv",
+      "m_WD_MeV": 350.0
+    },
+    {
+      "N_background_BH_win": 249999.99999999994,
+      "N_signal_e+e-": 0.0,
+      "epsilon": 0.0,
+      "epsilon_3sigma_prompt_floor": 0.002082249110864203,
+      "experiment": "JLab_GlueX_100pbInv",
+      "m_WD_MeV": 350.0
+    }
+  ],
+  "observed_likelihood": null,
+  "photoproduction_benchmarks_eps1e8": [
+    {
+      "N_background_BH_win": 142569021620.84836,
+      "N_signal_e+e-": 0.0011104888888888891,
+      "epsilon": 1e-08,
+      "epsilon_3sigma_prompt_floor": 0.0003193815401929937,
+      "experiment": "LHC_PbPb_UPC_10nbInv",
+      "m_WD_MeV": 150.0
+    },
+    {
+      "N_background_BH_win": 891056.3851303023,
+      "N_signal_e+e-": 4.484666666666667e-07,
+      "epsilon": 1e-08,
+      "epsilon_3sigma_prompt_floor": 0.0007946425931582417,
+      "experiment": "JLab_GlueX_100pbInv",
+      "m_WD_MeV": 150.0
+    },
+    {
+      "N_background_BH_win": 39999999999.99999,
+      "N_signal_e+e-": 8.566628571428572e-05,
+      "epsilon": 1e-08,
+      "epsilon_3sigma_prompt_floor": 0.0008368943897786626,
+      "experiment": "LHC_PbPb_UPC_10nbInv",
+      "m_WD_MeV": 350.0
+    },
+    {
+      "N_background_BH_win": 249999.99999999994,
+      "N_signal_e+e-": 3.4595999999999994e-08,
+      "epsilon": 1e-08,
+      "epsilon_3sigma_prompt_floor": 0.002082249110864203,
+      "experiment": "JLab_GlueX_100pbInv",
+      "m_WD_MeV": 350.0
+    }
+  ],
+  "schema_version": "nvg_frontier116_lhc_upc_gluex_photoproduction_wd_audit.v1",
+  "source_path": "verification/nvg_frontier116_lhc_upc_gluex_photoproduction_wd_audit.py",
+  "source_sha256": "86602ece8c08b00f4e7eaba39a9f9141795ef7f45d1a336088a2b7b8d3f6d6aa",
+  "status": "PASS_LHC_UPC_GLUEX_PHOTOPRODUCTION_WD_ZERO_EVIDENCE"
+}

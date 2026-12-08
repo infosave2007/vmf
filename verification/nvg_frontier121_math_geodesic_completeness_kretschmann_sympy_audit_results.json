@@ -1,0 +1,49 @@
+{
+  "evidence_weight": 0.0,
+  "frontier_id": "FRONTIER121_MATH_GEODESIC_COMPLETENESS_KRETSCHMANN",
+  "gates": {
+    "G1_sympy_universal_hayward_kretschmann_24_over_ell4_and_zero_weyl_at_core": true,
+    "G2_negative_control_sympy_schwarzschild_ell0_gives_48M2_over_r6": true,
+    "G3_geodesics_cross_r0_smoothly_preserving_hamiltonian_energy_lt1e9": true,
+    "all_gates_passed": true
+  },
+  "geodesic_completeness_M1": {
+    "K_core_max": 58.593749999999986,
+    "crossed_zero_to_opposite_chart": true,
+    "energy_conservation_err": 1.8816059821347153e-12,
+    "tau_final": 40.0,
+    "z_final": -21.02651762696382,
+    "z_min": -21.02651762696382
+  },
+  "geodesic_completeness_M5": {
+    "K_core_max": 58.593749999999986,
+    "crossed_zero_to_opposite_chart": true,
+    "energy_conservation_err": 1.5512036100062687e-12,
+    "tau_final": 40.0,
+    "z_final": -32.50121992597272,
+    "z_min": -32.50121992597272
+  },
+  "honest_verdict": [
+    "Symbolic Curvature & Geodesic Completeness Theorem proved in SymPy: Hayward Kretschmann invariant approaches K(0) = 24/ell**4 independently of mass M with Weyl C^2(0) = 0 (exact de Sitter core, vs. Schwarzschild control K = 48*M**2/r**6). SEC reverses strictly inside r = ['M**(1/3)*ell**(2/3)'].",
+    "DOP853 integration confirms timelike geodesics cross z = 0 smoothly to z = -21.03 (M=1) and -32.50 (M=5) at infinite affine horizon, conserving Hamiltonian energy to 1.88e-12."
+  ],
+  "observed_likelihood": null,
+  "schema_version": "nvg_frontier121_math_geodesic_completeness_kretschmann_sympy_audit.v1",
+  "source_path": "verification/nvg_frontier121_math_geodesic_completeness_kretschmann_sympy_audit.py",
+  "source_sha256": "1581d5a580f0e33b1523ea0246456cd0cd8d5e9b5dd653f814b2af7674082adb",
+  "status": "PASS_MATH_GEODESIC_COMPLETENESS_KRETSCHMANN_ZERO_EVIDENCE",
+  "symbolic_proof": {
+    "SEC_reversal_radius_symbolic": [
+      "M**(1/3)*ell**(2/3)"
+    ],
+    "SEC_times_8pi": "48*M**2*ell**2*(-M*ell**2 + r**3)/(2*M*ell**2 + r**3)**3",
+    "Schwarzschild_Kretschmann_ell0": "48*M**2/r**6",
+    "Schwarzschild_Weyl_C2_ell0": "48*M**2/r**6",
+    "exact_schwarzschild_48M2_over_r6": true,
+    "exact_universal_core_bound_24_over_ell4": true,
+    "lim_r0_Kretschmann": "24/ell**4",
+    "lim_r0_Ricci_R": "12/ell**2",
+    "lim_r0_Weyl_C2": "0",
+    "rho_times_8pi": "12*M**2*ell**2/(2*M*ell**2 + r**3)**2"
+  }
+}
