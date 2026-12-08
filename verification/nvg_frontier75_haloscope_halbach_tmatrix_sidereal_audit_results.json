@@ -1,0 +1,467 @@
+{
+  "evidence_weight": 0.0,
+  "frontier_id": "FRONTIER75_HALOSCOPE_HALBACH_TMATRIX_SIDEREAL",
+  "gates": {
+    "all_gates_passed": true,
+    "halbach_M16_passes_YIG_inhomogeneity_M12_fails": true,
+    "negative_controls_exact": true,
+    "open_67slab_bragg_degrades_below_70pct_at_0p05mm": true,
+    "sidereal_contrast_exceeds_30pct_for_tangential_slab": true,
+    "slotted_cell_tmatrix_coherent_over_0p70_and_mc_robust": true,
+    "sm2co17_avoids_SRT_ndfeb_drops_over_10pct": true
+  },
+  "negative_controls": {
+    "isotropic_sphere_sidereal_contrast": 2.4980018054066027e-16,
+    "thin_slab_S11_power": 3.5348579426796384e-10,
+    "thin_slab_S21_power": 0.9999999996465139,
+    "zero_Br_halbach_field_T": 0.0
+  },
+  "observed_likelihood": null,
+  "part_a_halbach_cryo": {
+    "bore_R_in_mm": 80.0,
+    "cryo_magnet_materials": {
+      "NdFeB_N52": {
+        "Br_140K_peak_T": 1.595,
+        "Br_300K_T": 1.44,
+        "Br_4K_parallel_T": 1.37288353307129,
+        "T_SRT_K": 135.0,
+        "canting_angle_deg": 30.6,
+        "cryo_recommendation": "NO_GO_FOR_CALIBRATED_CRYO_SCAN_DUE_TO_SRT",
+        "srt_fractional_drop": 0.13925797299605636
+      },
+      "Sm2Co17": {
+        "Br_300K_T": 1.12,
+        "Br_4K_T": 1.1704,
+        "T_SRT_K": null,
+        "cryo_recommendation": "GO_PRIMARY_CRYO_HALBACH_MAGNET",
+        "monotonic_cryo_gain_frac": 0.045
+      }
+    },
+    "cylinder_length_mm": 300.0,
+    "target_designs": {
+      "LiZn_NiZn": {
+        "B_target_T": 0.28464,
+        "NdFeB_N52_4K_postSRT_Br1p373T": [
+          {
+            "M_segments": 12,
+            "R_in_mm": 80.0,
+            "R_out_mm": 99.3990092698637,
+            "k_seg_factor": 0.954929658551372,
+            "magnet_mass_kg": 24.59982296653298,
+            "meets_linewidth_inhomogeneity_tol": true,
+            "radial_inhomogeneity_at_55mm": 0.0021445409320222097,
+            "wall_thickness_mm": 19.399009269863697
+          },
+          {
+            "M_segments": 16,
+            "R_in_mm": 80.0,
+            "R_out_mm": 98.96665248673432,
+            "k_seg_factor": 0.9744953584044327,
+            "magnet_mass_kg": 23.99358774724888,
+            "meets_linewidth_inhomogeneity_tol": true,
+            "radial_inhomogeneity_at_55mm": 0.00035133917403473806,
+            "wall_thickness_mm": 18.96665248673432
+          },
+          {
+            "M_segments": 24,
+            "R_in_mm": 80.0,
+            "R_out_mm": 98.66636565360764,
+            "k_seg_factor": 0.9886159294653692,
+            "magnet_mass_kg": 23.574091399954085,
+            "meets_linewidth_inhomogeneity_tol": true,
+            "radial_inhomogeneity_at_55mm": 1.1435933441118667e-05,
+            "wall_thickness_mm": 18.66636565360764
+          }
+        ],
+        "Sm2Co17_4K_Br1p170T": [
+          {
+            "M_segments": 12,
+            "R_in_mm": 80.0,
+            "R_out_mm": 103.20362040381244,
+            "k_seg_factor": 0.954929658551372,
+            "magnet_mass_kg": 33.65427330849308,
+            "meets_linewidth_inhomogeneity_tol": true,
+            "radial_inhomogeneity_at_55mm": 0.0021445409320222097,
+            "wall_thickness_mm": 23.203620403812437
+          },
+          {
+            "M_segments": 16,
+            "R_in_mm": 80.0,
+            "R_out_mm": 102.67725067802755,
+            "k_seg_factor": 0.9744953584044327,
+            "magnet_mass_kg": 32.79633252454053,
+            "meets_linewidth_inhomogeneity_tol": true,
+            "radial_inhomogeneity_at_55mm": 0.00035133917403473806,
+            "wall_thickness_mm": 22.677250678027548
+          },
+          {
+            "M_segments": 24,
+            "R_in_mm": 80.0,
+            "R_out_mm": 102.31190251722873,
+            "k_seg_factor": 0.9886159294653692,
+            "magnet_mass_kg": 32.20342328215498,
+            "meets_linewidth_inhomogeneity_tol": true,
+            "radial_inhomogeneity_at_55mm": 1.1435933441118667e-05,
+            "wall_thickness_mm": 22.31190251722873
+          }
+        ],
+        "field_uniformity_tol_frac": 0.002810567734682406
+      },
+      "Poly_YIG": {
+        "B_target_T": 0.350907,
+        "NdFeB_N52_4K_postSRT_Br1p373T": [
+          {
+            "M_segments": 12,
+            "R_in_mm": 80.0,
+            "R_out_mm": 104.55244165304404,
+            "k_seg_factor": 0.954929658551372,
+            "magnet_mass_kg": 32.029257706570185,
+            "meets_linewidth_inhomogeneity_tol": false,
+            "radial_inhomogeneity_at_55mm": 0.0021445409320222097,
+            "wall_thickness_mm": 24.552441653044042
+          },
+          {
+            "M_segments": 16,
+            "R_in_mm": 80.0,
+            "R_out_mm": 103.9920775513548,
+            "k_seg_factor": 0.9744953584044327,
+            "magnet_mass_kg": 31.203216947904885,
+            "meets_linewidth_inhomogeneity_tol": true,
+            "radial_inhomogeneity_at_55mm": 0.00035133917403473806,
+            "wall_thickness_mm": 23.992077551354797
+          },
+          {
+            "M_segments": 24,
+            "R_in_mm": 80.0,
+            "R_out_mm": 103.60322027824041,
+            "k_seg_factor": 0.9886159294653692,
+            "magnet_mass_kg": 30.632605961282113,
+            "meets_linewidth_inhomogeneity_tol": true,
+            "radial_inhomogeneity_at_55mm": 1.1435933441118667e-05,
+            "wall_thickness_mm": 23.603220278240414
+          }
+        ],
+        "Sm2Co17_4K_Br1p170T": [
+          {
+            "M_segments": 12,
+            "R_in_mm": 80.0,
+            "R_out_mm": 109.50774983830149,
+            "k_seg_factor": 0.954929658551372,
+            "magnet_mass_kg": 44.27040360278516,
+            "meets_linewidth_inhomogeneity_tol": false,
+            "radial_inhomogeneity_at_55mm": 0.0021445409320222097,
+            "wall_thickness_mm": 29.507749838301493
+          },
+          {
+            "M_segments": 16,
+            "R_in_mm": 80.0,
+            "R_out_mm": 108.81960687758155,
+            "k_seg_factor": 0.9744953584044327,
+            "magnet_mass_kg": 43.080978111312675,
+            "meets_linewidth_inhomogeneity_tol": true,
+            "radial_inhomogeneity_at_55mm": 0.00035133917403473806,
+            "wall_thickness_mm": 28.81960687758155
+          },
+          {
+            "M_segments": 24,
+            "R_in_mm": 80.0,
+            "R_out_mm": 108.34245584922863,
+            "k_seg_factor": 0.9886159294653692,
+            "magnet_mass_kg": 42.26064501065125,
+            "meets_linewidth_inhomogeneity_tol": true,
+            "radial_inhomogeneity_at_55mm": 1.1435933441118667e-05,
+            "wall_thickness_mm": 28.342455849228628
+          }
+        ],
+        "field_uniformity_tol_frac": 0.0008287096011193848
+      }
+    }
+  },
+  "part_b_tmatrix_mc_tolerances": {
+    "arch1_open_67slab_bragg_LiZn": {
+      "S11_power": 0.9805450299580168,
+      "S21_power": 9.348945469143187e-05,
+      "absorption_loss": 0.019361480587291702,
+      "coherent_stack_form_factor": 0.73697224322939,
+      "optimal_gap_mm": 13.95
+    },
+    "arch1_open_67slab_bragg_PolyYIG": {
+      "N_slabs": 67,
+      "baseline": {
+        "S11_power": 0.8659997233886502,
+        "S21_power": 0.004421221063018483,
+        "absorption_loss": 0.12957905554833138,
+        "coherent_stack_form_factor": 0.799877584705528
+      },
+      "gap_mm": 13.594999999999999,
+      "max_sigma_d_mm_90pct_retention": 0.0,
+      "mc_rows": [
+        {
+          "mean_C": 0.799877584705528,
+          "mean_retention": 1.0,
+          "p10_C": 0.799877584705528,
+          "p10_retention": 1.0,
+          "sigma_d_mm": 0.0
+        },
+        {
+          "mean_C": 0.23676673324048653,
+          "mean_retention": 0.29600371077738263,
+          "p10_C": 0.010648995772479682,
+          "p10_retention": 0.013313281902255168,
+          "sigma_d_mm": 0.02
+        },
+        {
+          "mean_C": 0.12854586332226595,
+          "mean_retention": 0.16070692038406056,
+          "p10_C": 0.003792589408656728,
+          "p10_retention": 0.004741462295199778,
+          "sigma_d_mm": 0.05
+        },
+        {
+          "mean_C": 0.0955062755243485,
+          "mean_retention": 0.11940111505876087,
+          "p10_C": 0.00400922131924662,
+          "p10_retention": 0.005012293625808504,
+          "sigma_d_mm": 0.1
+        },
+        {
+          "mean_C": 0.06042551574404831,
+          "mean_retention": 0.07554345427281067,
+          "p10_C": 0.0012531996117201517,
+          "p10_retention": 0.0015667392557093753,
+          "sigma_d_mm": 0.2
+        },
+        {
+          "mean_C": 0.04134493136940196,
+          "mean_retention": 0.05168907362821393,
+          "p10_C": 0.0015504350869330783,
+          "p10_retention": 0.0019383404618143728,
+          "sigma_d_mm": 0.35
+        }
+      ],
+      "optimal_gap_mm": 13.594999999999999,
+      "verdict": "BRITTLE_STOPBAND_SENSITIVE_TO_THICKNESS_TOLERANCE"
+    },
+    "arch2_open_5slab_subarray_PolyYIG": {
+      "N_slabs": 5,
+      "baseline": {
+        "S11_power": 0.031386227035954034,
+        "S21_power": 0.9577814499283493,
+        "absorption_loss": 0.010832323035696617,
+        "coherent_stack_form_factor": 0.7702887729842997
+      },
+      "gap_mm": 13.2,
+      "max_sigma_d_mm_90pct_retention": 0.05,
+      "mc_rows": [
+        {
+          "mean_C": 0.7702887729842997,
+          "mean_retention": 1.0,
+          "p10_C": 0.7702887729842997,
+          "p10_retention": 1.0,
+          "sigma_d_mm": 0.0
+        },
+        {
+          "mean_C": 0.7662422262951603,
+          "mean_retention": 0.9947467146983565,
+          "p10_C": 0.729783814720768,
+          "p10_retention": 0.947415878714414,
+          "sigma_d_mm": 0.02
+        },
+        {
+          "mean_C": 0.7501691767873612,
+          "mean_retention": 0.9738804499006393,
+          "p10_C": 0.6529003523502438,
+          "p10_retention": 0.8476046584720915,
+          "sigma_d_mm": 0.05
+        },
+        {
+          "mean_C": 0.6867487873136989,
+          "mean_retention": 0.8915471851589567,
+          "p10_C": 0.4670837285948015,
+          "p10_retention": 0.6063748362645833,
+          "sigma_d_mm": 0.1
+        },
+        {
+          "mean_C": 0.6183459166534494,
+          "mean_retention": 0.8027455914459405,
+          "p10_C": 0.15766897520963025,
+          "p10_retention": 0.20468813870774658,
+          "sigma_d_mm": 0.2
+        },
+        {
+          "mean_C": 0.48723586894803417,
+          "mean_retention": 0.6325366356572423,
+          "p10_C": 0.05589565133161686,
+          "p10_retention": 0.07256454110717793,
+          "sigma_d_mm": 0.35
+        }
+      ],
+      "optimal_gap_mm": 13.2
+    },
+    "arch3_slotted_67cell_combiner_LiZn": {
+      "N_slabs": 1,
+      "baseline": {
+        "S11_power": 0.7317788191604788,
+        "S21_power": 0.2679787788435854,
+        "absorption_loss": 0.00024240199593572598,
+        "coherent_stack_form_factor": 0.8610568563237404
+      },
+      "gap_mm": 0.0,
+      "max_sigma_d_mm_90pct_retention": 0.35,
+      "mc_rows": [
+        {
+          "mean_C": 0.8610568563237404,
+          "mean_retention": 1.0,
+          "p10_C": 0.8610568563237404,
+          "p10_retention": 1.0,
+          "sigma_d_mm": 0.0
+        },
+        {
+          "mean_C": 0.8612902336737874,
+          "mean_retention": 1.0002710359348899,
+          "p10_C": 0.8524727107540839,
+          "p10_retention": 0.9900306867001718,
+          "sigma_d_mm": 0.02
+        },
+        {
+          "mean_C": 0.8597946839130581,
+          "mean_retention": 0.9985341590379164,
+          "p10_C": 0.8354956338779237,
+          "p10_retention": 0.9703141293654525,
+          "sigma_d_mm": 0.05
+        },
+        {
+          "mean_C": 0.8613657811086444,
+          "mean_retention": 1.0003587739678688,
+          "p10_C": 0.8092597151262565,
+          "p10_retention": 0.9398446910711211,
+          "sigma_d_mm": 0.1
+        },
+        {
+          "mean_C": 0.8460496791507566,
+          "mean_retention": 0.9825712122692378,
+          "p10_C": 0.7381628384782251,
+          "p10_retention": 0.8572753739280259,
+          "sigma_d_mm": 0.2
+        },
+        {
+          "mean_C": 0.8275373759621861,
+          "mean_retention": 0.9610716991388178,
+          "p10_C": 0.621398921573203,
+          "p10_retention": 0.7216700233086225,
+          "sigma_d_mm": 0.35
+        }
+      ],
+      "verdict": "ROBUST_GO_WITH_STANDARD_CERAMIC_TOLERANCES"
+    },
+    "arch3_slotted_67cell_combiner_PolyYIG": {
+      "N_slabs": 1,
+      "baseline": {
+        "S11_power": 0.7654891213675772,
+        "S21_power": 0.23435891700797246,
+        "absorption_loss": 0.00015196162445030303,
+        "coherent_stack_form_factor": 0.8155120774830998
+      },
+      "gap_mm": 0.0,
+      "max_sigma_d_mm_90pct_retention": 0.35,
+      "mc_rows": [
+        {
+          "mean_C": 0.8155120774830998,
+          "mean_retention": 1.0,
+          "p10_C": 0.8155120774830998,
+          "p10_retention": 1.0,
+          "sigma_d_mm": 0.0
+        },
+        {
+          "mean_C": 0.8158329379898148,
+          "mean_retention": 1.000393446664463,
+          "p10_C": 0.8041527967780902,
+          "p10_retention": 0.986070984086382,
+          "sigma_d_mm": 0.02
+        },
+        {
+          "mean_C": 0.8139165794059814,
+          "mean_retention": 0.9980435629082985,
+          "p10_C": 0.7817982536874397,
+          "p10_retention": 0.958659320043781,
+          "sigma_d_mm": 0.05
+        },
+        {
+          "mean_C": 0.8162594395901054,
+          "mean_retention": 1.0009164329108553,
+          "p10_C": 0.7475722081497572,
+          "p10_retention": 0.916690541796727,
+          "sigma_d_mm": 0.1
+        },
+        {
+          "mean_C": 0.7972569038381493,
+          "mean_retention": 0.9776150787352026,
+          "p10_C": 0.657086702157793,
+          "p10_retention": 0.8057350961444345,
+          "sigma_d_mm": 0.2
+        },
+        {
+          "mean_C": 0.7773876403945781,
+          "mean_retention": 0.953250922774578,
+          "p10_C": 0.5168742444125485,
+          "p10_retention": 0.6338032981777144,
+          "sigma_d_mm": 0.35
+        }
+      ],
+      "verdict": "ROBUST_GO_WITH_STANDARD_CERAMIC_TOLERANCES"
+    },
+    "d_nominal_mm": 1.5,
+    "neg_ctrl_single_thin_slab": {
+      "S11_power": 3.5348579426796384e-10,
+      "S21_power": 0.9999999996465139,
+      "absorption_loss": 3.3498848899934554e-16,
+      "coherent_stack_form_factor": 0.9999999999993991
+    }
+  },
+  "part_c_sidereal_annual_modulation": {
+    "LiZn_annual_June_vs_Dec": {
+      "Dec_P_mean_rel": 0.23593420509828178,
+      "June_P_mean_rel": 0.30567881923254003,
+      "annual_mean_contrast_frac": 0.12877204018575752
+    },
+    "LiZn_horizontal_East": {
+      "P_max_rel": 0.4183251153625316,
+      "P_mean_rel": 0.2696791746524649,
+      "P_min_rel": 0.0007641955961258684,
+      "orientation": "horizontal_slab_y_East",
+      "peak_to_trough_ratio": 547.4058179388285,
+      "sidereal_contrast_frac": 0.9963530656776819,
+      "v_eff_kms": 232.0
+    },
+    "LiZn_vertical_North": {
+      "P_max_rel": 0.7190251432802625,
+      "P_mean_rel": 0.3422547674390784,
+      "P_min_rel": 0.0019748567197374633,
+      "orientation": "vertical_slab_y_North",
+      "peak_to_trough_ratio": 364.08977729576725,
+      "sidereal_contrast_frac": 0.9945218953682732,
+      "v_eff_kms": 232.0
+    },
+    "Poly_YIG_horizontal_East": {
+      "P_max_rel": 0.42689780224120055,
+      "P_mean_rel": 0.28478540663519897,
+      "P_min_rel": 0.0010161884091852945,
+      "orientation": "horizontal_slab_y_East",
+      "peak_to_trough_ratio": 420.0970985129185,
+      "sidereal_contrast_frac": 0.9952505015896266,
+      "v_eff_kms": 232.0
+    },
+    "isotropic_sphere_neg_control": {
+      "P_max_rel": 0.33333333333333337,
+      "P_mean_rel": 0.33333333333333326,
+      "P_min_rel": 0.3333333333333332,
+      "orientation": "horizontal_slab_y_East",
+      "peak_to_trough_ratio": 1.0000000000000004,
+      "sidereal_contrast_frac": 2.4980018054066027e-16,
+      "v_eff_kms": 232.0
+    }
+  },
+  "schema_version": "nvg_frontier75_haloscope_halbach_tmatrix_sidereal_audit.v1",
+  "source_sha256": "b909d9e5a3fc296040a8b513f73b7b063d3c5a92d69f10b6a93a38faa5e016ae",
+  "status": "PASS_HALOSCOPE_HALBACH_TMATRIX_SIDEREAL_ZERO_EVIDENCE"
+}

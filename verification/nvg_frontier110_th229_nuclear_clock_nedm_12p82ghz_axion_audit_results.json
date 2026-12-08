@@ -1,0 +1,71 @@
+{
+  "evidence_weight": 0.0,
+  "f99_madmax_20disk_50um_reference": {
+    "days_1sigma_SPD20mK": 0.03386405553080368,
+    "days_1sigma_SQLJPA": 956.0386565534019,
+    "days_1sigma_SqJPA": 339.21531597002684,
+    "effective_beta2_50MHz": 1564.7466811383947
+  },
+  "frontier_id": "FRONTIER110_TH229_NUCLEAR_CLOCK_NEDM_AXION",
+  "frozen_nvg_axion_sector": {
+    "f_a_GeV": 107000000000.0,
+    "f_theta_GHz": 12.815342983050067,
+    "m_theta_ueV": 53.00531,
+    "two_f_theta_GHz": 25.630685966100135
+  },
+  "gates": {
+    "G1_negative_controls_zero_DM_and_zero_Ktheta_yield_exact_zero": true,
+    "G2_positive_control_ultralight_1e20eV_exceeds_th229_1e19_floor": true,
+    "G3_honest_nogo_th229_and_osc_n2edm_miss_53ueV_DM_by_gt6_orders": true,
+    "G4_f99_madmax_20disk_50um_uniquely_covers_band_in_subyear_SqJPA_or_hours_SPD": true,
+    "all_gates_passed": true
+  },
+  "honest_verdict": [
+    "Honest precision No-Go for JILA 229Th nuclear clock at 53.01 ueV (12.82 GHz, f_a=1.07e11 GeV): DM amplitude theta0 = 4.64e-19 induces delta_nu/nu = 1.18e-34 at 25.63 GHz \u2014 ~15 orders below the 10^-19 floor (nuclear clocks beat 10^-19 at fixed f_a only below m_a = 1.82e-12 eV).",
+    "PSI n2EDM constrains static PQ relaxation to |theta_bar| < 4.17e-12, while oscillating 12.82 GHz d_n = 1.11e-34 e*cm lies 8.99e+06x below static sensitivity \u2014 leaving Frontier 99's 20-disk MADMAX (sigma_gap=50 um: 339.2 d Sq.JPA / 0.81 hr SPD) as the unique discovery probe."
+  ],
+  "jila_229Th_nuclear_clock": {
+    "K_theta": 10000.0,
+    "clock_floor_frac": 1e-19,
+    "nu_Th229_Hz": 2020407384335000.0,
+    "nvg_53ueV_100pct_DM": {
+      "dn_osc_e_cm": 1.1127793175704205e-34,
+      "th229_delta_nu_Hz": 2.3888960012492794e-19,
+      "th229_frac_shift": 1.1823833251508156e-34,
+      "theta0_osc": 4.636580489876752e-19
+    },
+    "nvg_53ueV_24pct_DM": {
+      "dn_osc_e_cm": 5.451483048740019e-35,
+      "th229_delta_nu_Hz": 5.733350402998269e-20,
+      "th229_frac_shift": 2.837719980361957e-35,
+      "theta0_osc": 2.271451270308341e-19
+    },
+    "positive_control_1e20eV_shift": 0.0033219803099656334,
+    "ultralight_crossover_mass_eV_at_fixed_fa": 1.8226300529634734e-12
+  },
+  "negative_controls": {
+    "zero_DM": {
+      "dn_osc_e_cm": 0.0,
+      "th229_delta_nu_Hz": 0.0,
+      "th229_frac_shift": 0.0,
+      "theta0_osc": 0.0
+    },
+    "zero_Ktheta": {
+      "dn_osc_e_cm": 1.1127793175704205e-34,
+      "th229_delta_nu_Hz": 0.0,
+      "th229_frac_shift": 0.0,
+      "theta0_osc": 4.636580489876752e-19
+    }
+  },
+  "observed_likelihood": null,
+  "psi_n2EDM": {
+    "osc_d_n_100pct_DM_e_cm": 1.1127793175704205e-34,
+    "osc_shortfall_factor": 8986507.784700235,
+    "static_PQ_theta_bar_limit": 4.166666666666667e-12,
+    "static_sensitivity_e_cm": 1e-27
+  },
+  "schema_version": "nvg_frontier110_th229_nuclear_clock_nedm_12p82ghz_axion_audit.v1",
+  "source_path": "verification/nvg_frontier110_th229_nuclear_clock_nedm_12p82ghz_axion_audit.py",
+  "source_sha256": "a60488a7eb87ac526d7705f7d51d321f805ea04cd8a55616c7f66dbe2420174b",
+  "status": "PASS_TH229_NUCLEAR_CLOCK_NEDM_AXION_ZERO_EVIDENCE"
+}

@@ -1,0 +1,139 @@
+{
+  "evidence_weight": 0.0,
+  "frontier_id": "FRONTIER79_MEISSNER_DP_AND_UNITARY_LI6",
+  "gates": {
+    "all_gates_passed": true,
+    "bec_chemical_potential_turns_negative_by_invkfa_p1": true,
+    "diamond_1um_freefall_exceeds_SNR_5": true,
+    "nb_meissner_1um_exceeds_SNR_20_at_1e14mbar": true,
+    "negative_controls_exact": true,
+    "optical_tweezer_blinds_DP_by_over_1e7x": true,
+    "unitary_separable_matches_BCS_Leggett_within_1pct": true,
+    "weak_coupling_bcs_matches_asymptotic_within_15pct": true
+  },
+  "negative_controls": {
+    "zero_G_DP_1um_Nb_Hz": 0.0,
+    "zero_laser_recoil_Hz": 0.0,
+    "zero_sigma_johnson_Hz": 0.0
+  },
+  "observed_likelihood": null,
+  "part_a_laserless_meissner_dp_protocol": {
+    "Nb_density_boost_vs_diamond": 5.961388300419641,
+    "freefall_protocols": [
+      {
+        "DP_evolution_cycles_t_fall_over_tau": 10.902126488843958,
+        "Gamma_CSL_Hz": 14194914.147853201,
+        "Gamma_DP_Hz": 43.60850595537583,
+        "Gamma_bb_total_Hz": 1.9652643765360873e-07,
+        "Gamma_bg_total_Hz": 8.279879899176144,
+        "Gamma_gas_Hz": 8.279879702605676,
+        "Gamma_mag_Cu_Hz": 0.004403108512140332,
+        "Gamma_mag_Nb_shielded_Hz": 4.403108512140332e-11,
+        "SNR_DP": 5.26680416701635,
+        "drop_height_m": 0.3064578125,
+        "mass_kg": 1.470265361880023e-14,
+        "material": "Diamond (diamagnetic)",
+        "name": "Diamond_1um_FreeFall_1e-14mbar",
+        "seismic_PSD_limit_m_s2_rtHz": 5.73813051353681e-14,
+        "t_fall_s": 0.25,
+        "tau_DP_s": 0.02293130613149853
+      },
+      {
+        "DP_evolution_cycles_t_fall_over_tau": 0.08540573582240295,
+        "Gamma_CSL_Hz": 763361.9834951593,
+        "Gamma_DP_Hz": 0.1708114716448059,
+        "Gamma_bb_total_Hz": 6.909132573777206e-11,
+        "Gamma_bg_total_Hz": 0.2070590870745861,
+        "Gamma_gas_Hz": 0.2070590870054793,
+        "Gamma_mag_Cu_Hz": 1.5479678362993356e-06,
+        "Gamma_mag_Nb_shielded_Hz": 1.5479678362993357e-14,
+        "SNR_DP": 0.8249407164790444,
+        "drop_height_m": 1.22583125,
+        "mass_kg": 1.8378317023500287e-15,
+        "material": "Diamond (diamagnetic)",
+        "name": "Diamond_500nm_FreeFall_1e-15mbar",
+        "seismic_PSD_limit_m_s2_rtHz": 1.0819922659880866e-12,
+        "t_fall_s": 0.5,
+        "tau_DP_s": 5.854407730175471
+      },
+      {
+        "DP_evolution_cycles_t_fall_over_tau": 25.996723720115774,
+        "Gamma_CSL_Hz": 84621395.12647332,
+        "Gamma_DP_Hz": 259.96723720115773,
+        "Gamma_bb_total_Hz": 3.735471002732715e-08,
+        "Gamma_bg_total_Hz": 8.379723470394406,
+        "Gamma_gas_Hz": 8.279879702605676,
+        "Gamma_mag_Cu_Hz": 9984373.043402115,
+        "Gamma_mag_Nb_shielded_Hz": 0.09984373043402114,
+        "SNR_DP": 31.023367074059536,
+        "drop_height_m": 0.04903325000000001,
+        "mass_kg": 3.5897932055019366e-14,
+        "material": "Niobium (Meissner SC)",
+        "name": "Nb_Meissner_1um_FreeFall_1e-14mbar",
+        "seismic_PSD_limit_m_s2_rtHz": 9.289807816313994e-14,
+        "t_fall_s": 0.1,
+        "tau_DP_s": 0.0038466385640211227
+      }
+    ],
+    "optical_tweezer_no_go": {
+      "Gamma_laser_trap_1e10Wm2_Hz": 3.365462475561713e+17,
+      "Gamma_laser_weak_1e4Wm2_Hz": 336546247556.1713,
+      "blind_factor_vs_DP_1um_diamond": 7717445030117654.0
+    }
+  },
+  "part_b_unitary_li6_crossover_benchmark": {
+    "MIT_ENS_6Li_exp_Delta_over_EF": 0.44,
+    "MIT_ENS_6Li_exp_xi": 0.376,
+    "a_tilde_range": 0.005,
+    "analytical_BCS_Leggett_Delta_over_EF": 0.6864,
+    "analytical_BCS_Leggett_xi": 0.5906,
+    "bcs_bec_sweep": [
+      {
+        "Delta_over_EF": 0.09891969592876261,
+        "bcs_weak_coupling_asymp": 0.10261686859394291,
+        "inv_kF_a_s": -1.5,
+        "xi_mu_over_EF": 0.9880207783308377
+      },
+      {
+        "Delta_over_EF": 0.20628421570104036,
+        "bcs_weak_coupling_asymp": 0.22506753075629937,
+        "inv_kF_a_s": -1.0,
+        "xi_mu_over_EF": 0.9551030485282433
+      },
+      {
+        "Delta_over_EF": 0.3993320301173354,
+        "bcs_weak_coupling_asymp": 0.49363612527665607,
+        "inv_kF_a_s": -0.5,
+        "xi_mu_over_EF": 0.8524897431272708
+      },
+      {
+        "Delta_over_EF": 0.6854152035342951,
+        "bcs_weak_coupling_asymp": 0.0,
+        "inv_kF_a_s": 0.0,
+        "xi_mu_over_EF": 0.5958274189081587
+      },
+      {
+        "Delta_over_EF": 1.021910407829228,
+        "bcs_weak_coupling_asymp": 0.0,
+        "inv_kF_a_s": 0.5,
+        "xi_mu_over_EF": 0.07781227974612168
+      },
+      {
+        "Delta_over_EF": 1.3473563825252972,
+        "bcs_weak_coupling_asymp": 0.0,
+        "inv_kF_a_s": 1.0,
+        "xi_mu_over_EF": -0.8118512223267341
+      }
+    ],
+    "bec_dimer_mu_over_EF_at_invkfa_p1": -0.8118512223267341,
+    "neutron_matter_effective_range_kF_r0_at_0p80": 2.2,
+    "unitary_separable_Delta_over_EF": 0.6854152035342951,
+    "unitary_separable_xi_MF": 0.5958274189081587,
+    "universal_manybody_Delta_suppression_exp_over_MF": 0.641946659092432,
+    "universal_manybody_xi_ratio_exp_over_MF": 0.6310552150973718,
+    "weak_coupling_ratio_to_8_over_e2": 0.9639711022579525
+  },
+  "schema_version": "nvg_frontier79_laserless_meissner_dp_and_unitary_li6_audit.v1",
+  "source_sha256": "2d3654aaf03307663293c4df2fe3f16a6b762a22a6bbf5c991179077346d6fa2",
+  "status": "PASS_MEISSNER_DP_AND_UNITARY_LI6_ZERO_EVIDENCE"
+}

@@ -1,0 +1,468 @@
+{
+  "evidence_weight": 0.0,
+  "frontier_id": "FRONTIER91_HADES_HEPDATA_ACCEPTANCE_CHI2",
+  "gates": {
+    "G1_impossible_cut_negative_control_exact_zero": true,
+    "G2_nvg_archA_chi2_per_dof_lt_1_on_20_hepdata_fig3_bins": true,
+    "G3_brown_rho_control_penalized_delta_chi2_gt_10": true,
+    "G4_vacuum_vmd_ruled_out_delta_chi2_gt_75": true,
+    "G5_3d_mc_acceptance_smooth_and_nvg_beats_vacuum_on_fig2": true,
+    "all_gates_passed": true
+  },
+  "hepdata_sources": {
+    "doi": "10.1038/s41567-019-0583-8",
+    "fig2_nn_ref_sha256": "77964a4c7964c3b3865128dd7239bdb6ea38ffb8245f3baebd22249a09f7257e",
+    "fig2_ringfinder_sha256": "c74b9c8a8822f2f6c59e1990eee1b7fcb6620f8e9f6102ec4cc15d9b1fc00b0b",
+    "fig3_sha256": "3d29578ed4a8a89649def7e7160ea62eac464675588d8386fa1f29d17f021f7d",
+    "inspire_id": "ins1758156"
+  },
+  "honest_verdict": [
+    "Direct confrontation against 20 official HEPData Figure 3 excess bins (ins1758156, M_ee in [225, 950] MeV) with ZERO shape parameter refitting gives chi2 = 10.14 (chi2/dof = 0.53) for Stueckelberg-protected NVG Arch A, penalizing Brown-Rho by Delta chi2 = +11.49 (chi2 = 21.63) and ruling out Vacuum VMD by Delta chi2 = +82.03.",
+    "Including the 3 low-mass Dalitz-edge bins down to 140 MeV (23 bins total), NVG retains chi2/dof = 1.21 vs Brown-Rho 1.01. Applying our 3D Monte-Carlo HADES acceptance filter (18<theta<85 deg, p>100 MeV, theta_op>9 deg, 2.5% smearing; A_HADES rising from 0.205 at 120 MeV to 0.518 at 1020 MeV) to raw Figure 2 (ring-finder minus NN reference, N=15 bins in 220-780 MeV), NVG achieves chi2 = 5.10 (chi2/dof = 0.36), cleanly ruling out Vacuum VMD (chi2 = 43.66), while being statistically tied with Brown-Rho (4.91) below 780 MeV until the 800-950 MeV Figure 3 pole tail separates them by Delta chi2 = +11.49.",
+    "Honest methodology note: one nuisance overall normalization constant (fireball lifetime/pi0 normalization A) is profiled analytically per model, while vector-meson masses and EOS trajectory remain strictly locked to the zero-refit NVG b5 solution."
+  ],
+  "inherited_winner_zero_refit": {
+    "L_MeV": 60.0,
+    "Lambda_1_4": 575.289393489635,
+    "M_eff_over_M_N": 0.62,
+    "M_max_Msun": 2.093313062031398,
+    "R_1_4_km": 12.949524635145597,
+    "V0_minus_S_MeV": 640.9740670005253,
+    "abs_j_eff_diff_MeV": 0.6725666387106166,
+    "b6_MeV_minus2": 1.7132267987396961e-09,
+    "causality_pass": true,
+    "global_stability_pass": true,
+    "j_eff_011_MeV": 11.808582709888807,
+    "max_cs2_up_to_10n0": 0.4368503035601129,
+    "n0_fm3": 0.16,
+    "passes_primary_gate": true,
+    "zeta_RMF": 0.0165
+  },
+  "observed_likelihood": null,
+  "part_a_hepdata_fig3_confrontation": {
+    "Delta_chi2_BrownRho_minus_NVG_20bins": 11.48631480425758,
+    "Delta_chi2_VacuumVMD_minus_NVG_20bins": 82.0311352776887,
+    "T_eff_MeV_280_680MeV": {
+      "BrownRho_control": 57.046607697658764,
+      "HADES_Fig3_data": 76.90810772795747,
+      "NVG_ArchA": 68.88770955082138
+    },
+    "fig3_20bin_comparison": [
+      {
+        "BrownRho_scaled": 0.00029659749679376634,
+        "M_ee_MeV": 225.0,
+        "NVG_ArchA_scaled": 0.0004205061208924802,
+        "exp_err_total": 0.00011525689916009367,
+        "exp_yield": 0.00025655,
+        "pull_NVG_sigma": 1.4225276064797001
+      },
+      {
+        "BrownRho_scaled": 0.00022374305671852768,
+        "M_ee_MeV": 255.0,
+        "NVG_ArchA_scaled": 0.00027196537847286724,
+        "exp_err_total": 9.669005716204743e-05,
+        "exp_yield": 0.00021329,
+        "pull_NVG_sigma": 0.6068398364325133
+      },
+      {
+        "BrownRho_scaled": 0.00016756519498923933,
+        "M_ee_MeV": 285.0,
+        "NVG_ArchA_scaled": 0.00017795930677140675,
+        "exp_err_total": 6.494944015155174e-05,
+        "exp_yield": 0.00013503,
+        "pull_NVG_sigma": 0.6609650009489896
+      },
+      {
+        "BrownRho_scaled": 0.00012420069834916453,
+        "M_ee_MeV": 315.0,
+        "NVG_ArchA_scaled": 0.00012028606200649904,
+        "exp_err_total": 4.643746870793024e-05,
+        "exp_yield": 0.00010504,
+        "pull_NVG_sigma": 0.32831380414788697
+      },
+      {
+        "BrownRho_scaled": 9.094572981387846e-05,
+        "M_ee_MeV": 345.0,
+        "NVG_ArchA_scaled": 8.281956095452497e-05,
+        "exp_err_total": 2.8898277872565347e-05,
+        "exp_yield": 8.5372e-05,
+        "pull_NVG_sigma": -0.08832495336679518
+      },
+      {
+        "BrownRho_scaled": 6.591587364941138e-05,
+        "M_ee_MeV": 375.0,
+        "NVG_ArchA_scaled": 5.7683489772885114e-05,
+        "exp_err_total": 1.6929568103173807e-05,
+        "exp_yield": 5.5928e-05,
+        "pull_NVG_sigma": 0.10369371280983905
+      },
+      {
+        "BrownRho_scaled": 4.7341579255360725e-05,
+        "M_ee_MeV": 405.0,
+        "NVG_ArchA_scaled": 4.051761086535768e-05,
+        "exp_err_total": 1.2214849349869198e-05,
+        "exp_yield": 3.8993e-05,
+        "pull_NVG_sigma": 0.12481618247498137
+      },
+      {
+        "BrownRho_scaled": 3.3536114972797916e-05,
+        "M_ee_MeV": 435.0,
+        "NVG_ArchA_scaled": 2.865493810481721e-05,
+        "exp_err_total": 1.1339327389664696e-05,
+        "exp_yield": 4.3681e-05,
+        "pull_NVG_sigma": -1.3251281472725085
+      },
+      {
+        "BrownRho_scaled": 2.3243697200972313e-05,
+        "M_ee_MeV": 465.0,
+        "NVG_ArchA_scaled": 2.0386131248744875e-05,
+        "exp_err_total": 7.0276467704346095e-06,
+        "exp_yield": 2.149e-05,
+        "pull_NVG_sigma": -0.15707516147497802
+      },
+      {
+        "BrownRho_scaled": 1.5719524221642566e-05,
+        "M_ee_MeV": 495.0,
+        "NVG_ArchA_scaled": 1.4583837152765218e-05,
+        "exp_err_total": 5.23675254809696e-06,
+        "exp_yield": 1.4609e-05,
+        "pull_NVG_sigma": -0.004805047976522449
+      },
+      {
+        "BrownRho_scaled": 1.0347812216395367e-05,
+        "M_ee_MeV": 525.0,
+        "NVG_ArchA_scaled": 1.0490187400235376e-05,
+        "exp_err_total": 3.883415683390074e-06,
+        "exp_yield": 1.014e-05,
+        "pull_NVG_sigma": 0.09017510068087181
+      },
+      {
+        "BrownRho_scaled": 6.5747055098893426e-06,
+        "M_ee_MeV": 555.0,
+        "NVG_ArchA_scaled": 7.588815630931457e-06,
+        "exp_err_total": 3.389524062460687e-06,
+        "exp_yield": 1.1084e-05,
+        "pull_NVG_sigma": -1.0311726085021946
+      },
+      {
+        "BrownRho_scaled": 3.991423549833082e-06,
+        "M_ee_MeV": 585.0,
+        "NVG_ArchA_scaled": 5.52445396530475e-06,
+        "exp_err_total": 2.8614351399254186e-06,
+        "exp_yield": 8.5344e-06,
+        "pull_NVG_sigma": -1.0519008425868788
+      },
+      {
+        "BrownRho_scaled": 1.739685693649205e-06,
+        "M_ee_MeV": 625.0,
+        "NVG_ArchA_scaled": 3.659737388330623e-06,
+        "exp_err_total": 1.795062898619433e-06,
+        "exp_yield": 6.1496e-06,
+        "pull_NVG_sigma": -1.3870614860260932
+      },
+      {
+        "BrownRho_scaled": 4.365954270483659e-07,
+        "M_ee_MeV": 675.0,
+        "NVG_ArchA_scaled": 2.242515063956556e-06,
+        "exp_err_total": 1.22702947841525e-06,
+        "exp_yield": 2.8295e-06,
+        "pull_NVG_sigma": -0.4783788379734408
+      },
+      {
+        "BrownRho_scaled": 8.827589799835242e-08,
+        "M_ee_MeV": 725.0,
+        "NVG_ArchA_scaled": 1.4410406267634435e-06,
+        "exp_err_total": 9.531400317372048e-07,
+        "exp_yield": 1.3601e-06,
+        "pull_NVG_sigma": 0.0849199740524173
+      },
+      {
+        "BrownRho_scaled": 2.3635984578982792e-08,
+        "M_ee_MeV": 775.0,
+        "NVG_ArchA_scaled": 1.1289703958867418e-06,
+        "exp_err_total": 8.245473857820422e-07,
+        "exp_yield": 1.3287e-06,
+        "pull_NVG_sigma": -0.24222938251611176
+      },
+      {
+        "BrownRho_scaled": 7.217389790842626e-09,
+        "M_ee_MeV": 825.0,
+        "NVG_ArchA_scaled": 8.478269090284967e-07,
+        "exp_err_total": 5.856826596587952e-07,
+        "exp_yield": 5.2219e-07,
+        "pull_NVG_sigma": 0.5559954758063096
+      },
+      {
+        "BrownRho_scaled": 2.4023980881016117e-09,
+        "M_ee_MeV": 875.0,
+        "NVG_ArchA_scaled": 4.2976454207143533e-07,
+        "exp_err_total": 4.1993615705247387e-07,
+        "exp_yield": 1.4855e-07,
+        "pull_NVG_sigma": 0.6696602265574757
+      },
+      {
+        "BrownRho_scaled": 5.139131718904616e-10,
+        "M_ee_MeV": 950.0,
+        "NVG_ArchA_scaled": 1.2285245391070775e-07,
+        "exp_err_total": 2.3240666579089335e-07,
+        "exp_yield": 1.0122e-08,
+        "pull_NVG_sigma": 0.48505688736198455
+      }
+    ],
+    "full_23_bins_140_950MeV_total_err": {
+      "BrownRho_control": {
+        "chi2": 22.27670268438658,
+        "chi2_per_dof": 1.0125773947448446,
+        "dof": 22,
+        "norm_A": 0.004846135363618113
+      },
+      "NVG_ArchA": {
+        "chi2": 26.703850210738704,
+        "chi2_per_dof": 1.2138113732153957,
+        "dof": 22,
+        "norm_A": 0.009695608637143258
+      },
+      "Vacuum_VMD": {
+        "chi2": 108.95803888288711,
+        "chi2_per_dof": 4.952638131040323,
+        "dof": 22,
+        "norm_A": 0.005955534121352221
+      }
+    },
+    "primary_20_bins_225_950MeV_stat_only": {
+      "BrownRho_control": {
+        "chi2": 36.62419870263597,
+        "chi2_per_dof": 1.9275894054018934,
+        "dof": 19,
+        "norm_A": 0.004585341700740176
+      },
+      "NVG_ArchA": {
+        "chi2": 44.12842719564147,
+        "chi2_per_dof": 2.322548799770604,
+        "dof": 19,
+        "norm_A": 0.010554545529831528
+      },
+      "Vacuum_VMD": {
+        "chi2": 560.3139824223614,
+        "chi2_per_dof": 29.490209601176915,
+        "dof": 19,
+        "norm_A": 0.008273586352440436
+      }
+    },
+    "primary_20_bins_225_950MeV_total_err": {
+      "BrownRho_control": {
+        "chi2": 21.627084139868256,
+        "chi2_per_dof": 1.1382675863088556,
+        "dof": 19,
+        "norm_A": 0.005004372116561291
+      },
+      "NVG_ArchA": {
+        "chi2": 10.140769335610676,
+        "chi2_per_dof": 0.5337247018742461,
+        "dof": 19,
+        "norm_A": 0.012749048214013592
+      },
+      "Vacuum_VMD": {
+        "chi2": 92.17190461329938,
+        "chi2_per_dof": 4.851152874384177,
+        "dof": 19,
+        "norm_A": 0.005924882248573247
+      }
+    }
+  },
+  "part_b_3d_mc_acceptance_and_fig2": {
+    "acceptance_curve_3D_MC": [
+      {
+        "M_ee_MeV": 120.0,
+        "acceptance_3D_MC": 0.204875
+      },
+      {
+        "M_ee_MeV": 170.0,
+        "acceptance_3D_MC": 0.2625125
+      },
+      {
+        "M_ee_MeV": 220.0,
+        "acceptance_3D_MC": 0.3270875
+      },
+      {
+        "M_ee_MeV": 270.0,
+        "acceptance_3D_MC": 0.3847125
+      },
+      {
+        "M_ee_MeV": 320.0,
+        "acceptance_3D_MC": 0.424875
+      },
+      {
+        "M_ee_MeV": 370.0,
+        "acceptance_3D_MC": 0.448025
+      },
+      {
+        "M_ee_MeV": 420.0,
+        "acceptance_3D_MC": 0.4629875
+      },
+      {
+        "M_ee_MeV": 470.0,
+        "acceptance_3D_MC": 0.4730875
+      },
+      {
+        "M_ee_MeV": 520.0,
+        "acceptance_3D_MC": 0.4780375
+      },
+      {
+        "M_ee_MeV": 570.0,
+        "acceptance_3D_MC": 0.483975
+      },
+      {
+        "M_ee_MeV": 620.0,
+        "acceptance_3D_MC": 0.488775
+      },
+      {
+        "M_ee_MeV": 670.0,
+        "acceptance_3D_MC": 0.49355
+      },
+      {
+        "M_ee_MeV": 720.0,
+        "acceptance_3D_MC": 0.4978
+      },
+      {
+        "M_ee_MeV": 770.0,
+        "acceptance_3D_MC": 0.5040875
+      },
+      {
+        "M_ee_MeV": 820.0,
+        "acceptance_3D_MC": 0.50215
+      },
+      {
+        "M_ee_MeV": 870.0,
+        "acceptance_3D_MC": 0.5109625
+      },
+      {
+        "M_ee_MeV": 920.0,
+        "acceptance_3D_MC": 0.511
+      },
+      {
+        "M_ee_MeV": 970.0,
+        "acceptance_3D_MC": 0.5150875
+      },
+      {
+        "M_ee_MeV": 1020.0,
+        "acceptance_3D_MC": 0.5176625
+      }
+    ],
+    "cuts": {
+      "beta_CM": 0.629,
+      "gamma_CM": 1.287,
+      "mass_resolution_frac": 0.025,
+      "n_mc_per_bin": 80000,
+      "p_lab_min_MeV": 100.0,
+      "theta_lab_deg": [
+        18.0,
+        85.0
+      ],
+      "theta_op_min_deg": 9.0
+    },
+    "fig2_excess_bins": [
+      {
+        "M_ee_MeV": 220.0,
+        "err_combined": 3.0077544268939244e-05,
+        "yield_ring_minus_NN": 5.5659000000000004e-05
+      },
+      {
+        "M_ee_MeV": 260.0,
+        "err_combined": 2.3678281666751073e-05,
+        "yield_ring_minus_NN": 5.29072e-05
+      },
+      {
+        "M_ee_MeV": 300.0,
+        "err_combined": 1.6657337499159343e-05,
+        "yield_ring_minus_NN": 3.5132e-05
+      },
+      {
+        "M_ee_MeV": 340.0,
+        "err_combined": 1.163288575032438e-05,
+        "yield_ring_minus_NN": 2.36414e-05
+      },
+      {
+        "M_ee_MeV": 380.0,
+        "err_combined": 8.162511538221555e-06,
+        "yield_ring_minus_NN": 1.56895e-05
+      },
+      {
+        "M_ee_MeV": 420.0,
+        "err_combined": 5.255536755613074e-06,
+        "yield_ring_minus_NN": 1.4105200000000002e-05
+      },
+      {
+        "M_ee_MeV": 460.0,
+        "err_combined": 3.257479682760892e-06,
+        "yield_ring_minus_NN": 7.384300000000001e-06
+      },
+      {
+        "M_ee_MeV": 500.0,
+        "err_combined": 2.1176774402396603e-06,
+        "yield_ring_minus_NN": 3.4430000000000003e-06
+      },
+      {
+        "M_ee_MeV": 540.0,
+        "err_combined": 1.7638611800535775e-06,
+        "yield_ring_minus_NN": 4.03853e-06
+      },
+      {
+        "M_ee_MeV": 580.0,
+        "err_combined": 1.2941655653354405e-06,
+        "yield_ring_minus_NN": 2.37840011807e-06
+      },
+      {
+        "M_ee_MeV": 620.0,
+        "err_combined": 9.637015849836503e-07,
+        "yield_ring_minus_NN": 1.573e-06
+      },
+      {
+        "M_ee_MeV": 660.0,
+        "err_combined": 7.367518387109732e-07,
+        "yield_ring_minus_NN": 1.112862e-06
+      },
+      {
+        "M_ee_MeV": 700.0,
+        "err_combined": 4.779022411539833e-07,
+        "yield_ring_minus_NN": 8.3102e-08
+      },
+      {
+        "M_ee_MeV": 740.0,
+        "err_combined": 3.694326854191437e-07,
+        "yield_ring_minus_NN": 2.6878e-07
+      },
+      {
+        "M_ee_MeV": 780.0,
+        "err_combined": 3.0052099265275963e-07,
+        "yield_ring_minus_NN": 1.3286e-07
+      }
+    ],
+    "fig2_in_acceptance_chi2": {
+      "BrownRho_control": {
+        "chi2": 4.909010438955157,
+        "chi2_per_dof": 0.3506436027825112,
+        "dof": 14,
+        "norm_A": 0.003256791543664339
+      },
+      "NVG_ArchA": {
+        "chi2": 5.101262901646439,
+        "chi2_per_dof": 0.3643759215461742,
+        "dof": 14,
+        "norm_A": 0.007480053036241849
+      },
+      "Vacuum_VMD": {
+        "chi2": 43.65818894617303,
+        "chi2_per_dof": 3.118442067583788,
+        "dof": 14,
+        "norm_A": 0.001972015158931506
+      }
+    },
+    "fig2_in_acceptance_excess_N_bins": 15,
+    "impossible_cut_181deg_control": 0.0
+  },
+  "schema_version": "nvg_frontier91_hades_hepdata_acceptance_chi2_audit.v1",
+  "source_path": "verification/nvg_frontier91_hades_hepdata_acceptance_chi2_audit.py",
+  "source_sha256": "ca23d02e1df43e5bad3ebdd337c32b2f7eca225794930cd538f9635060225a5d",
+  "status": "PASS_HADES_HEPDATA_ACCEPTANCE_CHI2_ZERO_EVIDENCE"
+}

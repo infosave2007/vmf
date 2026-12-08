@@ -1,0 +1,63 @@
+{
+  "dark_vector_EFT": [
+    {
+      "E_unitarity_GeV": 0.5645080433803821,
+      "Lambda_LP_GeV": 32328494.92739704,
+      "alpha_D": 5.371479329351468,
+      "benchmark": "pert_meso_150MeV_17pct",
+      "g_D": 8.215838362577491,
+      "m_WD_MeV": 150.0,
+      "perturbative_gD_lt_4pi": true
+    },
+    {
+      "E_unitarity_GeV": 1.2023136114525772,
+      "Lambda_LP_GeV": 6.371709912268035,
+      "alpha_D": 29.244720793135777,
+      "benchmark": "dark_QCD_350MeV_100pct",
+      "g_D": 19.170289512680817,
+      "m_WD_MeV": 350.0,
+      "perturbative_gD_lt_4pi": false
+    }
+  ],
+  "evidence_weight": 0.0,
+  "frontier_id": "FRONTIER108_EFT_UNITARITY_1LOOP_RG",
+  "gates": {
+    "G1_negative_controls_zero_couplings_give_zero_a0_and_infinite_UV_scale": true,
+    "G2_visible_nvg_unitary_beyond_3GeV_well_above_nuclear_and_hades_scales": true,
+    "G3_150MeV_dark_sector_perturbative_while_350MeV_correctly_flagged_composite_darkQCD": true,
+    "all_gates_passed": true
+  },
+  "honest_verdict": [
+    "Visible Stueckelberg-Higgs b5 EFT (W0=0.859 GeV, lam_W=1.05, m_W=1.245 GeV, zeta_RMF=0.0165): pure longitudinal omega_L omega_L scattering (radial W integrated out) stays unitary |Re a_0| < 0.5 up to Lambda_unit = 5.82 GeV (with radial W included, Lee-Quigg-Thacker asymptotic |Re a_0| = 0.0627 << 0.5; 1-loop Landau pole at 268.0 GeV). Hadronic baryon coupling g_omega/(4pi) = 0.971 confirms nuclear RMF is a strong-coupling hadronic EFT while vacuum Stueckelberg stays unitary well above HADES (<1.5 GeV).",
+    "Dark sector UV boundary at G_D = 3000 GeV^-2: the 150 MeV (17% mesogenesis) point stays perturbative (g_D = 8.22 < 4 pi, LP = 32328494.93 GeV), whereas the 350 MeV (100% DM) point has g_D = 19.17 > 4 pi \u2014 honestly proving that the 350 MeV dark vector must be a composite dark-QCD rho resonance confining near ~1 GeV rather than an elementary Abelian gauge boson."
+  ],
+  "negative_controls": {
+    "zero_coupling_LP_GeV": 1000000000000.0,
+    "zero_coupling_a0": 0.0,
+    "zero_coupling_cutoff_GeV": 1000000000000.0
+  },
+  "observed_likelihood": null,
+  "schema_version": "nvg_frontier108_nvg_eft_perturbative_unitarity_1loop_rg_audit.v1",
+  "source_path": "verification/nvg_frontier108_nvg_eft_perturbative_unitarity_1loop_rg_audit.py",
+  "source_sha256": "d2499a1ac16066e32526c862d5e01a3a09ec22a60cd5aadb96dca8d1ef036e70",
+  "status": "PASS_EFT_UNITARITY_1LOOP_RG_ZERO_EVIDENCE",
+  "visible_stueckelberg_EFT": {
+    "LQT_asymptotic_a0_with_W": 0.06266725884243379,
+    "Lambda_unitarity_GeV": 5.8189802444395795,
+    "W0_GeV": 0.859,
+    "a0_at_1p6GeV": 0.020157561666301553,
+    "g_omega_hadronic": 12.207573350244255,
+    "g_omega_over_4pi": 0.9714478209241313,
+    "lam_W": 1.05,
+    "m_W_GeV": 1.2448092624976728,
+    "m_omega_GeV": 0.7826000000000001,
+    "q_phi": 0.911059371362049,
+    "rg_1loop": {
+      "Lambda_LP_GeV": 267.9580289926518,
+      "lam0": 1.05,
+      "mu0_GeV": 0.859,
+      "t_LP_ln_mu": 5.742816717008014
+    },
+    "zeta_RMF": 0.0165
+  }
+}

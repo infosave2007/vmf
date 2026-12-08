@@ -1,0 +1,196 @@
+\documentclass[aps,prc,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\begin{document}
+
+\title{From Unitary $^6\mathrm{Li}$ and the Tin Isotopic Chain to Neutron-Star Superfluidity: Ab Initio Separable Pairing, $^3P_2$ Cas A Cooling, Nuclear Pasta, and Vela Pulsar Glitches}
+
+\author{Oleg Kirichenko}
+\email{urevich55@gmail.com}
+\affiliation{Independent Researcher; Code and Verification Archive: \url{https://github.com/infosave2007/vmf}}
+
+\date{December 7, 2026}
+
+\begin{abstract}
+A central challenge of nuclear many-body physics is uniting laboratory ultracold Fermi gases, finite nuclear isotopic chains, and dense neutron-star interiors within a single parameter-sparse pairing framework. Extending our zero-refit vacuum-calibrated rank-1 Gaussian separable $^1S_0$ interaction ($G = 990.00\,\mathrm{MeV}\cdot\mathrm{fm}^3$, $a = 0.8425\,\mathrm{fm}$ anchored strictly to $a_{nn} = -18.90\,\mathrm{fm}$, $r_0 = 2.75\,\mathrm{fm}$), we execute four end-to-end physical tests spanning terrestrial and astrophysical regimes. First, across the cold-atom BCS--BEC crossover $(k_F a_s)^{-1} \in [-1.5, +1.0]$ in the zero-range limit ($\tilde{a} = 0.005$), our separable equations reproduce the analytical unitary BCS--Leggett constants ($\xi_{\mathrm{MF}} = 0.5958$ vs.\ $0.5906$, $\Delta/E_F = 0.6854$ vs.\ $0.6864$) and extract a universal beyond-mean-field suppression factor $0.642$ against MIT/ENS $^6\mathrm{Li}$ measurements. Second, solving full-box ($E < 60\,\mathrm{MeV}$) spherical Woods--Saxon Hartree--Fock--Bogoliubov/BCS equations across $^{104}\mathrm{Sn}\text{--}^{134}\mathrm{Sn}$ with zero finite-nucleus fitting reproduces experimental AME2020 odd--even staggering with $\mathrm{RMS} = 0.266\,\mathrm{MeV}$ and exact $N = 82$ closure $\Delta(^{132}\mathrm{Sn}) = 0.000\,\mathrm{MeV}$, while demonstrating that uniform-matter Gor'kov--Melik-Barkhudarov (GMB) bulk screening ($\beta_{\mathrm{GMB}} = 0.451$) without surface collective phonons over-screens finite nuclei ($\mathrm{RMS} = 1.137\,\mathrm{MeV}$). Third, calibrating a vacuum $P$-wave separable interaction ($G_P = 112.28\,\mathrm{MeV}\cdot\mathrm{fm}^5$, $a_P = 0.4819\,\mathrm{fm}$) to $^3P_2$ $nn$ phase shifts yields core triplet critical temperatures $T_{c,\max} = 2.88\times 10^8\,\mathrm{K}$ (uncoupled) and $7.95\times 10^8\,\mathrm{K}$ (effective coupled $^3P_2\text{--}^3F_2$), boosting Pair-Breaking-and-Formation neutrino emission by $42.4\times$ over modified Urca inside the Cassiopeia A rapid-cooling window. Fourth, mapping the crustal nuclear pasta sequence ($u = 0.215, 0.355, 0.645, 0.785$; $n_{cc} = 0.0785\,\mathrm{fm}^{-3}$, $P_{cc} = 0.305\,\mathrm{MeV/fm^3}$, CW mountain limit $\epsilon_{\max} = 7.83\times 10^{-5}$) and vortex pinning ($E_{\mathrm{pin},\max} = 1.358\,\mathrm{MeV}$) yields $I_{\mathrm{crust}}/I_{\mathrm{tot}} = 5.57\%$ for a $1.4\,M_\odot$ ($R = 12.96\,\mathrm{km}$) star: bare crustal superfluidity ($4.90\%$) satisfies the $\ge 1.6\%$ Vela pulsar glitch threshold, whereas Chamel Bragg entrainment ($m_n^*/m_n = 4.3$) reduces the reservoir to $1.14\%$, quantifying the core/pasta participation requirement.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Empirical mean-field descriptions of atomic nuclei and neutron stars frequently fit pairing strengths independently in each domain---adjusting finite-nucleus pairing constants to Sn or Pb masses while adopting separate uniform-matter parameterizations for pulsar cooling and glitches~\cite{DeanHjorthJensen2003}. In companion work~\cite{KirichenkoPaper27}, we eliminated the remaining empirical finite-nucleus pairing scale ($C_n = 21.0\,\mathrm{MeV}$) in our two-condensate nuclear effective field theory~\cite{KirichenkoEOS,KirichenkoRHF} by fixing a rank-1 Gaussian separable interaction $V(k,k') = -G e^{-a^2(k^2+k'^2)}$ solely to vacuum neutron--neutron scattering ($a_{nn} = -18.90\,\mathrm{fm}$, $r_0 = 2.75\,\mathrm{fm} \Rightarrow G = 990.00\,\mathrm{MeV}\cdot\mathrm{fm}^3$, $a = 0.8425\,\mathrm{fm}$).
+
+Before deploying this zero-refit pairing sector across compact-object phenomenology, four stringent tests are required across thirty orders of magnitude in density:
+\begin{enumerate}
+\item Does the exact same separable formalism reproduce ultracold-atom unitary Fermi-gas benchmarks in $^6\mathrm{Li}$~\cite{Zwerger2012,Ku2012,Schirotzek2008} when $k_F a \to 0$?
+\item Does it preserve quantitative accuracy across an entire finite-nucleus semi-magic isotopic chain ($^{104}\mathrm{Sn}\text{--}^{134}\mathrm{Sn}$) without refitting~\cite{TianMaRing2009,Wang2021}, and how does bulk GMB screening~\cite{Gorkov1961} behave there?
+\item Extended with a vacuum-calibrated $^3P_2$ channel, does it reach the $T_c \sim 4\text{--}10\times 10^8\,\mathrm{K}$ triplet window required by Cassiopeia A cooling~\cite{Page2011,Shternin2011,Yakovlev2001}?
+\item Coupled to exact crustal nuclear pasta transitions~\cite{Ravenhall1983,CaplanHorowitz2017}, does our $^1S_0$ pinning profile supply enough crustal angular momentum for Vela pulsar glitches~\cite{Andersson2012,Chamel2012}, and what elastic gravitational-wave mountain limit~\cite{Ushomirsky2000} does it imply?
+\end{enumerate}
+
+\section{Laboratory Benchmark on Unitary $^6\mathrm{Li}$}\label{sec:li6}
+
+In dimensionless units ($k_F = 1$, $E_F = \hbar^2 k_F^2/(2m) = 1$) with zero-range cold-atom cutoff $\tilde{a} = k_F a_{\mathrm{range}} = 0.005 \ll 1$, our Lippmann--Schwinger calibration maps the Feshbach interaction parameter $(k_F a_s)^{-1}$ cleanly to the dimensionless separable coupling $\tilde{G}^{-1} = \tilde{J}_0 - [8\pi (k_F a_s)]^{-1}$. Solving the coupled BCS--Leggett gap and number equations simultaneously across $(k_F a_s)^{-1} \in [-1.5, +1.0]$ reproduces the smooth BCS-to-BEC evolution without ultraviolet divergences (Table~\ref{tab:li6} and Fig.~\ref{fig:li6_sn}(a)):
+\begin{itemize}
+\item \textbf{Weak-Coupling Asymptotics:} At $(k_F a_s)^{-1} = -1.5$, $\mu/E_F = 0.9880$ and $\Delta/E_F = 0.0989$, matching the analytical free-Fermi limit $(8/e^2)\exp(\pi/[2 k_F a_s]) = 0.1026$ within $3.6\%$.
+\item \textbf{Unitary Limit ($(k_F a_s)^{-1} = 0$):} Our separable solver converges to $\xi_{\mathrm{MF}} = \mu/E_F = \mathbf{0.5958}$ and $\Delta/E_F = \mathbf{0.6854}$, matching the canonical analytical BCS--Leggett unitary constants ($\xi_{\mathrm{MF}} = 0.5906$, $\Delta/E_F = 0.6864$)~\cite{Zwerger2012} to $0.88\%$ and $0.15\%$, respectively, before crossing $\mu < 0$ into bound molecules ($\mu/E_F = -0.8119$ at $(k_F a_s)^{-1} = +1.0$).
+\item \textbf{Many-Body Suppression Contrast:} Comparing mean-field $\Delta_{\mathrm{MF}}/E_F = 0.6854$ against precision MIT/ENS unitary $^6\mathrm{Li}$ experiments ($\xi_{\mathrm{exp}} = 0.376$, $\Delta_{\mathrm{exp}}/E_F = 0.44$)~\cite{Ku2012,Schirotzek2008} extracts the universal beyond-mean-field screening ratio $\Delta_{\mathrm{exp}}/\Delta_{\mathrm{MF}} = \mathbf{0.642}$. Unlike cold atoms ($k_F r_0 \approx 0$), pure neutron matter near its $^1S_0$ peak ($k_F = 0.80\,\mathrm{fm}^{-1}$) operates at large dimensionless effective range $k_F r_0 = \mathbf{2.20}$~\cite{GezerlisCarlson2008}, partially suppressing bare-vs-medium renormalization.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Separable rank-1 BCS--Leggett sweep across the $^6\mathrm{Li}$ BCS--BEC crossover ($\tilde{a} = 0.005$) vs.\ analytical unitary benchmarks and MIT/ENS experiments.}
+\label{tab:li6}
+{\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}cccc@{}}
+\toprule
+$(k_F a_s)^{-1}$ & $\xi = \mu/E_F$ & $\Delta/E_F$ & Regime / Benchmark \\
+\midrule
+$-1.5$ & $+0.9880$ & $0.0989$ & Weak BCS (asymp.\ $0.1026$) \\
+$-1.0$ & $+0.9551$ & $0.2063$ & Moderate BCS \\
+$-0.5$ & $+0.8525$ & $0.3993$ & Correlated BCS \\
+$\mathbf{0.0}$ & $\mathbf{+0.5958}$ & $\mathbf{0.6854}$ & Unitary ($0.5906$, $0.6864$) \\
+$+0.5$ & $+0.0778$ & $1.0219$ & Crossover \\
+$+1.0$ & $-0.8119$ & $1.3474$ & Molecular BEC ($\mu < 0$) \\
+\midrule
+$0.0$ (Expt) & $0.376$ & $0.440$ & MIT/ENS $^6\mathrm{Li}$ ($0.642\times$ MF) \\
+\bottomrule
+\end{tabular*}}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.93\textwidth]{figures_paper30/fig1_li6_crossover_and_sn_isotopic_chain.pdf}
+\caption{(a) Chemical potential $\mu/E_F$ and pairing gap $\Delta/E_F$ across the Feshbach BCS--BEC crossover $(k_F a_s)^{-1} \in [-1.5, +1.0]$ for the zero-range rank-1 separable potential ($\tilde{a} = 0.005$), reproducing unitary BCS--Leggett constants to $<1\%$ and yielding the $0.642$ beyond-mean-field ratio against MIT/ENS $^6\mathrm{Li}$ measurements. (b) Full-box ($E < 60\,\mathrm{MeV}$) Woods--Saxon BCS neutron pairing gaps across $^{104}\mathrm{Sn}\text{--}^{134}\mathrm{Sn}$ evaluated with the zero-refit vacuum interaction ($G = 990.00\,\mathrm{MeV}\cdot\mathrm{fm}^3$, $a = 0.8425\,\mathrm{fm}$, $\mathrm{RMS} = 0.266\,\mathrm{MeV}$, exact closure at $^{132}\mathrm{Sn}$) vs.\ AME2020 odd--even staggering and uniform-matter GMB screening ($\beta_{\mathrm{GMB}} = 0.451$, $\mathrm{RMS} = 1.137\,\mathrm{MeV}$).}
+\label{fig:li6_sn}
+\end{figure*}
+
+\section{Full $^{104}\mathrm{Sn}\text{--}^{134}\mathrm{Sn}$ Isotopic Chain and GMB Screening}\label{sec:sn}
+
+To test finite-nucleus universality beyond local-density $^{124}\mathrm{Sn}$ estimates~\cite{KirichenkoPaper27}, we solve the spherical Woods--Saxon + Thomas spin--orbit radial Schr\"odinger equation ($V_n = -51 + 33(N-Z)/A\,\mathrm{MeV}$, $r_0 = 1.27\,\mathrm{fm}$, $a_{\mathrm{WS}} = 0.67\,\mathrm{fm}$) in a $14\,\mathrm{fm}$ box up to $E_{\mathrm{cut}} = 60\,\mathrm{MeV}$ for $Z = 50$ ($A = 104\text{--}134$), and evaluate state-dependent monopole pairing matrix elements directly from Paper~27's vacuum-calibrated force ($G_{\mathrm{vac}} = 990.00\,\mathrm{MeV}\cdot\mathrm{fm}^3$, $a_{\mathrm{vac}} = 0.8425\,\mathrm{fm}$) weighted by each orbital's kinetic form factor $e^{-a_{\mathrm{vac}}^2\langle k^2\rangle_{nlj}}$~\cite{TianMaRing2009}. Zeroing $G_{\mathrm{vac}}$ identically yields $\Delta = 0.000\,\mathrm{MeV}$.
+
+Table~\ref{tab:sn} and Fig.~\ref{fig:li6_sn}(b) show two sharp results:
+\begin{enumerate}
+\item \textbf{Zero-Fit Chain Reproduction ($\mathrm{RMS} = 0.266\,\mathrm{MeV}$):} Without adjusting a single nuclear parameter, the bare vacuum force yields $\Delta \approx 1.00\text{--}1.27\,\mathrm{MeV}$ across the $N = 50\text{--}82$ open shell ($^{120}\mathrm{Sn} = 1.187\,\mathrm{MeV}$, $^{124}\mathrm{Sn} = 0.972\,\mathrm{MeV}$), drops naturally to $\Delta(^{132}\mathrm{Sn}) = 0.000\,\mathrm{MeV}$ at the doubly magic $N = 82$ closure, and recovers $\Delta(^{134}\mathrm{Sn}) = 0.559\,\mathrm{MeV}$ (vs.\ $0.72\,\mathrm{MeV}$ in AME2020~\cite{Wang2021}).
+\item \textbf{Why Bulk GMB Alone Over-Screens Finite Nuclei:} Applying the uniform-matter Gor'kov--Melik-Barkhudarov particle--hole screening factor $\beta_{\mathrm{GMB}} = (4e)^{-1/3} = 0.4514$~\cite{Gorkov1961} directly to finite nuclei suppresses the open-shell Sn gap below $0.25\,\mathrm{MeV}$ ($\mathrm{RMS} = 1.137\,\mathrm{MeV}$), quantitatively confirming that collective surface-vibration exchange~\cite{DeanHjorthJensen2003} must compensate static bulk screening in finite nuclei.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Selected spherical Woods--Saxon BCS neutron gaps across $^{104}\mathrm{Sn}\text{--}^{134}\mathrm{Sn}$ ($E < 60\,\mathrm{MeV}$, zero finite-nucleus fitting) vs.\ AME2020 and bulk GMB ($\beta_{\mathrm{GMB}} = 0.451$).}
+\label{tab:sn}
+{\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}ccccc@{}}
+\toprule
+Isotope & $N$ & $\Delta_{\mathrm{AME2020}}$ & $\Delta_{\mathrm{bare}}$ & $\Delta_{\mathrm{GMB}}$ \\
+ & & ($\mathrm{MeV}$) & ($\mathrm{MeV}$) & ($\mathrm{MeV}$) \\
+\midrule
+$^{104}\mathrm{Sn}$ & $54$ & $1.50$ & $0.995$ & $0.188$ \\
+$^{112}\mathrm{Sn}$ & $62$ & $1.31$ & $1.241$ & $0.209$ \\
+$^{116}\mathrm{Sn}$ & $66$ & $1.24$ & $1.259$ & $0.000$ \\
+$^{120}\mathrm{Sn}$ & $70$ & $1.31$ & $1.187$ & $0.000$ \\
+$^{124}\mathrm{Sn}$ & $74$ & $1.31$ & $0.972$ & $0.202$ \\
+$^{130}\mathrm{Sn}$ & $80$ & $1.07$ & $0.639$ & $0.159$ \\
+$^{132}\mathrm{Sn}$ & $82$ & $0.00$ & $\mathbf{0.000}$ & $0.000$ \\
+$^{134}\mathrm{Sn}$ & $84$ & $0.72$ & $0.559$ & $0.127$ \\
+\midrule
+\multicolumn{2}{l}{Open-shell RMS ($\mathrm{MeV}$)} & --- & $\mathbf{0.266}$ & $1.137$ \\
+\bottomrule
+\end{tabular*}}
+\end{table}
+
+\section{Core $^3P_2$ Superfluidity and Cassiopeia A Cooling}\label{sec:3p2}
+
+Above $k_F = 1.40\,\mathrm{fm}^{-1}$, singlet $^1S_0$ pairing closes strictly~\cite{KirichenkoPaper27} and spin-triplet $P$-wave superfluidity takes over in neutron-star outer cores~\cite{DeanHjorthJensen2003,Page2011,Shternin2011}. Modeling a rank-1 $P$-wave separable force $V_P(k,k') = -G_P\,k k' e^{-a_P^2(k^2+k'^2)}$ via the exact subtracted $P$-wave Lippmann--Schwinger $T$-matrix,
+\begin{equation}
+k^3\cot\delta_1(k) = \frac{4\pi\hbar^2}{M_N}\left[\frac{1}{G_P} - \mathrm{Re}\,J_P(k)\right]e^{2a_P^2 k^2},
+\end{equation}
+fitted to vacuum $nn$ $^3P_2$ phase shifts ($\delta = 5.8^\circ$ at $E_{\mathrm{lab}} = 50\,\mathrm{MeV}$ and $\delta = 17.0^\circ$ at $250\,\mathrm{MeV}$) gives $G_P = 112.28\,\mathrm{MeV}\cdot\mathrm{fm}^5$, $a_P = 0.4819\,\mathrm{fm}$ (while an effective $21.0^\circ$ coupled $^3P_2\text{--}^3F_2$ eigenphase yields $G_P = 108.38\,\mathrm{MeV}\cdot\mathrm{fm}^5$, $a_P = 0.4480\,\mathrm{fm}$).
+
+Solving the core $^3P_2$ BCS gap with the two-condensate effective mass $M^*(n)/M_N$~\cite{KirichenkoEOS,KirichenkoRHF} across $k_F \in [1.20, 2.40]\,\mathrm{fm}^{-1}$ and converting via $T_c = \Delta/(1.764\cdot 1.188\,k_B)$ yields (Fig.~\ref{fig:ns_super}(a)):
+\begin{itemize}
+\item Peak uncoupled $T_{c,\max} = 2.88\times 10^8\,\mathrm{K}$ ($k_F = 1.65\,\mathrm{fm}^{-1}$, $\Delta = 0.0520\,\mathrm{MeV}$) and coupled-effective $T_{c,\max} = \mathbf{7.95\times 10^8\,\mathrm{K}}$ ($k_F = 1.80\,\mathrm{fm}^{-1}$, $\Delta = 0.1435\,\mathrm{MeV}$), closing to zero by $k_F = 2.20\,\mathrm{fm}^{-1}$.
+\item Evaluating Yakovlev's Pair-Breaking-and-Formation (PBF) neutrino emissivity~\cite{Yakovlev2001} at Cassiopeia A's internal temperature $T_{\mathrm{core}} = 2.1\times 10^8\,\mathrm{K}$ yields $Q_{\mathrm{PBF}}/Q_{\mathrm{mUrca}} = \mathbf{42.4\times}$ at $k_F = 1.40\,\mathrm{fm}^{-1}$, placing the model cleanly inside the observed Cas A cooling trigger window ($T_c \in [4, 10]\times 10^8\,\mathrm{K}$)~\cite{Page2011,Shternin2011}.
+\end{itemize}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.93\textwidth]{figures_paper30/fig2_3p2_cas_a_pasta_and_vela_glitches.pdf}
+\caption{(a) Core $^3P_2$ critical temperature $T_c(k_F)$ in the two-condensate nuclear EOS from vacuum-phase-calibrated separable interactions: coupled $^3P_2\text{--}^3F_2$ reaches $T_{c,\max} = 7.95\times 10^8\,\mathrm{K}$ inside the Cassiopeia A rapid-cooling window ($4\text{--}10\times 10^8\,\mathrm{K}$), driving a $42.4\times$ PBF emissivity boost over modified Urca. (b) Inner-crust vortex pinning energy $E_{\mathrm{pin}}(n_b)$ (peaking at $1.358\,\mathrm{MeV}$ near $n_b = 0.025\,\mathrm{fm}^{-3}$) and Pippard coherence length $\xi(n_b)$ evaluated from our ab initio $^1S_0$ gap, alongside the Vela pulsar glitch budget ($4.90\%$ bare vs.\ $1.14\%$ Bragg-entrained).}
+\label{fig:ns_super}
+\end{figure*}
+
+\section{Nuclear Pasta, CW Mountains, and Vela Pulsar Glitches}\label{sec:pasta_vela}
+
+Near the base of the inner crust, competition between Coulomb repulsion and nuclear surface tension drives the canonical nuclear pasta sequence~\cite{Ravenhall1983,CaplanHorowitz2017}. Minimizing $u^3 d^2 f_d(u)$ across spheres ($d=3$), rods ($d=2$), slabs ($d=1$), anti-rods, and bubbles gives exact parameter-free critical filling fractions: $u_{3\to 2} = \mathbf{0.215}$, $u_{2\to 1} = \mathbf{0.355}$, $u_{1\to 2h} = \mathbf{0.645}$, and $u_{2h\to 3h} = \mathbf{0.785}$. Anchored to the two-condensate symmetry slope $L = 52\,\mathrm{MeV}$ ($n_{cc} = 0.0785\,\mathrm{fm}^{-3}$, $\rho_{cc} = 1.315\times 10^{14}\,\mathrm{g/cm^3}$, $P_{cc} = 0.305\,\mathrm{MeV/fm^3}$, crust-base shear modulus $\mu_{\mathrm{sh}} = 1.85\times 10^{30}\,\mathrm{erg/cm^3}$), we evaluate both continuous gravitational-wave limits and pulsar glitch dynamics (Table~\ref{tab:pinning} and Fig.~\ref{fig:ns_super}(b)):
+\begin{itemize}
+\item \textbf{Continuous-GW Mountain Bounds:} For breaking strain $\sigma_{\max} = 0.1$ on a $1.4\,M_\odot$, $R = 12.96\,\mathrm{km}$ star ($\beta = 0.1595$), the Ushomirsky--Cutler--Bildsten elastic quadrupole limit~\cite{Ushomirsky2000} reaches $\epsilon_{\max} = \mathbf{7.83\times 10^{-5}}$ ($\mathbf{2.74\times 10^{-5}}$ when pasta-softened), yielding $h_0(200\,\mathrm{Hz}, 1\,\mathrm{kpc}) = 1.68\times 10^{-24}$---within reach of LIGO O5 and Einstein Telescope continuous-wave searches.
+\item \textbf{Vela Glitch Reservoir Audit:} Computing the relativistic crustal moment of inertia via Lattimer--Prakash~\cite{LattimerPrakash2007} gives $I_{\mathrm{crust}}/I_{\mathrm{tot}} = \mathbf{5.57\%}$, while overlapping Paper~27's ab initio $^1S_0$ gap $\Delta_{M^*}(n)$ against inner-crust nuclei yields a pinning energy peak $E_{\mathrm{pin}} = \mathbf{1.358\,\mathrm{MeV}}$ ($f_{\mathrm{pin}} = 0.0070\,\mathrm{MeV/fm}$) at $n_b = 0.025\,\mathrm{fm}^{-3}$. Without Bragg entrainment, the crustal superfluid fraction $I_{\mathrm{sf}}/I_{\mathrm{tot}} = \mathbf{4.90\%}$ comfortably clears Vela's observed glitch activity threshold ($\ge 1.6\%$)~\cite{Andersson2012}. However, including Chamel's full crustal Bragg entrainment factor ($m_n^*/m_n = 4.3$)~\cite{Chamel2012} compresses the effective crustal reservoir to $\mathbf{1.14\%} < 1.6\%$, cleanly quantifying the known requirement for pasta/outer-core vortex pinning or weakened entrainment.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Microscopic $^1S_0$ vortex pinning profile across the inner crust of a $1.4\,M_\odot$, $R = 12.96\,\mathrm{km}$ neutron star ($I_{\mathrm{crust}}/I_{\mathrm{tot}} = 5.57\%$).}
+\label{tab:pinning}
+{\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}cccccc@{}}
+\toprule
+$n_b$ & $k_{F,\mathrm{free}}$ & $\Delta_{M^*}$ & $\xi$ & $E_{\mathrm{pin}}$ & $f_{\mathrm{pin}}$ \\
+($\mathrm{fm}^{-3}$) & ($\mathrm{fm}^{-1}$) & ($\mathrm{MeV}$) & ($\mathrm{fm}$) & ($\mathrm{MeV}$) & ($\mathrm{MeV/fm}$) \\
+\midrule
+$0.002$ & $0.319$ & $0.962$ & $4.40$ & $0.076$ & $3.59\times 10^{-4}$ \\
+$0.010$ & $0.631$ & $2.081$ & $4.13$ & $0.648$ & $4.48\times 10^{-3}$ \\
+$0.025$ & $0.857$ & $1.758$ & $6.93$ & $\mathbf{1.358}$ & $\mathbf{7.00\times 10^{-3}}$ \\
+$0.045$ & $1.042$ & $0.809$ & $19.30$ & $0.403$ & $9.08\times 10^{-4}$ \\
+$0.065$ & $1.178$ & $0.211$ & $87.62$ & $0.037$ & $2.16\times 10^{-5}$ \\
+\bottomrule
+\end{tabular*}}
+\end{table}
+
+\section{Conclusions}\label{sec:conclusions}
+
+Without tuning any finite-nucleus or cold-atom free parameter, our rank-1 Gaussian separable pairing interaction bridges: (i) exact unitary BCS--Leggett constants ($\xi_{\mathrm{MF}} = 0.5958$, $\Delta/E_F = 0.6854$) and $0.642$ screening against $^6\mathrm{Li}$, (ii) the full $^{104\text{–}134}\mathrm{Sn}$ chain at $\mathrm{RMS} = 0.266\,\mathrm{MeV}$ with exact $^{132}\mathrm{Sn}$ shell closure, (iii) core $^3P_2\text{--}^3F_2$ Cassiopeia A cooling ($T_{c,\max} = 7.95\times 10^8\,\mathrm{K}$, $42.4\times$ PBF boost), and (iv) exact pasta phases alongside the sharp $4.90\%$ vs.\ $1.14\%$ Bragg-entrainment test in Vela.
+
+\begin{thebibliography}{20}
+{\footnotesize
+\sloppy
+\bibitem{DeanHjorthJensen2003} D.~J.~Dean and M.~Hjorth-Jensen, ``Pairing in nuclear systems: from neutron stars to finite nuclei,'' \href{https://doi.org/10.1103/RevModPhys.75.607}{Rev.\ Mod.\ Phys.\ \textbf{75}, 607 (2003)}.
+\bibitem{KirichenkoPaper27} O.~Kirichenko, ``Ab Initio Vacuum-Calibrated 1S0 Neutron Pairing and Two-Component Radiative Diffusion for the GW170817 Kilonova (AT2017gfo),'' \href{https://doi.org/10.5281/zenodo.24889132}{Zenodo:24889132 (2026)}.
+\bibitem{KirichenkoEOS} O.~Kirichenko, ``Joint Neutron-Star and Nuclear Symmetry-Energy Constraints, Type-II Abelian-Higgs Core Stabilization, and Thermal QCD Crossover Curvature in a Two-Condensate Effective Theory,'' \href{https://doi.org/10.5281/zenodo.24841537}{Zenodo:24841537 (2026)}.
+\bibitem{KirichenkoRHF} O.~Kirichenko, ``Eliminating Isovector Mixing via Density-Dependent Relativistic Hartree-Fock Exchange and Microphysical Delta(1232) Isobar Signatures in Neutron-Star Cooling and Hot Binary Mergers,'' \href{https://doi.org/10.5281/zenodo.24856012}{Zenodo:24856012 (2026)}.
+\bibitem{Zwerger2012} W.~Zwerger, ed., \emph{The BCS--BEC Crossover and the Unitary Fermi Gas}, Lecture Notes in Physics \textbf{836} (Springer, Berlin, 2012).
+\bibitem{Ku2012} M.~J.~H.~Ku, A.~T.~Sommer, L.~W.~Cheuk, and M.~W.~Zwierlein, ``Revealing the superfluid lambda transition in the universal thermodynamics of a unitary Fermi gas,'' \href{https://doi.org/10.1126/science.1214987}{Science \textbf{335}, 563 (2012)}.
+\bibitem{Schirotzek2008} A.~Schirotzek, Y.~Shin, C.~H.~Schunck, and W.~Ketterle, ``Determination of the superfluid gap in atomic Fermi gases by quasiparticle spectroscopy,'' \href{https://doi.org/10.1103/PhysRevLett.101.140403}{Phys.\ Rev.\ Lett.\ \textbf{101}, 140403 (2008)}.
+\bibitem{TianMaRing2009} Y.~Tian, Z.~Y.~Ma, and P.~Ring, ``A finite range pairing force for density functional theory in superfluid nuclei,'' \href{https://doi.org/10.1016/j.physletb.2009.04.067}{Phys.\ Lett.\ B \textbf{676}, 44 (2009)}.
+\bibitem{Wang2021} M.~Wang, W.~J.~Huang, F.~G.~Kondev, G.~Audi, and S.~Naimi, ``The AME 2020 atomic mass evaluation (II). Tables, graphs and references,'' \href{https://doi.org/10.1088/1674-1137/abddaf}{Chin.\ Phys.\ C \textbf{45}, 030003 (2021)}.
+\bibitem{Gorkov1961} L.~P.~Gor'kov and T.~K.~Melik-Barkhudarov, ``Contribution to the theory of superfluidity in an imperfect Fermi gas,'' Sov.\ Phys.\ JETP \textbf{13}, 1018 (1961).
+\bibitem{Page2011} D.~Page, M.~Prakash, J.~M.~Lattimer, and A.~W.~Steiner, ``Rapid cooling of the neutron star in Cassiopeia A triggered by neutron superfluidity in dense matter,'' \href{https://doi.org/10.1103/PhysRevLett.106.081101}{Phys.\ Rev.\ Lett.\ \textbf{106}, 081101 (2011)}.
+\bibitem{Shternin2011} P.~S.~Shternin, D.~G.~Yakovlev, C.~O.~Heinke, W.~C.~G.~Ho, and D.~J.~Patnaude, ``Cooling neutron star in the Cassiopeia A supernova remnant: evidence for superfluidity in the core,'' \href{https://doi.org/10.1111/j.1745-3933.2011.01015.x}{Mon.\ Not.\ R.\ Astron.\ Soc.\ \textbf{412}, L108 (2011)}.
+\bibitem{Yakovlev2001} D.~G.~Yakovlev, A.~D.~Kaminker, O.~Y.~Gnedin, and P.~Haensel, ``Neutrino emission from neutron stars,'' \href{https://doi.org/10.1016/S0370-1573(00)00131-9}{Phys.\ Rep.\ \textbf{354}, 1 (2001)}.
+\bibitem{Ravenhall1983} D.~G.~Ravenhall, C.~J.~Pethick, and J.~R.~Wilson, ``Structure of matter below nuclear saturation density,'' \href{https://doi.org/10.1103/PhysRevLett.50.2066}{Phys.\ Rev.\ Lett.\ \textbf{50}, 2066 (1983)}.
+\bibitem{CaplanHorowitz2017} M.~E.~Caplan and C.~J.~Horowitz, ``Colloquium: Astromaterial science and nuclear pasta,'' \href{https://doi.org/10.1103/RevModPhys.89.041002}{Rev.\ Mod.\ Phys.\ \textbf{89}, 041002 (2017)}.
+\bibitem{Ushomirsky2000} G.~Ushomirsky, C.~Cutler, and L.~Bildsten, ``Deformations of accreting neutron star crusts and gravitational wave emission,'' \href{https://doi.org/10.1046/j.1365-8711.2000.03938.x}{Mon.\ Not.\ R.\ Astron.\ Soc.\ \textbf{319}, 902 (2000)}.
+\bibitem{LattimerPrakash2007} J.~M.~Lattimer and M.~Prakash, ``Neutron star observations: Prognosis for equation of state constraints,'' \href{https://doi.org/10.1016/j.physrep.2007.02.003}{Phys.\ Rep.\ \textbf{442}, 109 (2007)}.
+\bibitem{Andersson2012} N.~Andersson, K.~Glampedakis, W.~C.~G.~Ho, and C.~M.~Espinoza, ``Pulsar glitches: The crust is not enough,'' \href{https://doi.org/10.1103/PhysRevLett.109.241103}{Phys.\ Rev.\ Lett.\ \textbf{109}, 241103 (2012)}.
+\bibitem{Chamel2012} N.~Chamel, ``Neutron conduction in the inner crust of a neutron star in the framework of the band theory of solids,'' \href{https://doi.org/10.1103/PhysRevC.85.035801}{Phys.\ Rev.\ C \textbf{85}, 035801 (2012)}.
+\bibitem{GezerlisCarlson2008} A.~Gezerlis and J.~Carlson, ``Strongly paired fermions: Cold atoms and neutron matter,'' \href{https://doi.org/10.1103/PhysRevC.77.032801}{Phys.\ Rev.\ C \textbf{77}, 032801(R) (2008)}.
+}
+\end{thebibliography}
+
+\end{document}

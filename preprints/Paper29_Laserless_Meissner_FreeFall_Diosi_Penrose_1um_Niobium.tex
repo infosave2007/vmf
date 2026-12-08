@@ -1,0 +1,204 @@
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\begin{document}
+
+\title{Laserless Cryogenic Meissner Free-Fall Interferometry for Testing Di\'osi--Penrose Gravitational Collapse with a $1\,\mu\mathrm{m}$ Niobium Microsphere}
+
+\author{Oleg Kirichenko}
+\email{urevich55@gmail.com}
+\affiliation{Independent Researcher; Code and Verification Archive: \url{https://github.com/infosave2007/vmf}}
+
+\date{December 8, 2026}
+
+\begin{abstract}
+Testing gravity-induced wavefunction collapse models---most prominently the Di\'osi--Penrose (DP) gravitational self-energy prescription and Continuous Spontaneous Localization (CSL)---requires macroscopic spatial superpositions whose gravitational decoherence rate exceeds all residual environmental localization channels. Evaluating exact extended-sphere DP rates alongside residual gas collisions, cryogenic blackbody scattering/emission, and optical-tweezer photon recoil reveals why conventional optically levitated tabletop protocols fail: even a weak $1064\,\mathrm{nm}$ dipole trap ($I_0 = 10^{10}\,\mathrm{W/m^2}$) localizes a $1\,\mu\mathrm{m}$ diamond sphere at $\Gamma_{\mathrm{laser}} = 3.37\times 10^{17}\,\mathrm{Hz}$, blinding the $\Gamma_{\mathrm{DP}} = 43.7\,\mathrm{Hz}$ gravitational collapse signal by $7.72\times 10^{15}\times$. This Version~2 analysis establishes a laserless cryogenic free-fall protocol based on static Meissner or diamagnetic release inside a $4\,\mathrm{K}$ niobium-shielded extreme-high-vacuum chamber ($T_{\mathrm{int}} = 20\,\mathrm{mK}$), and expands the noise model into a full five-source environmental budget adding magnetic Johnson wall noise and active-trap seismic/gradient vibration across five ground and space platforms. While a $500\,\mathrm{nm}$ diamond sphere ($\Delta x = 150\,\mathrm{nm}$) requires ultralow cryo-pumped pressures below $P_{\mathrm{crit}} = 8.27\times 10^{-16}\,\mathrm{mbar}$ (reaching $\mathrm{SNR}_{\mathrm{DP}} = 8.27$ at $10^{-16}\,\mathrm{mbar}$), replacing diamond ($\rho = 3510\text{--}3515\,\mathrm{kg/m^3}$) with a $1\,\mu\mathrm{m}$ superconducting niobium microsphere ($\rho = 8570\,\mathrm{kg/m^3}$) at fixed geometric gas cross section boosts the gravitational self-energy rate by $5.96\times$ to $\Gamma_{\mathrm{DP}} = 260.0\,\mathrm{Hz}$ ($\tau_{\mathrm{DP}} = 3.85\,\mathrm{ms}$). With a superconducting niobium shield attenuating magnetic Johnson noise by $10^{-8}$ (down to $0.10\,\mathrm{Hz}$ vs.\ $9.98\times 10^6\,\mathrm{Hz}$ for bare copper), a $0.10\,\mathrm{s}$ free fall ($4.9\,\mathrm{cm}$ drop height) at $10^{-14}\,\mathrm{mbar}$ achieves $\mathrm{SNR}_{\mathrm{DP}} = 31.0$ ($P_{\max}=1.05\times 10^{-13}\,\mathrm{mbar}$ for $\mathrm{SNR}=3$), whereas matched $1\,\mu\mathrm{m}$ diamond in space (MAQRO, $10^{-16}\,\mathrm{mbar}$, $20\,\mathrm{mK}$ internal) reaches $\mathrm{SNR}_{\mathrm{DP}} = 528.2$ (vs.\ $4.35\times 10^{-17}$ in a Vienna optical trap dominated by $4.02\times 10^{13}\,\mathrm{Hz}$ photon recoil). This study also specifies an orthogonal mass/radius scaling discriminator ($14.82\times$ rate jump across $R = 500\,\mathrm{nm}\to 1\,\mu\mathrm{m}$) and confirms that bare thermal collapse timescales $\tau_\theta = \hbar/(k_B T)$ apply solely to coupled apparatus channels rather than isolated vacuum particles.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Direct laboratory tests of quantum mechanics in the macroscopic mass regime ($m \sim 10^{-17}\text{--}10^{-14}\,\mathrm{kg}$) probe whether linear unitary evolution holds indefinitely or breaks down via objective state reduction~\cite{Diosi1987,Penrose1996,Bassi2013}. In the Di\'osi--Penrose (DP) gravitational self-energy model, a spatial superposition separated by $\Delta x$ decoheres at rate $\Gamma_{\mathrm{DP}} = \Delta E_G/\hbar$ independently of temperature or external pressure, whereas Continuous Spontaneous Localization (CSL) introduces a stochastic collapse noise rate $\lambda_{\mathrm{CSL}}$ across nucleon clusters~\cite{Ghirardi1990,Adler2007,Carlesso2022}.
+
+Any credible experimental blueprint must separate objective collapse from three ubiquitous pitfalls:
+\begin{enumerate}
+\item \textbf{Isolated vs.\ Coupled Thermal Timescales:} Naive application of a bare bath thermalization scale $\tau_\theta = \hbar/(k_B T)$ yields $\tau_\theta(300\,\mathrm{K}) = 2.55\times 10^{-14}\,\mathrm{s}$, which is excluded for isolated vacuum interferometers by a factor of $3.93\times 10^{11}\times$ via $10\,\mathrm{ms}$ macromolecule interference experiments~\cite{Fein2019}. Objective thermal-sector localization can operate only through macroscopic apparatus couplings rather than uncoupled vacuum propagation.
+\item \textbf{Residual Gas Masking in Levitated Traps:} At achievable extreme-high-vacuum (XHV) pressures ($10^{-14}\,\mathrm{mbar}$), helium gas collisions still mask sub-micron nanospheres unless mass, $\Delta x$, or pumping pressure clears the environmental crossover~\cite{RomeroIsart2011,Hornberger2012,Donadi2021}.
+\item \textbf{Optical-Tweezer Photon Recoil:} Continuous optical trapping or laser position readout injects overwhelming Rayleigh/Mie photon scattering that destroys millimeter-to-micron spatial coherence orders of magnitude faster than gravity~\cite{RomeroIsart2011,Pino2018,Hofer2023}.
+\end{enumerate}
+
+The analysis below quantifies all environmental, optical, magnetic, and seismic noise channels across sub-micron diamond, micron-scale superconducting niobium spheres, and space platforms, identifying an experimentally compact, laserless Meissner free-fall protocol achieving $\mathrm{SNR}_{\mathrm{DP}} = 31.0$ over a $4.9\,\mathrm{cm}$ cryogenic drop and $\mathrm{SNR}_{\mathrm{DP}} = 528.2$ for micron-scale space interferometry.
+
+\section{Extended-Sphere DP Collapse and Environmental Decoherence}\label{sec:model}
+
+For a homogeneous sphere of mass $m$, radius $R$, and uniform superposition displacement $u = \Delta x / R$, the regularized extended-sphere DP gravitational self-energy difference $\Delta E_G = |W(\Delta x) - W(0)|$ evaluates analytically across overlapping and separated regimes~\cite{Diosi1987,Donadi2021}:
+\begin{equation}
+\Delta E_G = \frac{G m^2}{R}\begin{cases}
+\frac{1}{2}u^2 - \frac{3}{16}u^3 + \frac{1}{160}u^5, & u < 2,\\[4pt]
+\frac{6}{5} - \frac{1}{u}, & u \ge 2.
+\end{cases}
+\label{eq:dp}
+\end{equation}
+Equation~\eqref{eq:dp} avoids the point-mass $1/\Delta x$ ultraviolet divergence, maintains exact continuity at $u = 2$ ($|\Delta E_G(2^-) - \Delta E_G(2^+)| = 5.0\times 10^{-10}$ in dimensionless units), and vanishes strictly for $G = 0$ or $\Delta x = 0$. Note that for full separation $\Delta x \sim R$, $\Gamma_{\mathrm{DP}} = \Delta E_G/\hbar \propto R^5 \rho^2$.
+
+Alongside gravitational collapse, a test sphere experiences:
+\begin{itemize}
+\item \textbf{Residual Helium Gas Scattering:} For $P_{\mathrm{Pa}} = 100\,P_{\mathrm{mbar}}$ at gas temperature $T_{\mathrm{env}}$ with molecular mass $m_g = 4\,\mathrm{amu}$ and thermal de~Broglie wavelength $\lambda_{\mathrm{th}} = \sqrt{2\pi}\hbar/\sqrt{m_g k_B T_{\mathrm{env}}}$, short-wavelength collisions yield $\Gamma_{\mathrm{gas}} = n_g \bar{v} \pi R^2 [1 - \exp(-\frac{1}{2}(\pi\Delta x/\lambda_{\mathrm{th}})^2)]$, vanishing identically at $P = 0$~\cite{Hornberger2012}.
+\item \textbf{Blackbody Scattering \& Thermal Emission:} Room-temperature spheres suffer severe photon localization ($\Gamma_{\mathrm{bb}} = 4144\,\mathrm{Hz}$ at $300\,\mathrm{K}$ for $R = 200\,\mathrm{nm}$ $\mathrm{SiO}_2$), scaling as $T_{\mathrm{env}}^9 \Delta x^2$ (Rayleigh scattering) and $T_{\mathrm{int}}^6 \Delta x^2$ (internal dipole emission)~\cite{RomeroIsart2011}. Cooling to $T_{\mathrm{env}} \le 4\,\mathrm{K}$ and $T_{\mathrm{int}} = 20\text{--}50\,\mathrm{mK}$ suppresses $\Gamma_{\mathrm{bb}}$ below $2\times 10^{-7}\,\mathrm{Hz}$ across all micron scenarios.
+\item \textbf{Optical Tweezer Recoil No-Go:} Under continuous $1064\,\mathrm{nm}$ illumination ($k_L = 2\pi/\lambda_L$), a dipole trap supporting $1\,\mu\mathrm{m}$ diamond against $1g$ requires $I_0 \sim 10^{10}\,\mathrm{W/m^2}$. Even capped at the Mie geometric cross section $2\pi R^2$, photon scattering drives $\Gamma_{\mathrm{laser}} = 3.37\times 10^{17}\,\mathrm{Hz}$---outpacing $\Gamma_{\mathrm{DP}} = 43.7\,\mathrm{Hz}$ by \textbf{$7.72\times 10^{15}\times$} (Table~\ref{tab:rates} and Fig.~\ref{fig:budget}(a)). Even a $10^4\,\mathrm{W/m^2}$ weak continuous probe blinds DP by $> 10^9\times$, mandating strictly dark (laserless) free-fall evolution~\cite{Pino2018}.
+\end{itemize}
+
+\begin{table*}[t]
+\centering
+\caption{Exact Di\'osi--Penrose ($\Gamma_{\mathrm{DP}}$), GRW/Adler CSL ($\lambda_{\mathrm{GRW}}=10^{-16}\,\mathrm{s}^{-1}$, $\lambda_{\mathrm{Adler}}=10^{-8}\,\mathrm{s}^{-1}$), residual He gas, thermal blackbody, and cryogenic free-fall signal-to-noise ratios across nanosphere and microsphere regimes.}
+\label{tab:rates}
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccccccc@{}}
+\toprule
+Scenario & $R$ & $\Delta x$ & $P$ & $T_{\mathrm{env}}/T_{\mathrm{int}}$ & $\Gamma_{\mathrm{DP}}$ & $\Gamma_{\mathrm{bg,tot}}$ & $\Gamma_{\mathrm{CSL}}^{\mathrm{GRW}}$ & $\mathrm{SNR}_{\mathrm{DP}}$ & Observable? \\
+ & ($\mathrm{nm}$) & ($\mathrm{nm}$) & ($\mathrm{mbar}$) & ($\mathrm{K}$) & ($\mathrm{Hz}$) & ($\mathrm{Hz}$) & ($\mathrm{Hz}$) & ($\Gamma_{\mathrm{DP}}/\Gamma_{\mathrm{bg}}$) & \\
+\midrule
+Room-Temp $\mathrm{SiO}_2$ Baseline & $200$ & $100$ & $10^{-10}$ & $300 / 300$ & $1.75\times 10^{-3}$ & $4526.5$ & $9.87\times 10^3$ & $3.87\times 10^{-7}$ & No \\
+Cryo $\mathrm{SiO}_2$ UHV & $50$ & $50$ & $10^{-12}$ & $4.0 / 4.0$ & $5.35\times 10^{-6}$ & $2.082$ & $2.87$ & $2.57\times 10^{-6}$ & No \\
+Cryo $\mathrm{SiO}_2$ XHV & $200$ & $100$ & $10^{-13}$ & $4.0 / 4.0$ & $1.75\times 10^{-3}$ & $3.316$ & $9.87\times 10^3$ & $5.28\times 10^{-4}$ & No \\
+\midrule
+Diamond $500\,\mathrm{nm}$ XHV & $500$ & $150$ & $10^{-14}$ & $0.02 / 0.05$ & $0.171$ & $2.071$ & $7.66\times 10^5$ & $0.083$ & No (gas masked) \\
+Diamond $1\,\mu\mathrm{m}$ Small-$\Delta x$ & $1000$ & $200$ & $10^{-14}$ & $0.02 / 0.05$ & $2.538$ & $8.280$ & $9.00\times 10^6$ & $0.307$ & No \\
+Cryo-Pumped Diamond $500\,\mathrm{nm}$ & $500$ & $150$ & $10^{-16}$ & $0.02 / 0.05$ & $0.171$ & $0.0207$ & $7.66\times 10^5$ & $\mathbf{8.27}$ & \textbf{Yes} ($\tau_{\mathrm{DP}}=5.84\,\mathrm{s}$) \\
+Free-Fall Diamond $1\,\mu\mathrm{m}$ & $1000$ & $1000$ & $10^{-14}$ & $4.0 / 0.02$ & $43.61$ & $8.280$ & $1.42\times 10^7$ & $\mathbf{5.27}$ & \textbf{Yes} ($\tau_{\mathrm{DP}}=22.9\,\mathrm{ms}$) \\
+Free-Fall $\mathrm{Nb}$ Meissner $1\,\mu\mathrm{m}$ & $1000$ & $1000$ & $10^{-14}$ & $4.0 / 0.02$ & $\mathbf{259.97}$ & $8.380^\dagger$ & $8.46\times 10^7$ & $\mathbf{31.02}$ & \textbf{Yes} ($\tau_{\mathrm{DP}}=3.85\,\mathrm{ms}$) \\
+\bottomrule
+\end{tabular*}}
+\\[2pt]
+{\footnotesize $^\dagger$Includes $8.280\,\mathrm{Hz}$ He gas plus $0.100\,\mathrm{Hz}$ Nb-shielded magnetic Johnson noise.}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper29/fig1_optical_recoil_nogo_and_dp_noise_budget.pdf}
+\caption{(a) Logarithmic rate hierarchy comparing $1064\,\mathrm{nm}$ optical trapping ($3.37\times 10^{17}\,\mathrm{Hz}$), unshielded copper Johnson noise ($9.98\times 10^6\,\mathrm{Hz}$), superconducting $1\,\mu\mathrm{m}$ $\mathrm{Nb}$ and diamond DP collapse rates ($260\,\mathrm{Hz}$ and $43.6\,\mathrm{Hz}$), and laserless XHV gas/shielded backgrounds at $4\,\mathrm{K}$. (b) Signal-to-noise ratio $\mathrm{SNR}_{\mathrm{DP}} = \Gamma_{\mathrm{DP}}/\Gamma_{\mathrm{bg}}$ versus helium gas pressure $P$: $500\,\mathrm{nm}$ diamond crosses unity at $P_{\mathrm{crit}} = 8.27\times 10^{-16}\,\mathrm{mbar}$, whereas a $1\,\mu\mathrm{m}$ Nb Meissner microsphere reaches $\mathrm{SNR}_{\mathrm{DP}} = 31.0$ already at $10^{-14}\,\mathrm{mbar}$.}
+\label{fig:budget}
+\end{figure*}
+
+\section{Laserless Cryogenic Meissner Free-Fall Protocol}\label{sec:meissner}
+
+Eliminating continuous laser illumination requires trapping and preparing the microsphere in a passive static magnetic potential---either diamagnetic ($|\chi_{\mathrm{dia}}| = 2.1\times 10^{-5}$ for diamond) or Type-I/II Meissner levitation ($\chi = -1.0$ for superconducting niobium below $T_c = 9.25\,\mathrm{K}$~\cite{Pino2018,Hofer2023})---before switching off the holding gradient and allowing ballistic free-fall evolution inside a shielded $4\,\mathrm{K}$ XHV tube (with flash position detection only at the end of $t_{\mathrm{fall}}$).
+
+\subsection{The $1\,\mu\mathrm{m}$ Niobium Density Advantage and Shielding}
+
+Comparing Table~\ref{tab:rates} and Table~\ref{tab:freefall} reveals why material choice dominates tabletop feasibility:
+\begin{itemize}
+\item \textbf{Vacuum Threshold for $500\,\mathrm{nm}$ Diamond:} At $R = 500\,\mathrm{nm}$ ($\Delta x = 150\,\mathrm{nm}$, $\Gamma_{\mathrm{DP}} = 0.171\,\mathrm{Hz}$), residual gas at $10^{-14}\,\mathrm{mbar}$ masks the signal ($\mathrm{SNR} = 0.083$), fixing the crossover pressure at $P_{\mathrm{crit}} = 8.27\times 10^{-16}\,\mathrm{mbar}$ (requiring a $10^{-16}\,\mathrm{mbar}$ Penning-grade cryo-pumped trap~\cite{Sellner2017} for $\mathrm{SNR} = 8.27$ and long $t_{\mathrm{fall}} \gtrsim 1\,\mathrm{s}$).
+\item \textbf{$5.96\times$ Gravitational Boost in Niobium ($\rho = 8570\,\mathrm{kg/m^3}$):} Because $\Gamma_{\mathrm{DP}} \propto \rho^2$ at fixed particle radius $R = 1\,\mu\mathrm{m}$ whereas residual gas collision cross section $\pi R^2$ stays constant, replacing diamond ($\rho = 3510\,\mathrm{kg/m^3}$, $m = 1.47\times 10^{-14}\,\mathrm{kg}$) with superconducting niobium ($m = 3.59\times 10^{-14}\,\mathrm{kg}$) multiplies $\Gamma_{\mathrm{DP}}$ by $(8570/3510)^2 = \mathbf{5.96\times}$ to $\Gamma_{\mathrm{DP}} = \mathbf{260.0\,\mathrm{Hz}}$ ($\tau_{\mathrm{DP}} = 3.85\,\mathrm{ms}$). At an accessible $10^{-14}\,\mathrm{mbar}$, $\mathrm{SNR}_{\mathrm{DP}}$ jumps from $5.27$ to \textbf{$31.0$} in a drop lasting just $t_{\mathrm{fall}} = 0.10\,\mathrm{s}$ ($h = \frac{1}{2}g t_{\mathrm{fall}}^2 = \mathbf{4.90\,\mathrm{cm}}$, accumulating $26.0$ DP collapse cycles!).
+\item \textbf{Mandatory Superconducting Shielding Against Magnetic Johnson Noise:} Evaluating Casimir--Polder/Henkel thermal magnetic field fluctuations from a normal copper wall ($\sigma = 6\times 10^7\,\mathrm{S/m}$, $T = 4\,\mathrm{K}$) at $d_{\mathrm{wall}} = 5\,\mathrm{mm}$ with residual stray field $B_{\mathrm{res}} = 10^{-4}\,\mathrm{T}$ exposes a decisive trap for Meissner levitation~\cite{Henkel1999}: because $|\chi_{\mathrm{Nb}}| = 1.0 \gg |\chi_{\mathrm{dia}}|$, bare copper induces $\Gamma_{\mathrm{mag,Cu}} = 9.98\times 10^6\,\mathrm{Hz}$ on $1\,\mu\mathrm{m}$ Nb (vs.\ $4.4\times 10^{-3}\,\mathrm{Hz}$ on diamond). Cladding the inner drop bore with a closed superconducting Nb shield ($\lambda_L \approx 40\,\mathrm{nm}$) exponentially suppresses normal wall currents by $\sim 10^{-8}$, restoring $\Gamma_{\mathrm{mag,Nb}} = 0.100\,\mathrm{Hz} \ll \Gamma_{\mathrm{DP}}$.
+\end{itemize}
+
+\begin{table*}[t]
+\centering
+\caption{Hardware specification for laserless cryogenic free-fall chambers ($T_{\mathrm{env}} = 4\,\mathrm{K}$, $T_{\mathrm{int}} = 20\,\mathrm{mK}$, Nb-shielded bore).}
+\label{tab:freefall}
+{\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+Protocol ($P$, $\Delta x$) & $t_{\mathrm{fall}}$ & Drop $h$ & Cycles & $\mathrm{SNR}_{\mathrm{DP}}$ & Seismic $S_a^{1/2}$ Limit \\
+ & ($\mathrm{s}$) & ($\mathrm{cm}$) & ($t_{\mathrm{fall}}/\tau_{\mathrm{DP}}$) & & ($\mathrm{m\,s^{-2}\,Hz^{-1/2}}$) \\
+\midrule
+Diamond $500\,\mathrm{nm}$ ($10^{-15}\,\mathrm{mbar}$, $150\,\mathrm{nm}$) & $0.50$ & $122.6$ & $0.085$ & $0.82$ & $1.08\times 10^{-12}$ \\
+Diamond $1\,\mu\mathrm{m}$ ($10^{-14}\,\mathrm{mbar}$, $1\,\mu\mathrm{m}$) & $0.25$ & $30.6$ & $10.9$ & $5.27$ & $5.74\times 10^{-14}$ \\
+Niobium Meissner $1\,\mu\mathrm{m}$ ($10^{-14}\,\mathrm{mbar}$, $1\,\mu\mathrm{m}$) & $0.10$ & $4.90$ & $\mathbf{26.0}$ & $\mathbf{31.0}$ & $9.29\times 10^{-14}$ \\
+\bottomrule
+\end{tabular*}}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper29/fig2_meissner_freefall_scaling_and_seismic_bounds.pdf}
+\caption{(a) Gravitational collapse rate $\Gamma_{\mathrm{DP}}$ versus sphere radius $R$ at fixed temperature $T$: scaling from $R = 500\,\mathrm{nm}$ to $1000\,\mathrm{nm}$ produces an $8.50\times$ jump at fixed $\Delta x = 150\,\mathrm{nm}$ (and $14.82\times$ comparing $200\,\mathrm{nm}$ vs.\ $150\,\mathrm{nm}$ splits) independently of $T$, orthogonally separating DP collapse from $T$-linear or $m$-independent channels. (b) Allowable seismic acceleration noise floor $S_a^{1/2}$ (left axis) and required free-fall drop height $h = \frac{1}{2}g t_{\mathrm{fall}}^2$ (right axis): the $0.10\,\mathrm{s}$ $1\,\mu\mathrm{m}$ Nb drop fits inside $4.9\,\mathrm{cm}$ while requiring $S_a^{1/2} < 9.29\times 10^{-14}\,\mathrm{m\,s^{-2}\,Hz^{-1/2}}$.}
+\label{fig:scaling}
+\end{figure*}
+
+\section{Seismic Bounds and Orthogonal Signal Discrimination}\label{sec:seismic}
+
+Over free-fall duration $t_{\mathrm{fall}}$, random center-of-mass inertial acceleration noise with power spectral density $S_a$ accumulates an interferometric phase variance $\langle\delta\phi_{\mathrm{vib}}^2\rangle \sim (m\Delta x/\hbar)^2 S_a t_{\mathrm{fall}}^3$. Maintaining phase stability ($\langle\delta\phi_{\mathrm{vib}}^2\rangle < 1$) fixes the maximum allowable seismic acceleration noise floor:
+\begin{equation}
+S_a^{1/2} < \frac{\hbar}{m\,\Delta x\, t_{\mathrm{fall}}^{3/2}}.
+\end{equation}
+For the compact $t_{\mathrm{fall}} = 0.10\,\mathrm{s}$ ($4.90\,\mathrm{cm}$) $1\,\mu\mathrm{m}$ niobium drop, this yields $S_a^{1/2} < 9.29\times 10^{-14}\,\mathrm{m\,s^{-2}\,Hz^{-1/2}}$ (Table~\ref{tab:freefall} and Fig.~\ref{fig:scaling}(b)), relaxing vibration isolation relative to longer $0.25\,\mathrm{s}$ diamond drops ($5.74\times 10^{-14}\,\mathrm{m\,s^{-2}\,Hz^{-1/2}}$ over $30.6\,\mathrm{cm}$).
+
+Equally critical for unambiguous discovery is distinguishing genuine Di\'osi--Penrose collapse from residual thermal drifts or CSL noise~\cite{Adler2007,Carlesso2022}:
+\begin{enumerate}
+\item \textbf{Radius \& Density Sweep at Fixed $T$:} Holding cryogenic temperature and superposition size fixed while swapping $R = 500\,\mathrm{nm}$ for $1\,\mu\mathrm{m}$ boosts $\Gamma_{\mathrm{DP}}$ by $8.50\times$ at fixed $\Delta x = 150\,\mathrm{nm}$ (and $14.82\times$ across the $150\to 200\,\mathrm{nm}$ window, Fig.~\ref{fig:scaling}(a)), while switching diamond to niobium at identical $R = 1\,\mu\mathrm{m}$ multiplies $\Gamma_{\mathrm{DP}}$ by $5.96\times$ without altering gas collision geometry.
+\item \textbf{Temperature Independence:} Scanning internal temperature across $20\,\mathrm{mK}\to 4\,\mathrm{K}$ leaves DP invariant while directly exposing any thermally activated gas outgassing or apparatus thermal-coupling systematics.
+\item \textbf{DP vs.\ CSL Separation:} Standard Adler CSL ($\lambda = 10^{-8}\,\mathrm{s}^{-1}$) predicts $\Gamma_{\mathrm{CSL}} \sim 8.5\times 10^7\text{--}1.4\times 10^9\,\mathrm{Hz}$ across these regimes (already constrained unless suppressed below $\lambda \lesssim 10^{-14}\,\mathrm{s}^{-1}$), leaving DP as the sharp benchmark target once $10^{-14}\,\mathrm{mbar}$ laserless interferometry reaches micron scales.
+\end{enumerate}
+
+\section{Consolidated Five-Source Laboratory Decoherence Budget}\label{sec:map5}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures_paper29/fig3_five_source_decoherence_budget_map.pdf}
+\caption{(a)~Full five-source environmental decoherence breakdown (optical recoil, active-trap seismic/gradient vibration, residual He gas, magnetic Johnson noise, and blackbody radiation) versus gravitational DP signal across five experimental architectures. (b)~Resulting $\mathrm{SNR}_{\mathrm{DP}} = \Gamma_{\mathrm{DP}}/\Gamma_{\mathrm{env}}$: Vienna optical tweezers suffer recoil domination ($\mathrm{SNR}=4.35\times 10^{-17}$), whereas laserless Nb-shielded free fall clears detection at $5.28$ ($1\,\mu\mathrm{m}$ diamond) and $31.0$ ($1\,\mu\mathrm{m}$ Nb), and MAQRO reaches $8.27$ ($500\,\mathrm{nm}$) to $528.2$ ($1\,\mu\mathrm{m}$).}
+\label{fig:map5}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{Five-source decoherence budget, dominant bottleneck channel, and maximum permissible gas pressure $P_{\max}$ ($\mathrm{SNR}_{\mathrm{DP}} \ge 3$) across five laboratory and space architectures (Version~2).}
+\label{tab:map5}
+{\scriptsize
+\setlength{\tabcolsep}{1.0pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc@{}}
+\toprule
+Platform ($P$ [mbar]) & $\Gamma_{\mathrm{DP}}$ [Hz] & $\Gamma_{\mathrm{gas}}$ [Hz] & $\Gamma_{\mathrm{opt}} + \Gamma_{\mathrm{seis}}$ [Hz] & $\Gamma_{\mathrm{mag}} + \Gamma_{\mathrm{bb}}$ [Hz] & Bottleneck / $P_{\max}$ [mbar] & $\mathrm{SNR}_{\mathrm{DP}}$ \\
+\midrule
+Vienna Opt.\ $\mathrm{SiO}_2$ $200\,\mathrm{nm}$ ($10^{-10}$) & $1.75{\times}10^{-3}$ & $3.32{\times}10^3$ & $4.02{\times}10^{13} + 7.62{\times}10^8$ & $0.0 + 3.22$ & Optical / No-Go & $4.4{\times}10^{-17}$ \\
+Ground Dia.\ $1\,\mu\mathrm{m}$ FF ($10^{-14}$) & $43.73$ & $8.280$ & $0 + 0$ & $4.4{\times}10^{-11} + 2.0{\times}10^{-7}$ & Gas / $1.76{\times}10^{-14}$ & $\mathbf{5.28}$ \\
+Ground Nb $1\,\mu\mathrm{m}$ FF ($10^{-14}$) & $\mathbf{259.97}$ & $8.280$ & $0 + 0$ & $0.100 + 3.7{\times}10^{-8}$ & Gas / $1.05{\times}10^{-13}$ & $\mathbf{31.02}$ \\
+MAQRO Dia.\ $500\,\mathrm{nm}$ ($10^{-16}$) & $0.171$ & $0.0207$ & $0 + 0$ & $0.0 + 2.0{\times}10^{-22}$ & Gas / $2.76{\times}10^{-16}$ & $\mathbf{8.27}$ \\
+MAQRO Dia.\ $1\,\mu\mathrm{m}$ ($10^{-16}$) & $43.73$ & $0.0828$ & $0 + 0$ & $0.0 + 7.1{\times}10^{-20}$ & Gas / $1.76{\times}10^{-14}$ & $\mathbf{528.2}$ \\
+\bottomrule
+\end{tabular*}}
+\end{table*}
+
+Extending the single-channel vacuum bounds to a simultaneous five-source model adding harmonic-trap gradient vibration $\Gamma_{\mathrm{seis}} = (m\omega_{\mathrm{trap}}^2 \Delta x / \hbar)^2 S_x$ ($S_x = 10^{-36}\,\mathrm{m^2/Hz}$, $\omega_{\mathrm{trap}} = 2\pi\times 10^5\,\mathrm{rad/s}$)~\cite{Kaltenbaek2023MAQRO} provides an exact engineering map across five platforms (Table~\ref{tab:map5} and Fig.~\ref{fig:map5}). In continuous optical traps, even assuming quantum-limited displacement stabilization ($7.62\times 10^8\,\mathrm{Hz}$ trap noise), $1064\,\mathrm{nm}$ photon recoil ($4.02\times 10^{13}\,\mathrm{Hz}$) enforces $P_{\max} = 0$ ($\mathrm{SNR}_{\mathrm{DP}} = 4.35\times 10^{-17}$). Across all four laserless free-fall geometries ($\Gamma_{\mathrm{opt}}=\Gamma_{\mathrm{seis}}=0$), residual helium gas becomes the universal bottleneck, setting $P_{\max} = 1.76\times 10^{-14}\,\mathrm{mbar}$ for $1\,\mu\mathrm{m}$ diamond ($\mathrm{SNR}=5.28$) and $1.05\times 10^{-13}\,\mathrm{mbar}$ for $1\,\mu\mathrm{m}$ Meissner Nb ($\mathrm{SNR}=31.02$). Notably, at $10^{-16}\,\mathrm{mbar}$ ($4\,\mathrm{K}$ gas shield, $20\,\mathrm{mK}$ internal), a $500\,\mathrm{nm}$ MAQRO diamond sphere ($\mathrm{SNR}=8.27$) trails a ground $1\,\mu\mathrm{m}$ Nb sphere strictly due to the $47.6\times$ $\rho^2 R^3$ mass enhancement, whereas matching radius to $1\,\mu\mathrm{m}$ in space unlocks $\mathrm{SNR}_{\mathrm{DP}} = 528.2$. Negative controls with $G=0$ or all five environmental sources turned off vanish identically to zero.
+
+\section{Conclusions}\label{sec:conclusions}
+
+Optical tweezers blind gravitational collapse on micron and sub-micron spheres by $10^{15}\text{--}10^{17}\times$, and naive isolated thermal timescales are already excluded by $3.9\times 10^{11}\times$. Switching to a laserless cryogenic free-fall architecture inside a $4\,\mathrm{K}$ niobium-shielded $10^{-14}\,\mathrm{mbar}$ chamber---using a $1\,\mu\mathrm{m}$ superconducting niobium microsphere dropped across just $4.90\,\mathrm{cm}$ ($t_{\mathrm{fall}} = 0.10\,\mathrm{s}$)---overcomes all five noise barriers simultaneously, delivering $\Gamma_{\mathrm{DP}} = 260.0\,\mathrm{Hz}$ ($\tau_{\mathrm{DP}} = 3.85\,\mathrm{ms}$) at $\mathrm{SNR}_{\mathrm{DP}} = 31.0$ ($P_{\max} = 1.05\times 10^{-13}\,\mathrm{mbar}$), while a $1\,\mu\mathrm{m}$ space upgrade reaches $\mathrm{SNR}_{\mathrm{DP}} = 528.2$.
+
+\begin{thebibliography}{14}
+\sloppy
+\bibitem{Diosi1987} L.~Di\'osi, ``A universal master equation for the gravitational violation of quantum mechanics,'' \href{https://doi.org/10.1016/0375-9601(87)90681-5}{Phys.\ Lett.\ A \textbf{120}, 377 (1987)}.
+\bibitem{Penrose1996} R.~Penrose, ``On gravity's role in quantum state reduction,'' \href{https://doi.org/10.1007/BF02105068}{Gen.\ Relativ.\ Gravit.\ \textbf{28}, 581 (1996)}.
+\bibitem{Bassi2013} A.~Bassi, K.~Lochan, S.~Satin, T.~P.~Singh, and H.~Ulbricht, ``Models of wave-function collapse, underlying theories, and experimental tests,'' \href{https://doi.org/10.1103/RevModPhys.85.471}{Rev.\ Mod.\ Phys.\ \textbf{85}, 471 (2013)}.
+\bibitem{Ghirardi1990} G.~C.~Ghirardi, P.~Pearle, and A.~Rimini, ``Markov processes in Hilbert space and continuous spontaneous localization of systems of identical particles,'' \href{https://doi.org/10.1103/PhysRevA.42.78}{Phys.\ Rev.\ A \textbf{42}, 78 (1990)}.
+\bibitem{Adler2007} S.~L.~Adler, ``Lower and upper bounds on CSL parameters from latent image formation and IGM heating,'' \href{https://doi.org/10.1088/1751-8113/40/12/S03}{J.\ Phys.\ A \textbf{40}, 2935 (2007)}.
+\bibitem{Carlesso2022} M.~Carlesso \emph{et al.}, ``Present status and future challenges of non-interferometric tests of collapse models,'' \href{https://doi.org/10.1038/s41567-021-01489-5}{Nat.\ Phys.\ \textbf{18}, 243 (2022)}.
+\bibitem{Fein2019} Y.~Y.~Fein \emph{et al.}, ``Quantum superposition of molecules beyond 25 kDa,'' \href{https://doi.org/10.1038/s41567-019-0663-9}{Nat.\ Phys.\ \textbf{15}, 1242 (2019)}.
+\bibitem{RomeroIsart2011} O.~Romero-Isart, A.~C.~Pflanzer, F.~Blaser, R.~Kaltenbaek, N.~Kiesel, M.~Aspelmeyer, and J.~I.~Cirac, ``Large quantum superpositions and interference of massive nanometer-sized objects,'' \href{https://doi.org/10.1103/PhysRevLett.107.020405}{Phys.\ Rev.\ Lett.\ \textbf{107}, 020405 (2011)}.
+\bibitem{Hornberger2012} K.~Hornberger, S.~Gerlich, P.~Haslinger, S.~Nimmrichter, and M.~Arndt, ``Colloquium: Quantum interference of clusters and molecules,'' \href{https://doi.org/10.1103/RevModPhys.84.157}{Rev.\ Mod.\ Phys.\ \textbf{84}, 157 (2012)}.
+\bibitem{Donadi2021} S.~Donadi, K.~Piscicchia, C.~Curceanu, L.~Di\'osi, M.~Laubenstein, and A.~Bassi, ``Underground test of gravity-related wave function collapse,'' \href{https://doi.org/10.1038/s41567-020-1008-4}{Nat.\ Phys.\ \textbf{17}, 74 (2021)}.
+\bibitem{Pino2018} H.~Pino, J.~Prat-Camps, K.~Sinha, B.~P.~Venkatesh, and O.~Romero-Isart, ``On-chip quantum interference of a superconducting microsphere,'' \href{https://doi.org/10.1088/2058-9565/aa9d15}{Quantum Sci.\ Technol.\ \textbf{3}, 025001 (2018)}.
+\bibitem{Hofer2023} J.~Hofer \emph{et al.}, ``High-$Q$ magnetic levitation and control of superconducting microspheres at millikelvin temperatures,'' \href{https://doi.org/10.1103/PhysRevLett.131.043603}{Phys.\ Rev.\ Lett.\ \textbf{131}, 043603 (2023)}.
+\bibitem{Sellner2017} C.~Sellner \emph{et al.}, ``Improved limit on the directly measured antiproton lifetime,'' \href{https://doi.org/10.1088/1367-2630/aa7e73}{New J.\ Phys.\ \textbf{19}, 083023 (2017)}.
+\bibitem{Henkel1999} C.~Henkel, S.~P\"otting, and M.~Wilkens, ``Loss and heating of particles in small and noisy traps,'' \href{https://doi.org/10.1007/s003400050823}{Appl.\ Phys.\ B \textbf{69}, 379 (1999)}.
+\bibitem{Kaltenbaek2023MAQRO} R.~Kaltenbaek \emph{et al.}, ``Research campaign: Macroscopic quantum resonators (MAQRO),'' \href{https://doi.org/10.1088/2058-9565/aca3cd}{Quantum Sci.\ Technol.\ \textbf{8}, 014006 (2023)}.
+\end{thebibliography}
+
+\end{document}

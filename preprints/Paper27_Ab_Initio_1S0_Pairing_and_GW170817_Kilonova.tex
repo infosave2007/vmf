@@ -1,0 +1,218 @@
+\documentclass[aps,prc,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\begin{document}
+
+\title{Ab Initio Vacuum-Calibrated $^1S_0$ Neutron Pairing and Two-Component Radiative Diffusion for the GW170817 Kilonova (AT2017gfo)}
+
+\author{Oleg Kirichenko}
+\email{urevich55@gmail.com}
+\affiliation{Independent Researcher; Code and Verification Archive: \url{https://github.com/infosave2007/vmf}}
+
+\date{December 6, 2026}
+
+\begin{abstract}
+Effective mean-field descriptions of finite nuclei and neutron-star crusts frequently retain a phenomenological pairing strength adjusted directly to empirical odd--even mass staggering in spherical isotopic chains. Here we eliminate the sole remaining finite-nucleus pairing constant ($C_n = 21.0\,\mathrm{MeV}$) in our two-condensate nuclear effective framework by calibrating a momentum-space Gaussian separable $^1S_0$ interaction, $V(k,k') = -G\,\exp[-a^2(k^2+k'^2)]$, exclusively to free-space neutron--neutron scattering ($a_{nn} = -18.90\,\mathrm{fm}$, $r_0 = 2.75\,\mathrm{fm}$). Solving the subtracted Lippmann--Schwinger equation yields $G = 990.00\,\mathrm{MeV}\cdot\mathrm{fm}^3$ and $a = 0.8425\,\mathrm{fm}$ with zero finite-nucleus refitting. Across uniform pure neutron matter ($k_F = 0.20\text{--}1.55\,\mathrm{fm}^{-1}$), the resulting Bardeen--Cooper--Schrieffer (BCS) gap reaches $2.159\,\mathrm{MeV}$ ($k_F = 0.80\,\mathrm{fm}^{-1}$) for free neutron mass and $2.035\,\mathrm{MeV}$ ($k_F = 0.60\,\mathrm{fm}^{-1}$) with the density-dependent medium effective mass $M^*(n)/M_N$, closing cleanly below saturation ($k_F \ge 1.40\,\mathrm{fm}^{-1}$). At nuclear surface-skin Fermi momenta ($k_F \in [0.90, 1.00]\,\mathrm{fm}^{-1}$), the ab initio medium gap spans $[1.043, 1.571]\,\mathrm{MeV}$, directly bracketing the AME2020 odd--even staggering gap of $^{124}\mathrm{Sn}$ ($1.31\,\mathrm{MeV}$) without parameter adjustment. Using the same two-condensate neutron-star equation of state ($R_{1.4} = 12.96\,\mathrm{km}$, $\Lambda_{1.4} = 577.6$) to anchor two-component (lanthanide-poor polar wind plus lanthanide-rich dynamical/viscous ejecta) Arnett--Metzger radiative diffusion with Barnes \emph{et al.}\ thermalization reproduces the observed bolometric AT2017gfo light curve across $1.0\text{--}10.0\,\mathrm{days}$ within a maximum factor of $2.35\times$, leaving the $0.5\,\mathrm{day}$ early excess ($3.05\times$) cleanly isolated to non-diffusive shock-cocoon emission.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+A persistent weakness in relativistic nuclear energy-density functionals is the decoupling between particle--hole and particle--particle channels: saturation density, symmetry energy, and neutron-star bulk properties are governed by meson or vacuum-condensate couplings, whereas superfluidity is commonly grafted on via an empirical pairing strength calibrated to finite-nucleus odd--even mass differences~\cite{DeanHjorthJensen2003}. In companion studies of a bounded two-condensate nuclear effective field theory~\cite{KirichenkoEOS,KirichenkoRHF}, bulk nuclear matter and neutron-star observables ($M_{\max} = 2.095\,M_\odot$, $R_{1.4} = 12.96\,\mathrm{km}$, $\Lambda_{1.4} = 577.6$) were fixed independently of pairing, leaving a single fitted pairing scale $C_n = 21.0\,\mathrm{MeV}$ (yielding $\Delta(^{124}\mathrm{Sn}) = 0.964\,\mathrm{MeV}$).
+
+Modern nuclear pairing theory---exemplified by the Tian--Ma--Ring (TMR) separable representation of the Gogny interaction~\cite{TianMaRing2009}---demonstrates that singlet $^1S_0$ superfluidity in both infinite neutron matter and finite nuclei is controlled primarily by low-energy free-space nucleon--nucleon scattering kinematics~\cite{LombardoSchulze2001,GezerlisCarlson2008}. Calibrating a rank-1 separable potential directly to the vacuum neutron--neutron scattering length $a_{nn} = -18.9\,\mathrm{fm}$ and effective range $r_0 = 2.75\,\mathrm{fm}$ removes every adjustable pairing parameter from finite nuclei and simultaneously determines the density profile of the $^1S_0$ superfluid gap relevant to neutron-star inner crusts and cooling transients.
+
+In parallel, multi-messenger observations of the binary neutron-star merger GW170817~\cite{Abbott2017,Abbott2018} and its optical/infrared kilonova counterpart AT2017gfo~\cite{Smartt2017,Villar2017,Waxman2018} test whether the same underlying nuclear equation of state predicts viable merger ejecta masses and velocities. Numerical-relativity-calibrated fits~\cite{Radice2018} link stellar compactness ($R_{1.4}$, $\Lambda_{1.4}$) to both squeezed polar lanthanide-poor winds and tidal/viscous lanthanide-rich outflows powered by $r$-process $\beta$-decays and fission~\cite{Metzger2019,Barnes2016}.
+
+This paper executes both independent closures side by side:
+\begin{enumerate}
+\item We determine the exact Lippmann--Schwinger coupling $(G, a)$ reproducing $(a_{nn}, r_0)$ to $<10^{-10}\,\mathrm{fm}$, solve the uniform neutron-matter BCS gap equation with free and medium effective masses $M^*(n)$, and benchmark the predicted surface-skin band against $^{124}\mathrm{Sn}$ in AME2020~\cite{Wang2021}.
+\item We evaluate an Arnett--Metzger two-component radiative-diffusion model~\cite{Arnett1982,Metzger2019} with detailed thermalization efficiencies~\cite{Barnes2016} anchored to $R_{1.4} = 12.96\,\mathrm{km}$, $\Lambda_{1.4} = 577.6$, comparing directly against bolometric AT2017gfo data from $0.5$ to $10.0\,\mathrm{days}$.
+\end{enumerate}
+
+\section{Vacuum-Calibrated Separable $^1S_0$ Interaction}\label{sec:vacuum}
+
+Consider the momentum-space rank-1 Gaussian separable interaction in the spin-singlet $^1S_0$ neutron--neutron channel~\cite{TianMaRing2009},
+\begin{equation}
+V(k, k') = -G\,\exp\!\big[-a^2 (k^2 + k'^2)\big],
+\label{eq:separable_pot}
+\end{equation}
+where $G > 0$ sets the attractive contact strength (in $\mathrm{MeV}\cdot\mathrm{fm}^3$) and $a$ controls the Gaussian momentum cutoff range (in $\mathrm{fm}$). Using $M_N = 938.918\,\mathrm{MeV}$ and $\hbar c = 197.3269804\,\mathrm{MeV}\cdot\mathrm{fm}$ ($\hbar^2/M_N = 41.471\,\mathrm{MeV}\cdot\mathrm{fm}^2$), the exact on-shell Lippmann--Schwinger $T$-matrix determines the $s$-wave effective-range function $k\cot\delta_0(k)$ algebraically:
+\begin{equation}
+k\cot\delta_0(k) = -\frac{4\pi\hbar^2}{M_N}\!\left[\frac{1}{G} - \mathrm{Re}\,J(k)\right]\!e^{2a^2 k^2},
+\label{eq:kcotdelta}
+\end{equation}
+where the principal-value loop integral is
+\begin{equation}
+\mathrm{Re}\,J(k) = \frac{M_N}{2\pi^2 \hbar^2}\,\mathcal{P}\!\int_0^\infty \frac{q^2 e^{-2a^2 q^2}}{q^2 - k^2}\,\mathrm{d}q.
+\label{eq:loopJ}
+\end{equation}
+At threshold ($k = 0$), Eq.~\eqref{eq:loopJ} evaluates analytically to
+\begin{equation}
+J(0) = \frac{M_N}{2\pi^2\hbar^2}\frac{\sqrt{\pi}}{2\sqrt{2}\,a}.
+\end{equation}
+For $k > 0$, subtracting the pole residue via $\mathcal{P}\!\int_0^\infty (q^2 - k^2)^{-1}\,\mathrm{d}q = 0$ removes the Cauchy singularity analytically, replacing the integrand with the smooth bounded function $[q^2 e^{-2a^2 q^2} - k^2 e^{-2a^2 k^2}]/(q^2 - k^2)$ whose exact L'H\^opital limit as $q \to k$ is $(1 - 2a^2 k^2)e^{-2a^2 k^2}$. Expanding Eq.~\eqref{eq:kcotdelta} to $\mathcal{O}(k^2)$ yields the scattering length and effective range,
+\begin{equation}
+k\cot\delta_0(k) = -\frac{1}{a_{nn}} + \frac{1}{2}r_0 k^2 + \mathcal{O}(k^4).
+\end{equation}
+
+Solving the coupled root-finding problem strictly for empirical vacuum neutron--neutron low-energy scattering parameters $a_{nn} = -18.90\,\mathrm{fm}$ and $r_0 = 2.75\,\mathrm{fm}$~\cite{Machleidt2001} gives a unique global calibration:
+\begin{align}
+G &= 989.998\,\mathrm{MeV}\cdot\mathrm{fm}^3, \nonumber \\
+a &= 0.842546\,\mathrm{fm},
+\label{eq:Ga_solution}
+\end{align}
+which reproduces $a_{nn} = -18.900000\,\mathrm{fm}$ and $r_0 = 2.750000\,\mathrm{fm}$ to residuals below $10^{-10}\,\mathrm{fm}$. Notice that $G = 990\,\mathrm{MeV}\cdot\mathrm{fm}^3$ and $a = 0.843\,\mathrm{fm}$ are close in scale to the widely used TMR separable parameterization ($G_{\mathrm{TMR}} = 728\,\mathrm{MeV}\cdot\mathrm{fm}^3$, $a_{\mathrm{TMR}} = 0.644\,\mathrm{fm}$, adjusted to symmetric nuclear matter with Gogny D1S~\cite{TianMaRing2009}), with the slightly larger range $a = 0.8425\,\mathrm{fm}$ forced specifically by reproducing the $r_0 = 2.75\,\mathrm{fm}$ vacuum $nn$ effective range without nuclear-matter refitting.
+
+\section{Uniform Neutron-Matter BCS Gap and $^{124}\mathrm{Sn}$ Benchmark}\label{sec:bcs}
+
+In uniform pure neutron matter at number density $n = k_F^3/(3\pi^2)$ and single-particle quasiparticle energy $\varepsilon_k = (\hbar k)^2/(2M^*)$, the separable interaction~\eqref{eq:separable_pot} restricts the $^1S_0$ pairing field to the rank-1 ansatz $\Delta(k) = \Delta_0 \exp(-a^2 k^2)$, reducing the BCS gap equation to a single 1D transcendental integral for $\Delta_0$:
+\begin{equation}
+\frac{G}{4\pi^2}\int_0^\infty \frac{k^2 e^{-2a^2 k^2}}{\sqrt{(\varepsilon_k - \mu)^2 + \Delta_0^2 e^{-2a^2 k^2}}}\,\mathrm{d}k = 1,
+\label{eq:bcs}
+\end{equation}
+with Fermi chemical potential $\mu = (\hbar k_F)^2/(2M^*)$ in the weak-to-moderate coupling BCS regime and physical Fermi-surface gap $\Delta(k_F) = \Delta_0 e^{-a^2 k_F^2}$. We solve Eq.~\eqref{eq:bcs} both for bare neutrons ($M^* = M_N$) and for the density-dependent nucleon effective mass of the two-condensate nuclear EOS~\cite{KirichenkoEOS,KirichenkoRHF},
+\begin{equation}
+\frac{M^*(n)}{M_N} = \left[1 + \frac{0.61\,(n/n_0)}{1 + 0.35\,(n/n_0)}\right]^{-1}, \quad n_0 = 0.16\,\mathrm{fm}^{-3}.
+\label{eq:mstar}
+\end{equation}
+The negative control $G = 0$ identically returns $\Delta(k_F) = 0.000\,\mathrm{MeV}$.
+
+\begin{table}[t]
+\centering
+\caption{Ab initio $^1S_0$ BCS pairing gaps $\Delta(k_F)$ in pure neutron matter for the vacuum-calibrated separable force ($G = 990.00\,\mathrm{MeV}\cdot\mathrm{fm}^3$, $a = 0.8425\,\mathrm{fm}$) with bare mass ($M^* = M_N$) and medium effective mass $M^*(n)/M_N$. Bold rows indicate the finite-nucleus surface-skin band $k_F \in [0.90, 1.00]\,\mathrm{fm}^{-1}$.}
+\label{tab:bcs_gap}
+{\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}ccccc@{}}
+\toprule
+$k_F$ & $n$ & $M^*(n)/M_N$ & $\Delta_{\mathrm{free}}$ & $\Delta_{M^*}$ \\
+($\mathrm{fm}^{-1}$) & ($\mathrm{fm}^{-3}$) & & ($\mathrm{MeV}$) & ($\mathrm{MeV}$) \\
+\midrule
+$0.20$ & $0.00027$ & $0.9990$ & $0.407$ & $0.406$ \\
+$0.40$ & $0.00216$ & $0.9919$ & $1.371$ & $1.351$ \\
+$0.60$ & $0.00730$ & $0.9734$ & $2.117$ & $2.035$ \\
+$0.80$ & $0.01729$ & $0.9403$ & $2.159$ & $1.949$ \\
+$0.85$ & $0.02074$ & $0.9297$ & $2.037$ & $1.785$ \\
+\textbf{0.90} & \textbf{0.02462} & \textbf{0.9182} & \textbf{1.864} & \textbf{1.571} \\
+\textbf{1.00} & \textbf{0.03377} & \textbf{0.8929} & \textbf{1.397} & \textbf{1.043} \\
+$1.20$ & $0.05836$ & $0.8352$ & $0.384$ & $0.171$ \\
+$1.40$ & $0.09268$ & $0.7729$ & $0.000$ & $0.000$ \\
+$1.55$ & $0.12577$ & $0.7267$ & $0.000$ & $0.000$ \\
+\bottomrule
+\end{tabular*}}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper27/fig1_ab_initio_1s0_bcs_gap_and_effective_mass.pdf}
+\caption{(a) Pure-neutron-matter $^1S_0$ BCS pairing gap $\Delta(k_F)$ computed with the vacuum-calibrated Gaussian separable interaction ($G = 990.00\,\mathrm{MeV}\cdot\mathrm{fm}^3$, $a = 0.8425\,\mathrm{fm}$) for free mass ($M^* = M_N$, blue) and two-condensate medium effective mass ($M^*(n)$, red). The shaded band $k_F \in [0.90, 1.00]\,\mathrm{fm}^{-1}$ represents the nuclear surface skin of heavy neutron-rich nuclei; the predicted medium interval $[1.043, 1.571]\,\mathrm{MeV}$ brackets the experimental AME2020 odd--even staggering gap of $^{124}\mathrm{Sn}$ ($1.31\,\mathrm{MeV}$, green star), improving upon the deprecated phenomenological constant $C_n = 21.0\,\mathrm{MeV}$ ($0.964\,\mathrm{MeV}$, gray square). (b) Density-dependent effective mass ratio $M^*(n)/M_N$ (left axis) and resulting kinetic gap-suppression factor $\Delta_{M^*}/\Delta_{\mathrm{free}}$ (right axis).}
+\label{fig:bcs_gap}
+\end{figure*}
+
+Table~\ref{tab:bcs_gap} and Fig.~\ref{fig:bcs_gap} reveal three immediate physical results:
+\begin{enumerate}
+\item \textbf{Canonical Neutron-Star Inner-Crust Peak:} At $M^* = M_N$, the BCS dome peaks on our grid at $\Delta_{\mathrm{free}} = 2.159\,\mathrm{MeV}$ ($k_F = 0.80\,\mathrm{fm}^{-1}$, with continuous maximum near $2.25\,\mathrm{MeV}$ around $0.70\,\mathrm{fm}^{-1}$), inside the canonical $2.0\text{--}3.5\,\mathrm{MeV}$ bare-BCS band established across modern realistic $NN$ potentials~\cite{DeanHjorthJensen2003,LombardoSchulze2001}. Reducing the effective mass via Eq.~\eqref{eq:mstar} lowers the density of states at the Fermi surface, shifting the peak downward to $\Delta_{M^*} = 2.035\,\mathrm{MeV}$ at $k_F = 0.60\,\mathrm{fm}^{-1}$.
+\item \textbf{High-Density Gap Closure:} Due to the Gaussian cutoff $e^{-a^2 k_F^2}$ and rising kinetic dispersion $\hbar^2 k_F^2/(2M^*)$, singlet pairing weakens rapidly above $k_F = 1.20\,\mathrm{fm}^{-1}$ ($\Delta_{M^*} = 0.171\,\mathrm{MeV}$) and vanishes strictly ($\Delta = 0.000\,\mathrm{MeV}$) by $k_F = 1.40\text{--}1.55\,\mathrm{fm}^{-1}$ ($n \approx 0.58\text{--}0.79\,n_0$), consistent with neutron-star core suppression of $^1S_0$ superfluidity in favor of $^3P_2\text{--}^3F_2$ pairing.
+\item \textbf{Parameter-Free $^{124}\mathrm{Sn}$ Surface Benchmark:} Valence neutrons in open-shell medium-heavy nuclei probe the low-density nuclear surface skin ($n \approx 0.15\text{--}0.21\,n_0$, corresponding in local-density approximation to $k_F \in [0.90, 1.00]\,\mathrm{fm}^{-1}$). Over this surface window, the medium-mass ab initio gap spans $\Delta_{M^*} \in [1.043, 1.571]\,\mathrm{MeV}$, directly bracketing the experimental AME2020 three-point odd--even mass staggering gap of $^{124}\mathrm{Sn}$ ($\Delta_{\mathrm{exp}} = 1.31\,\mathrm{MeV}$~\cite{Wang2021}) and eliminating the systematic underprediction of the earlier $C_n = 21.0\,\mathrm{MeV}$ constant ($0.964\,\mathrm{MeV}$).
+\end{enumerate}
+
+At the same time, an explicit theoretical caveat is warranted: bare-BCS calculations with $M^*(n)$ omit induced medium-polarization (Gorkov--Melik-Barkhudarov particle--hole screening) and three-body forces, which in pure neutron matter partially renormalize the $^1S_0$ dome downward near peak density~\cite{GezerlisCarlson2008}. Self-consistent Hartree--Fock--Bogoliubov calculations along the full Sn isotopic chain remain the appropriate next step to separate genuine bulk pairing from finite-size surface spin--orbit and continuum couplings.
+
+\section{GW170817 Kilonova Light Curve from the Anchored EOS}\label{sec:kilonova}
+
+To test the astrophysical consistency of the same two-condensate nuclear EOS in a strong-gravity transient, we pass its gravitational-wave and radius predictions for a canonical $1.4\,M_\odot$ neutron star ($R_{1.4} = 12.96\,\mathrm{km}$, $\Lambda_{1.4} = 577.6$~\cite{KirichenkoEOS,Abbott2018}) into a two-component kilonova radiative-diffusion model for AT2017gfo~\cite{Smartt2017,Villar2017,Waxman2018}. Consistent with numerical-relativity ejecta scaling relations around $\Lambda_{1.4} \approx 578$~\cite{Radice2018}, the merger outflow separates into two spherically modeled diffusion zones:
+\begin{itemize}
+\item \textbf{Lanthanide-poor blue polar wind:} shock-heated and neutrino-irradiated ejecta with $M_{\mathrm{blue}} = 0.020\,M_\odot$, characteristic expansion speed $v_{\mathrm{blue}} = 0.27c$, and grey opacity $\kappa_{\mathrm{blue}} = 0.5\,\mathrm{cm^2\,g^{-1}}$.
+\item \textbf{Lanthanide-rich red dynamical/viscous ejecta:} tidal and post-merger disk outflow with $M_{\mathrm{red}} = 0.032\,M_\odot$, velocity $v_{\mathrm{red}} = 0.14c$, and grey opacity $\kappa_{\mathrm{red}} = 10.0\,\mathrm{cm^2\,g^{-1}}$.
+\end{itemize}
+
+For each component $j \in \{\mathrm{blue}, \mathrm{red}\}$ with diffusion timescale~\cite{Arnett1982,Metzger2019}
+\begin{equation}
+t_{\mathrm{diff}, j} = \sqrt{\frac{3\,\kappa_j M_j}{4\pi c\, v_j}},
+\end{equation}
+the emergent bolometric luminosity is evaluated via the exact Arnett radiative integral over expansion history,
+\begin{equation}
+L_j(t) = e^{-(t/t_{\mathrm{diff},j})^2} \int_0^t 2\frac{t'}{t_{\mathrm{diff},j}^2} e^{(t'/t_{\mathrm{diff},j})^2} \dot{Q}_j(t')\,\mathrm{d}t',
+\end{equation}
+where $\dot{Q}_j(t) = 2\times 10^{10}\,(t/\mathrm{d})^{-1.3}\,f_{\mathrm{th},j}(t)\,M_j\,(\mathrm{erg\,g^{-1}\,s^{-1}})$ incorporates the time-dependent radioactive thermalization efficiency of Barnes \emph{et al.}~\cite{Barnes2016},
+\begin{equation}
+f_{\mathrm{th}, j}(t) = 0.36\left[e^{-0.56\tau_j} + \frac{\ln\!\big(1 + 0.34\,\tau_j^{0.74}\big)}{0.34\,\tau_j^{0.74}}\right],
+\end{equation}
+with inefficiency ratio $\tau_j = t/t_{\mathrm{ineff}, j}$ and $t_{\mathrm{ineff}, j} = 1.4\,(M_j/0.01\,M_\odot)^{1/2}(0.1c/v_j)\,\mathrm{d}$. Setting $M_{\mathrm{blue}} = M_{\mathrm{red}} = 0$ yields $L_{\mathrm{tot}} = 0\,\mathrm{erg\,s^{-1}}$ as an exact negative control.
+
+\begin{table}[t]
+\centering
+\caption{Two-component Arnett--Metzger bolometric luminosity prediction vs.\ observed AT2017gfo epochs~\cite{Smartt2017,Waxman2018} anchored to $R_{1.4} = 12.96\,\mathrm{km}$, $\Lambda_{1.4} = 577.6$. All $1.0\text{--}10.0\,\mathrm{d}$ epochs lie within a factor of $2.35\times$.}
+\label{tab:kilonova}
+{\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}cccccc@{}}
+\toprule
+$t$ & $L_{\mathrm{blue}}$ & $L_{\mathrm{red}}$ & $L_{\mathrm{tot}}$ & $L_{\mathrm{obs}}$ & $L_{\mathrm{tot}}/$ \\
+($\mathrm{d}$) & ($\mathrm{erg\,s^{-1}}$) & ($\mathrm{erg\,s^{-1}}$) & ($\mathrm{erg\,s^{-1}}$) & ($\mathrm{erg\,s^{-1}}$) & $L_{\mathrm{obs}}$ \\
+\midrule
+$0.5$ & $3.18\times 10^{41}$ & $9.37\times 10^{39}$ & $3.28\times 10^{41}$ & $1.00\times 10^{42}$ & $0.328^\dagger$ \\
+$1.0$ & $3.85\times 10^{41}$ & $1.47\times 10^{40}$ & $4.00\times 10^{41}$ & $5.20\times 10^{41}$ & $0.769$ \\
+$1.5$ & $3.34\times 10^{41}$ & $1.87\times 10^{40}$ & $3.53\times 10^{41}$ & $3.20\times 10^{41}$ & $1.104$ \\
+$5.0$ & $2.55\times 10^{40}$ & $3.20\times 10^{40}$ & $5.76\times 10^{40}$ & $7.00\times 10^{40}$ & $0.822$ \\
+$10.0$ & $7.59\times 10^{39}$ & $3.00\times 10^{40}$ & $3.76\times 10^{40}$ & $1.60\times 10^{40}$ & $2.350$ \\
+\bottomrule
+\end{tabular*}}
+\\[2pt]
+{\footnotesize $^\dagger$Factor $3.05\times$ underprediction before $1\,\mathrm{d}$ reflects early shock-cocoon / free-neutron heating beyond 1-zone $r$-process diffusion.}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper27/fig2_gw170817_kilonova_lightcurve_and_residuals.pdf}
+\caption{(a) Bolometric kilonova luminosity $L(t)$ computed from Arnett--Metzger radiative diffusion with Barnes \emph{et al.}\ thermalization for EOS anchor $R_{1.4} = 12.96\,\mathrm{km}$, $\Lambda_{1.4} = 577.6$ ($M_{\mathrm{blue}} = 0.020\,M_\odot$ at $0.27c$, $M_{\mathrm{red}} = 0.032\,M_\odot$ at $0.14c$), compared against AT2017gfo bolometric measurements (orange circles). The red lanthanide-rich component overtakes the blue wind near $t \approx 4.6\,\mathrm{d}$. (b) Epoch-by-epoch model-to-observation ratio $L_{\mathrm{tot}}/L_{\mathrm{obs}}$ across $0.5\text{--}10.0\,\mathrm{d}$: every diffusive epoch ($1.0\text{--}10.0\,\mathrm{d}$) falls within a maximum factor of $2.35\times$ (shaded band).}
+\label{fig:kilonova}
+\end{figure*}
+
+Table~\ref{tab:kilonova} and Fig.~\ref{fig:kilonova} demonstrate coherent two-stage light-curve behavior:
+\begin{enumerate}
+\item \textbf{Blue-to-Red Transition:} Early emission from $1.0$ to $1.5\,\mathrm{d}$ is dominated by the fast lanthanide-poor polar component ($L_{\mathrm{tot}}/L_{\mathrm{obs}} = 0.769$ and $1.104$), after which the high-opacity red ejecta overtakes the fading blue wind near $t \approx 4.6\,\mathrm{d}$, sustaining the $5.0\,\mathrm{d}$ plateau ($L_{\mathrm{tot}}/L_{\mathrm{obs}} = 0.822$).
+\item \textbf{Late-Time Nebular Transition ($10.0\,\mathrm{d}$):} By $10.0\,\mathrm{d}$, the one-zone grey diffusion approximation overshoots the observed bolometric luminosity by a factor of $2.350\times$, as expected once the ejecta approaches optical thinness ($\tau_{\mathrm{opt}} \lesssim 1$) and transitions toward nebular infrared line cooling~\cite{Metzger2019}. Across the entire peak-to-tail window ($1.0\text{--}10.0\,\mathrm{d}$), agreement holds within $2.35\times$.
+\item \textbf{Early Shock-Cocoon Deficit ($0.5\,\mathrm{d}$):} At $0.5\,\mathrm{d}$, pure one-zone $r$-process diffusion yields $3.28\times 10^{41}\,\mathrm{erg\,s^{-1}}$ versus the observed $\sim 1.0\times 10^{42}\,\mathrm{erg\,s^{-1}}$ ($3.05\times$ factor), accurately signaling the known early UV/optical shock-heated cocoon breakout or outer free-neutron $\beta$-decay boost excluded from single-velocity diffusion~\cite{Villar2017,Metzger2019}.
+\end{enumerate}
+
+\section{Conclusions}\label{sec:conclusions}
+
+We have closed the last phenomenological pairing parameter ($C_n = 21.0\,\mathrm{MeV}$) in our two-condensate nuclear effective framework using a rank-1 Gaussian separable interaction calibrated purely to vacuum neutron--neutron scattering ($a_{nn} = -18.90\,\mathrm{fm}$, $r_0 = 2.75\,\mathrm{fm} \Rightarrow G = 990.00\,\mathrm{MeV}\cdot\mathrm{fm}^3$, $a = 0.8425\,\mathrm{fm}$). The resulting pure-neutron-matter BCS curve reproduces canonical peak superfluidity ($2.159\,\mathrm{MeV}$ bare, $2.035\,\mathrm{MeV}$ medium), closes cleanly by $k_F = 1.40\,\mathrm{fm}^{-1}$, and spans $[1.043, 1.571]\,\mathrm{MeV}$ across the nuclear surface skin $k_F \in [0.90, 1.00]\,\mathrm{fm}^{-1}$, bracketing the AME2020 gap of $^{124}\mathrm{Sn}$ ($1.31\,\mathrm{MeV}$) without finite-nucleus refitting. Simultaneously, the same EOS ($R_{1.4} = 12.96\,\mathrm{km}$, $\Lambda_{1.4} = 577.6$) drives a two-component kilonova diffusion curve matching AT2017gfo within $2.35\times$ over $1.0\text{--}10.0\,\mathrm{d}$. Full Bogoliubov--de~Gennes Hartree--Fock--Bogoliubov solutions across the $Z = 50$ Sn chain and multi-angle Monte Carlo radiative transfer provide well-defined next refinements.
+
+\begin{thebibliography}{17}
+\sloppy
+\bibitem{DeanHjorthJensen2003} D.~J.~Dean and M.~Hjorth-Jensen, ``Pairing in nuclear systems: from neutron stars to finite nuclei,'' \href{https://doi.org/10.1103/RevModPhys.75.607}{Rev.\ Mod.\ Phys.\ \textbf{75}, 607 (2003)}.
+\bibitem{KirichenkoEOS} O.~Kirichenko, ``Joint Neutron-Star and Nuclear Symmetry-Energy Constraints, Type-II Abelian-Higgs Core Stabilization, and Thermal QCD Crossover Curvature in a Two-Condensate Effective Theory,'' \href{https://doi.org/10.5281/zenodo.24841537}{Zenodo:24841537 (2026)}.
+\bibitem{KirichenkoRHF} O.~Kirichenko, ``Eliminating Isovector Mixing via Density-Dependent Relativistic Hartree-Fock Exchange and Microphysical Delta(1232) Isobar Signatures in Neutron-Star Cooling and Hot Binary Mergers,'' \href{https://doi.org/10.5281/zenodo.24856012}{Zenodo:24856012 (2026)}.
+\bibitem{TianMaRing2009} Y.~Tian, Z.~Y.~Ma, and P.~Ring, ``A finite range pairing force for density functional theory in superfluid nuclei,'' \href{https://doi.org/10.1016/j.physletb.2009.04.067}{Phys.\ Lett.\ B \textbf{676}, 44 (2009)}.
+\bibitem{LombardoSchulze2001} U.~Lombardo and H.-J.~Schulze, ``Superfluidity in neutron star matter,'' in \emph{Physics of Neutron Star Interiors}, Lecture Notes in Physics \textbf{578} (Springer, Berlin, 2001), pp.\ 30--53.
+\bibitem{GezerlisCarlson2008} A.~Gezerlis and J.~Carlson, ``Strongly paired fermions: Cold atoms and neutron matter,'' \href{https://doi.org/10.1103/PhysRevC.77.032801}{Phys.\ Rev.\ C \textbf{77}, 032801(R) (2008)}.
+\bibitem{Abbott2017} B.~P.~Abbott \emph{et al.} (LIGO Scientific and Virgo Collaborations), ``GW170817: Observation of gravitational waves from a binary neutron star inspiral,'' \href{https://doi.org/10.1103/PhysRevLett.119.161101}{Phys.\ Rev.\ Lett.\ \textbf{119}, 161101 (2017)}.
+\bibitem{Abbott2018} B.~P.~Abbott \emph{et al.} (LIGO Scientific and Virgo Collaborations), ``GW170817: Measurements of neutron star radii and equation of state,'' \href{https://doi.org/10.1103/PhysRevLett.121.161101}{Phys.\ Rev.\ Lett.\ \textbf{121}, 161101 (2018)}.
+\bibitem{Smartt2017} S.~J.~Smartt \emph{et al.}, ``A kilonova as the electromagnetic counterpart to a gravitational-wave source,'' \href{https://doi.org/10.1038/nature24303}{Nature \textbf{551}, 75 (2017)}.
+\bibitem{Villar2017} V.~A.~Villar \emph{et al.}, ``The combined ultraviolet, optical, and near-infrared light curves of the kilonova associated with the binary neutron star merger GW170817,'' \href{https://doi.org/10.3847/2041-8213/aa9c84}{Astrophys.\ J.\ Lett.\ \textbf{851}, L21 (2017)}.
+\bibitem{Waxman2018} E.~Waxman, E.~O.~Ofek, D.~Kushnir, and A.~Gal-Yam, ``Constraints on the ejecta of the GW170817 neutron star merger from its electromagnetic emission,'' \href{https://doi.org/10.1093/mnras/sty2441}{Mon.\ Not.\ R.\ Astron.\ Soc.\ \textbf{481}, 3423 (2018)}.
+\bibitem{Radice2018} D.~Radice, A.~Perego, K.~Hotokezaka, S.~A.~Fromm, S.~Bernuzzi, and L.~F.~Roberts, ``Binary neutron star mergers: Mass ejection, electromagnetic counterparts, and nucleosynthesis,'' \href{https://doi.org/10.3847/1538-4357/aaf054}{Astrophys.\ J.\ \textbf{869}, 130 (2018)}.
+\bibitem{Metzger2019} B.~D.~Metzger, ``Kilonovae,'' \href{https://doi.org/10.1007/s41114-019-0024-0}{Living Rev.\ Relativ.\ \textbf{23}, 1 (2019)}.
+\bibitem{Barnes2016} J.~Barnes, D.~Kasen, M.-R.~Wu, and G.~Mart\'inez-Pinedo, ``Radioactivity and thermalization in the ejecta of compact object mergers and their impact on kilonova light curves,'' \href{https://doi.org/10.3847/0004-637X/829/2/110}{Astrophys.\ J.\ \textbf{829}, 110 (2016)}.
+\bibitem{Wang2021} M.~Wang, W.~J.~Huang, F.~G.~Kondev, G.~Audi, and S.~Naimi, ``The AME 2020 atomic mass evaluation (II). Tables, graphs and references,'' \href{https://doi.org/10.1088/1674-1137/abddaf}{Chin.\ Phys.\ C \textbf{45}, 030003 (2021)}.
+\bibitem{Arnett1982} W.~D.~Arnett, ``Type I supernovae. I. Analytic solutions for the early part of the light curve,'' \href{https://doi.org/10.1086/159681}{Astrophys.\ J.\ \textbf{253}, 785 (1982)}.
+\bibitem{Machleidt2001} R.~Machleidt, ``High-precision, charge-dependent Bonn nucleon-nucleon potential,'' \href{https://doi.org/10.1103/PhysRevC.63.024001}{Phys.\ Rev.\ C \textbf{63}, 024001 (2001)}.
+\end{thebibliography}
+
+\end{document}

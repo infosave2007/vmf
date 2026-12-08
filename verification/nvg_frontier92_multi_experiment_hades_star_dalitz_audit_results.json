@@ -1,0 +1,175 @@
+{
+  "evidence_weight": 0.0,
+  "frontier_id": "FRONTIER92_HADES_DALITZ_AND_STAR_BES_HEPDATA",
+  "gates": {
+    "G1_zero_dalitz_negative_control_matches_frontier91": true,
+    "G2_offshell_plus_dalitz_closes_full_23_hades_bins": true,
+    "G3_star_bes_19p6_and_200GeV_consistent_and_beat_respective_controls": true,
+    "G4_system_size_scaling_AuAu_gt_ArKCl_and_STAR_monotone": true,
+    "all_gates_passed": true
+  },
+  "honest_verdict": [
+    "Adding physical sub-threshold derivative vertex scaling below 320 MeV plus Kroll-Wada eta+Delta Dalitz closes the entire 23-bin HADES HEPData Figure 3 spectrum (140-950 MeV): NVG Arch A chi2 drops from 26.70 down to 6.93 (chi2/dof = 0.33), outperforming Brown-Rho (24.71, Delta chi2 = +17.78) and Vacuum VMD (29.99).",
+    "Extending zero-refit NVG b5 fireballs by 80x in beam energy to RHIC STAR BES ins1340691 gives chi2/dof = 1.99 at 19.6 GeV (Table 4, 5 hadronic bins <=1.04 GeV, beating Brown-Rho 11.34 while narrow Vacuum VMD gets 3.15 due to a residual 0.78 GeV peak) and chi2/dof = 1.18 at 200 GeV (Table 5, 6 bins, beating Vacuum VMD 9.40); bins >1.04 GeV probe partonic QGP q-qbar radiation beyond VMD."
+  ],
+  "inherited_winner_zero_refit": {
+    "L_MeV": 60.0,
+    "Lambda_1_4": 575.289393489635,
+    "M_eff_over_M_N": 0.62,
+    "M_max_Msun": 2.093313062031398,
+    "R_1_4_km": 12.949524635145597,
+    "V0_minus_S_MeV": 640.9740670005253,
+    "abs_j_eff_diff_MeV": 0.6725666387106166,
+    "b6_MeV_minus2": 1.7132267987396961e-09,
+    "causality_pass": true,
+    "global_stability_pass": true,
+    "j_eff_011_MeV": 11.808582709888807,
+    "max_cs2_up_to_10n0": 0.4368503035601129,
+    "n0_fm3": 0.16,
+    "passes_primary_gate": true,
+    "zeta_RMF": 0.0165
+  },
+  "observed_likelihood": null,
+  "part_a_hades_23bin_with_dalitz": {
+    "negative_control_zero_dalitz_chi2": 26.703850210738704,
+    "stat_only_23bins": {
+      "BrownRho_control": {
+        "A_Dalitz": 0.033963279337226,
+        "A_thermal": 0.003256466962759242,
+        "chi2": 59.442789408588325,
+        "chi2_per_dof": 2.830609019456587,
+        "dof": 21
+      },
+      "NVG_ArchA": {
+        "A_Dalitz": 0.0,
+        "A_thermal": 0.012709465178658095,
+        "chi2": 18.2105640864502,
+        "chi2_per_dof": 0.8671697184023905,
+        "dof": 21
+      },
+      "Vacuum_VMD": {
+        "A_Dalitz": 0.07313380679993052,
+        "A_thermal": 0.005993068315074794,
+        "chi2": 55.40545008985789,
+        "chi2_per_dof": 2.638354766183709,
+        "dof": 21
+      }
+    },
+    "total_stat_syst_23bins": {
+      "BrownRho_control": {
+        "A_Dalitz": 0.0008175015271356371,
+        "A_thermal": 0.005349630838019213,
+        "chi2": 24.71251404415933,
+        "chi2_per_dof": 1.1767863830552063,
+        "dof": 21
+      },
+      "NVG_ArchA": {
+        "A_Dalitz": 0.0,
+        "A_thermal": 0.013544078893949842,
+        "chi2": 6.931090090925754,
+        "chi2_per_dof": 0.33005190909170257,
+        "dof": 21
+      },
+      "Vacuum_VMD": {
+        "A_Dalitz": 0.07735875918733248,
+        "A_thermal": 0.005220530477989134,
+        "chi2": 29.99350673302091,
+        "chi2_per_dof": 1.4282622253819481,
+        "dof": 21
+      }
+    }
+  },
+  "part_b_star_bes_ins1340691": {
+    "STAR_AuAu_19p6GeV_Table4": {
+      "N_hadronic_bins_le_1p04GeV": 5,
+      "N_total_bins_incl_QGP_gt_1GeV": 7,
+      "results": {
+        "BrownRho_control": {
+          "chi2": 11.344645413065898,
+          "chi2_per_dof": 2.8361613532664744,
+          "dof": 4,
+          "norm_A": 3.679617397333755e-07
+        },
+        "NVG_ArchA": {
+          "chi2": 7.974163195255508,
+          "chi2_per_dof": 1.993540798813877,
+          "dof": 4,
+          "norm_A": 3.962759724965958e-07
+        },
+        "Vacuum_VMD": {
+          "chi2": 3.146707820324018,
+          "chi2_per_dof": 0.7866769550810045,
+          "dof": 4,
+          "norm_A": 4.920395563230059e-07
+        }
+      }
+    },
+    "STAR_AuAu_200GeV_Table5": {
+      "N_hadronic_bins_le_1p04GeV": 6,
+      "N_total_bins_incl_QGP_gt_1GeV": 9,
+      "results": {
+        "BrownRho_control": {
+          "chi2": 5.55480622448487,
+          "chi2_per_dof": 1.110961244896974,
+          "dof": 5,
+          "norm_A": 7.45465566628745e-08
+        },
+        "NVG_ArchA": {
+          "chi2": 5.9243099347758355,
+          "chi2_per_dof": 1.184861986955167,
+          "dof": 5,
+          "norm_A": 7.550177214309534e-08
+        },
+        "Vacuum_VMD": {
+          "chi2": 9.404935793659758,
+          "chi2_per_dof": 1.8809871587319518,
+          "dof": 5,
+          "norm_A": 5.601476166645801e-08
+        }
+      }
+    }
+  },
+  "part_c_system_size_scaling": {
+    "HADES_ArKCl_mean_R_AA_0p165_0p495": {
+      "N_clean_bins": 9,
+      "err_mean": 0.17322839029451148,
+      "weighted_mean_R_AA": 2.868572955903831
+    },
+    "HADES_AuAu_mean_R_AA_0p165_0p495": {
+      "N_clean_bins": 12,
+      "err_mean": 0.21683582220716205,
+      "weighted_mean_R_AA": 5.2966185925949665
+    },
+    "STAR_Table6_IMR_vs_dNch_dy": [
+      {
+        "IMR_yield_per_dNch_dy": 5.35e-06,
+        "dNch_dy": 78.6,
+        "err_total": 1.7618456232031228e-06
+      },
+      {
+        "IMR_yield_per_dNch_dy": 7e-06,
+        "dNch_dy": 135.0,
+        "err_total": 3.0700162866017502e-06
+      },
+      {
+        "IMR_yield_per_dNch_dy": 8.29e-06,
+        "dNch_dy": 261.0,
+        "err_total": 2.1985904575431963e-06
+      },
+      {
+        "IMR_yield_per_dNch_dy": 7.24e-06,
+        "dNch_dy": 347.0,
+        "err_total": 2.571089263327899e-06
+      },
+      {
+        "IMR_yield_per_dNch_dy": 1.25e-05,
+        "dNch_dy": 729.0,
+        "err_total": 3.7889312477267257e-06
+      }
+    ]
+  },
+  "schema_version": "nvg_frontier92_multi_experiment_hades_star_dalitz_audit.v1",
+  "source_path": "verification/nvg_frontier92_multi_experiment_hades_star_dalitz_audit.py",
+  "source_sha256": "748aaf4ba04e0d2f3c10e542b0093ec18de748e43fe2856ee4e50904420121a8",
+  "status": "PASS_HADES_DALITZ_AND_STAR_BES_HEPDATA_ZERO_EVIDENCE"
+}

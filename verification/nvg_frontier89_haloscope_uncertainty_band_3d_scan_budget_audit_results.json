@@ -1,0 +1,315 @@
+{
+  "evidence_weight": 0.0,
+  "frontier_id": "FRONTIER89_HALOSCOPE_BAND_3D_SCAN_BUDGET",
+  "gates": {
+    "G1_uncertainty_band_MC_matches_analytic_lt_2pct": true,
+    "G2_3d_mode_and_anomalous_skin_depth_saturation_enforced": true,
+    "G3_squeezed_4p5dB_boosts_scan_rate_2p8x_over_SQL": true,
+    "G4_monotonic_receiver_hierarchy_and_honest_broadband_nogo": true,
+    "G5_zero_coupling_negative_control_exact_zero": true,
+    "all_gates_passed": true
+  },
+  "honest_verdict": [
+    "Propagated 1-sigma parametric band around 12.8153 GHz (from W0=859+/-8 MeV, chi_QCD^(1/4)=75.5+/-1.8 MeV, alpha_s, m3) is [12.165, 13.466] GHz (span 1.300 GHz; 2-sigma span 2.601 GHz; 458 tuning steps at Q_eff=2254).",
+    "Anomalous skin effect at 20 mK saturates copper cavity Q0 at 45900 (vs unphysical naive RRR=300 147224), while 3D TM110 mode geometry reduces C_3D/C_1D by (8/pi^2)^2 = 0.6570.",
+    "Honest Dicke broadband scan verdict across all 458 steps of the 1-sigma band: because electron-spin ferromagnon power scales as (g_aee)^2 and g_aee^DFSZ = 1.59e-15 is suppressed by m_e, a blind 1.28 GHz broadband ferromagnon scan at DFSZ is an HONEST NO-GO even with 10 L Poly-YIG + 20 mK SPD (9.83e+06 days) or 4.5 dB squeezed JPA (2.16e+14 days). By contrast, at the White Dwarf ALP bound (g_aee = 2.8e-13), 10 L + 20 mK SPD covers the full 1-sigma band in 3.68 days, while broadband DFSZ photon-coupling scans must use 10 T Primakoff / MADMAX cavities."
+  ],
+  "observed_likelihood": null,
+  "part_a_frequency_band": {
+    "center_f_theta_GHz": 12.815342983050067,
+    "center_m_theta_ueV": 53.00531,
+    "parametric_band": {
+      "band_1sigma_GHz": [
+        12.165135523241942,
+        13.465550442858193
+      ],
+      "band_2sigma_GHz": [
+        11.514928063433816,
+        14.115757902666319
+      ],
+      "mc_sigma_f_GHz": 0.6480150734964077,
+      "sigma_f_GHz": 0.6502074598081256,
+      "span_1sigma_GHz": 1.300414919616251,
+      "span_2sigma_GHz": 2.600829839232502
+    },
+    "relative_contributions": {
+      "W0_859_pm_8MeV": 0.009313154831199068,
+      "alpha_s_squared": 0.013513513513513514,
+      "chi_QCD_1_4_75p5_pm_1p8MeV_squared": 0.04768211920529802,
+      "m3_NuFIT5p2": 0.005592170960655084,
+      "total_parametric_1sigma_rel": 0.05073664127976194
+    },
+    "with_10pct_c_nu_theory_band": {
+      "band_1sigma_GHz": [
+        11.378297438009048,
+        14.252388528091087
+      ],
+      "sigma_f_GHz": 1.4370455450410196,
+      "span_1sigma_GHz": 2.874091090082039
+    }
+  },
+  "part_b_3d_cavity_and_anomalous_cu": {
+    "C_1D_slotted_1p5mm_YIG": 0.8155120774830998,
+    "C_3D_TE10_waveguide_cell": 0.661029191721678,
+    "C_3D_TM110_closed_cavity": 0.5358100810190272,
+    "PolyYIG_dielectric_Q": 5000.0,
+    "copper_20mK_anomalous_Q0": 45900.0,
+    "copper_20mK_anomalous_Rs_Ohm": 0.005462801864190968,
+    "copper_20mK_anomalous_gain": 5.4,
+    "copper_20mK_naive_RRR300_Q0_NEGATIVE_CONTROL": 147224.31864335458,
+    "copper_300K_Q0": 8500.0,
+    "copper_300K_Rs_Ohm": 0.029499130066631227,
+    "copper_300K_skin_depth_um": 0.5830680417066354,
+    "loaded_critically_coupled_Q_eff_Cu_YIG": 2254.420432220039,
+    "loaded_critically_coupled_Q_eff_Nb_YIG": 2459.0163934426228,
+    "transverse_x_factor_8_over_pi2": 0.8105694691387041,
+    "transverse_xy_factor_64_over_pi4": 0.6570228642998006
+  },
+  "part_c_dicke_scan_budget": {
+    "N_steps_1sigma_band": 457.52688305325586,
+    "N_steps_2sigma_band": 915.0537661065117,
+    "P_sig_1L_DFSZ_3D_W": 1.4161101212762897e-30,
+    "T_quantum_K": 0.6150394604421544,
+    "axion_linewidth_df_a_kHz": 12.81534298305007,
+    "benchmarks": {
+      "10L_PhasedArray_DFSZ_100pctDM": [
+        {
+          "P_sig_W": 1.4161101212762898e-29,
+          "T_eff_K": 6.0,
+          "days_1sigma_band": 5.805613630903459e+16,
+          "days_2sigma_band": 1.1611227261806918e+17,
+          "feasible_within_1yr_1sigma": false,
+          "receiver": "4K_HEMT_T6K",
+          "scan_rate_MHz_per_day": 2.239926736932858e-14,
+          "squeezing_rate_boost": 1.0,
+          "t_per_step_s": 1.0963399885109535e+19
+        },
+        {
+          "P_sig_W": 1.4161101212762898e-29,
+          "T_eff_K": 0.6150394604421544,
+          "days_1sigma_band": 610030557735551.4,
+          "days_2sigma_band": 1220061115471102.8,
+          "feasible_within_1yr_1sigma": false,
+          "receiver": "SQL_JPA_Tq0p615K",
+          "scan_rate_MHz_per_day": 2.131720949264285e-12,
+          "squeezing_rate_boost": 1.0,
+          "t_per_step_s": 1.151990017212095e+17
+        },
+        {
+          "P_sig_W": 1.4161101212762898e-29,
+          "T_eff_K": 0.36635572336189975,
+          "days_1sigma_band": 216447009726199.3,
+          "days_2sigma_band": 432894019452398.6,
+          "feasible_within_1yr_1sigma": false,
+          "receiver": "Squeezed_4p5dB_JPA",
+          "scan_rate_MHz_per_day": 6.008005937625319e-12,
+          "squeezing_rate_boost": 2.8183829312644537,
+          "t_per_step_s": 4.087414823702684e+16
+        },
+        {
+          "P_sig_W": 1.4161101212762898e-29,
+          "T_eff_K": 0.02,
+          "days_1sigma_band": 9828013.390625427,
+          "days_2sigma_band": 19656026.781250853,
+          "feasible_within_1yr_1sigma": false,
+          "receiver": "SPD_20mK_Rdc1e4Hz",
+          "scan_rate_MHz_per_day": 0.00013231717010649049,
+          "squeezing_rate_boost": 1.0,
+          "t_per_step_s": 1855935439.8661585
+        }
+      ],
+      "10L_PhasedArray_DFSZ_24pctDM": [
+        {
+          "P_sig_W": 3.3986642910630956e-30,
+          "T_eff_K": 6.0,
+          "days_1sigma_band": 1.0079190331429615e+18,
+          "days_2sigma_band": 2.015838066285923e+18,
+          "feasible_within_1yr_1sigma": false,
+          "receiver": "4K_HEMT_T6K",
+          "scan_rate_MHz_per_day": 1.2901978004733265e-15,
+          "squeezing_rate_boost": 1.0,
+          "t_per_step_s": 1.903368035609294e+20
+        },
+        {
+          "P_sig_W": 3.3986642910630956e-30,
+          "T_eff_K": 0.6150394604421544,
+          "days_1sigma_band": 1.059080829401999e+16,
+          "days_2sigma_band": 2.118161658803998e+16,
+          "feasible_within_1yr_1sigma": false,
+          "receiver": "SQL_JPA_Tq0p615K",
+          "scan_rate_MHz_per_day": 1.227871266776228e-13,
+          "squeezing_rate_boost": 1.0,
+          "t_per_step_s": 1.9999826687709983e+18
+        },
+        {
+          "P_sig_W": 3.3986642910630956e-30,
+          "T_eff_K": 0.36635572336189975,
+          "days_1sigma_band": 3757760585524295.5,
+          "days_2sigma_band": 7515521171048591.0,
+          "feasible_within_1yr_1sigma": false,
+          "receiver": "Squeezed_4p5dB_JPA",
+          "scan_rate_MHz_per_day": 3.460611420072183e-13,
+          "squeezing_rate_boost": 2.8183829312644537,
+          "t_per_step_s": 7.096206291150495e+17
+        },
+        {
+          "P_sig_W": 3.3986642910630956e-30,
+          "T_eff_K": 0.02,
+          "days_1sigma_band": 169128910.0371595,
+          "days_2sigma_band": 338257820.074319,
+          "feasible_within_1yr_1sigma": false,
+          "receiver": "SPD_20mK_Rdc1e4Hz",
+          "scan_rate_MHz_per_day": 7.688897890553041e-06,
+          "squeezing_rate_boost": 1.0,
+          "t_per_step_s": 31938533818.371647
+        }
+      ],
+      "10L_PhasedArray_WhiteDwarf_2p8e13": [
+        {
+          "P_sig_W": 4.3810997117590155e-25,
+          "T_eff_K": 6.0,
+          "days_1sigma_band": 60656299.026735716,
+          "days_2sigma_band": 121312598.05347143,
+          "feasible_within_1yr_1sigma": false,
+          "receiver": "4K_HEMT_T6K",
+          "scan_rate_MHz_per_day": 2.143907459706801e-05,
+          "squeezing_rate_boost": 1.0,
+          "t_per_step_s": 11454418155.57743
+        },
+        {
+          "P_sig_W": 4.3810997117590155e-25,
+          "T_eff_K": 0.6150394604421544,
+          "days_1sigma_band": 637352.0230228574,
+          "days_2sigma_band": 1274704.0460457148,
+          "feasible_within_1yr_1sigma": false,
+          "receiver": "SQL_JPA_Tq0p615K",
+          "scan_rate_MHz_per_day": 0.002040340145856278,
+          "squeezing_rate_boost": 1.0,
+          "t_per_step_s": 120358424.45298475
+        },
+        {
+          "P_sig_W": 4.3810997117590155e-25,
+          "T_eff_K": 0.36635572336189975,
+          "days_1sigma_band": 226141.03142361593,
+          "days_2sigma_band": 452282.06284723186,
+          "feasible_within_1yr_1sigma": false,
+          "receiver": "Squeezed_4p5dB_JPA",
+          "scan_rate_MHz_per_day": 0.005750459841054959,
+          "squeezing_rate_boost": 2.8183829312644537,
+          "t_per_step_s": 42704780.502976775
+        },
+        {
+          "P_sig_W": 4.3810997117590155e-25,
+          "T_eff_K": 0.02,
+          "days_1sigma_band": 3.6757741497253504,
+          "days_2sigma_band": 7.351548299450701,
+          "feasible_within_1yr_1sigma": true,
+          "receiver": "SPD_20mK_Rdc1e4Hz",
+          "scan_rate_MHz_per_day": 353.7798751083269,
+          "squeezing_rate_boost": 1.0,
+          "t_per_step_s": 694.138198867985
+        }
+      ],
+      "1L_PolyYIG_10xDFSZ_100pctDM": [
+        {
+          "P_sig_W": 1.4161101212762897e-28,
+          "T_eff_K": 6.0,
+          "days_1sigma_band": 580561363090346.1,
+          "days_2sigma_band": 1161122726180692.2,
+          "feasible_within_1yr_1sigma": false,
+          "receiver": "4K_HEMT_T6K",
+          "scan_rate_MHz_per_day": 2.2399267369328577e-12,
+          "squeezing_rate_boost": 1.0,
+          "t_per_step_s": 1.0963399885109538e+17
+        },
+        {
+          "P_sig_W": 1.4161101212762897e-28,
+          "T_eff_K": 0.6150394604421544,
+          "days_1sigma_band": 6100305577355.514,
+          "days_2sigma_band": 12200611154711.027,
+          "feasible_within_1yr_1sigma": false,
+          "receiver": "SQL_JPA_Tq0p615K",
+          "scan_rate_MHz_per_day": 2.131720949264285e-10,
+          "squeezing_rate_boost": 1.0,
+          "t_per_step_s": 1151990017212095.0
+        },
+        {
+          "P_sig_W": 1.4161101212762897e-28,
+          "T_eff_K": 0.36635572336189975,
+          "days_1sigma_band": 2164470097261.9944,
+          "days_2sigma_band": 4328940194523.989,
+          "feasible_within_1yr_1sigma": false,
+          "receiver": "Squeezed_4p5dB_JPA",
+          "scan_rate_MHz_per_day": 6.008005937625317e-10,
+          "squeezing_rate_boost": 2.8183829312644537,
+          "t_per_step_s": 408741482370268.56
+        },
+        {
+          "P_sig_W": 1.4161101212762897e-28,
+          "T_eff_K": 0.02,
+          "days_1sigma_band": 108486.62801632473,
+          "days_2sigma_band": 216973.25603264946,
+          "feasible_within_1yr_1sigma": false,
+          "receiver": "SPD_20mK_Rdc1e4Hz",
+          "scan_rate_MHz_per_day": 0.01198686827486765,
+          "squeezing_rate_boost": 1.0,
+          "t_per_step_s": 20486762.653287448
+        }
+      ],
+      "1L_PolyYIG_DFSZ_100pctDM": [
+        {
+          "P_sig_W": 1.4161101212762897e-30,
+          "T_eff_K": 6.0,
+          "days_1sigma_band": 5.80561363090346e+18,
+          "days_2sigma_band": 1.161122726180692e+19,
+          "feasible_within_1yr_1sigma": false,
+          "receiver": "4K_HEMT_T6K",
+          "scan_rate_MHz_per_day": 2.239926736932858e-16,
+          "squeezing_rate_boost": 1.0,
+          "t_per_step_s": 1.0963399885109536e+21
+        },
+        {
+          "P_sig_W": 1.4161101212762897e-30,
+          "T_eff_K": 0.6150394604421544,
+          "days_1sigma_band": 6.1003055773555144e+16,
+          "days_2sigma_band": 1.2200611154711029e+17,
+          "feasible_within_1yr_1sigma": false,
+          "receiver": "SQL_JPA_Tq0p615K",
+          "scan_rate_MHz_per_day": 2.1317209492642848e-14,
+          "squeezing_rate_boost": 1.0,
+          "t_per_step_s": 1.151990017212095e+19
+        },
+        {
+          "P_sig_W": 1.4161101212762897e-30,
+          "T_eff_K": 0.36635572336189975,
+          "days_1sigma_band": 2.164470097261994e+16,
+          "days_2sigma_band": 4.328940194523988e+16,
+          "feasible_within_1yr_1sigma": false,
+          "receiver": "Squeezed_4p5dB_JPA",
+          "scan_rate_MHz_per_day": 6.008005937625318e-14,
+          "squeezing_rate_boost": 2.8183829312644537,
+          "t_per_step_s": 4.087414823702685e+18
+        },
+        {
+          "P_sig_W": 1.4161101212762897e-30,
+          "T_eff_K": 0.02,
+          "days_1sigma_band": 972594844.9524721,
+          "days_2sigma_band": 1945189689.9049442,
+          "feasible_within_1yr_1sigma": false,
+          "receiver": "SPD_20mK_Rdc1e4Hz",
+          "scan_rate_MHz_per_day": 1.337057178911737e-06,
+          "squeezing_rate_boost": 1.0,
+          "t_per_step_s": 183666135731.99
+        }
+      ]
+    },
+    "cavity_Q_eff": 2254.420432220039,
+    "g_aee_DFSZ": 1.591897042647975e-15,
+    "tuning_step_MHz": 2.8422699687897537,
+    "zero_coupling_P_sig_NEGATIVE_CONTROL_W": 0.0
+  },
+  "schema_version": "nvg_frontier89_haloscope_uncertainty_band_3d_scan_budget_audit.v1",
+  "source_path": "verification/nvg_frontier89_haloscope_uncertainty_band_3d_scan_budget_audit.py",
+  "source_sha256": "5dc7e3f4ffdddb252528ccd1d366c123c79e7179f578340a7b6fcbc62d85086f",
+  "status": "PASS_HALOSCOPE_BAND_3D_SCAN_BUDGET_ZERO_EVIDENCE"
+}

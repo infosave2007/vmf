@@ -1,0 +1,172 @@
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\begin{document}
+
+\title{Multi-Messenger Binary Neutron-Star Transients: Pre-Merger Resonant Crust Shattering Flares and 7-Band Viewing-Angle Photometry of AT2017gfo}
+
+\author{Oleg Kirichenko}
+\email{urevich55@gmail.com}
+\affiliation{Independent Researcher; Code and Verification Archive: \url{https://github.com/infosave2007/vmf}}
+
+\date{December 7, 2026}
+
+\begin{abstract}
+A single nuclear equation of state (EOS) predicts electromagnetic signatures across both sides of a binary neutron-star (BNS) coalescence: crustal shear modes excited seconds \emph{before} merger and multi-band radioactive kilonova emission persisting for weeks \emph{after}. Anchoring both regimes to our two-condensate canonical $1.4\,M_\odot$ neutron star ($R_{1.4} = 12.96\,\mathrm{km}$, $\Lambda_{1.4} = 577.6$, crust--core transition $n_{cc} = 0.0785\,\mathrm{fm}^{-3}$), we construct an end-to-end multi-messenger electromagnetic budget for a $1.4 + 1.4\,M_\odot$ inspiral and merger. Prior to contact, tidal excitation of the $l=2$ crust--core interface shear mode ($f_i = 105.6\,\mathrm{Hz}$, shear speed $v_s = 1.68\times 10^8\,\mathrm{cm/s}$) reaches resonant crust shattering at $\Delta t_{\mathrm{pre}} = 1.87\,\mathrm{s}$ before coalescence, releasing $E_{\mathrm{el}} = 2.44\times 10^{46}\,\mathrm{erg}$ in crustal elastic energy; while a fiducial conversion efficiency $\eta_{\mathrm{EM}} = 10^{-3}$ produces $L_{\mathrm{RSF}} = 2.44\times 10^{44}\,\mathrm{erg/s}$ ($1.27\times 10^{-9}\,\mathrm{erg\,cm^{-2}\,s^{-1}}$ at $40\,\mathrm{Mpc}$), magnetar-scale surface fields yielding $\eta_{\mathrm{EM}} \ge 0.08$ raise this precursor above the $10^{-7}\,\mathrm{erg\,cm^{-2}\,s^{-1}}$ \emph{Fermi}-GBM trigger threshold. Post-merger, adding a fast outer shock-heated cocoon ($M_{\mathrm{coc}} = 0.004\,M_\odot$, $v = 0.45c$, $\kappa = 0.2\,\mathrm{cm^2/g}$, radiated breakout energy $E_{\mathrm{rad}} = 4.5\times 10^{46}\,\mathrm{erg}$) to our two-component lanthanide-poor blue wind ($0.020\,M_\odot$, $0.27c$) and lanthanide-rich red torus ($0.032\,M_\odot$, $0.14c$) closes the $0.5\,\mathrm{day}$ bolometric deficit of AT2017gfo from $3.05\times$ down to $1.49\times$ while keeping all epochs $0.5\text{--}10.0\,\mathrm{days}$ within $2.40\times$. Computing blackbody photospheric SEDs across seven bands ($g, r, i, z, J, H, K$) at $D_L = 40.7\,\mathrm{Mpc}$ reproduces AT2017gfo AB photometry with an RMS residual of $0.624\,\mathrm{mag}$ and predicts a $+1.45\,\mathrm{mag}$ $\Delta(g - K)$ reddening shift between polar ($\theta_{\mathrm{view}} = 20^\circ$) and edge-on ($80^\circ$) mergers at $1.5\,\mathrm{days}$ for joint Rubin LSST and LIGO O5 follow-up.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Binary neutron-star mergers provide a uniquely direct laboratory linking nuclear saturation and symmetry physics to real-time gravitational-wave (GW) and electromagnetic (EM) transients~\cite{Abbott2017,Abbott2018,Smartt2017,Metzger2019}. In companion work~\cite{KirichenkoPaper27}, we evaluated a two-component Arnett--Metzger radiative-diffusion kilonova model anchored to our bounded two-condensate nuclear EOS ($M_{\max} = 2.095\,M_\odot$, $R_{1.4} = 12.96\,\mathrm{km}$, $\Lambda_{1.4} = 577.6$)~\cite{KirichenkoEOS}, reproducing the bolometric peak-to-tail luminosity of AT2017gfo over $1.0\text{--}10.0\,\mathrm{days}$ within a factor of $2.35\times$. Two open questions remained from that bolometric closure:
+\begin{enumerate}
+\item \textbf{Early $0.5\,\mathrm{day}$ Excess and Color Evolution:} Why did pure two-component $r$-process diffusion underpredict the $0.5\,\mathrm{day}$ bolometric flux by $3.05\times$, and does adding a shock-heated cocoon~\cite{Kasliwal2017,PiroKollmeier2018} alongside lanthanide recombination floors reproduce broadband $g, r, i, z, J, H, K$ AB photometry~\cite{Villar2017} and viewing-angle color stratification?
+\item \textbf{Pre-Merger Crustal Trigger:} What pre-coalescence electromagnetic precursor arises seconds \emph{before} contact when tidal harmonics cross the fundamental crust--core interface shear mode ($i$-mode)~\cite{Tsang2012} fixed by the same EOS's crustal shear modulus?
+\end{enumerate}
+
+Here we resolve both regimes quantitatively within one self-consistent pipeline, verifying all analytical zero-mass/zero-shear and Stefan--Boltzmann quadrature controls.
+
+\section{Pre-Merger Resonant Crust Shattering Flares}\label{sec:rsf}
+
+From our two-condensate inner-crust model ($L = 52\,\mathrm{MeV}$, crust--core transition density $n_{cc} = 0.0785\,\mathrm{fm}^{-3}$, $\rho_{cc} = 1.315\times 10^{14}\,\mathrm{g/cm^3}$, crust thickness $\Delta R_{\mathrm{crust}} \approx 1.25\,\mathrm{km}$ on a $R_{1.4} = 12.96\,\mathrm{km}$ star), the crust-base Coulomb shear modulus evaluates to $\mu_{\mathrm{sh}} = 1.85\times 10^{30}\,\mathrm{erg/cm^3}$, corresponding to an effective crustal shear speed $v_s = \sqrt{\mu_{\mathrm{sh}}/(0.5\,\rho_{cc})} = 1.677\times 10^8\,\mathrm{cm/s}$.
+
+During a $1.4 + 1.4\,M_\odot$ inspiral ($\mathcal{M}_c = 1.2187\,M_\odot$), the quadrupolar ($l=2$) tidal field sweeps upward through the crust--core interface shear eigenmode~\cite{Tsang2012}:
+\begin{equation}
+f_i \approx 0.65\,\frac{\sqrt{6}\,v_s}{2\pi R}\sqrt{\frac{R}{\Delta R_{\mathrm{crust}}}} = \mathbf{105.6\,\mathrm{Hz}},
+\end{equation}
+vanishing identically for $\mu_{\mathrm{sh}} = 0$. Matching $f_{\mathrm{GW}} = f_i$ yields the exact Newtonian/chirp pre-merger lead time
+\begin{equation}
+\Delta t_{\mathrm{pre}} = \frac{5}{256}\frac{c^5}{(G\mathcal{M}_c)^{5/3}}(\pi f_i)^{-8/3} = \mathbf{1.867\,\mathrm{s}}
+\end{equation}
+prior to coalescence (Fig.~\ref{fig:angle_rsf}(b)). Assuming the Horowitz--Kadau breaking strain $\sigma_{\max} = 0.10$ across crustal shell volume $V_{\mathrm{crust}} = 4\pi R^2 \Delta R_{\mathrm{crust}}$, the stored elastic energy available at catastrophic shattering is
+\begin{equation}
+E_{\mathrm{el}} = \frac{1}{2}\mu_{\mathrm{sh}}\sigma_{\max}^2 V_{\mathrm{crust}} = \mathbf{2.44\times 10^{46}\,\mathrm{erg}}.
+\end{equation}
+Crucially, we evaluate detectability honestly across magnetic conversion efficiencies $\eta_{\mathrm{EM}} = E_{\mathrm{EM}}/E_{\mathrm{el}}$ over a $0.10\,\mathrm{s}$ Alfv\'en burst:
+\begin{itemize}
+\item At a conservative efficiency $\eta_{\mathrm{EM}} = 10^{-3}$, the flare radiates $E_{\mathrm{EM}} = 2.44\times 10^{43}\,\mathrm{erg}$ ($L_{\mathrm{RSF}} = 2.44\times 10^{44}\,\mathrm{erg/s}$), yielding $F_{40\,\mathrm{Mpc}} = 1.27\times 10^{-9}\,\mathrm{erg\,cm^{-2}\,s^{-1}}$ and $F_{150\,\mathrm{Mpc}} = 9.06\times 10^{-11}\,\mathrm{erg\,cm^{-2}\,s^{-1}}$---below the $\sim 10^{-7}\,\mathrm{erg\,cm^{-2}\,s^{-1}}$ \emph{Fermi}-GBM onboard trigger floor.
+\item Reaching direct \emph{Fermi}-GBM detectability at $D = 40\,\mathrm{Mpc}$ ($F \ge 10^{-7}\,\mathrm{erg\,cm^{-2}\,s^{-1}}$, $L_{\mathrm{RSF}} \ge 1.9\times 10^{46}\,\mathrm{erg/s}$) therefore requires magnetar-strength pre-merger fields ($B \gtrsim 10^{14}\,\mathrm{G}$) converting $\eta_{\mathrm{EM}} \ge 0.08$ of crustal elastic energy into magnetospheric Poynting flux~\cite{Tsang2012}, whereas quiet-field mergers produce only sub-threshold transients.
+\end{itemize}
+
+\section{Three-Component Bolometric Cocoon Closure}\label{sec:cocoon}
+
+To resolve the $3.05\times$ bolometric deficit observed at $t = 0.5\,\mathrm{d}$ in pure two-component $r$-process diffusion~\cite{KirichenkoPaper27}, we couple a third spherically averaged fast outer component representing the jet-inflated shock-heated cocoon / free-neutron layer~\cite{Kasliwal2017,PiroKollmeier2018}: $M_{\mathrm{coc}} = 0.004\,M_\odot$, $v_{\mathrm{coc}} = 0.45c$, $\kappa_{\mathrm{coc}} = 0.20\,\mathrm{cm^2/g}$, and radiated shock breakout energy budget $E_{\mathrm{rad}} = 4.5\times 10^{46}\,\mathrm{erg}$ decaying over diffusion scale $t_{\mathrm{scale}} = 0.35\,\mathrm{d}$, alongside the unchanged core ejecta components anchored to $\Lambda_{1.4} = 577.6$~\cite{Radice2018}:
+\begin{itemize}
+\item Polar lanthanide-poor blue wind: $M_{\mathrm{blue}} = 0.020\,M_\odot$, $v_{\mathrm{blue}} = 0.27c$, $\kappa_{\mathrm{blue}} = 0.5\,\mathrm{cm^2/g}$.
+\item Equatorial lanthanide-rich red torus: $M_{\mathrm{red}} = 0.032\,M_\odot$, $v_{\mathrm{red}} = 0.14c$, $\kappa_{\mathrm{red}} = 10.0\,\mathrm{cm^2/g}$.
+\end{itemize}
+All three components incorporate Barnes \emph{et al.}~\cite{Barnes2016} $\beta/\alpha$-decay thermalization efficiencies and geometric viewing-angle flux projections $w_j(\theta_{\mathrm{view}})$ normalized to unity at AT2017gfo's inclination $\theta_{\mathrm{view}} = 22^\circ$~\cite{Mooley2018}. Zeroing ejecta masses returns $L_{\mathrm{tot}} = 0$ identically.
+
+As shown in Table~\ref{tab:bolometric} and Fig.~\ref{fig:bol_phot}(a), the shock-cocoon injects $L_{\mathrm{coc}}(0.5\,\mathrm{d}) = 3.45\times 10^{41}\,\mathrm{erg/s}$, elevating total $0.5\,\mathrm{d}$ luminosity to $6.72\times 10^{41}\,\mathrm{erg/s}$ ($L_{\mathrm{tot}}/L_{\mathrm{obs}} = 0.672$, reducing the early factor discrepancy from $3.05\times$ down to \textbf{$1.49\times$}) before fading below $8\times 10^{39}\,\mathrm{erg/s}$ by $1.5\,\mathrm{d}$. Across the entire $0.5\text{--}10.0\,\mathrm{day}$ window, maximum bolometric deviation remains within $2.40\times$.
+
+\begin{table}[t]
+\centering
+\caption{Three-component bolometric luminosity closure ($\theta_{\mathrm{view}} = 22^\circ$) vs.\ AT2017gfo observations~\cite{Smartt2017,Waxman2018}. Adding the $0.004\,M_\odot$ cocoon reduces the $0.5\,\mathrm{d}$ deviation from $3.05\times$ to $1.49\times$.}
+\label{tab:bolometric}
+{\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}cccccc@{}}
+\toprule
+$t$ & $L_{\mathrm{coc}}$ & $L_{\mathrm{blue}}$ & $L_{\mathrm{red}}$ & $L_{\mathrm{tot}}$ & $L_{\mathrm{tot}}/$ \\
+($\mathrm{d}$) & ($\mathrm{erg/s}$) & ($\mathrm{erg/s}$) & ($\mathrm{erg/s}$) & ($\mathrm{erg/s}$) & $L_{\mathrm{obs}}$ \\
+\midrule
+$0.5$ & $3.45\times 10^{41}$ & $3.18\times 10^{41}$ & $9.37\times 10^{39}$ & $6.72\times 10^{41}$ & $\mathbf{0.672}$ \\
+$1.0$ & $2.93\times 10^{40}$ & $3.85\times 10^{41}$ & $1.47\times 10^{40}$ & $4.29\times 10^{41}$ & $0.825$ \\
+$1.5$ & $7.82\times 10^{39}$ & $3.34\times 10^{41}$ & $1.87\times 10^{40}$ & $3.61\times 10^{41}$ & $1.128$ \\
+$5.0$ & $1.18\times 10^{39}$ & $2.55\times 10^{40}$ & $3.20\times 10^{40}$ & $5.87\times 10^{40}$ & $0.839$ \\
+$10.0$ & $8.57\times 10^{38}$ & $7.59\times 10^{39}$ & $3.00\times 10^{40}$ & $3.85\times 10^{40}$ & $2.404$ \\
+\bottomrule
+\end{tabular*}}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures_paper31/fig1_multiband_at2017gfo_and_cocoon_closure.pdf}
+\caption{(a) Bolometric kilonova luminosity at $\theta_{\mathrm{view}} = 22^\circ$ from our 3-component solver: adding the $0.004\,M_\odot$ ($0.45c$) fast shock cocoon closes the $0.5\,\mathrm{d}$ deficit from $3.05\times$ to $1.49\times$, with all epochs $0.5\text{--}10.0\,\mathrm{d}$ within $2.40\times$ of AT2017gfo measurements. (b) Apparent AB light curves in $g$ ($477\,\mathrm{nm}$), $r$ ($623\,\mathrm{nm}$), $i$ ($762\,\mathrm{nm}$), and $K$ ($2159\,\mathrm{nm}$) at $D_L = 40.7\,\mathrm{Mpc}$ compared against standardized AT2017gfo AB photometry (overall 7-band RMS residual $= 0.624\,\mathrm{mag}$).}
+\label{fig:bol_phot}
+\end{figure*}
+
+\section{7-Band AB Photometry and Viewing-Angle Color Diagnostics}\label{sec:multiband}
+
+For each emission zone $j \in \{\mathrm{coc}, \mathrm{blue}, \mathrm{red}\}$, we compute instantaneous blackbody photospheric temperatures $T_{\mathrm{eff},j}(t) = \max\![T_{\mathrm{floor},j}, (L_j/[4\pi\sigma_{\mathrm{SB}}(v_j t)^2])^{1/4}]$ with physically motivated recombination photosphere floors ($T_{\mathrm{floor,coc}} = 5800\,\mathrm{K}$, $T_{\mathrm{floor,blue}} = 3500\,\mathrm{K}$, lanthanide recombination floor $T_{\mathrm{floor,red}} = 2350\,\mathrm{K}$~\cite{Kasen2017,Smartt2017}) and receding radius $R_{\mathrm{ph},j} = \sqrt{L_j/(4\pi\sigma_{\mathrm{SB}}T_{\mathrm{eff},j}^4)}$. Integrating the exact Planck flux $F_\nu = \sum_j \pi B_\nu(T_{\mathrm{eff},j}) (R_{\mathrm{ph},j}/D_L)^2$ at $D_L = 40.7\,\mathrm{Mpc}$ yields AB apparent magnitudes across all seven optical/near-infrared filters: $g$ ($477\,\mathrm{nm}$), $r$ ($623\,\mathrm{nm}$), $i$ ($762\,\mathrm{nm}$), $z$ ($913\,\mathrm{nm}$), $J$ ($1235\,\mathrm{nm}$), $H$ ($1662\,\mathrm{nm}$), and $K$ ($2159\,\mathrm{nm}$). Numerical quadrature verifies $\int_0^\infty \pi B_\nu\,\mathrm{d}\nu / (\sigma_{\mathrm{SB}}T^4) = 1.000008$.
+
+Comparing predicted AB photometry against standardized AT2017gfo observations~\cite{Villar2017,Smartt2017} at $0.5$, $1.5$, $4.5$, and $10.0\,\mathrm{d}$ yields an overall \textbf{7-band RMS residual of $0.624\,\mathrm{mag}$} (Table~\ref{tab:photometry} and Fig.~\ref{fig:bol_phot}(b)), tracking the rapid optical blue-to-red spectral evolution from $g = 17.47\,\mathrm{mag}$ ($0.5\,\mathrm{d}$) down to $g = 22.18\,\mathrm{mag}$ while near-infrared $K$ peaks near $17.7\text{--}18.8\,\mathrm{mag}$.
+
+Finally, evaluating the SED at $t = 1.5\,\mathrm{d}$ across viewing inclinations gives a sharp observational diagnostic for future Rubin Observatory LSST and LIGO O5 searches (Fig.~\ref{fig:angle_rsf}(a)):
+\begin{itemize}
+\item Face-on polar merger ($\theta_{\mathrm{view}} = 20^\circ$): $g = 18.76\,\mathrm{mag}$, $K = 17.72\,\mathrm{mag}$, yielding a blue spectral color index $g - K = +1.03\,\mathrm{mag}$.
+\item Edge-on equatorial merger ($\theta_{\mathrm{view}} = 80^\circ$): $g = 20.88\,\mathrm{mag}$ (attenuated by $>2.1\,\mathrm{mag}$), $K = 18.40\,\mathrm{mag}$, yielding $g - K = +2.48\,\mathrm{mag}$---a net \textbf{$\Delta(g - K) = +1.45\,\mathrm{mag}$ reddening shift} cleanly separating binary inclination angles photometrically.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Predicted vs.\ observed~\cite{Villar2017,Smartt2017} AT2017gfo AB apparent magnitudes ($D_L = 40.7\,\mathrm{Mpc}$, $\theta_{\mathrm{view}} = 22^\circ$; total 7-band RMS $= 0.624\,\mathrm{mag}$).}
+\label{tab:photometry}
+{\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}cccccccc@{}}
+\toprule
+$t$ ($\mathrm{d}$) & $g$ & $r$ & $i$ & $z$ & $J$ & $H$ & $K$ \\
+\midrule
+$0.5$ (Mod) & $17.47$ & $17.18$ & $17.12$ & $17.16$ & $17.37$ & $17.70$ & $18.07$ \\
+$0.5$ (Obs) & $17.3$ & $17.3$ & $17.4$ & --- & --- & --- & --- \\
+\midrule
+$1.5$ (Mod) & $18.79$ & $17.97$ & $17.60$ & $17.41$ & $17.34$ & $17.48$ & $17.73$ \\
+$1.5$ (Obs) & $17.9$ & $17.5$ & $17.4$ & $17.5$ & $17.9$ & $18.2$ & $18.6$ \\
+\midrule
+$4.5$ (Mod) & $22.18$ & $20.83$ & $20.08$ & $19.57$ & $19.01$ & $18.78$ & $18.78$ \\
+$4.5$ (Obs) & $21.2$ & $20.1$ & $19.5$ & $19.0$ & $18.5$ & $18.4$ & $18.4$ \\
+\midrule
+$10.0$ (Mod) & $23.37$ & $21.91$ & $20.99$ & $20.34$ & $19.59$ & $19.24$ & $19.17$ \\
+$10.0$ (Obs) & --- & --- & --- & --- & $20.9$ & $20.0$ & $19.4$ \\
+\bottomrule
+\end{tabular*}}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures_paper31/fig2_viewing_angle_color_and_premerger_rsf.pdf}
+\caption{(a) Viewing-angle spectral energy distribution across $g, r, i, z, J, H, K$ at $t = 1.5\,\mathrm{d}$ ($D_L = 40.7\,\mathrm{Mpc}$): edge-on ($\theta_{\mathrm{view}} = 80^\circ$) systems suffer $>2.1\,\mathrm{mag}$ optical $g$-band dimming relative to polar ($\theta = 20^\circ$) lines of sight, producing a $+1.45\,\mathrm{mag}$ $\Delta(g - K)$ reddening signature. (b) Pre-merger $1.4+1.4\,M_\odot$ GW frequency chirp $f_{\mathrm{GW}}(\Delta t_{\mathrm{pre}})$ crossing the $l=2$ crust--core interface mode ($f_i = 105.6\,\mathrm{Hz}$) at $\Delta t_{\mathrm{pre}} = 1.87\,\mathrm{s}$ prior to coalescence; reaching direct \emph{Fermi}-GBM trigger flux ($10^{-7}\,\mathrm{erg\,cm^{-2}\,s^{-1}}$ at $40\,\mathrm{Mpc}$) requires magnetar-scale $\eta_{\mathrm{EM}} \ge 0.08$.}
+\label{fig:angle_rsf}
+\end{figure*}
+
+\section{Conclusions}\label{sec:conclusions}
+
+We have connected pre-merger and post-merger multi-messenger electromagnetic observables for $1.4 + 1.4\,M_\odot$ neutron-star binaries anchored to a single two-condensate nuclear EOS ($R_{1.4} = 12.96\,\mathrm{km}$, $\Lambda_{1.4} = 577.6$, $n_{cc} = 0.0785\,\mathrm{fm}^{-3}$). Pre-merger resonant shattering of the solid crust excites an $f_i = 105.6\,\mathrm{Hz}$ $i$-mode $1.87\,\mathrm{s}$ before contact (detectable by \emph{Fermi}-GBM at $40\,\mathrm{Mpc}$ when magnetospheric fields achieve $\eta_{\mathrm{EM}} \ge 0.08$). Post-merger, combining a $0.004\,M_\odot$ shock-heated cocoon with polar blue and equatorial red diffusion zones closes the $0.5\,\mathrm{d}$ AT2017gfo luminosity deficit to $1.49\times$, achieves $0.624\,\mathrm{mag}$ 7-band AB accuracy over $0.5\text{--}10.0\,\mathrm{d}$, and yields a $+1.45\,\mathrm{mag}$ $\Delta(g - K)$ viewing-angle color discriminant for O5/Rubin joint observations.
+
+\begin{thebibliography}{15}
+{\footnotesize
+\sloppy
+\bibitem{Abbott2017} B.~P.~Abbott \emph{et al.} (LIGO Scientific and Virgo Collaborations), ``GW170817: Observation of gravitational waves from a binary neutron star inspiral,'' \href{https://doi.org/10.1103/PhysRevLett.119.161101}{Phys.\ Rev.\ Lett.\ \textbf{119}, 161101 (2017)}.
+\bibitem{Abbott2018} B.~P.~Abbott \emph{et al.} (LIGO Scientific and Virgo Collaborations), ``GW170817: Measurements of neutron star radii and equation of state,'' \href{https://doi.org/10.1103/PhysRevLett.121.161101}{Phys.\ Rev.\ Lett.\ \textbf{121}, 161101 (2018)}.
+\bibitem{Smartt2017} S.~J.~Smartt \emph{et al.}, ``A kilonova as the electromagnetic counterpart to a gravitational-wave source,'' \href{https://doi.org/10.1038/nature24303}{Nature \textbf{551}, 75 (2017)}.
+\bibitem{Metzger2019} B.~D.~Metzger, ``Kilonovae,'' \href{https://doi.org/10.1007/s41114-019-0024-0}{Living Rev.\ Relativ.\ \textbf{23}, 1 (2019)}.
+\bibitem{KirichenkoPaper27} O.~Kirichenko, ``Ab Initio Vacuum-Calibrated 1S0 Neutron Pairing and Two-Component Radiative Diffusion for the GW170817 Kilonova (AT2017gfo),'' \href{https://doi.org/10.5281/zenodo.24889132}{Zenodo:24889132 (2026)}.
+\bibitem{KirichenkoEOS} O.~Kirichenko, ``Joint Neutron-Star and Nuclear Symmetry-Energy Constraints, Type-II Abelian-Higgs Core Stabilization, and Thermal QCD Crossover Curvature in a Two-Condensate Effective Theory,'' \href{https://doi.org/10.5281/zenodo.24841537}{Zenodo:24841537 (2026)}.
+\bibitem{Kasliwal2017} M.~M.~Kasliwal \emph{et al.}, ``Illuminating gravitational waves: A concordant picture of photons from a neutron star merger,'' \href{https://doi.org/10.1126/science.aap9455}{Science \textbf{358}, 1559 (2017)}.
+\bibitem{PiroKollmeier2018} A.~L.~Piro and J.~A.~Kollmeier, ``Evidence for cocoon emission from the early light curve of SSS17a,'' \href{https://doi.org/10.3847/1538-4357/aaaab7}{Astrophys.\ J.\ \textbf{855}, 103 (2018)}.
+\bibitem{Villar2017} V.~A.~Villar \emph{et al.}, ``The combined ultraviolet, optical, and near-infrared light curves of the kilonova associated with the binary neutron star merger GW170817,'' \href{https://doi.org/10.3847/2041-8213/aa9c84}{Astrophys.\ J.\ Lett.\ \textbf{851}, L21 (2017)}.
+\bibitem{Tsang2012} D.~Tsang, J.~S.~Read, T.~Hinderer, A.~L.~Piro, and R.~Bondarescu, ``Resonant shattering of neutron star crusts,'' \href{https://doi.org/10.1103/PhysRevLett.108.011102}{Phys.\ Rev.\ Lett.\ \textbf{108}, 011102 (2012)}.
+\bibitem{Radice2018} D.~Radice, A.~Perego, K.~Hotokezaka, S.~A.~Fromm, S.~Bernuzzi, and L.~F.~Roberts, ``Binary neutron star mergers: Mass ejection, electromagnetic counterparts, and nucleosynthesis,'' \href{https://doi.org/10.3847/1538-4357/aaf054}{Astrophys.\ J.\ \textbf{869}, 130 (2018)}.
+\bibitem{Barnes2016} J.~Barnes, D.~Kasen, M.-R.~Wu, and G.~Mart\'inez-Pinedo, ``Radioactivity and thermalization in the ejecta of compact object mergers and their impact on kilonova light curves,'' \href{https://doi.org/10.3847/0004-637X/829/2/110}{Astrophys.\ J.\ \textbf{829}, 110 (2016)}.
+\bibitem{Mooley2018} K.~P.~Mooley \emph{et al.}, ``Superluminal motion of a relativistic jet in the neutron-star merger GW170817,'' \href{https://doi.org/10.1038/s41586-018-0486-3}{Nature \textbf{561}, 355 (2018)}.
+\bibitem{Waxman2018} E.~Waxman, E.~O.~Ofek, D.~Kushnir, and A.~Gal-Yam, ``Constraints on the ejecta of the GW170817 neutron star merger from its electromagnetic emission,'' \href{https://doi.org/10.1093/mnras/sty2441}{Mon.\ Not.\ R.\ Astron.\ Soc.\ \textbf{481}, 3423 (2018)}.
+\bibitem{Kasen2017} D.~Kasen, B.~Metzger, J.~Barnes, E.~Quataert, and E.~Ramirez-Ruiz, ``Origin of the heavy elements in binary neutron-star mergers from a gravitational-wave event,'' \href{https://doi.org/10.1038/nature24453}{Nature \textbf{551}, 80 (2017)}.
+}
+\end{thebibliography}
+
+\end{document}

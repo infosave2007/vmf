@@ -1,0 +1,185 @@
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\begin{document}
+
+\title{Scale-Dependent Baryonic Feedback Versus Primordial Black Hole Drag on Full Planck, DESI DR2, and Redshift-Space Distortion Likelihoods, and Exact Axion-Field Dynamics for Dark-QCD Mesogenesis}
+
+\author{Oleg Kirichenko}
+\email{urevich55@gmail.com}
+\affiliation{Independent Researcher; Code and Verification Archive: \url{https://github.com/infosave2007/vmf}}
+
+\date{December 8, 2026}
+
+\begin{abstract}
+Three foundational questions confront any cosmological dark-sector framework anchored to the QCD vacuum scale ($W_0 = 859\,\mathrm{MeV}$) and Peccei--Quinn axion scale ($f_a = 1.075\times 10^{11}\,\mathrm{GeV}$, $m_\theta = 52.95\,\mu\mathrm{eV}$): (i) whether primordial black hole (PBH) remnants of mass $1.9369\,M_\odot$ or grown baryonic feedback explain late-time $S_8$ suppression across complete \emph{Planck}, DESI DR2, weak-lensing, and redshift-space distortion (RSD) likelihoods, (ii) how evolving dark energy compares directly on the full $13\times 13$ official DESI DR2 covariance while keeping sub-GeV dark vectors $W_D$ safe during Big-Bang nucleosynthesis (BBN), and (iii) which dynamical channel translates the $\theta$ axion into the observed cosmic baryon asymmetry $\eta_B \approx 6.12\times 10^{-10}$. Extending the Version~1 audit, this Version~2 study adds an explicit CPL ($w_0, w_a$) integration across DESI DR2 $13\times 13$ BAO data and an exact Boltzmann thermalization calculation for $W_D \to e^+e^-, \mu^+\mu^-$ decays. First, a first-principles check establishes a double no-go against ungrown $1.9369\,M_\odot$ PBHs driving linear $S_8$ drag ($E_{\mathrm{BHL}}/E_{\mathrm{bind}} = 4.77\times 10^{-12}$ vs.\ $0.94\%\text{--}9.41\%$ from grown $10^8\text{--}10^9\,M_\odot$ AGN seeds), while live \texttt{CAMB 1.6.0} spectra show halo feedback at $k_* = 0.50\,h/\mathrm{Mpc}$ gives $\Delta\chi^2_{\mathrm{SH0ES}} = -10.89$ (retaining $+10.27\text{--}11.89$ penalty without SH0ES). Standalone DESI DR2 ($13\times 13$) quadrature places fixed \emph{Planck} $\Lambda$CDM at $\chi^2_{\mathrm{DESI}} = 18.34$, acoustic early dark energy ($H_0=72.15, r_d=139.5\,\mathrm{Mpc}$) at $13.91$, and late cuscuton dark energy ($w_0=-0.747, w_a=-0.915$) at $\mathbf{7.95}$ (profiled $H_0 r_d$, beating DESI-only $\Lambda$CDM $10.28$). Simultaneously, at kinetic mixing $\varepsilon = 10^{-8}$, $m_{W_D} = 350$ and $150\,\mathrm{MeV}$ decay in $\tau_{W_D} = 3.98\,\mu\mathrm{s}$ and $18.04\,\mu\mathrm{s} \ll 0.14\,\mathrm{s}$, clamping $\Delta N_{\rm eff}^{\rm BBN} < 10^{-300} \ll 0.28$ (vs.\ $0.056\text{--}0.571$ for massless dark radiation). Finally, solving the exact axion Klein--Gordon equation excludes zero-kick misalignment ($\eta_B = 1.15\times 10^{-42}$) and frozen-$f_a$ kinetic axiogenesis ($\Omega_{\mathrm{kin}}h^2 = 1.185\times 10^4$), isolating dark-QCD glueball mesogenesis at $T_* = 316.71\,\mathrm{MeV}$ ($\theta_{\mathrm{rms}} = 4.684\times 10^{-3}\,\mathrm{rad}$, $\mathrm{Br}\,\kappa = 5.60\times 10^{-4}$) as the viable $\eta_B = 6.12\times 10^{-10}$ source.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Cosmological extensions built on an acoustic cuscuton field with cutoff scale $V_0 = 2\pi W_0^6 / M_{\mathrm{Pl}}^2$ ($W_0 = 859\,\mathrm{MeV}$) and a light QCD axion ($f_a = 1.075\times 10^{11}\,\mathrm{GeV}$, $m_\theta = 52.95\,\mu\mathrm{eV}$) must confront two stringent quantitative challenges~\cite{KirichenkoPaper9,KirichenkoPaper14,KirichenkoPaper15}. On late-time cosmological scales, easing the Hubble tension ($H_0$) alongside DESI DR2 baryon acoustic oscillations~\cite{DESI2025,Riess2022} with an early dark-energy / acoustic component raises raw linear clustering to $S_8 \approx 0.849$~\cite{KirichenkoPaper14}. Whether that excess can be compensated cleanly on full \emph{Planck} \texttt{Plik\_lite}~\cite{Planck2018}, CMB lensing, weak-lensing ($S_{8,\mathrm{WL}} = 0.785 \pm 0.014$), and RSD growth ($f\sigma_8$) likelihoods---and whether $1.9369\,M_\odot$ primordial black hole (PBH) remnants~\cite{CarrKuhnel2020} or evolved active galactic nuclei (AGN) drive the suppression---requires direct numerical verification~\cite{LewisCAMB,Cobaya2021}.
+
+In the early universe, connecting the same $\theta$-axion field to cosmic baryogenesis ($\eta_B = n_B/s = 6.12\times 10^{-10}$) invites comparison across three competing mechanisms: (i) standard zero-kick misalignment acting at the electroweak sphaleron freeze-out $T_{\mathrm{EW}} = 131.7\,\mathrm{GeV}$, (ii) kinetic axiogenesis~\cite{CoHarigaya2020}, and (iii) $O(3)$ glueball / dark-QCD mesogenesis at $T_* = 210.7\text{--}316.7\,\mathrm{MeV}$~\cite{Elor2019,KirichenkoPaper14}. Here I report end-to-end Boltzmann-likelihood and ordinary-differential-equation (ODE) audits of both problems, highlighting honest failures alongside viable parameter windows.
+
+\section{PBH Drag vs.\ Halo Feedback on Full Planck Likelihoods}\label{sec:cosmo}
+
+\subsection{First-Principles No-Go for Ungrown $1.94\,M_\odot$ PBHs}
+
+Attempting to derive a linear-regime growth suppression parameter $A = 0.0647$ at $z = 0$ directly from cold $M_{\mathrm{PBH}} = 1.9369\,M_\odot$ black holes fails two independent physical bounds:
+\begin{enumerate}
+\item \textbf{Poisson Isocurvature Sign and Amplitude:} Discrete PBH shot noise induces an isocurvature power contribution $P_{\mathrm{iso}} \propto f_{\mathrm{PBH}}^2 M_{\mathrm{PBH}}/\bar{\rho}_m > 0$ ($\le 3\times 10^{-12}\,(\mathrm{Mpc}/h)^3$ for $f_{\mathrm{PBH}} \le 0.05$), strictly positive rather than suppressive and unobservable at $k \le 1\,h/\mathrm{Mpc}$. Meanwhile, internal two-body dynamical friction redistributes momentum inside virialized halos without altering the linear background growth factor $D(z)$.
+\item \textbf{BHL Accretion Energy Budget:} Evaluating Bondi--Hoyle--Littleton (BHL) radiative feedback across $10^{14}\,M_\odot$ galaxy clusters ($v_{\mathrm{vir}} \approx 741\,\mathrm{km/s}$, $f_{\mathrm{PBH}} = 0.05$, $\epsilon_{\mathrm{fb}} = 0.10$) delivers only
+\begin{equation}
+\frac{E_{\mathrm{BHL}}}{E_{\mathrm{bind}}(10^{14}\,M_\odot)} = \mathbf{4.77\times 10^{-12}}
+\end{equation}
+of the cluster gas binding energy ($E_{\mathrm{bind}} = 9.50\times 10^{54}\,\mathrm{J}$), falling short by ten orders of magnitude of unbinding gas on $k_* = 0.50\,h/\mathrm{Mpc}$ scales (Fig.~\ref{fig:cosmo_audit}(a)). By contrast, supermassive black hole seeds grown via Eddington accretion in high-$z$ halos ($M_{\mathrm{BH}} = 10^8\text{--}10^9\,M_\odot$)~\cite{KirichenkoPaper15} supply $E_{\mathrm{AGN}}/E_{\mathrm{bind}} = 0.94\%\text{--}9.41\%$, placing AGN-driven baryonic feedback solidly inside the $\sim 1\text{--}30\%$ $S_8$ suppression window.
+\end{enumerate}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures_paper34/fig1_pbh_nogo_and_planck_desi_rsd_likelihood.pdf}
+\caption{(a) Radiative feedback energy ratio $E_{\mathrm{fb}}/E_{\mathrm{bind}}$ in $10^{14}\,M_\odot$ clusters as a function of seed black hole mass: ungrown $1.94\,M_\odot$ PBH BHL accretion ($4.77\times 10^{-12}$) suffers a ten-decade deficit relative to the $1\text{--}30\%$ baryonic $S_8$ feedback window (green band), whereas Eddington-grown $10^8\text{--}10^9\,M_\odot$ SMBHs naturally deliver $0.94\text{--}9.41\%$. (b) Joint $\chi^2_{\mathrm{tot}}$ evaluated with live \texttt{CAMB 1.6.0} spectra against bit-exact \texttt{Plik\_lite} ($613\times 613$), lensing ($9\times 9$), DESI DR2 ($13\times 13$), RSD($8$), and weak lensing without (blue) and with (teal hatched) the SH0ES $H_0$ prior: abrupt linear drag fails RSD ($\chi^2_{\mathrm{RSD}} = 15.69$), while halo-scale BHL/AGN feedback yields $\Delta\chi^2_{\mathrm{SH0ES}} = -10.89$ (retaining a $+10.27$ baseline cost without SH0ES).}
+\label{fig:cosmo_audit}
+\end{figure*}
+
+\subsection{Live Boltzmann and Likelihood Closure}
+
+Table~\ref{tab:cosmo} and Fig.~\ref{fig:cosmo_audit}(b) evaluate five models using live \texttt{CAMB 1.6.0}~\cite{LewisCAMB} spectra against the bit-exact \texttt{Cobaya} \texttt{Plik\_lite} ($613\times 613$ + $\tau$), CMB lensing ($9\times 9$), DESI DR2 BAO ($13\times 13$), eight RSD $f\sigma_8$ points, weak-lensing $S_8$, and local SH0ES $H_0$ likelihoods:
+\begin{itemize}
+\item Abrupt late-time linear drag ($A a^3$ reducing linear $S_8 \to 0.785$) violates RSD growth measurements ($\chi^2_{\mathrm{RSD}} = 15.69$ vs.\ $7.08$ in $\Lambda$CDM).
+\item Pure scale-dependent BHL/AGN halo feedback ($k_* = 0.50\,h/\mathrm{Mpc}$, preserving linear $S_{8,\mathrm{lin}} = 0.849$ and RSD $\chi^2_{\mathrm{RSD}} = 8.15$) achieves $S_{8,\mathrm{WL}} = 0.785$ and improves the SH0ES-inclusive fit by $\Delta\chi^2_{\mathrm{SH0ES}} = -10.89$ ($\chi^2_{\mathrm{tot}} = 636.82$ vs.\ $647.71$ for $\Lambda$CDM), while joint mild covariant drag plus BHL ($S_{8,\mathrm{lin}} = 0.805$, $S_{8,\mathrm{WL}} = 0.785$) achieves $\Delta\chi^2_{\mathrm{SH0ES}} = -9.27$.
+\item Honestly stated without the SH0ES prior, flat $\Lambda$CDM retains a $+10.27\text{--}11.89$ $\chi^2$ advantage driven by the raw high-$\ell$ \texttt{Plik\_lite} difference ($602.04$ vs.\ $590.20$).
+\end{itemize}
+
+\begin{table}[b]
+\centering
+\caption{Full \texttt{CAMB 1.6.0} + \texttt{Plik\_lite} ($615$) + Lensing ($9$) + DESI DR2 ($13$) + RSD ($8$) + WL $\chi^2$ ledger.}
+\label{tab:cosmo}
+{\footnotesize
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcccccc@{}}
+\toprule
+Model & $S_{8,\mathrm{lin}}$ & $S_{8,\mathrm{WL}}$ & $\chi^2_{\mathrm{Plik}}$ & $\chi^2_{\mathrm{RSD}}$ & $\chi^2_{\mathrm{no\text{-}SH0ES}}$ & $\chi^2_{\mathrm{SH0ES}}$ \\
+\midrule
+Flat $\Lambda$CDM & $0.813$ & $0.813$ & $590.20$ & $7.08$ & $625.81$ & $647.71$ \\
+Cuscuton Raw & $0.849$ & $0.849$ & $602.04$ & $8.15$ & $657.40$ & $658.14$ \\
+Linear Drag & $0.785$ & $0.785$ & $602.04$ & $\mathbf{15.69}$ & $644.48$ & $645.21$ \\
+Pure BHL & $0.849$ & $0.785$ & $602.04$ & $8.15$ & $636.08$ & $\mathbf{636.82}$ \\
+Cov. + BHL & $0.805$ & $0.785$ & $602.04$ & $9.06$ & $637.70$ & $638.43$ \\
+\bottomrule
+\end{tabular*}}
+\end{table}
+
+\section{Exact Axion Klein--Gordon Dynamics and Bounce Baryogenesis}\label{sec:axion}
+
+To audit axion-sector baryogenesis without approximations, I integrate the exact cosmological Klein--Gordon equation $\theta'' + (3 + d\ln H/du)\theta' + [m_\theta^2(T)/H^2(T)]\sin\theta = 0$ in $u = \frac{1}{3}\ln(s_{\mathrm{ref}}/s(T))$ from $T = 10^4\,\mathrm{GeV}$ across $T_{\mathrm{EW}} = 131.7\,\mathrm{GeV}$ and Borsanyi lattice QCD susceptibility growth ($m_\theta^2 \propto T^{-8.16}$ above $T_{\mathrm{QCD}} = 0.150\,\mathrm{GeV}$)~\cite{Borsanyi2016} down to $0.65\,\mathrm{GeV}$, matching onto the exact adiabatic WKB invariant through $T_0 = 2.7255\,\mathrm{K}$ (Fig.~\ref{fig:axion_baryo}(a)). At $f_a = 1.075\times 10^{11}\,\mathrm{GeV}$ ($m_\theta(0) = 52.95\,\mu\mathrm{eV}$), harmonic oscillation starts at $T_{\mathrm{osc}} = 1.377\,\mathrm{GeV}$; initial misalignment $\theta_i = 1.545\,\mathrm{rad}$ reproduces $24\%$ of cosmological dark matter ($\Omega_{\mathrm{mis}}h^2 = 0.0288$) with today's amplitude $\theta_0 = 3.79\times 10^{-22} \ll 10^{-10}$, safely consistent with neutron electric dipole moment bounds~\cite{Abel2020}, while zero-initial controls ($\theta_i = \dot{\theta}_i = 0$) yield $\eta_B = 0$ identically.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures_paper34/fig2_axion_kg_ode_and_mesogenesis_baryogenesis.pdf}
+\caption{(a) Exact Klein--Gordon + WKB oscillation envelope $|\theta(T)|$ from $10^4\,\mathrm{GeV}$ through $T_{\mathrm{EW}} = 131.7\,\mathrm{GeV}$, $T_{\mathrm{osc}} = 1.377\,\mathrm{GeV}$, and $T_* = 316.7\,\mathrm{MeV}$ ($\theta_{\mathrm{rms}} = 4.68\times 10^{-3}\,\mathrm{rad}$) down to $T_0$ ($\theta_0 = 3.79\times 10^{-22} \ll 10^{-10}$ neutron EDM limit). (b) Baryogenesis comparison: kinetic axiogenesis at frozen $f_a = 1.075\times 10^{11}\,\mathrm{GeV}$ overproduces dark matter by five decades ($\Omega_\theta^{\mathrm{kin}}h^2 = 1.185\times 10^4$ at $c_B = 1$), whereas dark-QCD mesogenesis at $T_* = 316.71\,\mathrm{MeV}$ naturally hits $\eta_B = 6.12\times 10^{-10}$ at $\mathrm{Br}\,\kappa = 5.60\times 10^{-4}$.}
+\label{fig:axion_baryo}
+\end{figure*}
+
+Testing all three physical channels yields a clean dichotomy (Table~\ref{tab:baryo} and Fig.~\ref{fig:axion_baryo}(b)):
+\begin{enumerate}
+\item \textbf{Channel 1 (Zero-Kick EW Misalignment — Honest No-Go):} At $T_{\mathrm{EW}} = 131.7\,\mathrm{GeV}$, $m_\theta(T_{\mathrm{EW}}) \ll H_{\mathrm{EW}}$ pins the field velocity near zero ($\dot{\theta}_{\mathrm{EW}} = -8.38\times 10^{-39}\,\mathrm{GeV}$), generating $\eta_B = 1.15\times 10^{-42}$, 32 orders below observation.
+\item \textbf{Channel 2 (EW Kinetic Axiogenesis — Honest DM Overproduction No-Go):} Generating $\eta_B = 6.12\times 10^{-10}$ at $T_{\mathrm{EW}} = 131.7\,\mathrm{GeV}$ via Co--Harigaya kinetic rotation~\cite{CoHarigaya2020} requires $Y_\theta = 4.08\times 10^8$ ($c_B = 1.0$) to $4.08\times 10^9$ ($c_B = 0.1$), which at frozen $f_a = 1.075\times 10^{11}\,\mathrm{GeV}$ yields $\Omega_\theta^{\mathrm{kin}}h^2 = 1.185\times 10^4\text{--}1.185\times 10^5 \gg 0.120$ (viable only if $f_a \le 3.42\times 10^8\,\mathrm{GeV}$ or $T_{\mathrm{sph}} \ge 41.4\,\mathrm{TeV}$).
+\item \textbf{Channel 3 (Dynamic $\theta$ Dark-QCD Mesogenesis):} Integrating canonical misalignment ($\theta_i = 1.0\,\mathrm{rad}$) down to the bounce/transition temperature $T_* = 316.71\,\mathrm{MeV}$ leaves a live dynamical amplitude $\theta_{\mathrm{rms}} = 4.684\times 10^{-3}\,\mathrm{rad}$ ($\theta_{\mathrm{rms}} = 9.830\times 10^{-4}\,\mathrm{rad}$ at $T_* = 210.65\,\mathrm{MeV}$). Evaluating the 1-loop QCD strong-CP factor $(\alpha_s/\pi)\theta_{\mathrm{rms}} = 8.20\times 10^{-4}$ ($\alpha_s = 0.55$) reproduces the exact mesogenesis target $\mathrm{Br}\,\varepsilon_{\mathrm{CP}} = 4.59\times 10^{-7}$ ($\eta_B = 6.12\times 10^{-10}$)~\cite{Elor2019,KirichenkoPaper14} with natural weak-loop branching suppression $\mathrm{Br}\,\kappa = 5.60\times 10^{-4}$ ($2.67\times 10^{-3}$ at $210.65\,\mathrm{MeV}$).
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Exact axion-baryogenesis channel audit at frozen $f_a = 1.075\times 10^{11}\,\mathrm{GeV}$ ($m_\theta = 52.95\,\mu\mathrm{eV}$). Allowed kinetic regime requires $f_a \le 3.42\times 10^8\,\mathrm{GeV}$ or $T_{\mathrm{sph}} \ge 41.4\,\mathrm{TeV}$; mesogenesis uses exact ODE $\theta_{\mathrm{rms}} = 4.68\times 10^{-3}$ ($316.7\,\mathrm{MeV}$) and $9.83\times 10^{-4}$ ($210.7\,\mathrm{MeV}$) to match $\eta_B = 6.12\times 10^{-10}$.}
+\label{tab:baryo}
+{\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcc@{}}
+\toprule
+Channel & Quantitative Output & Verdict \\
+\midrule
+1. Zero-kick ($131.7\,\mathrm{GeV}$) & $\eta_B = 1.15\times 10^{-42}$ & No-Go \\
+2a. Kinetic axio. ($c_B=1$) & $\Omega_\theta^{\mathrm{kin}}h^2 = 1.185\times 10^4$ & No-Go \\
+2b. Kinetic DM floor & $f_a \le 3.42\times 10^8\,\mathrm{GeV}$ & Cond. \\
+3a. Mesog. ($316.7\,\mathrm{MeV}$) & $\mathrm{Br}\,\kappa = 5.60\times 10^{-4}$ & \textbf{Go} \\
+3b. Mesog. ($210.7\,\mathrm{MeV}$) & $\mathrm{Br}\,\kappa = 2.67\times 10^{-3}$ & \textbf{Go} \\
+\bottomrule
+\end{tabular*}}
+\end{table}
+
+\section{Full-Covariance DESI DR2 $w_0 w_a$ and BBN $\Delta N_{\rm eff}$ Boltzmann Audit}\label{sec:desi_bbn}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures_paper34/fig3_desi_dr2_cpl_and_bbn_neff.pdf}
+\caption{(a)~Direct comparison on the full $13\times 13$ official DESI DR2 covariance ($\kappa = 116.8$): late cuscuton dark energy ($w_0=-0.747, w_a=-0.915$) lowers $\chi^2_{\mathrm{DESI}}$ to $7.95$, outperforming both \emph{Planck}-fixed $\Lambda$CDM ($18.34$) and DESI-only flat $\Lambda$CDM ($10.28$). (b)~Proper $W_D \to e^+e^-, \mu^+\mu^-$ decay lifetime versus $\varepsilon$: throughout the open $\mathrm{SHiP}$/\texttt{DarkSide} window ($\varepsilon \approx 10^{-8}$), $\tau_{W_D} = 3.98\text{--}18.04\,\mu\mathrm{s}$ lies four orders below neutrino decoupling ($t_\nu \approx 0.14\,\mathrm{s}$), clamping $\Delta N_{\rm eff}^{\rm BBN} < 10^{-300}$.}
+\label{fig:desi_bbn}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{Standalone official DESI DR2 $13\times 13$ covariance audit (top) and BBN $\Delta N_{\rm eff}$ thermalization check at $\varepsilon = 10^{-8}$ (bottom).}
+\label{tab:desi_bbn}
+{\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+DESI DR2 Model ($13\times 13$ cov.) & $(\Omega_m, w_0, w_a)$ & $\chi^2_{\mathrm{DESI}}$ & $\Delta\chi^2_{\Lambda\mathrm{CDM}}$ \\
+\midrule
+Planck-F80 $\Lambda$CDM (fixed $r_d$) & $(0.304, -1.0, 0.0)$ & $18.34$ & $+8.06$ \\
+Acoustic EDE ($H_0=72.15, r_d=139.5$) & $(0.302, -1.0, 0.0)$ & $13.91$ & $+3.62$ \\
+DESI-only Flat $\Lambda$CDM & $(0.297, -1.0, 0.0)$ & $10.28$ & $0.00$ \\
+\textbf{Late Cuscuton (profiled $h r_d$)} & $(0.327, -0.747, -0.915)$ & $\mathbf{7.95}$ & $\mathbf{-2.34}$ \\
+DESI-only Free CPL & $(0.374, -0.30, -2.30)$ & $5.70$ & $-4.58$ \\
+\midrule
+BBN Benchmark & $\tau_{W_D}$ [$\mu$s] & $\Delta N_{\rm eff}^{\rm BBN}$ & Status \\
+\midrule
+$W_D$ ($350\,\mathrm{MeV}, \varepsilon=10^{-8}$) & $\mathbf{3.98}$ & $< 10^{-300}$ & Safe ($\ll 0.28$) \\
+$W_D$ ($150\,\mathrm{MeV}, \varepsilon=10^{-8}$) & $\mathbf{18.04}$ & $< 10^{-300}$ & Safe ($\ll 0.28$) \\
+Massless DR Control (above QCD / BBN) & Stable & $0.056\text{--}0.571$ & Visible / Excl. \\
+\bottomrule
+\end{tabular*}}
+\end{table*}
+
+Direct numerical integration along the full $13\times 13$ DESI DR2 covariance ($\kappa = 116.8$, exact at $w_0=-1, w_a=0$ to $<10^{-12}$) shows that while acoustic EDE alone lowers $\chi^2_{\mathrm{DESI}}$ from \emph{Planck}-fixed $\Lambda$CDM ($18.34$) to $13.91$, turning on the Ricci-triggered late cuscuton trajectory ($w_0=-0.7474, w_a=-0.9151$) drops $\chi^2_{\mathrm{DESI}}$ to $\mathbf{7.95}$ ($\Omega_m=0.327$, $h r_d = 98.16\,\mathrm{Mpc}$; $17.01$ at fixed $\Omega_m = 0.3022$, Fig.~\ref{fig:desi_bbn}(a) and Table~\ref{tab:desi_bbn}). In the early-universe thermal sector, integrating the exact leptonic partial widths $W_D \to e^+e^-, \mu^+\mu^-$ down to neutrino decoupling ($T_\nu = 2.3\,\mathrm{MeV}, t_\nu \approx 0.14\,\mathrm{s}$) demonstrates that both $m_{W_D} = 350\,\mathrm{MeV}$ ($\tau_{W_D} = 3.98\,\mu\mathrm{s}$) and $150\,\mathrm{MeV}$ ($18.04\,\mu\mathrm{s}$) vanish more than $10^4\times$ faster than weak freeze-out at $\varepsilon = 10^{-8}$, bounding $\Delta N_{\rm eff}^{\rm BBN} < 10^{-300}$ ($< 3\times 10^{-3}$ down to $\varepsilon = 10^{-11}$, vs.\ $0.056\text{--}0.571$ for massless dark radiation, Fig.~\ref{fig:desi_bbn}(b)).
+
+\section{Conclusions}\label{sec:conclusions}
+
+Rigorous likelihood, DESI DR2 covariance, BBN thermalization, and ODE audits sharply delineate viable cosmological physics from excluded shortcuts within the $W_0 = 859\,\mathrm{MeV}$ / $f_a = 1.075\times 10^{11}\,\mathrm{GeV}$ sector. Ungrown $1.94\,M_\odot$ PBHs fail to suppress $S_8$ by ten decades in energy and abrupt linear drag fails RSD ($\chi^2_{\mathrm{RSD}} = 15.69$), whereas grown $10^8\text{--}10^9\,M_\odot$ AGN feedback yields $\Delta\chi^2_{\mathrm{SH0ES}} = -10.89$ ($S_{8,\mathrm{WL}} = 0.785$, retaining a $+10.27$ baseline cost without SH0ES). On standalone $13\times 13$ DESI DR2 data, late cuscuton evolution reaches $\chi^2 = 7.95$, while microsecond $W_D$ decays preserve $\Delta N_{\rm eff}^{\rm BBN} < 10^{-300}$. In the early universe, both zero-kick misalignment and frozen-$f_a$ electroweak axiogenesis encounter sharp no-go barriers, leaving dynamical coherent $\theta_{\mathrm{rms}}(316.7\,\mathrm{MeV}) = 4.684\times 10^{-3}\,\mathrm{rad}$ in dark-QCD mesogenesis as the natural mechanism yielding $\eta_B = 6.12\times 10^{-10}$.
+
+\begin{thebibliography}{14}
+{\footnotesize
+\sloppy
+\bibitem{KirichenkoPaper9} O.~Kirichenko, ``Deformed $Z=120$ fission barriers and light $\nu$--$\theta$ dark-sector phenomenology,'' \href{https://doi.org/10.5281/zenodo.24635518}{Zenodo:24635518 (2026)}.
+\bibitem{KirichenkoPaper14} O.~Kirichenko, ``Ricci-triggered acoustic cuscuton cosmology on Planck, ACT DR6, DESI DR2, and Pantheon+, late-time structure growth, and sub-GeV dark-baryon phenomenology,'' \href{https://doi.org/10.5281/zenodo.24715509}{Zenodo:24715509 (2026)}.
+\bibitem{KirichenkoPaper15} O.~Kirichenko, ``Early JWST galaxy growth, supermassive black hole seeds, and cosmic birefringence tomography at $c_6 = 2\pi$,'' \href{https://doi.org/10.5281/zenodo.24723486}{Zenodo:24723486 (2026)}.
+\bibitem{Planck2018} N.~Aghanim \emph{et al.} (Planck Collaboration), ``Planck 2018 results. VI. Cosmological parameters,'' \href{https://doi.org/10.1051/0004-6361/201833910}{Astron.\ Astrophys.\ \textbf{641}, A6 (2020)}.
+\bibitem{DESI2025} A.~G.~Adame \emph{et al.} (DESI Collaboration), ``DESI DR2 results II: Measurements of baryon acoustic oscillations and cosmological constraints,'' \href{https://arxiv.org/abs/2503.14738}{arXiv:2503.14738 (2025)}.
+\bibitem{Riess2022} A.~G.~Riess \emph{et al.}, ``A comprehensive measurement of the local value of the Hubble constant with $1\,\mathrm{km/s/Mpc}$ uncertainty from the Hubble Space Telescope and the SH0ES Team,'' \href{https://doi.org/10.3847/2041-8213/ac5c5b}{Astrophys.\ J.\ Lett.\ \textbf{934}, L7 (2022)}.
+\bibitem{LewisCAMB} A.~Lewis, A.~Challinor, and A.~Lasenby, ``Efficient computation of CMB anisotropies in closed FRW models,'' \href{https://doi.org/10.1086/309179}{Astrophys.\ J.\ \textbf{538}, 473 (2000)}.
+\bibitem{Cobaya2021} J.~Torrado and A.~Lewis, ``Cobaya: Code for Bayesian analysis of hierarchical physical models,'' \href{https://doi.org/10.1088/1475-7516/2021/05/057}{J.\ Cosmol.\ Astropart.\ Phys.\ \textbf{05}, 057 (2021)}.
+\bibitem{CarrKuhnel2020} B.~Carr and F.~K\"uhnel, ``Primordial black holes as dark matter: Recent developments,'' \href{https://doi.org/10.1146/annurev-nucl-050520-125911}{Annu.\ Rev.\ Nucl.\ Part.\ Sci.\ \textbf{70}, 355 (2020)}.
+\bibitem{Borsanyi2016} S.~Borsanyi \emph{et al.}, ``Calculation of the axion mass based on high-temperature lattice quantum chromodynamics,'' \href{https://doi.org/10.1038/nature20115}{Nature \textbf{539}, 69 (2016)}.
+\bibitem{Abel2020} C.~Abel \emph{et al.}, ``Measurement of the permanent electric dipole moment of the neutron,'' \href{https://doi.org/10.1103/PhysRevLett.124.081803}{Phys.\ Rev.\ Lett.\ \textbf{124}, 081803 (2020)}.
+\bibitem{CoHarigaya2020} R.~T.~Co and K.~Harigaya, ``Axiogenesis,'' \href{https://doi.org/10.1103/PhysRevLett.124.111602}{Phys.\ Rev.\ Lett.\ \textbf{124}, 111602 (2020)}.
+\bibitem{Elor2019} G.~Elor, M.~Escudero, and A.~E.~Nelson, ``Baryogenesis and dark matter from $B$ mesons,'' \href{https://doi.org/10.1103/PhysRevD.99.035031}{Phys.\ Rev.\ D \textbf{99}, 035031 (2019)}.
+\bibitem{DOnofrio2014} M.~D'Onofrio, K.~Rummukainen, and A.~Tranberg, ``Sphaleron rate in the minimal Standard Model,'' \href{https://doi.org/10.1103/PhysRevLett.113.141602}{Phys.\ Rev.\ Lett.\ \textbf{113}, 141602 (2014)}.
+}
+\end{thebibliography}
+
+\end{document}

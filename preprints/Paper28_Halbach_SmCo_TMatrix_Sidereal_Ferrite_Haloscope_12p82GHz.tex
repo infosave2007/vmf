@@ -1,0 +1,187 @@
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\begin{document}
+
+\title{Cryogenic $\mathrm{Sm}_2\mathrm{Co}_{17}$ Halbach Magnet, $2\times 2$ Transfer-Matrix Tolerance Audit, and Sidereal Dark-Matter Wind Modulation for a 12.82\,GHz Ferrite Haloscope}
+
+\author{Oleg Kirichenko}
+\email{urevich55@gmail.com}
+\affiliation{Independent Researcher; Code and Verification Archive: \url{https://github.com/infosave2007/vmf}}
+
+\date{December 7, 2026}
+
+\begin{abstract}
+Realizing a liter-scale $12.815\,\mathrm{GHz}$ ($m_\theta = 53.0\,\mu\mathrm{eV}$) ferromagnon axion-electron haloscope built from $67$ tangentially magnetized plates ($10\times 10\times 0.15\,\mathrm{cm}$) of sintered polycrystalline yttrium iron garnet (Poly-YIG, $B_{\mathrm{ext}} = 0.3509\,\mathrm{T}$) or microwave $\mathrm{LiZn}/\mathrm{NiZn}$ ferrite ($B_{\mathrm{ext}} = 0.2846\,\mathrm{T}$) requires translating electromagnetic and thermodynamic principles into fabrication-ready cryogenic hardware. Here we present three quantitative engineering audits bridging design to prototype construction. First, modeling segmented dipolar Halbach cylinders ($R_{\mathrm{in}} = 80\,\mathrm{mm}$, $L = 300\,\mathrm{mm}$) at $4\,\mathrm{K}$ demonstrates that common $\mathrm{NdFeB}$ ($\mathrm{N52}$) undergoes a spin-reorientation transition below $T_{\mathrm{SRT}} = 135\,\mathrm{K}$ that cants its easy axis by $30.6^\circ$, causing a $13.9\%$ axial remanence drop and hysteresis, whereas $\mathrm{Sm}_2\mathrm{Co}_{17}$ increases monotonically by $+4.5\%$ ($B_r = 1.170\,\mathrm{T}$ at $4\,\mathrm{K}$) with zero transition. At $M = 16$ segments, $\mathrm{Sm}_2\mathrm{Co}_{17}$ yields $R_{\mathrm{out}} = 108.8\,\mathrm{mm}$ ($43.08\,\mathrm{kg}$) for Poly-YIG and $102.7\,\mathrm{mm}$ ($32.80\,\mathrm{kg}$) for $\mathrm{LiZn}/\mathrm{NiZn}$ while satisfying $\delta B/B_0 = 3.51\times 10^{-4} < \Delta H/(5 B_{\mathrm{ext}})$, whereas $M = 12$ fails Poly-YIG uniformity. Second, exact $2\times 2$ transfer-matrix Monte Carlo simulations over random ceramic thickness errors $\sigma_d \in [0, 0.35]\,\mathrm{mm}$ reveal that an unshielded open $67$-slab Bragg stack ($13.595\,\mathrm{mm}$ air gap, ideal $C = 0.800$) collapses to $16.1\%$ mean coherence at standard $\sigma_d = 0.05\,\mathrm{mm}$ machining tolerances, whereas an isolated $67$-cell stripline/$\mathrm{TE}_{10}$ power-combining array sustains $C = 0.816\text{--}0.861$ with $>95\%$ retention even at $\sigma_d = 0.35\,\mathrm{mm}$. Third, projecting the galactic axion wind ($\mathbf{v}_{\mathrm{lab}}$ toward Cygnus) onto the tangential Landau--Lifshitz--Gilbert susceptibility tensor ($w_y = 0.721$, $w_x = 0.279$, $w_z = 0$) yields a $99.6\%$ sidereal diurnal modulation over $23.934\,\mathrm{h}$ and a $12.9\%$ June--December orbital contrast, providing an intrinsic directional discriminant against stationary laboratory interference.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Ferromagnetic axion-like-particle (ALP) haloscopes search for galactic dark-matter pseudoscalars coupling to electron spins via the axion-wind effective magnetic field $\mathbf{b}_a(t) \propto g_{aee}\,\nabla a(t)$~\cite{Barbieri2017,Crescini2018,Crescini2020,Flower2019}. In companion analyses targeting $m_\theta = 53.0\,\mu\mathrm{eV}$ ($f_\theta = 12.8153\,\mathrm{GHz}$, $\lambda_0 = 23.393\,\mathrm{mm}$), we showed that scaling to $1\,\mathrm{L}$ of insulating Poly-YIG or commercial $\mathrm{LiZn}/\mathrm{NiZn}$ ceramic boosts conversion sensitivity down to $g_{aee} = 4.95\times 10^{-14}$~\cite{KirichenkoPaper25}, provided the high-permittivity monolith ($\varepsilon_r = 13\text{--}15$, internal $\lambda_{\mathrm{eff}} = 6.04\text{--}6.49\,\mathrm{mm}$) is subdivided into $67$ thin plates of thickness $d = 1.50\,\mathrm{mm}$ magnetized tangentially in-plane ($B_{\mathrm{ext}} = 0.3509\,\mathrm{T}$ for Poly-YIG and $0.2846\,\mathrm{T}$ for $\mathrm{LiZn}/\mathrm{NiZn}$)~\cite{KirichenkoPaper26}.
+
+Moving from conceptual geometry to a physical cryogenic apparatus, however, exposes three sharp practical engineering hazards that must be resolved before machining metal or ordering ceramics:
+\begin{enumerate}
+\item \textbf{Magnet Cryogenics \& Bore Homogeneity:} Commercial $\mathrm{NdFeB}$ magnets exhibit a well-known low-temperature spin-reorientation transition (SRT) near $135\,\mathrm{K}$~\cite{Givord1984,Kou1994}, and finite Halbach segmentation introduces radial multipole errors that can exceed narrow $20\text{--}40\,\mathrm{Oe}$ ferromagnetic resonance (FMR) linewidths~\cite{Halbach1980,LaxButton1962}.
+\item \textbf{Multi-Slab Waveguide vs.\ Open Bragg Sensitivity:} In high-index ceramics ($\varepsilon_r = 15$), sixty-seven $1.50\,\mathrm{mm}$ slabs separated by air gaps act as a high-order Bragg photonic crystal~\cite{Caldwell2017,Millar2017,Pozar2011}, potentially rendering open quasi-optical stacks hyper-sensitive to real ceramic machining tolerances $\sigma_d \sim 0.05\,\mathrm{mm}$.
+\item \textbf{Directional Signal Signature:} Unlike scalar cavity modes or isotropic spherical targets, a tangentially biased plate exhibits a strongly anisotropic transverse Landau--Lifshitz--Gilbert (LLG) susceptibility tensor ($w_y = 0.629\text{--}0.721$, $w_x = 0.279\text{--}0.371$, longitudinal $w_z = 0$)~\cite{KirichenkoPaper26}, modulating the axion-wind response over each $23.934\,\mathrm{h}$ sidereal day~\cite{Barbieri2017,Knirck2018}.
+\end{enumerate}
+
+This paper presents exact numerical audits of all three hardware subsystems, including analytical zero-signal negative controls for every module.
+
+\section{Segmented $\mathrm{Sm}_2\mathrm{Co}_{17}$ Halbach Design and Cryogenic $\mathrm{NdFeB}$ Spin Reorientation}\label{sec:halbach}
+
+To house a $10\times 10\times 10\,\mathrm{cm}$ stacked plate target (diagonal corner radius $70.7\,\mathrm{mm}$) alongside RF coupling manifolds inside an open-bore permanent magnet, we set the inner magnet bore radius to $R_{\mathrm{in}} = 80.0\,\mathrm{mm}$ and cylinder length to $L = 300.0\,\mathrm{mm}$ to suppress axial end-fringing over the central $100\,\mathrm{mm}$ target zone. For an $M$-segment dipolar Halbach cylinder~\cite{Halbach1980,Coey2010}, the central bore field scales as
+\begin{equation}
+B_0 = B_r(T)\,\ln\!\left(\frac{R_{\mathrm{out}}}{R_{\mathrm{in}}}\right)\,\mathrm{sinc}\!\left(\frac{2}{M}\right),
+\label{eq:halbach}
+\end{equation}
+where $\mathrm{sinc}(u) \equiv \sin(\pi u)/(\pi u)$ gives segmentation efficiencies $k_{\mathrm{seg}} = 0.9549$ ($M=12$), $0.9745$ ($M=16$), and $0.9886$ ($M=24$), and $B_r = 0$ identically returns $B_0 = 0$. The leading discrete-segmentation multipole inhomogeneity at corner/sample radius $r_{\mathrm{edge}} = 55.0\,\mathrm{mm}$ obeys
+\begin{equation}
+\frac{\delta B}{B_0} \approx \frac{(r_{\mathrm{edge}}/R_{\mathrm{in}})^{M-2}}{M - 1}.
+\end{equation}
+To keep inhomogeneous broadening below $20\%$ of the cryogenic FMR linewidth, $\delta B/B_0$ must remain below $\Delta H(20\,\mathrm{mK})/(5 B_{\mathrm{ext}}) = 8.29\times 10^{-4}$ for Poly-YIG ($14.54\,\mathrm{Oe}$ at $0.3509\,\mathrm{T}$) and $2.81\times 10^{-3}$ for $\mathrm{LiZn}/\mathrm{NiZn}$ ($40\,\mathrm{Oe}$ at $0.2846\,\mathrm{T}$).
+
+Cryogenic material behavior decisively separates the two rare-earth permanent-magnet families:
+\begin{itemize}
+\item \textbf{$\mathrm{Nd}_2\mathrm{Fe}_{14}\mathrm{B}$ ($\mathrm{N52}$ No-Go at $4\,\mathrm{K}$):} Although $\mathrm{NdFeB}$ offers $B_r(300\,\mathrm{K}) = 1.44\,\mathrm{T}$ peaking near $1.595\,\mathrm{T}$ at $140\,\mathrm{K}$, it suffers a well-established spin-reorientation transition (SRT) at $T_{\mathrm{SRT}} = 135\,\mathrm{K}$~\cite{Givord1984,Kou1994}, canting the easy axis by $\theta_{\mathrm{SRT}} \approx 30.6^\circ$. The projected axial remanence drops by $13.9\%$ to $B_{r,\parallel}(4\,\mathrm{K}) \approx 1.373\,\mathrm{T}$, accompanied by multi-domain thermal hysteresis that unpredictably detunes Kittel resonance across thermal cycles.
+\item \textbf{$\mathrm{Sm}_2\mathrm{Co}_{17}$ (Primary Cryogenic Choice):} Samarium--cobalt ($\rho = 8.4\,\mathrm{g/cm^3}$, $B_r(300\,\mathrm{K}) = 1.12\,\mathrm{T}$) exhibits zero SRT down to millikelvin temperatures and strengthens monotonically by $+4.5\%$ to $B_r(4\,\mathrm{K}) = 1.1704\,\mathrm{T}$~\cite{Coey2010}.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Segmented $\mathrm{Sm}_2\mathrm{Co}_{17}$ ($B_r(4\,\mathrm{K}) = 1.1704\,\mathrm{T}$, $R_{\mathrm{in}} = 80\,\mathrm{mm}$, $L = 300\,\mathrm{mm}$) vs.\ $\mathrm{NdFeB}$ post-SRT ($1.373\,\mathrm{T}$) Halbach designs for Poly-YIG ($0.3509\,\mathrm{T}$, tol $8.29\times 10^{-4}$) and $\mathrm{LiZn}/\mathrm{NiZn}$ ($0.2846\,\mathrm{T}$, tol $2.81\times 10^{-3}$).}
+\label{tab:halbach}
+{\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+Target / Alloy & $M$ & $R_{\mathrm{out}}$ & Mass & $\delta B/B_0$ & Meets \\
+ & & ($\mathrm{mm}$) & ($\mathrm{kg}$) & ($r=55\,$mm) & Tol? \\
+\midrule
+Poly-YIG / $\mathrm{Sm}_2\mathrm{Co}_{17}$ & $12$ & $109.5$ & $44.27$ & $2.14\times 10^{-3}$ & No \\
+Poly-YIG / $\mathrm{Sm}_2\mathrm{Co}_{17}$ & $16$ & $108.8$ & $43.08$ & $3.51\times 10^{-4}$ & \textbf{Yes} \\
+Poly-YIG / $\mathrm{Sm}_2\mathrm{Co}_{17}$ & $24$ & $108.3$ & $42.26$ & $1.14\times 10^{-5}$ & Yes \\
+\midrule
+$\mathrm{LiZn}$ / $\mathrm{Sm}_2\mathrm{Co}_{17}$ & $12$ & $103.2$ & $33.65$ & $2.14\times 10^{-3}$ & Yes \\
+$\mathrm{LiZn}$ / $\mathrm{Sm}_2\mathrm{Co}_{17}$ & $16$ & $102.7$ & $32.80$ & $3.51\times 10^{-4}$ & \textbf{Yes} \\
+$\mathrm{LiZn}$ / $\mathrm{Sm}_2\mathrm{Co}_{17}$ & $24$ & $102.3$ & $32.20$ & $1.14\times 10^{-5}$ & Yes \\
+\midrule
+Poly-YIG / $\mathrm{NdFeB}^\dagger$ & $16$ & $104.0$ & $31.20$ & $3.51\times 10^{-4}$ & SRT No \\
+\bottomrule
+\end{tabular*}}
+\\[2pt]
+{\footnotesize $^\dagger$$\mathrm{NdFeB}$ suffers a $-13.9\%$ SRT drop and hysteresis at $135\,\mathrm{K}$.}
+\end{table}
+
+As summarized in Table~\ref{tab:halbach} and Fig.~\ref{fig:halbach_mc}(a), $M = 12$ fails the Poly-YIG uniformity bound ($\delta B/B_0 = 2.14\times 10^{-3} > 8.29\times 10^{-4}$), whereas $M = 16$ $\mathrm{Sm}_2\mathrm{Co}_{17}$ clears both tolerances cleanly ($3.51\times 10^{-4}$) at compact outer radii $R_{\mathrm{out}} = 108.8\,\mathrm{mm}$ ($43.08\,\mathrm{kg}$ for Poly-YIG) and $102.7\,\mathrm{mm}$ ($32.80\,\mathrm{kg}$ for $\mathrm{LiZn}/\mathrm{NiZn}$).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper28/fig1_halbach_smco_vs_ndfeb_and_tmatrix_tolerances.pdf}
+\caption{(a) Discrete Halbach multipole inhomogeneity $\delta B/B_0$ at $r = 55\,\mathrm{mm}$ inside an $R_{\mathrm{in}} = 80\,\mathrm{mm}$ bore versus segment count $M$: $M = 12$ violates the $20\,\mathrm{mK}$ Poly-YIG FMR linewidth tolerance ($8.29\times 10^{-4}$), whereas $M \ge 16$ $\mathrm{Sm}_2\mathrm{Co}_{17}$ clears both Poly-YIG and $\mathrm{LiZn}/\mathrm{NiZn}$ targets cleanly. (b) Exact $2\times 2$ transfer-matrix Monte Carlo coherence retention across random slab-thickness errors $\sigma_d$: an unshielded open $67$-slab Bragg stack ($13.595\,\mathrm{mm}$ air gap) collapses to $16.1\%$ retention at $\sigma_d = 0.05\,\mathrm{mm}$, whereas the isolated $67$-cell stripline/$\mathrm{TE}_{10}$ power combiner preserves $>95\%$ coherence even at $\sigma_d = 0.35\,\mathrm{mm}$.}
+\label{fig:halbach_mc}
+\end{figure*}
+
+\section{Exact $2\times 2$ Transfer Matrix and Monte Carlo Tolerance Audit}\label{sec:tmatrix}
+
+In companion work~\cite{KirichenkoPaper26}, replacing a $100\,\mathrm{mm}$ monolithic block with $67$ plates of thickness $d = 1.50\,\mathrm{mm}$ restored the single-plate coherent form factor to $C_{1\mathrm{D}} = 0.813\text{--}0.836$. Here we model the coupled multi-slab electrodynamics directly using the exact $2\times 2$ electromagnetic transfer matrix for planar layers with complex permittivity $\tilde{\varepsilon}_r = \varepsilon_r(1 - i\tan\delta)$ ($\tan\delta = 2\times 10^{-4}$ for Poly-YIG, $3\times 10^{-4}$ for $\mathrm{LiZn}/\mathrm{NiZn}$) at $f_\theta = 12.8153\,\mathrm{GHz}$~\cite{Pozar2011,Millar2017}:
+\begin{equation}
+M_j = \begin{pmatrix}
+\cos(k_j d_j) & i Z_j \sin(k_j d_j) \\
+i Z_j^{-1}\sin(k_j d_j) & \cos(k_j d_j)
+\end{pmatrix},
+\quad Z_j = \frac{1}{\sqrt{\tilde{\varepsilon}_{r,j}}}.
+\end{equation}
+Total transmission $S_{21}$, reflection $S_{11}$, and internal standing-wave fields $E_j(z)$ inside each plate are evaluated exactly via 12-point Gauss--Legendre quadrature, yielding the Cauchy--Schwarz-normalized stack form factor
+\begin{equation}
+C_{\mathrm{stack}} = \frac{\left|\sum_{j=1}^{N}\int_0^{d_j} E_j(z)\,\mathrm{d}z\right|^2}{\left(\sum_{j=1}^N d_j\right)\sum_{j=1}^{N}\int_0^{d_j}|E_j(z)|^2\,\mathrm{d}z} \in [0, 1].
+\end{equation}
+A single ultra-thin slab control ($N=1, d = 10^{-5}\,\mathrm{mm}$) yields $|S_{21}|^2 = 1.000000$, $|S_{11}|^2 = 3.53\times 10^{-10}$, and $C = 1.000000$.
+
+Running deterministic Monte Carlo ensembles ($N_{\mathrm{MC}} \ge 80$, $\sigma_d \in [0, 0.35]\,\mathrm{mm}$) across three candidate RF extraction architectures reveals a sharp architectural bifurcation (Table~\ref{tab:tmatrix} and Fig.~\ref{fig:halbach_mc}(b)):
+\begin{enumerate}
+\item \textbf{Architecture 1 --- Open $67$-Slab Bragg Stack (Tolerance No-Go):} Because $\sqrt{15}\times 1.50\,\mathrm{mm} \approx \lambda_0/4$, an unshielded stack of $67$ Poly-YIG plates forms a sharp photonic crystal whose zero-Bloch-phase ($q=0$) band edge occurs at an air gap of $13.595\,\mathrm{mm}$ ($C_0 = 0.800$, $S_{11}^2 = 0.866$; for $\mathrm{LiZn}/\mathrm{NiZn}$, $13.950\,\mathrm{mm}$, $C_0 = 0.737$). However, small ceramic thickness variations detune the coupled Bloch state catastrophically: mean coherence drops to $29.6\%$ at $\sigma_d = 0.02\,\mathrm{mm}$ and just \textbf{$16.1\%$} at standard $\sigma_d = 0.05\,\mathrm{mm}$ grinding tolerances (10th percentile $0.47\%$).
+\item \textbf{Architecture 2 --- Open $5$-Slab Booster Sub-Arrays:} Partitioning the stack into $14$ decoupled $5$-slab open sub-modules at $13.20\,\mathrm{mm}$ air spacing ($C_0 = 0.770$, $|S_{21}|^2 = 0.958$) broadens the passband, retaining $97.4\%$ coherence at $\sigma_d = 0.05\,\mathrm{mm}$ and $89.2\%$ at $\sigma_d = 0.10\,\mathrm{mm}$.
+\item \textbf{Architecture 3 --- Slotted $67$-Cell Combiner Manifold (Recommended):} Placing each $1.50\,\mathrm{mm}$ ceramic slab inside an individual metallic stripline/$\mathrm{TE}_{10}$ pickup cell coupled into a phase-matched RF combiner tree suppresses inter-plate Bragg scattering altogether. Ideal single-cell coherence reaches $C_0 = 0.816$ (Poly-YIG) and $0.861$ ($\mathrm{LiZn}/\mathrm{NiZn}$), retaining \textbf{$99.8\%$ at $\sigma_d = 0.05\,\mathrm{mm}$} and \textbf{$95.3\text{--}96.1\%$ even at $\sigma_d = 0.35\,\mathrm{mm}$}.
+\end{enumerate}
+
+\begin{table*}[t]
+\centering
+\caption{Monte Carlo coherent form-factor retention across random thickness errors $\sigma_d$ for $d_0 = 1.50\,\mathrm{mm}$ ceramic plates under the exact $2\times 2$ transfer matrix.}
+\label{tab:tmatrix}
+{\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+Architecture ($C_0$) & $\sigma_d=0.02\,\mathrm{mm}$ & $\sigma_d=0.05\,\mathrm{mm}$ & $\sigma_d=0.10\,\mathrm{mm}$ & $\sigma_d=0.20\,\mathrm{mm}$ & $\sigma_d=0.35\,\mathrm{mm}$ \\
+\midrule
+Open $67$-slab Bragg stack ($C_0=0.800$) & $29.6\%$ & $16.1\%$ & $11.9\%$ & $7.6\%$ & $5.2\%$ \\
+Open $5$-slab booster sub-array ($C_0=0.770$) & $99.5\%$ & $97.4\%$ & $89.2\%$ & $80.3\%$ & $63.3\%$ \\
+Slotted $67$-cell combiner, Poly-YIG ($C_0=0.816$) & $100.0\%$ & $99.8\%$ & $100.1\%$ & $97.8\%$ & $95.3\%$ \\
+Slotted $67$-cell combiner, $\mathrm{LiZn}/\mathrm{NiZn}$ ($C_0=0.861$) & $100.0\%$ & $99.9\%$ & $100.0\%$ & $98.3\%$ & $96.1\%$ \\
+\bottomrule
+\end{tabular*}}
+\end{table*}
+
+\section{Sidereal Diurnal and Annual Dark-Matter Wind Modulation}\label{sec:sidereal}
+
+In the electron-spin axion-wind interaction, the effective oscillating magnetic field points strictly along the dark-matter velocity vector in the laboratory frame, $\mathbf{b}_a(t) \propto \mathbf{v}_{\mathrm{lab}}(t)$~\cite{Barbieri2017,Knirck2018}. For a tangentially magnetized slab with static Halbach bias along $\hat{z}$ ($w_z = 0$), easy in-plane transverse susceptibility along $\hat{y}$ ($w_y$), and hard out-of-plane susceptibility along $\hat{x}$ ($w_x = 1 - w_y$), the normalized conversion power scales as
+\begin{equation}
+P_{\mathrm{sig}}(t) \propto \left(\frac{|\mathbf{v}_{\mathrm{lab}}(t)|}{232\,\mathrm{km/s}}\right)^{\!2}\left[w_x (\hat{v}\cdot\hat{x})^2 + w_y (\hat{v}\cdot\hat{y})^2\right].
+\end{equation}
+Taking the Sun's galactic apex in Cygnus ($\alpha = 318^\circ$, $\delta = +48^\circ$, $v_\odot = 232\,\mathrm{km/s}$) as seen from mid-northern latitude $\phi = 45^\circ\mathrm{N}$ over one sidereal day ($T_{\mathrm{sid}} = 23.93447\,\mathrm{h}$) produces a striking directional signature (Fig.~\ref{fig:sidereal}):
+\begin{itemize}
+\item \textbf{99.5--99.6\% Diurnal Modulation Contrast:} Whenever Earth's rotation swings $\mathbf{v}_{\mathrm{lab}}(t)$ parallel to the static Halbach axis ($\hat{v}\parallel \hat{z}$, where $w_z = 0$), conversion power drops nearly to zero ($P_{\min} = 7.64\times 10^{-4}$ for horizontal East-aligned $\mathrm{LiZn}/\mathrm{NiZn}$ with $w_y = 0.721$, and $1.02\times 10^{-3}$ for Poly-YIG with $w_y = 0.629$), rising to $P_{\max} = 0.418\text{--}0.427$ ($P_{\max}/P_{\min} = 420\text{--}547\times$, sidereal contrast $(P_{\max}-P_{\min})/(P_{\max}+P_{\min}) = \mathbf{99.64\%}$). A vertical North-oriented stack ($\hat{z} \parallel \mathrm{Zenith}$) reaches higher peak coupling ($P_{\max} = 0.719$) with $99.45\%$ contrast, whereas an isotropic sphere ($w_x = w_y = w_z = 1/3$) gives identically zero diurnal polarization contrast ($2.5\times 10^{-16}$).
+\item \textbf{Annual Orbital Contrast ($12.9\%$):} Including Earth's $\pm 15\,\mathrm{km/s}$ seasonal wind projection between June 2 ($P_{\mathrm{mean}} = 0.3057$) and December 2 ($P_{\mathrm{mean}} = 0.2359$) modulates the daily average power by $12.88\%$, providing a two-timescale galactic origin lock that rejects stationary electromagnetic interference.
+\end{itemize}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper28/fig2_sidereal_and_annual_axion_wind_modulation.pdf}
+\caption{(a) Normalized $12.82\,\mathrm{GHz}$ axion-wind conversion power over one sidereal day ($23.934\,\mathrm{h}$ at $\phi = 45^\circ\mathrm{N}$) for horizontal ($\mathbf{B}_{\mathrm{ext}}\parallel \mathrm{North}$) and vertical ($\mathbf{B}_{\mathrm{ext}}\parallel \mathrm{Zenith}$) tangential slab orientations vs.\ an isotropic sphere ($0.00\%$ modulation). Deep nulls occur when the Cygnus wind vector aligns with the longitudinal bias axis ($w_z = 0$), producing $99.5\text{--}99.6\%$ contrast. (b) Annual orbital modulation between June 2 ($+15\,\mathrm{km/s}$) and December 2 ($-15\,\mathrm{km/s}$) yields a $12.9\%$ mean power shift.}
+\label{fig:sidereal}
+\end{figure*}
+
+\section{Conclusions}\label{sec:conclusions}
+
+We have established the complete cryogenic, magnetostatic, and RF-tolerance blueprint for a $1\,\mathrm{L}$ $12.82\,\mathrm{GHz}$ phased-slab ferrite haloscope:
+\begin{enumerate}
+\item Replace $\mathrm{NdFeB}$ (blocked by its $135\,\mathrm{K}$ SRT) with a $16$-segment $\mathrm{Sm}_2\mathrm{Co}_{17}$ Halbach cylinder ($R_{\mathrm{out}} = 108.8\,\mathrm{mm}$, $43.1\,\mathrm{kg}$ for Poly-YIG; $102.7\,\mathrm{mm}$, $32.8\,\mathrm{kg}$ for $\mathrm{LiZn}/\mathrm{NiZn}$).
+\item Use an isolated $67$-cell stripline/$\mathrm{TE}_{10}$ power-combining manifold rather than an unshielded $67$-plate Bragg cascade, preventing the $\sigma_d = 0.05\,\mathrm{mm}$ coherence collapse ($16.1\%$) and maintaining $C > 0.81$ up to $\sigma_d = 0.35\,\mathrm{mm}$.
+\item Exploit the $99.6\%$ sidereal and $12.9\%$ annual wind-modulation signatures inherent to tangential LLG anisotropy to veto terrestrial RF backgrounds with zero moving parts.
+\end{enumerate}
+
+\begin{thebibliography}{15}
+\sloppy
+\bibitem{Barbieri2017} R.~Barbieri \emph{et al.}, ``Searching for galactic axions through magnetized media: The QUAX proposal,'' \href{https://doi.org/10.1016/j.dark.2017.01.003}{Phys.\ Dark Univ.\ \textbf{15}, 135 (2017)}.
+\bibitem{Crescini2018} N.~Crescini \emph{et al.} (QUAX Collaboration), ``Operation of a ferromagnetic axion haloscope at $m_a = 58\,\mu\mathrm{eV}$,'' \href{https://doi.org/10.1140/epjc/s10052-018-6163-8}{Eur.\ Phys.\ J.\ C \textbf{78}, 703 (2018)}.
+\bibitem{Crescini2020} N.~Crescini \emph{et al.} (QUAX Collaboration), ``Axion search with a quantum-limited ferromagnetic haloscope,'' \href{https://doi.org/10.1103/PhysRevLett.124.171801}{Phys.\ Rev.\ Lett.\ \textbf{124}, 171801 (2020)}.
+\bibitem{Flower2019} G.~Flower, J.~Bourhill, M.~Goryachev, and M.~E.~Tobar, ``Broadening frequency range of a ferromagnetic axion haloscope with strongly coupled cavity--magnon polaritons,'' \href{https://doi.org/10.1016/j.dark.2019.100306}{Phys.\ Dark Univ.\ \textbf{25}, 100306 (2019)}.
+\bibitem{KirichenkoPaper25} O.~Kirichenko, ``A 12.82 GHz Permanent-Magnet Ferromagnon Haloscope with Polycrystalline YIG and Microwave Ferrites: Material Trade-Offs, Cryogenic Receiver Tiers, and Axion-Electron Reach,'' \href{https://doi.org/10.5281/zenodo.24864060}{Zenodo:24864060 (2026)}.
+\bibitem{KirichenkoPaper26} O.~Kirichenko, ``Phased-Slab 3D Electrodynamics, Tangential Demagnetizing Bias, and Cryogenic Thermal Budget for a 12.82 GHz Permanent-Magnet Ferrite Dark-Matter Haloscope,'' \href{https://doi.org/10.5281/zenodo.24891890}{Zenodo:24891890 (2026)}.
+\bibitem{Givord1984} D.~Givord, H.~S.~Li, and R.~Perrier de la B\^athie, ``Magnetic properties of $\mathrm{Y}_2\mathrm{Fe}_{14}\mathrm{B}$ and $\mathrm{Nd}_2\mathrm{Fe}_{14}\mathrm{B}$ single crystals,'' \href{https://doi.org/10.1016/0038-1098(84)91087-1}{Solid State Commun.\ \textbf{51}, 857 (1984)}.
+\bibitem{Kou1994} X.~C.~Kou, R.~Gr\"ossinger, G.~Wiesinger, J.~P.~Liu, F.~R.~de~Boer, I.~Kleinschroth, and H.~Kronm\"uller, ``Magnetic phase transitions, magnetocrystalline anisotropy, and crystal-field interactions in the $R\mathrm{Fe}_{11}\mathrm{Ti}$ and $R_2\mathrm{Fe}_{14}\mathrm{B}$ series,'' \href{https://doi.org/10.1103/PhysRevB.51.8254}{Phys.\ Rev.\ B \textbf{51}, 8254 (1995)}.
+\bibitem{Halbach1980} K.~Halbach, ``Design of permanent multipole magnets with oriented rare earth cobalt material,'' \href{https://doi.org/10.1016/0029-554X(80)90094-4}{Nucl.\ Instrum.\ Methods \textbf{169}, 1 (1980)}.
+\bibitem{LaxButton1962} B.~Lax and K.~J.~Button, \emph{Microwave Ferrites and Ferrimagnetics} (McGraw-Hill, New York, 1962).
+\bibitem{Caldwell2017} A.~Caldwell \emph{et al.} (MADMAX Working Group), ``Dielectric haloscopes: A new way to detect axion dark matter,'' \href{https://doi.org/10.1103/PhysRevLett.118.091801}{Phys.\ Rev.\ Lett.\ \textbf{118}, 091801 (2017)}.
+\bibitem{Millar2017} A.~J.~Millar, G.~G.~Raffelt, J.~Redondo, and F.~D.~Steffen, ``Dielectric haloscopes to search for axion dark matter: Theoretical foundations,'' \href{https://doi.org/10.1088/1475-7516/2017/01/061}{JCAP \textbf{01}, 061 (2017)}.
+\bibitem{Pozar2011} D.~M.~Pozar, \emph{Microwave Engineering}, 4th ed.\ (Wiley, Hoboken, 2011).
+\bibitem{Coey2010} J.~M.~D.~Coey, \emph{Magnetism and Magnetic Materials} (Cambridge University Press, Cambridge, 2010).
+\bibitem{Knirck2018} S.~Knirck, A.~J.~Millar, C.~A.~J.~O'Hare, J.~Redondo, and F.~D.~Steffen, ``Directional axion detection,'' \href{https://doi.org/10.1088/1475-7516/2018/11/051}{JCAP \textbf{11}, 051 (2018)}.
+\end{thebibliography}
+
+\end{document}

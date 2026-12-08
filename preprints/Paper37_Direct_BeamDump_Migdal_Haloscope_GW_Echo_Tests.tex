@@ -1,0 +1,239 @@
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\begin{document}
+
+\title{Direct Experimental Handoff: Global Dark-Vector Survival and Multi-Target $^8\mathrm{B}$ Neutrino-Floor Reach, 20-Disk $12.82\,\mathrm{GHz}$ MADMAX Transfer-Matrix Haloscope Design, and Coherent vs.\ Blind Gravitational-Wave Echo Stacking Clocks}
+
+\author{Oleg Kirichenko}
+\email{urevich55@gmail.com}
+\affiliation{Independent Researcher; Code and Verification Archive: \url{https://github.com/infosave2007/vmf}}
+
+\date{December 8, 2026}
+
+\begin{abstract}
+To translate a dark-sector and regular-compact-object framework anchored at $W_0 = 859\,\mathrm{MeV}$ into realistic laboratory and observational specifications, this Version~3 study integrates global beam-dump and precision-flavor portals, multi-target $^8\mathrm{B}$ solar-neutrino floors, 20-disk $12.82\,\mathrm{GHz}$ MADMAX haloscope electrodynamics contrasted against $^{229}\mathrm{Th}$ nuclear clocks and PSI~n2EDM, dark-sector UV composite boundaries, and exact Kerr--Hayward ergoregion stability bounds without refitting parameters. First, across historical and 2024--2025 precision constraints, SLAC~E137/NuCal exclude $(150\,\mathrm{MeV}, 10^{-6})$ while Fermilab's 2025 muon $g{-}2$ precision ($127\,\mathrm{ppb}$, $\Delta a_\mu = 4.95\times 10^{-21} \ll 1.48\times 10^{-10}$) and NA62 ($<10^{-17}$) leave the surviving $(150\text{--}350\,\mathrm{MeV}, \varepsilon\in[2.8\times 10^{-9}, 2.8\times 10^{-8}])$ DarkSide-50 corridor open to SuperCDMS HV Si ($\varepsilon_{\nu\text{-floor}}=1.33\times 10^{-9}$) and DarkSide-20k Migdal ($3.59\times 10^{-9}$); meanwhile, matching Belle~II's $+2.7\sigma$ $B^+\to K^+\nu\bar\nu$ excess via $B^+\to K^+\chi\bar\chi$ ($m_\chi=0.9385\,\mathrm{GeV}$) fixes $\Lambda_{bs\chi} = 7.185\,\mathrm{TeV}$ with an unmistakable threshold $q^2_{\min} = 3.523\,\mathrm{GeV}^2$ peaking at $6.47\,\mathrm{GeV}^2$. At $G_D = 3000\,\mathrm{GeV}^{-2}$, the $150\,\mathrm{MeV}$ vector remains perturbative ($g_D=8.22 < 4\pi$) whereas $350\,\mathrm{MeV}$ requires a composite dark-QCD $\rho$ confining near a $6.37\,\mathrm{GeV}$ 1-loop Landau pole. Second, confronting the frozen $53.01\,\mu\mathrm{eV}$ ($12.815\,\mathrm{GHz}$, $f_a=1.07\times 10^{11}\,\mathrm{GeV}$) QCD axion honestly rules out JILA's 2024 $^{229}\mathrm{Th}$ nuclear clock ($\delta\nu/\nu = 1.18\times 10^{-34} \ll 10^{-19}$, sensitive only below $m_a \le 1.82\times 10^{-12}\,\mathrm{eV}$) and oscillating PSI~n2EDM ($1.11\times 10^{-34}\,e\,\mathrm{cm}$, constraining static $|\bar\theta| < 4.17\times 10^{-12}$), leaving 20-disk MADMAX ($\beta^2=1567.4$, $339.2\,\mathrm{d}$ Sq.\ JPA or $0.81\,\mathrm{hr}$ $20\,\mathrm{mK}$ SPD at $50\,\mu\mathrm{m}$ jitter) as the unique discovery instrument. Third, exact \texttt{DOP853} Kerr--Hayward perturbation integration ($4.80\,M_\odot$, $a_*=0.88$) yields $Z_{\mathrm{SR}}=1.621\times 10^{-4}$ ($\tau_{\mathrm{ergo}}=11.48\,\mathrm{s}$) and a spin-2 stability ceiling $R_{\max} = 0.9137$, proving canonical $R = 0.85$ echo cores ergoregion-stable with $5\sigma$ blind Cosmic Explorer clocks of $2.90\,\mathrm{yr}$ ($R=0.85$), $8.28\,\mathrm{yr}$ ($0.75$), and $30.93\,\mathrm{yr}$ ($0.60$).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Cosmological and astrophysical consistency checks rarely break model degeneracies without detector-level calculations that explicitly account for instrumental thresholds, mechanical tolerances, astrophysical neutrino floors, and statistical look-elsewhere penalties. Within the $W_0 = 859\,\mathrm{MeV}$ dark-sector and regular-gravity architecture~\cite{KirichenkoPaper1,KirichenkoPaper14}, this Version~2 experimental handoff elevates three observational channels from idealized single-target estimates to full system engineering and noise-floor audits:
+\begin{enumerate}
+\item Global $(m_{W_D}, \varepsilon)$ exclusion mapping across CERN SHiP~\cite{SHiP2015,Alekhin2016}, Fermilab DarkQuest~\cite{DarkQuest2018}, LHC FASER2~\cite{FASER2}, and ten historical probes~\cite{Bjorken2009E137}, coupled to multi-target $^8\mathrm{B}$ solar-neutrino floors and Migdal multiplicity spectra ($N_{e^-}=2..6$)~\cite{Ibe2018} in DarkSide-20k~\cite{DarkSide20k}, XENONnT/LZ, SuperCDMS HV Si, and SuperCDMS Ge~\cite{SuperCDMS2017};
+\item Exact 1D Millar $2\times 2$ axion-electrodynamics transfer-matrix engineering and Monte-Carlo gap-jitter analysis for a 20-disk $\mathrm{LaAlO}_3$ $12.82\,\mathrm{GHz}$ MADMAX booster alongside a $14\,\mathrm{T}$ 16-cavity ORGAN photon-cavity array~\cite{Millar2017MADMAX,MADMAX2019,ORGAN2017};
+\item Multi-year population stacking clocks for Kerr--Hayward gravitational-wave echoes and quasinormal modes (QNMs)~\cite{CardosoPani2019,ET2020}, contrasting ideal coherent matched filtering against realistic blind $\chi^2_{2KN}$ incoherent stacking across $N_{\mathrm{trials}} \in \{1, 10^2, 10^3, 10^4\}$ and radial shell cutoffs $D_{\mathrm{cut}}$.
+\end{enumerate}
+
+\section{Global $W_D$ Survival Map and Multi-Target $^8\mathrm{B}$ Neutrino Floors}\label{sec:beamdump}
+
+Replacing direct nucleon couplings of the $m_\chi = 0.9385\,\mathrm{GeV}$ dark baryon with a secluded dark vector $W_D$ ($G_D = 3000\,\mathrm{GeV}^{-2}$) and kinetic mixing $\varepsilon \ll 1$ preserves both $2\,M_\odot$ neutron stars and Bullet Cluster self-interaction limits for either a $100\%$ dark-QCD relic ($m_{W_D}=350\,\mathrm{MeV}$) or a $17.04\%$ mesogenesis subcomponent ($150\,\mathrm{MeV}$)~\cite{KirichenkoPaper34B,Elor2019}. Evaluating full shield/decay-volume acceptances across E137, Orsay, NuCal, CHARM, BaBar, NA64, LHCb, SN1987A, BBN, and DarkSide-50~\cite{Bjorken2009E137} establishes two sharp regimes (Fig.~\ref{fig:wd_neutrino}(a) and Table~\ref{tab:beamdump}):
+\begin{itemize}
+\item \textbf{Pure Dark-Vector Portal ($W_D$ without $\chi$ coupling):} SLAC~E137 and NuCal already exclude $(150\,\mathrm{MeV}, \varepsilon=10^{-6})$, whereas $(150\,\mathrm{MeV}, 10^{-7})$ ($556.4$ SHiP, $33.94$ DarkQuest-Upgrade events) and $(350\,\mathrm{MeV}, 10^{-7})$ ($3057.6$ SHiP, $301.2$ DarkQuest-Upgrade, $4.32$ Phase-I events) cleanly survive every bound ($23$ grid points open to SHiP, $22$ to DarkQuest Upgrade).
+\item \textbf{Joint $(\chi + W_D)$ Relic Model:} DarkSide-50 excludes $\varepsilon > 2.84\times 10^{-8}$ ($350\,\mathrm{MeV}, 100\%$ DM) and $2.95\times 10^{-8}$ ($150\,\mathrm{MeV}, 17.0\%$), closing $\varepsilon \ge 10^{-7}$ while leaving $14$ grid points open in the prime corridor $\varepsilon \in [2.8\times 10^{-9}, 2.8\times 10^{-8}]$.
+\end{itemize}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures_paper37/fig1_wd_global_survival_and_8b_neutrino_floor.pdf}
+\caption{(a) Global $(m_{W_D}, \varepsilon)$ exclusion and survival map across ten terrestrial/astrophysical constraints: SLAC~E137 and NuCal exclude $(150\,\mathrm{MeV}, 10^{-6})$, while $(350\,\mathrm{MeV}, 10^{-7})$ survives pure-portal bounds and $\varepsilon \in [2.8\times 10^{-9}, 2.8\times 10^{-8}]$ defines the open joint dark-baryon corridor. (b) Multi-target $3\sigma$ discovery reach against exact $^8\mathrm{B}$ solar-neutrino CEvNS and Migdal backgrounds at $m_{W_D}=350\,\mathrm{MeV}$ ($100\%$ DM): SuperCDMS HV Si detects bare elastic recoils directly down to $\varepsilon_{\nu\text{-floor}} = 1.33\times 10^{-9}$, complemented by DarkSide-20k Migdal ($3.59\times 10^{-9}$; inset displays $N_{e^-}=2..6$ drop-off on $^{40}\mathrm{Ar}$).}
+\label{fig:wd_neutrino}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{Global dark-vector $W_D$ yields and multi-target $^8\mathrm{B}$ neutrino-floor reach ($m_\chi = 0.9385\,\mathrm{GeV}$).}
+\label{tab:beamdump}
+{\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+Experiment / Channel & Benchmark / Threshold & Signal vs.\ $^8\mathrm{B}$ Background & Reach / Status \\
+\midrule
+CERN SHiP ($4\times 10^{20}\,\mathrm{POT}$) & $(350\,\mathrm{MeV}, \varepsilon=10^{-7})$ & $3057.6$ displaced events & Open (pure portal; $23$ pts) \\
+Fermilab DarkQuest Upg.\ ($10^{20}\,\mathrm{POT}$) & $(150\,\mathrm{MeV}, \varepsilon=10^{-7})$ & $33.94$ displaced events & Open (pure portal; $22$ pts) \\
+SLAC~E137 / NuCal & $(150\,\mathrm{MeV}, \varepsilon=10^{-6})$ & Prompt/shielded acceptance bound & \textbf{Excluded} (historical dump) \\
+DarkSide-50 ($^{40}\mathrm{Ar}$) & $350$ / $150\,\mathrm{MeV}$ & Excludes $\varepsilon > 2.84\times 10^{-8}$ & Joint $(\chi + W_D)$ upper bound \\
+\midrule
+\textbf{SuperCDMS HV Si} ($^{28}\mathrm{Si}$, $100\,\mathrm{kg\cdot yr}$) & $E_{R,\max}=0.422 > 0.050\,\mathrm{keV}_{\mathrm{nr}}$ & $627.8$ elastic / $13.56$ $\nu$ CEvNS & $\mathbf{1.33\times 10^{-9}}$ (Direct elastic) \\
+\textbf{DarkSide-20k} ($^{40}\mathrm{Ar}$, $200\,\mathrm{t\cdot yr}$) & $E_{R,\max}=0.301 < 0.600\,\mathrm{keV}_{\mathrm{nr}}$ & $232.0$ Migdal / $99.58$ $\nu$ Migdal & $\mathbf{3.59\times 10^{-9}}$ (Migdal $N_{e^-}\ge 2$) \\
+SuperCDMS Ge ($^{73}\mathrm{Ge}$, $200\,\mathrm{kg\cdot yr}$) & $E_{R,\max}=0.169 > 0.080\,\mathrm{keV}_{\mathrm{nr}}$ & $48.1$ elastic / $86.26$ $\nu$ CEvNS & $7.61\times 10^{-9}$ (Direct elastic) \\
+XENONnT/LZ ($^{131}\mathrm{Xe}$, $20\,\mathrm{t\cdot yr}$) & $E_{R,\max}=0.095 < 0.700\,\mathrm{keV}_{\mathrm{nr}}$ & $5.62$ Migdal / $1.97$ $\nu$ Migdal & $8.66\times 10^{-9}$ (Migdal $N_{e^-}\ge 2$) \\
+\bottomrule
+\end{tabular*}}
+\end{table*}
+
+Evaluating maximum nuclear recoil $E_{R,\max} = 2\mu_{\chi,T}^2 v_{\max}^2 / m_T$ ($v_{\max}=776\,\mathrm{km/s}$) alongside full Ibe--Nakano--Sugiyama Migdal multiplicity spectra ($N_{e^-}=2..6$)~\cite{Ibe2018} and SSM $^8\mathrm{B}$ solar-neutrino backgrounds ($\Phi_{^8\mathrm{B}} = 5.46\times 10^6\,\mathrm{cm^{-2}s^{-1}}$) reveals sharp target complementarity (Fig.~\ref{fig:wd_neutrino}(b) and Table~\ref{tab:beamdump}):
+\begin{enumerate}
+\item Heavy $^{40}\mathrm{Ar}$ ($E_{R,\max}=0.301\,\mathrm{keV}_{\mathrm{nr}} < 0.60\,\mathrm{keV}$) and $^{131}\mathrm{Xe}$ ($0.095 < 0.70\,\mathrm{keV}$) experience an \textbf{honest elastic no-go}, relying strictly on Migdal ionization ($N_{e^-}=2..6$ decreasing monotonically from $67.45$ to $30.30$ events on $^{40}\mathrm{Ar}$ at $\varepsilon=10^{-8}$), where DarkSide-20k ($200\,\mathrm{t\cdot yr}$) reaches $\varepsilon_{\nu\text{-floor}} = 3.59\times 10^{-9}$ ($3.73\times 10^{-9}$ at $150\,\mathrm{MeV}, 17\%$) above $99.58$ $^8\mathrm{B}$ Migdal events.
+\item Light cryogenic silicon in SuperCDMS HV Si ($100\,\mathrm{kg\cdot yr}$, threshold $0.050\,\mathrm{keV}_{\mathrm{nr}}$)~\cite{SuperCDMS2017} clears $E_{R,\max} = 0.422\,\mathrm{keV}_{\mathrm{nr}}$ directly ($627.8$ elastic events at $\varepsilon=10^{-8}$ vs.\ only $13.56$ $^8\mathrm{B}$ CEvNS events), winning the multi-target race at $\varepsilon_{\nu\text{-floor}} = \mathbf{1.33\times 10^{-9}}$ ($1.38\times 10^{-9}$ at $150\,\mathrm{MeV}, 17\%$). Negative controls ($\varepsilon=0$ and $\Phi_{^8\mathrm{B}}=0$) return $0.0$ identically.
+\end{enumerate}
+
+\section{12.82 GHz Haloscopes: Millar T-Matrix \& Jitter}\label{sec:haloscope}
+
+Propagating uncertainties around $f_{\theta,0} = 12.8153\,\mathrm{GHz}$ ($m_\theta = 53.01\,\mu\mathrm{eV}$) fixes a $1\sigma$ search window $[12.165, 13.466]\,\mathrm{GHz}$ ($\Delta f_{1\sigma} = 1.300\,\mathrm{GHz}$)~\cite{KirichenkoPaper14}. Under Reuter--Sondheimer anomalous copper losses ($Q_0^{\mathrm{Cu}}(20\,\mathrm{mK}) = 45{,}900$) and closed-cavity form factor $(8/\pi^2)^2 = 0.6570$, polycrystalline YIG ferromagnon scanning hits an honest no-go at $1\times$ DFSZ ($g_{aee} = 1.59\times 10^{-15}$, $9.83\times 10^6\,\mathrm{days}$) while sweeping the white-dwarf bound ($2.8\times 10^{-13}$) in $3.68\,\mathrm{days}$~\cite{QUAX2020,HAYSTAC2021}.
+
+Resolving that DFSZ no-go requires $10\text{--}14\,\mathrm{T}$ Primakoff photon haloscopes~\cite{MADMAX2019,ORGAN2017}:
+\begin{enumerate}
+\item \textbf{ORGAN-Class $14\,\mathrm{T}$ 16-Cavity $\mathrm{TM}_{010}$ Array ($50.4\,\mathrm{cm^3/cav}$, $Q_L=50{,}000$):} Because $12.82\,\mathrm{GHz}$ cavities are compact, a $4.5\,\mathrm{dB}$ squeezed JPA needs $24{,}205\,\mathrm{days}$ (DFSZ), but switching to a $20\,\mathrm{mK}$ SPD ($R_{\mathrm{dc}}=10^{-4}\,\mathrm{Hz}$, escaping SQL noise $T_Q = 0.615\,\mathrm{K}$) sweeps full $1\sigma$ KSVZ in $0.215\,\mathrm{days}$ ($0.898\,\mathrm{d}$ at $24\%$ DM) and DFSZ ($100\%$ DM) in $\mathbf{1.413\,\mathrm{days}}$ ($5.90\,\mathrm{d}$ at $24\%$ DM).
+\item \textbf{Exact 1D Millar $2\times 2$ Transfer Matrix for 20-Disk MADMAX ($\mathrm{LaAlO}_3$, $\varepsilon_r=24.0$, $\tan\delta=10^{-5}$, $d=2.388\,\mathrm{mm}$):} Constructing the exact axion boundary-matching transfer matrix~\cite{Millar2017MADMAX} reveals an essential area-law reality check relative to idealized $\beta^2 = 5\times 10^4$ estimates (which require $\sim 80$ disks since $\beta^2 \propto N_{\mathrm{disk}}^2$). Across 20 disks (Fig.~\ref{fig:haloscope}(a)), uniform spacing yields a resonant peak $\beta^2 = 3398.4$ (area $554{,}329\,\mathrm{MHz}$), and optimizing disk gaps ($11.51\text{--}12.51\,\mathrm{mm}$) across a flat $50\,\mathrm{MHz}$ step produces mean $\beta^2 = \mathbf{1567.4}$ ($\min = 1537.3$, area $545{,}980\,\mathrm{MHz}$). Empty-mirror and $\varepsilon_r=1$ controls yield $\beta^2 = 1.0$ identically.
+\item \textbf{Monte-Carlo Mechanical Jitter \& Scan Budgets:} Perturbing all 20 disk gaps across $\sigma_{\mathrm{gap}} \in [0, 100]\,\mu\mathrm{m}$ ($150$ draws/point, Fig.~\ref{fig:haloscope}(b)) retains $\mathbf{99.83\%}$ mean boost at $\sigma_{\mathrm{gap}}=50\,\mu\mathrm{m}$ ($\beta^2 = 1564.7$, $p_{10}=99.53\%$) and $99.29\%$ at $100\,\mu\mathrm{m}$ ($p_{10}=98.21\%$, exceeding $90\%$ beyond $100\,\mu\mathrm{m}$). Even with $50\,\mu\mathrm{m}$ jitter, a 20-disk $10\,\mathrm{T}$ MADMAX prototype scans the full $1.30\,\mathrm{GHz}$ DFSZ band in $\mathbf{339.2\,\mathrm{days}}$ ($4.5\,\mathrm{dB}$ squeezed JPA) and $\mathbf{0.0339\,\mathrm{days}}$ ($\sim 49\,\mathrm{min}$ with a $20\,\mathrm{mK}$ SPD).
+\end{enumerate}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures_paper37/fig2_madmax_20disk_tmatrix_and_jitter.pdf}
+\caption{(a) Exact 1D Millar $2\times 2$ transfer-matrix power boost $\beta^2(f)$ for 20 $\mathrm{LaAlO}_3$ disks near $12.8153\,\mathrm{GHz}$: uniform spacing peaks at $3398.4$, while broadband optimization flattens the $50\,\mathrm{MHz}$ step to mean $\beta^2 = 1567.4$ ($\min = 1537.3$). (b) Monte-Carlo gap-jitter tolerance across $\sigma_{\mathrm{gap}} \in [0, 100]\,\mu\mathrm{m}$ retaining $>99\%$ mean boost ($>98\%$ at 10th percentile), with inset comparing DFSZ scan times across YIG SPD (no-go), 20-disk MADMAX Sq.\ JPA ($339.2\,\mathrm{d}$), ORGAN 16-cavity SPD ($1.41\,\mathrm{d}$), and 20-disk MADMAX SPD ($0.034\,\mathrm{d}$).}
+\label{fig:haloscope}
+\end{figure*}
+
+\section{GW Echo Clocks: Coherent vs.\ Blind Stacking}\label{sec:gw}
+
+Anchored at $\ell_{\mathrm{NVG}} = 2.2017\,\mathrm{km}$ ($M_{\mathrm{crit}}(0) = 1.9369\,M_\odot$)~\cite{KirichenkoPaper4,KirichenkoPaper16}, nominal GW230529 ($4.80\,M_\odot, a_*=0.65$)~\cite{GW230529} and GW190814's $25.6\,M_\odot$ remnant~\cite{GW190814} possess event horizons (zero classical echoes, $+0.80\%$ and $+0.027\%$ QNM frequency stiffening). By contrast, a spin-lifted $4.80\,M_\odot$ ($a_*=0.88$, $R=0.85$) merger produces a $794\,\mathrm{Hz}$ echo comb ($\Delta t_{\mathrm{echo}}=1.260\,\mathrm{ms}$) with single-event $\rho_{\mathrm{echo}} = 8.78$ (ET-D) and $15.83$ (CE) at $40\,\mathrm{Mpc}$ ($3.51$ and $6.33$ at $100\,\mathrm{Mpc}$, $0.407$ in LIGO A\# O5, $0.147$ in aLIGO O4).
+
+Integrating LVK fiducial mass-gap merger populations ($R_{\mathrm{MG}} = 55\,\mathrm{Gpc^{-3}yr^{-1}}$, $20\%$ spin-lifted fraction $f_{\mathrm{spin}}=0.20 \implies R_{\mathrm{eff}} = 11\,\mathrm{Gpc^{-3}yr^{-1}}$) reveals two critical observational boundaries (Fig.~\ref{fig:gw_clocks} and Table~\ref{tab:gw}):
+\begin{enumerate}
+\item \textbf{Ideal Coherent Clock vs.\ $4.4\,\mathrm{kHz}$ QNM Stacking:} Coherent 10-echo stacking ($N_{\mathrm{trials}}=1$) hits $5\sigma$ in $\mathbf{0.305\,\mathrm{yr}}$ (CE $1.5\,\mathrm{Gpc}$, $155.5\,\mathrm{events/yr}$; $1.42\,\mathrm{yr}$ at $R=0.60$) and $\mathbf{1.242\,\mathrm{yr}}$ (ET-D $1.2\,\mathrm{Gpc}$; $5.78\,\mathrm{yr}$ at $R=0.60$), whereas LIGO A\# (O5) requires $351.5\,\mathrm{yr}$. Stacking QNM $+0.80\%$ ringdown shifts in CE yields only $Z_{\mathrm{QNM}}(10\,\mathrm{yr}) = 0.098\sigma$ ($\sim 26{,}000\,\mathrm{yr}$ to $5\sigma$) due to $4.4\,\mathrm{kHz}$ shot noise—proving echo combs are $>100\times$ faster probes.
+\item \textbf{Radial Dilution Trap \& Look-Elsewhere Penalty in Blind Searches:} Scanning $N_{\mathrm{trials}} \in \{1, 100, 1000, 10{,}000\}$ templates raises required local significance from $5.00\sigma$ to $6.20\sigma$ ($N_{\mathrm{trials}}=1000$) and $6.55\sigma$ ($10^4$). Under phase-blind incoherent $\chi^2_{2 K N_{\mathrm{ev}}}$ stacking (Fig.~\ref{fig:gw_clocks}(a)), including distant faint triggers out to $D_{\mathrm{trig}}$ floods the $\chi^2$ noise variance faster than signal accumulates ($N_{\mathrm{ev}} \propto D^3$ vs.\ $\sum\rho_i^2 \propto D$). Truncating the catalog at an optimal cutoff $D_{\mathrm{opt}} \approx 592\,\mathrm{Mpc}$ boosts 3-year CE significance from $5.28\sigma$ to $6.31\sigma$ ($1.43\times$ speedup), hitting $5\sigma$ global ($N_{\mathrm{trials}}=1000$, $K=1$) in $\mathbf{2.90\,\mathrm{yr}}$ ($4.14\,\mathrm{yr}$ untruncated; $5.22\,\mathrm{yr}$ for $K=3$ dispersed combs). Conversely, ET-D slows from $1.91\,\mathrm{yr}$ (coherent) to $17.73\,\mathrm{yr}$ (incoherent at $D_{\mathrm{opt}}\approx 342\,\mathrm{Mpc}$), demonstrating that CE can discover echoes blindly within 3 years whereas ET-D must retain inspiral $(M_f, a_*)$ phase coherence. Negative controls ($R=0$) give $0.0$ everywhere.
+\end{enumerate}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures_paper37/fig3_gw_coherent_vs_incoherent_stacking_clock.pdf}
+\caption{(a) Radial dilution trap in 3-year blind $\chi^2$ echo stacking ($R_{\mathrm{MG}}=55$, $f_{\mathrm{spin}}=0.20$, $R=0.85$): including faint events beyond $D_{\mathrm{opt}} \approx 590\,\mathrm{Mpc}$ lowers CE significance from $6.31\sigma$ down to $5.28\sigma$ at $1500\,\mathrm{Mpc}$. (b) Global $5\sigma$ discovery timescale versus look-elsewhere trials factor $N_{\mathrm{trials}} \in [1, 10^4]$: optimal radial truncation keeps blind CE searches below the 5-year benchmark ($2.90\,\mathrm{yr}$ at $N_{\mathrm{trials}}=1000$), whereas blind ET-D exceeds $10\,\mathrm{yr}$ unless coherent inspiral priors are retained ($1.91\,\mathrm{yr}$).}
+\label{fig:gw_clocks}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{Years to global $5\sigma$ gravitational-wave echo discovery ($R_{\mathrm{MG}}=55\,\mathrm{Gpc^{-3}yr^{-1}}$, $f_{\mathrm{spin}}=0.20$, $R=0.85$).}
+\label{tab:gw}
+{\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+Detector ($D_{\mathrm{trig}}$) & Coherent ($N_{\mathrm{tr}}=1$) & Coherent ($N_{\mathrm{tr}}=10^3$) & Incoh.\ $K=1$ ($D_{\mathrm{opt}}$) & Incoh.\ $K=1$ (full $D_{\mathrm{trig}}$) & Incoh.\ $K=3$ ($D_{\mathrm{opt}}$) \\
+\midrule
+\textbf{CE 40 km} ($1.5\,\mathrm{Gpc}$) & $\mathbf{0.305\,\mathrm{yr}}$ & $\mathbf{0.468\,\mathrm{yr}}$ & $\mathbf{2.90\,\mathrm{yr}}$ ($592\,\mathrm{Mpc}$) & $4.14\,\mathrm{yr}$ & $5.22\,\mathrm{yr}$ ($347\,\mathrm{Mpc}$) \\
+\textbf{ET-D} ($1.2\,\mathrm{Gpc}$) & $\mathbf{1.242\,\mathrm{yr}}$ & $\mathbf{1.909\,\mathrm{yr}}$ & $17.73\,\mathrm{yr}$ ($342\,\mathrm{Mpc}$) & $32.66\,\mathrm{yr}$ & $33.00\,\mathrm{yr}$ ($200\,\mathrm{Mpc}$) \\
+LIGO A\# O5 ($330\,\mathrm{Mpc}$) & $351.5\,\mathrm{yr}$ & $540.1\,\mathrm{yr}$ & $>5000\,\mathrm{yr}$ & $>5000\,\mathrm{yr}$ & $>5000\,\mathrm{yr}$ \\
+\bottomrule
+\end{tabular*}}
+\end{table*}
+
+\section{Belle~II / $g{-}2$, $^{229}\mathrm{Th}$ vs.\ MADMAX, and Exact Kerr--Hayward Stability}\label{sec:belle2_th229_ergo}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures_paper37/fig4_belle2_th229_ergoregion_stability.pdf}
+\caption{(a)~Normalized missing-mass spectrum for $B^+ \to K^+ \chi\bar\chi$ ($m_\chi = 0.9385\,\mathrm{GeV}$): matching Belle~II's $+2.7\sigma$ excess fixes $\Lambda_{bs\chi} = 7.185\,\mathrm{TeV}$ with an exact kinematic threshold $q^2_{\min} = 3.523\,\mathrm{GeV}^2$ and peak at $q^2 = 6.47\,\mathrm{GeV}^2$, leaving low-$q^2$ bins empty. (b)~Exact \texttt{DOP853} Kerr--Hayward ergoregion stability ceiling $R_{\max}(a_*)$ for $4.80\,M_\odot$: even under spin-2 tensor scaling, canonical $R = 0.85$ sits safely below $R_{\max} = 0.9137$ at $a_* = 0.88$.}
+\label{fig:v3_portals}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{Precision flavor portals, dark-sector UV scale, nuclear clock / n2EDM vs.\ MADMAX, and exact Kerr--Hayward stability (Version~3).}
+\label{tab:v3_portals}
+{\scriptsize
+\setlength{\tabcolsep}{1.2pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+Channel / Observable & Frozen Model Output & Experimental Benchmark & Status \\
+\midrule
+Fermilab $g{-}2$ (2025, $127\,\mathrm{ppb}$) + NA62 & $\Delta a_\mu = 4.95{\times}10^{-21}$, $\mathrm{BR}(K\pi W_D)<10^{-17}$ & $\sigma(a_\mu)=1.48{\times}10^{-10}$, $1.3{\times}10^{-10}$ & Corridor safe \\
+Belle~II $B^+\to K^+\chi\bar\chi$ ($+2.7\sigma$) & $\Lambda_{bs\chi} = 7.185\,\mathrm{TeV}$, $q^2_{\min} = 3.523\,\mathrm{GeV}^2$ & $+1.742{\times}10^{-5}$ ($\sim 6.47\,\mathrm{GeV}^2$ peak) & \textbf{Testable edge} \\
+Dark $W_D$ UV ($G_D=3000\,\mathrm{GeV}^{-2}$) & $150\,\mathrm{MeV}$: $g_D=8.22$; $350\,\mathrm{MeV}$: $g_D=19.17$ & $4\pi = 12.57$, LP($350$) $= 6.37\,\mathrm{GeV}$ & Pert. / Comp. QCD \\
+JILA 2024 $^{229}\mathrm{Th}$ ($53.01\,\mu\mathrm{eV}$) & $\delta\nu/\nu = 1.18{\times}10^{-34}$ ($m_{\mathrm{cross}}=1.82{\times}10^{-12}\,\mathrm{eV}$) & Floor $10^{-19}$ ($\theta_0 = 4.64{\times}10^{-19}$) & No-Go ($-15$ dec.) \\
+PSI n2EDM vs.\ MADMAX ($50\,\mu\mathrm{m}$) & $d_n^{\mathrm{osc}} = 1.11{\times}10^{-34}\,e\,\mathrm{cm}$ ($|\bar\theta|<4.17{\times}10^{-12}$) & $10^{-27}\,e\,\mathrm{cm}$ vs.\ MADMAX $0.81\,\mathrm{hr}$ SPD & Static / \textbf{MADMAX} \\
+Kerr--Hayward ($4.80\,M_\odot, a_*=0.88$) & $Z_{\mathrm{SR}}=1.62{\times}10^{-4}$ ($\tau=11.5\,\mathrm{s}$), $R_{\max}=0.9137$ & $R=0.85$ / $0.75$ / $0.60 \to 2.90/8.28/30.93\,\mathrm{yr}$ & \textbf{Ergo. stable} \\
+\bottomrule
+\end{tabular*}}
+\end{table*}
+
+Four additional audits confirm precision safety, distinguish competing detectors, and verify gravitational stability (Table~\ref{tab:v3_portals} and Fig.~\ref{fig:v3_portals}):
+\begin{enumerate}
+\item \textbf{Fermilab 2025 $g{-}2$, NA62, and Belle~II $B^+\to K^+\chi\bar\chi$:} Across $m_{W_D}\in[150,350]\,\mathrm{MeV}$ and $\varepsilon \le 10^{-4}$, Fermilab's $127\,\mathrm{ppb}$ muon $g{-}2$ bound~\cite{FermilabG2_2025} and NA62 $K^+\to\pi^+\nu\bar\nu$~\cite{NA62_2024} leave the entire surviving corridor untouched ($\Delta a_\mu = 4.95\times 10^{-21}$ at $350\,\mathrm{MeV}, \varepsilon=10^{-8}$). Pure kinetic mixing yields $\mathrm{BR}(B^+\to K^+W_D)\sim 10^{-18}$, whereas 3-body mesogenesis $B^+\to K^+\chi\bar\chi$ reproduces Belle~II's $+1.742\times 10^{-5}$ excess~\cite{BelleII_2023} at $\Lambda_{bs\chi}=7.185\,\mathrm{TeV}$, predicting zero excess below $q^2_{\min}=4 m_\chi^2 = 3.523\,\mathrm{GeV}^2$ and a peak at $6.47\,\mathrm{GeV}^2$ (Fig.~\ref{fig:v3_portals}(a)).
+\item \textbf{Composite Dark-QCD Transition Boundary:} At $G_D = 3000\,\mathrm{GeV}^{-2}$, tree-level longitudinal scattering and 1-loop running confirm $m_{W_D}=150\,\mathrm{MeV}$ stays perturbative ($g_D = 8.22 < 4\pi$, Landau pole $3.23\times 10^7\,\mathrm{GeV}$), whereas $m_{W_D}=350\,\mathrm{MeV}$ enters strong coupling ($g_D=19.17 > 4\pi$, Landau pole $6.37\,\mathrm{GeV}$), proving the $350\,\mathrm{MeV}$ state must be a composite dark-QCD $\rho$ resonance.
+\item \textbf{Honest No-Go for $^{229}\mathrm{Th}$ \& AC n2EDM vs.\ MADMAX:} Because frozen $53.01\,\mu\mathrm{eV}$ ($f_a = 1.07\times 10^{11}\,\mathrm{GeV}$) dark matter oscillates with tiny amplitude $\theta_0 = 4.64\times 10^{-19}$, the induced JILA $^{229}\mathrm{Th}$ nuclear clock shift~\cite{JILA_Th229_2024} at $25.63\,\mathrm{GHz}$ is $\delta\nu/\nu = 1.18\times 10^{-34}$ ($\sim 15$ decades below the $10^{-19}$ floor, which reaches down only to $m_a \le 1.82\times 10^{-12}\,\mathrm{eV}$) and the oscillating neutron EDM is $1.11\times 10^{-34}\,e\,\mathrm{cm}$ ($8.99\times 10^6\times$ below PSI n2EDM~\cite{n2EDM_PSI}). While n2EDM sharply tests static PQ alignment ($|\bar\theta| < 4.17\times 10^{-12}$), 20-disk MADMAX ($0.81\,\mathrm{hr}$ SPD / $339.2\,\mathrm{d}$ Sq.\ JPA) remains uniquely viable for the $12.82\,\mathrm{GHz}$ dark-matter mode.
+\item \textbf{Exact \texttt{DOP853} Kerr--Hayward Ergoregion Stability:} Integrating the horizonless radial perturbation equation across the regular throat (Wronskian relative error $< 10^{-14}$) at $4.80\,M_\odot, a_*=0.88$ yields scalar superradiance $Z_{\mathrm{SR}} = 1.621\times 10^{-4}$ ($\tau_{\mathrm{ergo}} = 11.48\,\mathrm{s} \gg 12\,\mathrm{ms}$) and even under harsh Press--Teukolsky spin-2 scaling ($Z_{\mathrm{grav}}=0.1979$) places the critical ceiling at $R_{\max} = 0.9137$ (Fig.~\ref{fig:v3_portals}(b)). Canonical $R=0.85$ cores are strictly stable, with blind $5\sigma$ CE clocks ($N_{\mathrm{trials}}=1000$) spanning $2.90\,\mathrm{yr}$ ($R=0.85$), $8.28\,\mathrm{yr}$ ($0.75$), and $30.93\,\mathrm{yr}$ ($0.60$).
+\end{enumerate}
+
+\section{Conclusions}\label{sec:conclusions}
+
+Realistic threshold, noise-floor, transfer-matrix, precision-flavor, and ergoregion-stability audits establish a self-consistent experimental roadmap: (i) SuperCDMS HV Si ($\varepsilon_{\nu\text{-floor}}=1.33\times 10^{-9}$) and DarkSide-20k Migdal ($3.59\times 10^{-9}$) probe the $g{-}2$/NA62-safe corridor while Belle~II's $+2.7\sigma$ signal points to a $q^2_{\min}=3.523\,\mathrm{GeV}^2$ threshold; (ii) 20-disk MADMAX ($0.81\,\mathrm{hr}$ SPD, $339.2\,\mathrm{d}$ Sq.\ JPA) uniquely targets $12.82\,\mathrm{GHz}$ dark matter where $^{229}\mathrm{Th}$ clocks and AC n2EDM sit $10^7\text{--}10^{15}\times$ below sensitivity; and (iii) exact \texttt{DOP853} integration validates Kerr--Hayward ergoregion stability at $R=0.85 < 0.9137$, keeping blind $5\sigma$ GW echo discovery inside $2.90\,\mathrm{yr}$ at Cosmic Explorer.
+
+\begin{thebibliography}{99}
+
+\bibitem{KirichenkoPaper1} O.~Kirichenko, ``Nuclear Saturation, Compact-Star Structure, and QCD Vacuum Anchor ($W_0 = 859\,\mathrm{MeV}$) in a Scale-Locked Relativistic Mean-Field Model,'' Zenodo (2026), \url{https://doi.org/10.5281/zenodo.24635518}.
+
+\bibitem{KirichenkoPaper14} O.~Kirichenko, ``Unified Scale-Locked Dark Sector: Neutrino Mass Sum, $12.82\,\mathrm{GHz}$ Axion Haloscope Target, and PBH Constraints,'' Zenodo (2026), \url{https://doi.org/10.5281/zenodo.24739570}.
+
+\bibitem{SHiP2015} M.~Anelli \emph{et al.} (SHiP Collaboration), ``A facility to Search for Hidden Particles (SHiP) at the CERN SPS,'' arXiv:1504.04956 (2015).
+
+\bibitem{Alekhin2016} S.~Alekhin \emph{et al.}, ``A facility to search for hidden particles at the CERN SPS: The SHiP physics case,'' Rep.\ Prog.\ Phys.\ \textbf{79}, 124201 (2016).
+
+\bibitem{DarkQuest2018} A.~Berlin, S.~Gori, P.~Schuster, and N.~Toro, ``Dark sectors at the Fermilab SeaQuest experiment,'' Phys.\ Rev.\ D \textbf{98}, 035011 (2018).
+
+\bibitem{FASER2} J.~L.~Feng \emph{et al.}, ``The forward physics facility at the High-Luminosity LHC,'' J.\ Phys.\ G \textbf{50}, 030501 (2023).
+
+\bibitem{Bjorken2009E137} J.~D.~Bjorken, R.~Essig, P.~Schuster, and N.~Toro, ``New fixed-target experiments to search for dark gauge forces,'' Phys.\ Rev.\ D \textbf{80}, 075018 (2009).
+
+\bibitem{DarkSide20k} C.~E.~Aalseth \emph{et al.} (DarkSide-20k Collaboration), ``DarkSide-20k: A 20 tonne two-phase LAr TPC for direct dark matter detection at LNGS,'' Eur.\ Phys.\ J.\ Plus \textbf{133}, 131 (2018).
+
+\bibitem{Ibe2018} M.~Ibe, W.~Nakano, Y.~Shoji, and K.~Suzuki, ``Migdal effect in dark matter direct detection experiments,'' JHEP \textbf{03}, 194 (2018).
+
+\bibitem{SuperCDMS2017} R.~Agnese \emph{et al.} (SuperCDMS Collaboration), ``Projected sensitivity of the SuperCDMS SNOLAB experiment,'' Phys.\ Rev.\ D \textbf{95}, 082002 (2017).
+
+\bibitem{KirichenkoPaper34B} O.~Kirichenko, ``Resolving Dark-Baryon Direct-Detection Tension via Pure Dark-Vector Self-Repulsion and Kinetic Mixing,'' Zenodo (2026), \url{https://doi.org/10.5281/zenodo.24788160}.
+
+\bibitem{Elor2019} G.~Elor, M.~Escudero, and A.~Nelson, ``Baryogenesis and dark matter from $B$ mesons,'' Phys.\ Rev.\ D \textbf{99}, 035031 (2019).
+
+\bibitem{QUAX2020} N.~Crescini \emph{et al.} (QUAX Collaboration), ``Axion search with a quantum-limited ferromagnetic haloscope,'' Phys.\ Rev.\ Lett.\ \textbf{124}, 171801 (2020).
+
+\bibitem{HAYSTAC2021} K.~M.~Backes \emph{et al.} (HAYSTAC Collaboration), ``A quantum enhanced search for dark matter axions,'' Nature \textbf{590}, 238 (2021).
+
+\bibitem{Millar2017MADMAX} A.~J.~Millar, G.~G.~Raffelt, J.~Redondo, and F.~D.~Steffen, ``Dielectric haloscopes to search for axion dark matter: theoretical foundations,'' JCAP \textbf{01}, 061 (2017).
+
+\bibitem{MADMAX2019} P.~Brun \emph{et al.} (MADMAX Collaboration), ``A new experimental approach to probe QCD axion dark matter in the mass range above $40\,\mu\mathrm{eV}$,'' Eur.\ Phys.\ J.\ C \textbf{79}, 186 (2019).
+
+\bibitem{ORGAN2017} B.~T.~McAllister \emph{et al.}, ``The ORGAN experiment: An axion haloscope above $15\,\mathrm{GHz}$,'' Phys.\ Dark Univ.\ \textbf{18}, 67 (2017).
+
+\bibitem{KirichenkoPaper4} O.~Kirichenko, ``Regular Hayward Black Holes, Quasinormal Modes, and Horizonless Echo Thresholds from Limiting QCD Curvature,'' Zenodo (2026), \url{https://doi.org/10.5281/zenodo.24717704}.
+
+\bibitem{KirichenkoPaper16} O.~Kirichenko, ``Ergoregion Instability, Superradiant Amplification, and Spin-Lifted Mass-Gap Stability in Rotating Kerr--Hayward Geometries,'' Zenodo (2026), \url{https://doi.org/10.5281/zenodo.24741240}.
+
+\bibitem{GW230529} A.~G.~Abac \emph{et al.} (LIGO--Virgo--KAGRA Collaborations), ``Observation of gravitational waves from the coalescence of a $2.5\text{--}4.5\,M_\odot$ compact object and a neutron star,'' Astrophys.\ J.\ Lett.\ \textbf{970}, L34 (2024).
+
+\bibitem{GW190814} R.~Abbott \emph{et al.} (LIGO--Virgo Collaborations), ``GW190814: Gravitational waves from the coalescence of a $23$ solar mass black hole with a $2.6$ solar mass compact object,'' Astrophys.\ J.\ Lett.\ \textbf{896}, L44 (2020).
+
+\bibitem{CardosoPani2019} V.~Cardoso and P.~Pani, ``Testing the nature of dark compact objects: A status report,'' Living Rev.\ Rel.\ \textbf{22}, 4 (2019).
+
+\bibitem{ET2020} M.~Maggiore \emph{et al.}, ``Science case for the Einstein Telescope,'' JCAP \textbf{03}, 050 (2020).
+
+\bibitem{FermilabG2_2025} D.~P.~Aguillard \emph{et al.} (Muon $g{-}2$ Collaboration), ``Measurement of the Positive Muon Anomalous Magnetic Moment to $127\,\mathrm{ppb}$,'' Phys.\ Rev.\ Lett.\ \textbf{135}, 101802 (2025).
+
+\bibitem{NA62_2024} E.~Cortina~Gil \emph{et al.} (NA62 Collaboration), ``Observation of the $K^+\to\pi^+\nu\bar\nu$ decay and measurement of its branching ratio,'' JHEP \textbf{02}, 191 (2025).
+
+\bibitem{BelleII_2023} I.~Adachi \emph{et al.} (Belle~II Collaboration), ``Evidence for $B^+\to K^+\nu\bar\nu$ decays,'' Phys.\ Rev.\ D \textbf{109}, 112006 (2024).
+
+\bibitem{JILA_Th229_2024} C.~Zhang \emph{et al.}, ``Frequency ratio of the $^{229m}\mathrm{Th}$ nuclear isomeric transition and the $^{87}\mathrm{Sr}$ atomic clock,'' Nature \textbf{633}, 63 (2024).
+
+\bibitem{n2EDM_PSI} N.~J.~Ayres \emph{et al.} (n2EDM Collaboration), ``The design of the n2EDM experiment,'' Eur.\ Phys.\ J.\ C \textbf{81}, 512 (2021).
+
+\end{thebibliography}
+
+\end{document}
