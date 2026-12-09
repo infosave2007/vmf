@@ -84,25 +84,42 @@ def _optical_tweezer_recoil_Hz(I0_W_m2: float, radius_m: float, dx_m: float, eps
     sigma_ray = ((k_L ** 4) * (alpha_vol ** 2)) / (6.0 * math.pi)
     sigma_eff = min(sigma_ray, 2.0 * math.pi * (radius_m ** 2))
     rate_scatt = (I0_W_m2 * sigma_eff) / (HBAR * omega_L)
-    f_loc = 1.0 - math.exp(-0.5 * ((k_L * dx_m) ** 2))
+    f_loc = -math.expm1(-0.5 * ((k_L * dx_m) ** 2))
     return float(rate_scatt * f_loc)
 
 
 def _magnetic_johnson_noise_Hz(
-    sigma_cond_S_m: float, T_shield_K: float, d_wall_m: float, radius_m: float, B_hold_T: float, chi_mag: float, dx_m: float, shielded_by_Nb: bool = False
+    sigma_cond_S_m: float,
+    T_shield_K: float,
+    d_wall_m: float,
+    radius_m: float,
+    B_hold_T: float,
+    chi_mag: float,
+    dx_m: float,
+    shielded_by_Nb: bool = False,
+    t_wall_m: float | None = 1.0e-3,
+    shield_attenuation: float | None = None,
 ) -> float:
-    """Casimir-Polder / Henkel magnetic-dipole thermal Johnson decoherence near metal/SC wall."""
-    if sigma_cond_S_m <= 0.0 or T_shield_K <= 0.0 or dx_m <= 0.0:
+    """Henkel-Potting / Biot-Savart magnetic-dipole thermal Johnson gradient decoherence [Hz].
+
+    Uses S_{grad B}^{2-sided} = (3 / 16 pi) mu_0^2 k_B T sigma * geom [T^2 s / m^2],
+    where geom = 1/d^3 (half-space) or 1/d^3 - 1/(d+t_wall)^3 (finite slab of thickness t_wall_m).
+    """
+    if sigma_cond_S_m <= 0.0 or T_shield_K <= 0.0 or d_wall_m <= 0.0 or dx_m <= 0.0 or B_hold_T == 0.0:
+        return 0.0
+    if t_wall_m is not None and t_wall_m <= 0.0:
         return 0.0
     V = (4.0 / 3.0) * math.pi * (radius_m ** 3)
-    mu_moment = abs(chi_mag) * V * B_hold_T / MU_0
-    # Fluctuating B-field gradient noise power near thick conducting wall of thickness ~ 1 mm at distance d_wall:
-    # S_gradB ~ (3 mu0^2 kB T sigma) / (8 pi d_wall^4) -> Gamma_mag ~ (mu_moment^2 / hbar^2) * S_gradB * dx^2
-    gamma_normal = ((mu_moment / HBAR) ** 2) * (3.0 * (MU_0 ** 2) * K_B * T_shield_K * sigma_cond_S_m / (8.0 * math.pi * (d_wall_m ** 4))) * (dx_m ** 2)
-    if shielded_by_Nb:
-        # Type-I/II Nb superconducting shield at 4 K exponentially screens thermal wall noise (lambda_L ~ 40 nm)
-        return float(gamma_normal * 1.0e-8)
-    return float(gamma_normal)
+    mu_moment = abs(chi_mag) * V * abs(B_hold_T) / MU_0
+    if t_wall_m is None:
+        geom = 1.0 / (d_wall_m ** 3)
+    elif t_wall_m < 1.0e-5 * d_wall_m:
+        geom = (3.0 * t_wall_m) / (d_wall_m ** 4)
+    else:
+        geom = (1.0 / (d_wall_m ** 3)) - (1.0 / ((d_wall_m + t_wall_m) ** 3))
+    s_grad_b_2sided = (3.0 / (16.0 * math.pi)) * (MU_0 ** 2) * K_B * T_shield_K * sigma_cond_S_m * geom
+    atten = shield_attenuation if shield_attenuation is not None else (1.0e-8 if shielded_by_Nb else 1.0)
+    return float(0.5 * ((mu_moment / HBAR) ** 2) * s_grad_b_2sided * (dx_m ** 2) * atten)
 
 
 def _part_a_meissner_freefall() -> dict[str, Any]:

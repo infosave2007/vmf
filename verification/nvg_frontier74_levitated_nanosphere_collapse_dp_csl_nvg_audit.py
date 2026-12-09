@@ -32,6 +32,8 @@ from typing import Any, Mapping
 for _blas in ("VECLIB_MAXIMUM_THREADS", "OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ.setdefault(_blas, "1")
 
+from scipy.integrate import quad  # noqa: E402
+
 sys.dont_write_bytecode = True
 
 VER = Path(__file__).resolve().parent
@@ -95,60 +97,80 @@ def _dp_self_energy_J(mass_kg: float, radius_m: float, dx_m: float, G_val: float
 
 
 def _gas_decoherence_rate_Hz(pressure_mbar: float, T_gas_K: float, radius_m: float, dx_m: float, m_gas_amu: float = 4.0) -> float:
-    """Short-wavelength kinetic residual gas collision rate [Hz] saturating at geometric cross section."""
+    """Kinetic residual gas collision rate [Hz] matching Joos-Zeh small-dx limit and geometric saturation."""
     if pressure_mbar <= 0.0 or T_gas_K <= 0.0 or dx_m <= 0.0:
         return 0.0
     P_Pa = pressure_mbar * 100.0
     m_g = m_gas_amu * AMU_KG
     n_gas = P_Pa / (K_B * T_gas_K)
     v_th = math.sqrt(8.0 * K_B * T_gas_K / (math.pi * m_g))
-    lam_db = HBAR * math.sqrt(2.0 * math.pi) / math.sqrt(2.0 * math.pi * m_g * K_B * T_gas_K)
-    #Exact standard Hornberger / Joos-Zeh thermal wavelength lam_th = sqrt(2*pi)*hbar / sqrt(m*kB*T):
+    # Exact Hornberger / Joos-Zeh thermal wavelength lam_th = sqrt(2*pi)*hbar / sqrt(m*kB*T):
     lam_th = math.sqrt(2.0 * math.pi) * HBAR / math.sqrt(m_g * K_B * T_gas_K)
     gamma_total = n_gas * v_th * math.pi * ((radius_m + 1.5e-10) ** 2)
-    # Localization saturation when dx >> lam_th; quadratic (dx/lam_th)^2 for dx << lam_th
-    f_loc = 1.0 - math.exp(-0.5 * ((math.pi * dx_m / lam_th) ** 2))
+    # Exact long-wavelength Joos-Zeh coefficient (8*sqrt(2*pi)/3) & saturated high-dx limit:
+    f_loc = -math.expm1(-(8.0 * math.pi / 3.0) * ((dx_m / lam_th) ** 2))
     return float(gamma_total * f_loc)
 
 
 def _blackbody_decoherence_rate_Hz(T_env_K: float, T_int_K: float, radius_m: float, dx_m: float, eps_re: float = 2.1, eps_im: float = 1.0e-3) -> tuple[float, float]:
-    """Blackbody photon Rayleigh scattering + internal thermal emission localization rates [Hz]."""
-    if T_env_K <= 0.0 and T_int_K <= 0.0 or dx_m <= 0.0:
+    """Blackbody Rayleigh scattering and internal thermal emission + absorption rates [Hz] (Romero-Isart 2011 R^3 form)."""
+    if (T_env_K <= 0.0 and T_int_K <= 0.0) or radius_m <= 0.0 or dx_m <= 0.0:
         return 0.0, 0.0
-    V = (4.0 / 3.0) * math.pi * (radius_m**3)
+    r3 = radius_m ** 3
     polariz = abs((eps_re - 1.0) / (eps_re + 2.0)) ** 2
-    # Romero-Isart et al. (2011) Rayleigh thermal photon scattering:
-    # Lambda_scatt * dx^2, Lambda_scatt = (8! * 8 * zeta(9) * c / (9 * pi)) * R^6 * polariz * (kB*T / hbar c)^9
+    im_term = 3.0 * eps_im / ((eps_re + 2.0) ** 2 + eps_im ** 2)
     gamma_sc = 0.0
+    gamma_ab = 0.0
     if T_env_K > 0.0:
         kT_hc = (K_B * T_env_K) / (HBAR * C_LIGHT)
-        # 8! = 40320, zeta(9) ~ 1.002008
-        lambda_sc = (40320.0 * 8.0 * 1.002008 * C_LIGHT / (9.0 * math.pi)) * (radius_m**6) * polariz * (kT_hc**9)
-        gamma_sc = lambda_sc * (dx_m**2)
-    # Thermal photon emission dipole recoils (6! * zeta(6)):
+        lambda_sc = (40320.0 * 8.0 * 1.002008 * C_LIGHT / (9.0 * math.pi)) * (radius_m ** 6) * polariz * (kT_hc ** 9)
+        gamma_sc = lambda_sc * (dx_m ** 2)
+        lambda_ab = (16.0 * (math.pi ** 5) / 189.0) * C_LIGHT * r3 * im_term * (kT_hc ** 6)
+        gamma_ab = lambda_ab * (dx_m ** 2)
     gamma_em = 0.0
     if T_int_K > 0.0:
-        im_term = 3.0 * eps_im / ((eps_re + 2.0) ** 2 + eps_im**2)
         kT_hc_i = (K_B * T_int_K) / (HBAR * C_LIGHT)
-        # Gamma_em = (16 * pi^5 / 189) * c * V * im_term * (kT/hc)^6 * dx^2
-        lambda_em = (16.0 * (math.pi**5) / 189.0) * C_LIGHT * V * im_term * (kT_hc_i**6)
-        gamma_em = lambda_em * (dx_m**2)
-    return float(gamma_sc), float(gamma_em)
+        lambda_em = (16.0 * (math.pi ** 5) / 189.0) * C_LIGHT * r3 * im_term * (kT_hc_i ** 6)
+        gamma_em = lambda_em * (dx_m ** 2)
+    return float(gamma_sc), float(gamma_em + gamma_ab)
+
+
+def _sphere_form_factor(x: float) -> float:
+    if x < 1.0e-3:
+        x2 = x * x
+        return 1.0 - x2 / 10.0 + (x2 * x2) / 280.0 - (x2 * x2 * x2) / 15120.0
+    return 3.0 * (math.sin(x) - x * math.cos(x)) / (x * x * x)
 
 
 def _csl_rate_Hz(mass_kg: float, radius_m: float, dx_m: float, lam_s: float = 1.0e-16, r_c: float = 1.0e-7) -> float:
-    """Continuous Spontaneous Localization (CSL) rate for homogeneous sphere (Nimmrichter-Hornberger form)."""
-    if mass_kg <= 0.0 or dx_m <= 0.0 or lam_s <= 0.0:
+    """Exact 3D k-space uniform-sphere Continuous Spontaneous Localization (CSL) rate [Hz]."""
+    if mass_kg <= 0.0 or radius_m <= 0.0 or dx_m <= 0.0 or lam_s <= 0.0:
         return 0.0
     n_nucl = mass_kg / M_NUCLEON_KG
-    alpha_r = radius_m / r_c
-    # Sphere form factor: f(alpha) = 3 * (alpha^2 + 2*e^{-alpha^2} - 2 ... approximated smoothly across regimes)
-    if alpha_r < 1.0e-2:
-        coherence_n2 = n_nucl**2
-    else:
-        coherence_n2 = (n_nucl**2) * min(1.0, (3.0 / (2.0 * alpha_r * alpha_r)) ** 1.5)
-    spatial = 1.0 - math.exp(-(dx_m * dx_m) / (4.0 * r_c * r_c))
-    return float(lam_s * coherence_n2 * spatial)
+    alpha = radius_m / r_c
+    beta = dx_m / r_c
+    pref = 4.0 / math.sqrt(math.pi)
+    if alpha < 1.0e-4:
+        return float(lam_s * (n_nucl ** 2) * (-math.expm1(-(beta * beta) / 4.0)))
+    small_beta = beta < 1.0e-3
+
+    def _integrand(u: float) -> float:
+        form = _sphere_form_factor(u * alpha)
+        y = u * beta
+        if small_beta:
+            y2 = y * y
+            sp_scaled = (u * u / 6.0) * (1.0 - y2 / 20.0 + (y2 * y2) / 840.0)
+        elif y < 1.0e-3:
+            y2 = y * y
+            sp_scaled = (y2 / 6.0) * (1.0 - y2 / 20.0 + (y2 * y2) / 840.0)
+        else:
+            sp_scaled = 1.0 - math.sin(y) / y
+        return pref * (u * u) * math.exp(-(u * u)) * (form * form) * sp_scaled
+
+    val, _ = quad(_integrand, 0.0, 9.0, limit=500, epsabs=0.0, epsrel=1.0e-9)
+    if small_beta:
+        val *= beta * beta
+    return float(lam_s * (n_nucl ** 2) * val)
 
 
 def build_payload() -> dict[str, Any]:
@@ -170,26 +192,23 @@ def build_payload() -> dict[str, Any]:
     bare_uncoupled_ratio = tau_flight_interferometer_s / tau_theta_300K_bare
 
     scenarios = [
-        ("Cryo_50nm_SiO2_UHV_1e12", 2200.0, 50.0e-9, 50.0e-9, 1.0e-12, 4.0, 4.0),
-        ("Cryo_200nm_SiO2_XHV_1e13", 2200.0, 200.0e-9, 100.0e-9, 1.0e-13, 4.0, 4.0),
-        ("Tabletop_500nm_Diamond_1e14", 3515.0, 500.0e-9, 150.0e-9, 1.0e-14, 0.02, 0.05),
-        ("Tabletop_1um_Diamond_1e14_dx200nm", 3515.0, 1000.0e-9, 200.0e-9, 1.0e-14, 0.02, 0.05),
-        ("Tabletop_1um_Diamond_1e14_dx1um", 3515.0, 1000.0e-9, 1000.0e-9, 1.0e-14, 0.02, 0.05),
-        ("CryoPumped_500nm_Diamond_1e16", 3515.0, 500.0e-9, 150.0e-9, 1.0e-16, 0.02, 0.05),
-        ("RoomTemp_200nm_Baseline", 2200.0, 200.0e-9, 100.0e-9, 1.0e-10, 300.0, 300.0),
+        ("Cryo_50nm_SiO2_UHV_1e12", 2200.0, 50.0e-9, 50.0e-9, 1.0e-12, 4.0, 4.0, 4.0),
+        ("Cryo_200nm_SiO2_XHV_1e13", 2200.0, 200.0e-9, 100.0e-9, 1.0e-13, 4.0, 4.0, 4.0),
+        ("Tabletop_500nm_Diamond_1e14", 3515.0, 500.0e-9, 150.0e-9, 1.0e-14, 4.0, 0.02, 0.05),
+        ("Tabletop_1um_Diamond_1e14_dx200nm", 3515.0, 1000.0e-9, 200.0e-9, 1.0e-14, 4.0, 0.02, 0.05),
+        ("Tabletop_1um_Diamond_1e14_dx1um", 3515.0, 1000.0e-9, 1000.0e-9, 1.0e-14, 4.0, 0.02, 0.05),
+        ("CryoPumped_500nm_Diamond_1e16", 3515.0, 500.0e-9, 150.0e-9, 1.0e-16, 4.0, 0.02, 0.05),
+        ("RoomTemp_200nm_Baseline", 2200.0, 200.0e-9, 100.0e-9, 1.0e-10, 300.0, 300.0, 300.0),
     ]
 
     rows = []
     clear_dp_windows = []
-    for label, rho, R, dx, P_mbar, T_env, T_int in scenarios:
+    for label, rho, R, dx, P_mbar, T_gas_eff, T_env, T_int in scenarios:
         mass = (4.0 / 3.0) * math.pi * (R**3) * rho
         e_dp = _dp_self_energy_J(mass, R, dx)
         gamma_dp = e_dp / HBAR
         tau_dp = HBAR / e_dp
 
-        gamma_gas = _gas_decoherence_rate_Hz(P_mbar, max(T_env, 1.0), R, dx) if T_env < 1.0 else _gas_decoherence_rate_Hz(P_mbar, T_env, R, dx)
-        # Note: in a 20 mK cryostat, residual He gas equilibrates near 4 K wall / 20 mK shield ~ 4 K conservative
-        T_gas_eff = max(T_env, 4.0) if T_env < 4.0 else T_env
         gamma_gas = _gas_decoherence_rate_Hz(P_mbar, T_gas_eff, R, dx)
 
         g_sc, g_em = _blackbody_decoherence_rate_Hz(T_env, T_int, R, dx)

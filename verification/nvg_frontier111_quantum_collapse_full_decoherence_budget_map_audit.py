@@ -66,11 +66,11 @@ def _finite_tree(obj: Any) -> bool:
 
 
 def _seismic_vibration_decoherence_Hz(mass_kg: float, omega_trap_rad_s: float, S_x_m2_Hz: float, dx_m: float) -> float:
-    """Gradient-force displacement noise localization rate inside a harmonic trap [Hz]."""
+    """Gradient-force displacement noise localization rate inside a harmonic trap [Hz] (one-sided PSD S_x)."""
     if mass_kg <= 0.0 or omega_trap_rad_s <= 0.0 or S_x_m2_Hz <= 0.0 or dx_m <= 0.0:
         return 0.0
     grad_k = mass_kg * (omega_trap_rad_s ** 2)
-    return float(((grad_k / HBAR) ** 2) * S_x_m2_Hz * (dx_m ** 2))
+    return float(0.25 * ((grad_k / HBAR) ** 2) * S_x_m2_Hz * (dx_m ** 2))
 
 
 def main() -> int:
@@ -92,6 +92,7 @@ def main() -> int:
             "rho_kg_m3": 2200.0,
             "dx_m": 100.0e-9,
             "P_mbar": 1.0e-10,
+            "T_gas_K": 4.0,
             "T_env_K": 4.0,
             "T_int_K": 100.0,
             "eps_re": 2.1,
@@ -99,9 +100,10 @@ def main() -> int:
             "I0_W_m2": 1.0e9,
             "sigma_cond_S_m": 6.0e7,
             "d_wall_m": 5.0e-3,
+            "t_wall_m": 1.0e-3,
             "B_resid_T": 0.0,
             "chi_mag": -1.0e-5,
-            "shielded_by_Nb": False,
+            "shield_attenuation": 1.0,
             "omega_trap_rad_s": 2.0 * math.pi * 1.0e5,
             "S_x_m2_Hz": 1.0e-36,
         },
@@ -112,6 +114,7 @@ def main() -> int:
             "rho_kg_m3": 3515.0,
             "dx_m": 1.0e-6,
             "P_mbar": 1.0e-14,
+            "T_gas_K": 4.0,
             "T_env_K": 4.0,
             "T_int_K": 0.02,
             "eps_re": 5.8,
@@ -119,9 +122,10 @@ def main() -> int:
             "I0_W_m2": 0.0,
             "sigma_cond_S_m": 6.0e7,
             "d_wall_m": 5.0e-3,
+            "t_wall_m": 1.0e-3,
             "B_resid_T": 1.0e-4,
             "chi_mag": -2.1e-5,
-            "shielded_by_Nb": True,
+            "shield_attenuation": 1.0e-8,
             "omega_trap_rad_s": 0.0,
             "S_x_m2_Hz": 0.0,
         },
@@ -132,6 +136,7 @@ def main() -> int:
             "rho_kg_m3": 8570.0,
             "dx_m": 1.0e-6,
             "P_mbar": 1.0e-14,
+            "T_gas_K": 4.0,
             "T_env_K": 4.0,
             "T_int_K": 0.02,
             "eps_re": 2.1,
@@ -139,19 +144,21 @@ def main() -> int:
             "I0_W_m2": 0.0,
             "sigma_cond_S_m": 6.0e7,
             "d_wall_m": 5.0e-3,
+            "t_wall_m": 1.0e-3,
             "B_resid_T": 1.0e-4,
             "chi_mag": -1.0,
-            "shielded_by_Nb": True,
+            "shield_attenuation": 1.0e-8,
             "omega_trap_rad_s": 0.0,
             "S_x_m2_Hz": 0.0,
         },
         {
             "name": "Space_MAQRO_Diamond_500nm_1e16mbar",
-            "mode": "Space XHV free-fall (20 mK shield, 500 nm)",
+            "mode": "Space XHV free-fall (20 mK shield, 4 K He gas)",
             "R_m": 500.0e-9,
             "rho_kg_m3": 3515.0,
             "dx_m": 150.0e-9,
             "P_mbar": 1.0e-16,
+            "T_gas_K": 4.0,
             "T_env_K": 0.02,
             "T_int_K": 0.02,
             "eps_re": 5.8,
@@ -159,19 +166,21 @@ def main() -> int:
             "I0_W_m2": 0.0,
             "sigma_cond_S_m": 0.0,
             "d_wall_m": 0.10,
+            "t_wall_m": 1.0e-3,
             "B_resid_T": 0.0,
             "chi_mag": -2.1e-5,
-            "shielded_by_Nb": True,
+            "shield_attenuation": 1.0,
             "omega_trap_rad_s": 0.0,
             "S_x_m2_Hz": 0.0,
         },
         {
             "name": "Space_MAQRO_Diamond_1um_1e16mbar",
-            "mode": "Space XHV free-fall (20 mK shield, 1 um)",
+            "mode": "Space XHV free-fall (20 mK shield, 4 K He gas)",
             "R_m": 1.0e-6,
             "rho_kg_m3": 3515.0,
             "dx_m": 1.0e-6,
             "P_mbar": 1.0e-16,
+            "T_gas_K": 4.0,
             "T_env_K": 0.02,
             "T_int_K": 0.02,
             "eps_re": 5.8,
@@ -179,9 +188,10 @@ def main() -> int:
             "I0_W_m2": 0.0,
             "sigma_cond_S_m": 0.0,
             "d_wall_m": 0.10,
+            "t_wall_m": 1.0e-3,
             "B_resid_T": 0.0,
             "chi_mag": -2.1e-5,
-            "shielded_by_Nb": True,
+            "shield_attenuation": 1.0,
             "omega_trap_rad_s": 0.0,
             "S_x_m2_Hz": 0.0,
         },
@@ -196,20 +206,20 @@ def main() -> int:
         gamma_csl_grw = f74._csl_rate_Hz(mass, r, dx, lam_s=1.0e-16)
         gamma_csl_adler = f74._csl_rate_Hz(mass, r, dx, lam_s=1.0e-8)
 
-        t_gas = max(cfg["T_env_K"], 4.0)
-        g_gas = f74._gas_decoherence_rate_Hz(cfg["P_mbar"], t_gas, r, dx, m_gas_amu=4.0)
+        g_gas = f74._gas_decoherence_rate_Hz(cfg["P_mbar"], cfg["T_gas_K"], r, dx, m_gas_amu=4.0)
         bb_sc, bb_em = f74._blackbody_decoherence_rate_Hz(cfg["T_env_K"], cfg["T_int_K"], r, dx, eps_re=cfg["eps_re"], eps_im=cfg["eps_im"])
         g_bb = bb_sc + bb_em
         g_opt = f79._optical_tweezer_recoil_Hz(cfg["I0_W_m2"], r, dx, eps_re=cfg["eps_re"])
         g_mag = f79._magnetic_johnson_noise_Hz(
             cfg["sigma_cond_S_m"],
-            max(cfg["T_env_K"], 4.0),
+            cfg["T_env_K"],
             cfg["d_wall_m"],
             r,
             cfg["B_resid_T"],
             cfg["chi_mag"],
             dx,
-            shielded_by_Nb=cfg["shielded_by_Nb"],
+            t_wall_m=cfg["t_wall_m"],
+            shield_attenuation=cfg["shield_attenuation"],
         )
         g_seis = _seismic_vibration_decoherence_Hz(mass, cfg["omega_trap_rad_s"], cfg["S_x_m2_Hz"], dx)
 
