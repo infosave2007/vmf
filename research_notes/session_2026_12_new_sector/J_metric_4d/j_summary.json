@@ -1,0 +1,276 @@
+{
+ "task": "J",
+ "outcome_primary_action_B": "OUTCOME_1",
+ "primary": {
+  "step0_reduction": "PASS",
+  "a_Minkowski": {
+   "n2_term": "UNDEFINED_STRONG",
+   "evidence": "L_n2/eps^2 grows like ln(eps) (slope = -logcoef*ln10 to 5 digits), log coefficient and the rest are not quadratic forms (parallelogram defects 2.27 and 1.42); lifted psi is non-additive at first order (defect 0.68) and negative on 22 of 40 random directions"
+  },
+  "b_radiation_FLRW": {
+   "resummed": {
+    "1e-6": "UNDEFINED_STRONG",
+    "1e-3": "UNDEFINED_STRONG",
+    "0.1": "UNDEFINED_STRONG",
+    "0.3": "UNDEFINED_STRONG",
+    "0.5": "UNDEFINED_STRONG",
+    "0.7": "UNDEFINED_STRONG",
+    "0.9": "UNDEFINED_STRONG",
+    "0.99": "UNDEFINED_STRONG"
+   },
+   "n2_term": {
+    "1e-6": "UNDEFINED_STRONG",
+    "1e-3": "UNDEFINED_STRONG",
+    "0.1": "UNDEFINED_STRONG",
+    "0.3": "UNDEFINED_STRONG",
+    "0.5": "UNDEFINED_STRONG",
+    "0.7": "UNDEFINED_STRONG",
+    "0.9": "UNDEFINED_STRONG",
+    "0.99": "UNDEFINED_STRONG"
+   },
+   "evidence": "D1 and D2 pass for generic directions, D3 fails: the eps^2 coefficient exists but is not a quadratic form (parallelogram defect ~1.3); on a single tensor mode even the value (D1) differs from the spherical one and depends on the second-order perturbation"
+  },
+  "c_Hayward_exterior": {
+   "resummed": {
+    "1.05 r_plus": {
+     "generic": "UNDEFINED_STRONG (D1)",
+     "axial": "UNDEFINED_STRONG (D1)"
+    },
+    "3 GM": {
+     "generic": "UNDEFINED_STRONG (D1)",
+     "axial": "UNDEFINED_STRONG (D1)"
+    },
+    "10 GM": {
+     "generic": "UNDEFINED_STRONG (D1)",
+     "axial": "UNDEFINED_STRONG (D1)"
+    }
+   },
+   "evidence": "D1 fails: the limit of the Lagrangian for eps -> 0 depends on the direction of the perturbation (generic and axial), relative spread 1e-4 (10 GM) to 6e-2 (1.05 r_plus)"
+  }
+ },
+ "secondary_action_A": {
+  "step0_reduction": "PASS",
+  "a_Minkowski": "DEFINED at quadratic order (Z_n = O(eps^3), quadratic action = Einstein-Hilbert, massless graviton only); cubic order is not a cubic form",
+  "b_radiation_FLRW": {
+   "generic_D1_D3": {
+    "1e-6": [
+     "DEFINED_generic",
+     "DEFINED_generic",
+     "DEFINED_generic"
+    ],
+    "1e-3": [
+     "DEFINED_generic",
+     "DEFINED_generic",
+     "DEFINED_generic"
+    ],
+    "0.1": [
+     "DEFINED_generic",
+     "DEFINED_generic",
+     "DEFINED_generic"
+    ],
+    "0.3": [
+     "DEFINED_generic",
+     "DEFINED_generic",
+     "DEFINED_generic"
+    ],
+    "0.5": [
+     "DEFINED_generic",
+     "DEFINED_generic",
+     "DEFINED_generic"
+    ],
+    "0.7": [
+     "DEFINED_generic",
+     "DEFINED_generic",
+     "DEFINED_generic"
+    ],
+    "0.9": [
+     "DEFINED_generic",
+     "DEFINED_generic",
+     "DEFINED_generic"
+    ],
+    "0.99": [
+     "DEFINED_generic",
+     "DEFINED_generic",
+     "DEFINED_generic"
+    ]
+   },
+   "D4_single_tensor_mode": "FAIL",
+   "grade": "UNDEFINED_ON_CONE"
+  },
+  "c_Hayward_exterior": {
+   "1.05 r_plus": {
+    "generic": "UNDEFINED_STRONG (D1)",
+    "axial": "UNDEFINED_STRONG (D1)"
+   },
+   "3 GM": {
+    "generic": "UNDEFINED_STRONG (D1)",
+    "axial": "UNDEFINED_STRONG (D1)"
+   },
+   "10 GM": {
+    "generic": "UNDEFINED_STRONG (D1)",
+    "axial": "UNDEFINED_STRONG (D1)"
+   }
+  },
+  "sub_verdict": "A_OUTCOME_1 (weak form on FLRW, strong form on the Hayward and Schwarzschild exteriors)",
+  "conditional_tensor_sector_of_generic_form": {
+   "A_tt^2_coefficient": "0 to 1e-26 (second order in time, no extra tensor mode)",
+   "G_T_equals_h'(H^2)": {
+    "1e-6": [
+     "1.0",
+     "1.0"
+    ],
+    "1e-4": [
+     "1.00000003",
+     "1.00000003"
+    ],
+    "1e-2": [
+     "1.000303989",
+     "1.000303989"
+    ],
+    "0.05": [
+     "1.007989875",
+     "1.007989875"
+    ],
+    "0.1": [
+     "1.033774373",
+     "1.033774373"
+    ],
+    "0.15": [
+     "1.079547625",
+     "1.079547625"
+    ],
+    "0.2": [
+     "1.1465292",
+     "1.1465292"
+    ],
+    "0.3": [
+     "1.343697771",
+     "1.343697771"
+    ],
+    "0.4": [
+     "1.617060614",
+     "1.617060614"
+    ],
+    "0.5": [
+     "1.953420507",
+     "1.953420507"
+    ],
+    "0.6": [
+     "2.340974829",
+     "2.340974829"
+    ],
+    "0.7": [
+     "2.771014407",
+     "2.771014407"
+    ],
+    "0.8": [
+     "3.237512021",
+     "3.237512021"
+    ],
+    "0.9": [
+     "3.736339154",
+     "3.736339154"
+    ],
+    "0.99": [
+     "4.210540478",
+     "4.210540478"
+    ]
+   },
+   "F_T": {
+    "1e-6": "1.0",
+    "1e-4": "0.99999979",
+    "1e-2": "0.997856173",
+    "0.05": "0.9421677336",
+    "0.1": "0.7498894796",
+    "0.15": "0.404353503",
+    "0.2": "-0.0969172803",
+    "0.3": "-1.50457085",
+    "0.4": "-3.295952093",
+    "0.5": "-5.319967493",
+    "0.6": "-7.498987308",
+    "0.7": "-9.803509851",
+    "0.8": "-12.22576937",
+    "0.9": "-14.76609849",
+    "0.99": "-17.15563065"
+   },
+   "c_T^2": {
+    "1e-6": "1.0",
+    "1e-4": "0.99999976",
+    "1e-2": "0.9975529281",
+    "0.05": "0.9346996005",
+    "0.1": "0.7253898911",
+    "0.15": "0.3745582811",
+    "0.2": "-0.08453101787",
+    "0.3": "-1.119724154",
+    "0.4": "-2.038236578",
+    "0.5": "-2.723411306",
+    "0.6": "-3.203360931",
+    "0.7": "-3.537877618",
+    "0.8": "-3.776285398",
+    "0.9": "-3.952023059",
+    "0.99": "-4.074448575"
+   },
+   "F_T_zero_at_x": "0.1914",
+   "g2_zero_at_x": "0.19055",
+   "conditional_sub_verdict": "would be OUTCOME_2-like: F_T < 0 (c_T^2 < 0) for x > 0.1914",
+   "BBN": {
+    "x": "2.47454e-11",
+    "c_T^2-1": "-1.4696e-20",
+    "c_T-1": "-7.348e-21",
+    "G_T-1": "1.837e-21",
+    "g2": "5.93889e-10",
+    "note": "CONDITIONAL (generic quadratic form of action A); for the primary action B c_T is not defined"
+   },
+   "today": {
+    "scaled_runs": {
+     "1e-2": {
+      "(c_T^2-1)/(ell H0)^4": "-5.671134",
+      "(G_T-1)/(ell H0)^4": "3.0004001",
+      "g2/(ell H0)^2": "5.6701963",
+      "c44": "3.36e-31"
+     },
+     "1e-3": {
+      "(c_T^2-1)/(ell H0)^4": "-5.6700113",
+      "(G_T-1)/(ell H0)^4": "3.000004",
+      "g2/(ell H0)^2": "5.670002",
+      "c44": "3.39e-33"
+     }
+    },
+    "ell*H0/c": "1.60416e-23",
+    "c_T^2-1_today": "-3.755e-91",
+    "c_T-1_today": "-1.877e-91",
+    "GW170817_bound_1e-15_satisfied": true,
+    "note": "CONDITIONAL (generic quadratic form of action A, low-momentum limit); for the primary action B c_T is not defined"
+   }
+  }
+ },
+ "c_T_primary": "not defined (no quadratic action); GW170817 cannot be checked from the 4D action of GH",
+ "qnm": {
+  "from_4D_action": "not computable: axial quadratic action does not exist on the Hayward exterior",
+  "surrogate": {
+   "M/ell": "6.7067493",
+   "u_at_peak = 2 M ell^2/r^3": "0.0012723",
+   "Schwarzschild M*omega (WKB3)": "(0.37316206 - 0.089217447j)",
+   "Hayward M*omega (WKB3)": "(0.37383185 - 0.088860631j)",
+   "Schwarzschild f_Hz": "1205.78",
+   "Hayward f_Hz": "1207.944",
+   "rel_shift_Re": "0.0017949",
+   "rel_shift_Im": "-0.0039994",
+   "peak_r_over_M (Hayward, Schw)": [
+    "3.2694725",
+    "3.2807764"
+   ],
+   "damping_time_ms (Hayward, Schw)": [
+    "0.554294",
+    "0.552077"
+   ]
+  }
+ },
+ "not_done": [
+  "scalar modes on FLRW",
+  "alternative lifts of 2602.16773 (footnote eliminations)",
+  "symbolic closed form of the tensor action of action A (numerical extraction only, cross-checked on GR, Gauss-Bonnet, R^2 and Z_3)",
+  "polar perturbations and any dynamics on the black-hole exterior",
+  "Leaver-accuracy QNM"
+ ]
+}

@@ -1,0 +1,216 @@
+{
+ "script": "v0_reduction.py",
+ "A_generic_nonstatic_spherical_functions": {
+  "trials": [
+   {
+    "trial": 0,
+    "psi": 0.38050117885915136,
+    "eta": 0.11921846782051142,
+    "tau": 0.14356566986380948,
+    "R2d": -0.8497500882053001,
+    "residuals": {
+     "P - psi": "0",
+     "Hc - eta": "0",
+     "T - tau": "0",
+     "K - R2d": "0",
+     "I_R - (R2d - 4 eta + 2 psi)": "0",
+     "I_C2 - Omega^2/3": "0",
+     "I_C3 - Omega^3/18": "0",
+     "I_Rh2 - Sigma": "0",
+     "I_Rh3 - formula": "0",
+     "I_R2C - formula": "0",
+     "GB - 4(psi R2d + 2(eta^2 - tau))": "0"
+    }
+   },
+   {
+    "trial": 1,
+    "psi": 0.353529525068483,
+    "eta": 0.11880365069773577,
+    "tau": -0.23391341386961154,
+    "R2d": 0.28542274555715424,
+    "residuals": {
+     "P - psi": "0",
+     "Hc - eta": "0",
+     "T - tau": "0",
+     "K - R2d": "0",
+     "I_R - (R2d - 4 eta + 2 psi)": "0",
+     "I_C2 - Omega^2/3": "0",
+     "I_C3 - Omega^3/18": "0",
+     "I_Rh2 - Sigma": "0",
+     "I_Rh3 - formula": "0",
+     "I_R2C - formula": "0",
+     "GB - 4(psi R2d + 2(eta^2 - tau))": "0"
+    }
+   },
+   {
+    "trial": 2,
+    "psi": 0.16139322027288996,
+    "eta": -1.6610318004459521,
+    "tau": 1.2956531344838729,
+    "R2d": -0.3625258437955985,
+    "residuals": {
+     "P - psi": "0",
+     "Hc - eta": "0",
+     "T - tau": "0",
+     "K - R2d": "0",
+     "I_R - (R2d - 4 eta + 2 psi)": "0",
+     "I_C2 - Omega^2/3": "0",
+     "I_C3 - Omega^3/18": "0",
+     "I_Rh2 - Sigma": "0",
+     "I_Rh3 - formula": "0",
+     "I_R2C - formula": "0",
+     "GB - 4(psi R2d + 2(eta^2 - tau))": "0"
+    }
+   },
+   {
+    "trial": 3,
+    "psi": 0.3969304278387454,
+    "eta": -1.7825047799928329,
+    "tau": 1.6069388842178205,
+    "R2d": -0.8789759967745578,
+    "residuals": {
+     "P - psi": "0",
+     "Hc - eta": "0",
+     "T - tau": "0",
+     "K - R2d": "0",
+     "I_R - (R2d - 4 eta + 2 psi)": "0",
+     "I_C2 - Omega^2/3": "0",
+     "I_C3 - Omega^3/18": "0",
+     "I_Rh2 - Sigma": "0",
+     "I_Rh3 - formula": "0",
+     "I_R2C - formula": "0",
+     "GB - 4(psi R2d + 2(eta^2 - tau))": "0"
+    }
+   },
+   {
+    "trial": 4,
+    "psi": 0.3248960162402633,
+    "eta": 1.354812636281269,
+    "tau": 0.3711051715475741,
+    "R2d": -1.0135502655120419,
+    "residuals": {
+     "P - psi": "0",
+     "Hc - eta": "0",
+     "T - tau": "0",
+     "K - R2d": "0",
+     "I_R - (R2d - 4 eta + 2 psi)": "0",
+     "I_C2 - Omega^2/3": "0",
+     "I_C3 - Omega^3/18": "0",
+     "I_Rh2 - Sigma": "0",
+     "I_Rh3 - formula": "0",
+     "I_R2C - formula": "0",
+     "GB - 4(psi R2d + 2(eta^2 - tau))": "0"
+    }
+   }
+  ],
+  "max_abs_residual": "0",
+  "pass": true
+ },
+ "B_H_triplets": {
+  "GR  H = 6 psi": [
+   "2*psi",
+   "4",
+   "1"
+  ],
+  "n=2 H = 6 psi^2": [
+   "-2*psi**2",
+   "8*psi",
+   "-2*psi*log(psi)"
+  ],
+  "n=3 H = 6 psi^3": [
+   "-6*psi**3",
+   "12*psi**2",
+   "-3*psi**2"
+  ],
+  "n=4 H = 6 psi^4": [
+   "-10*psi**4",
+   "16*psi**3",
+   "-2*psi**3"
+  ],
+  "Hayward (paper functions)": [
+   "2*psi*(-3*ell**2*psi + 1)/(-ell**2*psi + 1)**2",
+   "4/(-ell**2*psi + 1)**2",
+   "2*ell**2*psi*log((-ell**2*psi + 1)/psi) - ell**2*psi/(-ell**2*psi + 1) + 1"
+  ]
+ },
+ "B_hayward_triplet_checks": {
+  "H3 - (2/3)H'": "0",
+  "H2 - (H - (2/3) psi H')": "0",
+  "H3 - (4 H4 - 4 psi H4')": "0",
+  "order ell^2 of (H2,H3,H4)": [
+   "-2*psi**2",
+   "8*psi",
+   "psi*(-2*log(psi) - 1)"
+  ]
+ },
+ "B_static_blocks": {
+  "R2d": "(-N(r)*Derivative(f(r), (r, 2)) - 2*f(r)*Derivative(N(r), (r, 2)) - 3*Derivative(N(r), r)*Derivative(f(r), r))/N(r)",
+  "eta": "Derivative(f(r), r)/r + f(r)*Derivative(N(r), r)/(r*N(r))",
+  "tau": "((N(r)*Derivative(f(r), r) + 2*f(r)*Derivative(N(r), r))**2 + N(r)**2*Derivative(f(r), r)**2)/(4*r**2*N(r)**2)",
+  "psi": "(1 - f(r))/r**2"
+ },
+ "B_static_EL": {
+  "GR  H = 6 psi": {
+   "E_N - (r^3 H(psi))'/3": "0",
+   "E_f at N'=0": "0",
+   "E_f/(N' H'(psi))": "r/3"
+  },
+  "n=2 H = 6 psi^2": {
+   "E_N - (r^3 H(psi))'/3": "0",
+   "E_f at N'=0": "0",
+   "E_f/(N' H'(psi))": "r/3"
+  },
+  "n=3 H = 6 psi^3": {
+   "E_N - (r^3 H(psi))'/3": "0",
+   "E_f at N'=0": "0",
+   "E_f/(N' H'(psi))": "r/3"
+  },
+  "n=4 H = 6 psi^4": {
+   "E_N - (r^3 H(psi))'/3": "0",
+   "E_f at N'=0": "0",
+   "E_f/(N' H'(psi))": "r/3"
+  },
+  "Hayward (paper functions)": {
+   "E_N - (r^3 H(psi))'/3": "0",
+   "E_f at N'=0": "0",
+   "E_f/(N' H'(psi))": "r/3"
+  }
+ },
+ "B_flrw_blocks_at_N=1": {
+  "R2d": "2*Derivative(a(t), (t, 2))/a(t)",
+  "eta": "(-k - a(t)*Derivative(a(t), (t, 2)) - Derivative(a(t), t)**2)/a(t)**2",
+  "tau": "((k + Derivative(a(t), t)**2)**2 + a(t)**2*Derivative(a(t), (t, 2))**2)/a(t)**4",
+  "psi": "(k + Derivative(a(t), t)**2)/a(t)**2"
+ },
+ "B_flrw_EL": {
+  "GR  H = 6 psi": {
+   "E_N(N=1) - sqrt(q) phi^2 H(H^2 + k/a^2)": "0"
+  },
+  "n=2 H = 6 psi^2": {
+   "E_N(N=1) - sqrt(q) phi^2 H(H^2 + k/a^2)": "0"
+  },
+  "n=3 H = 6 psi^3": {
+   "E_N(N=1) - sqrt(q) phi^2 H(H^2 + k/a^2)": "0"
+  },
+  "n=4 H = 6 psi^4": {
+   "E_N(N=1) - sqrt(q) phi^2 H(H^2 + k/a^2)": "0"
+  },
+  "Hayward (paper functions)": {
+   "E_N(N=1) - sqrt(q) phi^2 H(H^2 + k/a^2)": "0"
+  }
+ },
+ "C_quadratic_polynomials_Friedmann_constraint": {
+  "R": {
+   "E_N/a^3": "6*H**2",
+   "pure H^4 coefficient (Hdot = Hddot = 0)": "6*H**2"
+  },
+  "R^2": {
+   "E_N/a^3": "216*H**2*Hdot + 72*H*Hddot - 36*Hdot**2",
+   "pure H^4 coefficient (Hdot = Hddot = 0)": "0"
+  },
+  "Ric^2": {
+   "E_N/a^3": "72*H**2*Hdot + 24*H*Hddot - 12*Hdot**2",
+   "pure H^4 coefficient (Hdot = Hddot = 0)": "0"
+  }
+ }
+}

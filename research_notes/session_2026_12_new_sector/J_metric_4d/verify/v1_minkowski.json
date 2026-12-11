@@ -1,0 +1,409 @@
+{
+ "script": "v1_minkowski.py",
+ "CAP": 8,
+ "1_builder_directions_seed1001": {
+  "P1 = P/eps (exact, as float)": {
+   "A": -0.2694362976356184,
+   "B": 14.40810517482069,
+   "A+B": 4.348861733611883,
+   "A-B": -2.896472128049481
+  },
+  "P1 additivity defect": 0.6794652749121831,
+  "valuations (P, nolog, logcoef)": {
+   "A": [
+    1,
+    2,
+    2
+   ],
+   "B": [
+    1,
+    2,
+    2
+   ],
+   "A+B": [
+    1,
+    2,
+    2
+   ],
+   "A-B": [
+    1,
+    2,
+    2
+   ]
+  },
+  "logcoef2 (coefficient of eps^2 ln P)": {
+   "A": -5.250424653957291,
+   "B": 415.7404828256779,
+   "A+B": -105.92603795062801,
+   "A-B": -16.180857908843453
+  },
+  "growth of L2/eps^2 per decade of eps = -logcoef2*ln10": {
+   "A": 12.089549540090479,
+   "B": -957.277838308553,
+   "A+B": 243.90371594503765,
+   "A-B": 37.257802212757746
+  },
+  "L2/eps^2 at eps=1e-07 (leading order, ln|P1 eps|)": {
+   "A": 85.4552675230657,
+   "B": -6045.067520693382,
+   "A+B": 1293.8017770352683,
+   "A-B": 227.13736130685163
+  },
+  "L2/eps^2 at eps=1e-11 (leading order, ln|P1 eps|)": {
+   "A": 133.8134656834276,
+   "B": -9874.178873927594,
+   "A+B": 2269.4166408154188,
+   "A-B": 376.1685701578826
+  },
+  "parallelogram defect of logcoef2": 2.2684512361966775,
+  "parallelogram defect of nolog2": 1.4215606136709766,
+  "parallelogram defect of GB2 (control, exact)": "0",
+  "liftedGB2/(GB2/4)": {
+   "A": -1.5237454796180818,
+   "B": 142.98623408308487,
+   "A+B": -8.553504031685245,
+   "A-B": -50.15003272548017
+  },
+  "sign of P1": {
+   "A": -1,
+   "B": 1,
+   "A+B": 1,
+   "A-B": -1
+  },
+  "action A: Z3 coefficients of eps^0..2 (must be 0)": {
+   "A": [
+    "0",
+    "0",
+    "0"
+   ],
+   "B": [
+    "0",
+    "0",
+    "0"
+   ],
+   "A+B": [
+    "0",
+    "0",
+    "0"
+   ],
+   "A-B": [
+    "0",
+    "0",
+    "0"
+   ]
+  },
+  "action A: Z3/eps^3": {
+   "A": 6.601819023855473,
+   "B": -570.4655326947661,
+   "A+B": -162.37893615409365,
+   "A-B": 45.998344117075895
+  },
+  "GR part of action B minus R (series)": {
+   "A": "Ser(v=6, [], O(eps^6))",
+   "B": "Ser(v=6, [], O(eps^6))",
+   "A+B": "Ser(v=6, [], O(eps^6))",
+   "A-B": "Ser(v=6, [], O(eps^6))"
+  }
+ },
+ "1_builder_numbers_for_comparison": {
+  "growth per decade": {
+   "A": 12.0895,
+   "B": -957.28,
+   "A+B": 243.9,
+   "A-B": 37.258
+  },
+  "L2/eps^2 at 1e-7 / 1e-11": {
+   "A": [
+    85.46,
+    133.81
+   ],
+   "B": [
+    -6045.1,
+    -9874.2
+   ],
+   "A+B": [
+    1293.8,
+    2269.4
+   ],
+   "A-B": [
+    227.1,
+    376.2
+   ]
+  },
+  "P/eps": {
+   "A": -0.269,
+   "B": 14.41,
+   "A+B": 4.349
+  },
+  "par defects (logcoef, nolog)": [
+   2.27,
+   1.42
+  ],
+  "liftedGB/(GB/4)": [
+   -1.52,
+   143.0,
+   -8.55,
+   -50.2
+  ],
+  "Z3/eps^3": [
+   6.6,
+   -570.5,
+   -162.4,
+   46.0
+  ]
+ },
+ "2_verifier_directions": {
+  "P1 = P/eps (exact, as float)": {
+   "A": -1.0930636863120242,
+   "B": 0.5353635080115547,
+   "A+B": -0.4839199083586844,
+   "A-B": -2.966153231459994
+  },
+  "P1 additivity defect": 0.024874058817746653,
+  "valuations (P, nolog, logcoef)": {
+   "A": [
+    1,
+    2,
+    2
+   ],
+   "B": [
+    1,
+    2,
+    2
+   ],
+   "A+B": [
+    1,
+    2,
+    2
+   ],
+   "A-B": [
+    1,
+    2,
+    2
+   ]
+  },
+  "logcoef2 (coefficient of eps^2 ln P)": {
+   "A": -4.233075468088829,
+   "B": 25.283121521560812,
+   "A+B": -6.250697279688596,
+   "A-B": 38.98733302658363
+  },
+  "growth of L2/eps^2 per decade of eps = -logcoef2*ln10": {
+   "A": 9.747016470340132,
+   "B": -58.216538719902864,
+   "A+B": 14.392762377029394,
+   "A-B": -89.7716518426059
+  },
+  "L2/eps^2 at eps=1e-07 (leading order, ln|P1 eps|)": {
+   "A": 49.55194113073172,
+   "B": -387.37558470196484,
+   "A+B": 92.63001047263054,
+   "A-B": -594.7793523883056
+  },
+  "L2/eps^2 at eps=1e-11 (leading order, ln|P1 eps|)": {
+   "A": 88.54000701209225,
+   "B": -620.2417395815762,
+   "A+B": 150.2010599807481,
+   "A-B": -953.8659597587291
+  },
+  "parallelogram defect of logcoef2": 0.24016662934252092,
+  "parallelogram defect of nolog2": 1.5776730106274977,
+  "parallelogram defect of GB2 (control, exact)": "0",
+  "liftedGB2/(GB2/4)": {
+   "A": -29.288305941371362,
+   "B": 1.1915462278202444,
+   "A+B": -0.39432688605231164,
+   "A-B": 1.4506914614542745
+  },
+  "sign of P1": {
+   "A": -1,
+   "B": 1,
+   "A+B": -1,
+   "A-B": -1
+  },
+  "action A: Z3 coefficients of eps^0..2 (must be 0)": {
+   "A": [
+    "0",
+    "0",
+    "0"
+   ],
+   "B": [
+    "0",
+    "0",
+    "0"
+   ],
+   "A+B": [
+    "0",
+    "0",
+    "0"
+   ],
+   "A-B": [
+    "0",
+    "0",
+    "0"
+   ]
+  },
+  "action A: Z3/eps^3": {
+   "A": -1.8617096936202195,
+   "B": -51.14826218894672,
+   "A+B": -70.08833975846626,
+   "A-B": 39.5754660249291
+  },
+  "GR part of action B minus R (series)": {
+   "A": "Ser(v=6, [], O(eps^6))",
+   "B": "Ser(v=6, [], O(eps^6))",
+   "A+B": "Ser(v=6, [], O(eps^6))",
+   "A-B": "Ser(v=6, [], O(eps^6))"
+  }
+ },
+ "2_sign_of_P1": {
+  "directions": 24,
+  "negative": 9,
+  "note": "P1 is odd under h -> -h, so exactly one of +h, -h has P < 0 (ln P complex)"
+ },
+ "3_onshell_TT_wave_superpositions": {
+  "A": {
+   "no eps^2 term": {
+    "valuation of R, Z2, C2, C3": [
+     2,
+     4,
+     2,
+     3
+    ],
+    "omega1 = (C3/C2)/eps": -0.5741599728476072,
+    "P1 - omega1": "0",
+    "logcoef2": -1.9779580465221902,
+    "prediction -6 omega1^2": -1.9779580465221902,
+    "residual_log": "0",
+    "nolog2": -4.944895116305475,
+    "prediction -15 omega1^2": -4.944895116305475,
+    "residual_nolog": "0"
+   },
+   "with generic eps^2 h2": {
+    "valuation of R, Z2, C2, C3": [
+     2,
+     4,
+     2,
+     3
+    ],
+    "omega1 = (C3/C2)/eps": -0.5741599728476072,
+    "P1 - omega1": "0",
+    "logcoef2": -1.9779580465221902,
+    "prediction -6 omega1^2": -1.9779580465221902,
+    "residual_log": "0",
+    "nolog2": -4.944895116305475,
+    "prediction -15 omega1^2": -4.944895116305475,
+    "residual_nolog": "0"
+   }
+  },
+  "B": {
+   "no eps^2 term": {
+    "valuation of R, Z2, C2, C3": [
+     2,
+     4,
+     2,
+     3
+    ],
+    "omega1 = (C3/C2)/eps": -0.22056443701628425,
+    "P1 - omega1": "0",
+    "logcoef2": -0.2918920252578625,
+    "prediction -6 omega1^2": -0.2918920252578625,
+    "residual_log": "0",
+    "nolog2": -0.7297300631446563,
+    "prediction -15 omega1^2": -0.7297300631446563,
+    "residual_nolog": "0"
+   },
+   "with generic eps^2 h2": {
+    "valuation of R, Z2, C2, C3": [
+     2,
+     4,
+     2,
+     3
+    ],
+    "omega1 = (C3/C2)/eps": -0.22056443701628425,
+    "P1 - omega1": "0",
+    "logcoef2": -0.2918920252578625,
+    "prediction -6 omega1^2": -0.2918920252578625,
+    "residual_log": "0",
+    "nolog2": -0.7297300631446563,
+    "prediction -15 omega1^2": -0.7297300631446563,
+    "residual_nolog": "0"
+   }
+  },
+  "A+B": {
+   "no eps^2 term": {
+    "valuation of R, Z2, C2, C3": [
+     2,
+     4,
+     2,
+     3
+    ],
+    "omega1 = (C3/C2)/eps": 0.19774402796134358,
+    "P1 - omega1": "0",
+    "logcoef2": -0.23461620356625978,
+    "prediction -6 omega1^2": -0.23461620356625978,
+    "residual_log": "0",
+    "nolog2": -0.5865405089156495,
+    "prediction -15 omega1^2": -0.5865405089156495,
+    "residual_nolog": "0"
+   },
+   "with generic eps^2 h2": {
+    "valuation of R, Z2, C2, C3": [
+     2,
+     4,
+     2,
+     3
+    ],
+    "omega1 = (C3/C2)/eps": 0.19774402796134358,
+    "P1 - omega1": "0",
+    "logcoef2": -0.23461620356625978,
+    "prediction -6 omega1^2": -0.23461620356625978,
+    "residual_log": "0",
+    "nolog2": -0.5865405089156495,
+    "prediction -15 omega1^2": -0.5865405089156495,
+    "residual_nolog": "0"
+   }
+  },
+  "A-B": {
+   "no eps^2 term": {
+    "valuation of R, Z2, C2, C3": [
+     2,
+     4,
+     2,
+     3
+    ],
+    "omega1 = (C3/C2)/eps": 0.8566522750743427,
+    "P1 - omega1": "0",
+    "logcoef2": -4.403118722340285,
+    "prediction -6 omega1^2": -4.403118722340285,
+    "residual_log": "0",
+    "nolog2": -11.007796805850711,
+    "prediction -15 omega1^2": -11.007796805850711,
+    "residual_nolog": "0"
+   },
+   "with generic eps^2 h2": {
+    "valuation of R, Z2, C2, C3": [
+     2,
+     4,
+     2,
+     3
+    ],
+    "omega1 = (C3/C2)/eps": 0.8566522750743427,
+    "P1 - omega1": "0",
+    "logcoef2": -4.403118722340285,
+    "prediction -6 omega1^2": -4.403118722340285,
+    "residual_log": "0",
+    "nolog2": -11.007796805850711,
+    "prediction -15 omega1^2": -11.007796805850711,
+    "residual_nolog": "0"
+   }
+  }
+ },
+ "3_onshell_parallelogram_defect_of_omega1^2": 0.022264851013222803,
+ "3_comment": "On linearised vacuum perturbations of Minkowski the n = 2 Lagrangian is -omega^2 (15 + 6 ln omega) with omega = I_C3/I_C2 (first order, odd, not linear). The eps^2 ln(eps) coefficient -6 omega1^2 is <= 0 pointwise, so its integral cannot vanish: the logarithm is not a total derivative.",
+ "3_single_plane_wave": {
+  "result": "ZeroDivisionError (0/0 to all computed orders)",
+  "C2": "Ser(v=8, [], O(eps^8))",
+  "C3": "Ser(v=8, [], O(eps^8))"
+ }
+}
