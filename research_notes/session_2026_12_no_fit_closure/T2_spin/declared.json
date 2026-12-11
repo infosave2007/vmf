@@ -1,0 +1,55 @@
+{
+  "task": "T2_spin",
+  "declared_on": "2026-12-11",
+  "written_before_computation": true,
+  "question": "Does the 'spin tension' (Kerr continuum-fitting spins a* above the Kerr-Hayward horizon limit a_max(M)) survive when the comparison is made on the actual continuum-fitting observable (ISCO radius in GM/c^2 and radiative efficiency eta = 1 - E_ISCO) instead of on the spin parameter a?",
+  "metric": {
+    "form": "Kerr-Hayward (Bambi-Modesto rotating Hayward): Kerr metric in Boyer-Lindquist form with M -> m(r) = M r^3 / (r^3 + 2 M ell^2)",
+    "repo_reference": "verification/nvg_frontier112_microquasar_hfqpo_isco_eht_kerr_hayward_audit.py::_metric_coeffs (m_r = r^3/(r^3 + 2 (ell/M)^2), M=1) -- same form; checked, not edited",
+    "equatorial_components_M1": "g_tt = -(1 - 2 m/r), g_tphi = -2 m a / r, g_phiphi = r^2 + a^2 + 2 m a^2 / r, Delta = r^2 - 2 m r + a^2"
+  },
+  "fixed_inputs": {
+    "ell_km_values": {
+      "ell_A": 2.2016728785467903,
+      "ell_A_origin": "rho_c = lambda W0^4 / 4 convention (M_crit = 1.937 Msun)",
+      "ell_B": 1.128,
+      "ell_B_origin": "rho_c = W0^4 convention (M_crit ~ 0.99 Msun)"
+    },
+    "GM_sun_over_c2_km": 1.476625038,
+    "no_free_parameters": "ell is fixed by the action; nothing is tuned per object"
+  },
+  "method": [
+    "a_max(M): a_max^2 = max_{r>0} [2 r m(r) - r^2] (units M=1); the horizon exists iff |a| <= a_max.",
+    "Equatorial circular orbits: Omega_pm = (-g_tphi' +/- sqrt(g_tphi'^2 - g_tt' g_phiphi')) / g_phiphi' (prograde = +), E = -(g_tt + g_tphi Omega)/sqrt(N), N = -(g_tt + 2 g_tphi Omega + g_phiphi Omega^2). Derivatives exact (sympy), evaluated in mpmath at 50 digits.",
+    "ISCO = outermost root of dE/dr outside the outer horizon (E has its minimum there); eta = 1 - E_ISCO.",
+    "Validation (must pass before any verdict): ell = 0 reproduces Bardeen-Press-Teukolsky r_ISCO(a) and E_ISCO = sqrt(1 - 2/(3 r_ISCO)) to |rel err| < 1e-8 for a in {-0.9, 0, 0.5, 0.9, 0.99, 0.998, 0.9999}; a_max recomputation reproduces review values 0.876 (5.4 Msun), 0.973 (12.4), 0.990 (21.2) to +/- 0.001 for ell_A.",
+    "For each object and each mass M in its measured 1-sigma mass interval (grid of 41 points) and each ell: scan a over [-a_max(M), a_max(M)] (a = a_max taken as the limit a_max*(1 - 1e-10)) and compute the achievable KH intervals R_KH(M) = [r_ISCO(a_max), r_ISCO(-a_max)] and Eta_KH(M) = [eta(-a_max), eta(a_max)] (monotonicity in a is checked numerically).",
+    "Kerr-inferred observable interval: R_obs = [r_Kerr(a_hi), r_Kerr(a_lo)], Eta_obs = [eta_Kerr(a_lo), eta_Kerr(a_hi)], where [a_lo, a_hi] is the quoted continuum-fitting spin interval (a_hi = 1 for one-sided lower limits)."
+  ],
+  "pass_fail_criteria": {
+    "object_PASS_risco": "There exists M in the measured mass interval such that R_KH(M) intersects R_obs (i.e. some a with |a| <= a_max(M), horizon present, reproduces a Kerr-allowed ISCO radius).",
+    "object_PASS_eta": "Same with Eta_KH(M) intersecting Eta_obs.",
+    "object_PASS": "PASS_risco AND PASS_eta. Where two literature masses are listed (GRO J1655-40, M33 X-7, A0620-00) the object must pass under BOTH mass options.",
+    "object_FAIL": "otherwise",
+    "tension_survives": "The tension survives for a given ell if at least one object FAILS. The tension is dissolved for a given ell if all 9 objects PASS.",
+    "tolerance": "intervals are compared exactly (no added slack); numerical accuracy of r_ISCO and eta must be better than 1e-6 relative, checked by the ell=0 validation"
+  },
+  "informational_not_verdict": [
+    "Required KH spin a_req(M) that reproduces the central/bound Kerr r_ISCO and eta, and the ratio a_req/a_max.",
+    "Sensitivity: same test with a Thorne-like cap |a| <= 0.998 a_max(M) (the true KH analogue of the Thorne limit is not computed here).",
+    "Cross-check against the repo function _find_isco_and_32qpo (imported read-only) for one case.",
+    "Caveat declared in advance: continuum fitting measures the disk spectrum, which depends on the full Novikov-Thorne flux profile and ray tracing, not only on r_ISCO/eta. A full test would refit spectra in KH. This test checks only whether the measured observable lies in the KH-reachable range."
+  ],
+  "objects": [
+    {"name": "Cyg X-1", "M": [21.2, 2.2, 2.2], "M_ref": "Miller-Jones+2021", "a_lo": 0.9985, "a_hi": 1.0, "a_ref": "Zhao+2021, 3 sigma lower limit", "confidence": "high"},
+    {"name": "GRS 1915+105", "M": [12.4, 1.8, 2.0], "M_ref": "Reid+2014", "a_lo": 0.98, "a_hi": 1.0, "a_ref": "McClintock+2006 (confirmed with Reid+2014 mass)", "confidence": "high"},
+    {"name": "GRO J1655-40", "M": [6.30, 0.27, 0.27], "M_ref": "Greene+2001 (mass used in the CF spin fit)", "M_alt": [5.4, 0.3, 0.3], "M_alt_ref": "Beer & Podsiadlowski 2002 (value used in the review)", "a_lo": 0.65, "a_hi": 0.75, "a_ref": "Shafee+2006", "confidence": "medium (CF vs reflection/QPO spins disagree)"},
+    {"name": "LMC X-1", "M": [10.91, 1.41, 1.41], "M_ref": "Orosz+2009", "a_lo": 0.85, "a_hi": 0.97, "a_ref": "Gou+2009, 0.92 +0.05/-0.07", "confidence": "high"},
+    {"name": "M33 X-7", "M": [15.65, 1.45, 1.45], "M_ref": "Orosz+2007", "M_alt": [11.4, 1.7, 3.3], "M_alt_ref": "Ramachandran+2022 (revised; CF spin not refit) -- UNCERTAIN", "a_lo": 0.79, "a_hi": 0.89, "a_ref": "Liu+2008/2010, 0.84 +/- 0.05", "confidence": "medium (mass revised)"},
+    {"name": "4U 1543-47", "M": [9.4, 1.0, 1.0], "M_ref": "Orosz 2003", "a_lo": 0.70, "a_hi": 0.90, "a_ref": "Shafee+2006, 0.80 +/- 0.10", "confidence": "low-medium (later analyses give lower spins) -- UNCERTAIN"},
+    {"name": "LMC X-3", "M": [6.98, 0.56, 0.56], "M_ref": "Orosz+2014", "a_lo": 0.09, "a_hi": 0.38, "a_ref": "Steiner+2014, 0.25 +0.13/-0.16", "confidence": "high"},
+    {"name": "XTE J1550-564", "M": [9.10, 0.61, 0.61], "M_ref": "Orosz+2011", "a_lo": 0.06, "a_hi": 0.54, "a_ref": "Steiner+2011, 0.34 +0.20/-0.28", "confidence": "high"},
+    {"name": "A0620-00", "M": [6.61, 0.25, 0.25], "M_ref": "Cantrell+2010 (mass used in CF fit)", "M_alt": [5.86, 0.24, 0.24], "M_alt_ref": "van Grunsven+2017 -- UNCERTAIN", "a_lo": -0.07, "a_hi": 0.31, "a_ref": "Gou+2010, 0.12 +/- 0.19", "confidence": "high"}
+  ],
+  "literature_note": "Masses and spins are quoted from memory of the published literature (not re-downloaded in this session); intervals are the quoted 68% ranges except one-sided lower limits. M format: [central, minus, plus] in Msun."
+}

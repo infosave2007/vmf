@@ -1,0 +1,50 @@
+{
+  "task": "T1_rho_c",
+  "date": "2026-12-11",
+  "written_before_computation": true,
+  "question": "Which single number, derivable from the bound NVG action alone, is the energy density rho_c of the regular (de Sitter / Hayward) core: U_W(0) = lambda W0^4/4, W0^4, or something else (cuscuton bounce density, Migdal-Shifman U_MS(0), the article's rho_c,density)? Is a regular core at that density a solution of the action that survives long enough to be a core?",
+  "action_source": "verification/contracts/source_complete_action.md (FINAL, BIND_MINIMAL_CLOSED_EQUILIBRIUM_EFT): S = int sqrt(-g)[-F^2/4 + (dW)^2/2 + W^2 g^2/2 - lambda(W^2-W0^2)^2/4 + L_B(N, g_s W) - g_omega A J_B + L_spectator], signature (+---), vacuum W=W0, zero vacuum energy at W0, no cuscuton, no Proca, no density operator.",
+  "fixed_inputs": {
+    "W0_MeV": 859.0,
+    "lambda": 1.05,
+    "M_N_MeV": 938.918,
+    "g_s": "M_N/W0",
+    "m_omega_MeV": 782.6,
+    "q_phi": "m_omega/W0 = 0.911059",
+    "g_omega": 10.12,
+    "hbar_c_MeV_fm": 197.3269804,
+    "G_N_SI": 6.6743e-11,
+    "c_SI": 299792458.0,
+    "M_sun_kg": 1.98841e30,
+    "MeV_J": 1.602176634e-13
+  },
+  "method": [
+    "M1: symbolic metric variation (sympy) of the scalar+vector sector for homogeneous static configurations; T_00 and pressures from the action; list every homogeneous static solution (dU/dW = 0, Gauss law) and its equation of state.",
+    "M2: compare each candidate density to T_00 of those exact solutions: U_W(0), W0^4, U_MS(0) with curvature matched at W0, cuscuton rho_c, article rho_c,density.",
+    "M3: stability of the W=0 solution: U''(0), tachyon e-fold time 1/|m|; compare with the core dynamical time ell/c.",
+    "M4: baryon loading: homogeneous energy with n_B>0 as W->0 (vector term g_omega^2 n_B^2/(2 q_phi^2 W^2)).",
+    "M5: static-scalar stress identities versus the Hayward conditions rho+p_r=0, rho+p_t>0.",
+    "M6: repository scan (grep, own script) of every file that sets rho_c / ell / M_crit; classify the convention and record the numbers it uses.",
+    "M7: consequences for both conventions and the MS variant: ell = sqrt(3 c^2/(8 pi G rho_c)), M_crit(Hayward) = (3 sqrt 3/4) ell c^2/G, M_baby (sharp core r_s = ell) = ell c^2/(2G), T_max = (30 rho_c/(pi^2 g*))^(1/4) with g* = 61.75 (ideal QGP u,d,s + e,mu + 3 nu) and 47.5 (QGP only), a_max(M) of the rotating Hayward (Bambi-Modesto) metric Delta = r^2 - 2 m(r) r + a^2, m(r) = M r^3/(r^3 + 2 M ell^2)."
+  ],
+  "criteria": {
+    "C1_action_origin": "A candidate passes if it equals T_00 of an exact solution of the bound action (relative difference <= 1e-12) with no extra multiplicative constant or new term.",
+    "C2_uniqueness": "Among homogeneous static solutions of the bound action, count those with |w+1| <= 1e-6 and rho != 0. Pass if exactly one.",
+    "C3_longevity": "The core must outlive its own dynamical time: tau_instability = 1/|m_tach| >= ell/c. Fail if tau/(ell/c) < 1.",
+    "C4_baryon_loading": "A core reached by compressing baryons must have finite energy at W=0 for n_B>0. Fail if E(W) -> infinity as W -> 0.",
+    "C5_hayward_profile": "A static configuration of the action fields must allow rho+p_r = 0 and rho+p_t > 0 at r < ell. Fail if an identity forbids it.",
+    "C6_alternatives": "Cuscuton rho_c, U_MS(0), rho_c,density pass only if fixed by the bound action with no new parameter or new potential term."
+  },
+  "verdict_rule": {
+    "DERIVED": "one candidate passes C1, C2, C3, C4 and C5",
+    "UNIQUE_VALUE_NO_CORE": "one candidate passes C1 and C2 but C3, C4 or C5 fails: the number is fixed, the core is not supported by the action",
+    "NOT_DERIVABLE": "no candidate passes C1"
+  },
+  "reproduction_checks": {
+    "ell_UW0_km": [2.2017, 0.0005],
+    "M_crit_UW0_Msun": [1.937, 0.001],
+    "ell_W04_km": [1.128, 0.001],
+    "a_max_5.4_12.4_21.2_Msun_UW0": [[0.876, 0.973, 0.990], 0.002],
+    "note": "solver must reproduce the review numbers before its new numbers are used"
+  }
+}
