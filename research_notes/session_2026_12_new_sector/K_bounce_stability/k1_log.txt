@@ -1,4 +1,37 @@
-bgA n=1 done 10.7 s  worst rel 0.0
-bgA n=2 done 49.3 s  worst rel 0.2264856410933103
-bgA n=3 done 95.5 s  worst rel 0.31361395065160175
-bgA n=4 done 181.4 s  worst rel 0.37094462580404913
+bgA n=1 done 11.2 s  worst rel 0.0
+bgA n=2 done 52.7 s  worst rel 0.0
+bgA n=3 done 98.6 s  worst rel 0.0
+bgA n=4 done 185.3 s  worst rel 0.0
+bgA mixed psi + psi^2/3 + psi^3/5 done 302.9 s  worst rel 0.0
+bgB n=1 done 313.5 s  worst rel 0.0
+bgB n=2 done 350.7 s  worst rel 0.0
+bgB n=3 done 392.8 s  worst rel 0.0
+bgB n=4 done 460.9 s  worst rel 0.0
+bgB mixed psi + psi^2/3 + psi^3/5 done 552.1 s  worst rel 0.0
+{
+ "selftest_K2_dS2": 1,
+ "EL_all_match": true,
+ "EL_worst_relative_difference": 0.0,
+ "GH_K2_formula_residual": "0",
+ "homogeneous_K2_minus_addot_over_a": "0",
+ "homogeneous_Kretschmann_minus_12(addot^2+psi^2)": "0",
+ "dS_limit_Kretschmann": "24",
+ "24_minus_K_radiation_factored": "24*(4*x**3 + 5*x**2 + 4*x + 1)/(x + 1)**4",
+ "flux_flux_coefficient_in_sigma_uv (task I has 64)": "64",
+ "growth_rate_of_q_minus_1_per_efold_of_expansion": "-3*(epsilon*w + epsilon - 2*w)/2   with epsilon = 1/(1+x)",
+ "growth_rate_radiation": "(x - 1)/(x + 1)",
+ "growth_rate_stiff": "3*x/(x + 1)",
+ "growth_rate_GR_limit (x -> 0)": "3*w/2 - 3/2",
+ "growth_factor_bounce_to_x=1_radiation (curvature term near the bounce neglected)": "sqrt(2*x_b + 2)/(2*x_b**(1/4))",
+ "growth_factor_values": {
+  "x_b=10": 1.3188073070364028,
+  "x_b=100": 2.247220505424423,
+  "x_b=1000": 3.9783413238613328,
+  "x_b=10000": 7.071421356417677,
+  "x_b=1e+06": 22.360690955334988,
+  "x_b=1e+08": 70.71067847220814,
+  "x_b=1e+45": 125743342968.29355,
+  "x_b=1e+48": 707106781186.5475
+ },
+ "seconds": 553.0
+}

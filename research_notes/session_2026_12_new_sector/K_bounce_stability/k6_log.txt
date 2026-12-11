@@ -1,0 +1,250 @@
+{
+ "derivation": {
+  "EL_all_match (80 exact comparisons, n = 1..4 and mixed tower, two off-shell backgrounds)": true,
+  "flux_flux_coefficient": "64",
+  "GH_K2_formula_residual": "0"
+ },
+ "required_set": {
+  "declared_positive_A": {
+   "Kmax": 23.99464507935574,
+   "n_cases": 48,
+   "all_done": true,
+   "max_rel_spread_K": 4.30931623499583e-06,
+   "max_rel_spread_contrast_end": 0.0009897918515333174,
+   "max_rel_spread_qdev_end": 0.0014762300668657025
+  },
+  "sign_flipped_A (added after the declaration)": {
+   "Kmax": 27.486633287917094,
+   "n_cases": 48,
+   "all_done": false,
+   "cases_above_100": [],
+   "cases_not_done": [
+    {
+     "case": "xb=10000|V1|A=-0.01",
+     "status": [
+      "solver_failed",
+      "solver_failed",
+      "solver_failed"
+     ],
+     "Kmax_reached (not converged)": [
+      1.7927449450446218e+16,
+      1.7373570228896223e+22,
+      1.7926741243816228e+16
+     ],
+     "Kmax_pre_bounce": [
+      24.015481420028895,
+      24.015544462371793,
+      24.015356886630336
+     ],
+     "beta": -0.9801
+    }
+   ]
+  }
+ },
+ "pre_bounce": {
+  "max K before the bounce over all converged runs of k3 and k5": 23.99999999999906,
+  "note": "all converged runs have K ell^4 <= 24.02 up to and through the bounce; runs with beta >= 1e3 lose convergence before the bounce and are not counted"
+ },
+ "nonlinear_summary": {
+  "converged runs with K ell^4 > 100": 18,
+  "all of them have the peak after the bounce": true,
+  "largest converged K ell^4": 23451868942968.47,
+  "smallest s with K > 100 (P1, P2, P3)": {
+   "P1": 3.1622776601683795,
+   "P2": 10.0,
+   "P3": 17.78279410038923
+  },
+  "largest s with K < 100 on the unstable sign (P1 A>0, P2, P3 A>0)": {
+   "P1": 1.778279410038923,
+   "P2": 5.623413251903491,
+   "P3": 10.0
+  },
+  "same s, different (A, x_b), P1": {
+   "s=1.78": {
+    "P1|A=0.01|xb=1e+09": 38.99687086532824,
+    "P1|A=0.1|xb=100000": 42.691735052182295
+   },
+   "s=3.16": {
+    "P1|A=0.01|xb=1e+10": 815.3949125594061,
+    "P1|A=0.1|xb=1e+06": 947.700655355176,
+    "P1|A=0.001|xb=1e+14": 799.0643415640599
+   },
+   "s=5.62": {
+    "P1|A=0.01|xb=1e+11": 449489.13933252165,
+    "P1|A=0.1|xb=1e+07": 535506.0210258103
+   },
+   "s=10": {
+    "P1|A=0.01|xb=1e+12": 2516277917.835475,
+    "P1|A=0.1|xb=1e+08": 2890685287.087005
+   }
+  },
+  "stable sign (P1, P3 with A < 0, V1 with beta > 0)": "K stays 24 (q > 1 everywhere), but the density contrast at x = 1 is of order s to s^2 (up to 360 in the runs)",
+  "P1 A=1e-2: d ln Kmax / d ln s between neighbouring runs (analytic expectation 16)": [
+   10.965404820825624,
+   14.992157614835424,
+   15.877675408638376
+  ]
+ },
+ "declared_control_criterion": {
+  "text": "the numerical growth factor follows the analytic exponent within 20 % over the scanned x_b range for all amplitudes in the linear regime, and at least one converged run reaches the nonlinear regime A x_b^(1/4) >= 1",
+  "exponent test by x_b (upper x_b of each pair)": {
+   "P1": {
+    "within_20pct": [
+     "10000",
+     "1e+06",
+     "1e+08",
+     "1e+10",
+     "1e+12"
+    ],
+    "outside_20pct": [
+     "100",
+     "1000"
+    ]
+   },
+   "P2": {
+    "within_20pct": [
+     "1000",
+     "1e+08",
+     "1e+10",
+     "1e+12"
+    ],
+    "outside_20pct": [
+     "100",
+     "10000",
+     "1e+06"
+    ]
+   },
+   "P3": {
+    "within_20pct": [
+     "1000",
+     "10000",
+     "1e+06",
+     "1e+08",
+     "1e+10",
+     "1e+12"
+    ],
+    "outside_20pct": [
+     "100"
+    ]
+   },
+   "V1": {
+    "within_20pct": [
+     "100",
+     "10000",
+     "1e+06",
+     "1e+08",
+     "1e+10"
+    ],
+    "outside_20pct": [
+     "1000"
+    ]
+   }
+  },
+  "pointwise rate test": "met (max relative difference 0.054 where a > 10 ell)",
+  "integrated growth factor G against the local-law factor": "NOT within 20 %: G/G_local = 0.67 (P1), 0.32 (P2), 0.41 (P3) at large x_b; the constant is set near the bounce, where the mode is of the size of the curvature radius and the local law does not apply",
+  "nonlinear regime reached with convergence": true,
+  "assessment": "met asymptotically (x_b >= 1e6: exponent within 7 %, 1e10-1e12: within 2 %); not met for x_b <= 1e4, where the quasi-de Sitter phase is shorter than 2.3 e-folds. The extrapolation of the linear growth is therefore controlled by the analytic law plus its numerical confirmation at large x_b, not by the small universes of the required set."
+ }
+}
+{
+ "rows": [
+  {
+   "Omega_K": -0.0005,
+   "x_b (from task H, repo)": 5.49e+47,
+   "efolds (repo)": 27.48,
+   "amplitude A": 1e-05,
+   "s = A x_b^(1/4)": 8607818.202737022,
+   "eps at the bounce 1/(1+x_b)": 1.8214936247723134e-48,
+   "linear max|q-1| at x = 1 (expanding), c s": {
+    "P1": 3399998.544076615,
+    "P2": 981084.5490568554,
+    "P3": 630759.2573407996
+   },
+   "curvature-type data: beta = A x_b^(1/2) if A is a relative perturbation of the expansion rate at x = 1": 7.409453421137082e+18,
+   "P1": {
+    "x when K first exceeds 100 (law x = 0.114 s^4)": 6.27943793248491e+26,
+    "e-folds after the bounce when K first exceeds 100": 12.054983683279609,
+    "x at the peak (law x = 0.0316 s^4)": 1.7373281853934002e+26,
+    "formal peak K ell^4 = 36 eps^6 x^4 with u = 1.32": 2.10330402643278e+104,
+    "formal peak K in Planck units (K l_P^4)": 6.1081403735148056e-49
+   },
+   "P2": {
+    "x when K first exceeds 100 (law x = 0.000962 s^4)": 5.283156393863524e+24,
+    "e-folds after the bounce when K first exceeds 100": 13.249465418352646,
+    "x at the peak (law x = 0.00028 s^4)": 1.5358830087910285e+24,
+    "formal peak K ell^4 = 36 eps^6 x^4 with u = 1.32": 1.2847160062071273e+96,
+    "formal peak K in Planck units (K l_P^4)": 3.730904142908626e-57
+   }
+  },
+  {
+   "Omega_K": -0.002,
+   "x_b (from task H, repo)": 3.43e+46,
+   "efolds (repo)": 26.79,
+   "amplitude A": 1e-05,
+   "s = A x_b^(1/4)": 4303517.070658851,
+   "eps at the bounce 1/(1+x_b)": 2.915451895043732e-47,
+   "linear max|q-1| at x = 1 (expanding), c s": {
+    "P1": 1699844.4239907903,
+    "P2": 490497.5924425676,
+    "P3": 315350.9016464948
+   },
+   "curvature-type data: beta = A x_b^(1/2) if A is a relative perturbation of the expansion rate at x = 1": 1.8520259177452134e+18,
+   "P1": {
+    "x when K first exceeds 100 (law x = 0.114 s^4)": 3.923218963282924e+25,
+    "e-folds after the bounce when K first exceeds 100": 12.054983683279609,
+    "x at the peak (law x = 0.0316 s^4)": 1.0854345493441467e+25,
+    "formal peak K ell^4 = 36 eps^6 x^4 with u = 1.32": 3.204713099590733e+99,
+    "formal peak K in Planck units (K l_P^4)": 9.306708503925136e-54
+   },
+   "P2": {
+    "x when K first exceeds 100 (law x = 0.000962 s^4)": 3.3007698417034426e+23,
+    "e-folds after the bounce when K first exceeds 100": 13.249465418352646,
+    "x at the peak (law x = 0.00028 s^4)": 9.595771803557797e+22,
+    "formal peak K ell^4 = 36 eps^6 x^4 with u = 1.32": 1.957466045138792e+91,
+    "formal peak K in Planck units (K l_P^4)": 5.684616788555714e-62
+   }
+  },
+  {
+   "Omega_K": -0.01,
+   "x_b (from task H, repo)": 1.37e+45,
+   "efolds (repo)": 25.98,
+   "amplitude A": 1e-05,
+   "s = A x_b^(1/4)": 1923889.5770455096,
+   "eps at the bounce 1/(1+x_b)": 7.2992700729927e-46,
+   "linear max|q-1| at x = 1 (expanding), c s": {
+    "P1": 759916.3466113863,
+    "P2": 219277.20749617033,
+    "P3": 140977.7869654672
+   },
+   "curvature-type data: beta = A x_b^(1/2) if A is a relative perturbation of the expansion rate at x = 1": 3.7013511046643494e+17,
+   "P1": {
+    "x when K first exceeds 100 (law x = 0.114 s^4)": 1.566999994080934e+24,
+    "e-folds after the bounce when K first exceeds 100": 12.054983683279609,
+    "x at the peak (law x = 0.0316 s^4)": 4.335409132948922e+23,
+    "formal peak K ell^4 = 36 eps^6 x^4 with u = 1.32": 8.156332916624898e+93,
+    "formal peak K in Planck units (K l_P^4)": 2.3686554944869036e-59
+   },
+   "P2": {
+    "x when K first exceeds 100 (law x = 0.000962 s^4)": 1.3183832895433566e+22,
+    "e-folds after the bounce when K first exceeds 100": 13.249465418352646,
+    "x at the peak (law x = 0.00028 s^4)": 3.832713519205298e+21,
+    "formal peak K ell^4 = 36 eps^6 x^4 with u = 1.32": 4.981957585900602e+85,
+    "formal peak K in Planck units (K l_P^4)": 1.4467949420126477e-67
+   }
+  }
+ ],
+ "Planck curvature in units of ell^-4": 3.4434441545462974e+152,
+ "status": "extrapolated: the threshold (c s of order 1) uses the linear law verified up to x_b = 1e12 (1e14 for one run); the peak value uses K ~ s^16 verified for s <= 17.8 only and is formal",
+ "range actually computed": "s <= 17.8 (converged), x_b <= 1e13 (1e14 for one case), i.e. at most 7.5 of the 26-27.5 e-folds"
+}
+{
+ "required set, declared amplitudes (A > 0): all K ell^4 < 100 with convergence": true,
+ "max K ell^4 in the required set (A > 0)": 23.99464507935574,
+ "converged violations exist and all are after the bounce": true,
+ "K ell^4 before and through the bounce below 100 in every converged run": true,
+ "our universe (A = 1e-5) lies above the measured threshold c s ~ 1.2 by": [
+  630759.2573407996,
+  315350.9016464948,
+  140977.7869654672
+ ]
+} FAILS POST_BOUNCE

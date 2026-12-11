@@ -9,14 +9,14 @@ Claims checked exactly (rational arithmetic; for n = 2 the ln R terms are checke
   with h(psi) = sum c_n psi^n, psi = (1 - (grad R)^2)/R^2, K2 = Gaussian curvature of gamma,
      calG_ab := -(2/R) h' (nabla_a nabla_b R - gamma_ab box R) - gamma_ab (3 h - 2 psi h'),
      calT := gamma^ab calG_ab,   calD := det(gamma^{-1} calG),
-     calP := -h' K2 - (3h - 2 psi h')/2 + (1 - 3 h h''/h'^2)(calT/2 + 3h/2) - h'' calD/(8 h'^2),
+     calP := -h' K2 - (3h - 2 psi h')/2 + (1 - 3 h h''/h'^2)(calT/2 + 3h/2) - h'' calD/(2 h'^2),
   the Euler-Lagrange expressions E_q = delta(sqrt(-gamma) L)/delta q satisfy
      E_N   =  2 Lam R^2 calG_tt/N^2          (energy constraint,   = 16 pi G Lam R^2 rho)
      E_b   =  2 (Lam/N) R^2 calG_tx          (momentum constraint, = 0 for a comoving fluid)
      E_Lam = -2 N R^2 calG_xx/Lam^2          (radial equation,     = -16 pi G N R^2 p)
      E_R   = -4 N Lam R calP                 (angular equation,    = -32 pi G N Lam R p_perp)
   The last line is the statement that the Gaussian curvature K2 is ALGEBRAIC in (psi, T_ab, p_perp):
-     K2 = -eps2 calP - F/2 + F' eps2 calT/2 + (3/2) F' h eps2 + (eps2)'/8 calD,  eps2 = 1/h', F = (3h - 2 psi h')/h'.
+     K2 = -eps2 calP - F/2 + F' eps2 calT/2 + (3/2) F' h eps2 + eps2 (eps2)'/2 calD,  eps2 = 1/h', F = (3h - 2 psi h')/h'.
   For GH and a perfect fluid (calT = 3(y-x), calD = -9xy, calP = 3y in units ell = 1, 8 pi G rho_c/3 = 1):
      K2 = s(1-9s+9s^2) + (3/2) eps^2 [(1-6s)(y-x) - 2y] + 9 eps^3 x y,  eps = 1 - psi, s = psi.
 Second part: algebra of the comoving system (Misner-Sharp form) and the linear growth rate of q = u/x.
@@ -129,7 +129,7 @@ def claims(coeffs, sub):
     mixed = gi * calG
     calT = mixed.trace()
     calD = mixed.det()
-    calP = -h1 * K2 - (3 * h - 2 * P * h1) / 2 + (1 - 3 * h * h2 / h1 ** 2) * (calT / 2 + 3 * h / 2) - h2 * calD / (8 * h1 ** 2)
+    calP = -h1 * K2 - (3 * h - 2 * P * h1) / 2 + (1 - 3 * h * h2 / h1 ** 2) * (calT / 2 + 3 * h / 2) - h2 * calD / (2 * h1 ** 2)
     c = {"N": 2 * Lm * Rr ** 2 * calG[0, 0] / Nn ** 2, "b": 2 * (Lm / Nn) * Rr ** 2 * calG[0, 1],
          "Lam": -2 * Nn * Rr ** 2 * calG[1, 1] / Lm ** 2, "R": -4 * Nn * Lm * Rr * calP}
     return {q: e.subs(sub, simultaneous=True) for q, e in c.items()}
@@ -172,7 +172,7 @@ eps2 = 1 / h1
 F = (3 * hGH - 2 * psi * h1) / h1
 calT, calD, calP = 3 * (y - xx), -9 * xx * y, 3 * y          # 8 pi G rho = 3 x, 8 pi G p = 3 y  (ell = 1)
 K2_GH = sp.simplify(-eps2 * calP - F / 2 + sp.diff(F, psi) * eps2 * calT / 2 + sp.Rational(3, 2) * sp.diff(F, psi) * hGH * eps2
-                    + sp.diff(eps2, psi) / 8 * calD)
+                    + eps2 * sp.diff(eps2, psi) / 2 * calD)
 s_, eps = psi, 1 - psi
 K2_claim = s_ * (1 - 9 * s_ + 9 * s_ ** 2) + sp.Rational(3, 2) * eps ** 2 * ((1 - 6 * s_) * (y - xx) - 2 * y) + 9 * eps ** 3 * xx * y
 res["GH_K2_formula_residual"] = str(sp.simplify(K2_GH - K2_claim))
@@ -193,8 +193,8 @@ num24 = sp.factor(sp.together(24 - Kret.subs(hom).subs(w, sp.Rational(1, 3))))
 res["24_minus_K_radiation_factored"] = str(num24)
 
 # flux-flux term for two null fluxes: calD = -(8 pi G)^2 4 e^{-4 sigma} T_uu T_vv, K2 = 4 e^{-2 sigma} sigma_uv
-# -> sigma_uv term = (eps2)'/8 * calD * e^{2 sigma}/4 = 64 pi^2 G^2 ell^2 eps^3 e^{-2 sigma} T_uu T_vv
-c_ff = sp.simplify(sp.diff(eps2, psi) / 8 * (-4 * 64) / 4 / (1 - psi) ** 3)     # coefficient of pi^2 G^2 eps^3 e^{-2s} Tuu Tvv
+# -> sigma_uv term = eps2 (eps2)'/2 * calD * e^{2 sigma}/4 = 64 pi^2 G^2 ell^2 eps^3 e^{-2 sigma} T_uu T_vv
+c_ff = sp.simplify(eps2 * sp.diff(eps2, psi) / 2 * (-4 * 64) / 4 / (1 - psi) ** 3)     # coefficient of pi^2 G^2 eps^3 e^{-2s} Tuu Tvv
 res["flux_flux_coefficient_in_sigma_uv (task I has 64)"] = str(c_ff)
 assert c_ff == 64
 

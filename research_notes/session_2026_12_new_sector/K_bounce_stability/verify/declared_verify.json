@@ -1,0 +1,27 @@
+{
+  "role": "adversarial verifier of task K (bounce stability on the GH tower, spherical perturbations)",
+  "written": "2026-12-11, before any verifier script in this directory; I have read the builder's declared.json, k_lib.py, k6_log.txt and the builder's returned summary, but have run nothing",
+  "fixed_inputs": {"ell_km": 2.2017, "tower": "h(psi) = psi/(1 - ell^2 psi)", "new_numbers": "none"},
+  "independent_route": {
+    "equations": "own derivation from the covariant 2D equations G_ab = -(2/r) h'(psi)(nabla_a nabla_b r - gamma_ab box r) - gamma_ab (3h - 2 psi h') = 8 pi G T_ab, checked by my own Euler-Lagrange code against the Lagrangians L_n printed in the G report (n = 1..4), off shell; K2 from the Bianchi identity (sympy), not copied",
+    "code": "own code: Misner-Sharp variables (r, Lambda, U = r_t/N, P = Lambda_t/N, u, x), with x EVOLVED by the energy equation (the builder takes x from the exact conservation law) and u evolved; finite differences of order 6 with parity ghosts on a staggered grid (the builder is cosine pseudo-spectral); a different time integrator setting. Constraints monitored: mass, momentum, Hamiltonian, and the conservation law x^(3/4) Lambda r^2 = const.",
+    "linear": "own linear ODE per S^3 harmonic derived from the covariant equations, compared with the nonlinear code"
+  },
+  "checks_and_pass_criteria": {
+    "C0_protocol": "declared.json of the builder predates the scripts and is byte-identical to the first committed version",
+    "C1_equations": "EL residual ratios constant in n (exact rational arithmetic); my K2 formula equals the builder's identically",
+    "C2_background": "bounce radius and K at the bounce for x_b = 10, 1e2, 1e3, 1e4 agree with the exact values to 1e-6 relative, at two resolutions",
+    "C3_required_set": "for a subset (P1, V1; A = 1e-2; x_b = 10..1e4) my max K ell^4 agrees with the builder's to 1e-3 relative and stays below 100",
+    "C4_linear_growth": "my max|q-1| at x = 1 expanding divided by A x_b^(1/4) agrees with the builder's c = 0.395 (P1) within 5 %, and my exponent between x_b = 1e8 and 1e10 is within 5 % of 0.25",
+    "C5_nonlinear": "P1, A = 1e-2: x_b = 1e9 (builder 39.0), 1e10 (builder 815), 1e11 (builder 4.49e5): my max K agrees within 10 % at two resolutions, and the peak is after the bounce; V1, A = -5e-3, x_b = 1e4 (builder 5.29e5) within 10 %",
+    "C6_pre_bounce": "in my runs K ell^4 < 24.1 up to and through the bounce for density-type data",
+    "C7_rule": "the verdict follows from the builder's pre-declared rule; I report separately what the task's literal rule gives"
+  },
+  "verdict_rule_for_the_verifier": {
+    "CONFIRMED": "C0-C7 all pass and I find no gap that changes the verdict",
+    "CONFIRMED_WITH_CAVEAT": "the decisive numbers reproduce, but the verdict depends on a reading of the rule, on an amplitude convention, or on an untested regime, which I state",
+    "REFUTED": "an equation is wrong, or a decisive number (threshold of K > 100, growth exponent, peak after the bounce) does not reproduce, or the post-bounce violation is a numerical artefact"
+  },
+  "my_own_verdict_rule": "the task's rule as written: SURVIVES / FAILS / OPEN; a violation that occurs only after the bounce but inside the task's window (out to x = 1 expanding) is reported as FAILS only if the extrapolation to x_b = 1e45-1e48 follows from converged data plus a derived law; otherwise OPEN",
+  "protocol": "no fitting; convergence by two resolutions for every number I quote; scratch only in this directory; no commits; no edits of other files"
+}
