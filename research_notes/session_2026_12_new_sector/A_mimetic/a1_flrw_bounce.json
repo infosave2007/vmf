@@ -1,0 +1,49 @@
+{
+ "a_equation_over_expected": "3*a(t)**2",
+ "N_equation": "(3*(a(t)*Derivative(a(t), (t, 2)) - Derivative(a(t), t)**2)*Subs(Derivative(f(_xi_1), (_xi_1, 2)), _xi_1, -3*Derivative(a(t), t)/a(t)) + a(t)**2*f(-3*Derivative(a(t), t)/a(t)) + 2*a(t)**2*lam(t) - a(t)**2*rho(a(t)) + 3*a(t)*Derivative(a(t), t)*Subs(Derivative(f(_xi_1), _xi_1), _xi_1, -3*Derivative(a(t), t)/a(t)) + 3*Derivative(a(t), t)**2)*a(t)",
+ "phi_equation": "2*a(t)**3*Derivative(lam(t), t) + 6*a(t)**2*lam(t)*Derivative(a(t), t) + 3*a(t)**2*Derivative(a(t), (t, 3))*Subs(Derivative(f(_xi_1), (_xi_1, 2)), _xi_1, -3*Derivative(a(t), t)/a(t)) - 9*a(t)*Derivative(a(t), (t, 2))**2*Subs(Derivative(f(_xi_1), (_xi_1, 3)), _xi_1, -3*Derivative(a(t), t)/a(t)) - 3*Derivative(a(t), t)**3*Subs(Derivative(f(_xi_1), (_xi_1, 2)), _xi_1, -3*Derivative(a(t), t)/a(t)) + 18*Derivative(a(t), t)**2*Derivative(a(t), (t, 2))*Subs(Derivative(f(_xi_1), (_xi_1, 3)), _xi_1, -3*Derivative(a(t), t)/a(t)) - 9*Derivative(a(t), t)**4*Subs(Derivative(f(_xi_1), (_xi_1, 3)), _xi_1, -3*Derivative(a(t), t)/a(t))/a(t)",
+ "law": {
+  "rho_f_over_rho_c": "sin(psi)**2/4 + cos(psi)/2 - 1/2",
+  "F_prime": "rho_c*(-psi + sin(psi))/(2*K_m)",
+  "F_second": "rho_c*(1 - 1/cos(psi))/(2*K_m**2)",
+  "x_of_psi": "1/2 - cos(psi)/2",
+  "H2_minus_law": "0",
+  "F_branch_jump": "-pi*rho_c*sin(psi)  (= -pi rho_c chi/K_m: a multiple of box phi, total derivative)",
+  "psi_dot_coefficient": "2*K_m/3"
+ },
+ "numeric_bounce": {
+  "radiation_only": {
+   "x_max": 0.9999324103348819,
+   "a_min": 0.9306205845841012,
+   "max_rel_residual_H2_law": 1.458731573034111e-12,
+   "psi_final_over_pi": -1.9985308970078435,
+   "x_final": 5.3252925323292215e-06,
+   "H_sign_change": true
+  }
+ },
+ "stability": {
+  "A_of_B": "3 - 2/B",
+  "G_of_B": "-1",
+  "cs2_of_B": "-B/(3*B - 2)",
+  "B_of_psi": "2/3 - 2/(3*cos(psi))",
+  "A_of_psi": "-3/(cos(psi) - 1)",
+  "cs2_of_psi": "cos(psi)/3 - 1/3",
+  "cs2_of_x": "-2*x/3",
+  "A_of_x": "3/(2*x)",
+  "no_go": "L = a^3 A zd^2 - a k^2 G z^2 with G = -1 fixed by sqrt(h) R3 at delta N = 0: A>0 => c_s^2<0, A<0 => ghost, for every B."
+ },
+ "numbers": {
+  "x_BBN_T1MeV": 2.474536974337872e-11,
+  "dH_over_H_BBN": 1.237268487168936e-11,
+  "x_today": 2.574357808004478e-46,
+  "cs2_today": -1.7162385386696519e-46,
+  "abs_cs_today": 1.310052876287691e-23,
+  "Gamma_over_H_at_cutoff_K_max_low_density": 1.224744871391589,
+  "cs2_at_bounce": -0.6666666666666666,
+  "A_at_bounce": 1.5,
+  "growth_efolds_cutoff_mode_x_from_0.1_through_bounce": 2.2271329748446536,
+  "growth_efolds_cutoff_mode_x_from_0.5_through_bounce": 1.0794577804814813,
+  "efold_time_today_k_1_per_m_s": 254612397590954.44,
+  "efold_time_today_k_1_per_fm_s": 0.25461239759095444
+ }
+}

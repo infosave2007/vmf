@@ -1,0 +1,51 @@
+{
+  "candidate": "C_melting_gate",
+  "title": "Limiting-curvature (mimetic F(K) / polymer) sector switched on by the melting of the NVG condensate W",
+  "declared_at": "2026-12-11, before any computation (written first in this directory)",
+  "fixed_scale": {
+    "rho_c": "U_W(0) = lambda W0^4/4 = 1.4292e11 MeV^4 (W0 = 859 MeV, lambda = 1.05)",
+    "ell_km": 2.2017,
+    "K_max_per_km": 0.6813,
+    "relations": "ell = sqrt(3 c^2/(8 pi G rho_c)); K_max = 3c/(2 ell); rho_c/M^2 = (4/3) K_max^2; F(K) = rho_c Phi(s), Phi(s) = (1/2)[1 + s^2/2 - sqrt(1-s^2) - s arcsin s], s = K/K_max (continued on the arcsin surface, s = sin psi)"
+  },
+  "gate_candidates_declared": {
+    "G_U": "g(W) = U(W)/U(0) = (1 - W^2/W0^2)^2 : fraction of U(0) released; 0 at W = W0, 1 at W = 0; built only from the NVG potential and the same rho_c. Declared PRIMARY gate.",
+    "G_x": "g(W) = 1 - W^2/W0^2 (order parameter squared deficit). Secondary.",
+    "G_w": "g(W) = 1 - W/W0 (order parameter deficit). Secondary.",
+    "G_task": "g(W) = 1 - (1 - W^2/W0^2)^2 as literally written in the task. Checked only for its direction (value in vacuum and in the melted phase)."
+  },
+  "gate_placements_declared": {
+    "P_amp": "amplitude gate: L_C = g(W) F(K) (the whole limiting-curvature Lagrangian multiplied by the gate)",
+    "P_scale": "scale gate: L_C = (rho_c/g) Phi(sqrt(g) K/K_max), i.e. rho_c_eff = rho_c/g, K_max_eff = K_max/sqrt(g); equivalent to multiplying the LQC/polymer correction -rho^2/rho_c in H^2 by g. Both placements coincide at leading order in g (-g rho_c s^4/48).",
+    "rule": "Both placements are evaluated with the primary gate G_U; the verdict is reported for each placement separately. Choosing the placement after seeing results is not allowed; if only one placement works, the report must say that the choice is post hoc unless a structural argument written down before the numbers selects it."
+  },
+  "structural_assumptions": [
+    "S1: a mimetic scalar phi with g^{mu nu} d phi d phi = -1 exists (as in candidate A); K = box phi. No new coupling constant.",
+    "S2: the gate depends on W only through U(W)/U(0); its power is 1 (linear in released vacuum energy). The power is a structural choice; sensitivity to power 1/2 and 2 is reported but does not change the declared verdict.",
+    "S3: W is the NVG radial mode with the bound NVG action (verification/contracts/source_complete_action.md): U = lambda (W^2 - W0^2)^2/4, M*(W) = g_s W, m_omega(W) = q_phi W, Gauss-eliminated vector energy g_omega^2 n_B^2/(2 q_phi^2 W^2).",
+    "S4: thermal W(T) from the one-loop effective potential: baseline high-T form c_T T^2 W^2 - E T W^3 (T3 values c_T = 0.47787, E = q^3/(4 pi)); cross-check with full one-loop J_B/J_F functions. Validity above ~155 MeV is outside hadronic EFT and is flagged, not fixed.",
+    "S5: W is adiabatic (m_W/H ~ 1e19) and is solved self-consistently INCLUDING the force of the gated term on W.",
+    "S6: collapse of a star is modelled by an Oppenheimer-Snyder ball (homogeneous interior = FLRW) of cold baryonic matter (pure neutron and symmetric nuclear matter bracket), with the trapped vacuum region outside it."
+  ],
+  "criteria": {
+    "C1": "cosmological bounce at rho_c = U_W(0) with no new free number. PASS if, with W(T) solved self-consistently, the gated sector produces H = 0 with H changing sign, at rho_b equal to rho_c within 10%. A bounce at a different (derived) density, or a fold (dH/dt -> infinity) before the bounce, is FAIL; the actual rho_b or fold density is reported.",
+    "C2": "collapse of any mass ends without curvature singularity (bounded Kretschmann) and the fate is computed. PASS only if the gate is open everywhere the GR solution has divergent curvature, including the trapped vacuum region outside the collapsing matter, and the interior can be matched to the exterior without an extra surface layer.",
+    "C3": "Cassini |gamma-1| < 2.3e-5, Mercury perihelion, LLR, EHT shadows, LIGO 10-100 Msun ringdowns. PASS if the gate value in the solar system, in stellar interiors and in BH exteriors makes every correction at least 10x below each bound.",
+    "C4": "no ghost and no gradient instability at linear order on FLRW (including the bounce) and on the BH exterior, or an explicit justified EFT cutoff. FAIL if the quadratic action of the gated mimetic sector has c_s^2 < 0 or a ghost where the gate is open and no cutoff follows from the action; the W fluctuation mass with the gated term must stay positive.",
+    "C5": "c_T = c within 1e-15 today.",
+    "C6": "|delta H/H| at T = 1 MeV below 1e-3 (with the gate value at 1 MeV).",
+    "C7": "no new free number: the gate function, its power and its placement must follow from the action or from a stated structural requirement; a continuous family with an unfixed exponent counts as a free number."
+  },
+  "methods": {
+    "M1": "sympy minisuperspace (N, a, phi, lambda_m) with time-dependent gate g(t): Friedmann and a-equations; psi-dot coefficient; condition for a fold (psi-dot coefficient = 0) for P_amp and P_scale and for the general family rho_c g^a Phi(g^b s).",
+    "M2": "W-equation with the gated term: stationarity of W0, stiffening/softening factor Sigma(psi) of the W potential, W fluctuation mass.",
+    "M3": "cosmology: trace the self-consistent solution (T, W, psi) through contraction for g* = 25.25, 47.5, 61.75; locate bounce or fold; numerical ODE run through it.",
+    "M4": "collapse: cold baryonic EOS W(n), gate g(n), self-consistent bounce or fold density; Kretschmann of matter region and of trapped vacuum region; junction mismatch; minimum BH mass if the bounce occurs before horizon formation.",
+    "M5": "exterior / solar system / stellar interior gate values; quadratic-action c_s^2 and A for gated placements; c_T; BBN."
+  },
+  "verdict_rule": {
+    "PASS": "C1-C7 all PASS for one placement declared above without post hoc selection.",
+    "FAIL": "any of C1, C2, C4 (without justified cutoff), C5, C7 fails for both placements.",
+    "MIXED": "otherwise; each criterion reported per placement."
+  }
+}

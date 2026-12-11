@@ -1,0 +1,85 @@
+{
+  "homogeneous_check": {
+    "thetadot_uniform": true,
+    "H2_minus_LQC": 2.7755575615628914e-17
+  },
+  "direct_simulation_M2": {
+    "M_ell": 2.0,
+    "M_Msun": 2.982033788962548,
+    "dx": 0.02,
+    "N": 900,
+    "t_horizon_form": 3.1021728069373182,
+    "t_trapped_region_gone": 41.61103858997203,
+    "lifetime_ell": 38.508865783034715,
+    "lifetime_over_M2": 9.627216445758679,
+    "mass_conservation_m_outer": 2.0,
+    "steps": 6250
+  },
+  "direct_simulation_caveat": "Finite-volume weak solution in B: for M = 2 ell the trapped region disappears after ~9.6 M^2; for M >= 3 ell the post-bounce empty interior accumulates spurious branch winding (theta = B/x^2 drifts to -many*pi through numerical diffusion), which reduces the Rankine-Hugoniot speed and stalls the shock. The weak solution depends on the branch of theta in the empty region, i.e. on the choice of conserved variable: this is a real ambiguity of the shock picture, not resolved here. We therefore use the analytic RH estimate with theta_in = -pi.",
+  "rh_lifetime": [
+    {
+      "M_ell": 2.0,
+      "r_plus": 3.678573510428323,
+      "T_ell": 20.376757493098708,
+      "T_over_M2": 5.094189373274677,
+      "T_over_8piM2_3": 0.608074064852152
+    },
+    {
+      "M_ell": 3.0,
+      "r_plus": 5.817114318622029,
+      "T_ell": 60.066364361883544,
+      "T_over_M2": 6.674040484653727,
+      "T_over_8piM2_3": 0.7966549001460521
+    },
+    {
+      "M_ell": 10.0,
+      "r_plus": 19.949620240188988,
+      "T_ell": 803.8410569807764,
+      "T_over_M2": 8.038410569807764,
+      "T_over_8piM2_3": 0.9595145825902834
+    },
+    {
+      "M_ell": 100.0,
+      "r_plus": 199.99499962495315,
+      "T_ell": 83501.81784385077,
+      "T_over_M2": 8.350181784385077,
+      "T_over_8piM2_3": 0.9967295300255911
+    },
+    {
+      "M_ell": 10000.0,
+      "r_plus": 19999.999949999998,
+      "T_ell": 837731367.0805098,
+      "T_over_M2": 8.377313670805098,
+      "T_over_8piM2_3": 0.9999681604049565
+    },
+    {
+      "M_ell": 1000000.0,
+      "r_plus": 1999999.9999995006,
+      "T_ell": 8377577742882.838,
+      "T_over_M2": 8.377577742882838,
+      "T_over_8piM2_3": 0.9999996816873353
+    }
+  ],
+  "rh_lifetime_physical": {
+    "3_Msun": {
+      "T_s": 0.00015249348035078385,
+      "T_yr": 4.831859326704178e-12
+    },
+    "10_Msun": {
+      "T_s": 0.002583014509520887,
+      "T_yr": 8.184456620788615e-11
+    },
+    "62_Msun": {
+      "T_s": 0.1055141953366446,
+      "T_yr": 3.3432888256224526e-09
+    },
+    "SgrA_4.3e6": {
+      "T_s": 511708261.89265394,
+      "T_yr": 16.213823253886375
+    },
+    "M87_6.5e9": {
+      "T_s": 1169263193684083.8,
+      "T_yr": 37048897.138278954
+    }
+  }
+}

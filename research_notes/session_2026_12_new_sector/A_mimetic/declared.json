@@ -1,0 +1,39 @@
+{
+  "candidate": "A_mimetic_limiting_curvature",
+  "date": "2026-12-11",
+  "written_before_computation": true,
+  "sector": "S_A = int sqrt(-g) [ lambda_m (g^{mu nu} d_mu phi d_nu phi + 1) + F(chi) ], chi = box phi, signature (-+++), added to M^2 R/2 + NVG + SM. F(chi) = (rho_c/2)[1 + s^2/2 - sqrt(1-s^2) - s arcsin s], s = chi/K_max, continued on the arcsin Riemann surface (chi = K_max sin psi).",
+  "fixed_scale": {
+    "rho_c": "U_W(0) = lambda W0^4/4 = 1.4292e11 MeV^4 (W0 = 859 MeV, lambda = 1.05)",
+    "ell_km": 2.2017,
+    "K_max_per_km": 0.6813,
+    "relations": "ell = sqrt(3 c^2/(8 pi G rho_c)), K_max = 3c/(2 ell), rho_c/M^2 = (4/3) K_max^2"
+  },
+  "structural_assumptions": [
+    "S1: a mimetic scalar with unit-norm timelike gradient exists (new field, no new coupling constant).",
+    "S2: the shape of F is the one that reproduces the repository bounce law (Legendre transform of the cuscuton V = -rho_c cos^4 q); its only scale is rho_c. The shape is a structural choice, not a fitted number.",
+    "S3: the mimetic dust integration constant (C/a^3) is initial data, not an action parameter; it is set to 0 unless stated.",
+    "S4: for the black-hole interior the mimetic congruence is the Kantowski-Sachs comoving one (phi = proper time of t = const geodesics, E = 0), started at the slice r = 0.75 r_s where chi = 0 and GR data are exact; the exterior uses the E = 1 (Painleve-Gullstrand / Lemaitre) congruence."
+  ],
+  "criteria": {
+    "C1": "cosmological bounce at rho_c = U_W(0) with no new free number. PASS if H^2 = rho(1 - rho/rho_c)/(3 M^2) follows exactly (symbolic) from the mimetic equations with F, through the bounce, and a numerical run through the bounce reproduces it to < 1e-8.",
+    "C2": "collapse ends without curvature singularity (bounded Kretschmann) and the fate is computed. PASS if the KS evolution for M = 2, 10, 1e6 Msun has finite max Kretschmann, b_min > 0, and the late-time state is identified. PARTIAL if this holds only for the KS congruence and not for a congruence matched to an asymptotically flat collapse.",
+    "C3": "Cassini |gamma - 1| < 2.3e-5, Mercury perihelion, LLR, EHT, LIGO 10-100 Msun ringdowns. PASS if the computed or bounded correction is below each bound by >= 10x and the mimetic field configuration outside and inside the star is regular. OPEN if the stellar interior configuration is not resolved.",
+    "C4": "no ghost and no gradient instability at linear order on FLRW (including the bounce) and on the BH exterior, or an explicit, justified EFT cutoff. FAIL if the quadratic action has c_s^2 < 0 or a negative kinetic coefficient anywhere and no cutoff follows from the action.",
+    "C5": "c_T = c within 1e-15 today.",
+    "C6": "|delta H/H| at T = 1 MeV below 1e-3.",
+    "C7": "no new free number, including in any healthy extension needed for C4."
+  },
+  "methods": {
+    "M1": "sympy minisuperspace (N, a, phi, lambda_m) Euler-Lagrange; show effective rho = chi F' - F, p = F - chi F' - F'' chi_dot; check the bounce law on both arcsin sheets; numerical bounce with radiation + mimetic dust.",
+    "M2": "unitary-gauge quadratic action for zeta with delta N = 0 (mimetic), shift eliminated; kinetic coefficient A and c_s^2 as functions of rho/rho_c through the bounce; growth rates with and without a cutoff at K_max; operator analysis of healthy extensions.",
+    "M3": "Kantowski-Sachs ODE with chi = K_max sin psi (regular at s = 1); Kretschmann from sympy; integrate for M = 2, 10, 1e6 Msun.",
+    "M4": "exterior: chi of the E = 1 congruence, s^2 = ell^2 r_s / r^3; perturbative mass/PPN corrections; caustic size inside a star.",
+    "M5": "tensor sector c_T, BBN rho/rho_c at T = 1 MeV."
+  },
+  "verdict_rule": {
+    "PASS": "C1-C7 all PASS.",
+    "PARTIAL": "C1, C5, C6, C7 PASS; C2 or C3 PARTIAL/OPEN; C4 conditional on a cutoff that carries no new number.",
+    "FAIL": "any of C1, C4 (without justified cutoff), C5, C7 fails."
+  }
+}

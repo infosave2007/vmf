@@ -1,0 +1,65 @@
+{
+ "A_kinetic": "(3*B*a**2 - 2*a**2 + 3*k**2*sigma)/(B*a**2 + k**2*sigma)",
+ "cross_C": "4*k**2*mu/(B*a**2 + k**2*sigma)",
+ "W_gradient_(L=-a^3 W z^2)": "k**2*(a**2*(-B*a**2*c3 - B*a**2 - 8*B*k**2*kappa - c3*k**2*sigma + 8*k**2*mu**2 - k**2*sigma) - 8*k**4*kappa*sigma)/(a**4*(B*a**2 + k**2*sigma))",
+ "mu=0: A": "(3*B*a**2 - 2*a**2 + 3*k**2*sigma)/(B*a**2 + k**2*sigma)",
+ "mu=0: W": "-k**2/a**2 - 8*k**4*kappa/a**4",
+ "comment": "k^2 part of W is -(1+c3) for sigma = 0, so the base theory and any B-only change are unstable; sigma (D_i K)^2 together with mu dK dR3 adds +8 mu^2/sigma * y/(B+y) (y = sigma k^2/a^2) and kappa adds k^4. Every healthy region needs at least one of sigma, mu, kappa = new dimensionless numbers times powers of K_max.",
+ "k_star_with_kappa=-q/Kmax^2": "sqrt(2)*K_m/(4*sqrt(q))",
+ "max_growth_rate^2_in_band": "K_m**2*x/(48*q)",
+ "(max_rate/H)^2": "-3/(64*q*(x - 1))",
+ "numbers": {
+  "q=0.125": 0.6123724356957945,
+  "q=1": 0.21650635094610965,
+  "q=8": 0.07654655446197431
+ },
+ "verdict": "B (i.e. F) alone cannot help: W = -(k/a)^2 for any B. A k^4 term kappa = -q/K_max^2 stabilises k/a > K_max/sqrt(8q) but q is a new number, and the band below grows at rate ~ H sqrt(3/(64 q)). c3 (R3 coefficient) would need c3 < -1 => c_T^2 < 0. sigma/mu mixing: see scan below.",
+ "scan": {
+  "n_points": 336,
+  "n_fully_healthy": 0,
+  "best_5": [
+   {
+    "sigma_Kmax2": 0.0,
+    "mu_Kmax": 0,
+    "kappa_Kmax2": -10,
+    "frac_ghost": 0.0,
+    "frac_gradient": 0.20712658639765702
+   },
+   {
+    "sigma_Kmax2": -1,
+    "mu_Kmax": 0,
+    "kappa_Kmax2": -10,
+    "frac_ghost": 0.013992840872111943,
+    "frac_gradient": 0.20712658639765702
+   },
+   {
+    "sigma_Kmax2": -1,
+    "mu_Kmax": 0.03,
+    "kappa_Kmax2": -10,
+    "frac_ghost": 0.013992840872111943,
+    "frac_gradient": 0.20712658639765702
+   },
+   {
+    "sigma_Kmax2": -1,
+    "mu_Kmax": 0.1,
+    "kappa_Kmax2": -10,
+    "frac_ghost": 0.013992840872111943,
+    "frac_gradient": 0.20712658639765702
+   },
+   {
+    "sigma_Kmax2": -0.1,
+    "mu_Kmax": 0,
+    "kappa_Kmax2": -10,
+    "frac_ghost": 0.01411487146111292,
+    "frac_gradient": 0.20712658639765702
+   }
+  ],
+  "base_mimetic(0,0,0)": {
+   "sigma_Kmax2": 0.0,
+   "mu_Kmax": 0,
+   "kappa_Kmax2": 0,
+   "frac_ghost": 0.0,
+   "frac_gradient": 1.0
+  }
+ }
+}

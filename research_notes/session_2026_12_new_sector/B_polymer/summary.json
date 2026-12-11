@@ -1,0 +1,14 @@
+{
+  "candidate": "B_polymer: effective holonomy (LQC mu-bar) sector, gamma^2 Delta = ell^2",
+  "scripts": ["b1_cosmology.py", "b2_interior_aos.py", "b3_exterior_qos.py", "b4_dust_shock_lifetime.py", "b5_mubar_ks_horizon.py"],
+  "criteria": {
+    "C1": {"result": "PASS", "detail": "H^2=(8piG/3)rho(1-rho/rho_c) derived symbolically from mu-bar H_eff; rho_c=3/(8piG gamma^2 Delta)=3/(8piG ell^2)=U_W(0); numeric bounce rho_max/rho_c=1-3e-5..1-1e-7, K_bounce=12(3(1+w)/2)^2/ell^4 (27,48,108)"},
+    "C2": {"result": "PASS (fate not unique)", "detail": "qOS/KSWE route: K<=360/ell^4 (exterior at R_b=(2M ell^2)^(1/3), mass independent), dust interior 27/ell^4; horizon only for M>=(4/3)^(3/2) ell=2.296 Msun; fate A (static continuation): bounce inside r_-, white hole in next universe, M_WH=M; fate B (shock, HKSW): BH disappears after T=8piM^2/(3 ell c). AOS exact area-gap route: K_max 2.4e3-7.0e3/ell^4, R_T~0.37-0.63 M^(1/3), M_WH/M=2-15 for 1.5-150 Msun"},
+    "C3": {"result": "OPEN", "detail": "static qOS exterior: gamma=beta=1 exactly, rel. corr. 4e-24 at 1 AU, Mercury 7e-23, LLR 8e-22; QNM/shadow shifts 1.7e-3 (10 Msun), 4e-5 (62 Msun), ~0 EHT. But shock branch gives T(10 Msun)=2.6 ms, T(SgrA*)=16 yr -> excluded. AOS exterior eps=0.108 for Sun (Cassini x4.7e3, extra accel eps c^2/r ~6e4 m/s^2), 0.033 at 15 Msun -> FAIL. mu_0 needs d<6.8e-3 (new number) -> FAIL. BV mu-bar KS modifies every horizon (proper layer ~ell)."},
+    "C4": {"result": "OPEN", "detail": "FLRW: dressed-metric/hybrid perturbations hyperbolic, no ghost, c=1 through bounce; deformed-algebra: c_s^2=1-2rho/rho_c<0 for ~1 ell/c=7.3 us (signature change, elliptic); covariant mimetic f(box phi) realization of LQC has ghost/gradient instabilities. BH: test-field QNMs of qOS damped (literature); polar gravitational sector undefined without covariant action; static branch has inner (Cauchy) horizon r_- -> mass inflation risk."},
+    "C5": {"result": "PASS", "detail": "c_T=1 (dressed/hybrid); deformed: |c_T-1|~rho/rho_c=2.6e-46 today, 5e-41 in ISM"},
+    "C6": {"result": "PASS", "detail": "rho/rho_c at T=1 MeV = 2.5e-11, dH/H=1.2e-11"},
+    "C7": {"result": "PASS (qOS route)", "detail": "only gamma^2 Delta=ell^2 enters; alpha=4 ell^2 fixed; AOS needs a discrete plaquette convention (F47 used effectively 2pi ell^2: K_bounce 146 vs 2.4e3-7e3 exact), mu_0 needs a new dimensionless number"}
+  },
+  "side_predictions": {"no_BH_below_Msun": 2.296, "NS_core_rho_over_rho_c": [0.040, 0.065], "rho_c_over_nuclear": 124}
+}
