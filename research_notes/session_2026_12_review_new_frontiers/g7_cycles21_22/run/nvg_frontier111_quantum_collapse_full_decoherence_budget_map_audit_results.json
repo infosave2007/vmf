@@ -1,0 +1,126 @@
+{
+  "evidence_weight": 0.0,
+  "frontier_id": "FRONTIER111_QUANTUM_COLLAPSE_DECOHERENCE_MAP",
+  "gates": {
+    "G1_negative_controls_zero_G_and_zero_env_exact": true,
+    "G2_vienna_optical_trap_nogo_dominated_by_photon_recoil": true,
+    "G3_ground_laserless_diamond_and_nb_achieve_clear_SNR_gt3": true,
+    "G4_space_maqro_500nm_clears_3_and_1um_achieves_highest_SNR": true,
+    "all_gates_passed": true
+  },
+  "honest_verdict": [
+    "Full 5-source laboratory decoherence map proves optical tweezers are completely blind to DP collapse (Vienna 200 nm SiO2: recoil = 4.02e+13 Hz vs Gamma_DP = 1.75e-03 Hz, SNR = 4.35e-17).",
+    "Eliminating lasers + adding Nb Meissner shields unlocks SNR_DP = 5.3 (1 um diamond, P_max = 1.76e-14 mbar) and SNR_DP = 31.4 (1 um Nb sphere, P_max = 1.05e-13 mbar) at 1e-14 mbar. Space MAQRO (1e-16 mbar, 20 mK) yields SNR_DP = 8.3 at 500 nm (below 1 um Nb due to R^3*rho^2 mass scaling) and SNR_DP = 528 at matched 1 um size."
+  ],
+  "negative_controls": {
+    "Gamma_DP_zero_G_Hz": 0.0,
+    "Gamma_env_all_sources_off_Hz": 0.0
+  },
+  "observed_likelihood": null,
+  "platforms": [
+    {
+      "Gamma_CSL_Adler_Hz": 904224467777.2756,
+      "Gamma_CSL_GRW_Hz": 9042.244677772755,
+      "Gamma_DP_Hz": 0.001750128284821249,
+      "Gamma_env_total_Hz": 40222667216419.945,
+      "P_max_mbar_for_SNR3": 0.0,
+      "P_mbar": 1e-10,
+      "SNR_DP": 4.351099531526842e-17,
+      "channels_5source": {
+        "blackbody_Hz": 0.7691131959218882,
+        "gas_Hz": 3315.9268191826595,
+        "magnetic_johnson_Hz": 0.0,
+        "optical_recoil_Hz": 40222476794351.14,
+        "seismic_trap_Hz": 190418752.10808936
+      },
+      "dominant_bottleneck_channel": "optical_recoil_Hz",
+      "mass_kg": 7.372270760424047e-17,
+      "mode": "Optical tweezer trap",
+      "name": "Vienna_Optical_SiO2_200nm_Trap"
+    },
+    {
+      "Gamma_CSL_Adler_Hz": 4341115875335379.0,
+      "Gamma_CSL_GRW_Hz": 43411158.75335378,
+      "Gamma_DP_Hz": 43.732835203651646,
+      "Gamma_env_total_Hz": 8.27988098715684,
+      "P_max_mbar_for_SNR3": 1.7606065514951642e-14,
+      "P_mbar": 1e-14,
+      "SNR_DP": 5.281819300481118,
+      "channels_5source": {
+        "blackbody_Hz": 1.2845511403473269e-06,
+        "gas_Hz": 8.279879702605676,
+        "magnetic_johnson_Hz": 2.3187666354442712e-14,
+        "optical_recoil_Hz": 0.0,
+        "seismic_trap_Hz": 0.0
+      },
+      "dominant_bottleneck_channel": "gas_Hz",
+      "mass_kg": 1.4723597569824163e-14,
+      "mode": "Cryo free-fall (Nb shield)",
+      "name": "Ground_Laserless_Diamond_1um_FreeFall_NbShield"
+    },
+    {
+      "Gamma_CSL_Adler_Hz": 2.580550506788985e+16,
+      "Gamma_CSL_GRW_Hz": 258055050.67889842,
+      "Gamma_DP_Hz": 259.96723720115773,
+      "Gamma_env_total_Hz": 8.279932713488664,
+      "P_max_mbar_for_SNR3": 1.0465815426710334e-13,
+      "P_mbar": 1e-14,
+      "SNR_DP": 31.397264470235438,
+      "channels_5source": {
+        "blackbody_Hz": 4.311406881497084e-07,
+        "gas_Hz": 8.279879702605676,
+        "magnetic_johnson_Hz": 5.257974230032363e-05,
+        "optical_recoil_Hz": 0.0,
+        "seismic_trap_Hz": 0.0
+      },
+      "dominant_bottleneck_channel": "gas_Hz",
+      "mass_kg": 3.5897932055019366e-14,
+      "mode": "Meissner free-fall (Nb shield)",
+      "name": "Ground_Meissner_Nb_1um_FreeFall_NbShield"
+    },
+    {
+      "Gamma_CSL_Adler_Hz": 56459434489129.23,
+      "Gamma_CSL_GRW_Hz": 564594.3448912922,
+      "Gamma_DP_Hz": 0.17129846062553855,
+      "Gamma_env_total_Hz": 0.020705908700547927,
+      "P_max_mbar_for_SNR3": 2.757642163933068e-16,
+      "P_mbar": 1e-16,
+      "SNR_DP": 8.272926491799202,
+      "channels_5source": {
+        "blackbody_Hz": 9.562717127013882e-23,
+        "gas_Hz": 0.020705908700547927,
+        "magnetic_johnson_Hz": 0.0,
+        "optical_recoil_Hz": 0.0,
+        "seismic_trap_Hz": 0.0
+      },
+      "dominant_bottleneck_channel": "gas_Hz",
+      "mass_kg": 1.8404496962280204e-15,
+      "mode": "Space XHV free-fall (20 mK shield, 4 K He gas)",
+      "name": "Space_MAQRO_Diamond_500nm_1e16mbar"
+    },
+    {
+      "Gamma_CSL_Adler_Hz": 4341115875335379.0,
+      "Gamma_CSL_GRW_Hz": 43411158.75335378,
+      "Gamma_DP_Hz": 43.732835203651646,
+      "Gamma_env_total_Hz": 0.08279879702605678,
+      "P_max_mbar_for_SNR3": 1.7606067066364474e-14,
+      "P_mbar": 1e-16,
+      "SNR_DP": 528.1820119909341,
+      "channels_5source": {
+        "blackbody_Hz": 3.400077234302108e-20,
+        "gas_Hz": 0.08279879702605678,
+        "magnetic_johnson_Hz": 0.0,
+        "optical_recoil_Hz": 0.0,
+        "seismic_trap_Hz": 0.0
+      },
+      "dominant_bottleneck_channel": "gas_Hz",
+      "mass_kg": 1.4723597569824163e-14,
+      "mode": "Space XHV free-fall (20 mK shield, 4 K He gas)",
+      "name": "Space_MAQRO_Diamond_1um_1e16mbar"
+    }
+  ],
+  "schema_version": "nvg_frontier111_quantum_collapse_full_decoherence_budget_map_audit.v1",
+  "source_path": "run/nvg_frontier111_quantum_collapse_full_decoherence_budget_map_audit.py",
+  "source_sha256": "804e22a7253c0f1c548426144b0f214d62258b3861e9fe5e949670ef7e03f8f7",
+  "status": "PASS_QUANTUM_COLLAPSE_DECOHERENCE_MAP_ZERO_EVIDENCE"
+}

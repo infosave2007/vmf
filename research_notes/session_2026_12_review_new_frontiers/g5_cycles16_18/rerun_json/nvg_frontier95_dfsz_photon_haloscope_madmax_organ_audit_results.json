@@ -1,0 +1,360 @@
+{
+  "band_1sigma_GHz": [
+    12.165135523241942,
+    13.465550442858193
+  ],
+  "band_2sigma_GHz": [
+    11.514928063433816,
+    14.115757902666319
+  ],
+  "couplings_GeV_inv": {
+    "g_DFSZ": 8.140722431760125e-15,
+    "g_KSVZ": 2.0840249425305918e-14
+  },
+  "evidence_weight": 0.0,
+  "frontier_id": "FRONTIER95_DFSZ_PHOTON_HALOSCOPE_MADMAX_ORGAN",
+  "gates": {
+    "G1_zero_B_and_zero_coupling_negative_controls_exact_zero": true,
+    "G2_madmax_10T_scans_full_1sigma_DFSZ_100pct_in_sub_week_even_with_JPA": true,
+    "G3_organ_14T_16cav_requires_SPD_to_beat_quantum_noise_at_12p8GHz": true,
+    "G4_photon_booster_beats_ferromagnon_DFSZ_by_gt_1e6x": true,
+    "all_gates_passed": true
+  },
+  "hardware_specs": {
+    "MADMAX_10T": {
+      "A_m2": 1.0,
+      "B_T": 10.0,
+      "N_steps_1sig": 26.00829839232502,
+      "beta2": 50000.0,
+      "step_MHz": 50.0
+    },
+    "ORGAN_14T_16cav": {
+      "B_T": 14.0,
+      "N_cav": 16,
+      "N_steps_1sig_per_cav": 634.2080159970242,
+      "Q_L": 50000.0,
+      "V_per_cav_cm3": 50.369754229722616,
+      "step_kHz": 128.15342983050067
+    }
+  },
+  "honest_verdict": [
+    "Resolved broadband GO blueprint for the 12.165-13.466 GHz (1-sigma) band: replacing electron-spin ferrites with a 10 T MADMAX-class 20-disk dielectric booster (beta^2 = 5e4, 26 x 50 MHz steps) scans full DFSZ sensitivity in 0.33 days (100% DM) or 5.8 days (24% DM) with a 4.5 dB squeezed JPA \u2014 a 2.96e+07x speedup over Frontier 89's ferromagnon No-Go.",
+    "An ORGAN-class 14 T 16-cavity TM010 array (small 12.82 GHz cavity volume 50.4 cm^3/cav) exceeds 1 yr with a 4.5 dB squeezed JPA (563.6 d KSVZ, 24205 d DFSZ), but switching to 20 mK single-photon detectors (escaping SQL vacuum noise at hf/kB = 0.615 K) covers KSVZ in 0.22 days and DFSZ in 1.41 days."
+  ],
+  "negative_controls": {
+    "zero_B_P_W": 0.0,
+    "zero_g_P_W": 0.0
+  },
+  "observed_likelihood": null,
+  "scan_budgets": {
+    "MADMAX_10T_DFSZ_100pctDM": [
+      {
+        "P_sig_W": 8.618044291280438e-23,
+        "T_eff_K": 6.0,
+        "days_1sigma_band": 89.10869057094274,
+        "days_2sigma_band": 178.21738114188548,
+        "feasible_within_1yr_1sigma": true,
+        "receiver": "4K_HEMT_T6K",
+        "t_per_step_s": 296020.55271718214
+      },
+      {
+        "P_sig_W": 8.618044291280438e-23,
+        "T_eff_K": 0.6150394604421544,
+        "days_1sigma_band": 0.9363183233331634,
+        "days_2sigma_band": 1.872636646666327,
+        "feasible_within_1yr_1sigma": true,
+        "receiver": "SQL_JPA_Tq0p615K",
+        "t_per_step_s": 3110.4650491036386
+      },
+      {
+        "P_sig_W": 8.618044291280438e-23,
+        "T_eff_K": 0.36635572336189975,
+        "days_1sigma_band": 0.33221827770333856,
+        "days_2sigma_band": 0.6644365554066771,
+        "feasible_within_1yr_1sigma": true,
+        "receiver": "Squeezed_4p5dB_JPA",
+        "t_per_step_s": 1103.6346461650419
+      },
+      {
+        "P_sig_W": 8.618044291280438e-23,
+        "T_eff_K": 0.02,
+        "days_1sigma_band": 0.0010593118242963287,
+        "days_2sigma_band": 0.0021186236485926575,
+        "feasible_within_1yr_1sigma": true,
+        "receiver": "SPD_20mK_Rdc1e4Hz",
+        "t_per_step_s": 3.5190515057383167
+      }
+    ],
+    "MADMAX_10T_DFSZ_24pctDM": [
+      {
+        "P_sig_W": 2.0683306299073058e-23,
+        "T_eff_K": 6.0,
+        "days_1sigma_band": 1547.025877967755,
+        "days_2sigma_band": 3094.05175593551,
+        "feasible_within_1yr_1sigma": false,
+        "receiver": "4K_HEMT_T6K",
+        "t_per_step_s": 5139245.706895521
+      },
+      {
+        "P_sig_W": 2.0683306299073058e-23,
+        "T_eff_K": 0.6150394604421544,
+        "days_1sigma_band": 16.255526446756303,
+        "days_2sigma_band": 32.511052893512606,
+        "feasible_within_1yr_1sigma": true,
+        "receiver": "SQL_JPA_Tq0p615K",
+        "t_per_step_s": 54001.12932471593
+      },
+      {
+        "P_sig_W": 2.0683306299073058e-23,
+        "T_eff_K": 0.36635572336189975,
+        "days_1sigma_band": 5.767678432349625,
+        "days_2sigma_band": 11.53535686469925,
+        "feasible_within_1yr_1sigma": true,
+        "receiver": "Squeezed_4p5dB_JPA",
+        "t_per_step_s": 19160.323718143078
+      },
+      {
+        "P_sig_W": 2.0683306299073058e-23,
+        "T_eff_K": 0.02,
+        "days_1sigma_band": 0.0044139960059309145,
+        "days_2sigma_band": 0.008827992011861829,
+        "feasible_within_1yr_1sigma": true,
+        "receiver": "SPD_20mK_Rdc1e4Hz",
+        "t_per_step_s": 14.663368174250571
+      }
+    ],
+    "MADMAX_10T_KSVZ_100pctDM": [
+      {
+        "P_sig_W": 5.647921506733547e-22,
+        "T_eff_K": 6.0,
+        "days_1sigma_band": 2.0747233780786107,
+        "days_2sigma_band": 4.1494467561572215,
+        "feasible_within_1yr_1sigma": true,
+        "receiver": "4K_HEMT_T6K",
+        "t_per_step_s": 6892.265582391579
+      },
+      {
+        "P_sig_W": 5.647921506733547e-22,
+        "T_eff_K": 0.6150394604421544,
+        "days_1sigma_band": 0.021800359788657263,
+        "days_2sigma_band": 0.043600719577314526,
+        "feasible_within_1yr_1sigma": true,
+        "receiver": "SQL_JPA_Tq0p615K",
+        "t_per_step_s": 72.42115794456659
+      },
+      {
+        "P_sig_W": 5.647921506733547e-22,
+        "T_eff_K": 0.36635572336189975,
+        "days_1sigma_band": 0.007735059543124837,
+        "days_2sigma_band": 0.015470119086249673,
+        "feasible_within_1yr_1sigma": true,
+        "receiver": "Squeezed_4p5dB_JPA",
+        "t_per_step_s": 25.69599650253175
+      },
+      {
+        "P_sig_W": 5.647921506733547e-22,
+        "T_eff_K": 0.02,
+        "days_1sigma_band": 0.0001616362287616822,
+        "days_2sigma_band": 0.0003232724575233644,
+        "feasible_within_1yr_1sigma": true,
+        "receiver": "SPD_20mK_Rdc1e4Hz",
+        "t_per_step_s": 0.5369582413407902
+      }
+    ],
+    "MADMAX_10T_KSVZ_24pctDM": [
+      {
+        "P_sig_W": 1.3555011616160517e-22,
+        "T_eff_K": 6.0,
+        "days_1sigma_band": 36.01950309164253,
+        "days_2sigma_band": 72.03900618328505,
+        "feasible_within_1yr_1sigma": true,
+        "receiver": "4K_HEMT_T6K",
+        "t_per_step_s": 119657.38858318707
+      },
+      {
+        "P_sig_W": 1.3555011616160517e-22,
+        "T_eff_K": 0.6150394604421544,
+        "days_1sigma_band": 0.3784784685530772,
+        "days_2sigma_band": 0.7569569371061544,
+        "feasible_within_1yr_1sigma": true,
+        "receiver": "SQL_JPA_Tq0p615K",
+        "t_per_step_s": 1257.3117698709468
+      },
+      {
+        "P_sig_W": 1.3555011616160517e-22,
+        "T_eff_K": 0.36635572336189975,
+        "days_1sigma_band": 0.13428922817925057,
+        "days_2sigma_band": 0.26857845635850114,
+        "feasible_within_1yr_1sigma": true,
+        "receiver": "Squeezed_4p5dB_JPA",
+        "t_per_step_s": 446.11105039117604
+      },
+      {
+        "P_sig_W": 1.3555011616160517e-22,
+        "T_eff_K": 0.02,
+        "days_1sigma_band": 0.000673488867171214,
+        "days_2sigma_band": 0.001346977734342428,
+        "feasible_within_1yr_1sigma": true,
+        "receiver": "SPD_20mK_Rdc1e4Hz",
+        "t_per_step_s": 2.23734122262933
+      }
+    ],
+    "ORGAN_14T_16cav_DFSZ_100pctDM": [
+      {
+        "P_sig_W": 1.5766139112842277e-24,
+        "T_eff_K": 6.0,
+        "days_1sigma_band": 6492419.667063822,
+        "days_2sigma_band": 12984839.334127644,
+        "feasible_within_1yr_1sigma": false,
+        "receiver": "4K_HEMT_T6K",
+        "t_per_step_s": 884481187.6943326
+      },
+      {
+        "P_sig_W": 1.5766139112842277e-24,
+        "T_eff_K": 0.6150394604421544,
+        "days_1sigma_band": 68219.73769439198,
+        "days_2sigma_band": 136439.47538878396,
+        "feasible_within_1yr_1sigma": false,
+        "receiver": "SQL_JPA_Tq0p615K",
+        "t_per_step_s": 9293773.00211091
+      },
+      {
+        "P_sig_W": 1.5766139112842277e-24,
+        "T_eff_K": 0.36635572336189975,
+        "days_1sigma_band": 24205.276343972728,
+        "days_2sigma_band": 48410.552687945456,
+        "feasible_within_1yr_1sigma": false,
+        "receiver": "Squeezed_4p5dB_JPA",
+        "t_per_step_s": 3297555.097646474
+      },
+      {
+        "P_sig_W": 1.5766139112842277e-24,
+        "T_eff_K": 0.02,
+        "days_1sigma_band": 1.413041406185456,
+        "days_2sigma_band": 2.826082812370912,
+        "feasible_within_1yr_1sigma": true,
+        "receiver": "SPD_20mK_Rdc1e4Hz",
+        "t_per_step_s": 192.50273477305947
+      }
+    ],
+    "ORGAN_14T_16cav_DFSZ_24pctDM": [
+      {
+        "P_sig_W": 3.7838733870821467e-25,
+        "T_eff_K": 6.0,
+        "days_1sigma_band": 112715619.21985799,
+        "days_2sigma_band": 225431238.43971598,
+        "feasible_within_1yr_1sigma": false,
+        "receiver": "4K_HEMT_T6K",
+        "t_per_step_s": 15355576175.248827
+      },
+      {
+        "P_sig_W": 3.7838733870821467e-25,
+        "T_eff_K": 0.6150394604421544,
+        "days_1sigma_band": 1184370.446083194,
+        "days_2sigma_band": 2368740.892166388,
+        "feasible_within_1yr_1sigma": false,
+        "receiver": "SQL_JPA_Tq0p615K",
+        "t_per_step_s": 161350225.73109218
+      },
+      {
+        "P_sig_W": 3.7838733870821467e-25,
+        "T_eff_K": 0.36635572336189975,
+        "days_1sigma_band": 420230.49208285974,
+        "days_2sigma_band": 840460.9841657195,
+        "feasible_within_1yr_1sigma": false,
+        "receiver": "Squeezed_4p5dB_JPA",
+        "t_per_step_s": 57249220.44525127
+      },
+      {
+        "P_sig_W": 3.7838733870821467e-25,
+        "T_eff_K": 0.02,
+        "days_1sigma_band": 5.902006771333934,
+        "days_2sigma_band": 11.804013542667867,
+        "feasible_within_1yr_1sigma": true,
+        "receiver": "SPD_20mK_Rdc1e4Hz",
+        "t_per_step_s": 804.0475241259716
+      }
+    ],
+    "ORGAN_14T_16cav_KSVZ_100pctDM": [
+      {
+        "P_sig_W": 1.0332496928992311e-23,
+        "T_eff_K": 6.0,
+        "days_1sigma_band": 151163.4249953513,
+        "days_2sigma_band": 302326.8499907026,
+        "feasible_within_1yr_1sigma": false,
+        "receiver": "4K_HEMT_T6K",
+        "t_per_step_s": 20593432.42306107
+      },
+      {
+        "P_sig_W": 1.0332496928992311e-23,
+        "T_eff_K": 0.6150394604421544,
+        "days_1sigma_band": 1588.364543728345,
+        "days_2sigma_band": 3176.72908745669,
+        "feasible_within_1yr_1sigma": false,
+        "receiver": "SQL_JPA_Tq0p615K",
+        "t_per_step_s": 216387.51500544412
+      },
+      {
+        "P_sig_W": 1.0332496928992311e-23,
+        "T_eff_K": 0.36635572336189975,
+        "days_1sigma_band": 563.5730070986959,
+        "days_2sigma_band": 1127.1460141973919,
+        "feasible_within_1yr_1sigma": false,
+        "receiver": "Squeezed_4p5dB_JPA",
+        "t_per_step_s": 76777.18758691281
+      },
+      {
+        "P_sig_W": 1.0332496928992311e-23,
+        "T_eff_K": 0.02,
+        "days_1sigma_band": 0.21547253272141897,
+        "days_2sigma_band": 0.43094506544283795,
+        "feasible_within_1yr_1sigma": true,
+        "receiver": "SPD_20mK_Rdc1e4Hz",
+        "t_per_step_s": 29.354448946633866
+      }
+    ],
+    "ORGAN_14T_16cav_KSVZ_24pctDM": [
+      {
+        "P_sig_W": 2.479799262958155e-24,
+        "T_eff_K": 6.0,
+        "days_1sigma_band": 2624365.0172804035,
+        "days_2sigma_band": 5248730.034560807,
+        "feasible_within_1yr_1sigma": false,
+        "receiver": "4K_HEMT_T6K",
+        "t_per_step_s": 357524868.45592123
+      },
+      {
+        "P_sig_W": 2.479799262958155e-24,
+        "T_eff_K": 0.6150394604421544,
+        "days_1sigma_band": 27575.7733286171,
+        "days_2sigma_band": 55151.5466572342,
+        "feasible_within_1yr_1sigma": false,
+        "receiver": "SQL_JPA_Tq0p615K",
+        "t_per_step_s": 3756727.691066738
+      },
+      {
+        "P_sig_W": 2.479799262958155e-24,
+        "T_eff_K": 0.36635572336189975,
+        "days_1sigma_band": 9784.253595463468,
+        "days_2sigma_band": 19568.507190926935,
+        "feasible_within_1yr_1sigma": false,
+        "receiver": "Squeezed_4p5dB_JPA",
+        "t_per_step_s": 1332937.2844950138
+      },
+      {
+        "P_sig_W": 2.479799262958155e-24,
+        "T_eff_K": 0.02,
+        "days_1sigma_band": 0.8981359648346097,
+        "days_2sigma_band": 1.7962719296692193,
+        "feasible_within_1yr_1sigma": true,
+        "receiver": "SPD_20mK_Rdc1e4Hz",
+        "t_per_step_s": 122.3556710170538
+      }
+    ]
+  },
+  "schema_version": "nvg_frontier95_dfsz_photon_haloscope_madmax_organ_audit.v1",
+  "source_path": "vcopy/nvg_frontier95_dfsz_photon_haloscope_madmax_organ_audit.py",
+  "source_sha256": "070653fab2cdfa8efcc5003760947c65e8be5fa0dd0df66fca9e6868177c55bb",
+  "speedup_MADMAX_SqJPA_over_F89_Ferrite_SPD": 29583000.24480188,
+  "status": "PASS_DFSZ_PHOTON_HALOSCOPE_MADMAX_ORGAN_ZERO_EVIDENCE"
+}

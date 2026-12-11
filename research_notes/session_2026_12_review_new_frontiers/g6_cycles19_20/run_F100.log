@@ -1,0 +1,62 @@
+/home/user/vmf/research_notes/session_2026_12_review_new_frontiers/g6_cycles19_20/vcopy/nvg_frontier100_migdal_spectrum_neutrino_floor_ar_xe_si_audit.py:145: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  rate_norm = float(np.trapz(eta_v, er_grid))
+/home/user/vmf/research_notes/session_2026_12_review_new_frontiers/g6_cycles19_20/vcopy/nvg_frontier100_migdal_spectrum_neutrino_floor_ar_xe_si_audit.py:152: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  n_dm_mig_ne = {str(ne): float(np.trapz(diff_dm * mig_dm_dict[ne], er_grid)) for ne in (2, 3, 4, 5, 6)}
+/home/user/vmf/research_notes/session_2026_12_review_new_frontiers/g6_cycles19_20/vcopy/nvg_frontier100_migdal_spectrum_neutrino_floor_ar_xe_si_audit.py:89: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  norm = float(np.trapz(spec, e_nu_mev))
+/home/user/vmf/research_notes/session_2026_12_review_new_frontiers/g6_cycles19_20/vcopy/nvg_frontier100_migdal_spectrum_neutrino_floor_ar_xe_si_audit.py:175: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  diff_nu[j] = float(np.trapz(phi_spec[mask_nu] * ds_dkev, e_nu_grid[mask_nu])) * n_t_kg_s
+/home/user/vmf/research_notes/session_2026_12_review_new_frontiers/g6_cycles19_20/vcopy/nvg_frontier100_migdal_spectrum_neutrino_floor_ar_xe_si_audit.py:178: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  n_nu_elastic = float(np.trapz(diff_nu[mask_nu_el], er_nu_grid[mask_nu_el])) if np.sum(mask_nu_el) >= 2 else 0.0
+/home/user/vmf/research_notes/session_2026_12_review_new_frontiers/g6_cycles19_20/vcopy/nvg_frontier100_migdal_spectrum_neutrino_floor_ar_xe_si_audit.py:180: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  n_nu_mig_tot = float(sum(np.trapz(diff_nu * mig_nu_dict[ne], er_nu_grid) for ne in (2, 3, 4, 5, 6)))
+/home/user/vmf/research_notes/session_2026_12_review_new_frontiers/g6_cycles19_20/vcopy/nvg_frontier100_migdal_spectrum_neutrino_floor_ar_xe_si_audit.py:149: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  n_dm_elastic = float(np.trapz(diff_dm[mask_el], er_grid[mask_el])) if np.sum(mask_el) >= 2 else 0.0
+{
+  "gates": {
+    "G1_negative_controls_zero_eps_and_zero_8B_flux_exact_zero": true,
+    "G2_ar_and_xe_elastic_nogo_while_supercdms_si_ge_elastic_detectable": true,
+    "G3_migdal_spectrum_monotone_Ne2_gt_Ne6_and_exceeds_8B_migdal_at_1e8": true,
+    "G4_multi_target_reaches_inside_surviving_eps_3e9_to_3e8_corridor": true,
+    "all_gates_passed": true
+  },
+  "winner": "SuperCDMS_HV_Si28",
+  "350MeV_summary": {
+    "DarkSide20k_Ar40": {
+      "E_R_max": 0.301,
+      "elastic_ok": false,
+      "DM_Mig_1e8": 232.0,
+      "8B_CEvNS_el": 32809.24,
+      "8B_Mig": 99.576,
+      "best_eps": 3.59e-09,
+      "best_ch": "Migdal_Ne_ge_2"
+    },
+    "XENONnT_LZ_Xe131": {
+      "E_R_max": 0.095,
+      "elastic_ok": false,
+      "DM_Mig_1e8": 5.6,
+      "8B_CEvNS_el": 4111.28,
+      "8B_Mig": 1.973,
+      "best_eps": 8.66e-09,
+      "best_ch": "Migdal_Ne_ge_2"
+    },
+    "SuperCDMS_HV_Si28": {
+      "E_R_max": 0.422,
+      "elastic_ok": true,
+      "DM_Mig_1e8": 0.4,
+      "8B_CEvNS_el": 13.56,
+      "8B_Mig": 0.065,
+      "best_eps": 1.33e-09,
+      "best_ch": "elastic_nuclear_recoil"
+    },
+    "SuperCDMS_Ge73": {
+      "E_R_max": 0.169,
+      "elastic_ok": true,
+      "DM_Mig_1e8": 0.4,
+      "8B_CEvNS_el": 86.26,
+      "8B_Mig": 0.149,
+      "best_eps": 7.61e-09,
+      "best_ch": "elastic_nuclear_recoil"
+    }
+  }
+}

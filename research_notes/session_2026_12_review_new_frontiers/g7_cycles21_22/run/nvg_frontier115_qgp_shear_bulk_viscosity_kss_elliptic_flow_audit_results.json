@@ -1,0 +1,124 @@
+{
+  "KSS_bound_1_over_4pi": 0.07957747154594767,
+  "chi2_v2_3bins": 0.7216796638036224,
+  "evidence_weight": 0.0,
+  "frontier_id": "FRONTIER115_QGP_SHEAR_BULK_VISCOSITY_V2",
+  "gates": {
+    "G1_negative_controls_conformal_zeta_zero_and_ideal_v2_unity": true,
+    "G2_kss_bound_satisfied_everywhere_with_near_Tc_minimum": true,
+    "G3_bulk_viscosity_peaks_at_crossover_between_0p10_and_0p35": true,
+    "G4_viscous_v2_matches_heavy_ion_benchmarks_chi2_lt_3": true,
+    "all_gates_passed": true
+  },
+  "honest_verdict": [
+    "Two-condensate NVG transport preserves Kovtun-Son-Starinets eta/s >= 1/(4pi) = 0.07958 at all T in [100, 450] MeV, reaching min eta/s = 0.1116 at Tc = 156.5 MeV while trace-anomaly softening (c_s^2 = 0.122) produces a sharp bulk-viscosity peak zeta/s = 0.1739 near Tc.",
+    "Viscous damping factor 0.856 (at T_eff=190 MeV) brings ideal hydrodynamic v2(p_T) into chi2 = 0.722 agreement with 20-30% mid-central heavy-ion benchmarks."
+  ],
+  "negative_controls": {
+    "conformal_zeta_over_s": 0.0,
+    "zero_visc_v2_ratio": 1.0
+  },
+  "observed_likelihood": null,
+  "schema_version": "nvg_frontier115_qgp_shear_bulk_viscosity_kss_elliptic_flow_audit.v1",
+  "source_path": "run/nvg_frontier115_qgp_shear_bulk_viscosity_kss_elliptic_flow_audit.py",
+  "source_sha256": "30ac61f89ce4f038805229e5863ba3a8407bd9c69cb250579e605b0da068eee0",
+  "status": "PASS_QGP_SHEAR_BULK_VISCOSITY_V2_ZERO_EVIDENCE",
+  "temperature_scan": [
+    {
+      "T_MeV": 100.0,
+      "c_s2": 0.2051530171860077,
+      "eta_over_s": 0.13900474302029212,
+      "v2_over_v2_ideal": 0.8280006183331241,
+      "zeta_over_s": 0.07765174381068303
+    },
+    {
+      "T_MeV": 120.0,
+      "c_s2": 0.16549918110520795,
+      "eta_over_s": 0.12520991395917758,
+      "v2_over_v2_ideal": 0.8271464263437126,
+      "zeta_over_s": 0.11991632555780464
+    },
+    {
+      "T_MeV": 140.0,
+      "c_s2": 0.12282069581246413,
+      "eta_over_s": 0.11540465604871741,
+      "v2_over_v2_ideal": 0.8194505504908893,
+      "zeta_over_s": 0.17388358803897885
+    },
+    {
+      "T_MeV": 156.5,
+      "c_s2": 0.12244932634987467,
+      "eta_over_s": 0.11157747154594767,
+      "v2_over_v2_ideal": 0.8242101600861772,
+      "zeta_over_s": 0.16871073701144776
+    },
+    {
+      "T_MeV": 175.0,
+      "c_s2": 0.17626613786739947,
+      "eta_over_s": 0.11650640147797085,
+      "v2_over_v2_ideal": 0.841476654129286,
+      "zeta_over_s": 0.09772365096867006
+    },
+    {
+      "T_MeV": 200.0,
+      "c_s2": 0.27649612256590356,
+      "eta_over_s": 0.12582445518201,
+      "v2_over_v2_ideal": 0.8596036525338095,
+      "zeta_over_s": 0.013820046044855042
+    },
+    {
+      "T_MeV": 250.0,
+      "c_s2": 0.3325896499512616,
+      "eta_over_s": 0.14570167676635493,
+      "v2_over_v2_ideal": 0.8459318709728586,
+      "zeta_over_s": 2.739804792371181e-06
+    },
+    {
+      "T_MeV": 300.0,
+      "c_s2": 0.33333177037697675,
+      "eta_over_s": 0.16476521180866124,
+      "v2_over_v2_ideal": 0.8292172957773375,
+      "zeta_over_s": 1.3684790091579515e-11
+    },
+    {
+      "T_MeV": 350.0,
+      "c_s2": 0.33333329967620595,
+      "eta_over_s": 0.18244683938743947,
+      "v2_over_v2_ideal": 0.8142934232439508,
+      "zeta_over_s": 7.026990293876911e-15
+    },
+    {
+      "T_MeV": 450.0,
+      "c_s2": 0.3333333333067339,
+      "eta_over_s": 0.2138540633761758,
+      "v2_over_v2_ideal": 0.7890681991607028,
+      "zeta_over_s": 5.1444595513628586e-21
+    }
+  ],
+  "v2_pt_benchmarks": [
+    {
+      "err": 0.005,
+      "pT_GeV": 0.6,
+      "v2_ALICE_STAR_ref": 0.056,
+      "v2_NVG_viscous": 0.05820493126167682,
+      "v2_ideal": 0.068,
+      "z_score": 0.44098625233536387
+    },
+    {
+      "err": 0.009,
+      "pT_GeV": 1.2,
+      "v2_ALICE_STAR_ref": 0.109,
+      "v2_NVG_viscous": 0.11298604303737265,
+      "v2_ideal": 0.132,
+      "z_score": 0.44289367081918396
+    },
+    {
+      "err": 0.014,
+      "pT_GeV": 2.0,
+      "v2_ALICE_STAR_ref": 0.158,
+      "v2_NVG_viscous": 0.166055245070078,
+      "v2_ideal": 0.194,
+      "z_score": 0.5753746478627134
+    }
+  ]
+}

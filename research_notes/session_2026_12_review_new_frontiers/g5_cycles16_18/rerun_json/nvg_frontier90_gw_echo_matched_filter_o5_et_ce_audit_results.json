@@ -1,0 +1,929 @@
+{
+  "ell_NVG_km": 2.2016728785467903,
+  "evidence_weight": 0.0,
+  "frontier_id": "FRONTIER90_GW_ECHO_MATCHED_FILTER_O4_O5_ET_CE",
+  "gates": {
+    "G1_zero_reflectivity_negative_control_exact_zero": true,
+    "G2_horizonful_events_strictly_zero_classical_echo_honest_nogo": true,
+    "G3_gw230529_4p8Msun_has_gt10x_larger_QNM_shift_than_25p6Msun": true,
+    "G4_nearby_40Mpc_massgap_echo_detected_by_ET_CE_while_O4_and_201Mpc_need_stacking": true,
+    "G5_detector_hierarchy_O4_lt_O5_lt_ET_lt_CE": true,
+    "all_gates_passed": true
+  },
+  "honest_verdict": [
+    "Honest horizon split at ell_NVG = 2.2017 km: nominal GW230529 (4.80 M_sun, a_*=0.65) and GW190814's 25.6 M_sun final remnant BOTH lie above M_crit(a_*) and possess regular event horizons -> classical cavity echo SNR = 0.0 (No-Go). Instead, GW230529 shows a +0.80% QNM frequency stiffening and 1.86% damping shift vs GR (vs only +0.0272% on the 25.6 M_sun GW190814 remnant).",
+    "Honest kHz shot-noise boundary for horizonless echoes: because 1.85-4.80 M_sun ringdowns sit at 4.4-7.1 kHz above the 200 Hz seismic/thermal trough, aLIGO O4 gets echo SNR < 0.5 even at 40 Mpc, and a 201 Mpc event like GW230529 (even if spin-lifted at a_*=0.88, R=0.85) reaches only rho_echo = 3.15 in CE (requiring coherent stacking). Conversely, a nearby 40 Mpc spin-lifted mass-gap remnant (4.80 M_sun, a_*=0.88, dt_echo=1.260 ms, f_comb=794 Hz) reaches rho_echo = 8.8 (ET-D) and 15.8 (CE 40km) at R=0.85."
+  ],
+  "horizonful_honest_benchmarks": {
+    "GW190814_secondary_lowSpin_2p59Msun_a0p20_241Mpc": {
+      "D_L_Mpc": 241.0,
+      "M_Msun": 2.59,
+      "a_over_M": 0.2,
+      "delta_f_QNM_rel": 0.02954877698455996,
+      "delta_tau_QNM_rel": 0.08131288049587605,
+      "detectors": {
+        "CE_40km": {
+          "echo_SNR_ge_5": false,
+          "mismatch_NVG_vs_GR": 0.018669585854846016,
+          "rho_GR_ringdown": 0.040833525540247745,
+          "rho_NVG_total": 0.048771481199502274,
+          "rho_echo_comb_only": 0.0
+        },
+        "ET_D": {
+          "echo_SNR_ge_5": false,
+          "mismatch_NVG_vs_GR": 0.0188028438841904,
+          "rho_GR_ringdown": 0.02266124867111543,
+          "rho_NVG_total": 0.027055235965364716,
+          "rho_echo_comb_only": 0.0
+        },
+        "LIGO_Asharp_O5": {
+          "echo_SNR_ge_5": false,
+          "mismatch_NVG_vs_GR": 0.01952325009048239,
+          "rho_GR_ringdown": 0.002640659532000513,
+          "rho_NVG_total": 0.003145928055312526,
+          "rho_echo_comb_only": 0.0
+        },
+        "aLIGO_O4": {
+          "echo_SNR_ge_5": false,
+          "mismatch_NVG_vs_GR": 0.019826079104969585,
+          "rho_GR_ringdown": 0.0009518731304821871,
+          "rho_NVG_total": 0.0011330029566648512,
+          "rho_echo_comb_only": 0.0
+        }
+      },
+      "dt_echo_ms": 0.0,
+      "f_QNM_GR_Hz": 5070.921069169767,
+      "f_QNM_NVG_Hz": 5220.760584948971,
+      "f_comb_spacing_Hz": 0.0,
+      "h0_ringdown": 1.9759529164730615e-22,
+      "is_horizonless": false,
+      "l_tilde": 0.5756821986609605,
+      "reflectivity_R": 0.0,
+      "tau_QNM_GR_ms": 0.14162825398291295,
+      "tau_QNM_NVG_ms": 0.15314445527386517
+    },
+    "GW190814_total_remnant_25p6Msun_a0p28_241Mpc": {
+      "D_L_Mpc": 241.0,
+      "M_Msun": 25.6,
+      "a_over_M": 0.28,
+      "delta_f_QNM_rel": 0.00027230504677567467,
+      "delta_tau_QNM_rel": 0.0006032838379534838,
+      "detectors": {
+        "CE_40km": {
+          "echo_SNR_ge_5": false,
+          "mismatch_NVG_vs_GR": 2.790691885357077e-07,
+          "rho_GR_ringdown": 154.34590769986139,
+          "rho_NVG_total": 154.4159118855405,
+          "rho_echo_comb_only": 0.0
+        },
+        "ET_D": {
+          "echo_SNR_ge_5": false,
+          "mismatch_NVG_vs_GR": 2.7970791760534297e-07,
+          "rho_GR_ringdown": 90.7780321003022,
+          "rho_NVG_total": 90.81758072762982,
+          "rho_echo_comb_only": 0.0
+        },
+        "LIGO_Asharp_O5": {
+          "echo_SNR_ge_5": false,
+          "mismatch_NVG_vs_GR": 2.7826892357030175e-07,
+          "rho_GR_ringdown": 13.143437087398123,
+          "rho_NVG_total": 13.14808525659844,
+          "rho_echo_comb_only": 0.0
+        },
+        "aLIGO_O4": {
+          "echo_SNR_ge_5": false,
+          "mismatch_NVG_vs_GR": 2.7362684040799223e-07,
+          "rho_GR_ringdown": 5.057515124757113,
+          "rho_NVG_total": 5.059164594388172,
+          "rho_echo_comb_only": 0.0
+        }
+      },
+      "dt_echo_ms": 0.0,
+      "f_QNM_GR_Hz": 532.4675367756902,
+      "f_QNM_NVG_Hz": 532.6125303731984,
+      "f_comb_spacing_Hz": 0.0,
+      "h0_ringdown": 1.9170946282926903e-21,
+      "is_horizonless": false,
+      "l_tilde": 0.05824284744265186,
+      "reflectivity_R": 0.0,
+      "tau_QNM_GR_ms": 1.3993002570301316,
+      "tau_QNM_NVG_ms": 1.400144432259642
+    },
+    "GW230529_nominal_4p80Msun_a0p65_201Mpc": {
+      "D_L_Mpc": 201.0,
+      "M_Msun": 4.8,
+      "a_over_M": 0.65,
+      "delta_f_QNM_rel": 0.007971763354632,
+      "delta_tau_QNM_rel": 0.018574849918250737,
+      "detectors": {
+        "CE_40km": {
+          "echo_SNR_ge_5": false,
+          "mismatch_NVG_vs_GR": 0.0006805215299789946,
+          "rho_GR_ringdown": 0.6135707043114764,
+          "rho_NVG_total": 0.6329459594721519,
+          "rho_echo_comb_only": 0.0
+        },
+        "ET_D": {
+          "echo_SNR_ge_5": false,
+          "mismatch_NVG_vs_GR": 0.0006807635801342471,
+          "rho_GR_ringdown": 0.34056885477376225,
+          "rho_NVG_total": 0.3513087368293029,
+          "rho_echo_comb_only": 0.0
+        },
+        "LIGO_Asharp_O5": {
+          "echo_SNR_ge_5": false,
+          "mismatch_NVG_vs_GR": 0.000681827353508857,
+          "rho_GR_ringdown": 0.039584338101196624,
+          "rho_NVG_total": 0.04082827849277371,
+          "rho_echo_comb_only": 0.0
+        },
+        "aLIGO_O4": {
+          "echo_SNR_ge_5": false,
+          "mismatch_NVG_vs_GR": 0.0006822026952492122,
+          "rho_GR_ringdown": 0.014243004989171774,
+          "rho_NVG_total": 0.014690294095244529,
+          "rho_echo_comb_only": 0.0
+        }
+      },
+      "dt_echo_ms": 0.0,
+      "f_QNM_GR_Hz": 3512.72175354016,
+      "f_QNM_NVG_Hz": 3540.72434009005,
+      "f_comb_spacing_Hz": 0.0,
+      "h0_ringdown": 3.875162010064832e-22,
+      "is_horizonless": false,
+      "l_tilde": 0.31062851969414323,
+      "reflectivity_R": 0.0,
+      "tau_QNM_GR_ms": 0.27687825066757354,
+      "tau_QNM_NVG_ms": 0.28202122261935153
+    }
+  },
+  "horizonless_echo_benchmarks": {
+    "BNS_remnant_1p85Msun_200Mpc": {
+      "R_0.30": {
+        "D_L_Mpc": 200.0,
+        "M_Msun": 1.85,
+        "a_over_M": 0.2,
+        "delta_f_QNM_rel": 0.0,
+        "delta_tau_QNM_rel": 0.0,
+        "detectors": {
+          "CE_40km": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.4683830323434748,
+            "rho_GR_ringdown": 0.012271524040246043,
+            "rho_NVG_total": 0.03747109033300626,
+            "rho_echo_comb_only": 0.03288808516286632
+          },
+          "ET_D": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.46383200381052636,
+            "rho_GR_ringdown": 0.006888277993803435,
+            "rho_NVG_total": 0.02096686067137121,
+            "rho_echo_comb_only": 0.018341033069180123
+          },
+          "LIGO_Asharp_O5": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.4307082754579741,
+            "rho_GR_ringdown": 0.0008528232383779722,
+            "rho_NVG_total": 0.0025585963352509314,
+            "rho_echo_comb_only": 0.002193849967279153
+          },
+          "aLIGO_O4": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.4157728641684215,
+            "rho_GR_ringdown": 0.0003149567642339343,
+            "rho_NVG_total": 0.0009401122394557174,
+            "rho_echo_comb_only": 0.0007993573163874607
+          }
+        },
+        "dt_echo_ms": 0.33636346793205296,
+        "f_QNM_GR_Hz": 7099.289496837673,
+        "f_QNM_NVG_Hz": 7099.289496837673,
+        "f_comb_spacing_Hz": 2972.9744616677717,
+        "h0_ringdown": 1.700730903107171e-22,
+        "is_horizonless": true,
+        "l_tilde": 0.8059550781253446,
+        "reflectivity_R": 0.3,
+        "tau_QNM_GR_ms": 0.10116303855922354,
+        "tau_QNM_NVG_ms": 0.10116303855922354
+      },
+      "R_0.60": {
+        "D_L_Mpc": 200.0,
+        "M_Msun": 1.85,
+        "a_over_M": 0.2,
+        "delta_f_QNM_rel": 0.0,
+        "delta_tau_QNM_rel": 0.0,
+        "detectors": {
+          "CE_40km": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.6626026316438015,
+            "rho_GR_ringdown": 0.012271524040246043,
+            "rho_NVG_total": 0.08370818778417749,
+            "rho_echo_comb_only": 0.0807518677921621
+          },
+          "ET_D": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.6593056799819262,
+            "rho_GR_ringdown": 0.006888277993803435,
+            "rho_NVG_total": 0.046599353712706966,
+            "rho_echo_comb_only": 0.04489675661669545
+          },
+          "LIGO_Asharp_O5": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.6323313314306334,
+            "rho_GR_ringdown": 0.0008528232383779722,
+            "rho_NVG_total": 0.0055248273795600435,
+            "rho_echo_comb_only": 0.005281861945063282
+          },
+          "aLIGO_O4": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.6191690259944089,
+            "rho_GR_ringdown": 0.0003149567642339343,
+            "rho_NVG_total": 0.0020061420521957276,
+            "rho_echo_comb_only": 0.0019113766427825334
+          }
+        },
+        "dt_echo_ms": 0.33636346793205296,
+        "f_QNM_GR_Hz": 7099.289496837673,
+        "f_QNM_NVG_Hz": 7099.289496837673,
+        "f_comb_spacing_Hz": 2972.9744616677717,
+        "h0_ringdown": 1.700730903107171e-22,
+        "is_horizonless": true,
+        "l_tilde": 0.8059550781253446,
+        "reflectivity_R": 0.6,
+        "tau_QNM_GR_ms": 0.10116303855922354,
+        "tau_QNM_NVG_ms": 0.10116303855922354
+      },
+      "R_0.85": {
+        "D_L_Mpc": 200.0,
+        "M_Msun": 1.85,
+        "a_over_M": 0.2,
+        "delta_f_QNM_rel": 0.0,
+        "delta_tau_QNM_rel": 0.0,
+        "detectors": {
+          "CE_40km": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.7974262563432616,
+            "rho_GR_ringdown": 0.012271524040246043,
+            "rho_NVG_total": 0.1757712515339457,
+            "rho_echo_comb_only": 0.17400555074035798
+          },
+          "ET_D": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.7955868205048663,
+            "rho_GR_ringdown": 0.006888277993803435,
+            "rho_NVG_total": 0.09758252430936967,
+            "rho_echo_comb_only": 0.09656430591101171
+          },
+          "LIGO_Asharp_O5": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.779399565425928,
+            "rho_GR_ringdown": 0.0008528232383779722,
+            "rho_NVG_total": 0.011394899181519869,
+            "rho_echo_comb_only": 0.011248536701314545
+          },
+          "aLIGO_O4": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.770863735958291,
+            "rho_GR_ringdown": 0.0003149567642339343,
+            "rho_NVG_total": 0.00411165929672714,
+            "rho_echo_comb_only": 0.0040542746333119516
+          }
+        },
+        "dt_echo_ms": 0.33636346793205296,
+        "f_QNM_GR_Hz": 7099.289496837673,
+        "f_QNM_NVG_Hz": 7099.289496837673,
+        "f_comb_spacing_Hz": 2972.9744616677717,
+        "h0_ringdown": 1.700730903107171e-22,
+        "is_horizonless": true,
+        "l_tilde": 0.8059550781253446,
+        "reflectivity_R": 0.85,
+        "tau_QNM_GR_ms": 0.10116303855922354,
+        "tau_QNM_NVG_ms": 0.10116303855922354
+      }
+    },
+    "BNS_remnant_1p85Msun_40Mpc": {
+      "R_0.30": {
+        "D_L_Mpc": 40.0,
+        "M_Msun": 1.85,
+        "a_over_M": 0.2,
+        "delta_f_QNM_rel": 0.0,
+        "delta_tau_QNM_rel": 0.0,
+        "detectors": {
+          "CE_40km": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.4683830323434748,
+            "rho_GR_ringdown": 0.06135762020123021,
+            "rho_NVG_total": 0.18735545166503131,
+            "rho_echo_comb_only": 0.16444042581433163
+          },
+          "ET_D": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.46383200381052625,
+            "rho_GR_ringdown": 0.03444138996901717,
+            "rho_NVG_total": 0.10483430335685605,
+            "rho_echo_comb_only": 0.09170516534590062
+          },
+          "LIGO_Asharp_O5": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.4307082754579743,
+            "rho_GR_ringdown": 0.004264116191889861,
+            "rho_NVG_total": 0.012792981676254658,
+            "rho_echo_comb_only": 0.010969249836395767
+          },
+          "aLIGO_O4": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.41577286416842163,
+            "rho_GR_ringdown": 0.0015747838211696713,
+            "rho_NVG_total": 0.004700561197278587,
+            "rho_echo_comb_only": 0.003996786581937304
+          }
+        },
+        "dt_echo_ms": 0.33636346793205296,
+        "f_QNM_GR_Hz": 7099.289496837673,
+        "f_QNM_NVG_Hz": 7099.289496837673,
+        "f_comb_spacing_Hz": 2972.9744616677717,
+        "h0_ringdown": 8.503654515535856e-22,
+        "is_horizonless": true,
+        "l_tilde": 0.8059550781253446,
+        "reflectivity_R": 0.3,
+        "tau_QNM_GR_ms": 0.10116303855922354,
+        "tau_QNM_NVG_ms": 0.10116303855922354
+      },
+      "R_0.60": {
+        "D_L_Mpc": 40.0,
+        "M_Msun": 1.85,
+        "a_over_M": 0.2,
+        "delta_f_QNM_rel": 0.0,
+        "delta_tau_QNM_rel": 0.0,
+        "detectors": {
+          "CE_40km": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.6626026316438015,
+            "rho_GR_ringdown": 0.06135762020123021,
+            "rho_NVG_total": 0.41854093892088745,
+            "rho_echo_comb_only": 0.4037593389608105
+          },
+          "ET_D": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.6593056799819262,
+            "rho_GR_ringdown": 0.03444138996901717,
+            "rho_NVG_total": 0.2329967685635348,
+            "rho_echo_comb_only": 0.22448378308347727
+          },
+          "LIGO_Asharp_O5": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.6323313314306335,
+            "rho_GR_ringdown": 0.004264116191889861,
+            "rho_NVG_total": 0.027624136897800217,
+            "rho_echo_comb_only": 0.02640930972531641
+          },
+          "aLIGO_O4": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.6191690259944089,
+            "rho_GR_ringdown": 0.0015747838211696713,
+            "rho_NVG_total": 0.010030710260978636,
+            "rho_echo_comb_only": 0.00955688321391267
+          }
+        },
+        "dt_echo_ms": 0.33636346793205296,
+        "f_QNM_GR_Hz": 7099.289496837673,
+        "f_QNM_NVG_Hz": 7099.289496837673,
+        "f_comb_spacing_Hz": 2972.9744616677717,
+        "h0_ringdown": 8.503654515535856e-22,
+        "is_horizonless": true,
+        "l_tilde": 0.8059550781253446,
+        "reflectivity_R": 0.6,
+        "tau_QNM_GR_ms": 0.10116303855922354,
+        "tau_QNM_NVG_ms": 0.10116303855922354
+      },
+      "R_0.85": {
+        "D_L_Mpc": 40.0,
+        "M_Msun": 1.85,
+        "a_over_M": 0.2,
+        "delta_f_QNM_rel": 0.0,
+        "delta_tau_QNM_rel": 0.0,
+        "detectors": {
+          "CE_40km": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.7974262563432615,
+            "rho_GR_ringdown": 0.06135762020123021,
+            "rho_NVG_total": 0.8788562576697286,
+            "rho_echo_comb_only": 0.87002775370179
+          },
+          "ET_D": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.7955868205048663,
+            "rho_GR_ringdown": 0.03444138996901717,
+            "rho_NVG_total": 0.4879126215468484,
+            "rho_echo_comb_only": 0.4828215295550585
+          },
+          "LIGO_Asharp_O5": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.779399565425928,
+            "rho_GR_ringdown": 0.004264116191889861,
+            "rho_NVG_total": 0.05697449590759935,
+            "rho_echo_comb_only": 0.05624268350657273
+          },
+          "aLIGO_O4": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.770863735958291,
+            "rho_GR_ringdown": 0.0015747838211696713,
+            "rho_NVG_total": 0.020558296483635705,
+            "rho_echo_comb_only": 0.020271373166559758
+          }
+        },
+        "dt_echo_ms": 0.33636346793205296,
+        "f_QNM_GR_Hz": 7099.289496837673,
+        "f_QNM_NVG_Hz": 7099.289496837673,
+        "f_comb_spacing_Hz": 2972.9744616677717,
+        "h0_ringdown": 8.503654515535856e-22,
+        "is_horizonless": true,
+        "l_tilde": 0.8059550781253446,
+        "reflectivity_R": 0.85,
+        "tau_QNM_GR_ms": 0.10116303855922354,
+        "tau_QNM_NVG_ms": 0.10116303855922354
+      }
+    },
+    "GW190814_sec_2p59Msun_spinLifted_a0p70_241Mpc": {
+      "R_0.30": {
+        "D_L_Mpc": 241.0,
+        "M_Msun": 2.59,
+        "a_over_M": 0.7,
+        "delta_f_QNM_rel": 0.02954877698455971,
+        "delta_tau_QNM_rel": 0.08131288049587614,
+        "detectors": {
+          "CE_40km": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.254379929439406,
+            "rho_GR_ringdown": 0.032510384559891824,
+            "rho_NVG_total": 0.09870067189880832,
+            "rho_echo_comb_only": 0.07466249860342106
+          },
+          "ET_D": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.25465502157273145,
+            "rho_GR_ringdown": 0.018040611671118503,
+            "rho_NVG_total": 0.05473610281101865,
+            "rho_echo_comb_only": 0.04139923535525848
+          },
+          "LIGO_Asharp_O5": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.2553125749742903,
+            "rho_GR_ringdown": 0.002104110621732359,
+            "rho_NVG_total": 0.006362832037441526,
+            "rho_echo_comb_only": 0.004806888562420075
+          },
+          "aLIGO_O4": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.25539899285872836,
+            "rho_GR_ringdown": 0.0007589656567105232,
+            "rho_NVG_total": 0.002291980390973775,
+            "rho_echo_comb_only": 0.0017304965758235926
+          }
+        },
+        "dt_echo_ms": 0.37480541132993084,
+        "f_QNM_GR_Hz": 6761.828694981687,
+        "f_QNM_NVG_Hz": 6961.632463097497,
+        "f_comb_spacing_Hz": 2668.0511267211336,
+        "h0_ringdown": 1.7111494229713262e-22,
+        "is_horizonless": true,
+        "l_tilde": 0.5756821986609605,
+        "reflectivity_R": 0.3,
+        "tau_QNM_GR_ms": 0.152736297315144,
+        "tau_QNM_NVG_ms": 0.1651557256061129
+      },
+      "R_0.60": {
+        "D_L_Mpc": 241.0,
+        "M_Msun": 2.59,
+        "a_over_M": 0.7,
+        "delta_f_QNM_rel": 0.02954877698455971,
+        "delta_tau_QNM_rel": 0.08131288049587614,
+        "detectors": {
+          "CE_40km": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.46668046863967005,
+            "rho_GR_ringdown": 0.032510384559891824,
+            "rho_NVG_total": 0.21290478807817656,
+            "rho_echo_comb_only": 0.1959065179416512
+          },
+          "ET_D": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.4667188769156724,
+            "rho_GR_ringdown": 0.018040611671118503,
+            "rho_NVG_total": 0.1180352127790061,
+            "rho_echo_comb_only": 0.10860233763641049
+          },
+          "LIGO_Asharp_O5": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.4660114898345432,
+            "rho_GR_ringdown": 0.002104110621732359,
+            "rho_NVG_total": 0.013692866962632968,
+            "rho_echo_comb_only": 0.012591122580135228
+          },
+          "aLIGO_O4": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.4653524230632252,
+            "rho_GR_ringdown": 0.0007589656567105232,
+            "rho_NVG_total": 0.004927691101771071,
+            "rho_echo_comb_only": 0.004529822265353562
+          }
+        },
+        "dt_echo_ms": 0.37480541132993084,
+        "f_QNM_GR_Hz": 6761.828694981687,
+        "f_QNM_NVG_Hz": 6961.632463097497,
+        "f_comb_spacing_Hz": 2668.0511267211336,
+        "h0_ringdown": 1.7111494229713262e-22,
+        "is_horizonless": true,
+        "l_tilde": 0.5756821986609605,
+        "reflectivity_R": 0.6,
+        "tau_QNM_GR_ms": 0.152736297315144,
+        "tau_QNM_NVG_ms": 0.1651557256061129
+      },
+      "R_0.85": {
+        "D_L_Mpc": 241.0,
+        "M_Msun": 2.59,
+        "a_over_M": 0.7,
+        "delta_f_QNM_rel": 0.02954877698455971,
+        "delta_tau_QNM_rel": 0.08131288049587614,
+        "detectors": {
+          "CE_40km": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.6682779378695681,
+            "rho_GR_ringdown": 0.032510384559891824,
+            "rho_NVG_total": 0.4517427230953822,
+            "rho_echo_comb_only": 0.44127321486397963
+          },
+          "ET_D": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.6682338151602141,
+            "rho_GR_ringdown": 0.018040611671118503,
+            "rho_NVG_total": 0.2504254955466032,
+            "rho_echo_comb_only": 0.24461582951283262
+          },
+          "LIGO_Asharp_O5": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.66741626068753,
+            "rho_GR_ringdown": 0.002104110621732359,
+            "rho_NVG_total": 0.02903501128184576,
+            "rho_echo_comb_only": 0.028356995806564395
+          },
+          "aLIGO_O4": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.6665392568593529,
+            "rho_GR_ringdown": 0.0007589656567105232,
+            "rho_NVG_total": 0.010446492489555089,
+            "rho_echo_comb_only": 0.010201566567266495
+          }
+        },
+        "dt_echo_ms": 0.37480541132993084,
+        "f_QNM_GR_Hz": 6761.828694981687,
+        "f_QNM_NVG_Hz": 6961.632463097497,
+        "f_comb_spacing_Hz": 2668.0511267211336,
+        "h0_ringdown": 1.7111494229713262e-22,
+        "is_horizonless": true,
+        "l_tilde": 0.5756821986609605,
+        "reflectivity_R": 0.85,
+        "tau_QNM_GR_ms": 0.152736297315144,
+        "tau_QNM_NVG_ms": 0.1651557256061129
+      }
+    },
+    "GW230529_highSpin_4p80Msun_a0p88_201Mpc": {
+      "R_0.30": {
+        "D_L_Mpc": 201.0,
+        "M_Msun": 4.8,
+        "a_over_M": 0.88,
+        "delta_f_QNM_rel": 0.007971763354632247,
+        "delta_tau_QNM_rel": 0.01857484991825097,
+        "detectors": {
+          "CE_40km": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.22747575607605663,
+            "rho_GR_ringdown": 0.665690286726513,
+            "rho_NVG_total": 0.9352356202819255,
+            "rho_echo_comb_only": 0.5949723662976757
+          },
+          "ET_D": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.22751606367854837,
+            "rho_GR_ringdown": 0.36917198077316693,
+            "rho_NVG_total": 0.5186616783707838,
+            "rho_echo_comb_only": 0.3299807873790392
+          },
+          "LIGO_Asharp_O5": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.22774241499016823,
+            "rho_GR_ringdown": 0.04280698915247924,
+            "rho_NVG_total": 0.06015153057945184,
+            "rho_echo_comb_only": 0.03828447467757008
+          },
+          "aLIGO_O4": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.227846764828196,
+            "rho_GR_ringdown": 0.015394773011164596,
+            "rho_NVG_total": 0.021634502246851418,
+            "rho_echo_comb_only": 0.013772200551182086
+          }
+        },
+        "dt_echo_ms": 1.260223031642481,
+        "f_QNM_GR_Hz": 4402.544837433022,
+        "f_QNM_NVG_Hz": 4437.640883035196,
+        "f_comb_spacing_Hz": 793.5103349894141,
+        "h0_ringdown": 3.461464206822853e-22,
+        "is_horizonless": true,
+        "l_tilde": 0.31062851969414323,
+        "reflectivity_R": 0.3,
+        "tau_QNM_GR_ms": 0.3416144308124483,
+        "tau_QNM_NVG_ms": 0.3479598675946982
+      },
+      "R_0.60": {
+        "D_L_Mpc": 201.0,
+        "M_Msun": 4.8,
+        "a_over_M": 0.88,
+        "delta_f_QNM_rel": 0.007971763354632247,
+        "delta_tau_QNM_rel": 0.01857484991825097,
+        "detectors": {
+          "CE_40km": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.5366148058418375,
+            "rho_GR_ringdown": 0.665690286726513,
+            "rho_NVG_total": 1.645760481320456,
+            "rho_echo_comb_only": 1.4609166809762826
+          },
+          "ET_D": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.536652830447149,
+            "rho_GR_ringdown": 0.36917198077316693,
+            "rho_NVG_total": 0.9127200430324378,
+            "rho_echo_comb_only": 0.8102225160469294
+          },
+          "LIGO_Asharp_O5": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.5368608535453078,
+            "rho_GR_ringdown": 0.04280698915247924,
+            "rho_NVG_total": 0.1058645961550445,
+            "rho_echo_comb_only": 0.09398627782810645
+          },
+          "aLIGO_O4": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.5369607992109113,
+            "rho_GR_ringdown": 0.015394773011164596,
+            "rho_NVG_total": 0.03807865545233386,
+            "rho_echo_comb_only": 0.03380793537430671
+          }
+        },
+        "dt_echo_ms": 1.260223031642481,
+        "f_QNM_GR_Hz": 4402.544837433022,
+        "f_QNM_NVG_Hz": 4437.640883035196,
+        "f_comb_spacing_Hz": 793.5103349894141,
+        "h0_ringdown": 3.461464206822853e-22,
+        "is_horizonless": true,
+        "l_tilde": 0.31062851969414323,
+        "reflectivity_R": 0.6,
+        "tau_QNM_GR_ms": 0.3416144308124483,
+        "tau_QNM_NVG_ms": 0.3479598675946982
+      },
+      "R_0.85": {
+        "D_L_Mpc": 201.0,
+        "M_Msun": 4.8,
+        "a_over_M": 0.88,
+        "delta_f_QNM_rel": 0.007971763354632247,
+        "delta_tau_QNM_rel": 0.01857484991825097,
+        "detectors": {
+          "CE_40km": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.7547389580226138,
+            "rho_GR_ringdown": 0.665690286726513,
+            "rho_NVG_total": 3.247710084159904,
+            "rho_echo_comb_only": 3.1509242557022596
+          },
+          "ET_D": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.7547606372791861,
+            "rho_GR_ringdown": 0.36917198077316693,
+            "rho_NVG_total": 1.8011382543487742,
+            "rho_echo_comb_only": 1.7474694838081875
+          },
+          "LIGO_Asharp_O5": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.7548725029069353,
+            "rho_GR_ringdown": 0.04280698915247924,
+            "rho_NVG_total": 0.20890674993104244,
+            "rho_echo_comb_only": 0.2026868921578976
+          },
+          "aLIGO_O4": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.7549232403500616,
+            "rho_GR_ringdown": 0.015394773011164596,
+            "rho_NVG_total": 0.07514206542110032,
+            "rho_echo_comb_only": 0.07290569621859423
+          }
+        },
+        "dt_echo_ms": 1.260223031642481,
+        "f_QNM_GR_Hz": 4402.544837433022,
+        "f_QNM_NVG_Hz": 4437.640883035196,
+        "f_comb_spacing_Hz": 793.5103349894141,
+        "h0_ringdown": 3.461464206822853e-22,
+        "is_horizonless": true,
+        "l_tilde": 0.31062851969414323,
+        "reflectivity_R": 0.85,
+        "tau_QNM_GR_ms": 0.3416144308124483,
+        "tau_QNM_NVG_ms": 0.3479598675946982
+      }
+    },
+    "MassGap_4p80Msun_spinLifted_a0p88_40Mpc": {
+      "R_0.30": {
+        "D_L_Mpc": 40.0,
+        "M_Msun": 4.8,
+        "a_over_M": 0.88,
+        "delta_f_QNM_rel": 0.007971763354632247,
+        "delta_tau_QNM_rel": 0.01857484991825097,
+        "detectors": {
+          "CE_40km": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.22747575607605675,
+            "rho_GR_ringdown": 3.3450936908007276,
+            "rho_NVG_total": 4.699558991916676,
+            "rho_echo_comb_only": 2.9897361406458205
+          },
+          "ET_D": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.2275160636785486,
+            "rho_GR_ringdown": 1.8550892033851643,
+            "rho_NVG_total": 2.606274933813189,
+            "rho_echo_comb_only": 1.6581534565796718
+          },
+          "LIGO_Asharp_O5": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.22774241499016823,
+            "rho_GR_ringdown": 0.2151051204912082,
+            "rho_NVG_total": 0.30226144116174547,
+            "rho_echo_comb_only": 0.19237948525478965
+          },
+          "aLIGO_O4": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.22784676482819577,
+            "rho_GR_ringdown": 0.07735873438110209,
+            "rho_NVG_total": 0.10871337379042838,
+            "rho_echo_comb_only": 0.06920530776969
+          }
+        },
+        "dt_echo_ms": 1.260223031642481,
+        "f_QNM_GR_Hz": 4402.544837433022,
+        "f_QNM_NVG_Hz": 4437.640883035196,
+        "f_comb_spacing_Hz": 793.5103349894141,
+        "h0_ringdown": 1.7393857639284835e-21,
+        "is_horizonless": true,
+        "l_tilde": 0.31062851969414323,
+        "reflectivity_R": 0.3,
+        "tau_QNM_GR_ms": 0.3416144308124483,
+        "tau_QNM_NVG_ms": 0.3479598675946982
+      },
+      "R_0.60": {
+        "D_L_Mpc": 40.0,
+        "M_Msun": 4.8,
+        "a_over_M": 0.88,
+        "delta_f_QNM_rel": 0.007971763354632247,
+        "delta_tau_QNM_rel": 0.01857484991825097,
+        "detectors": {
+          "CE_40km": {
+            "echo_SNR_ge_5": true,
+            "mismatch_NVG_vs_GR": 0.5366148058418374,
+            "rho_GR_ringdown": 3.3450936908007276,
+            "rho_NVG_total": 8.269946418635291,
+            "rho_echo_comb_only": 7.341106321905821
+          },
+          "ET_D": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.536652830447149,
+            "rho_GR_ringdown": 1.8550892033851643,
+            "rho_NVG_total": 4.586418216237999,
+            "rho_echo_comb_only": 4.07136814313582
+          },
+          "LIGO_Asharp_O5": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.5368608535453077,
+            "rho_GR_ringdown": 0.2151051204912082,
+            "rho_NVG_total": 0.5319695956790985,
+            "rho_echo_comb_only": 0.4722810460862349
+          },
+          "aLIGO_O4": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.5369607992109116,
+            "rho_GR_ringdown": 0.07735873438110209,
+            "rho_NVG_total": 0.19134524364797767,
+            "rho_echo_comb_only": 0.16988487525589122
+          }
+        },
+        "dt_echo_ms": 1.260223031642481,
+        "f_QNM_GR_Hz": 4402.544837433022,
+        "f_QNM_NVG_Hz": 4437.640883035196,
+        "f_comb_spacing_Hz": 793.5103349894141,
+        "h0_ringdown": 1.7393857639284835e-21,
+        "is_horizonless": true,
+        "l_tilde": 0.31062851969414323,
+        "reflectivity_R": 0.6,
+        "tau_QNM_GR_ms": 0.3416144308124483,
+        "tau_QNM_NVG_ms": 0.3479598675946982
+      },
+      "R_0.85": {
+        "D_L_Mpc": 40.0,
+        "M_Msun": 4.8,
+        "a_over_M": 0.88,
+        "delta_f_QNM_rel": 0.007971763354632247,
+        "delta_tau_QNM_rel": 0.01857484991825097,
+        "detectors": {
+          "CE_40km": {
+            "echo_SNR_ge_5": true,
+            "mismatch_NVG_vs_GR": 0.754738958022614,
+            "rho_GR_ringdown": 3.3450936908007276,
+            "rho_NVG_total": 16.319743172903518,
+            "rho_echo_comb_only": 15.833394384903855
+          },
+          "ET_D": {
+            "echo_SNR_ge_5": true,
+            "mismatch_NVG_vs_GR": 0.754760637279186,
+            "rho_GR_ringdown": 1.8550892033851643,
+            "rho_NVG_total": 9.050719728102589,
+            "rho_echo_comb_only": 8.781034156136142
+          },
+          "LIGO_Asharp_O5": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.7548725029069353,
+            "rho_GR_ringdown": 0.2151051204912082,
+            "rho_NVG_total": 1.0497564184034882,
+            "rho_echo_comb_only": 1.018501633093435
+          },
+          "aLIGO_O4": {
+            "echo_SNR_ge_5": false,
+            "mismatch_NVG_vs_GR": 0.7549232403500616,
+            "rho_GR_ringdown": 0.07735873438110209,
+            "rho_NVG_total": 0.3775888787410291,
+            "rho_echo_comb_only": 0.36635112349843596
+          }
+        },
+        "dt_echo_ms": 1.260223031642481,
+        "f_QNM_GR_Hz": 4402.544837433022,
+        "f_QNM_NVG_Hz": 4437.640883035196,
+        "f_comb_spacing_Hz": 793.5103349894141,
+        "h0_ringdown": 1.7393857639284835e-21,
+        "is_horizonless": true,
+        "l_tilde": 0.31062851969414323,
+        "reflectivity_R": 0.85,
+        "tau_QNM_GR_ms": 0.3416144308124483,
+        "tau_QNM_NVG_ms": 0.3479598675946982
+      }
+    }
+  },
+  "negative_control_R0": {
+    "D_L_Mpc": 40.0,
+    "M_Msun": 1.85,
+    "a_over_M": 0.2,
+    "delta_f_QNM_rel": 0.0,
+    "delta_tau_QNM_rel": 0.0,
+    "detectors": {
+      "CE_40km": {
+        "echo_SNR_ge_5": false,
+        "mismatch_NVG_vs_GR": 0.0,
+        "rho_GR_ringdown": 0.06135762020123021,
+        "rho_NVG_total": 0.06135762020123021,
+        "rho_echo_comb_only": 0.0
+      },
+      "ET_D": {
+        "echo_SNR_ge_5": false,
+        "mismatch_NVG_vs_GR": 0.0,
+        "rho_GR_ringdown": 0.03444138996901717,
+        "rho_NVG_total": 0.03444138996901717,
+        "rho_echo_comb_only": 0.0
+      },
+      "LIGO_Asharp_O5": {
+        "echo_SNR_ge_5": false,
+        "mismatch_NVG_vs_GR": 3.3306690738754696e-16,
+        "rho_GR_ringdown": 0.004264116191889861,
+        "rho_NVG_total": 0.004264116191889861,
+        "rho_echo_comb_only": 0.0
+      },
+      "aLIGO_O4": {
+        "echo_SNR_ge_5": false,
+        "mismatch_NVG_vs_GR": 0.0,
+        "rho_GR_ringdown": 0.0015747838211696713,
+        "rho_NVG_total": 0.0015747838211696713,
+        "rho_echo_comb_only": 0.0
+      }
+    },
+    "dt_echo_ms": 0.33636346793205296,
+    "f_QNM_GR_Hz": 7099.289496837673,
+    "f_QNM_NVG_Hz": 7099.289496837673,
+    "f_comb_spacing_Hz": 2972.9744616677717,
+    "h0_ringdown": 8.503654515535856e-22,
+    "is_horizonless": true,
+    "l_tilde": 0.8059550781253446,
+    "reflectivity_R": 0.0,
+    "tau_QNM_GR_ms": 0.10116303855922354,
+    "tau_QNM_NVG_ms": 0.10116303855922354
+  },
+  "observed_likelihood": null,
+  "schema_version": "nvg_frontier90_gw_echo_matched_filter_o5_et_ce_audit.v1",
+  "source_path": "vcopy/nvg_frontier90_gw_echo_matched_filter_o5_et_ce_audit.py",
+  "source_sha256": "1607ce19a9adb0b97e1a3f80a78308b0e49257df513b6d5cb99076ebf8d617ea",
+  "status": "PASS_GW_ECHO_MATCHED_FILTER_O4_O5_ET_CE_ZERO_EVIDENCE"
+}

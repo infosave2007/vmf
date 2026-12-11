@@ -1,0 +1,125 @@
+{
+  "ell_NVG_km": 2.2016728785467903,
+  "evidence_weight": 0.0,
+  "frontier_id": "FRONTIER112_MICROQUASAR_HFQPO_ISCO_EHT",
+  "gates": {
+    "G1_negative_controls_ell0_reproduces_BPT_Kerr_exact_within_1e6": true,
+    "G2_honest_eht_smbh_nogo_shifts_below_1e11": true,
+    "G3_stellar_mass_and_microquasar_shifts_exceed_smbh_by_10_orders": true,
+    "all_gates_passed": true
+  },
+  "honest_verdict": [
+    "Honest EHT No-Go confirmed: because ell_NVG/M scales inversely with black hole mass, Sgr A* (4e6 M_sun) and M87* (6.5e9 M_sun) show ISCO/shadow shifts below 1e-11 and 1e-18 \u2014 completely indistinguishable from Kerr for EHT/ngEHT.",
+    "Precision X-ray lever arm moves to stellar-mass compact objects: high-spin GRS 1915+105 (12.4 M_sun, a_*=0.98) shifts its 3:2 HFQPO by +1.8743% (+4.37 Hz), and a spin-lifted 4.80 M_sun (a_*=0.88) mass-gap remnant shifts ISCO by -63.283% and 3:2 resonance by +77.670% (+369.3 Hz), testable by eXTP/STROBE-X."
+  ],
+  "negative_controls": {
+    "Kerr_a0p90_ISCO_BPT": 2.320883041761887,
+    "Kerr_a0p90_ISCO_num": 2.3208830410189565,
+    "Schwarzschild_ISCO_num": 5.99999999887292
+  },
+  "observed_likelihood": null,
+  "schema_version": "nvg_frontier112_microquasar_hfqpo_isco_eht_kerr_hayward_audit.v1",
+  "source_path": "run/nvg_frontier112_microquasar_hfqpo_isco_eht_kerr_hayward_audit.py",
+  "source_sha256": "202c922c18761ce60b053346fa48dbb709635dd8887da194a838782705602966",
+  "status": "PASS_MICROQUASAR_HFQPO_ISCO_EHT_ZERO_EVIDENCE",
+  "targets": [
+    {
+      "M_Msun": 6500000000.0,
+      "a_over_M": 0.9,
+      "category": "SMBH_EHT",
+      "delta_nu_32_Hz": 0.0,
+      "ell_over_M": 2.293872145433673e-10,
+      "name": "EHT_M87star",
+      "nu_upper_32_Kerr_Hz": 3.655922203745479e-07,
+      "nu_upper_32_NVG_Hz": 3.655922203745479e-07,
+      "r_ISCO_Kerr_M": 2.3208830410189565,
+      "r_ISCO_NVG_M": 2.3208830410189565,
+      "rel_shift_nu_32": 2.5638544523262305e-21,
+      "rel_shift_r_ISCO": -1.465288578476731e-20
+    },
+    {
+      "M_Msun": 4000000.0,
+      "a_over_M": 0.7,
+      "category": "SMBH_EHT",
+      "delta_nu_32_Hz": 1.6263032587282567e-18,
+      "ell_over_M": 3.7275422363297186e-07,
+      "name": "EHT_SgrAstar",
+      "nu_upper_32_Kerr_Hz": 0.00042839132021868737,
+      "nu_upper_32_NVG_Hz": 0.000428391320218689,
+      "r_ISCO_Kerr_M": 3.3931284695784982,
+      "r_ISCO_NVG_M": 3.393128469578437,
+      "rel_shift_nu_32": 3.854205008029899e-15,
+      "rel_shift_r_ISCO": -1.8102385078512047e-14
+    },
+    {
+      "M_Msun": 21.2,
+      "a_over_M": 0.98,
+      "category": "Microquasar",
+      "delta_nu_32_Hz": 0.8419521786900361,
+      "ell_over_M": 0.07033098559112677,
+      "name": "Cygnus_X1",
+      "nu_upper_32_Kerr_Hz": 136.5236638690805,
+      "nu_upper_32_NVG_Hz": 137.36561604777054,
+      "r_ISCO_Kerr_M": 1.6140296661444782,
+      "r_ISCO_NVG_M": 1.4946286577220382,
+      "rel_shift_nu_32": 0.00616707869411875,
+      "rel_shift_r_ISCO": -0.0739769602300184
+    },
+    {
+      "M_Msun": 12.4,
+      "a_over_M": 0.98,
+      "category": "Microquasar",
+      "delta_nu_32_Hz": 4.3748439377326065,
+      "ell_over_M": 0.12024329794611996,
+      "name": "GRS_1915_105",
+      "nu_upper_32_Kerr_Hz": 233.41142532455697,
+      "nu_upper_32_NVG_Hz": 237.78626926228958,
+      "r_ISCO_Kerr_M": 1.6140296661444782,
+      "r_ISCO_NVG_M": 0.9,
+      "rel_shift_nu_32": 0.018743058235685832,
+      "rel_shift_r_ISCO": -0.44238943132322983
+    },
+    {
+      "M_Msun": 9.1,
+      "a_over_M": 0.5,
+      "category": "Microquasar",
+      "delta_nu_32_Hz": 0.5106395670637482,
+      "ell_over_M": 0.16384801038811952,
+      "name": "XTE_J1550_564",
+      "nu_upper_32_Kerr_Hz": 149.6553295649771,
+      "nu_upper_32_NVG_Hz": 150.16596913204086,
+      "r_ISCO_Kerr_M": 4.2330025292925555,
+      "r_ISCO_NVG_M": 4.19611322909325,
+      "rel_shift_nu_32": 0.0034121041231748423,
+      "rel_shift_r_ISCO": -0.008714688910301919
+    },
+    {
+      "M_Msun": 5.4,
+      "a_over_M": 0.7,
+      "category": "Microquasar",
+      "delta_nu_32_Hz": 5.926143081660712,
+      "ell_over_M": 0.2761142397281273,
+      "name": "GRO_J1655_40",
+      "nu_upper_32_Kerr_Hz": 317.3269038656943,
+      "nu_upper_32_NVG_Hz": 323.253046947355,
+      "r_ISCO_Kerr_M": 3.3931284695784982,
+      "r_ISCO_NVG_M": 3.1975303112359703,
+      "rel_shift_nu_32": 0.01867519901233744,
+      "rel_shift_r_ISCO": -0.05764537361204763
+    },
+    {
+      "M_Msun": 4.8,
+      "a_over_M": 0.88,
+      "category": "MassGap_Echo",
+      "delta_nu_32_Hz": 369.25181941981094,
+      "ell_over_M": 0.31062851969414323,
+      "name": "GW230529_SpinLifted_Remnant",
+      "nu_upper_32_Kerr_Hz": 475.41076237280805,
+      "nu_upper_32_NVG_Hz": 844.662581792619,
+      "r_ISCO_Kerr_M": 2.4511802566309004,
+      "r_ISCO_NVG_M": 0.9,
+      "rel_shift_nu_32": 0.7767005895635377,
+      "rel_shift_r_ISCO": -0.632829940774314
+    }
+  ]
+}
