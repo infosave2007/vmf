@@ -46,32 +46,35 @@
       "quality_factor_omega_over_Gamma": 24744362.242606338,
       "phase_cycles_before_1_over_e": 3938187.5645672553,
       "amplitude_gamma_per_lap": 0.9999996191142018,
-      "memory_horizon_laps": 1312729.1881902553
+      "amplitude_memory_horizon_laps": 2625458.3763805106,
+      "population_memory_horizon_laps": 1312729.1881902553
     },
-    "H 3p -> 1s": {
+    "H 3p total lifetime (12% via 2s)": {
       "transition_eV": 12.093949442661334,
       "frequency_Hz": 2924303964667399.5,
       "lifetime_s": 5.27e-09,
       "quality_factor_omega_over_Gamma": 96830683.3228479,
       "phase_cycles_before_1_over_e": 15411081.893797196,
       "amplitude_gamma_per_lap": 0.9999996106698495,
-      "memory_horizon_laps": 1284256.8244842442
+      "amplitude_memory_horizon_laps": 2568513.6489684884,
+      "population_memory_horizon_laps": 1284256.8244842442
     },
     "H 2s -> 1s (two-photon)": {
       "transition_eV": 10.2042698422455,
       "frequency_Hz": 2467381470188118.0,
-      "lifetime_s": 0.1222,
-      "quality_factor_omega_over_Gamma": 1894468433084703.0,
-      "phase_cycles_before_1_over_e": 301514015656988.06,
+      "lifetime_s": 0.12152023318566155,
+      "quality_factor_omega_over_Gamma": 1883929997965040.5,
+      "phase_cycles_before_1_over_e": 299836771615240.5,
       "amplitude_gamma_per_lap": 0.999999999999995,
-      "memory_horizon_laps": 100504671885752.27
+      "amplitude_memory_horizon_laps": 199891181077005.2,
+      "population_memory_horizon_laps": 99945590538502.6
     },
-    "Sr-87 clock 3P0 -> 1S0": {
-      "transition_eV": 1.7747,
-      "frequency_Hz": 429120550792810.4,
-      "lifetime_s": 150.0,
-      "quality_factor_omega_over_Gamma": 4.044365909625296e+17,
-      "phase_cycles_before_1_over_e": 6.436808261892155e+16
+    "Sr-87 clock 3P0 -> 1S0 (measured ~118 s)": {
+      "transition_eV": 1.77514,
+      "frequency_Hz": 429226942319462.1,
+      "lifetime_s": 118.0,
+      "quality_factor_omega_over_Gamma": 3.1823566525641715e+17,
+      "phase_cycles_before_1_over_e": 5.064877919369653e+16
     },
     "Th-229m in CaF2 (nuclear clock)": {
       "transition_eV": 8.35574,
@@ -80,10 +83,14 @@
       "quality_factor_omega_over_Gamma": 7.997600384510532e+18,
       "phase_cycles_before_1_over_e": 1.272857634068494e+18
     },
-    "H 1s ground state": {
+    "H 1s F=0 ground state": {
       "amplitude_gamma_per_lap": 1.0,
       "memory_horizon_laps": "infinite",
-      "why": "no lower state to decay to: the thread cannot hold less than one wavelength"
+      "why": "lowest eigenstate: nothing to decay to"
+    },
+    "H 1s F=1 (21 cm)": {
+      "lifetime_years": 11000000.0,
+      "amplitude_memory_horizon_laps": 4.568058732375774e+30
     }
   },
   "Embryo_gamma_grid_for_comparison": {
@@ -111,17 +118,16 @@
     "measured": "Bothwell et al., Nature 602, 420 (2022): redshift across a 1 mm Sr sample",
     "Sr_clock_shift_per_cm_Hz": 0.0004683465381658297
   },
-  "layer_direction": {
-    "NVG_cuscuton_effect_today_relative": 2.6e-46,
-    "Hughes_Drever_type_bound_neutron_b_GeV": 1e-33,
-    "Hughes_Drever_bound_relative_to_proton_mass": 1.0660980810234543e-33,
-    "margin": 4100377234705.5933,
-    "note": "atoms already confirm isotropy of the time flow at 1e-33; NVG layering predicts 1e-46"
+  "layer_effects_on_atoms_today": {
+    "redshift_correction_2_x0_U": 3.6e-55,
+    "preferred_frame_PPN_type_x0_U_w2": 3.9e-60,
+    "clock_precision": 1e-18,
+    "note": "untestable with atoms; spin-dependent Hughes-Drever bounds test a different (CPT-odd) coupling"
   },
   "atom_at_black_hole_limit_surface": {
     "lapse_floor_10Msun": 1.8e-44,
-    "Lyman_alpha_rate_seen_on_outer_layers_Hz": 4.441286646338612e-29,
+    "Lyman_alpha_rate_as_labelled_by_outer_layers_Hz": 4.441286646338612e-29,
     "one_Lyman_alpha_cycle_takes_years": 7.134889129516679e+20,
-    "note": "on the falling atom's own clock nothing changes; it is the outer layers that stop"
+    "note": "the limit surface is inside the horizon: not observable from outside; the falling atom's own clock is unaffected"
   }
 }

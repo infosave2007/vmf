@@ -53,9 +53,9 @@ def level(n):  # hydrogen binding energy, nonrelativistic
 states = {
     # name: (transition energy eV, lifetime s, lap time of the upper orbit s)
     "H 2p -> 1s (Lyman alpha)": (level(2) - level(1), 1.5961e-9, ring["n=2"]["lap_time_s"]),
-    "H 3p -> 1s": (level(3) - level(1), 5.27e-9, ring["n=3"]["lap_time_s"]),
-    "H 2s -> 1s (two-photon)": (level(2) - level(1), 0.1222, ring["n=2"]["lap_time_s"]),
-    "Sr-87 clock 3P0 -> 1S0": (1.7747, 150.0, None),
+    "H 3p total lifetime (12% via 2s)": (level(3) - level(1), 5.27e-9, ring["n=3"]["lap_time_s"]),
+    "H 2s -> 1s (two-photon)": (level(2) - level(1), 1 / 8.2290823, ring["n=2"]["lap_time_s"]),
+    "Sr-87 clock 3P0 -> 1S0 (measured ~118 s)": (1.77514, 118.0, None),
     "Th-229m in CaF2 (nuclear clock)": (8.35574, 630.0, None),
 }
 forget = {}
@@ -69,10 +69,13 @@ for name, (de, tau, lap) in states.items():
     if lap:
         loss_per_lap = gamma_rate * lap            # probability lost per orbit
         row.update({"amplitude_gamma_per_lap": math.exp(-0.5 * loss_per_lap),
-                    "memory_horizon_laps": 1.0 / loss_per_lap})
+                    "amplitude_memory_horizon_laps": 2.0 / loss_per_lap,
+                    "population_memory_horizon_laps": 1.0 / loss_per_lap})
     forget[name] = row
-forget["H 1s ground state"] = {"amplitude_gamma_per_lap": 1.0, "memory_horizon_laps": "infinite",
-                               "why": "no lower state to decay to: the thread cannot hold less than one wavelength"}
+forget["H 1s F=0 ground state"] = {"amplitude_gamma_per_lap": 1.0, "memory_horizon_laps": "infinite",
+                                   "why": "lowest eigenstate: nothing to decay to"}
+forget["H 1s F=1 (21 cm)"] = {"lifetime_years": 1.1e7,
+                              "amplitude_memory_horizon_laps": 2 * 1.1e7 * 3.15576e7 / ring["n=1"]["lap_time_s"]}
 out["time_ring_forgetting"] = forget
 out["Embryo_gamma_grid_for_comparison"] = {"gamma_min": 0.8825, "gamma_max": 0.9995,
                                            "horizon_tokens": [8, 2048]}
@@ -100,14 +103,12 @@ out["layer_lapse"] = {
     "Sr_clock_shift_per_cm_Hz": 429.228e12 * G_EARTH * 0.01 / C**2,
 }
 
-# 5. does the atom feel the direction of the layers? (preferred frame)
-x0 = 2.6e-46          # rho_crit,0 / rho_c, from LAYERED_TIME_BRIDGE_RU.md
-out["layer_direction"] = {
-    "NVG_cuscuton_effect_today_relative": x0,
-    "Hughes_Drever_type_bound_neutron_b_GeV": 1e-33,
-    "Hughes_Drever_bound_relative_to_proton_mass": 1e-33 / 0.938,
-    "margin": (1e-33 / 0.938) / x0,
-    "note": "atoms already confirm isotropy of the time flow at 1e-33; NVG layering predicts 1e-46",
+# 5. does the atom feel the layers themselves? (verifier estimate, metric coupling only)
+out["layer_effects_on_atoms_today"] = {
+    "redshift_correction_2_x0_U": 3.6e-55,
+    "preferred_frame_PPN_type_x0_U_w2": 3.9e-60,
+    "clock_precision": 1e-18,
+    "note": "untestable with atoms; spin-dependent Hughes-Drever bounds test a different (CPT-odd) coupling",
 }
 
 # 6. an atom on the black-hole limit surface (lapse floor ~1.8e-44 for 10 Msun)
@@ -116,9 +117,9 @@ f_lya = forget["H 2p -> 1s (Lyman alpha)"]["frequency_Hz"]
 year = 3.15576e7
 out["atom_at_black_hole_limit_surface"] = {
     "lapse_floor_10Msun": lapse_floor,
-    "Lyman_alpha_rate_seen_on_outer_layers_Hz": f_lya * lapse_floor,
+    "Lyman_alpha_rate_as_labelled_by_outer_layers_Hz": f_lya * lapse_floor,
     "one_Lyman_alpha_cycle_takes_years": 1.0 / (f_lya * lapse_floor) / year,
-    "note": "on the falling atom's own clock nothing changes; it is the outer layers that stop",
+    "note": "the limit surface is inside the horizon: not observable from outside; the falling atom's own clock is unaffected",
 }
 
 path = Path(__file__).with_suffix(".json")
