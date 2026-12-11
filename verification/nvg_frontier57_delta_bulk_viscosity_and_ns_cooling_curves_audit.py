@@ -201,7 +201,11 @@ def _urca_lambda_nat(st: dict[str, float], T_mev: float) -> tuple[float, float, 
     ke = (3.0 * math.pi**2 * ne_m3) ** (1.0 / 3.0)
 
     weak_pref = (G_F_MEV2**2) * (COS_THETA_C**2) * (1.0 + 3.0 * (G_A**2))
-    lam_du_base = (17.0 / (240.0 * math.pi)) * weak_pref * st["MN_eff"] * st["MN_eff"] * max(st["mu_e_lep"], 1.0) * (T_mev**2)
+    # T5 fix 2026-12-11: lambda_dU = dGamma/dmu_dis scales as T^4 (Haensel-Levenfish-Yakovlev 2000; Alford-Harris 2018):
+    # G_F^2 [MeV^-4] * M*^2 [MeV^2] * mu_e [MeV] * T^4 [MeV^4] = MeV^3. The earlier T^2 left the rate in MeV^1 and
+    # understated it by (T / 1 MeV)^2 (100x at 10 MeV).
+    lam_du_T2_legacy = (17.0 / (240.0 * math.pi)) * weak_pref * st["MN_eff"] * st["MN_eff"] * max(st["mu_e_lep"], 1.0) * (T_mev**2)
+    lam_du_base = lam_du_T2_legacy * (T_mev**2)
     # Thermal opening factor when kp + ke < kn: momentum deficit delta_p ~ kn - kp - ke thermalized over ~ pi * T
     dp_def = kn - kp - ke
     if dp_def <= 0.0:
@@ -254,7 +258,8 @@ def _urca_lambda_nat(st: dict[str, float], T_mev: float) -> tuple[float, float, 
     # Standard HLY ratio lam_mU / lam_dU_bare ~ 1.8e-6 * (T / 1 MeV)^4 * (mn_rel^2) * (kp/168)^(1/3):
     # Check at T=10 MeV: ratio = 1.8e-6 * 1e4 * 0.4 = 0.0072 -> gamma_mU ~ 5e3 s^-1! At T=1 MeV: ratio = 1.8e-6 * 0.4 -> gamma_mU ~ 0.005 s^-1!
     # At T=5 MeV (n=1.5 n0): gamma_mU ~ 1e2 s^-1 vs omega ~ 1.76e4 s^-1 -> peak resonance at T ~ 12-18 MeV for mUrca and T ~ 1-3 MeV for dUrca!
-    lam_mu_exact = lam_du_base * (1.8e-6 * (T_mev**4) * (mn_rel**2) * ((n_over_n0) ** (1.0 / 3.0)))
+    # Modified Urca keeps the author's own T^6 normalisation (unchanged by the T5 dUrca fix):
+    lam_mu_exact = lam_du_T2_legacy * (1.8e-6 * (T_mev**4) * (mn_rel**2) * ((n_over_n0) ** (1.0 / 3.0)))
     _ = (R_mU_n0_T9_1, T9, lam_mu)
     return float(lam_du), float(lam_mu_exact), float(lam_du + lam_mu_exact)
 

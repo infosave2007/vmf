@@ -2,7 +2,9 @@
 """Frontier 128: Colored-Noise GW Echo Matched Filter (O4 / O5 / ET-D) & Unified 2026-2035 Passport.
 
 Part A — Optimal Matched-Filter Gravitational-Wave Echo Audit:
-  Uses exact GR isotropic energy-flux SNR^2 = (4 G / (5 pi c^3 D_L^2)) * int (dE/df) / (f^2 S_n(f)) df
+  Uses the GR isotropic (sky- and polarisation-averaged, <F^2> = 1/5) energy-flux SNR
+  SNR^2 = (2 G / (5 pi^2 c^3 D_L^2)) * int (dE/df) / (f^2 S_n(f)) df  [Flanagan & Hughes 1998].
+  (T5 fix 2026-12-11: the earlier prefactor 4G/(5 pi c^3 D^2) overstated SNR^2 by 2 pi.)
   with analytical colored detector ASDs for aLIGO O4, LIGO A# (O5), and Einstein Telescope (ET-D),
   combined with the Frontier 122 inverse-spectral echo comb (Delta_f = 1966.705 Hz for M=4.80 M_sun,
   a_*=0.88, ell_NVG = 2.20167 km) and deterministic colored-noise Monte Carlo matched filtering.
@@ -106,11 +108,19 @@ def _echo_energy_spectrum(f: np.ndarray, mass_msun: float, a_star: float, refl: 
     return e_echo_total * (raw / norm)
 
 
+def _snr2_prefactor(dist_mpc: float) -> float:
+    """Flanagan-Hughes isotropic prefactor: SNR^2 = 2G/(5 pi^2 c^3 D^2) int dE/df / (f^2 S_n) df.
+
+    From dE/(dA df) = (pi c^3 / 2G) f^2 (|h+|^2 + |hx|^2) and <F+^2> = <Fx^2> = 1/5.
+    """
+    return (2.0 * G_SI) / (5.0 * (math.pi ** 2) * (C_SI ** 3) * ((dist_mpc * MPC_M) ** 2))
+
+
 def _snr_and_horizon(f: np.ndarray, dE_df: np.ndarray, asd: np.ndarray, dist_mpc: float) -> tuple[float, float]:
     if float(np.max(dE_df)) <= 0.0:
         return 0.0, 0.0
     sn = asd * asd
-    pref = (4.0 * G_SI) / (5.0 * math.pi * (C_SI ** 3) * ((dist_mpc * MPC_M) ** 2))
+    pref = _snr2_prefactor(dist_mpc)
     integrand = dE_df / ((f * f) * sn)
     snr2 = pref * float(np.trapz(integrand, f))
     snr = math.sqrt(max(0.0, snr2))
@@ -161,7 +171,7 @@ def main() -> int:
     # 2. Deterministic colored-noise Monte Carlo matched filter on ET-D at 40 Mpc
     asd_et = _detector_asd(f_grid, "Einstein_Telescope_ETD")
     df_hz = float(f_grid[1] - f_grid[0])
-    pref_40 = (4.0 * G_SI) / (5.0 * math.pi * (C_SI ** 3) * ((40.0 * MPC_M) ** 2))
+    pref_40 = _snr2_prefactor(40.0)
     # Template whitened amplitude u_k such that ||u||^2 = sum u_k^2 = SNR_opt^2
     w_tmpl = np.sqrt(pref_40 * dE_nvg_r05 * df_hz) / (f_grid * asd_et)
     tmpl_norm = float(np.linalg.norm(w_tmpl))
@@ -331,7 +341,7 @@ def main() -> int:
         "passport_2026_2035": passport,
         "gates": gates,
         "honest_verdict": [
-            f"Colored-noise GR matched filter on 4.80 M_sun (a_*=0.88, Delta_f={df_echo_4p8:.1f} Hz, R=0.50) at 40 Mpc: aLIGO O4 gives SNR = {o4_row['NVG_4p8Msun_R0p50_SNR_40Mpc']:.2f} (below threshold — honest O4 No-Go), LIGO A# (O5) reaches {o5_row['NVG_4p8Msun_R0p50_SNR_40Mpc']:.2f}, and Einstein Telescope (ET-D) detects cleanly at SNR = {et_row['NVG_4p8Msun_R0p50_SNR_40Mpc']:.1f} (MC z = {z_injected_et_40:.1f}, horizon {et_row['NVG_4p8Msun_R0p50_horizon_SNR8_Mpc']:.1f} Mpc).",
+            f"Colored-noise GR matched filter on 4.80 M_sun (a_*=0.88, Delta_f={df_echo_4p8:.1f} Hz, R=0.50) at 40 Mpc: aLIGO O4 gives SNR = {o4_row['NVG_4p8Msun_R0p50_SNR_40Mpc']:.2f} (below threshold — honest O4 No-Go), LIGO A# (O5) reaches {o5_row['NVG_4p8Msun_R0p50_SNR_40Mpc']:.2f}, and Einstein Telescope (ET-D) {'reaches the SNR-8 threshold' if et_row['NVG_4p8Msun_R0p50_SNR_40Mpc'] > 8.0 else 'stays below the SNR-8 threshold'} at SNR = {et_row['NVG_4p8Msun_R0p50_SNR_40Mpc']:.1f} (single-draw MC z = {z_injected_et_40:.1f}, horizon {et_row['NVG_4p8Msun_R0p50_horizon_SNR8_Mpc']:.1f} Mpc). Prefactor 2G/(5 pi^2 c^3 D^2) (T5 fix; the earlier 4G/(5 pi c^3 D^2) overstated SNR by sqrt(2 pi) = 2.51). Echo energy 0.004 R^2 M c^2 and R = 0.50 are assumed inputs, not NVG outputs.",
             "Assembled machine-verified 8-experiment 2026-2035 falsifiability passport linked directly to SHA-256 audited JSON results.",
         ],
     }

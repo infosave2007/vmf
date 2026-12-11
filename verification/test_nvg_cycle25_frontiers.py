@@ -93,6 +93,12 @@ def test_frontier132_real_gwtc_full_catalog_echo_census() -> None:
     assert cs["heavy_bbh_classical_horizon_fraction"] == 1.0
     assert cs["horizonless_a0p88_count"] >= 3
     assert d["gw150914_benchmark"]["has_horizon_a0p68"] is True
+    # T5 fix (F128 prefactor): ET-D echo SNR at the event distance, Flanagan-Hughes 2G/(5 pi^2 c^3 D^2).
+    ev = {r["name"]: r for r in d["low_mass_and_mass_gap_events"]}
+    assert abs(ev["GW170817"]["ET_D_echo_SNR_at_event_DL"] - 5.7277) < 1.0e-3
+    assert ev["GW170817"]["ET_D_echo_SNR_at_event_DL"] < 8.0
+    assert abs(ev["GW190425"]["ET_D_echo_SNR_at_event_DL"] - 1.7152) < 1.0e-3
+    assert abs(ev["GW230529_181500"]["ET_D_echo_horizon_SNR8_Mpc"] - 48.376) < 1.0e-2
 
 
 def test_frontier133_hayward_hawking_page_curve() -> None:

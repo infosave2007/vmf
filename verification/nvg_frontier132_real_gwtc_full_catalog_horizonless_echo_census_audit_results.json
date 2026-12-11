@@ -32,14 +32,14 @@
   },
   "honest_verdict": [
     "Full real GWTC catalog census (282 unique LVK events + GW230529): 100% of all 277 heavy BBH remnants (M_f > 10 M_sun, including GW150914 at M_f=61.5 M_sun) strictly preserve classical horizons even at a_*=0.88 (zero echoes \u2014 total LVK ringdown compatibility).",
-    "Horizonless NVG core window (ell/M > 0.25) opens exclusively in the 5 low-mass BNS/NSBH/mass-gap events (< 10 M_sun), pinning exact ET-D echo horizons around ~120 Mpc for spin-lifted 4.8 M_sun remnants."
+    "Horizonless NVG core window (ell/M > 0.25) opens exclusively in the 5 low-mass BNS/NSBH/mass-gap events (< 10 M_sun), with ET-D echo horizons (SNR 8, R = 0.50, assumed a_* = 0.88 and echo energy 0.004 R^2 M c^2) of 28.6-48.4 Mpc (Flanagan-Hughes prefactor 2G/(5 pi^2 c^3 D^2) after the T5 fix; the earlier ~120 Mpc was overstated by sqrt(2 pi))."
   ],
   "low_mass_and_mass_gap_events": [
     {
       "D_L_Mpc": 40.0,
       "Delta_min_a0p88": 0.3976539292931711,
-      "ET_D_echo_SNR_at_event_DL": 14.357326642408799,
-      "ET_D_echo_horizon_SNR8_Mpc": 71.786633212044,
+      "ET_D_echo_SNR_at_event_DL": 5.727744631190811,
+      "ET_D_echo_horizon_SNR8_Mpc": 28.638723155954054,
       "M_final_Msun": 2.8,
       "catalog": "GWTC-1-confident",
       "chi_eff": 0.0,
@@ -54,8 +54,8 @@
     {
       "D_L_Mpc": 150.0,
       "Delta_min_a0p88": 0.2845880832462415,
-      "ET_D_echo_SNR_at_event_DL": 4.299391676747757,
-      "ET_D_echo_horizon_SNR8_Mpc": 80.61359393902045,
+      "ET_D_echo_SNR_at_event_DL": 1.7152091198606898,
+      "ET_D_echo_horizon_SNR8_Mpc": 32.16017099738794,
       "M_final_Msun": 3.23,
       "catalog": "GWTC-2.1-confident",
       "chi_eff": 0.07,
@@ -70,8 +70,8 @@
     {
       "D_L_Mpc": 203.0,
       "Delta_min_a0p88": 0.05245349593814441,
-      "ET_D_echo_SNR_at_event_DL": 4.778782746665106,
-      "ET_D_echo_horizon_SNR8_Mpc": 121.26161219662707,
+      "ET_D_echo_SNR_at_event_DL": 1.9064584864975993,
+      "ET_D_echo_horizon_SNR8_Mpc": 48.376384094876585,
       "M_final_Msun": 4.826,
       "catalog": "GWTC-4.1",
       "chi_eff": -0.1,
@@ -119,6 +119,6 @@
   "observed_likelihood": null,
   "schema_version": "nvg_frontier132_real_gwtc_full_catalog_horizonless_echo_census_audit.v1",
   "source_path": "verification/nvg_frontier132_real_gwtc_full_catalog_horizonless_echo_census_audit.py",
-  "source_sha256": "e4170b9498e084b24aec3bc34f2d705f7547c28983b1f76bb3f898a129a024b7",
+  "source_sha256": "7852372d83c889b697028015951c29d4535bf3c02d7d4ddfabbf4ab8b24c1185",
   "status": "PASS_REAL_GWTC_FULL_CATALOG_ECHO_CENSUS_ZERO_EVIDENCE"
 }

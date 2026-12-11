@@ -43,6 +43,7 @@ EVIDENCE_WEIGHT = 0.0
 MEV_TO_J = 1.602176634e-13
 KEV_TO_J = 1.602176634e-16
 M_E_KEV = 510.998950
+SYNC_COEFF_SI = 6.21e-17  # W m^3 T^-2 keV^-1 (NRL Plasma Formulary, converted to SI)
 
 
 class Frontier62Error(ValueError):
@@ -198,9 +199,13 @@ def _fusion_and_losses_mw_m3(
 
     # Synchrotron radiation proxy with 90% reflective metallic wall (R_w = 0.90 -> absorption factor (1 - R_w) ~ 0.10 * Phi_syn ~ 0.05)
     # P_syn = 6.21e-17 * B_T^2 * n_e(1e20?) -> exact: (e^4/(6 pi eps0 m_e^3 c^3)) * B^2 * n_e * T_e:
-    # Benchmark NRL: P_cyc = 6.21e-28 * B_T^2 * n_e(cm^-3) * T_e(keV) [W/cm^3] = 6.21e-22 * B^2 * n_e(m^-3) * T_e(keV) [W/m^3]
+    # NRL Plasma Formulary: P_c = 6.21e-28 * B_G^2 * n_e(cm^-3) * T_e(eV) [W/cm^3] (B in gauss, T_e in eV).
+    # SI with T_e in keV: 6.21e-28 * 1e8 [G^2/T^2] * 1e3 [eV/keV] * 1e-6 [cm^-3 -> m^-3] * 1e6 [W/cm^3 -> W/m^3]
+    #   = 6.21e-17 W m^3 / (T^2 keV);
+    # first principles: 2 sigma_T c U_B <v_perp^2/c^2> = (sigma_T c / mu0) B^2 * 2 kT / (m_e c^2) = 6.2116e-17 B^2 n_e T_keV.
+    # (T5 fix 2026-12-11: the earlier 6.21e-22 dropped the G^2 -> T^2 factor 1e4 and a further 10; losses were 1e5 too small.)
     # Reduced by wall reflection & self-absorption transparency factor Phi_T ~ 0.03 at reactor size a = 2 m
-    P_syn_W_m3 = 0.03 * 6.21e-22 * (B_tesla**2) * n_e * T_e_kev * (1.0 + 2.5 * t_rel)
+    P_syn_W_m3 = 0.03 * SYNC_COEFF_SI * (B_tesla**2) * n_e * T_e_kev * (1.0 + 2.5 * t_rel)
 
     P_tot_loss = P_brem_W_m3 + P_syn_W_m3
     Q_rad = P_fus_W_m3 / max(P_brem_W_m3, 1.0e-30)
@@ -245,12 +250,17 @@ def build_result() -> dict[str, Any]:
     for name, fuel, ratio, pol, aval in configs:
         rows = [_fusion_and_losses_mw_m3(fuel, float(Ti), ratio, polarized=pol, avalanche_boost=aval) for Ti in T_scan]
         best = max(rows, key=lambda r: r["Q_rad_Pfus_over_Pbrem"])
+        best_syn = max(rows, key=lambda r: r["Q_rad_plus_syn"])
         summaries[name] = {
             "fuel": fuel,
             "Te_over_Ti": ratio,
             "polarized_or_avalanche": bool(pol or aval),
             "peak_Q_rad": best["Q_rad_Pfus_over_Pbrem"],
             "peak_Q_rad_plus_syn": best["Q_rad_plus_syn"],
+            "P_syn_at_opt_MW_m3": best["P_syn_MW_m3"],
+            "max_Q_rad_plus_syn_over_scan": best_syn["Q_rad_plus_syn"],
+            "opt_Ti_keV_rad_plus_syn": best_syn["T_i_keV"],
+            "clears_brem_plus_synchrotron_barrier": bool(best_syn["Q_rad_plus_syn"] > 1.0),
             "opt_Ti_keV": best["T_i_keV"],
             "P_fus_at_opt_MW_m3": best["P_fus_MW_m3"],
             "P_brem_at_opt_MW_m3": best["P_brem_MW_m3"],
@@ -271,13 +281,25 @@ def build_result() -> dict[str, Any]:
             summaries["pB11_Nevins_TeTi1p0"]["peak_Q_rad"] < 1.0
             and summaries["pB11_Putvinski_TeTi0p35"]["peak_Q_rad"] > 1.0
         ),
+        # T5 (declared 2026-12-11 before rerun): a clean-fuel "window" must survive synchrotron losses at the
+        # author's own phi = 0.03, B = 10 T, i.e. max over T_i of P_fus / (P_brem + P_syn) > 1.
+        "G4_clean_fuel_windows_survive_synchrotron_phi0p03_B10T": bool(
+            summaries["DHe3_spinpol_TeTi1p0"]["max_Q_rad_plus_syn_over_scan"] > 1.0
+            and summaries["pB11_Putvinski_TeTi0p35"]["max_Q_rad_plus_syn_over_scan"] > 1.0
+        ),
     }
     gates["all_gates_passed"] = all(gates.values())
 
     return {
         "schema_version": SCHEMA_VERSION,
         "frontier_id": FRONTIER_ID,
-        "status": STATUS_PASS if gates["all_gates_passed"] else "FAIL_FRONTIER62",
+        "status": STATUS_PASS if gates["all_gates_passed"] else (
+            "NO_GO_FRONTIER62_SYNCHROTRON_CLOSES_CLEAN_FUEL_WINDOW"
+            if not gates["G4_clean_fuel_windows_survive_synchrotron_phi0p03_B10T"]
+            and gates["G1_negative_controls_zero"] and gates["G2_dt_and_spin_polarized_dhe3_clear_bremsstrahlung"]
+            and gates["G3_pb11_honest_thermal_barrier_and_hot_ion_breakthrough"]
+            else "FAIL_FRONTIER62"
+        ),
         "evidence_weight": EVIDENCE_WEIGHT,
         "observed_likelihood": None,
         "source_path": str(SOURCE_PATH),

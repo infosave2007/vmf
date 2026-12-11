@@ -196,7 +196,7 @@ def main() -> int:
         "gates": gates,
         "honest_verdict": [
             f"Full real GWTC catalog census ({len(events)} unique LVK events + GW230529): 100% of all {len(heavy_rows)} heavy BBH remnants (M_f > 10 M_sun, including GW150914 at M_f={gw150914['M_final_Msun']:.1f} M_sun) strictly preserve classical horizons even at a_*=0.88 (zero echoes — total LVK ringdown compatibility).",
-            f"Horizonless NVG core window (ell/M > 0.25) opens exclusively in the {len(low_mass_rows)} low-mass BNS/NSBH/mass-gap events (< 10 M_sun), pinning exact ET-D echo horizons around ~120 Mpc for spin-lifted 4.8 M_sun remnants.",
+            f"Horizonless NVG core window (ell/M > 0.25) opens exclusively in the {len(low_mass_rows)} low-mass BNS/NSBH/mass-gap events (< 10 M_sun), with ET-D echo horizons (SNR 8, R = 0.50, assumed a_* = 0.88 and echo energy 0.004 R^2 M c^2) of {min((r['ET_D_echo_horizon_SNR8_Mpc'] for r in low_mass_rows if r['ET_D_echo_horizon_SNR8_Mpc'] > 0.0), default=0.0):.1f}-{max((r['ET_D_echo_horizon_SNR8_Mpc'] for r in low_mass_rows), default=0.0):.1f} Mpc (Flanagan-Hughes prefactor 2G/(5 pi^2 c^3 D^2) after the T5 fix; the earlier ~120 Mpc was overstated by sqrt(2 pi)).",
         ],
     }
 

@@ -444,7 +444,9 @@ def _compute_part_c_rw_echoes() -> dict[str, Any]:
     h_zero_echo = np.fft.irfft(H0 * K_zero, n=N_t)
 
     # Benchmark 1: constant near-horizon reflectivity R_wall = 0.5, QCD cavity
-    # Note: Boltzmann reflectivity R_wall = exp(-|omega| / (2 pi T_H)) where 2 pi T_H = 1 / (4M) -> at omega M = 0.37: exp(-4 * 0.37) = 0.228!
+    # Boltzmann reflectivity (Oshita-Wang-Afshordi 2020): R_wall = exp(-|omega| / (2 T_H)), T_H = 1 / (8 pi M)
+    # -> R_wall = exp(-4 pi |omega M|); at omega M = 0.37367: exp(-4.696) = 0.0091.
+    # (T5 fix 2026-12-11: the earlier exp(-4 omega M) dropped the factor pi and overstated R_wall at the QNM by 24.6x.)
     scenarios: list[dict[str, Any]] = []
     for s_name, L_cav, wall_mode in (
         ("QCD_cavity_Rwall_0p5", L_cav_over_M_qcd, "const_0.5"),
@@ -454,8 +456,8 @@ def _compute_part_c_rw_echoes() -> dict[str, Any]:
         if wall_mode == "const_0.5":
             R_wall = 0.5 * np.ones_like(om_fft)
         else:
-            # 2 pi T_H M = 1/4 => R_wall = exp(-|omega M| / (1/4)) = exp(-4 omega M) (Oshita-Wang-Afshordi 2020)
-            R_wall = np.exp(-4.0 * om_fft)
+            # 2 T_H M = 1/(4 pi) => R_wall = exp(-|omega M| / (1/(4 pi))) = exp(-4 pi omega M) (Oshita-Wang-Afshordi 2020)
+            R_wall = np.exp(-4.0 * math.pi * om_fft)
         phase = np.exp(-2.0j * om_fft * L_cav)
         K_echo = (T_f * R_wall * phase) / (1.0 - R_f * R_wall * phase)
         h_echo = np.fft.irfft(H0 * K_echo, n=N_t)
@@ -473,7 +475,7 @@ def _compute_part_c_rw_echoes() -> dict[str, Any]:
                 "L_cav_over_M": float(L_cav),
                 "dt_echo_ms_62Msun": dt_echo_ms,
                 "f_comb_spacing_Hz": f_comb_hz,
-                "R_wall_at_QNM": float(0.5 if wall_mode == "const_0.5" else math.exp(-4.0 * om_R)),
+                "R_wall_at_QNM": float(0.5 if wall_mode == "const_0.5" else math.exp(-4.0 * math.pi * om_R)),
                 "abs_T_BH_at_QNM": float(abs(interp_Tr(om_R) + 1j * interp_Ti(om_R))),
                 "first_echo_A1_over_A0": float(A1_over_A0),
                 "LIGO_O5_echo_SNR_est": float(A1_over_A0 * 25.0),
@@ -516,10 +518,11 @@ def build_result() -> dict[str, Any]:
                 for r in part_b["pg_geodesics"]
             )
         ),
+        # T5 (declared 2026-12-11 before rerun): the band 0.01 < A1/A0 < 0.30 bracketed the buggy value and is removed.
+        # Physical criterion kept from the original gate: the Boltzmann-wall echo must reach ET_echo_SNR_est >= 3.
         "G4_rw_unitarity_and_et_echo_waveform_snr": bool(
             part_c["max_RW_flux_unitarity_err"] < 1.0e-5
-            and 0.01 < qcd_b["first_echo_A1_over_A0"] < 0.30
-            and qcd_b["ET_echo_SNR_est"] > 3.0
+            and qcd_b["ET_echo_SNR_est"] >= 3.0
         ),
     }
     gates["all_gates_passed"] = all(gates.values())
@@ -527,7 +530,13 @@ def build_result() -> dict[str, Any]:
     return {
         "schema_version": SCHEMA_VERSION,
         "frontier_id": FRONTIER_ID,
-        "status": STATUS_PASS if gates["all_gates_passed"] else "FAIL_FRONTIER59",
+        "status": STATUS_PASS if gates["all_gates_passed"] else (
+            "NO_GO_FRONTIER59_BOLTZMANN_ECHO_BELOW_ET_THRESHOLD"
+            if part_c["max_RW_flux_unitarity_err"] < 1.0e-5
+            and qcd_b["ET_echo_SNR_est"] < 3.0
+            and all(v for k, v in gates.items() if k not in ("G4_rw_unitarity_and_et_echo_waveform_snr", "all_gates_passed"))
+            else "FAIL_FRONTIER59"
+        ),
         "evidence_weight": EVIDENCE_WEIGHT,
         "observed_likelihood": None,
         "source_path": str(SOURCE_PATH),

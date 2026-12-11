@@ -112,6 +112,11 @@ def test_frontier128_gw_echo_matched_filter_and_passport() -> None:
     assert by_det["Einstein_Telescope_ETD"]["GW150914_62Msun_echo_SNR_40Mpc"] == 0.0
     assert by_det["aLIGO_O4"]["NVG_4p8Msun_R0p50_SNR_40Mpc"] < by_det["LIGO_Asharp_O5"]["NVG_4p8Msun_R0p50_SNR_40Mpc"] < by_det["Einstein_Telescope_ETD"]["NVG_4p8Msun_R0p50_SNR_40Mpc"]
     assert by_det["Einstein_Telescope_ETD"]["NVG_4p8Msun_R0p50_SNR_40Mpc"] > 8.0
+    # T5 fix: Flanagan-Hughes prefactor 2G/(5 pi^2 c^3 D^2) (was 4G/(5 pi c^3 D^2), SNR x sqrt(2 pi) too high).
+    assert abs(by_det["Einstein_Telescope_ETD"]["NVG_4p8Msun_R0p50_SNR_40Mpc"] - 9.6018) < 1.0e-3
+    assert abs(by_det["Einstein_Telescope_ETD"]["NVG_4p8Msun_R0p50_horizon_SNR8_Mpc"] - 48.009) < 1.0e-2
+    assert abs(by_det["aLIGO_O4"]["NVG_4p8Msun_R0p50_SNR_40Mpc"] - 0.3917) < 1.0e-3
+    assert abs(by_det["LIGO_Asharp_O5"]["NVG_4p8Msun_R0p50_SNR_40Mpc"] - 0.9449) < 1.0e-3
     assert len(d["passport_2026_2035"]) == 8
 
 

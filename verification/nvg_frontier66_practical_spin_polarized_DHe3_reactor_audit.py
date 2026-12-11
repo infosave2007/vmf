@@ -284,6 +284,10 @@ def compute_dec_and_compact_reactors(
     f62_base = _fusion_and_losses_mw_m3("DHe3", 75.0, 0.85, n_e_1e20=2.0, polarized=True, B_tesla=12.0)
     f_n = 0.032  # total neutron fraction (~3.2% incl. conservative partial T burn)
     rad_frac_of_pfus = (f62_base["P_brem_MW_m3"] + f62_base["P_syn_MW_m3"]) / f62_base["P_fus_MW_m3"]
+    # Steady-state power balance (T5, declared 2026-12-11): P_heat + (1 - f_n) P_fus = P_rad + P_transport, P_transport >= 0
+    # => P_heat >= P_fus * (rad_frac - (1 - f_n)) => Q_plasma <= 1 / (rad_frac - (1 - f_n)) when rad_frac > 1 - f_n.
+    excess_rad = rad_frac_of_pfus - (1.0 - f_n)
+    q_plasma_max_power_balance = (1.0 / excess_rad) if excess_rad > 0.0 else 1.0e30
 
     q_curve = []
     for qp in Q_plasma_values:
@@ -305,6 +309,7 @@ def compute_dec_and_compact_reactors(
         q_curve.append(
             {
                 "Q_plasma": qp,
+                "reachable_by_power_balance": bool(qp <= q_plasma_max_power_balance),
                 "Q_eng_DHe3_DEC": q_eng,
                 "Q_eng_DT_thermal": q_eng_dt,
                 "net_plant_eff_DHe3": eta_net,
@@ -384,6 +389,13 @@ def compute_dec_and_compact_reactors(
         )
 
     return {
+        "baseline_75keV_12T_P_fus_MW_m3": f62_base["P_fus_MW_m3"],
+        "baseline_75keV_12T_P_brem_MW_m3": f62_base["P_brem_MW_m3"],
+        "baseline_75keV_12T_P_syn_MW_m3": f62_base["P_syn_MW_m3"],
+        "baseline_75keV_12T_rad_frac_of_Pfus": rad_frac_of_pfus,
+        "f_neutron_baseline": f_n,
+        "Q_plasma_max_power_balance": q_plasma_max_power_balance,
+        "power_balance_feasible": bool(excess_rad < 0.0),
         "effective_system_efficiency_with_DEC_at_Q12": q_curve[2]["net_plant_eff_DHe3"],
         "Q_plasma_curve": q_curve,
         "Q_plasma_min_for_Qeng5_DHe3_DEC": q_min_dhe3_dec,
@@ -423,7 +435,13 @@ def build_result() -> dict[str, Any]:
         "lunar_mining_millions_of_tonnes": part_a["lunar_regolith_megatonnes_per_yr"] > 3.0,
         "dd_breeder_beats_lunar_fuel_cost": part_a["fuel_cost_dd_breeder_USD_per_MWh"] < 5.0,
         "larmor_exceeds_alfven_tenfold": spin_nominal["larmor_to_alfven_ratio_He3"] > 10.0,
-        "dec_cuts_required_Q_plasma": part_c["Q_plasma_min_for_Qeng5_DHe3_DEC"] < 0.70 * part_c["Q_plasma_min_for_Qeng5_DT_thermal"],
+        "dec_cuts_required_Q_plasma": (
+            part_c["Q_plasma_min_for_Qeng5_DHe3_DEC"] < 0.70 * part_c["Q_plasma_min_for_Qeng5_DT_thermal"]
+            and part_c["Q_plasma_min_for_Qeng5_DHe3_DEC"] <= part_c["Q_plasma_max_power_balance"]
+        ),
+        # T5 (declared 2026-12-11 before rerun): radiation (brem + synchrotron, F62 corrected coefficient)
+        # must stay below the charged-particle fusion power at the baseline point, else the plasma cannot burn.
+        "power_balance_radiation_below_charged_fusion_75keV_12T": bool(part_c["power_balance_feasible"]),
         "frc_achieves_40yr_wall_and_low_lcoe": (
             part_c["compact_1GWe_designs"][-2]["first_wall_life_yr"] >= 39.9
             and part_c["compact_1GWe_designs"][-1]["LCOE_total_USD_MWh"] < 55.0
@@ -435,7 +453,11 @@ def build_result() -> dict[str, Any]:
     return {
         "schema_version": SCHEMA_VERSION,
         "frontier_id": FRONTIER_ID,
-        "status": STATUS_PASS if gates["all_gates_passed"] else "FAIL",
+        "status": STATUS_PASS if gates["all_gates_passed"] else (
+            "NO_GO_FRONTIER66_RADIATION_EXCEEDS_FUSION_POWER"
+            if not gates["power_balance_radiation_below_charged_fusion_75keV_12T"]
+            else "FAIL"
+        ),
         "evidence_weight": EVIDENCE_WEIGHT,
         "observed_likelihood": None,
         "source_sha256": _sha256(SOURCE_PATH),

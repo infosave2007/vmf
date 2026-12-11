@@ -16,7 +16,7 @@ def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def _check_spec_v2(json_name: str, py_name: str) -> dict:
+def _check_spec_v2(json_name: str, py_name: str, *, expect_all_gates: bool = True) -> dict:
     jp = VER / json_name
     pp = VER / py_name
     assert jp.is_file(), f"Missing artifact: {jp}"
@@ -24,7 +24,9 @@ def _check_spec_v2(json_name: str, py_name: str) -> dict:
     data = json.loads(jp.read_text(encoding="utf-8"))
     assert data["evidence_weight"] == 0.0
     assert data["observed_likelihood"] is None
-    assert data["gates"]["all_gates_passed"] is True, f"{json_name} failed gates: {data['gates']}"
+    # T5 (2026-12-11): after the confirmed-error fixes some frontiers honestly fail a physical gate; those
+    # tests pass expect_all_gates=False and check the NO_GO status explicitly.
+    assert data["gates"]["all_gates_passed"] is expect_all_gates, f"{json_name} gates: {data['gates']}"
     assert data["source_sha256"] == _sha256(pp), f"Stale source_sha256 in {json_name}"
     return data
 
@@ -517,6 +519,13 @@ def test_frontier57_delta_bulk_viscosity_and_cooling_curves() -> None:
     assert pa["negative_controls"]["zero_gamma_zeta"] == 0.0
     r15 = next(r for r in pa["summary_by_density"] if abs(r["n_over_n0"] - 1.5) < 0.01)
     assert r15["peak_zeta_ratio_Delta_over_NoDelta"] > 2.0
+    # T5 fix: dUrca lambda ~ T^4. gamma(3 n0, 10 MeV) is now ~5e5 s^-1 (was 5.4e3 with T^2), within a decade of
+    # the ~1e6 s^-1 literature value; the zeta peak moves from 10 MeV to the 5 MeV grid point.
+    g = next(r for r in pa["curves"]["Nucleon_Only"] if abs(r["n_over_n0"] - 3.0) < 0.01 and abs(r["T_MeV"] - 10.0) < 0.01)
+    assert 1.0e5 < g["gamma_s_inv"] < 1.0e7
+    assert abs(g["gamma_s_inv"] - 5.359e5) / 5.359e5 < 1.0e-3
+    assert r15["Delta_peak_T_MeV"] == 5.0 and r15["NoDelta_peak_T_MeV"] == 5.0
+    assert abs(r15["Delta_min_tau_damp_ms"] - 4.614) < 0.01
     pb = d["part_b_1d_ns_cooling_curves"]
     assert pb["negative_controls"]["zero_nu_L_nu_erg_s"] == 0.0
     assert pb["negative_controls"]["M_1p45_has_dUrca"] is False
@@ -547,7 +556,12 @@ def test_frontier59_kerr_airbag_pg_and_rw_echoes() -> None:
     d = _check_spec_v2(
         "nvg_frontier59_kerr_airbag_cauchy_stability_and_rw_echo_waveforms_audit_results.json",
         "nvg_frontier59_kerr_airbag_cauchy_stability_and_rw_echo_waveforms_audit.py",
+        expect_all_gates=False,
     )
+    assert d["status"] == "NO_GO_FRONTIER59_BOLTZMANN_ECHO_BELOW_ET_THRESHOLD"
+    g = d["gates"]
+    assert g["G1_negative_controls_shadow_and_zero_echo"] and g["G2_kerr_cauchy_mass_inflation_and_ngeht_shadow_safe"]
+    assert g["G3_pg_chart_smooth_bounce_finite_tau_and_bounded_K"] and not g["G4_rw_unitarity_and_et_echo_waveform_snr"]
     pa = d["part_a_kerr_airbag_cauchy_stability"]
     assert abs(pa["negative_control_a0_b_over_M"] - pa["exact_schwarzschild_3sqrt3"]) < 1.0e-7
     m87 = next(r for r in pa["kerr_airbag_scan"] if r["target"] == "M87_star_6p5e9Msun" and abs(r["a_over_M"] - 0.9) < 0.01)
@@ -558,6 +572,12 @@ def test_frontier59_kerr_airbag_pg_and_rw_echoes() -> None:
     pc = d["part_c_regge_wheeler_echo_waveforms"]
     assert pc["negative_control_Rwall0_echo_max"] == 0.0
     assert pc["max_RW_flux_unitarity_err"] < 1.0e-5
+    # T5 fix: Boltzmann wall R = exp(-4 pi omega M) (was exp(-4 omega M)).
+    import math as _m
+    qb = next(s for s in pc["echo_scenarios"] if s["scenario"] == "QCD_cavity_Boltzmann")
+    assert abs(qb["R_wall_at_QNM"] - _m.exp(-4.0 * _m.pi * 0.37367)) < 1.0e-12
+    assert abs(qb["first_echo_A1_over_A0"] - 2.567e-3) / 2.567e-3 < 1.0e-2
+    assert qb["ET_echo_SNR_est"] < 1.0 and qb["LIGO_O5_echo_SNR_est"] < 0.1
 
 
 def test_frontier60_submm_wh_grb170817_wd_roadmap() -> None:
@@ -573,6 +593,13 @@ def test_frontier60_submm_wh_grb170817_wd_roadmap() -> None:
     assert pb["negative_control_eps0_Eiso_erg"] == 0.0
     assert pb["excluded_low_eps_benchmark_1e9"]["excluded_by_GRB170817A_10x_Eiso"] is True
     assert pb["safe_corridor_edge_8e9"]["excluded_by_GRB170817A_10x_Eiso"] is False
+    # T5 fix: transient counts use the instantaneous detector coverage (ps flashes), not the survey footprint.
+    tr = {r["survey"]: r for r in pa["transient_surveys_at_eta0p1"]}
+    assert abs(tr["Planck_HFI_353GHz"]["f_inst_instantaneous_coverage"] - 1.4895e-6) / 1.4895e-6 < 1.0e-3
+    assert abs(tr["Planck_HFI_353GHz"]["f_PBH_max_transient_95CL"] - 4.107e-13) / 4.107e-13 < 1.0e-3
+    assert abs(tr["SPT_3G_220GHz_equiv"]["f_PBH_max_transient_95CL"] - 1.328e-14) / 1.328e-14 < 1.0e-3
+    assert abs(tr["CMB_S4_350GHz"]["f_PBH_max_transient_95CL"] - 2.524e-16) / 2.524e-16 < 1.0e-3
+    assert all(r["f_PBH_max_transient_95CL"] > 1.0e2 * r["f_PBH_max_transient_95CL_survey_area_superseded"] for r in tr.values())
     pc = d["part_c_wd_discovery_roadmap"]
     assert pc["negative_control_eps0_Nsig"] == 0.0
     assert pc["negative_control_Ldec0_Pdec"] == 0.0
@@ -598,12 +625,22 @@ def test_frontier62_aneutronic_pb11_and_spin_polarized_dhe3() -> None:
     d = _check_spec_v2(
         "nvg_frontier62_aneutronic_pB11_and_spin_polarized_DHe3_fusion_audit_results.json",
         "nvg_frontier62_aneutronic_pB11_and_spin_polarized_DHe3_fusion_audit.py",
+        expect_all_gates=False,
     )
+    assert d["status"] == "NO_GO_FRONTIER62_SYNCHROTRON_CLOSES_CLEAN_FUEL_WINDOW"
+    assert d["gates"]["G4_clean_fuel_windows_survive_synchrotron_phi0p03_B10T"] is False
     assert d["negative_controls"]["zero_T_pb11_sigmav"] == 0.0
     fb = d["fuel_benchmarks"]
     assert fb["pB11_Nevins_TeTi1p0"]["clears_bremsstrahlung_barrier"] is False
     assert fb["pB11_Putvinski_TeTi0p35"]["clears_bremsstrahlung_barrier"] is True
     assert fb["DHe3_spinpol_TeTi1p0"]["peak_Q_rad"] > fb["DHe3_unpol_TeTi1p0"]["peak_Q_rad"] > 1.0
+    # T5 fix: synchrotron coefficient 6.21e-17 W m^3 T^-2 keV^-1 (was 6.21e-22).
+    sp = fb["DHe3_spinpol_TeTi1p0"]
+    assert abs(sp["P_syn_at_opt_MW_m3"] - 5.922) < 0.01
+    assert abs(sp["peak_Q_rad_plus_syn"] - 0.5431) < 1.0e-3
+    assert abs(sp["max_Q_rad_plus_syn_over_scan"] - 0.5670) < 1.0e-3 and sp["opt_Ti_keV_rad_plus_syn"] == 85.0
+    assert abs(fb["pB11_Putvinski_TeTi0p35"]["max_Q_rad_plus_syn_over_scan"] - 0.2109) < 1.0e-3
+    assert not any(v["clears_brem_plus_synchrotron_barrier"] for k, v in fb.items() if k != "DT_baseline_TeTi1p0")
 
 
 def test_frontier63_smart_bms_linkk_grid_storage_lcos() -> None:
@@ -652,7 +689,11 @@ def test_frontier66_practical_spin_polarized_DHe3_reactor() -> None:
     d = _check_spec_v2(
         "nvg_frontier66_practical_spin_polarized_DHe3_reactor_audit_results.json",
         "nvg_frontier66_practical_spin_polarized_DHe3_reactor_audit.py",
+        expect_all_gates=False,
     )
+    assert d["status"] == "NO_GO_FRONTIER66_RADIATION_EXCEEDS_FUSION_POWER"
+    assert d["gates"]["power_balance_radiation_below_charged_fusion_75keV_12T"] is False
+    assert d["gates"]["dec_cuts_required_Q_plasma"] is False
     neg = d["negative_controls"]
     assert neg["P0_zero_pol_product"] == 0.0
     assert neg["zero_burn_zero_wall_pol_product"] == 0.0
@@ -664,6 +705,11 @@ def test_frontier66_practical_spin_polarized_DHe3_reactor() -> None:
     assert pa["clean_burner_MWth_per_1MWth_breeder_tdecay"] > 4.5
     pc = d["part_c_dec_and_compact_reactors"]
     assert pc["Q_plasma_min_for_Qeng5_DHe3_DEC"] < 15.0
+    # T5 fix (corrected F62 synchrotron): radiation is 2.05 x P_fus at 75 keV, 12 T -> Q_plasma <= 0.92.
+    assert abs(pc["baseline_75keV_12T_rad_frac_of_Pfus"] - 2.0536) < 1.0e-3
+    assert pc["power_balance_feasible"] is False
+    assert abs(pc["Q_plasma_max_power_balance"] - 0.9211) < 1.0e-3
+    assert not any(r["reachable_by_power_balance"] for r in pc["Q_plasma_curve"])
     assert pc["compact_1GWe_designs"][-1]["LCOE_total_USD_MWh"] < 55.0
 
 

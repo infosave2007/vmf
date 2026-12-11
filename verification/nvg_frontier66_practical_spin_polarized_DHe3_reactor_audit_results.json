@@ -2,13 +2,14 @@
   "evidence_weight": 0.0,
   "frontier_id": "FRONTIER66_PRACTICAL_SPIN_POLARIZED_DHE3_REACTOR",
   "gates": {
-    "all_gates_passed": true,
+    "all_gates_passed": false,
     "dd_breeder_beats_lunar_fuel_cost": true,
-    "dec_cuts_required_Q_plasma": true,
+    "dec_cuts_required_Q_plasma": false,
     "frc_achieves_40yr_wall_and_low_lcoe": true,
     "larmor_exceeds_alfven_tenfold": true,
     "lunar_mining_millions_of_tonnes": true,
-    "negative_controls_zero": true
+    "negative_controls_zero": true,
+    "power_balance_radiation_below_charged_fusion_75keV_12T": false
   },
   "negative_controls": {
     "B_zero_larmor_He3_MHz": 0.0,
@@ -305,32 +306,41 @@
   "part_c_dec_and_compact_reactors": {
     "Q_plasma_curve": [
       {
-        "Q_eng_DHe3_DEC": 2.48541474599554,
+        "Q_eng_DHe3_DEC": 1.3200000000000003,
         "Q_eng_DT_thermal": 1.3200000000000003,
         "Q_plasma": 5.0,
-        "net_plant_eff_DHe3": 0.4501256806047091
+        "net_plant_eff_DHe3": 0.09696969696969704,
+        "reachable_by_power_balance": false
       },
       {
-        "Q_eng_DHe3_DEC": 3.7060635935928645,
+        "Q_eng_DHe3_DEC": 1.9800000000000002,
         "Q_eng_DT_thermal": 1.9800000000000002,
         "Q_plasma": 8.0,
-        "net_plant_eff_DHe3": 0.5466795138571443
+        "net_plant_eff_DHe3": 0.197979797979798,
+        "reachable_by_power_balance": false
       },
       {
-        "Q_eng_DHe3_DEC": 5.333595390389298,
+        "Q_eng_DHe3_DEC": 2.8600000000000003,
         "Q_eng_DT_thermal": 2.8600000000000003,
         "Q_plasma": 12.0,
-        "net_plant_eff_DHe3": 0.6060972573971045
+        "net_plant_eff_DHe3": 0.2601398601398601,
+        "reachable_by_power_balance": false
       },
       {
-        "Q_eng_DHe3_DEC": 7.774893085583946,
+        "Q_eng_DHe3_DEC": 4.180000000000001,
         "Q_eng_DT_thermal": 4.180000000000001,
         "Q_plasma": 18.0,
-        "net_plant_eff_DHe3": 0.6483151278070761
+        "net_plant_eff_DHe3": 0.3043062200956938,
+        "reachable_by_power_balance": false
       }
     ],
-    "Q_plasma_min_for_Qeng5_DHe3_DEC": 11.180119513373727,
+    "Q_plasma_max_power_balance": 0.9211257667748981,
+    "Q_plasma_min_for_Qeng5_DHe3_DEC": 9.914170651980264,
     "Q_plasma_min_for_Qeng5_DT_thermal": 21.727272727272723,
+    "baseline_75keV_12T_P_brem_MW_m3": 0.37648622206515997,
+    "baseline_75keV_12T_P_fus_MW_m3": 2.3683747470656735,
+    "baseline_75keV_12T_P_syn_MW_m3": 4.487274668585131,
+    "baseline_75keV_12T_rad_frac_of_Pfus": 2.0536280825812323,
     "compact_1GWe_designs": [
       {
         "B_tesla": 12.0,
@@ -411,9 +421,11 @@
         "wall_swaps_over_40yr": 1
       }
     ],
-    "effective_system_efficiency_with_DEC_at_Q12": 0.6060972573971045
+    "effective_system_efficiency_with_DEC_at_Q12": 0.2601398601398601,
+    "f_neutron_baseline": 0.032,
+    "power_balance_feasible": false
   },
   "schema_version": "nvg_frontier66_practical_spin_polarized_DHe3_reactor_audit.v1",
-  "source_sha256": "db8fd303f66e4c1752ee7678c63150f09ff490650f03086450e7c49015f82bc6",
-  "status": "PASS_PRACTICAL_SPIN_POLARIZED_DHE3_REACTOR_ZERO_EVIDENCE"
+  "source_sha256": "b71349ad0ae1e47b9f7898b986c1712007d2c647723aad0d80d715a42dc836c5",
+  "status": "NO_GO_FRONTIER66_RADIATION_EXCEEDS_FUSION_POWER"
 }

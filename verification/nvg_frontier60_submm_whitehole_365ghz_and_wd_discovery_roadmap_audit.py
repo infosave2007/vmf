@@ -135,26 +135,41 @@ def _compute_part_a_submm_whiteholes() -> dict[str, Any]:
     # Effective fluence S_nu_fluence ~ eta * E_tot / (4 pi d^2 * nu_peak) -> flux F_nu = S_nu_fluence / dt_int
     eta_tr = 0.10
     fluence_1mpc_jy_s = (eta_tr * E_TOT_WH_ERG / (4.0 * math.pi * (MPC_CM**2) * F_PEAK_WH_HZ)) / JY_CGS
+    # T5 fix 2026-12-11: a ~ps flash is recorded only if it lands inside a detector beam at that instant, so the
+    # expected count uses the INSTANTANEOUS sky fraction f_inst = Omega_inst / (4 pi), not the survey footprint f_sky
+    # (scanning spreads the footprint over time but every patch is watched only a fraction f_inst/f_sky of the time).
+    #   Planck HFI 353 GHz: 8 distinct beam positions (4 SWB + 4 PSB pairs), Gaussian FWHM 4.94' -> 8 * 1.1331 * FWHM^2
+    #   SPT-3G: focal-plane field of view ~1.9 deg^2 (upper bound on detector-covered solid angle)
+    #   CMB-S4 350 GHz (LAT): ~20 deg^2 instantaneous field of view (order of magnitude; upper bound)
+    #   ALMA Band 7 12-m primary beam: FWHM = 1.13 lambda / D at 345 GHz
+    sky_deg2 = 4.0 * math.pi * (180.0 / math.pi) ** 2
+    om_planck_deg2 = 8.0 * 1.1331 * (4.94 / 60.0) ** 2
+    alma_fwhm_deg = math.degrees(1.13 * (C_M_S / 345.0e9) / 12.0)
+    om_alma_deg2 = 1.1331 * alma_fwhm_deg**2
     surveys = (
-        ("Planck_HFI_353GHz", 0.30, 1.0, 1.0, 1.0),  # 300 mJy in ~1s beam transit, all-sky 1 yr
-        ("SPT_3G_220GHz_equiv", 0.015, 1.0, 0.036, 1.0),  # 15 mJy in 1s, 1500 deg^2 (3.6% sky)
-        ("CMB_S4_350GHz", 0.005, 1.0, 0.50, 5.0),  # 5 mJy in 1s, 50% sky, 5 yr
-        ("ALMA_Band7_345GHz", 0.0001, 1.0, 2.0e-6, 1.0),  # 0.1 mJy in 1s, tiny 2e-6 sky FoV
+        ("Planck_HFI_353GHz", 0.30, 1.0, 1.0, 1.0, om_planck_deg2 / sky_deg2),  # 300 mJy in ~1s beam transit, all-sky 1 yr
+        ("SPT_3G_220GHz_equiv", 0.015, 1.0, 0.036, 1.0, 1.9 / sky_deg2),  # 15 mJy in 1s, 1500 deg^2 (3.6% sky)
+        ("CMB_S4_350GHz", 0.005, 1.0, 0.50, 5.0, 20.0 / sky_deg2),  # 5 mJy in 1s, 50% sky, 5 yr
+        ("ALMA_Band7_345GHz", 0.0001, 1.0, 2.0e-6, 1.0, om_alma_deg2 / sky_deg2),  # 0.1 mJy in 1s, single primary beam
     )
     f_pbh_cib_01 = next(r["f_PBH_max_Planck353_CIB"] for r in cib_bounds if abs(r["eta_submm"] - 0.1) < 1e-9)
     survey_rows: list[dict[str, Any]] = []
-    for name, sens_jy, dt_int_s, f_sky, yrs in surveys:
+    for name, sens_jy, dt_int_s, f_sky, yrs, f_inst in surveys:
         d_eucl_mpc = math.sqrt((fluence_1mpc_jy_s / dt_int_s) / sens_jy)
         # Cap at z ~ 2 comoving horizon (~ 4000 Mpc) so transient count never exceeds observable universe
         d_eff_mpc = min(d_eucl_mpc, 4000.0)
         vol_mpc3 = (4.0 / 3.0) * math.pi * (d_eff_mpc**3)
-        n_det_at_cib_bound = f_pbh_cib_01 * n_dot_unit_mpc3_yr * vol_mpc3 * f_sky * yrs
-        f_pbh_max_trans_95cl = min(1.0, 3.0 / max(n_dot_unit_mpc3_yr * vol_mpc3 * f_sky * yrs, 1.0e-300))
+        n_det_at_cib_bound = f_pbh_cib_01 * n_dot_unit_mpc3_yr * vol_mpc3 * f_inst * yrs
+        f_pbh_max_trans_95cl = min(1.0, 3.0 / max(n_dot_unit_mpc3_yr * vol_mpc3 * f_inst * yrs, 1.0e-300))
+        f_pbh_max_trans_survey_area_superseded = min(1.0, 3.0 / max(n_dot_unit_mpc3_yr * vol_mpc3 * f_sky * yrs, 1.0e-300))
         survey_rows.append(
             {
                 "survey": name,
                 "sensitivity_Jy_1s": float(sens_jy),
                 "f_sky": float(f_sky),
+                "f_inst_instantaneous_coverage": float(f_inst),
+                "f_PBH_max_transient_95CL_survey_area_superseded": float(f_pbh_max_trans_survey_area_superseded),
+                "forecast_only_no_transient_search_performed": True,
                 "d_euclidean_Mpc": float(d_eucl_mpc),
                 "d_eff_cosmological_Mpc": float(d_eff_mpc),
                 "N_bursts_at_fPBH_CIB_bound": float(n_det_at_cib_bound),
