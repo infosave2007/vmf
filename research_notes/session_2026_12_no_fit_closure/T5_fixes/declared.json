@@ -1,0 +1,43 @@
+{
+  "task": "T5_fixes",
+  "date": "2026-12-11",
+  "written_before_any_fix_was_run": true,
+  "question": "Do the corrected versions of F128/F132 (SNR prefactor), F62/F66 (synchrotron coefficient), F59 (Boltzmann reflectivity), F57 (dUrca T-power) and F60 (instantaneous sky coverage for ps flashes) reproduce an independent recomputation, and which claims survive once the errors are removed?",
+  "inputs": {
+    "review": "NVG_FRONTIERS_46_134_REVIEW_2026_12_11_RU.md; research_notes/session_2026_12_review_new_frontiers/workflow_result.json",
+    "pre_fix_artifacts": "research_notes/session_2026_12_no_fit_closure/T5_fixes/before/*.json (copied from git HEAD)",
+    "model_inputs_unchanged": "All other model inputs of each script (echo energy 0.004 R^2 M c^2, analytic ASDs, phi_syn = 0.03, B = 10/12 T, L_cav, survey sensitivities, EOS) are kept exactly as the author wrote them. T5 only removes the five confirmed errors; it does not re-tune anything."
+  },
+  "fixes": {
+    "F128": "SNR^2 prefactor 4G/(5 pi c^3 D^2) -> 2G/(5 pi^2 c^3 D^2) (Flanagan-Hughes isotropic average); same change in the Monte-Carlo template prefactor pref_40.",
+    "F132": "inherits the F128 function; the hard-coded '~120 Mpc' verdict text is replaced by the computed value.",
+    "F62": "synchrotron coefficient 6.21e-22 -> 6.21e-17 W m^3 T^-2 keV^-1; add max over the T_i scan of Q_rad+syn (old code reported Q_rad+syn only at the bremsstrahlung optimum).",
+    "F66": "inherits the corrected F62 function; Q_plasma curve marked reachable/unreachable by steady-state power balance.",
+    "F59": "Boltzmann wall reflectivity exp(-4 omega M) -> exp(-omega/(2 T_H)) = exp(-4 pi omega M) in both the waveform kernel and the reported R_wall_at_QNM.",
+    "F57": "direct-Urca rate lambda_dU proportional to T^4 (dimensionally MeV^3), not T^2. The modified-Urca term keeps the author's own T^6 normalisation unchanged.",
+    "F60": "transient survey counts use the instantaneous sky fraction seen by the detectors (beam or focal-plane field of view / 4 pi), not the survey footprint f_sky, because a ~ps flash is only seen if it lands inside a beam at that instant."
+  },
+  "gate_policy": {
+    "rule": "A gate whose threshold bracketed the buggy number is replaced by a physical criterion fixed here, before rerunning. Thresholds that are standard physics criteria and were already in the code are kept unchanged. No threshold is moved after seeing the corrected numbers.",
+    "F128_G2": "kept: ET-D SNR(40 Mpc) > 8 and MC z > 8 (standard SNR-8 detection threshold, already in code).",
+    "F132": "gates unchanged (they test horizon existence, not SNR).",
+    "F62_new_G4": "clean-fuel window must survive synchrotron at the author's own phi = 0.03, B = 10 T: max over T_i of Q_rad+syn > 1 for DHe3_spinpol_TeTi1p0 AND for pB11_Putvinski_TeTi0p35. G1-G3 (bremsstrahlung-only statements) kept.",
+    "F66_new_gate": "steady-state power balance must be possible at the author's baseline point (75 keV, Te/Ti = 0.85, 12 T): rad_frac = (P_brem+P_syn)/P_fus < 1 - f_n. The DEC gate additionally requires Q_plasma_min(Q_eng=5) <= Q_plasma_max = 1/(rad_frac - (1 - f_n)) when rad_frac > 1 - f_n.",
+    "F59_G4": "band 0.01 < A1/A0 < 0.30 removed (it bracketed the buggy 0.070). New G4: RW unitarity error < 1e-5 AND ET_echo_SNR_est >= 3 for QCD_cavity_Boltzmann (3 is the author's own pre-existing threshold).",
+    "F57": "gates unchanged (G2 Delta-enhancement threshold is the author's). Report whether the zeta peak is at an interior grid temperature (resolved resonance) or at the grid edge.",
+    "F60": "gates unchanged (transients are not gated)."
+  },
+  "independent_recomputation": {
+    "method": "T5_fixes/indep_recompute.py: own code, does not import the repository scripts for the corrected quantity. F128/F132: own prefactor derivation dE/(dA df) = (pi c^3 / 2G) f^2 |h~|^2, <F^2> = 1/5, own trapezoid over the same author spectrum model. F62/F66: own Bosch-Hale implementation, synchrotron coefficient from 2 sigma_T c U_B <v_perp^2/c^2> with <v_perp^2> = 2 kT/m. F59: own Regge-Wheeler (l=2, s=2) scattering solver and own FFT echo synthesis with exp(-4 pi omega M). F57: ratio test gamma_new/gamma_old = (r T^2 + (1 - r)) from the OLD JSON column ratio_dUrca_to_tot, plus dimension check. F60: own beam/FoV solid angles and own rate*volume*coverage*time formula.",
+    "pass_criteria": {
+      "F128_SNR": "|repo/indep - 1| < 1e-3 for every detector row, and repo_new/repo_old = 1/sqrt(2 pi) within 1e-6",
+      "F132_SNR": "repo_new/repo_old = 1/sqrt(2 pi) within 1e-6 for every horizonless row with nonzero SNR; indep agrees within 1e-3",
+      "F62_Q": "|repo/indep - 1| < 1e-3 for P_syn and Q_rad+syn of DHe3_spinpol at 105 keV and for the scan maximum",
+      "F66_radfrac": "|repo/indep - 1| < 1e-3",
+      "F59_Rwall": "R_wall_at_QNM equals exp(-4 pi 0.37367) within 1e-9; A1/A0 (Boltzmann, QCD cavity) agrees with own RW pipeline within 15 percent (different solver and grids)",
+      "F57_gamma": "gamma_new/gamma_old matches r T^2 + (1 - r) within 1e-3 at every grid point where the beta-equilibrium solve is unchanged; physical sanity: gamma_dU(3 n0, 10 MeV) within one decade of the 1e6 s^-1 literature value the author quotes (reported, not tuned)",
+      "F60_fPBH": "|repo/indep - 1| < 1e-3 for each survey"
+    },
+    "overall_verdict_rule": "T5 = PASS if all fixes are applied, every pass_criterion above holds, pytest on the three cycle test files passes and registry.py is valid. Physics outcomes (a gate turning FAIL) do not make T5 fail; they are the honest result."
+  }
+}

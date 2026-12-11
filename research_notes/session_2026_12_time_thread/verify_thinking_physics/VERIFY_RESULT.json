@@ -1,0 +1,149 @@
+[
+ {
+  "lens": "SIMULATION. I rebuilt the reservoir from scratch. Physics: H = -Delta|e><e| + (Omega/2)sigma_x and a collapse operator sqrt(Gamma)|g><e|, in a vectorised Lindblad superoperator with an exact expm propagator per node. Each propagator was checked against solve_ivp (DOP853, max |dp_e| = 7e-14), against the textbook steady state p_e = (Om^2/4)/(Delta^2 + Gamma^2/4 + Om^2/2) (matches to 1e-15) and against Rabi flopping. The readout is my own: features are standardised, lambda is picked by K-fold CV on the training block only, and one test block is never touched. I added a Monte-Carlo wave-function (quantum-jump) simulation of real photon clicks, both for one atom and for M identically driven atoms, with detection efficiency eta. Nothing is imported from the author's code; I only regenerated the author's input stream from the same seed so the numbers can be compared directly. I wrote scratch only to research_notes/session_2026_12_time_thread/verify_thinking_simulation/ (lindblad_reservoir.py, check_physics.py, reproduce.py/.json, sweeps.py/.json/.log, shotnoise.py/.json, trajectories.py/.json). Something else in the repo is auto-committing that folder (commits b20427d and 5335d03 are not mine). I committed nothing. I deleted Fc_seed11.npy as scratch cleanup, then saw it was already tracked and restored it with git checkout, so it is back in place. arXiv was not used; literature points are from memory.",
+  "verdicts": [
+   {
+    "item": "Bloch-equation signs and the author's propagator",
+    "verdict": "CONFIRMED",
+    "detail": "The author's 4x4 generator (u' = -G/2 u + D v, v' = -D u - G/2 v - Om w, w' = Om v - G(w+1)) matches my Lindblad propagator to 4e-16 over 500 random nodes. The match holds for either sign of Delta, because p_e is even in Delta. At Gamma=0 it conserves v^2+w^2. A negative Omega (from negative mask entries) is a physically valid pi phase flip of the drive."
+   },
+   {
+    "item": "Setup arithmetic: 30 nodes x 0.1/Gamma = 4.79 ns per input step, about 2.1e8 inputs per second",
+    "verdict": "CONFIRMED",
+    "detail": "Gamma = 6.265e8 /s, node time 160 ps, which needs the modulator to run at about 6 GHz. Nothing here is specific to hydrogen: every time scales as 1/Gamma (for example Rb D2 would give about 80 ns per step)."
+   },
+   {
+    "item": "Memory capacity about 2 steps",
+    "verdict": "CONFIRMED_WITH_CAVEAT",
+    "detail": "With the author's inputs I get MC 1.995 (recall 0.999, 0.993, 0.003). Over 5 new seeds it is 1.96-2.01. Varying Omega0 from 0.25 to 16 gives 1.71-2.00, Delta from 0 to 5 gives 1.48-2.01, theta 0.01 / 0.03 / 0.3 / 1.0 gives 1.42 / 2.07 / 1.99 / 1.00, 3 / 5 / 10 / 60 nodes give 1.50 / 1.92 / 2.09 / 1.82, and an all-positive mask gives 1.09. Caveat: this is a noiseless number. Recalling delay 2 means reading a signal that has decayed by about e^-3 to e^-6 (3 lifetimes per step), which a ridge regression with lambda around 1e-9 can only do because there is no noise. With any realistic readout noise it collapses (see the shot-noise item). The 3-component state (Bloch vector) and the lack of a delay loop cap memory at a few lifetimes."
+   },
+   {
+    "item": "u_k*u_{k-1} r2 0.999",
+    "verdict": "CONFIRMED_WITH_CAVEAT",
+    "detail": "I get 0.9994 on the author's inputs and 0.9986-0.9994 over 5 seeds. It stays at or above 0.996 for every Omega0, Delta and mask variant, but drops to 0.72 at theta=0.01 and to 0.64 / 0.81 / 0.95 with 3 / 5 / 10 nodes. Context: the dynamics are bilinear (input multiplies state), so a product of consecutive inputs is the most natural thing such a system produces. A trivial quadratic readout of the last 4 inputs gets r2 = 1.000. The author's linear 15-tap window gets 0.857 (0.843 on my seed)."
+   },
+   {
+    "item": "XOR of the last two bits: 100%",
+    "verdict": "CONFIRMED_WITH_CAVEAT",
+    "detail": "100% on the author's inputs, on all 5 new seeds and across every Omega0/Delta/bias/mask variant. It falls to 82% at theta=0.01 and to 53% / 85% with 3 / 5 nodes. This is the noiseless limit with only 4 input patterns and deterministic features, and a 4-tap quadratic baseline also gets 100%. It shows the system is nonlinear and has about one step of memory, not anything beyond that. Note: the JSON value of 0.509 under open-atom continuous_inputs is meaningless (XOR is scored on bits while the drive was u_cont). The 100% figure correctly comes from the binary_inputs row."
+   },
+   {
+    "item": "NARMA2 r2 0.92",
+    "verdict": "CONFIRMED_WITH_CAVEAT",
+    "detail": "I get 0.917 on the author's inputs (0.908-0.941 over seeds, 0.86-0.96 over the sweeps). But NARMA2 with u in [0, 0.5] is almost linear: the 15-tap linear window gets 0.82 continuous and 0.999 binary (it beats the atom's 0.906 on the binary row of the author's own JSON), and the 4-tap quadratic window gets 0.973. So the atom is a weak nonlinear filter, beaten by trivial baselines."
+   },
+   {
+    "item": "Closed atom (Gamma=0) scores about 0 on everything",
+    "verdict": "CONFIRMED_WITH_CAVEAT",
+    "detail": "Memory capacity is exactly 0 on every seed, and XOR is 47-52%. But tasks that depend on the current input do not always score 0. On seeds 3 / 4 / 5 the closed atom gets prod 0.19 / 0.33 / 0.29 and NARMA2 0.31 / 0.57 / 0.50. A closed atom reset to the ground state every step gets prod 0.44 and NARMA2 0.69. The closed atom with a quadratic readout of the full Bloch vector gets NARMA2 0.66. All of that is a nonlinear function of u_k alone. Why it fails: unitary evolution is an isometry, so the distance between two trajectories never shrinks, and the echo-state (fading-memory) property fails. I started from two different initial states under the same inputs: the difference in p_e is still 0.08-0.63 after 400 steps (open atom: 1e-9 after 10 steps). Each feature is G(u_k)s_{k-1}, where s_{k-1} on the sphere is a pseudo-random hash of the entire history. The information about u_{k-1} is not destroyed but sits in a frame that depends on the whole history, so no fixed readout of the current step can decode it. Full Bloch tomography plus quadratic features still give MC = 0. The only way out is to put memory in the readout (a window of past features) or to add dissipation by hand (resets or measurements)."
+   },
+   {
+    "item": "Linear readout of the raw 15-input window: XOR 50%",
+    "verdict": "CONFIRMED",
+    "detail": "I get 52% (XOR is not linearly separable). As a control it is incomplete: it isolates linearity but not memory. A 4-tap quadratic window reaches XOR 100%, prod 1.0 and NARMA2 0.97, beating the atom. The linear window also beats the atom on binary NARMA2 (0.999 vs 0.906)."
+   },
+   {
+    "item": "Leakage: lambda selection, washout, target alignment",
+    "verdict": "CONFIRMED",
+    "detail": "I found no leakage. In the author's code lambda is chosen on validation, the readout is refit on train+val, and test is disjoint. In mine, picking lambda by CV on train only versus deliberately on test changes NARMA2 0.9237 vs 0.9238 and XOR 1.0 vs 1.0. A future input u_{k+1} gives r2 0.0, a time-shuffled NARMA2 target gives 0.0003, and the current input u_k gives 1.0, so targets are aligned. A washout of 200 is ample (the open atom forgets its initial state in about 10 steps); with no washout at all NARMA2 is still 0.885."
+   },
+   {
+    "item": "Shot-noise table (XOR 49/52/52/59/79%, NARMA2 0.002/0.08/0.39/0.60/0.71 for 1 to 1e4 shots)",
+    "verdict": "CONFIRMED_WITH_CAVEAT",
+    "detail": "The trend reproduces, but the exact values depend on the readout and the seed. My XOR for 1 / 10 / 100 / 1e3 / 1e4 shots is 50 / 50-53 / 57-65 / 73-89 / 96-99.7%, with a binomial noise model giving the same. My NARMA2 is 0-0.09 / 0.10-0.38 / 0.43-0.58 / 0.65-0.68 / 0.73-0.79, and it needs 1e5-1e6 shots to come back to 0.83-0.91. The author's XOR at 1e3-1e4 is more pessimistic, probably from unstandardised features and the lambda grid. The bigger caveat is the noise model itself: it is ensemble or repetition noise without back-action. 'Shots' means that many independent atoms, or that many replays of the entire input sequence, so it is not 'a hydrogen atom' computing in real time."
+   },
+   {
+    "item": "Single-atom real-time readout (photon budget)",
+    "verdict": "WRONG",
+    "detail": "Taken literally, 'one atom computes', this fails. Mean p_e is 0.057 (maximum 0.107), so emitted photons per node = Gamma*theta*p_e = 0.1*p_e, which is about 0.0057, or 0.17 per 4.8 ns input step, before collection efficiency. My quantum-jump simulation, which tracks back-action correctly: 1 atom with eta=1 gives XOR 50.8% and NARMA2 0.00 (chance). With eta=0.1: 51%. M=10 / 100 / 1000 identically driven atoms with eta=1 give XOR 48% / 51% / 57% and NARMA2 0.00 / 0.09 / 0.37. The equivalent number of shots is about 0.1*M*eta, so XOR above 95% needs about 1e5/eta atoms. For Lyman-alpha (121.6 nm, VUV), realistic eta of about 1-10% means roughly 1e6-1e7 atoms. Further physical caveats: room-temperature H has about 13 GHz Doppler width versus Gamma/2pi = 100 MHz, so it would need mK hydrogen. The recoil per photon is 3.3 m/s, which is a Doppler kick of about 0.27 Gamma. The drive needs Omega up to 2.4 Gamma, i.e. up to about 84 W/cm^2 of cw Lyman-alpha (I_sat about 7.3 W/cm^2), modulated at about 6 GHz. The sidebands from that modulation are comparable to the 10.9 GHz 2p fine-structure splitting."
+   }
+  ],
+  "additions": "1) Dissipation by itself is not enough. With no spontaneous emission but pure dephasing (gamma_phi = Gamma), every score is 0 (MC 0, prod 0, XOR 51%). Dephasing does give fading memory, but it pulls the state to the input-independent maximally mixed state, so nothing survives to be read out. What works is a contraction toward a fixed point that depends on the input, and spontaneous emission toward |g> provides exactly that. Sweeping Gamma shows a smooth crossover: Gamma = 0.001 / 0.01 / 0.1 / 0.3 gives MC 0.03 / 0.36 / 1.73 / 2.19 and XOR 55 / 62 / 85 / 100%.\n\n2) What the atom actually contributes is a 3-number state (the Bloch vector) and a bilinear input-times-state nonlinearity. All memory of past inputs passes through those 3 numbers. There is no delay loop, so unlike Appeltant 2011 (where the ring supplies the recurrence) memory is capped at a few lifetimes. The 'cycle and core' in the user's intuition, meaning electron orbital motion and the nucleus, play no role: only the dissipative two-level dynamics matter. The 'computation' lives in the external mask, the modulator, the trained readout and the averaging. This is the same sense in which a bucket of water or any driven dissipative nonlinear medium is a 'reservoir', so it is a weak notion of 'thinking'.\n\n3) For the write-up, the fair verdict is: an ensemble-averaged, noiseless driven two-level atom is a valid but very small fading-memory reservoir (about 1-2 steps of memory, trivially beaten by a 4-tap quadratic filter). A single atom read out in real time is at chance level because it emits about 0.17 photons per input step.\n\n4) Relevant literature, from memory and not checked against arXiv: Fujii and Nakajima 2017 (quantum reservoir computing); Chen and Nurdin 2019 (dissipative quantum systems, convergence or fading memory needed for universality); Martinez-Pena et al. PRL 2021 (the ergodicity / echo-state transition in quantum reservoirs); Sannia et al. (dissipation as a resource for quantum reservoir computing); Govia et al. 2021 (reservoir computing with a single nonlinear quantum oscillator); Mujal et al. 2021 review and 2023 (weak and projective measurement back-action in time-series quantum reservoir computing). That last work is the relevant precedent for the single-atom readout problem.\n\n5) A suggestion for the author's script: report the trivial nonlinear baseline (a short quadratic window) next to the linear one. Drop or relabel the continuous-input XOR entry. Label the shot-noise section as 'N independent atoms or repetitions' rather than single-atom photon shots."
+ },
+ {
+  "lens": "PHYSICS and LITERATURE. I re-ran the key parts and computed every number below. The code is in /home/user/vmf/research_notes/session_2026_12_time_thread/verify_thinking_physics/ (phys_numbers.py: constants, Lloyd/Margolus-Levitin rate, saturation intensities, photon budget; rc_checks.py: noise sensitivity, a 3-dim state probe and polynomial baselines). It copies the model with the same seed and does not import the module, so the reviewed .json was not touched. arXiv and the web were not checked. The literature below is from memory, and where I am unsure I say so.\n\nShort answer to the user's question: no. An isolated hydrogen atom does not compute anything by itself. A driven, open two-level atom is a valid but very small fading-memory nonlinear filter. Its only memory is a 3-number Bloch vector that forgets in about 3 lifetimes. Everything that turns this into \"computing\" sits outside the atom: the input encoding (a random mask on a modulated laser), the readout (a photodetector averaged over about 10^5-10^7 repetitions or atoms) and the trained weights (31 ridge coefficients per task, fitted on a classical computer). By the same argument a bucket of water (Fernando & Sojakka 2003) or an RC circuit \"computes\". The fiber ring of the Embryo page is in exactly the same position: neither one \"thinks\".",
+  "verdicts": [
+   {
+    "item": "Mechanism: fading memory from spontaneous emission (gamma<1), nonlinearity from saturation, same as S_t = F(gamma S_{t-1}+u_t)",
+    "verdict": "CONFIRMED_WITH_CAVEAT",
+    "detail": "Γ>0 makes the optical Bloch equations contract to a unique driven attractor. That is the echo-state or fading-memory property, so the mapping is right. Caveat 1: the OBE are linear in the state (u,v,w). The nonlinearity comes from the bilinear coupling Ω(t)·state, where the input multiplies the state, and from reading out p_e. Saturation is only the steady-state face of this. That is why products like u_k·u_{k-1} come out naturally. Caveat 2: the model is a classical 3-variable damped ODE, so nothing quantum is used: no Hilbert-space dimension and no entanglement. A classical driven Lorentz oscillator with saturation would behave the same way. This puts it outside the 'quantum reservoir computing' advantage claimed by Fujii & Nakajima."
+   },
+   {
+    "item": "Hydrogen 2p-1s Gamma = 6.27e8 /s",
+    "verdict": "CONFIRMED",
+    "detail": "τ(2p) = 1.596 ns, so Γ = 6.265e8 /s and Γ/2π = 99.7 MHz. Lyman-alpha is 121.567 nm, 10.199 eV. 2p decays only to 1s, so the transition is closed for population. The fine structure (2p1/2-2p3/2, 10.97 GHz) is about 110 Γ/2π away, so the two-level approximation at Δ = 0.5Γ is acceptable. 1s hyperfine pumping (1.42 GHz, about 14 Γ/2π) is ignored."
+   },
+   {
+    "item": "'Appeltant 2011 style' single-node time-multiplexed reservoir",
+    "verdict": "CONFIRMED_WITH_CAVEAT",
+    "detail": "Appeltant et al., Nat. Commun. 2, 468 (2011) used a Mackey-Glass node, a delay loop τ = Nθ and θ ≈ 0.2 T. Larger et al., Opt. Express 20, 3241 (2012) and Paquot et al., Sci. Rep. 2, 287 (2012) are optoelectronic versions, and Brunner et al., Nat. Commun. 4, 1364 (2013) is all-optical. Larger et al., PRX 7, 011015 (2017) reached about 1e6 words/s. Here θ = 0.1/Γ is in the right regime, but there is no delay loop. Memory comes only from the atom's own relaxation, so this is closer to the delay-less spintronic reservoir of Torrejon et al., Nature 547, 428 (2017) than to Appeltant. Without the loop, memory is capped by the state dimension (next item)."
+   },
+   {
+    "item": "Memory capacity ~2 steps (4.8 ns each)",
+    "verdict": "CONFIRMED_WITH_CAVEAT",
+    "detail": "I reproduce the noiseless recall r2 for delays 1, 2, 3 as 0.999, 0.993 and 0.001. The input step is 30 × 0.1/Γ = 4.788 ns, or 2.09e8 inputs/s. Two caveats. (a) All the memory goes through the 3-component Bloch vector at the end of the previous step: regressing on just those 3 numbers gives the same recall (0.999, 0.993, 0.004). So linear MC is at most 3 (Jaeger 2001; Dambre et al., Sci. Rep. 2, 514, 2012), and about 2 is near that ceiling. (b) Delay-2 recall rests on tiny residual amplitudes. With additive readout noise σ = 1e-4, 1e-3 and 1e-2 it falls to 0.969, 0.60 and 0.025, while delay 1 gives 0.998, 0.993 and 0.83. With any realistic detection the memory is about 1 step, roughly 5 ns."
+   },
+   {
+    "item": "u_k*u_{k-1} r2 0.999 and XOR(b_k,b_{k-1}) 100%",
+    "verdict": "CONFIRMED_WITH_CAVEAT",
+    "detail": "These reproduce noiseless, but the tasks are trivial. A degree-2 polynomial of the last 3 inputs also gives XOR 100%, and any nonlinear system with 1-step memory will do it. The .json also contains a continuous_inputs XOR entry (0.509). That number is meaningless, because the bits are not the driving input in that run, and it should not be quoted."
+   },
+   {
+    "item": "NARMA2 r2 0.92",
+    "verdict": "CONFIRMED_WITH_CAVEAT",
+    "detail": "It reproduces, but the benchmark is weak. u_k^3 alone gives r2 0.69. The linear 15-input window gives 0.82 for continuous and 0.999 for binary inputs, so it beats the atom on binary. A small polynomial window gives 0.94. NARMA2 has std 0.026 and is mostly a cubic of the current input. The standard test in Appeltant, Larger and Fujii-Nakajima is NARMA10, which needs about 10 steps of memory. This atom cannot do it, because its memory is at most 3."
+   },
+   {
+    "item": "Closed atom (Gamma=0) gives ~0 on everything",
+    "verdict": "CONFIRMED",
+    "detail": "With Γ = 0 the dynamics is a pure rotation that keeps the whole input history and never forgets. There is no echo-state property, so the state is scrambled history and readouts fail. This is the textbook reason dissipation is a resource in quantum RC (Sannia, Martínez-Peña, Soriano, Giorgi, Zambrini, Quantum 8, 1291, 2024; from memory)."
+   },
+   {
+    "item": "Linear readout of raw 15-input window gives XOR 50%",
+    "verdict": "CONFIRMED_WITH_CAVEAT",
+    "detail": "This is trivially true, because XOR is not linearly separable. The fair control for 'the atom adds nonlinearity' is a fixed polynomial feature map, and that matches or beats the atom (XOR 1.0, NARMA2 0.94). The atom's contribution is a degree-2-like feature map with about 1-2 steps of memory."
+   },
+   {
+    "item": "Shot-noise table (XOR 49/52/52/59/79%, NARMA2 0.002...0.71 for 1...1e4 shots)",
+    "verdict": "CONFIRMED_WITH_CAVEAT",
+    "detail": "The binomial noise model sqrt(p(1-p)/N) per node is applied correctly. Physically, though, the OBE give an ensemble average, and a single atom under continuous detection follows stochastic quantum jumps. In one node of 0.1/Γ, one atom emits 0.1·p_e ≈ 0.03 photons. With collection η = 5% that is 1.5e-3 detected counts per node per run. The '1e4 shots' line (4.3e3 counts at p_e = 0.3) then needs about 2.9e6 identical repetitions or atoms; this is 1.4e7 at η = 1% and 4.8e5 at η = 30%. '1 shot' already flatters a single atom by about 1e3×. What works is an ensemble or many repetitions, not one hydrogen atom in real time."
+   },
+   {
+    "item": "Lloyd 2000 / Margolus-Levitin rate for hydrogen",
+    "verdict": "CONFIRMED",
+    "detail": "Computed values. With E = 10.2 eV, 2E/(πħ) = 9.87e15 ops/s. For an equal 1s/2p superposition the orthogonalisation rate is E/(πħ) = 4.93e15 /s. Using the rest energy m_H c^2 instead gives 9.1e23 ops/s (Lloyd, Nature 406, 1047, 2000). The reservoir uses 2.09e8 inputs/s, which is 4.7e7 Margolus-Levitin 'ops' per useful input. Equivalently, ω/Γ = 2.5e7: almost all of the atom's dynamics is a fast phase rotation that the computation does not use."
+   },
+   {
+    "item": "Holevo bound",
+    "verdict": "CONFIRMED",
+    "detail": "A two-level atom is one qubit, so one copy yields at most 1 classical bit per measurement, whatever the 3 real Bloch components hold. In one 4.8 ns input step the atom emits about Γ·p_e·4.8 ns ≈ 0.9 photons at p_e = 0.3, so the information it can output is at most about 1 bit per step, and about 0.05 detected photons at η = 5%. The 30-dimensional real-valued feature vector the readout uses exists only as an ensemble average."
+   },
+   {
+    "item": "Literature: quantum and atomic reservoir computing",
+    "verdict": "CONFIRMED_WITH_CAVEAT",
+    "detail": "All from memory; arXiv not checked. Fujii & Nakajima, PR Applied 8, 024030 (2017) use disordered many-qubit ensembles with time multiplexing. Nakajima et al., PR Applied 11, 034021 (2019) add spatial multiplexing. Further theory: Ghosh et al., npj QI 5, 35 (2019); Govia et al., PRR 3, 013077 (2021), a single Kerr oscillator; Mujal et al., Adv. Quantum Technol. (2021), a review. Bravo, Najafi, Gao, Yelin, PRX Quantum 3, 030325 (2022) is a Rydberg-array proposal. Kornjača et al. (QuEra, arXiv 2407.02553, 2024) ran up to 108 neutral atoms on Aquila. A single dissipative qubit as an RC node is the trivial limit of this line of work, so the idea is not new. I know of no published single-hydrogen-atom reservoir and cannot confirm a single-ion or atomic-vapour RC experiment with this protocol; that needs a literature check. On the philosophy of 'when does a physical system compute', see Horsman, Stepney et al., Proc. R. Soc. A 470, 20140182 (2014)."
+   },
+   {
+    "item": "Practicality: hydrogen (Lyman-alpha) vs Rb D2",
+    "verdict": "CONFIRMED_WITH_CAVEAT",
+    "detail": "Hydrogen: I_sat = πhcΓ/(3λ^3) = 7.25 W/cm2. The script's |Ω| reaches 1.37Γ, so I ≈ 3.8 I_sat ≈ 27 W/cm2, about 0.1 µW in a 0.5 µm waist. Power is therefore not the blocker. The blockers are: (i) a 6.3 GHz node rate, i.e. 160 ps nodes, needs GHz modulation of VUV light, and no VUV electro-optic modulators exist; (ii) CW Lyman-alpha comes from four-wave mixing in Hg, at about 20 nW (Eikema 2001) up to roughly the µW-to-sub-mW level (Kolbe et al. 2012; exact figure from memory, uncertain); (iii) 121.6 nm needs vacuum and MgF2 optics; (iv) hydrogen is trapped magnetically (BEC: Fried et al. 1998), not in optical tweezers; (v) detecting VUV photons is inefficient. Rb D2: λ = 780.24 nm, τ = 26.2 ns, Γ/2π = 6.07 MHz, I_sat = 1.67 mW/cm2. The input step is 78.7 ns (1.27e7 inputs/s) and the node rate 381 MHz, both off-the-shelf with EOMs and tweezers. Rb is the practical choice. It is 16× slower than H and about 790× slower than the 1e10 cells/s fiber ring."
+   },
+   {
+    "item": "Current neutral-atom array sizes",
+    "verdict": "CONFIRMED_WITH_CAVEAT",
+    "detail": "From memory, as of 2025-26: about 6,100 atoms trapped in tweezers (Manetsch et al., Caltech, arXiv 2403.12021; Nature 2025); continuous operation of about 3,000 qubits (Chiu et al., Harvard/MIT, Nature 2025); Atom Computing about 1,180-1,225 sites; Pasqal >1,000 atoms; QuEra Aquila 256 atoms, with 108 used for quantum RC (Kornjača 2024); and 48 logical qubits on 280 atoms (Bluvstein et al., Nature 2024). These are all alkali or alkaline-earth atoms; none are hydrogen. Even a 6,000-atom Rb array read once per run gives about 9 detected photons per node at η = 5% (6e3 × 1.5e-3), so repeated runs are still needed."
+   },
+   {
+    "item": "Does an isolated hydrogen atom compute by itself? What is missing for 'thinking'?",
+    "verdict": "WRONG",
+    "detail": "The claim implied by the user's idea, that an atom 'computes in the process', is wrong. An isolated ground-state H atom is stationary and has no dynamics to exploit. An excited one just decays. With no drive there is no input, so there is nothing to compute on. All of the following come from outside the atom: an input channel (the laser modulated with a random 30-value mask), a readout (a detector plus averaging over 1e5-1e7 runs), trained weights (31 ridge coefficients per task fitted on 4000 samples on a classical computer) and the choice of task. The atom supplies a fixed 3-dim filter with about 1-2 steps of memory. It has no plasticity, no internal learning and no goal. 'Thinking' would need at least memory far beyond 5 ns, a large state (MC ≤ state dimension), and adaptation inside the system. A 'cycle, core and connectivity' do not supply these. The fiber ring on the Embryo page also only 'thinks' through an externally trained readout."
+   },
+   {
+    "item": "NVG-specific content",
+    "verdict": "CONFIRMED",
+    "detail": "There is none. The script uses only QED/CODATA quantities (Γ of hydrogen 2p) and generic RC machinery. No NVG parameter (W0, ħc/W0 = 0.23 fm, etc.) appears; grep finds no NVG or W0 in the script. The result neither supports nor tests NVG."
+   }
+  ],
+  "additions": "Suggested corrections to the write-up (not applied; review only):\n1. Drop the continuous_inputs XOR entry (0.509) from any summary, because it is meaningless.\n2. State that MC ≤ 3 is set by the Bloch-vector dimension. The '~2' holds only for noiseless ensemble averages and falls to about 1 at readout noise of 1e-3 or more.\n3. Add a polynomial-feature baseline. It gives XOR 1.0 and NARMA2 0.94, which is as good as the atom or better. Also note that NARMA2 is weak (u_k^3 alone gives r2 0.69) and use NARMA10 as the standard test. The atom will fail NARMA10.\n4. Restate the shot-noise axis as repetitions or atoms. One atom gives about 1.5e-3 detected photons per node at η = 5%, so '1e4 shots' means about 3e6 runs.\n5. Call this an Appeltant-style mask without a delay loop, closer to Torrejon 2017. Note that the model is classical: no quantum resource is used, and Holevo allows at most 1 bit per atom per readout.\n6. Hydrogen is impractical. The obstacles are GHz modulation of VUV light, magnetic trapping and Lyman-alpha optics; power (about 0.1 µW) is not one. Rb D2 makes the same experiment feasible today at 1.27e7 inputs/s.\n7. Answer the user plainly: the atom is a 3-number fading-memory filter, while the input, readout and learning are external, so it does not 'compute in the process' or 'think'.\n\nLiterature references are from memory because arXiv was not consulted. The least certain items are the exact CW Lyman-alpha power record, the Pasqal and Atom Computing site counts, and the absence of any single-ion or atomic-vapour RC experiment.\n\nScratch files: /home/user/vmf/research_notes/session_2026_12_time_thread/verify_thinking_physics/phys_numbers.py and /home/user/vmf/research_notes/session_2026_12_time_thread/verify_thinking_physics/rc_checks.py."
+ }
+]
