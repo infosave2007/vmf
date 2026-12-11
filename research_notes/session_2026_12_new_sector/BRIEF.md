@@ -41,3 +41,13 @@ C6 BBN unaffected (correction to H at T = 1 MeV below 1e-3);
 C7 no new free number.
 Write <candidate>/declared.json with these criteria (and any candidate-specific details) BEFORE
 computing.
+
+## Round 3 addendum (bridge search)
+Lesson of candidates A-E: a covariant vacuum modification with a fixed length ell is killed by Earth
+tests (GP-B, LAGEOS) when it scales like ell^2/r^2; a matter-only trigger leaves the collapsing edge in
+vacuum GR and the singularity forms. The loophole: CURVATURE-gated vacuum corrections. Near Earth
+ell^4 K ~ 1e-31, at a 10 Msun horizon ell^4 K ~ 4e-4, near the core O(1).
+Extra criteria for round 3:
+C9 the W = 0 (melted) core must be dynamically stable inside the core (no tachyon on the core timescale);
+C8 neutron stars: at least M_max and R(1.4) shifts versus GR for TW99 and Bridge8, and the joint test if feasible.
+Coupling constants may be fixed only by self-consistency of the core (bootstrap) or by rho_c, never by data.
