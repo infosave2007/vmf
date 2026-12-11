@@ -1,0 +1,42 @@
+{
+  "candidate": "B_polymer",
+  "title": "Effective holonomy (polymer, LQC/AOS-type) sector with one area scale gamma^2 Delta = ell^2",
+  "declared_at": "2026-12-11, before any computation",
+  "structural_assumption": "Gravity sector is replaced by its effective holonomy-corrected (polymerised) form: K -> sin(mu K)/mu with a single area gap set by the action, gamma^2 Delta = ell^2 = 3 c^2/(8 pi G rho_c), rho_c = U_W(0) = 1.4292e11 MeV^4. No Immirzi value, no Delta, no AOS mass-dependent scaling constant is fitted; gamma and Delta enter only through gamma^2 Delta.",
+  "inputs_fixed": {
+    "rho_c_MeV4": 1.4292e11,
+    "W0_MeV": 859,
+    "lambda": 1.05,
+    "ell_km": 2.2017,
+    "K_max_per_km": 0.6813
+  },
+  "criteria": {
+    "C1": "cosmological bounce at rho_c = U_W(0) with no new free number",
+    "C2": "collapse of any mass ends without curvature singularity (bounded Kretschmann); interior fate computed (static core / white hole / separate region)",
+    "C3": "exterior passes Cassini |gamma-1| < 2.3e-5, Mercury perihelion, LLR; no contradiction with EHT shadows or LIGO ringdowns for 10-100 Msun",
+    "C4": "no ghost / no gradient instability at linear order on FLRW (through the bounce) and on BH exterior, or explicit justified EFT cutoff",
+    "C5": "c_T = c within 1e-15 today",
+    "C6": "BBN: |delta H/H| at T = 1 MeV < 1e-3",
+    "C7": "no new free number"
+  },
+  "candidate_specific": {
+    "schemes_to_test": [
+      "mu-bar (improved dynamics, LQC): mu-bar^2 |p| = Delta -> bounce at rho_c = 3/(8 pi G gamma^2 Delta)",
+      "AOS (2018) interior: mass-dependent delta_b, delta_c fixed by area-gap on transition surface",
+      "mu_0 (constant polymer length, mass-independent) interior/exterior with mu_0 = ell",
+      "mu-bar-type (curvature-dependent) BH polymerisation with the same Delta (Boehmer-Vandersloot / CS / Ashtekar-Olmedo-Singh variants)"
+    ],
+    "pass_rules": {
+      "C1": "PASS if H^2 = (8 pi G/3) rho (1 - rho/rho_c) with rho_c identical to U_W(0) and no other number",
+      "C2": "PASS only if K_max bounded for every M including M -> large and M -> small, with the SAME Delta",
+      "C3": "PASS only if exterior correction to gamma-1 at 1 AU below 2.3e-5 with that same Delta and same scheme as C2",
+      "C7": "FAIL if any scheme must choose between options with different numbers (e.g. mass-scaling exponent, extra constant) to pass C2 and C3 simultaneously"
+    },
+    "known_risks_declared_in_advance": [
+      "Frontier 48: AOS exterior with l_poly = ell fails Cassini by 1.5e4",
+      "mu_0 scheme: known to give bounce/physics depending on fiducial cell and mass-independent curvature not bounded by Planck-type scale for large M or exterior corrections at large r",
+      "mu-bar BH schemes (Boehmer-Vandersloot): known exterior/horizon problems",
+      "deformed-algebra approach: signature change at rho = rho_c/2 (Bojowald, Mielczarek)"
+    ]
+  }
+}
