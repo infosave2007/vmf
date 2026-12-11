@@ -1,0 +1,11 @@
+/home/user/vmf/research_notes/session_2026_12_review_new_frontiers/g8_math/verify/v_f125.py:22: RuntimeWarning: invalid value encountered in divide
+  s=np.diff(np.sort(E)); s=s[s>1e-10] if False else s; r=np.minimum(s[1:],s[:-1])/np.maximum(s[1:],s[:-1]); r=r[np.isfinite(r)]; return r
+pot=none     alpha=0.0: <r>=0.5235 +- 0.0041  (n=3852)
+pot=none     alpha=0.137: <r>=0.6101 +- 0.0039  (n=3853)
+pot=gauss    alpha=0.0: <r>=0.5287 +- 0.0041  (n=3853)
+pot=gauss    alpha=0.137: <r>=0.6231 +- 0.0040  (n=3853)
+pot=hayward  alpha=0.0: <r>=0.5264 +- 0.0041  (n=3853)
+pot=hayward  alpha=0.137: <r>=0.5989 +- 0.0041  (n=3853)
+quarter-stadium only alpha=0.0: <r>=0.5367
+quarter-stadium only alpha=0.137: <r>=0.6351
+ref Poisson 0.3863 GOE 0.5307 GUE 0.5996

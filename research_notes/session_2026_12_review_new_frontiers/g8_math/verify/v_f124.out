@@ -1,0 +1,9 @@
+/home/user/vmf/research_notes/session_2026_12_review_new_frontiers/g8_math/verify/v_f124.py:33: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  return dict(Om0=Om[0],peakOm=Om.max(),tpk=ts[int(Om.argmax())],w0=Wi[0],peakW=Wi.max(),BKM=np.trapz(Wi,ts),E0=E[0],Eend=E[-1])
+classical 16^3         Om0=0.8438 peakOm=2.2557 t_pk=2.80 w0=3.000 peakW=5.167 BKM=8.794 E0=0.2812 Eend=0.2438 (2.5s)
+NVG nu1=.008 16^3      Om0=0.8438 peakOm=1.1211 t_pk=2.38 w0=3.000 peakW=3.000 BKM=6.864 E0=0.2812 Eend=0.1718 (3.8s)
+plain nu0=.015         Om0=0.8438 peakOm=1.3929 t_pk=2.80 w0=3.000 peakW=3.784 BKM=7.632 E0=0.2812 Eend=0.1907 (2.2s)
+plain nu0=.02          Om0=0.8438 peakOm=1.1389 t_pk=2.62 w0=3.000 peakW=3.277 BKM=7.164 E0=0.2812 Eend=0.1709 (2.2s)
+NVG 32^3               Om0=0.8438 peakOm=1.1156 t_pk=2.35 w0=3.000 peakW=3.295 BKM=7.544 E0=0.2812 Eend=0.1715 (61.8s)
+classical 32^3         Om0=0.8438 peakOm=2.5664 t_pk=2.80 w0=3.000 peakW=8.816 BKM=11.245 E0=0.2812 Eend=0.2421 (39.7s)
+classical 16^3 T=6     Om0=0.8438 peakOm=3.2553 t_pk=4.30 w0=3.000 peakW=9.342 BKM=33.174 E0=0.2812 Eend=0.1545 (4.7s)

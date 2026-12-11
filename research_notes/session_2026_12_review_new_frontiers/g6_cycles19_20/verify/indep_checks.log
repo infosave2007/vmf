@@ -1,0 +1,71 @@
+=== F106 Slater Coulomb exchange ===
+  r0=1.1427 fm c_ex=0.5774 MeV
+  r0=1.1600 fm c_ex=0.5687 MeV
+  r0=1.2000 fm c_ex=0.5498 MeV
+  r0=1.2250 fm c_ex=0.5386 MeV
+  dQ_ex(294,118) = -0.9076 MeV (with alpha term +0.0088)
+  dQ_ex(290,116) = -0.9074 MeV (with alpha term +0.0091)
+  dQ_ex(286,112) = -0.9057 MeV (with alpha term +0.0108)
+  dQ_ex(299,120) = -0.9076 MeV (with alpha term +0.0089)
+  ~constant shift dQ ~ -(4/3)c Z^{1/3}*2/A^{1/3}+... -> pure bias removal
+=== F100 kinematics ===
+  Si28 v=776 E_Rmax=0.4220 keV
+  Si28 v=776 E_Rmax=0.4220 keV
+  Ar40 v=776 E_Rmax=0.3017 keV
+  Ar40 v=776 E_Rmax=0.3017 keV
+  Xe131 v=776 E_Rmax=0.0953 keV
+  Xe131 v=776 E_Rmax=0.0953 keV
+=== F101 Sidak look-elsewhere ===
+  N=1 p_glob=2.867e-07 p_loc=2.867e-07 Z_loc=5.0000
+  N=100 p_glob=2.867e-07 p_loc=2.867e-09 Z_loc=5.8244
+  N=1000 p_glob=2.867e-07 p_loc=2.867e-10 Z_loc=6.1976
+  N=10000 p_glob=2.867e-07 p_loc=2.867e-11 Z_loc=6.5505
+=== F104 dark photon g-2 (Pospelov 2009) ===
+  mA=150.0 eps=1e-08 da_mu=1.637e-20
+  mA=150.0 eps=0.0001 da_mu=1.637e-12
+  mA=350.0 eps=1e-08 da_mu=4.952e-21
+  mA=350.0 eps=0.0001 da_mu=4.952e-13
+  q2min = 4 m_chi^2 = 3.5231 GeV^2 ; kinematic max (mB-mK)^2 = 22.903
+=== F105 Kerr-Hayward horizon threshold ===
+  rho_c=1.4292e+11 MeV^4 ell=2.2017 km  M_sun=1.4767 km
+  M_crit(a=0) = 1.9368 Msun
+  M=4.8 a=0.69: Delta_min=-0.2435
+  M=4.8 a=0.8: Delta_min=-0.0796
+  M=4.8 a=0.82: Delta_min=-0.0472
+  M=4.8 a=0.85: Delta_min=+0.0029
+  M=4.8 a=0.88: Delta_min=+0.0548
+  M=4.8 a=0.92: Delta_min=+0.1268
+  a_threshold(4.8 Msun) = 0.8483
+  M=3.0 a_thr=0.6585
+  M=6.0 a_thr=0.8972
+  M=10.0 a_thr=0.9593
+  M=20.0 a_thr=0.9892
+  Starobinsky ratio s=2/s=0 (l=2) = 36.00
+  PT envelope a=0.88:0.1979 0.95:0.6291 0.99:1.1823
+  Z=0.045 -> R_max=0.9782
+  Z=0.198 -> R_max=0.9136
+=== F99 independent 1D dielectric haloscope (Millar et al 2017) ===
+  control mirror only (no disks) via 1 empty gap: 1.0000
+  N=1 uniform lambda/2 gaps: beta2(f0)=8.5 mean50MHz=8.5 min=8.5 4N^2=4
+  N=5 uniform lambda/2 gaps: beta2(f0)=112.0 mean50MHz=112.2 min=112.0 4N^2=100
+  N=10 uniform lambda/2 gaps: beta2(f0)=406.7 mean50MHz=408.7 min=406.7 4N^2=400
+  N=20 uniform lambda/2 gaps: beta2(f0)=1547.3 mean50MHz=1577.3 min=1547.3 4N^2=1600
+  N=40 uniform lambda/2 gaps: beta2(f0)=6033.7 mean50MHz=6524.2 min=6033.7 4N^2=6400
+  N=80 uniform lambda/2 gaps: beta2(f0)=23831.0 mean50MHz=33177.8 min=23831.0 4N^2=25600
+  N=20 peak=3398.4 FWHM=274 MHz
+  coherent gap shift 50 um: mean50=1537.5
+  coherent gap shift 100 um: mean50=1418.4
+  coherent gap shift 200 um: mean50=993.8
+  random jitter 25 um: mean retention 1.000
+  random jitter 100 um: mean retention 0.992
+=== F99 power and radiometer ===
+  m_a=53.00 ueV f_a=1.074e+11 GeV C=1,rho0.3: P0/A(beta2=1,10T)=2.290e-27 W/m^2
+  m_a=53.00 ueV f_a=1.074e+11 GeV DFSZ C=0.75 rho0.3: P0/A(beta2=1,10T)=1.288e-27 W/m^2
+  m_a=53.00 ueV f_a=1.074e+11 GeV DFSZ rho0.45: P0/A(beta2=1,10T)=1.932e-27 W/m^2
+  T_SQL=hf/k=0.615 K; with 4.5 dB squeezing T_eff=0.218 K
+  P(beta2=1567)=2.695e-24 W ; dnu_a=12815 Hz ; t_step(SNR5, Teff sq)=4.004e+05 s ; 26 steps=120.5 d
+  without squeezing t_step=3.180e+06 s, 26 steps=957.0 d
+  SPD Rdc=0.0001 Hz: signal rate=2.222e-01/s t_step(5sig)=112.6 s 26 steps=0.0339 d
+  SPD Rdc=0.01 Hz: signal rate=2.222e-01/s t_step(5sig)=117.6 s 26 steps=0.0354 d
+  SPD Rdc=1 Hz: signal rate=2.222e-01/s t_step(5sig)=618.9 s 26 steps=0.1863 d
+  SPD Rdc=100 Hz: signal rate=2.222e-01/s t_step(5sig)=50755.4 s 26 steps=15.2736 d

@@ -1,0 +1,27 @@
+=== F118 analytic
+code p=1 fixed points [np.float64(0.0), np.float64(0.5051025721682191), np.float64(49.49489742783178)]
+code p=0 t* = 0.2234
+paper p=0 t* = 0.5129
+paper p=1 fixed pts [np.float64(0.0), np.float64(0.20871215252207997), np.float64(4.79128784747792)]  Cs*Lam^4/nu0 = 5.0
+std-estimate lim (cZ^3 - kZ^3)/Z^3 = c - k
+=== F119
+m_W=sqrt(2 lam)W0= 1244.8092624976728  q_phi*W0= 782.6
+free rotor beta=20: TM gap 0.025656  exact -ln(I1/I0)=0.025656  1/(2beta)=0.025000
+free rotor beta=100: TM gap 0.005025  exact -ln(I1/I0)=0.005025  1/(2beta)=0.005000
+rotor+pot beta=20 a_m0=0.5 gap 0.106314  HO estimate a_m0/sqrt(beta)= 0.11180339887498948
+a=0.5: code scaling m_lat=0.1632 GeV (pred m*sqrt(0.1a)=0.1750);  consistent scaling a_m0=sqrt(beta) a m -> m_lat=0.7733 GeV
+a=0.25: code scaling m_lat=0.1109 GeV (pred m*sqrt(0.1a)=0.1237);  consistent scaling a_m0=sqrt(beta) a m -> m_lat=0.7731 GeV
+a=0.125: code scaling m_lat=0.0774 GeV (pred m*sqrt(0.1a)=0.0875);  consistent scaling a_m0=sqrt(beta) a m -> m_lat=0.7719 GeV
+a=0.0625: code scaling m_lat=0.0599 GeV (pred m*sqrt(0.1a)=0.0619);  consistent scaling a_m0=sqrt(beta) a m -> m_lat=0.7710 GeV
+=== F120
+zeta <r>, SE (np.float64(0.6097682638571924), np.float64(0.01934689930087303))
+1D Jacobi operator: max|eig - gamma| = 1.7053025658242404e-13  <r>= 0.6097682638571911
+GUE <r> (Atas 2013) 0.5996, GOE 0.5307, Poisson 0.3863
+=== F121
+K(0)= 24/l**4
+R(0)= 12/l**2
+m''=0 at [M**(1/3)*l**(2/3)]
+M=0.5: max K/K(0)=1.0000 at r=0.0001
+M=1: max K/K(0)=1.0000 at r=0.0001
+M=5: max K/K(0)=1.0000 at r=0.0001
+M=100: max K/K(0)=1.0000 at r=0.0001
