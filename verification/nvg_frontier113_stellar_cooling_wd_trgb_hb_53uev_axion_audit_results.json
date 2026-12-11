@@ -1,0 +1,116 @@
+{
+  "bounds": {
+    "HB_g_agamma_GeV_inv": 6.6e-11,
+    "TRGB_g_ae": 1.6e-13,
+    "WDLF_g_ae": 2.8e-13,
+    "WD_hint_g_ae": 1.5e-13
+  },
+  "dfsz1_tan_beta_scan": [
+    {
+      "g_ae": 1.1573138721724583e-16,
+      "g_agamma_GeV_inv": 8.104545056305478e-15,
+      "passes_HB": true,
+      "passes_TRGB_and_WD": true,
+      "ratio_to_HB_bound": 0.00012279613721674965,
+      "ratio_to_TRGB_bound": 0.0007233211701077864,
+      "tan_beta": 0.28
+    },
+    {
+      "g_ae": 3.1837940809968843e-16,
+      "g_agamma_GeV_inv": 8.104545056305478e-15,
+      "passes_HB": true,
+      "passes_TRGB_and_WD": true,
+      "ratio_to_HB_bound": 0.00012279613721674965,
+      "ratio_to_TRGB_bound": 0.0019898713006230528,
+      "tan_beta": 0.5
+    },
+    {
+      "g_ae": 7.959485202492212e-16,
+      "g_agamma_GeV_inv": 8.104545056305478e-15,
+      "passes_HB": true,
+      "passes_TRGB_and_WD": true,
+      "ratio_to_HB_bound": 0.00012279613721674965,
+      "ratio_to_TRGB_bound": 0.004974678251557632,
+      "tan_beta": 1.0
+    },
+    {
+      "g_ae": 1.2735176323987537e-15,
+      "g_agamma_GeV_inv": 8.104545056305478e-15,
+      "passes_HB": true,
+      "passes_TRGB_and_WD": true,
+      "ratio_to_HB_bound": 0.00012279613721674965,
+      "ratio_to_TRGB_bound": 0.007959485202492211,
+      "tan_beta": 2.0
+    },
+    {
+      "g_ae": 1.5306702312485022e-15,
+      "g_agamma_GeV_inv": 8.104545056305478e-15,
+      "passes_HB": true,
+      "passes_TRGB_and_WD": true,
+      "ratio_to_HB_bound": 0.00012279613721674965,
+      "ratio_to_TRGB_bound": 0.009566688945303138,
+      "tan_beta": 5.0
+    },
+    {
+      "g_ae": 1.576135683661824e-15,
+      "g_agamma_GeV_inv": 8.104545056305478e-15,
+      "passes_HB": true,
+      "passes_TRGB_and_WD": true,
+      "ratio_to_HB_bound": 0.00012279613721674965,
+      "ratio_to_TRGB_bound": 0.0098508480228864,
+      "tan_beta": 10.0
+    },
+    {
+      "g_ae": 1.5912605362839288e-15,
+      "g_agamma_GeV_inv": 8.104545056305478e-15,
+      "passes_HB": true,
+      "passes_TRGB_and_WD": true,
+      "ratio_to_HB_bound": 0.00012279613721674965,
+      "ratio_to_TRGB_bound": 0.009945378351774555,
+      "tan_beta": 50.0
+    },
+    {
+      "g_ae": 1.5918158254053095e-15,
+      "g_agamma_GeV_inv": 8.104545056305478e-15,
+      "passes_HB": true,
+      "passes_TRGB_and_WD": true,
+      "ratio_to_HB_bound": 0.00012279613721674965,
+      "ratio_to_TRGB_bound": 0.009948848908783184,
+      "tan_beta": 140.0
+    }
+  ],
+  "evidence_weight": 0.0,
+  "frontier_id": "FRONTIER113_STELLAR_COOLING_WD_TRGB_HB_AXION",
+  "frozen_axion_inputs": {
+    "f_a_GeV": 107000000000.0,
+    "m_theta_ueV": 53.00531
+  },
+  "gates": {
+    "G1_negative_control_decoupled_fa_inf_yields_exact_zero": true,
+    "G2_positive_control_low_fa_1e9GeV_triggers_TRGB_exclusion": true,
+    "G3_frozen_nvg_1p07e11GeV_clears_all_stellar_bounds_across_entire_tan_beta": true,
+    "G4_honest_wd_hint_negative_max_gae_more_than_50x_below_1p5e13_hint": true,
+    "all_gates_passed": true
+  },
+  "honest_verdict": [
+    "Complete stellar-cooling safety for frozen f_a = 1.07e11 GeV (53.01 ueV): across the entire perturbative Yukawa window tan(beta) in [0.28, 140], DFSZ-I |g_ae| <= 1.59e-15 sits >100x below the TRGB (1.6e-13) and WDLF (2.8e-13) limits, while |g_agamma| = 2.08e-14 (KSVZ) / 8.10e-15 (DFSZ) sits >3000x below HB limits (6.6e-11 GeV^-1).",
+    "Honest negative check: the frozen 12.82 GHz NVG axion CANNOT explain a g_ae ~ 1.5e-13 white-dwarf cooling excess (which instead corresponds to f_a ~ 10^9 GeV already pressured by TRGB)."
+  ],
+  "ksvz_benchmark": {
+    "g_ae": 9.423160173516542e-19,
+    "g_agamma_GeV_inv": 2.0840249412531313e-14
+  },
+  "negative_control_inv_fa_0": {
+    "g_ae": 0.0,
+    "g_agamma_GeV_inv": 0.0
+  },
+  "observed_likelihood": null,
+  "positive_control_fa_1e9GeV": {
+    "g_ae": 1.6864651815181518e-13,
+    "g_agamma_GeV_inv": 8.671863210246862e-13
+  },
+  "schema_version": "nvg_frontier113_stellar_cooling_wd_trgb_hb_53uev_axion_audit.v1",
+  "source_path": "verification/nvg_frontier113_stellar_cooling_wd_trgb_hb_53uev_axion_audit.py",
+  "source_sha256": "7545173d4cea77b07b0ac0e9b3e67fa376406e2e3d2d842edadd2be05c98a2dc",
+  "status": "PASS_STELLAR_COOLING_WD_TRGB_HB_AXION_ZERO_EVIDENCE"
+}

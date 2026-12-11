@@ -1,0 +1,104 @@
+{
+  "evidence_weight": 0.0,
+  "frontier_id": "FRONTIER50_BOUNCE_COMPRESSION_RD_LOSSLESS",
+  "gates": {
+    "G1_gish_pierce_block_uniform_beats_hayward_lut": true,
+    "G2_sparse_outlier_split_cuts_heavy_tail_mse_over_2x": true,
+    "G3_cumulant_routing_plus_split_stream_beats_fixed_q5": true,
+    "G4_lossless_rotate_left1_exact_and_smaller": true,
+    "all_gates_passed": true
+  },
+  "observed_likelihood": null,
+  "part_a_gish_pierce_uniform_vs_hayward_lut": {
+    "levels_16": {
+      "Block_Hayward_LUT": {
+        "entropy_bits": 3.928863559131716,
+        "mse": 3.396197116297089e-05,
+        "split_bytes": 38794
+      },
+      "Block_Uniform": {
+        "entropy_bits": 3.5921487028852828,
+        "mse": 1.251436341997372e-05,
+        "split_bytes": 36272
+      }
+    },
+    "levels_32": {
+      "Block_Hayward_LUT": {
+        "entropy_bits": 4.9564346618451385,
+        "mse": 1.0553090517506677e-05,
+        "split_bytes": 44670
+      },
+      "Block_Uniform": {
+        "entropy_bits": 4.621865879269047,
+        "mse": 2.9138257869537075e-06,
+        "split_bytes": 43338
+      }
+    },
+    "levels_64": {
+      "Block_Hayward_LUT": {
+        "entropy_bits": 5.963207373057211,
+        "mse": 2.9203020293499227e-06,
+        "split_bytes": 51131
+      },
+      "Block_Uniform": {
+        "entropy_bits": 5.631034176050848,
+        "mse": 7.038588242998379e-07,
+        "split_bytes": 48944
+      }
+    }
+  },
+  "part_b_lossy_upgrades": {
+    "cumulant_adaptive_routing_12layers": {
+      "adaptive_q4_smooth_q6_outliersplit_heavy_bytes": 464162,
+      "fixed_q5_concat_bytes": 524361,
+      "fixed_q5_split_stream_bytes": 516002,
+      "heavy_kurtosis_min": 18.486191679618507,
+      "mean_mse_adaptive": 6.102371650730495e-06,
+      "mean_mse_fixed_q5": 2.5706055087456576e-06,
+      "size_savings_vs_fixed_q5_concat_pct": 11.480449537627702,
+      "smooth_kurtosis_max": 0.02687607580622986
+    },
+    "outlier_split_heavy_q4": {
+      "mse_improvement_factor": 4.763957921104896,
+      "n_outliers_extracted": 347,
+      "plain_bytes": 33643,
+      "plain_mse": 2.97962267107033e-05,
+      "split_bytes": 37783,
+      "split_mse": 6.254510892865468e-06
+    },
+    "outlier_split_heavy_q6": {
+      "mse_improvement_factor": 4.774309241755366,
+      "plain_bytes": 47784,
+      "plain_mse": 1.6958706583256067e-06,
+      "split_bytes": 50511,
+      "split_mse": 3.5520754363663457e-07
+    }
+  },
+  "part_c_lossless_rotate_left1": [
+    {
+      "BF16_bit_exact_roundtrip": true,
+      "BF16_rotate1_shuffle_bytes": 91397,
+      "BF16_shuffle_bytes": 92551,
+      "BF16_size_reduction_pct": 1.2468800985402644,
+      "F32_bit_exact_roundtrip": true,
+      "F32_rotate1_shuffle_bytes": 222554,
+      "F32_shuffle_bytes": 223678,
+      "F32_size_reduction_pct": 0.5025080696358157,
+      "tensor": "smooth_layer_0"
+    },
+    {
+      "BF16_bit_exact_roundtrip": true,
+      "BF16_rotate1_shuffle_bytes": 91716,
+      "BF16_shuffle_bytes": 93397,
+      "BF16_size_reduction_pct": 1.7998436780624645,
+      "F32_bit_exact_roundtrip": true,
+      "F32_rotate1_shuffle_bytes": 222869,
+      "F32_shuffle_bytes": 224553,
+      "F32_size_reduction_pct": 0.7499343139481548,
+      "tensor": "heavy_layer_0"
+    }
+  ],
+  "schema_version": "nvg_frontier50_bounce_compression_rd_and_lossless_audit.v1",
+  "source_sha256": "75d797da2044904a5eef01af2702a43eadf7d3f775c36fe1ce4b445c516dd634",
+  "status": "PASS_BOUNCE_COMPRESSION_AUDIT_ZERO_EVIDENCE"
+}

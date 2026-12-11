@@ -1,0 +1,224 @@
+{
+  "evidence_weight": 0.0,
+  "frontier_id": "FRONTIER109_DESI_DR2_W0WA_AND_BBN_NEFF",
+  "gates": {
+    "G1_negative_controls_cpl_null_and_zero_eps_exact": true,
+    "G2_positive_control_massless_DR_excluded_or_visible": true,
+    "G3_desi_dr2_cov_free_cpl_and_f19_cuscuton_improve_fit_vs_f80_lcdm": true,
+    "G4_nvg_dark_sector_350_150MeV_at_eps1e8_decays_in_microsec_zero_bbn_neff": true,
+    "all_gates_passed": true
+  },
+  "honest_verdict": [
+    "Official DESI DR2 13x13 BAO check: DESI-only Flat LCDM yields chi2 = 10.28; Free CPL (w0=-0.30, wa=-2.30) reaches chi2 = 5.70; NVG Early-EDE (H0=72.15, r_d=139.5) sits at chi2 = 13.91 vs Planck-F80 LCDM 18.34, while F19 Late Cuscuton (w0=-0.747, wa=-0.915) yields profiled chi2 = 7.95 (17.01 at fixed F80 Om).",
+    "BBN/CMB Delta N_eff safety: at epsilon = 1e-8, both m_WD = 350 MeV (tau = 3.98 us) and m_WD = 150 MeV (tau = 18.04 us) decay >10,000x faster than neutrino decoupling (~0.14 s), suppressing Delta N_eff_BBN to < 10^-6 << 0.28 (vs 0.056\u20130.571 for massless dark radiation)."
+  ],
+  "observed_likelihood": null,
+  "part_a_desi_dr2_13x13": {
+    "cov_condition_number": 116.82382904395578,
+    "models": {
+      "DESI_only_Flat_LCDM": {
+        "Omega_m": 0.297144481607111,
+        "chi2_DESI_13": 10.283689579675709,
+        "h_rd_Mpc": 101.5488635611738,
+        "w0": -1.0,
+        "wa": 0.0
+      },
+      "DESI_only_Free_CPL_w0wa": {
+        "Omega_m": 0.37364914615550715,
+        "chi2_DESI_13": 5.699304433806045,
+        "delta_chi2_vs_DESI_LCDM": -4.584385145869664,
+        "h_rd_Mpc": 92.52642164137032,
+        "w0": -0.3,
+        "wa": -2.3013879301858204
+      },
+      "NVG_F19_Cuscuton_w0wa_profiled": {
+        "Omega_m": 0.3273649932761214,
+        "chi2_DESI_13": 7.945457110010565,
+        "chi2_DESI_13_at_F80_Om": 17.006074304784537,
+        "delta_chi2_vs_DESI_LCDM": -2.3382324696651438,
+        "h_rd_Mpc": 98.1550129352542,
+        "w0": -0.747415,
+        "wa": -0.915113
+      },
+      "NVG_F80_EarlyEDE_w_minus1": {
+        "H0": 72.1483,
+        "Omega_m": 0.302236,
+        "chi2_DESI_13": 13.905317253709374,
+        "r_d_Mpc": 139.5
+      },
+      "Planck_F80_LCDM_fixed": {
+        "H0": 68.17371,
+        "Omega_m": 0.3037,
+        "chi2_DESI_13": 18.344374160009345,
+        "r_d_Mpc": 147.09
+      }
+    },
+    "n_desi_points": 13,
+    "neg_control_cpl_w_minus1_wa_0_E_max_diff": 0.0
+  },
+  "part_b_bbn_neff_boltzmann": {
+    "Planck_2sigma_Delta_Neff_bound": 0.28,
+    "T_nu_decoup_MeV": 2.3,
+    "negative_control_zero_eps": {
+      "Delta_Neff_BBN": 0.0,
+      "Gamma_WD_GeV": 0.0,
+      "K_prod_at_T_m_over_3": 0.0,
+      "epsilon": 0.0,
+      "m_WD_MeV": 350.0,
+      "passes_Planck_0p28": true,
+      "tau_WD_s": 1e+30
+    },
+    "positive_controls_massless_DR": {
+      "decoupled_above_QCD_Delta_Neff": 0.055546575284118424,
+      "thermalized_at_BBN_Delta_Neff": 0.5714285714285714
+    },
+    "scan_mWD_150MeV": [
+      {
+        "Delta_Neff_BBN": 6.346683058911895e-05,
+        "Gamma_WD_GeV": 3.648676281693351e-26,
+        "K_prod_at_T_m_over_3": 3.273855759781692e-05,
+        "epsilon": 1e-11,
+        "m_WD_MeV": 150.0,
+        "passes_Planck_0p28": true,
+        "t_nu_decoup_s": 0.1395546513222168,
+        "tau_WD_s": 18.039746639143434
+      },
+      {
+        "Delta_Neff_BBN": 0.0029460130834897606,
+        "Gamma_WD_GeV": 3.648676281693352e-24,
+        "K_prod_at_T_m_over_3": 0.0032738557597816933,
+        "epsilon": 1e-10,
+        "m_WD_MeV": 150.0,
+        "passes_Planck_0p28": true,
+        "t_nu_decoup_s": 0.1395546513222168,
+        "tau_WD_s": 0.18039746639143428
+      },
+      {
+        "Delta_Neff_BBN": 1.3801900348925536e-34,
+        "Gamma_WD_GeV": 3.6486762816933523e-22,
+        "K_prod_at_T_m_over_3": 0.3273855759781693,
+        "epsilon": 1e-09,
+        "m_WD_MeV": 150.0,
+        "passes_Planck_0p28": true,
+        "t_nu_decoup_s": 0.1395546513222168,
+        "tau_WD_s": 0.0018039746639143428
+      },
+      {
+        "Delta_Neff_BBN": 1.926268083000871e-304,
+        "Gamma_WD_GeV": 3.648676281693353e-20,
+        "K_prod_at_T_m_over_3": 32.738557597816936,
+        "epsilon": 1e-08,
+        "m_WD_MeV": 150.0,
+        "passes_Planck_0p28": true,
+        "t_nu_decoup_s": 0.1395546513222168,
+        "tau_WD_s": 1.8039746639143427e-05
+      },
+      {
+        "Delta_Neff_BBN": 1.9262680830008827e-304,
+        "Gamma_WD_GeV": 3.648676281693351e-18,
+        "K_prod_at_T_m_over_3": 3273.8557597816925,
+        "epsilon": 1e-07,
+        "m_WD_MeV": 150.0,
+        "passes_Planck_0p28": true,
+        "t_nu_decoup_s": 0.1395546513222168,
+        "tau_WD_s": 1.8039746639143433e-07
+      },
+      {
+        "Delta_Neff_BBN": 1.9262680830008827e-304,
+        "Gamma_WD_GeV": 3.6486762816933515e-16,
+        "K_prod_at_T_m_over_3": 327385.5759781693,
+        "epsilon": 1e-06,
+        "m_WD_MeV": 150.0,
+        "passes_Planck_0p28": true,
+        "t_nu_decoup_s": 0.1395546513222168,
+        "tau_WD_s": 1.8039746639143434e-09
+      },
+      {
+        "Delta_Neff_BBN": 1.9262680830008827e-304,
+        "Gamma_WD_GeV": 3.6486762816933524e-14,
+        "K_prod_at_T_m_over_3": 32738557.597816933,
+        "epsilon": 1e-05,
+        "m_WD_MeV": 150.0,
+        "passes_Planck_0p28": true,
+        "t_nu_decoup_s": 0.1395546513222168,
+        "tau_WD_s": 1.803974663914343e-11
+      }
+    ],
+    "scan_mWD_350MeV": [
+      {
+        "Delta_Neff_BBN": 5.901500452285813e-05,
+        "Gamma_WD_GeV": 1.6537277940623528e-25,
+        "K_prod_at_T_m_over_3": 2.1515148360339066e-05,
+        "epsilon": 1e-11,
+        "m_WD_MeV": 350.0,
+        "passes_Planck_0p28": true,
+        "t_nu_decoup_s": 0.1395546513222168,
+        "tau_WD_s": 3.980171097464076
+      },
+      {
+        "Delta_Neff_BBN": 0.0001832244743075566,
+        "Gamma_WD_GeV": 1.653727794062353e-23,
+        "K_prod_at_T_m_over_3": 0.0021515148360339072,
+        "epsilon": 1e-10,
+        "m_WD_MeV": 350.0,
+        "passes_Planck_0p28": true,
+        "t_nu_decoup_s": 0.1395546513222168,
+        "tau_WD_s": 0.03980171097464075
+      },
+      {
+        "Delta_Neff_BBN": 2.9235889278244777e-153,
+        "Gamma_WD_GeV": 1.6537277940623526e-21,
+        "K_prod_at_T_m_over_3": 0.21515148360339065,
+        "epsilon": 1e-09,
+        "m_WD_MeV": 350.0,
+        "passes_Planck_0p28": true,
+        "t_nu_decoup_s": 0.1395546513222168,
+        "tau_WD_s": 0.0003980171097464076
+      },
+      {
+        "Delta_Neff_BBN": 2.8009985155585425e-304,
+        "Gamma_WD_GeV": 1.6537277940623528e-19,
+        "K_prod_at_T_m_over_3": 21.51514836033907,
+        "epsilon": 1e-08,
+        "m_WD_MeV": 350.0,
+        "passes_Planck_0p28": true,
+        "t_nu_decoup_s": 0.1395546513222168,
+        "tau_WD_s": 3.980171097464076e-06
+      },
+      {
+        "Delta_Neff_BBN": 2.80099851682737e-304,
+        "Gamma_WD_GeV": 1.6537277940623525e-17,
+        "K_prod_at_T_m_over_3": 2151.5148360339062,
+        "epsilon": 1e-07,
+        "m_WD_MeV": 350.0,
+        "passes_Planck_0p28": true,
+        "t_nu_decoup_s": 0.1395546513222168,
+        "tau_WD_s": 3.9801710974640765e-08
+      },
+      {
+        "Delta_Neff_BBN": 2.80099851682737e-304,
+        "Gamma_WD_GeV": 1.6537277940623524e-15,
+        "K_prod_at_T_m_over_3": 215151.48360339063,
+        "epsilon": 1e-06,
+        "m_WD_MeV": 350.0,
+        "passes_Planck_0p28": true,
+        "t_nu_decoup_s": 0.1395546513222168,
+        "tau_WD_s": 3.9801710974640766e-10
+      },
+      {
+        "Delta_Neff_BBN": 2.80099851682737e-304,
+        "Gamma_WD_GeV": 1.6537277940623529e-13,
+        "K_prod_at_T_m_over_3": 21515148.360339068,
+        "epsilon": 1e-05,
+        "m_WD_MeV": 350.0,
+        "passes_Planck_0p28": true,
+        "t_nu_decoup_s": 0.1395546513222168,
+        "tau_WD_s": 3.980171097464076e-12
+      }
+    ]
+  },
+  "schema_version": "nvg_frontier109_desi_dr2_w0wa_cov_and_bbn_neff_boltzmann_audit.v1",
+  "source_path": "verification/nvg_frontier109_desi_dr2_w0wa_cov_and_bbn_neff_boltzmann_audit.py",
+  "source_sha256": "528fa8251e4e62329e234ba7ca6e8de52bd2fe26e9adb50cd30dbf17b7f216ee",
+  "status": "PASS_DESI_DR2_W0WA_AND_BBN_NEFF_ZERO_EVIDENCE"
+}

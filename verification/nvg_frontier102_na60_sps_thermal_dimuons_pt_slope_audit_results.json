@@ -1,0 +1,216 @@
+{
+  "evidence_weight": 0.0,
+  "frontier_id": "FRONTIER102_NA60_SPS_THERMAL_DIMUONS",
+  "gates": {
+    "G1_nvg_rho_pole_protected_within_45MeV_while_BrownRho_collapses": true,
+    "G2_imr_thermal_mass_slope_matches_na60_205MeV_within_1p5sigma": true,
+    "G3_teff_5bin_rise_and_drop_matches_na60_chi2_dof_lt_1p5": true,
+    "G4_negative_controls_zero_flow_and_zero_qgp_fail_shape": true,
+    "all_gates_passed": true
+  },
+  "honest_verdict": [
+    "Zero-refit NA60 SPS In+In (158 A GeV) LMR check: Stueckelberg-protected NVG rho remains centered at 790.0 MeV (shift +14.7 MeV, broadened rather than shifted), whereas dropping-mass Brown-Rho collapses to 600.0 MeV (-175.3 MeV), contradicting NA60.",
+    "IMR thermal slope & p_T drop: combining frozen hadronic flow (beta_r=0.50c) with thermal QGP (T_c=160->220 MeV) gives T_mass = 204.4 MeV (vs NA60 205 +- 12 MeV, z=-0.05) and matches the 5-bin non-monotonic T_eff(M) rise-and-drop at chi2/dof = 1.37 (LMR peak 240.9 MeV -> IMR 194.6 MeV vs chi2=271.9 without QGP)."
+  ],
+  "imr_thermal_mass_slope": {
+    "T_mass_NA60_exp_MeV": 205.0,
+    "T_mass_NVG_QGP_MeV": 204.44560840616913,
+    "err_MeV": 12.0,
+    "z_score": -0.046199299485905954
+  },
+  "lmr_rho_pole_comparison": {
+    "BrownRho_control": {
+      "in_medium_pole_peak_MeV": 600.0,
+      "shift_from_vac_rho_MeV": -175.29999999999995
+    },
+    "NVG_ArchA": {
+      "in_medium_pole_peak_MeV": 790.0,
+      "shift_from_vac_rho_MeV": 14.700000000000045
+    },
+    "Vacuum_VMD": {
+      "in_medium_pole_peak_MeV": 780.0,
+      "shift_from_vac_rho_MeV": 4.7000000000000455
+    }
+  },
+  "negative_controls": {
+    "hadronic_only_no_QGP": {
+      "T_eff_IMR_14_20_MeV": 296.11705574587137,
+      "T_eff_peak_LMR_MeV": 265.5939901343924,
+      "chi2_5bins": 271.9039875443111,
+      "chi2_per_dof": 54.38079750886222,
+      "rows": [
+        {
+          "M_range_GeV": [
+            0.4,
+            0.6
+          ],
+          "T_eff_NVG_MeV": 240.8758991949281,
+          "T_eff_exp_MeV": 248.0,
+          "err_MeV": 15.0,
+          "z_residual": -0.47494005367145936
+        },
+        {
+          "M_range_GeV": [
+            0.6,
+            0.9
+          ],
+          "T_eff_NVG_MeV": 254.26842628188197,
+          "T_eff_exp_MeV": 244.0,
+          "err_MeV": 10.0,
+          "z_residual": 1.0268426281881973
+        },
+        {
+          "M_range_GeV": [
+            0.9,
+            1.0
+          ],
+          "T_eff_NVG_MeV": 265.5939901343924,
+          "T_eff_exp_MeV": 237.0,
+          "err_MeV": 13.0,
+          "z_residual": 2.1995377026455705
+        },
+        {
+          "M_range_GeV": [
+            1.0,
+            1.4
+          ],
+          "T_eff_NVG_MeV": 273.40999257411653,
+          "T_eff_exp_MeV": 193.0,
+          "err_MeV": 7.0,
+          "z_residual": 11.487141796302362
+        },
+        {
+          "M_range_GeV": [
+            1.4,
+            2.0
+          ],
+          "T_eff_NVG_MeV": 296.11705574587137,
+          "T_eff_exp_MeV": 192.0,
+          "err_MeV": 9.0,
+          "z_residual": 11.568561749541264
+        }
+      ]
+    },
+    "zero_radial_flow": {
+      "T_eff_IMR_14_20_MeV": 192.44532330671402,
+      "T_eff_peak_LMR_MeV": 167.26526967841664,
+      "chi2_5bins": 166.45809818976684,
+      "chi2_per_dof": 33.29161963795337,
+      "rows": [
+        {
+          "M_range_GeV": [
+            0.4,
+            0.6
+          ],
+          "T_eff_NVG_MeV": 139.99999999999997,
+          "T_eff_exp_MeV": 248.0,
+          "err_MeV": 15.0,
+          "z_residual": -7.200000000000002
+        },
+        {
+          "M_range_GeV": [
+            0.6,
+            0.9
+          ],
+          "T_eff_NVG_MeV": 152.91645350159197,
+          "T_eff_exp_MeV": 244.0,
+          "err_MeV": 10.0,
+          "z_residual": -9.108354649840802
+        },
+        {
+          "M_range_GeV": [
+            0.9,
+            1.0
+          ],
+          "T_eff_NVG_MeV": 167.26526967841664,
+          "T_eff_exp_MeV": 237.0,
+          "err_MeV": 13.0,
+          "z_residual": -5.364210024737181
+        },
+        {
+          "M_range_GeV": [
+            1.0,
+            1.4
+          ],
+          "T_eff_NVG_MeV": 181.12313016633746,
+          "T_eff_exp_MeV": 193.0,
+          "err_MeV": 7.0,
+          "z_residual": -1.6966956905232198
+        },
+        {
+          "M_range_GeV": [
+            1.4,
+            2.0
+          ],
+          "T_eff_NVG_MeV": 192.44532330671402,
+          "T_eff_exp_MeV": 192.0,
+          "err_MeV": 9.0,
+          "z_residual": 0.04948036741266845
+        }
+      ]
+    }
+  },
+  "observed_likelihood": null,
+  "pt_slope_teff_5bins": {
+    "T_eff_IMR_14_20_MeV": 194.60233340613422,
+    "T_eff_peak_LMR_MeV": 240.8758991949281,
+    "chi2_5bins": 6.869610669416885,
+    "chi2_per_dof": 1.3739221338833771,
+    "rows": [
+      {
+        "M_range_GeV": [
+          0.4,
+          0.6
+        ],
+        "T_eff_NVG_MeV": 240.8758991949281,
+        "T_eff_exp_MeV": 248.0,
+        "err_MeV": 15.0,
+        "z_residual": -0.47494005367145936
+      },
+      {
+        "M_range_GeV": [
+          0.6,
+          0.9
+        ],
+        "T_eff_NVG_MeV": 238.5448253318436,
+        "T_eff_exp_MeV": 244.0,
+        "err_MeV": 10.0,
+        "z_residual": -0.5455174668156388
+      },
+      {
+        "M_range_GeV": [
+          0.9,
+          1.0
+        ],
+        "T_eff_NVG_MeV": 226.87234711217624,
+        "T_eff_exp_MeV": 237.0,
+        "err_MeV": 13.0,
+        "z_residual": -0.779050222140289
+      },
+      {
+        "M_range_GeV": [
+          1.0,
+          1.4
+        ],
+        "T_eff_NVG_MeV": 209.64753563638635,
+        "T_eff_exp_MeV": 193.0,
+        "err_MeV": 7.0,
+        "z_residual": 2.3782193766266215
+      },
+      {
+        "M_range_GeV": [
+          1.4,
+          2.0
+        ],
+        "T_eff_NVG_MeV": 194.60233340613422,
+        "T_eff_exp_MeV": 192.0,
+        "err_MeV": 9.0,
+        "z_residual": 0.2891481562371357
+      }
+    ]
+  },
+  "schema_version": "nvg_frontier102_na60_sps_thermal_dimuons_pt_slope_audit.v1",
+  "source_path": "verification/nvg_frontier102_na60_sps_thermal_dimuons_pt_slope_audit.py",
+  "source_sha256": "220043c43afc7f52db9eb3490b1158404b3059e72aea7fffec479c08dd8ffcc1",
+  "status": "PASS_NA60_SPS_THERMAL_DIMUONS_ZERO_EVIDENCE"
+}

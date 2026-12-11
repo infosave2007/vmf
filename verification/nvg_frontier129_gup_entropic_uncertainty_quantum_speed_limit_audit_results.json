@@ -1,0 +1,82 @@
+{
+  "BBM_theoretical_lower_bound_1_plus_ln_pi": 2.1447298858494,
+  "evidence_weight": 0.0,
+  "frontier_id": "FRONTIER129_GUP_ENTROPIC_UNCERTAINTY_QSL",
+  "gates": {
+    "G1_negative_control_gaussian_saturates_heisenberg_bbm_and_cramer_rao": true,
+    "G2_cat_and_double_slit_satisfy_bbm_and_show_strict_entropic_tightness": true,
+    "G3_gup_minimum_length_and_qsl_scaling_verified": true,
+    "all_gates_passed": true
+  },
+  "gup_minimum_length_fm": {
+    "beta0_control_fm": 0.0,
+    "hadronic_W0_859MeV_fm": 0.22971709010477298,
+    "planck_scale_fm": 1.616255194161636e-20
+  },
+  "honest_verdict": [
+    "Gaussian negative control saturates Heisenberg dx*dp = 0.50000, BBM entropic bound S_x+S_p = 2.14473 (exact 2.14473), and Fisher Cramer-Rao var(x)*I_F = 1.00000.",
+    "Schrodinger cat variance product inflates to dx*dp = 2.139, whereas BBM entropic excess remains tight (0.385); bounded Stueckelberg gradient (W0 = 859 MeV) fixes hadronic minimal scale dx_min = 0.2297 fm and Mandelstam-Tamm QSL tau_QSL(W0) = 1.20e-24 s."
+  ],
+  "observed_likelihood": null,
+  "quantum_speed_limits": [
+    {
+      "Delta_E_GeV": 0.859,
+      "system": "QCD_Condensate_W0_859MeV",
+      "tau_QSL_s": 1.2036285496519218e-24
+    },
+    {
+      "Delta_E_GeV": 0.35,
+      "system": "Dark_Vector_WD_350MeV",
+      "tau_QSL_s": 2.954048354717145e-24
+    },
+    {
+      "Delta_E_GeV": 2e-09,
+      "system": "Atomic_Optical_2eV",
+      "tau_QSL_s": 5.169584620755003e-16
+    },
+    {
+      "Delta_E_GeV": 2.068e-14,
+      "system": "Superconducting_Qubit_5GHz",
+      "tau_QSL_s": 4.999598279260158e-11
+    }
+  ],
+  "schema_version": "nvg_frontier129_gup_entropic_uncertainty_quantum_speed_limit_audit.v1",
+  "source_path": "verification/nvg_frontier129_gup_entropic_uncertainty_quantum_speed_limit_audit.py",
+  "source_sha256": "1c2234747bacd5c4ef68b3d6720a368e9063dd60c7c15f53c76235ee0fc62d1a",
+  "status": "PASS_GUP_ENTROPIC_UNCERTAINTY_QSL_ZERO_EVIDENCE",
+  "wavepacket_audits": {
+    "double_slit_interference": {
+      "BBM_excess": 1.3827543093707924,
+      "BBM_sum_Sx_Sp": 3.5274841952201923,
+      "Cramer_Rao_varx_IF": 72.10911019953429,
+      "Delta_p": 2.660154807595187,
+      "Delta_x": 1.5960928845571123,
+      "Fisher_I_F": 28.30569440148715,
+      "Heisenberg_dx_dp": 4.245854160223073,
+      "S_p": 2.0191549102473516,
+      "S_x": 1.5083292849728407
+    },
+    "gaussian_control": {
+      "BBM_excess": 8.79296635503124e-14,
+      "BBM_sum_Sx_Sp": 2.144729885849488,
+      "Cramer_Rao_varx_IF": 0.9999999999999997,
+      "Delta_p": 0.4999999999999999,
+      "Delta_x": 1.0,
+      "Fisher_I_F": 0.9999999999999997,
+      "Heisenberg_dx_dp": 0.4999999999999999,
+      "S_p": 0.7257913526448145,
+      "S_x": 1.4189385332046731
+    },
+    "schrodinger_cat": {
+      "BBM_excess": 0.38533298926335746,
+      "BBM_sum_Sx_Sp": 2.5300628751127574,
+      "Cramer_Rao_varx_IF": 18.304035507476623,
+      "Delta_p": 0.8321039265397988,
+      "Delta_x": 2.570785595117071,
+      "Fisher_I_F": 2.769587778251804,
+      "Heisenberg_dx_dp": 2.1391607879888683,
+      "S_p": 0.9279722444500269,
+      "S_x": 1.6020906306627307
+    }
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "beam_energy_scan": [
+    {
+      "S_CHSH": 2.7172154238508277,
+      "T0_MeV": 162.67649992222886,
+      "concurrence": 0.9410210891121995,
+      "entangled_C_gt0": true,
+      "integrated_dephasing": 0.04011315614429721,
+      "sqrt_s_NN_GeV": 7.7,
+      "tau_QGP_fm": 0.07388018117683992,
+      "violates_Bell_gt2": true,
+      "visibility_V": 0.9606807260747996
+    },
+    {
+      "S_CHSH": 2.4063713039325494,
+      "T0_MeV": 182.74473906094974,
+      "concurrence": 0.7761711002975651,
+      "entangled_C_gt0": true,
+      "integrated_dephasing": 0.16160084103268757,
+      "sqrt_s_NN_GeV": 11.5,
+      "tau_QGP_fm": 0.35530681108550144,
+      "violates_Bell_gt2": true,
+      "visibility_V": 0.85078073353171
+    },
+    {
+      "S_CHSH": 1.8479235859612457,
+      "T0_MeV": 213.30290496560724,
+      "concurrence": 0.48000947406081895,
+      "entangled_C_gt0": true,
+      "integrated_dephasing": 0.42565814806341395,
+      "sqrt_s_NN_GeV": 19.6,
+      "tau_QGP_fm": 0.9191425744046903,
+      "violates_Bell_gt2": false,
+      "visibility_V": 0.6533396493738793
+    },
+    {
+      "S_CHSH": 1.463630501278514,
+      "T0_MeV": 234.0658208461284,
+      "concurrence": 0.2762072894541272,
+      "entangled_C_gt0": true,
+      "integrated_dephasing": 0.6588007769935538,
+      "sqrt_s_NN_GeV": 27.0,
+      "tau_QGP_fm": 1.4073459581277175,
+      "violates_Bell_gt2": false,
+      "visibility_V": 0.5174715263027515
+    },
+    {
+      "S_CHSH": 0.5145500150869093,
+      "T0_MeV": 298.4324473508792,
+      "concurrence": 0.0,
+      "entangled_C_gt0": false,
+      "integrated_dephasing": 1.7041832882193653,
+      "sqrt_s_NN_GeV": 62.4,
+      "tau_QGP_fm": 3.56050785296121,
+      "violates_Bell_gt2": false,
+      "visibility_V": 0.18192090246379697
+    },
+    {
+      "S_CHSH": 0.014073701311159537,
+      "T0_MeV": 418.3513821836557,
+      "concurrence": 0.0,
+      "entangled_C_gt0": false,
+      "integrated_dephasing": 5.30316814924274,
+      "sqrt_s_NN_GeV": 200.0,
+      "tau_QGP_fm": 10.861246398864337,
+      "violates_Bell_gt2": false,
+      "visibility_V": 0.004975804816757456
+    },
+    {
+      "S_CHSH": 1.3839632800505582e-41,
+      "T0_MeV": 1065.2378451717639,
+      "concurrence": 0.0,
+      "entangled_C_gt0": false,
+      "integrated_dephasing": 95.12075825850766,
+      "sqrt_s_NN_GeV": 5020.0,
+      "tau_QGP_fm": 188.61169967673774,
+      "violates_Bell_gt2": false,
+      "visibility_V": 4.8930491011846326e-42
+    }
+  ],
+  "evidence_weight": 0.0,
+  "frontier_id": "FRONTIER131_RHIC_LHC_OPEN_QUANTUM_BELL_CONCURRENCE",
+  "gates": {
+    "G1_negative_control_cold_vacuum_gives_exact_tsirelson_2sqrt2_and_concurrence_1": true,
+    "G2_qgp_viscosity_driven_decoherence_crosses_bell_and_entanglement_thresholds": true,
+    "G3_honest_pi0_decay_length_nogo_vs_in_medium_rho_and_lambda_channel": true,
+    "all_gates_passed": true
+  },
+  "honest_verdict": [
+    "Open-quantum Werner channel driven by F115 QGP shear viscosity eta/s(T): at BES 7.7 GeV (T0 = 162.7 MeV) Bell violation survives (S_CHSH = 2.717, concurrence C = 0.941), whereas hot QGP at 200 GeV and LHC 5.02 TeV washes entanglement to C = 0 (S_CHSH = 0.014 and 0.0000).",
+    "Honest probe verdict: pi0 -> gamma gamma decays outside the 10 fm fireball (in-medium fraction 3.98e-07); genuine in-fireball testing relies on rho0 -> e+e- (99.95% inside) and QGP-formed Lambda-LambdaBar spin correlations."
+  ],
+  "negative_control_vacuum": {
+    "S_CHSH": 2.8284271247461903,
+    "T0_MeV": 0.0,
+    "concurrence": 1.0,
+    "entangled_C_gt0": true,
+    "sqrt_s_NN_GeV": 0.0,
+    "tau_QGP_fm": 0.0,
+    "violates_Bell_gt2": true,
+    "visibility_V": 1.0
+  },
+  "observed_likelihood": null,
+  "probe_decay_length_audit": [
+    {
+      "c_tau_fm": 25100000.0,
+      "channel": "pi0 -> gamma gamma",
+      "in_fireball_frac": 3.984062951767342e-07,
+      "verdict": "Honest No-Go (decays 10^6x outside fireball)"
+    },
+    {
+      "c_tau_fm": 1.32,
+      "channel": "rho0 -> e+ e-",
+      "in_fireball_frac": 0.9994872681585893,
+      "verdict": "Clean in-medium probe (99.95% inside fireball)"
+    },
+    {
+      "c_tau_fm": 78900000000000.0,
+      "channel": "Prompt Lambda-LambdaBar (F107)",
+      "in_fireball_frac": 1.0,
+      "verdict": "Direct QGP spin alignment carried to freeze-out"
+    }
+  ],
+  "schema_version": "nvg_frontier131_rhic_lhc_open_quantum_bell_concurrence_audit.v1",
+  "source_path": "verification/nvg_frontier131_rhic_lhc_open_quantum_bell_concurrence_audit.py",
+  "source_sha256": "e67f2ec6eac2289358aa7015a83842a140c1b1d46d69433ba9b6557b583ad229",
+  "status": "PASS_RHIC_LHC_OPEN_QUANTUM_BELL_ZERO_EVIDENCE"
+}

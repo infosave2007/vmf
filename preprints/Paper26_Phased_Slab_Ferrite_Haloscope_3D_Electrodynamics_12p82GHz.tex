@@ -1,0 +1,206 @@
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\begin{document}
+
+\title{Phased-Slab 3D Electrodynamics, Tangential Demagnetizing Bias, and Cryogenic Thermal Budget for a 12.82\,GHz Permanent-Magnet Ferrite Dark-Matter Haloscope}
+
+\author{Oleg Kirichenko}
+\email{urevich55@gmail.com}
+\affiliation{Independent Researcher; Code and Verification Archive: \url{https://github.com/infosave2007/vmf}}
+
+\date{December 6, 2026}
+
+\begin{abstract}
+Scaling a $12.815\,\mathrm{GHz}$ ($m_\theta = 53.0\,\mu\mathrm{eV}$) ferromagnon dark-matter haloscope to $1\,\mathrm{L}$ of sintered polycrystalline yttrium iron garnet ($\mathrm{Y}_3\mathrm{Fe}_5\mathrm{O}_{12}$, Poly-YIG) or commercial microwave $\mathrm{LiZn}/\mathrm{NiZn}$ ferrite provides $2.34\text{--}2.54\times$ higher axion-electron conversion power than $10\,\mathrm{cm}^3$ of single-crystal YIG, reaching $g_{aee} = 4.95\times 10^{-14}$ ($5.7\times$ below white-dwarf cooling bounds) with a $20\,\mathrm{mK}$ single-photon counter. However, inside high-permittivity magnetic oxides ($\varepsilon_r = 13\text{--}15$), the internal microwave wavelength contracts to $\lambda_{\mathrm{eff}} = 6.04\text{--}6.49\,\mathrm{mm}$. A naïve $100\,\mathrm{mm}$ monolithic $1\,\mathrm{L}$ brick therefore spans $30.8\text{--}33.1$ half-wavelengths and suffers severe destructive standing-wave cancellation ($C_{1\mathrm{D}} \le 3.70\times 10^{-4}$, 3D envelope $\sim 5\times 10^{-11}$). Here we present a complete three-dimensional electromagnetic, magnetostatic, and cryogenic thermal engineering design resolving this barrier. Subdividing the $1\,\mathrm{L}$ target into a phased booster array of $67$ thin ceramic plates of thickness $d = 1.5\,\mathrm{mm} < \lambda_{\mathrm{eff}}/2$ ($10\times 10\,\mathrm{cm}$ footprint) restores coherent form factors to $C_{1\mathrm{D}} = 0.813$ (Poly-YIG) and $0.836$ ($\mathrm{LiZn}/\mathrm{NiZn}$), recovering $>1960\text{--}2199\times$ signal power per axis over a monolith. Solving the exact Kittel demagnetizing and Landau--Lifshitz--Gilbert (LLG) susceptibility tensors demonstrates that orienting the polarizing permanent-magnet field tangentially in the slab plane ($N_x = 1, N_y = N_z = 0$) lowers the required $12.82\,\mathrm{GHz}$ external bias from $0.4573\,\mathrm{T}$ (sphere) down to $0.3509\,\mathrm{T}$ ($-23.3\%$, Poly-YIG) and $0.2846\,\mathrm{T}$ ($-37.8\%$, $\mathrm{LiZn}/\mathrm{NiZn}$), well within standard $\mathrm{NdFeB}$ Halbach arrays. Simultaneously, the transverse LLG resonance trace $\chi''_{xx} + \chi''_{yy} = 2\mu_0 M_s/\Delta H_{\mathrm{T}}$ remains strictly invariant while the in-plane polarization weight $\chi''_{yy}$ rises from $0.500$ to $0.629$ (Poly-YIG) and $0.721$ ($\mathrm{LiZn}/\mathrm{NiZn}$). Finally, evaluating the Sparks--Kittel rare-earth impurity peak ($\Delta H \approx 52.9\,\mathrm{Oe}$ near $40\,\mathrm{K}$, settling to $14.5\,\mathrm{Oe}$ at $20\,\mathrm{mK}$) alongside exact Debye ($\Theta_D = 572\,\mathrm{K}$) heat-capacity integration shows that cooling $5.17\,\mathrm{kg}$ ($1\,\mathrm{L}$) of YIG from $4\,\mathrm{K}$ to $20\,\mathrm{mK}$ dissipates only $0.093\,\mathrm{J}$ ($3.9\,\mathrm{min}$ at $400\,\mu\mathrm{W}$), enabling practical tabletop millikelvin operation.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and the High-$\varepsilon_r$ Phase Barrier}\label{sec:intro}
+
+Direct searches for galactic axion-like-particle (ALP) dark matter at Ku-band frequencies via electron spin resonance couple the oscillating axion-wind effective field $\mathbf{b}_a(t)$ to the uniform ($k \approx 0$) Kittel ferromagnetic resonance (FMR) mode of a magnetized ferrimagnet~\cite{Barbieri2017,Crescini2018,Crescini2020,Flower2019}. In companion work targeting the open $m_\theta = 53.0\,\mu\mathrm{eV}$ ($f_\theta = 12.8153\,\mathrm{GHz}$, $\lambda_0 = 23.393\,\mathrm{mm}$) mass gap~\cite{KirichenkoPaper25}, we demonstrated that replacing small single-crystal YIG spheres ($V = 10\,\mathrm{cm}^3$) with liter-scale insulating sintered Poly-YIG ($\Delta H = 20\,\mathrm{Oe}$) or commercial microwave $\mathrm{LiZn}/\mathrm{NiZn}$ spinel ceramics ($\Delta H = 40\,\mathrm{Oe}$) boosts integrated DFSZ signal power by $2.54\times$ and $2.34\times$, respectively, enabling a $20\,\mathrm{mK}$ single-photon detector (SPD)~\cite{Lamoreaux2013,Dixit2021} to probe $g_{aee} = 4.95\times 10^{-14}$---a factor of $5.7\times$ below white-dwarf cooling limits~\cite{MillerBertolami2014}---while disqualifying conductive $\mathrm{MnZn}$ power ferrites via the $\delta = 4.45\,\mathrm{mm}$ eddy-current skin-depth barrier.
+
+While high electrical resistivity ($\rho \ge 10^6\,\Omega\cdot\mathrm{m}$) solves ohmic eddy-current screening, bulk Ku-band ferrite targets confront a second, equally fundamental wave-optics obstruction: \textbf{internal standing-wave phase cancellation}. Magnetic garnets and microwave spinels possess high relative dielectric permittivities $\varepsilon_r \approx 13\text{--}15$~\cite{LaxButton1962,Pozar2011}. At $f_\theta = 12.815\,\mathrm{GHz}$, the internal electromagnetic wavelength contracts to $\lambda_{\mathrm{eff}} = \lambda_0/\sqrt{\varepsilon_r} = 6.04\text{--}6.49\,\mathrm{mm}$. A spatially coherent dark-matter axion wind (de~Broglie wavelength $\lambda_{\mathrm{dB}} \sim 10^2\,\mathrm{m}$) drives every volume element of the target in phase. Inside a naïve $100\times 100\times 100\,\mathrm{mm}$ ($1\,\mathrm{L}$) monolithic block, however, the internal cavity/waveguide RF eigenmodes oscillate over more than $30$ half-wavelengths $\lambda_{\mathrm{eff}}/2 \approx 3.0\text{--}3.2\,\mathrm{mm}$, driving the integrated electromagnetic overlap form factor asymptotically toward zero ($C \sim 10^{-4}$ per axis, or $C_{3\mathrm{D}} \sim 10^{-11}$).
+
+In this paper, we solve the 3D hardware electrodynamics, magnetostatics, and cryogenic thermodynamics needed to realize a full $1\,\mathrm{L}$ coherent haloscope in practice:
+\begin{enumerate}
+\item We design an $N$-slab phased booster stack ($67$ ceramic plates of thickness $d = 1.5\,\mathrm{mm} < \lambda_{\mathrm{eff}}/2$, inspired by open dielectric booster architectures~\cite{Caldwell2017,Millar2017}) restoring $C_{1\mathrm{D}} > 0.81$.
+\item We evaluate the exact Kittel demagnetizing shift and Landau--Lifshitz--Gilbert (LLG) susceptibility tensor for tangentially biased thin slabs, proving a $23\text{--}38\%$ reduction in required permanent-magnet field ($0.285\text{--}0.351\,\mathrm{T}$) alongside an exact trace-conservation theorem and a polarized in-plane sensitivity gain.
+\item We model the cryogenic Sparks--Kittel impurity FMR linewidth profile $\Delta H(T)$~\cite{Sparks1964} and exact Debye cooldown enthalpy of $5.17\,\mathrm{kg}$ ($1\,\mathrm{L}$) Poly-YIG from $300\,\mathrm{K}$ to $20\,\mathrm{mK}$.
+\end{enumerate}
+Every numerical result is verified against exact analytical boundary controls ($\mu_0 M_s \to 0$ isotropic limit, $d/\lambda_{\mathrm{eff}} \to 0$ thin-slab limit, and unit LLG trace conservation).
+
+\section{3D Phase Cancellation and Phased-Slab Architecture}\label{sec:phased_array}
+
+Consider a uniformly magnetized ferrite element of thickness $d$ along the microwave propagation/standing-wave axis $z$, illuminated by a spatially uniform axion-wind effective field $\mathbf{b}_a$ ($k_a \ll \lambda_{\mathrm{eff}}^{-1}$). The electromagnetic conversion power scales proportionally to the coherent volume form factor~\cite{Barbieri2017,Millar2017}
+\begin{equation}
+C_{1\mathrm{D}}(d) = \left|\frac{1}{d}\int_{-d/2}^{d/2} e^{i k_{\mathrm{eff}} z}\, \mathrm{d}z \right|^2 = \mathrm{sinc}^2\!\left(\frac{\pi d}{\lambda_{\mathrm{eff}}}\right),
+\label{eq:sinc}
+\end{equation}
+where $\mathrm{sinc}(u) \equiv \sin(u)/u$ and $\lambda_{\mathrm{eff}} = \lambda_0 / \sqrt{\varepsilon_r}$ (with permeability contribution absorbed into the Kittel dispersion away from magnetostatic cutoff in a slotted waveguide). For large $d \gg \lambda_{\mathrm{eff}}$, constructive half-cycles cancel leaving only an uncompensated surface fringe bounded by the asymptotic envelope $C_{\mathrm{env}}(d) = (\lambda_{\mathrm{eff}} / \pi d)^2$.
+
+\begin{table*}[t]
+\centering
+\caption{Electromagnetic wavelength $\lambda_{\mathrm{eff}} = \lambda_0/\sqrt{\varepsilon_r}$ at $f_\theta = 12.815\,\mathrm{GHz}$ ($\lambda_0 = 23.393\,\mathrm{mm}$), monolithic $100\,\mathrm{mm}$ block phase cancellation ($1\,\mathrm{L}$), and coherent phased-slab booster performance across three candidate ferrite ceramics.}
+\label{tab:phased_array}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccccc@{}}
+\toprule
+Material ($\varepsilon_r$) & $\lambda_{\mathrm{eff}}$ & $\lambda_{\mathrm{eff}}/2$ & $100\,\mathrm{mm}$ & Monolith $C_{\mathrm{env}}$ & Phased Stack & Coherent & Gain vs. \\
+ & ($\mathrm{mm}$) & ($\mathrm{mm}$) & Half-Waves & (1D / 3D) & ($1\,\mathrm{L}$, $10\times 10\,\mathrm{cm}$) & $C_{1\mathrm{D}}$ & Monolith 1D \\
+\midrule
+Poly-YIG ($15.0$) & $6.040$ & $3.020$ & $33.11$ & $3.70\times 10^{-4}$ / $5.05\times 10^{-11}$ & $67 \times 1.5\,\mathrm{mm}$ & $0.813$ & $2199\times$ \\
+ & & & & & $50 \times 2.0\,\mathrm{mm}$ & $0.688$ & $1860\times$ \\
+\midrule
+$\mathrm{LiZn}/\mathrm{NiZn}$ ($13.0$) & $6.488$ & $3.244$ & $30.83$ & $4.27\times 10^{-4}$ / $7.76\times 10^{-11}$ & $67 \times 1.5\,\mathrm{mm}$ & $0.836$ & $1960\times$ \\
+ & & & & & $50 \times 2.0\,\mathrm{mm}$ & $0.724$ & $1697\times$ \\
+\midrule
+$\mathrm{BaFe}_{12}\mathrm{O}_{19}$ ($14.0$) & $6.252$ & $3.126$ & $31.99$ & $3.96\times 10^{-4}$ / $6.21\times 10^{-11}$ & $67 \times 1.5\,\mathrm{mm}$ & $0.824$ & $2082\times$ \\
+ & & & & & $50 \times 2.0\,\mathrm{mm}$ & $0.706$ & $1781\times$ \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper26/fig1_slab_phase_cancellation_and_kittel_bias.pdf}
+\caption{(a) 1D standing-wave form factor $C(d) = \mathrm{sinc}^2(\pi d/\lambda_{\mathrm{eff}})$ at $12.815\,\mathrm{GHz}$ versus ferrite thickness $d$ for Poly-YIG ($\varepsilon_r = 15$, $\lambda_{\mathrm{eff}} = 6.04\,\mathrm{mm}$) and microwave $\mathrm{LiZn}/\mathrm{NiZn}$ ($\varepsilon_r = 13$, $\lambda_{\mathrm{eff}} = 6.49\,\mathrm{mm}$). A $100\,\mathrm{mm}$ monolithic $1\,\mathrm{L}$ brick spans $33.1$ half-waves and loses $>34\,\mathrm{dB}$ per axis ($C \le 3.70\times 10^{-4}$), whereas a phased array of $67$ slabs at $d = 1.5\,\mathrm{mm}$ restores $C = 0.813\text{--}0.836$ ($>1960\text{--}2199\times$ gain). (b) Required external polarizing field $B_{\mathrm{ext}}$ from the exact Kittel equation across three target orientations: tangential in-plane magnetization ($N_x = 1$) reduces the Halbach field by $23.3\%$ in Poly-YIG ($0.351\,\mathrm{T}$) and $37.8\%$ in $\mathrm{LiZn}/\mathrm{NiZn}$ ($0.285\,\mathrm{T}$) compared to spheres ($0.457\,\mathrm{T}$) or normally magnetized plates ($0.702\text{--}0.907\,\mathrm{T}$). Asterisk indicates external bias equivalent before internal uniaxial anisotropy subtraction.}
+\label{fig:phased_kittel}
+\end{figure*}
+
+Table~\ref{tab:phased_array} and Fig.~\ref{fig:phased_kittel}(a) quantify this phase-cancellation cliff across all three low-loss ceramics:
+\begin{itemize}
+\item \textbf{Monolithic $1\,\mathrm{L}$ Failure:} Inside a $100\,\mathrm{mm}$ cube of Poly-YIG ($\varepsilon_r = 15.0$, $\lambda_{\mathrm{eff}} = 6.040\,\mathrm{mm}$), $33.11$ half-wavelengths fit across the block, suppressing $C_{1\mathrm{D}}$ to $\le 3.70\times 10^{-4}$ (exact $\mathrm{sinc}^2 = 3.58\times 10^{-4}$) and driving an unslotted 3D cube envelope down to $5.05\times 10^{-11}$.
+\item \textbf{Sub-Half-Wave Phased Stack ($d = 1.5\,\mathrm{mm}$):} Slicing the same $1\,\mathrm{L}$ ceramic volume into $67$ plates of dimensions $10\times 10\times 0.15\,\mathrm{cm}$ satisfies $d < \lambda_{\mathrm{eff}}/2 = 3.02\,\mathrm{mm}$ with generous fabrication margin. Each slab operates squarely inside the first main lobe of $\mathrm{sinc}^2(\pi d/\lambda_{\mathrm{eff}})$, yielding $C_{1\mathrm{D}} = 0.813$ (Poly-YIG) and $0.836$ ($\mathrm{LiZn}/\mathrm{NiZn}$)---a recovery factor of $2199\times$ and $1960\times$ relative to the 1D monolith envelope. Using thicker $2.0\,\mathrm{mm}$ slabs ($50$ plates) still achieves $C_{1\mathrm{D}} = 0.688\text{--}0.724$ while lowering plate count by $25\%$.
+\item \textbf{Transverse Mode Guidance:} Along the $10\times 10\,\mathrm{cm}$ transverse slab faces, lateral standing waves are avoided by coupling each plate pair into a phase-matched stripline/$\mathrm{TE}_{10}$ Ku-band power-combining manifold (or an oversized open dielectric-spaced stack aligned with $\lambda_0/2 \approx 11.7\,\mathrm{mm}$ air/sapphire phase-flip spacers~\cite{Caldwell2017,Millar2017} so adjacent ferrite plates radiate coherently in phase). Because the thin-slab limit $d/\lambda_{\mathrm{eff}} \to 0$ converges continuously to $C \to 1.0000$, phase errors scale quadratically as $\frac{1}{3}(\pi d/\lambda_{\mathrm{eff}})^2$ and remain small below $2\,\mathrm{mm}$.
+\end{itemize}
+
+\section{Tangential Kittel Bias and LLG Susceptibility Trace Conservation}\label{sec:kittel_llg}
+
+Transitioning from millimeter spheres ($N_x = N_y = N_z = 1/3$) to thin flat plates alters the internal static and RF demagnetizing fields~\cite{Kittel1948,LaxButton1962}. For a general ellipsoid saturated along $\hat{z}$ under external bias $B_{\mathrm{ext}}$ with principal demagnetizing factors $N_x + N_y + N_z = 1$, the Kittel uniform-precession resonance condition at $f_\theta = \gamma_e B_0 / (2\pi)$ ($B_0 = 0.45728\,\mathrm{T}$) is
+\begin{equation}
+\big[B_{\mathrm{ext}} + (N_x - N_z)\mu_0 M_s\big]\big[B_{\mathrm{ext}} + (N_y - N_z)\mu_0 M_s\big] = B_0^2,
+\label{eq:kittel}
+\end{equation}
+where $\gamma_e/(2\pi) = 28.02495\,\mathrm{GHz/T}$. Evaluating Eq.~\eqref{eq:kittel} across the three canonical plate/sphere geometries reveals a striking hardware advantage for \textbf{tangential (in-plane) magnetization} ($N_x = 1$ normal to the slab, $N_y = N_z = 0$ in-plane, Table~\ref{tab:kittel}):
+\begin{equation}
+B_{\mathrm{ext}}^{\mathrm{tang}} = \frac{-\mu_0 M_s + \sqrt{(\mu_0 M_s)^2 + 4 B_0^2}}{2}.
+\end{equation}
+Because shape anisotropy opposes out-of-plane magnetization, the internal demagnetizing stiffness assists precession along the plane, lowering the required external magnetic field:
+\begin{itemize}
+\item \textbf{Poly-YIG ($\mu_0 M_s = 0.245\,\mathrm{T}$):} $B_{\mathrm{ext}}^{\mathrm{tang}} = 0.3509\,\mathrm{T}$ ($-23.3\%$ relative to the $0.4573\,\mathrm{T}$ sphere baseline), whereas normal out-of-plane bias ($N_z = 1$) would demand $B_{\mathrm{ext}}^{\mathrm{norm}} = B_0 + \mu_0 M_s = 0.7023\,\mathrm{T}$.
+\item \textbf{$\mathrm{LiZn}/\mathrm{NiZn}$ Ferrite ($\mu_0 M_s = 0.450\,\mathrm{T}$):} Higher saturation magnetization halves the required field even further to $B_{\mathrm{ext}}^{\mathrm{tang}} = 0.2846\,\mathrm{T}$ ($-37.8\%$ reduction), directly achievable with compact, room-temperature or cryogenic $\mathrm{NdFeB}$ Halbach rings~\cite{Halbach1980} with wide air-gap tolerances. By contrast, normal magnetization requires $0.9073\,\mathrm{T}$.
+\end{itemize}
+
+\begin{table*}[t]
+\centering
+\caption{Exact Kittel bias field $B_{\mathrm{ext}}$ and normalized on-resonance LLG imaginary susceptibility weights $w_x = \chi''_{xx}/\chi''_{\mathrm{tot}}$, $w_y = \chi''_{yy}/\chi''_{\mathrm{tot}}$ at $f_\theta = 12.815\,\mathrm{GHz}$ ($B_0 = 0.4573\,\mathrm{T}$). Across every geometry, the total transverse trace obeys $\chi''_{xx} + \chi''_{yy} = 2\mu_0 M_s/\Delta H_{\mathrm{T}}$ identically ($w_x + w_y = 1.000$).}
+\label{tab:kittel}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llccccc@{}}
+\toprule
+Material ($\mu_0 M_s$, $\Delta H$) & Geometry & $B_{\mathrm{ext}}$ & Ratio vs. & In-Plane $w_y$ & Out-of-Plane $w_x$ & $\chi''_{yy}$ Peak \\
+ & & ($\mathrm{T}$) & Sphere & ($\mathbf{B}_{\mathrm{RF}}\parallel\text{slab}$) & ($\mathbf{B}_{\mathrm{RF}}\perp\text{slab}$) & (SI dimensionless) \\
+\midrule
+Poly-YIG ($0.245\,\mathrm{T}$, $20\,\mathrm{Oe}$) & Sphere ($N=1/3$) & $0.4573$ & $1.000$ & $0.500$ & $0.500$ & $122.5$ \\
+ & Tangential slab ($N_x=1$) & $0.3509$ & $0.767$ & $0.629$ & $0.371$ & $154.2$ \\
+ & Normal slab ($N_z=1$) & $0.7023$ & $1.536$ & $0.500$ & $0.500$ & $122.5$ \\
+\midrule
+$\mathrm{LiZn}/\mathrm{NiZn}$ ($0.450\,\mathrm{T}$, $40\,\mathrm{Oe}$) & Sphere ($N=1/3$) & $0.4573$ & $1.000$ & $0.500$ & $0.500$ & $112.5$ \\
+ & Tangential slab ($N_x=1$) & $0.2846$ & $0.622$ & $0.721$ & $0.279$ & $162.2$ \\
+ & Normal slab ($N_z=1$) & $0.9073$ & $1.984$ & $0.500$ & $0.500$ & $112.5$ \\
+\midrule
+$\mathrm{BaFe}_{12}\mathrm{O}_{19}$ ($0.380\,\mathrm{T}$, $80\,\mathrm{Oe}$)$^\ast$ & Tangential ($B_{\mathrm{ext}}$ eq.) & $0.3052$ & $0.667$ & $0.692$ & $0.308$ & $65.7$ \\
+\bottomrule
+\end{tabular*}
+\\[2pt]
+{\footnotesize $^\ast$Uniaxially anisotropic $\mathrm{BaFe}_{12}\mathrm{O}_{19}$ supplies internal bias $B_A \approx 1.7\,\mathrm{T}$, requiring zero external magnet at Ku band.}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper26/fig2_llg_anisotropy_and_cryo_cooldown.pdf}
+\caption{(a) Exact LLG on-resonance imaginary susceptibility partition between in-plane ($\chi''_{yy}$) and out-of-plane ($\chi''_{xx}$) polarizations: the normalized trace $w_x + w_y = 1.000$ is strictly conserved across all shapes, while tangential slabs concentrate $62.9\%$ (Poly-YIG) and $72.1\%$ ($\mathrm{LiZn}/\mathrm{NiZn}$) of resonant strength along the easy in-plane transverse RF axis. (b) Cryogenic FMR linewidth profile $\Delta H(T)$ for sintered Poly-YIG exhibiting the Sparks--Kittel rare-earth/$\mathrm{Fe}^{2+}$ slow-relaxer peak near $40\,\mathrm{K}$ ($52.9\,\mathrm{Oe}$) before narrowing to $14.5\,\mathrm{Oe}$ at $20\,\mathrm{mK}$ (left axis), alongside the cumulative Debye ($\Theta_D = 572\,\mathrm{K}$) thermal enthalpy of $1\,\mathrm{L}$ ($5.17\,\mathrm{kg}$) YIG (right axis).}
+\label{fig:llg_cryo}
+\end{figure*}
+
+A common misconception is that elliptical spin precession ($H_x = B_{\mathrm{ext}} + \mu_0 M_s \neq H_y = B_{\mathrm{ext}}$) in a tangentially biased slab degrades net haloscope coupling relative to circular sphere precession. Solving the linearized LLG equation with Gilbert damping $\alpha_{\mathrm{G}} = \gamma_e \Delta H_{\mathrm{T}}/(2\omega_K)$ at exact Kittel resonance ($\omega = \omega_K = \gamma_e\sqrt{H_x H_y}$) yields the dissipative imaginary susceptibility components~\cite{LaxButton1962,Pozar2011}:
+\begin{align}
+\chi''_{xx}(\omega_K) &= \frac{2\mu_0 M_s}{\Delta H_{\mathrm{T}}}\frac{H_y}{H_x + H_y}, \nonumber \\
+\chi''_{yy}(\omega_K) &= \frac{2\mu_0 M_s}{\Delta H_{\mathrm{T}}}\frac{H_x}{H_x + H_y}.
+\label{eq:llg_chi}
+\end{align}
+Summing both transverse polarizations immediately yields an \textbf{exact geometric invariance law}:
+\begin{equation}
+\chi''_{xx}(\omega_K) + \chi''_{yy}(\omega_K) \equiv \frac{2\mu_0 M_s}{\Delta H_{\mathrm{T}}},
+\end{equation}
+independent of $(N_x, N_y, N_z)$ and verified numerically to $10^{-12}$ across every row of Table~\ref{tab:kittel} and Fig.~\ref{fig:llg_cryo}(a). Even more favorably, an axion-wind readout mode linearly polarized in the slab plane ($\mathbf{B}_{\mathrm{RF}} \parallel \hat{y}$) couples to $\chi''_{yy}$ with normalized weight $w_y = H_x/(H_x + H_y) = 0.629$ (Poly-YIG) and $0.721$ ($\mathrm{LiZn}/\mathrm{NiZn}$) versus $0.500$ for a sphere---representing a $+25.9\%$ to $+44.1\%$ polarized susceptibility enhancement over the sphere baseline!
+
+\section{Cryogenic Linewidth Profile and 1\,L Cooldown Budget}\label{sec:cryo}
+
+Sintered ceramic garnets operated at $4\,\mathrm{K}$ (HEMT readout) or $20\,\mathrm{mK}$ (single-photon counting to suppress $12.82\,\mathrm{GHz}$ blackbody noise to $4.4\times 10^{-9}\,\mathrm{Hz}$~\cite{KirichenkoPaper25}) exhibit well-known cryogenic relaxation physics~\cite{Sparks1964}:
+\begin{enumerate}
+\item \textbf{Sparks--Kittel Impurity Peak ($\sim 40\,\mathrm{K}$):} Trace rare-earth or $\mathrm{Fe}^{2+}$ slow-relaxing ions in commercial Poly-YIG cause $\Delta H(T)$ to rise during intermediate cooling from $\approx 28.4\,\mathrm{Oe}$ at $300\,\mathrm{K}$ to a maximum near $T \approx 40\,\mathrm{K}$ ($\Delta H \approx 52.9\,\mathrm{Oe}$, Table~\ref{tab:cryo}), before freezing out below $15\,\mathrm{K}$. Once cooled into the target $4\,\mathrm{K}\text{--}20\,\mathrm{mK}$ band, $\Delta H$ narrows back to $21.7\,\mathrm{Oe}$ ($4\,\mathrm{K}$) and $14.5\,\mathrm{Oe}$ ($20\,\mathrm{mK}$), preserving or slightly improving the room-temperature figure of merit.
+\item \textbf{Debye $T^3$ Thermal Mass:} A $1\,\mathrm{L}$ Poly-YIG stack has mass $5.17\,\mathrm{kg}$ ($7.005\,\mathrm{mol}$ of $\mathrm{Y}_3\mathrm{Fe}_5\mathrm{O}_{12}$, $20$ atoms/formula unit, Debye temperature $\Theta_D = 572\,\mathrm{K}$). Integrating the exact Debye heat capacity $C_V(T)$ via 32-point Gauss--Legendre quadrature yields $481.6\,\mathrm{kJ}$ of stored enthalpy between $300\,\mathrm{K}$ and $4\,\mathrm{K}$ ($\sim 89\,\mathrm{h}$ on a $1.5\,\mathrm{W}$ pulse-tube pre-cool stage, or faster using $\mathrm{LN}_2$ thermal switches). Crucially, because $C_V \propto T^3$ below $\Theta_D/10$, the total enthalpy remaining between $4\,\mathrm{K}$ and $20\,\mathrm{mK}$ collapses to just \textbf{$0.0932\,\mathrm{J}$}, requiring only \textbf{$3.9\,\mathrm{min}$} ($0.0647\,\mathrm{h}$) to thermalize under a standard $400\,\mu\mathrm{W}$ dilution mixing chamber. Copper foil braids clamped along the non-RF edges of the $67$ ceramic slabs eliminate Kapitza bottleneck delays without intercepting the $\mathbf{B}_{\mathrm{RF}} \parallel \hat{y}$ mode.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Cryogenic FMR linewidth profile $\Delta H(T)$ and Debye thermal enthalpy $\Delta U(T) \equiv U(T)-U(20\,\mathrm{mK})$ ($\Theta_D = 572\,\mathrm{K}$) for a $1\,\mathrm{L}$ ($5.17\,\mathrm{kg}$, $7.005\,\mathrm{mol}$) Poly-YIG slab stack.}
+\label{tab:cryo}
+{\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}ccc@{}}
+\toprule
+$T$ ($\mathrm{K}$) & $\Delta H(T)$ ($\mathrm{Oe}$) & $\Delta U(T)$ vs.\ $20\,\mathrm{mK}$ \\
+\midrule
+$300.0$ & $28.44$ & $481.62\,\mathrm{kJ}$ \\
+$77.0$ & $47.35$ & $42.8\,\mathrm{kJ}$ \\
+$40.0$ & $52.92^\dagger$ & $7.1\,\mathrm{kJ}$ \\
+$4.0$ & $21.72$ & $0.0932\,\mathrm{J}$ \\
+$1.0$ & $16.32$ & $3.6\times 10^{-4}\,\mathrm{J}$ \\
+$0.02$ & $14.54$ & $0\,\mathrm{J}^\ddagger$ \\
+\bottomrule
+\end{tabular*}}
+\\[2pt]
+{\footnotesize $^\dagger$Impurity relaxation peak. $^\ddagger$$3.9\,\mathrm{min}$ cooldown from $4\,\mathrm{K}$ at $400\,\mu\mathrm{W}$.}
+\end{table}
+
+\section{Conclusions and Hardware Roadmap}\label{sec:conclusions}
+
+Replacing a $1\,\mathrm{L}$ monolithic ferrite brick with a phased stack of $67$ tangential slabs of thickness $1.5\,\mathrm{mm}$ resolves all three primary engineering bottlenecks of a $12.82\,\mathrm{GHz}$ ferromagnon haloscope simultaneously: (i) it eliminates the $33$-half-wavelength dielectric cancellation ($\lambda_{\mathrm{eff}} = 6.04\,\mathrm{mm}$), restoring $C_{1\mathrm{D}} = 0.813\text{--}0.836$ ($>2000\times$ power gain per axis); (ii) tangential magnetization reduces the Halbach permanent-magnet requirement to $0.3509\,\mathrm{T}$ (Poly-YIG) or $0.2846\,\mathrm{T}$ ($\mathrm{LiZn}/\mathrm{NiZn}$) while strictly conserving the transverse LLG trace and boosting easy-axis coupling by $26\text{--}44\%$; and (iii) Debye $T^3$ suppression renders the $4\,\mathrm{K} \to 20\,\mathrm{mK}$ cooldown of $5.17\,\mathrm{kg}$ YIG practically instantaneous ($0.093\,\mathrm{J}$, $3.9\,\mathrm{min}$).
+
+An immediate, low-cost experimental validation path starts at room temperature with a single $10\times 10\times 0.15\,\mathrm{cm}$ $\mathrm{LiZn}/\mathrm{NiZn}$ or Poly-YIG plate inside an open-frame $0.28\text{--}0.35\,\mathrm{T}$ $\mathrm{NdFeB}$ Halbach yoke to verify Kittel tuning and $S_{21}$ loaded $Q$ on a vector network analyzer, before scaling to the 67-slab phased array for closed-cycle $4\,\mathrm{K}$ HEMT and $20\,\mathrm{mK}$ SPD searches~\cite{KirichenkoPaper24,KirichenkoPaper25}.
+
+\begin{thebibliography}{15}
+\sloppy
+\bibitem{Barbieri2017} R.~Barbieri \emph{et al.}, ``Searching for galactic axions through magnetized media: The QUAX proposal,'' \href{https://doi.org/10.1016/j.dark.2017.01.003}{Phys.\ Dark Univ.\ \textbf{15}, 135 (2017)}.
+\bibitem{Crescini2018} N.~Crescini \emph{et al.} (QUAX Collaboration), ``Operation of a ferromagnetic axion haloscope at $m_a = 58\,\mu\mathrm{eV}$,'' \href{https://doi.org/10.1140/epjc/s10052-018-6163-8}{Eur.\ Phys.\ J.\ C \textbf{78}, 703 (2018)}.
+\bibitem{Crescini2020} N.~Crescini \emph{et al.} (QUAX Collaboration), ``Axion search with a quantum-limited ferromagnetic haloscope,'' \href{https://doi.org/10.1103/PhysRevLett.124.171801}{Phys.\ Rev.\ Lett.\ \textbf{124}, 171801 (2020)}.
+\bibitem{Flower2019} G.~Flower, J.~Bourhill, M.~Goryachev, and M.~E.~Tobar, ``Broadening frequency range of a ferromagnetic axion haloscope with strongly coupled cavity--magnon polaritons,'' \href{https://doi.org/10.1016/j.dark.2019.100306}{Phys.\ Dark Univ.\ \textbf{25}, 100306 (2019)}.
+\bibitem{KirichenkoPaper25} O.~Kirichenko, ``A 12.82 GHz Permanent-Magnet Ferromagnon Haloscope with Polycrystalline YIG and Microwave Ferrites: Material Trade-Offs, Cryogenic Receiver Tiers, and Axion-Electron Reach,'' \href{https://doi.org/10.5281/zenodo.24864060}{Zenodo:24864060 (2026)}.
+\bibitem{Lamoreaux2013} S.~K.~Lamoreaux, K.~A.~van Bibber, K.~W.~Lehnert, and G.~Carosi, ``Analysis of single-photon and linear amplifier detectors for microwave cavity dark matter axion searches,'' \href{https://doi.org/10.1103/PhysRevD.88.035020}{Phys.\ Rev.\ D \textbf{88}, 035020 (2013)}.
+\bibitem{Dixit2021} A.~V.~Dixit \emph{et al.}, ``Searching for dark matter with a superconducting qubit,'' \href{https://doi.org/10.1103/PhysRevLett.126.141302}{Phys.\ Rev.\ Lett.\ \textbf{126}, 141302 (2021)}.
+\bibitem{MillerBertolami2014} M.~M.~Miller Bertolami, B.~E.~Melendez, L.~G.~Althaus, and J.~Isern, ``Revisiting the axion bounds from the Galactic white dwarf luminosity function,'' \href{https://doi.org/10.1088/1475-7516/2014/10/069}{JCAP \textbf{10}, 069 (2014)}.
+\bibitem{LaxButton1962} B.~Lax and K.~J.~Button, \emph{Microwave Ferrites and Ferrimagnetics} (McGraw-Hill, New York, 1962).
+\bibitem{Pozar2011} D.~M.~Pozar, \emph{Microwave Engineering}, 4th ed.\ (Wiley, Hoboken, 2011).
+\bibitem{Caldwell2017} A.~Caldwell \emph{et al.} (MADMAX Working Group), ``Dielectric haloscopes: A new way to detect axion dark matter,'' \href{https://doi.org/10.1103/PhysRevLett.118.091801}{Phys.\ Rev.\ Lett.\ \textbf{118}, 091801 (2017)}.
+\bibitem{Millar2017} A.~J.~Millar, G.~G.~Raffelt, J.~Redondo, and F.~D.~Steffen, ``Dielectric haloscopes to search for axion dark matter: Theoretical foundations,'' \href{https://doi.org/10.1088/1475-7516/2017/01/061}{JCAP \textbf{01}, 061 (2017)}.
+\bibitem{Kittel1948} C.~Kittel, ``On the theory of ferromagnetic resonance absorption,'' \href{https://doi.org/10.1103/PhysRev.73.155}{Phys.\ Rev.\ \textbf{73}, 155 (1948)}.
+\bibitem{Halbach1980} K.~Halbach, ``Design of permanent multipole magnets with oriented rare earth cobalt material,'' \href{https://doi.org/10.1016/0029-554X(80)90094-4}{Nucl.\ Instrum.\ Methods \textbf{169}, 1 (1980)}.
+\bibitem{Sparks1964} M.~Sparks, \emph{Ferromagnetic-Relaxation Theory} (McGraw-Hill, New York, 1964).
+\bibitem{KirichenkoPaper24} O.~Kirichenko, ``Kerr Airbag Bounce with Regge--Wheeler Quasinormal Echoes, Sub-Millimeter Horizon-Scale White-Hole Tests, and Dark-QCD Strong-CP Phenomenology,'' \href{https://doi.org/10.5281/zenodo.24857334}{Zenodo:24857334 (2026)}.
+\end{thebibliography}
+
+\end{document}

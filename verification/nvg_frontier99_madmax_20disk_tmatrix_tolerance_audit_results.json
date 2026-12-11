@@ -1,0 +1,141 @@
+{
+  "DFSZ_scan_budget_vs_jitter": {
+    "sigma_0um": {
+      "days_1sigma_SPD20mK": 0.03380628154244716,
+      "days_1sigma_SQLJPA": 952.7807884439945,
+      "days_1sigma_SqJPA": 338.059380744452,
+      "effective_beta2_50MHz": 1567.4195876981275
+    },
+    "sigma_100um": {
+      "days_1sigma_SPD20mK": 0.03404902017224272,
+      "days_1sigma_SQLJPA": 966.5061530589629,
+      "days_1sigma_SqJPA": 342.92932388195555,
+      "effective_beta2_50MHz": 1556.2503207002082
+    },
+    "sigma_25um": {
+      "days_1sigma_SPD20mK": 0.033821404621656906,
+      "days_1sigma_SQLJPA": 953.6330402561039,
+      "days_1sigma_SqJPA": 338.36177109838707,
+      "effective_beta2_50MHz": 1566.7190379496017
+    },
+    "sigma_50um": {
+      "days_1sigma_SPD20mK": 0.03386405553080368,
+      "days_1sigma_SQLJPA": 956.0386565534019,
+      "days_1sigma_SqJPA": 339.21531597002684,
+      "effective_beta2_50MHz": 1564.7466811383947
+    }
+  },
+  "design": {
+    "N_disks": 20,
+    "broadband_50MHz_gaps_mm": [
+      12.508840136362897,
+      11.50706619074839,
+      11.533886106664124,
+      11.55280386413707,
+      11.571926752792903,
+      11.57907147612071,
+      11.60452474438026,
+      11.630833123851001,
+      11.65714881016559,
+      11.647815265589944,
+      11.64344388865175,
+      11.651695458419244,
+      11.72920015748375,
+      11.720982484763262,
+      11.68701025490841,
+      11.716114147944293,
+      11.866937481936613,
+      11.800957607906192,
+      11.788546346489225,
+      11.618538931498433
+    ],
+    "broadband_50MHz_mean_beta2": 1567.4195876981275,
+    "broadband_50MHz_min_beta2": 1537.2969366060524,
+    "broadband_area_MHz": 545979.9112959412,
+    "d_disk_mm": 2.3875630686267155,
+    "material": "LaAlO3 (eps_r=24.0, tan_d=1e-5)",
+    "uniform_area_MHz": 554329.1865766721,
+    "uniform_peak_beta2": 3398.37616094663
+  },
+  "evidence_weight": 0.0,
+  "frontier_id": "FRONTIER99_MADMAX_20DISK_TMATRIX_TOLERANCE",
+  "gates": {
+    "G1_exact_zero_disk_and_eps1_controls_equal_unity": true,
+    "G2_broadband_50MHz_20disk_flat_boost_exceeds_1400": true,
+    "G3_mechanically_robust_gt_90pct_retention_at_10um_precision": true,
+    "G4_20disk_DFSZ_feasible_in_sub_year_JPA_and_sub_week_SPD_even_at_50um_jitter": true,
+    "all_gates_passed": true
+  },
+  "honest_verdict": [
+    "Crucial area-law reality check from the exact 2x2 Millar axion T-matrix: 20 LaAlO3 disks at 12.8153 GHz produce uniform resonant peak 3398, and when flattened over a 50 MHz step achieve mean beta^2 = 1567 (min 1537) \u2014 ~32x lower than Frontier 95's idealized beta^2 = 5e4 (which physically requires ~80 disks since beta^2 ~ N_disk^2).",
+    "Even at realistic 20-disk boost (1567) with mechanical tolerance 100 um (90% retention), a 10 T MADMAX prototype covers the full 1.30 GHz DFSZ (100% DM) band in 338.1 days (4.5 dB Sq. JPA, or 339.2 d at 50 um jitter) and 0.03 days with a 20 mK single-photon detector!"
+  ],
+  "max_gap_jitter_um_90pct_retention": 100.0,
+  "mc_gap_jitter_tolerance": [
+    {
+      "mean_beta2_50MHz": 1567.4195876981275,
+      "mean_retention": 1.0,
+      "min_beta2_50MHz": 1537.2969366060524,
+      "p10_beta2_50MHz": 1567.4195876981275,
+      "p10_retention": 1.0,
+      "sigma_gap_um": 0.0
+    },
+    {
+      "mean_beta2_50MHz": 1567.4107788028098,
+      "mean_retention": 0.9999943800017641,
+      "min_beta2_p10_50MHz": 1537.1226214097508,
+      "p10_beta2_50MHz": 1567.3001673101662,
+      "p10_retention": 0.99992381083604,
+      "sigma_gap_um": 2.0
+    },
+    {
+      "mean_beta2_50MHz": 1567.3699619521362,
+      "mean_retention": 0.9999683392077139,
+      "min_beta2_p10_50MHz": 1536.8098962122363,
+      "p10_beta2_50MHz": 1567.0740573789105,
+      "p10_retention": 0.9997795546757684,
+      "sigma_gap_um": 5.0
+    },
+    {
+      "mean_beta2_50MHz": 1567.3185341511291,
+      "mean_retention": 0.999935528720075,
+      "min_beta2_p10_50MHz": 1536.1889793267885,
+      "p10_beta2_50MHz": 1566.740860478224,
+      "p10_retention": 0.9995669779647833,
+      "sigma_gap_um": 10.0
+    },
+    {
+      "mean_beta2_50MHz": 1566.7190379496017,
+      "mean_retention": 0.9995530553822192,
+      "min_beta2_p10_50MHz": 1533.3276817802187,
+      "p10_beta2_50MHz": 1565.3084011301094,
+      "p10_retention": 0.9986530814182828,
+      "sigma_gap_um": 25.0
+    },
+    {
+      "mean_beta2_50MHz": 1564.7466811383947,
+      "mean_retention": 0.9982947089721788,
+      "min_beta2_p10_50MHz": 1524.4894641282415,
+      "p10_beta2_50MHz": 1560.0657190420925,
+      "p10_retention": 0.9953082960594906,
+      "sigma_gap_um": 50.0
+    },
+    {
+      "mean_beta2_50MHz": 1556.2503207002082,
+      "mean_retention": 0.9928741052583615,
+      "min_beta2_p10_50MHz": 1481.770527509124,
+      "p10_beta2_50MHz": 1539.3245276733737,
+      "p10_retention": 0.982075597213881,
+      "sigma_gap_um": 100.0
+    }
+  ],
+  "negative_controls": {
+    "empty_mirror_beta2": 1.0,
+    "eps_1_20disks_beta2": 1.0
+  },
+  "observed_likelihood": null,
+  "schema_version": "nvg_frontier99_madmax_20disk_tmatrix_tolerance_audit.v1",
+  "source_path": "verification/nvg_frontier99_madmax_20disk_tmatrix_tolerance_audit.py",
+  "source_sha256": "edd409036d928ff9095f437ea29c15be071ab8f86d739b0b8150e37a775bfad1",
+  "status": "PASS_MADMAX_20DISK_TMATRIX_TOLERANCE_ZERO_EVIDENCE"
+}

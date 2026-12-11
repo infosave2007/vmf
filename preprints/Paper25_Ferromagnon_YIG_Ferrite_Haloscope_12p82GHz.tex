@@ -1,0 +1,199 @@
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\begin{document}
+
+\title{A 12.82\,GHz Permanent-Magnet Ferromagnon Haloscope with Polycrystalline YIG and Microwave Ferrites: Material Trade-Offs, Cryogenic Receiver Tiers, and Axion-Electron Reach}
+
+\author{Oleg Kirichenko}
+\email{urevich55@gmail.com}
+\affiliation{Independent Researcher; Code and Verification Archive: \url{https://github.com/infosave2007/vmf}}
+
+\date{December 5, 2026}
+
+\begin{abstract}
+Searching for galactic axion and axion-like-particle (ALP) dark matter at $m_\theta = 53.0\,\mu\mathrm{eV}$ ($f_\theta = 12.815\,\mathrm{GHz}$, $f_a = 1.07\times 10^{11}\,\mathrm{GeV}$) falls squarely inside an open mass gap between existing resonant cavity scans. While Primakoff photon-conversion haloscopes in this Ku-band window require $10\,\mathrm{T}$ superconducting solenoids and $12.6\,\mathrm{cm}^3$-scale single cavities (taking $1.77\times 10^4\,\mathrm{d}$ to reach DFSZ sensitivity), coupling the galactic axion-wind gradient directly to electron spins via Kittel ferromagnetic resonance lowers the required tuning field to a compact permanent-magnet yoke of $B_0 = 2\pi f_\theta/\gamma_e = 0.4573\,\mathrm{T}$. We present a quantitative material, electromagnetic, and cryogenic receiver trade-off analysis for a $12.82\,\mathrm{GHz}$ ferromagnon haloscope benchmarked against published QUAX parameters ($g_{aee}=1.7\times 10^{-11}$, $80\,\mathrm{cm}^3$, $P_{\mathrm{out}} = 2.593\times 10^{-22}\,\mathrm{W}$). Comparing five magnetic oxides via the bulk figure of merit $V\cdot(\mu_0 M_s/\Delta H)$ and the $12.82\,\mathrm{GHz}$ electromagnetic skin-depth gate ($\delta \gg 10\,\mathrm{mm}$), we show that $1\,\mathrm{L}$ of sintered polycrystalline yttrium iron garnet ($\Delta H = 20\,\mathrm{Oe}$, $\delta = 444.6\,\mathrm{m}$) yields $P_{\mathrm{out}} = 1.567\times 10^{-30}\,\mathrm{W}$ at DFSZ coupling ($g_{aee} = 1.592\times 10^{-15}$)---$2.54\times$ higher than $10\,\mathrm{cm}^3$ of single-crystal YIG ($6.159\times 10^{-31}\,\mathrm{W}$) at a fraction of the ceramic cost---while $1\,\mathrm{L}$ of commercial microwave $\mathrm{LiZn}/\mathrm{NiZn}$ ferrite ($\mu_0 M_s = 0.45\,\mathrm{T}$, $\Delta H = 40\,\mathrm{Oe}$, $\delta = 4.45\,\mathrm{m}$) delivers $2.34\times$ ($1.440\times 10^{-30}\,\mathrm{W}$). By contrast, conductive power $\mathrm{MnZn}$ ferrite ($\rho \approx 1\,\Omega\cdot\mathrm{m}$, $\delta = 4.45\,\mathrm{mm}$) is excluded by bulk eddy-current screening. Evaluating four receiver tiers under the $T_q = hf_\theta/k_B = 0.615\,\mathrm{K}$ blackbody threshold shows that $1\,\mathrm{L}$ of polycrystalline YIG surpasses the QUAX bound at $4\,\mathrm{K}$ HEMT ($g_{aee} = 1.124\times 10^{-11}$) and beats the white-dwarf cooling limit ($2.8\times 10^{-13}$) by $5.7\times$ with a $20\,\mathrm{mK}$ single-photon detector ($4.952\times 10^{-14}$ in $100\,\mathrm{h}$, where thermal photons drop to $4.41\times 10^{-9}\,\mathrm{Hz}$ vs.\ $0.455\,\mathrm{Hz}$ at $50\,\mathrm{mK}$). Finally, $(v/c)^2$ gradient suppression places the pure DFSZ electron benchmark at $\sim 968\,\mathrm{L}$ of poly-YIG, cleanly delineating where permanent-magnet ferrite haloscopes excel for sub-astrophysical ALP discovery versus $10\,\mathrm{T}$ Primakoff dielectric architectures.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Target Ku-Band Window}
+
+Direct searches for galactic QCD axions and axion-like particles (ALPs) face a severe instrumentation cliff above $\sim 10\,\mathrm{GHz}$ ($m_a \gtrsim 40\,\mu\mathrm{eV}$). In standard Primakoff microwave-cavity haloscopes~\cite{Sikivie1983,McAllister2017}, the resonant mode volume scales as $\lambda^3 \propto f^{-3}$. At $m_\theta = 53.0\,\mu\mathrm{eV}$---corresponding to
+\begin{equation}
+f_\theta = \frac{m_\theta c^2}{h} = 12.8153\,\mathrm{GHz},
+\qquad f_a \approx 1.07\times 10^{11}\,\mathrm{GeV},
+\end{equation}
+a fundamental $\mathrm{TM}_{010}$ copper cavity possesses an active volume of only $V \approx 12.6\,\mathrm{cm}^3$, placing the point squarely in an unprobed Ku-band corridor between the published ORGAN scan bands at $25.45\text{--}26.27\,\mu\mathrm{eV}$~\cite{McAllister2017} and $63.2\text{--}67.1\,\mu\mathrm{eV}$~\cite{Quiskamp2022}. Under a benchmark $10\,\mathrm{T}$ superconducting solenoid, such a single Primakoff cavity requires roughly $1.77\times 10^4\,\mathrm{d}$ to test the Dine--Fischler--Srednicki--Zhitnitsky (DFSZ) benchmark~\cite{DFSZ1981,Zhitnitsky1980}, whereas an 80-disk $\mathrm{LaAlO}_3$ dielectric stack~\cite{Caldwell2017} reaches DFSZ sensitivity in $\sim 18\,\mathrm{h}$ at fractional halo density $f_{\mathrm{DM}} = 0.24$ at the price of metering cryogenic high-field infrastructure.
+
+An orthogonal solid-state route exploits the derivative axion-electron interaction $\mathcal{L}_{aee} = (g_{aee}/2m_e)(\partial_\mu a)\,\bar{\psi}_e\gamma^\mu\gamma_5\psi_e$, which acts on polarized electron spins as an effective oscillating radiofrequency (RF) magnetic ``axion wind'' field~\cite{Sikivie2014,Barbieri2017}. When a ferrimagnetic insulator is biased to match its uniform Kittel ferromagnetic resonance (FMR) frequency to $f_\theta$, the galactic ALP field coherently drives the uniform ($k \approx 0$) magnon mode, as demonstrated in the QUAX experiment~\cite{Crescini2018,Crescini2020,Flower2019}. Crucially, because the electron gyromagnetic ratio is $\gamma_e/(2\pi) \approx 28.025\,\mathrm{GHz/T}$, matching $f_\theta = 12.815\,\mathrm{GHz}$ requires an external polarizing field of only
+\begin{equation}
+B_0 = \frac{2\pi f_\theta}{\gamma_e} = 0.4573\,\mathrm{T},
+\end{equation}
+nearly $22\times$ weaker than a $10\,\mathrm{T}$ Primakoff solenoid and readily generated by compact, zero-power $\mathrm{NdFeB}$ or $\mathrm{SmCo}$ permanent-magnet Halbach arrays.
+
+The central bottleneck of ferromagnon haloscopes has historically been target cost and mechanical tuning complexity: ultra-low-loss single-crystal yttrium iron garnet ($\mathrm{Y}_3\mathrm{Fe}_5\mathrm{O}_{12}$, YIG) spheres ($\Delta H \approx 0.5\,\mathrm{Oe}$) are difficult and costly to grow in multi-centimeter boules ($\sim\$10^4+$ per $10\,\mathrm{cm}^3$), and their $\sim 1.4\,\mathrm{MHz}$ narrow linewidth complicates broadband cavity hybridization. Here we evaluate whether cheap, liter-scale sintered polycrystalline YIG and commercial microwave ferrites overcome their broader FMR linewidths ($\Delta H = 20\text{--}80\,\mathrm{Oe}$) by scaling volume by two orders of magnitude ($1000\,\mathrm{cm}^3$ vs.\ $10\,\mathrm{cm}^3$), while strictly enforcing the $12.82\,\mathrm{GHz}$ electromagnetic skin-depth gate and cryogenic photon-counting thermal bounds. All numerical evaluations follow the machine-verified audit ledger (\texttt{FRONTIER69}) cross-checked with exact null controls~\cite{KirichenkoPaper23,KirichenkoPaper24}.
+
+\section{Axion-Wind Calibration and Null Controls}
+
+In the non-relativistic galactic halo ($\rho_{\mathrm{DM}} = 0.45\,\mathrm{GeV/cm}^3$, virial velocity $v_{\mathrm{dm}} \approx 10^{-3}c$), the coherent axion field amplitude is $a_0 = \sqrt{2\rho_{\mathrm{DM}}}/m_\theta$, and its spatial gradient produces an oscillating pseudo-magnetic wind coupling to electron spins $\mathbf{S}_e$:
+\begin{equation}
+b_a^{\mathrm{rms}} = \frac{g_{aee}\,v_{\mathrm{dm}}\sqrt{\rho_{\mathrm{DM}}}}{e\,\sqrt{\hbar c^3}} \equiv g_{aee}\,v_{\mathrm{dm}}\frac{\sqrt{\rho_{\mathrm{DM}}}}{\hbar\gamma_e}\,(\text{natural}\rightarrow\mathrm{SI}).
+\end{equation}
+Using the exact Heaviside--Lorentz conversion $1\,\mathrm{T} = 1.95353\times 10^{-16}\,\mathrm{GeV}^2$ and DFSZ Yukawa benchmark $g_{aee}^{\mathrm{DFSZ}} = m_e/(3 f_a) = 1.5919\times 10^{-15}$ at $f_a = 1.07\times 10^{11}\,\mathrm{GeV}$ ($\tan\beta = 1$, $\Delta f_a \approx 10^{-6} f_\theta = 12.815\,\mathrm{kHz}$), the rms axion-wind amplitude is
+\begin{equation}
+b_a^{\mathrm{rms, DFSZ}} = 3.4619\times 10^{-23}\,\mathrm{T}.
+\end{equation}
+
+Driven on Kittel resonance inside a ferrite sample of volume $V$, saturation magnetization $\mu_0 M_s$, and unloaded FMR linewidth $\Delta H$ (so magnetic quality factor $Q_m = B_0/\Delta H_{\mathrm{T}}$), the absorbed and critically coupled readout power is given by the standard ferromagnon conversion relation~\cite{Barbieri2017,Crescini2020}
+\begin{equation}
+P_{\mathrm{out}} = \frac{1}{2}\,\kappa_{\mathrm{c}}\,\frac{\gamma_e\,M_s\,V\,(b_a^{\mathrm{rms}})^2}{\Delta H_{\mathrm{T}}} \propto V\cdot\frac{\mu_0 M_s}{\Delta H}\,(b_a^{\mathrm{rms}})^2,
+\end{equation}
+where we adopt $\kappa_{\mathrm{c}} = 0.5$ critical RF extraction. Before scanning candidate ceramics, the forward model is calibrated quantitatively against published QUAX parameters~\cite{Crescini2020} ($g_{aee} = 1.7\times 10^{-11}$, $V = 80\,\mathrm{cm}^3$ single-crystal YIG):
+\begin{align}
+b_a^{\mathrm{rms}}\big|_{\mathrm{QUAX}} &= 3.9213\times 10^{-19}\,\mathrm{T}, \\
+P_{\mathrm{out}}\big|_{\mathrm{QUAX}} &= 2.5927\times 10^{-22}\,\mathrm{W},
+\end{align}
+matching the $\sim 10^{-22}\,\mathrm{W}$ experimental power scale directly. Furthermore, four independent zero-signal algebraic controls return exact zero: $M_s = 0 \Rightarrow P_{\mathrm{out}} = 0$, $V = 0 \Rightarrow P_{\mathrm{out}} = 0$, $g_{aee} = 0 \Rightarrow b_a^{\mathrm{rms}} = 0$, and $\rho_{\mathrm{DM}} = 0 \Rightarrow b_a^{\mathrm{rms}} = 0$.
+
+\section{Bulk Ferrite Material Trade-Offs and Skin-Depth Gate}
+
+Replacing an array of expensive single-crystal YIG spheres with liter-scale sintered ceramics introduces two competing factors:
+\begin{enumerate}
+\item \textbf{Volume--Linewidth Trade-Off:} Although ceramic grain boundaries broaden $\Delta H$ from $0.5\,\mathrm{Oe}$ ($\Delta f_{\mathrm{mag}} = 1.40\,\mathrm{MHz}$) to $20\text{--}80\,\mathrm{Oe}$ ($\Delta f_{\mathrm{mag}} = 56.0\text{--}224.2\,\mathrm{MHz}$), sintered bricks allow practical active volumes to scale from $V = 10\,\mathrm{cm}^3$ to $V = 1000\,\mathrm{cm}^3$ ($1\,\mathrm{L}$) within a compact permanent-magnet gap.
+\item \textbf{Eddy-Current Skin-Depth Gate:} Bulk centimeter-scale magnetic tiles are electromagnetically viable at $f_\theta = 12.82\,\mathrm{GHz}$ only if their RF skin depth $\delta = \sqrt{2\rho_{\mathrm{elec}}/(\omega\mu_0)}$ far exceeds the typical module element size ($d \sim 10\,\mathrm{mm}$). Insulating garnets and microwave spinels satisfy $\delta > 4\,\mathrm{m}$, whereas low-resistivity power ferrites trap RF fields in a thin surface skin and suffer severe dielectric loss.
+\end{enumerate}
+
+Table~\ref{tab:materials} and Fig.~\ref{fig:materials} summarize the five candidate ferrimagnetic classes evaluated at $f_\theta = 12.815\,\mathrm{GHz}$.
+
+\begin{table*}[t]
+\centering
+\caption{Comparison of five candidate ferrimagnetic ceramics for a $12.82\,\mathrm{GHz}$ haloscope at DFSZ coupling ($g_{aee} = 1.592\times 10^{-15}$, $b_a^{\mathrm{rms}} = 3.462\times 10^{-23}\,\mathrm{T}$). The volumetric figure of merit is $\mathrm{FoM}_V \equiv V\cdot(\mu_0 M_s/\Delta H)$ in $\mathrm{cm}^3\cdot\mathrm{T/Oe}$, and $\delta$ is the electromagnetic skin depth evaluated at $12.82\,\mathrm{GHz}$.}
+\label{tab:materials}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccccccc@{}}
+\toprule
+Material Class & $B_0$ & $\mu_0 M_s$ & $\Delta H$ & $\Delta f_{\mathrm{mag}}$ & $V_{\mathrm{prac}}$ & $\rho_{\mathrm{elec}}$ & $\delta$ ($12.8\,\mathrm{GHz}$) & $P_{\mathrm{out,prac}}^{\mathrm{DFSZ}}$ & Status / \\
+ & ($\mathrm{T}$) & ($\mathrm{T}$) & ($\mathrm{Oe}$) & ($\mathrm{MHz}$) & ($\mathrm{cm}^3$) & ($\Omega\cdot\mathrm{m}$) & ($\mathrm{mm}$) & ($\mathrm{W}$) & Rel. SC-YIG \\
+\midrule
+Single-Crystal YIG & $0.4573$ & $0.245$ & $0.5$ & $1.40$ & $10$ & $10^{10}$ & $4.45\times 10^5$ & $6.159\times 10^{-31}$ & $1.00\times$ (baseline) \\
+Polycrystal YIG & $0.4573$ & $0.245$ & $20.0$ & $56.05$ & $1000$ & $10^{10}$ & $4.45\times 10^5$ & $1.567\times 10^{-30}$ & $2.54\times$ (PASS) \\
+Microwave $\mathrm{LiZn}/\mathrm{NiZn}$ & $0.4573$ & $0.450$ & $40.0$ & $112.10$ & $1000$ & $10^6$ & $4445.9$ & $1.440\times 10^{-30}$ & $2.34\times$ (PASS) \\
+Self-Biased $\mathrm{BaFe}_{12}\mathrm{O}_{19}$ & $0.0$ & $0.380$ & $80.0$ & $224.20$ & $1000$ & $10^6$ & $4445.9$ & $6.079\times 10^{-31}$ & $0.99\times$ (zero-$B_0$) \\
+Power $\mathrm{MnZn}$ Ferrite & $0.4573$ & $0.450$ & $200.0$ & $560.50$ & $1000$ & $1.0$ & $4.45$ & $2.880\times 10^{-31}$ & NO-GO ($\delta < 10\,\mathrm{mm}$) \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper25_haloscope/fig1_haloscope_materials_and_skin_depth.pdf}
+\caption{(a) Comparison of DFSZ axion-electron signal power $P_{\mathrm{out}}$ per $1\,\mathrm{cm}^3$ and at practical module volume across five ferrite classes at $f_\theta = 12.82\,\mathrm{GHz}$. Increasing target volume from $10\,\mathrm{cm}^3$ single-crystal YIG to $1\,\mathrm{L}$ sintered polycrystalline YIG or commercial microwave $\mathrm{LiZn}/\mathrm{NiZn}$ ferrite increases integrated signal power by $2.54\times$ and $2.34\times$, respectively. (b) Electromagnetic skin depth $\delta$ at $12.82\,\mathrm{GHz}$ versus the $d = 10\,\mathrm{mm}$ bulk threshold: garnet and microwave spinel ceramics exceed $4.4\,\mathrm{m}$, whereas conductive power $\mathrm{MnZn}$ ferrite ($\delta = 4.45\,\mathrm{mm}$) fails bulk RF penetration.}
+\label{fig:materials}
+\end{figure*}
+
+Three clear engineering conclusions emerge from Table~\ref{tab:materials}:
+\begin{itemize}
+\item \textbf{Liter-Scale Polycrystalline YIG Wins Net Power:} Although sintered YIG has a $40\times$ larger linewidth ($\Delta H = 20\,\mathrm{Oe}$, $\Delta f_{\mathrm{mag}} = 56.05\,\mathrm{MHz}$) than single-crystal spheres, scaling to $1000\,\mathrm{cm}^3$ yields $V\cdot(\mu_0 M_s/\Delta H) = 12.25$ vs.\ $4.90\,\mathrm{cm}^3\cdot\mathrm{T/Oe}$, giving $P_{\mathrm{out}} = 1.567\times 10^{-30}\,\mathrm{W}$ ($0.01595\,\mathrm{photons/d}$ at DFSZ), a $2.54\times$ net advantage over $10\,\mathrm{cm}^3$ single-crystal YIG while costing roughly an order of magnitude less.
+\item \textbf{Commercial Microwave $\mathrm{LiZn}/\mathrm{NiZn}$ Ferrites:} Widely manufactured for Ku-band circulators and isolators, $\mathrm{LiZn}/\mathrm{NiZn}$ spinels combine nearly double the saturation magnetization ($\mu_0 M_s = 0.45\,\mathrm{T}$) with high resistivity ($\rho_{\mathrm{elec}} \sim 10^6\,\Omega\cdot\mathrm{m}$, $\delta = 4.45\,\mathrm{m}$), achieving $P_{\mathrm{out}} = 1.440\times 10^{-30}\,\mathrm{W}$ ($2.34\times$ above SC-YIG) at low commodity ceramic cost.
+\item \textbf{Magnet-Free Hexaferrite vs.\ Power $\mathrm{MnZn}$ No-Go:} Uniaxially anisotropic $\mathrm{BaFe}_{12}\mathrm{O}_{19}$ provides internal anisotropy field bias ($B_{\mathrm{ext}} = 0\,\mathrm{T}$) and essentially matches $10\,\mathrm{cm}^3$ SC-YIG ($0.99\times$), albeit with $\Delta H = 80\,\mathrm{Oe}$. Conversely, standard transformer $\mathrm{MnZn}$ ferrite ($\rho_{\mathrm{elec}} \sim 1\,\Omega\cdot\mathrm{m}$) has $\delta = 4.45\,\mathrm{mm} < 10\,\mathrm{mm}$, strictly failing the bulk RF penetration gate.
+\end{itemize}
+
+\section{Receiver Tiers, Thermal Floor, and DFSZ Reach}
+
+To translate converted microwave power into discovery reach on $g_{aee}$, we model four distinct readout chains at SNR $= 5$ across the axion signal bandwidth $B_a \approx \Delta f_a = 12.82\,\mathrm{kHz}$ (or $B_{\mathrm{det}} = 100\,\mathrm{kHz}$ for photon-counting thermal occupancy):
+\begin{enumerate}
+\item \textbf{Room-Temperature $300\,\mathrm{K}$ LNA ($t_{\mathrm{int}} = 24\,\mathrm{h}$):} Linear Dicke radiometer noise floor $P_{\min} = 5 k_B T_{\mathrm{sys}} \sqrt{B_a / t_{\mathrm{int}}}$ with $T_{\mathrm{sys}} = 350\,\mathrm{K}$, giving $P_{\min} = 9.305\times 10^{-21}\,\mathrm{W}$.
+\item \textbf{Cryogenic $4\,\mathrm{K}$ HEMT ($t_{\mathrm{int}} = 100\,\mathrm{h}$):} Closed-cycle $4\,\mathrm{K}$ cryocooler with $T_{\mathrm{sys}} = 6.0\,\mathrm{K}$, lowering the threshold to $P_{\min} = 7.815\times 10^{-23}\,\mathrm{W}$.
+\item \textbf{Quantum-Limited JPA ($t_{\mathrm{int}} = 100\,\mathrm{h}$):} Dilution-refrigerator Josephson parametric amplifier operating at the standard quantum limit~\cite{Lamoreaux2013},
+\begin{equation}
+T_q = \frac{h f_\theta}{k_B} = 0.6150\,\mathrm{K},
+\end{equation}
+yielding $P_{\min} = 8.011\times 10^{-24}\,\mathrm{W}$.
+\item \textbf{Sub-Quantum $20\,\mathrm{mK}$ Single-Photon Detector ($t_{\mathrm{int}} = 100\,\mathrm{h}$):} Superconducting qubit or microwave single-photon counter (SPD) bypassing the linear-amplifier quantum noise limit~\cite{Lamoreaux2013,Dixit2021} down to an intrinsic dark-count floor $R_{\mathrm{dc}} = 10^{-4}\,\mathrm{Hz}$, requiring $P_{\min} = 5 h f_\theta \sqrt{R_{\mathrm{tot}}/t_{\mathrm{int}}} = 1.516\times 10^{-27}\,\mathrm{W}$.
+\end{enumerate}
+
+The cryogenic temperature requirement for the SPD tier is governed by the Planck blackbody photon rate in a $100\,\mathrm{kHz}$ detection bandwidth, $R_{\mathrm{bb}}(T) = B_{\mathrm{det}} / [\exp(T_q/T) - 1]$. Because $T_q = 0.615\,\mathrm{K}$ at $12.82\,\mathrm{GHz}$ is nearly $12\times$ larger than a typical $50\,\mathrm{mK}$ upper plate but $31\times$ larger than a $20\,\mathrm{mK}$ dilution mixing chamber, thermal occupation drops exponentially by eight orders of magnitude between these two temperatures:
+\begin{align}
+R_{\mathrm{bb}}(50\,\mathrm{mK}) &= 0.4548\,\mathrm{Hz} \quad (\text{thermal limited}), \\
+R_{\mathrm{bb}}(20\,\mathrm{mK}) &= 4.412\times 10^{-9}\,\mathrm{Hz} \ll R_{\mathrm{dc}} = 10^{-4}\,\mathrm{Hz}.
+\end{align}
+Thus cooling the ferrite target and SPD to $\le 25\,\mathrm{mK}$ makes blackbody radiation negligible by over four orders of magnitude below intrinsic qubit dark counts.
+
+\begin{table*}[t]
+\centering
+\caption{Five-sigma axion-electron reach $g_{aee,\min}$ and required signal threshold $P_{\min}$ across four receiver tiers at $f_\theta = 12.815\,\mathrm{GHz}$ ($\rho_{\mathrm{DM}} = 0.45\,\mathrm{GeV/cm}^3$). Benchmark astrophysical and laboratory limits are QUAX published ($g_{aee} = 1.7\times 10^{-11}$), white-dwarf cooling ($2.8\times 10^{-13}$), and DFSZ ($1.592\times 10^{-15}$).}
+\label{tab:receivers}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc@{}}
+\toprule
+Receiver Tier & $T_{\mathrm{sys}}$ & $t_{\mathrm{int}}$ & $P_{\min}^{\mathrm{SNR}=5}$ & Poly-YIG ($1\,\mathrm{L}$) & $\mathrm{LiZn}/\mathrm{NiZn}$ ($1\,\mathrm{L}$) & SC-YIG ($10\,\mathrm{cm}^3$) \\
+ & ($\mathrm{K}$) & ($\mathrm{h}$) & ($\mathrm{W}$) & $g_{aee,\min}$ & $g_{aee,\min}$ & $g_{aee,\min}$ \\
+\midrule
+$300\,\mathrm{K}$ LNA & $350.0$ & $24$ & $9.305\times 10^{-21}$ & $1.227\times 10^{-10}$ & $1.280\times 10^{-10}$ & $1.957\times 10^{-10}$ \\
+$4\,\mathrm{K}$ HEMT & $6.0$ & $100$ & $7.815\times 10^{-23}$ & $1.124\times 10^{-11}$ & $1.173\times 10^{-11}$ & $1.793\times 10^{-11}$ \\
+Quantum JPA (SQL) & $0.615$ & $100$ & $8.011\times 10^{-24}$ & $3.599\times 10^{-12}$ & $3.755\times 10^{-12}$ & $5.741\times 10^{-12}$ \\
+SPD ($20\,\mathrm{mK}$, $R_{\mathrm{dc}}=10^{-4}\,\mathrm{Hz}$) & $0.020$ & $100$ & $1.516\times 10^{-27}$ & $4.952\times 10^{-14}$ & $5.167\times 10^{-14}$ & $7.899\times 10^{-14}$ \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_paper25_haloscope/fig2_haloscope_sensitivity_and_blackbody.pdf}
+\caption{(a) $5\sigma$ reach on $g_{aee}$ across four receiver tiers for $1\,\mathrm{L}$ polycrystalline YIG, $1\,\mathrm{L}$ $\mathrm{LiZn}/\mathrm{NiZn}$ ferrite, and $10\,\mathrm{cm}^3$ single-crystal YIG compared against published QUAX limits ($1.7\times 10^{-11}$), the white-dwarf cooling bound ($2.8\times 10^{-13}$)~\cite{MillerBertolami2014}, and DFSZ ($1.59\times 10^{-15}$). Both $1\,\mathrm{L}$ sintered modules surpass QUAX at $4\,\mathrm{K}$ and outperform astrophysical bounds by $5.4\text{--}5.7\times$ with a $20\,\mathrm{mK}$ SPD. (b) Thermal photon rate in $100\,\mathrm{kHz}$ at $12.82\,\mathrm{GHz}$ versus mixing-chamber temperature $T$: operation at $20\,\mathrm{mK}$ suppresses thermal counts to $4.41\times 10^{-9}\,\mathrm{Hz}$, well below the $10^{-4}\,\mathrm{Hz}$ SPD dark-count floor.}
+\label{fig:sensitivity}
+\end{figure*}
+
+As detailed in Table~\ref{tab:receivers} and plotted in Fig.~\ref{fig:sensitivity}, four salient physics boundaries emerge:
+\begin{itemize}
+\item \textbf{Closed-Cycle $4\,\mathrm{K}$ Operation Beats QUAX:} Without requiring a dilution refrigerator or single-crystal boules, a $1\,\mathrm{L}$ polycrystalline YIG or $\mathrm{LiZn}/\mathrm{NiZn}$ target read out by a standard $4\,\mathrm{K}$ HEMT amplifier reaches $g_{aee} = 1.124\times 10^{-11}$ and $1.173\times 10^{-11}$ in $100\,\mathrm{h}$, surpassing the published QUAX limit ($1.7\times 10^{-11}$) inside a completely permanent-magnet architecture.
+\item \textbf{Beating White-Dwarf Cooling at $20\,\mathrm{mK}$:} Coupling the $1\,\mathrm{L}$ ceramic module to a $20\,\mathrm{mK}$ microwave photon counter lowers the $5\sigma$ reach to $g_{aee} = 4.952\times 10^{-14}$ (Poly-YIG) and $5.167\times 10^{-14}$ ($\mathrm{LiZn}/\mathrm{NiZn}$), penetrating $5.65\times$ and $5.42\times$ below the white-dwarf luminosity cooling limit ($g_{aee} < 2.8\times 10^{-13}$)~\cite{MillerBertolami2014} and opening a factor of $340\times$ in previously unprobed ALP parameter space.
+\item \textbf{The $(v/c)^2$ Suppression Reality Check for DFSZ:} Because the axion wind relies on spatial gradient coupling, converted power suffers an intrinsic $v_{\mathrm{dm}}^2/c^2 \approx 10^{-6}$ suppression relative to mass-coupled photon conversion. Reaching $g_{aee}^{\mathrm{DFSZ}} = 1.592\times 10^{-15}$ (a factor of $31.1\times$ deeper in coupling, or $967.6\times$ in power) in $100\,\mathrm{h}$ with a $20\,\mathrm{mK}$ SPD requires $967.6\,\mathrm{L}$ of polycrystalline YIG at $\rho_{\mathrm{DM}} = 0.45\,\mathrm{GeV/cm}^3$ ($4031.5\,\mathrm{L}$ at subdominant fraction $f_{\mathrm{DM}} = 0.24$, or $24.19\,\mathrm{L}$ of single-crystal YIG). Consequently, permanent-magnet ferromagnon haloscopes are uniquely suited for rapid, low-cost ALP $g_{aee}$ exploration into the post-white-dwarf corridor ($5\times 10^{-14} \lesssim g_{aee} \lesssim 10^{-11}$), whereas multi-disk $10\,\mathrm{T}$ Primakoff dielectric stacks~\cite{Caldwell2017} remain optimal for reaching the DFSZ $g_{a\gamma\gamma}$ line at $12.82\,\mathrm{GHz}$.
+\end{itemize}
+
+\section{Modular Architecture and Experimental Falsification Protocol}
+
+A practical $12.82\,\mathrm{GHz}$ benchtop or dilution-cryostat prototype exploits the broadband $56\text{--}112\,\mathrm{MHz}$ linewidth of sintered ceramics to eliminate delicate mechanical piezo-tuners:
+\begin{enumerate}
+\item \textbf{Permanent-Magnet Bias Stage:} A segmented $\mathrm{NdFeB}$ Halbach ring (which reaches $1.2\text{--}1.4\,\mathrm{T}$ at room temperature and increases slightly upon cryogenic cooling of high-coercivity grades, or compensated $\mathrm{SmCo}_5$) provides the baseline $B_0 \approx 0.4573\,\mathrm{T}$ uniform field, supplemented by a compact superconducting trim coil ($\pm 15\,\mathrm{mT}$) sweeping $\pm 420\,\mathrm{MHz}$ around $12.82\,\mathrm{GHz}$ without thermal load.
+\item \textbf{Modular Brick Array:} Rather than polishing optically smooth millimeter spheres, sintered poly-YIG or $\mathrm{LiZn}/\mathrm{NiZn}$ slabs are arranged in a low-loss Ku-band rectangular/hybrid cavity ($Q_{\mathrm{cav}} \sim 2\times 10^3\text{--}10^4$) with dielectric spacers preventing inter-slab demagnetizing hotspots. Because $\delta = 4.45\text{--}445\,\mathrm{m}$, the RF Kittel mode penetrates the full $1\,\mathrm{L}$ volume uniformly.
+\item \textbf{Three-Gate Falsifiability Protocol:} Any candidate narrowband spectral excess ($\Delta f \approx 12.8\,\mathrm{kHz}$) observed at $B_0 = 0.4573\,\mathrm{T}$ must satisfy three orthogonal null checks: (i) detuning the trim coil by $\Delta B_0 = \pm 5\,\mathrm{mT}$ ($\Delta f_{\mathrm{FMR}} = \pm 140\,\mathrm{MHz} > \Delta f_{\mathrm{mag}}$) must extinguish the Kittel resonance excess while leaving stationary RF interference intact; (ii) replacing the ferrite module with a matched non-magnetic alumina dummy brick must cancel the signal; and (iii) in single-crystal/oriented runs, rotating the Earth-frame daily modulation vector must track the galactic dark-matter wind direction.
+\end{enumerate}
+
+\section{Conclusions}
+
+Targeting the open $53.0\,\mu\mathrm{eV}$ ($12.815\,\mathrm{GHz}$) axion mass window via electron-spin Kittel resonance replaces $10\,\mathrm{T}$ superconducting magnets with a $0.4573\,\mathrm{T}$ permanent magnet. Quantitative comparison across five magnetic oxides demonstrates that scaling low-cost, insulating sintered polycrystalline YIG ($\Delta H = 20\,\mathrm{Oe}$, $\delta = 444.6\,\mathrm{m}$) or commercial microwave $\mathrm{LiZn}/\mathrm{NiZn}$ ceramics ($\Delta H = 40\,\mathrm{Oe}$, $\delta = 4.45\,\mathrm{m}$) to $1\,\mathrm{L}$ delivers $2.54\times$ and $2.34\times$ more axion-wind signal power than $10\,\mathrm{cm}^3$ of single-crystal YIG, while disqualifying conductive $\mathrm{MnZn}$ power ferrites via the $\delta = 4.45\,\mathrm{mm}$ skin-depth barrier. Paired with a $4\,\mathrm{K}$ HEMT or $20\,\mathrm{mK}$ single-photon counter ($4.41\times 10^{-9}\,\mathrm{Hz}$ blackbody background), a $1\,\mathrm{L}$ permanent-magnet ceramic haloscope probes $g_{aee} = 4.95\times 10^{-14}$---nearly sixfold beyond white-dwarf cooling limits---in $100\,\mathrm{h}$, while honestly bounding DFSZ electron reach at $968\,\mathrm{L}$.
+
+\begin{thebibliography}{16}
+\sloppy
+\bibitem{Sikivie1983} P.~Sikivie, ``Experimental tests of the invisible axion,'' \href{https://doi.org/10.1103/PhysRevLett.51.1415}{Phys.\ Rev.\ Lett.\ \textbf{51}, 1415 (1983)}.
+\bibitem{McAllister2017} B.~T.~McAllister \emph{et al.} (ORGAN Collaboration), ``The ORGAN Experiment: An axion haloscope above 15 GHz,'' \href{https://doi.org/10.1016/j.dark.2017.09.010}{Phys.\ Dark Univ.\ \textbf{18}, 67 (2017)}.
+\bibitem{Quiskamp2022} A.~P.~Quiskamp \emph{et al.} (ORGAN Collaboration), ``Direct search for dark matter axions excluding ALP cogenesis in the 63- to 67-$\mu$eV range with the ORGAN experiment,'' \href{https://doi.org/10.1126/sciadv.abq3765}{Sci.\ Adv.\ \textbf{8}, eabq3765 (2022)}.
+\bibitem{DFSZ1981} M.~Dine, W.~Fischler, and M.~Srednicki, ``A simple solution to the strong CP problem with a harmless axion,'' \href{https://doi.org/10.1016/0370-2693(81)90590-6}{Phys.\ Lett.\ B \textbf{104}, 199 (1981)}.
+\bibitem{Zhitnitsky1980} A.~R.~Zhitnitsky, ``On possible suppression of the axion hadron interactions,'' Sov.\ J.\ Nucl.\ Phys.\ \textbf{31}, 260 (1980).
+\bibitem{Caldwell2017} A.~Caldwell \emph{et al.} (MADMAX Working Group), ``Dielectric haloscopes: A new way to detect axion dark matter,'' \href{https://doi.org/10.1103/PhysRevLett.118.091801}{Phys.\ Rev.\ Lett.\ \textbf{118}, 091801 (2017)}.
+\bibitem{Sikivie2014} P.~Sikivie, ``Axion dark matter detection using atomic transitions,'' \href{https://doi.org/10.1103/PhysRevLett.113.201301}{Phys.\ Rev.\ Lett.\ \textbf{113}, 201301 (2014)}.
+\bibitem{Barbieri2017} R.~Barbieri \emph{et al.}, ``Searching for galactic axions through magnetized media: The QUAX proposal,'' \href{https://doi.org/10.1016/j.dark.2017.01.003}{Phys.\ Dark Univ.\ \textbf{15}, 135 (2017)}.
+\bibitem{Crescini2018} N.~Crescini \emph{et al.} (QUAX Collaboration), ``Operation of a ferromagnetic axion haloscope at $m_a = 58\,\mu\mathrm{eV}$,'' \href{https://doi.org/10.1140/epjc/s10052-018-6163-8}{Eur.\ Phys.\ J.\ C \textbf{78}, 703 (2018)}.
+\bibitem{Crescini2020} N.~Crescini \emph{et al.} (QUAX Collaboration), ``Axion search with a quantum-limited ferromagnetic haloscope,'' \href{https://doi.org/10.1103/PhysRevLett.124.171801}{Phys.\ Rev.\ Lett.\ \textbf{124}, 171801 (2020)}.
+\bibitem{Flower2019} G.~Flower, J.~Bourhill, M.~Goryachev, and M.~E.~Tobar, ``Broadening frequency range of a ferromagnetic axion haloscope with strongly coupled cavity--magnon polaritons,'' \href{https://doi.org/10.1016/j.dark.2019.100306}{Phys.\ Dark Univ.\ \textbf{25}, 100306 (2019)}.
+\bibitem{Lamoreaux2013} S.~K.~Lamoreaux, K.~A.~van Bibber, K.~W.~Lehnert, and G.~Carosi, ``Analysis of single-photon and linear amplifier detectors for microwave cavity dark matter axion searches,'' \href{https://doi.org/10.1103/PhysRevD.88.035020}{Phys.\ Rev.\ D \textbf{88}, 035020 (2013)}.
+\bibitem{Dixit2021} A.~V.~Dixit \emph{et al.}, ``Searching for dark matter with a superconducting qubit,'' \href{https://doi.org/10.1103/PhysRevLett.126.141302}{Phys.\ Rev.\ Lett.\ \textbf{126}, 141302 (2021)}.
+\bibitem{MillerBertolami2014} M.~M.~Miller Bertolami, B.~E.~Melendez, L.~G.~Althaus, and J.~Isern, ``Revisiting the axion bounds from the Galactic white dwarf luminosity function,'' \href{https://doi.org/10.1088/1475-7516/2014/10/069}{JCAP \textbf{10}, 069 (2014)}.
+\bibitem{KirichenkoPaper23} O.~Kirichenko, ``Resolving the Hyperon Puzzle via $\Delta(1232)$ Bulk Viscosity, Quark-Core Crossover, and Rapid Neutron-Star Cooling,'' \href{https://doi.org/10.5281/zenodo.24857295}{Zenodo:24857295 (2026)}.
+\bibitem{KirichenkoPaper24} O.~Kirichenko, ``Kerr Airbag Bounce with Regge--Wheeler Quasinormal Echoes, Sub-Millimeter Horizon-Scale White-Hole Tests, and Dark-QCD Strong-CP Phenomenology,'' \href{https://doi.org/10.5281/zenodo.24857334}{Zenodo:24857334 (2026)}.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,166 @@
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\graphicspath{{figures_paper22/}{./}}
+
+\begin{document}
+
+\title{Monopole-Free Black-Hole Interior Bounces, Curvature-Gated\\
+Solar-System Compatibility, Gravitational-Wave Echoes, and\\
+Primordial White-Hole Radio Bounds}
+
+\author{Oleg Kirichenko}
+\email{urevich55@gmail.com}
+\affiliation{Independent Researcher; Code and Verification Archive: \url{https://github.com/infosave2007/vmf}}
+
+\date{December 5, 2026}
+
+\begin{abstract}
+Whether nonsingular black holes and black-hole-to-white-hole bounces can exist without magnetic monopoles and without violating precision Solar-System gravity tests requires combining static field-theoretic no-go theorems, anisotropic dynamical interior integrations, exterior parametrized post-Newtonian (PPN) audits, and astrophysical timescale checks. Across \texttt{Frontiers~42, 47, 48,} and \texttt{55}, we establish four sharp results:
+(i)~\textbf{Static zero-monopole no-go theorem:} Solving the coupled spherical $W+A_\mu+\mathrm{GR}$ equations proves that zero-monopole neutral $W$ and baryonic electric $A_0$ fields render $W=0$ tachyonic (pushing $W>W_0$, no static Hayward core exists), while non-Abelian $SU(2)\to U(1)$ Breitenlohner--Forg\'acs--Maison monopoles achieve regular cores only across a $10^{19}$ gravitational-coupling gap ($\alpha_{G,\rm crit}\approx 1.175$ vs.\ $\alpha_{G,\rm NVG} = 2.49\times 10^{-19}$).
+(ii)~\textbf{Anisotropic shear-singularity theorem vs.\ monopole-free polymer bounce:} Integrating exact dynamic Kantowski--Sachs interiors proves that both dynamical $W(t)$ and isotropic trace-limiting mimetic/cuscuton curvature ($|\chi| = |H_A + 2H_R| \le \chi_m$) collapse to $R \to 0$ with diverging shear ($|\Sigma| = |H_A - H_R| = 1732$, $K \sim 10^{13}\text{--}10^{21}$). Conversely, anisotropic holonomy/polymer scaling tied to $\ell_{\rm NVG} = 2.201673\,\mathrm{km}$ yields smooth bounces across $M/\ell_{\rm NVG} \in [2,100]$ ($2.98\text{--}149.1\,M_\odot$) with zero magnetic monopoles, $R_{\min} = 2.47\text{--}9.11\,\mathrm{km} \propto M^{0.3333}$, universal curvature $K_{\rm bounce} = 146.2\,\ell_{\rm NVG}^{-4}$ ($5.1\%$ spread), and future white-hole expansion.
+(iii)~\textbf{Cassini PPN limit and curvature-gated ``airbag'' resolution:} Integrating global Ashtekar--Olmedo--Singh exteriors out to $R=200\,M$ shows that unscreened macroscopic $\ell_{\rm NVG} = 2.20\,\mathrm{km}$ induces asymptotic metric drift $\varepsilon = 0.350$ at $1\,M_\odot$, violating the \texttt{Cassini} bound ($2.3\times 10^{-5}$) by $1.52\times 10^4\times$ and capping any global polymer length at $\ell_{\rm poly} \le 0.92\,\mathrm{mm}$. Activating the modification strictly above a covariant curvature threshold $S(K) = (K/K_{\rm th})^4/[1+(K/K_{\rm th})^4]$ reduces Solar-System $|\gamma_{\rm PPN}-1|$ to $2.8\times 10^{-145}$ while preserving exact de~Sitter core regularity $K(0)=24/\ell_{\rm NVG}^4$ (noting that dynamic post-bounce $\delta_c(R)\to 0$ squeezing requires external white-hole chart matching).
+(iv)~\textbf{Echoes and primordial white-hole FRB bounds:} Near-horizon quantum surfaces give LIGO/ET echo delays of $4.9\text{--}227\,\mathrm{ms}$ ($4.4\text{--}204\,\mathrm{Hz}$), while quadratic Rovelli--Vidotto tunneling predicts $1.43\times 10^{27}\,\mathrm{yr}$ lifetimes for $10\,M_\odot$ black holes, sub-mm/THz explosions today ($365\,\mathrm{GHz}$ at $2.77\times 10^{23}\,\mathrm{kg}$), and an honest no-go for $1\,\mathrm{GHz}$ Fast Radio Bursts ($\tau = 1.84\times 10^{15}\,\mathrm{yr} \gg t_{\rm univ}$).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Static Monopole No-Go}\label{sec:intro}
+
+Regular black holes featuring de~Sitter cores such as the Hayward metric~\cite{Hayward2006,Frolov2016,KirichenkoPaper4} evade central curvature singularities, yet embedding them dynamically into an underlying field theory faces severe consistency barriers~\cite{KirichenkoPaper19}. Solving the full static spherically symmetric $W + A_\mu + \mathrm{GR}$ boundary-value system (\texttt{Frontier 42}) establishes a decisive \textbf{zero-monopole static no-go theorem}:
+\begin{enumerate}
+\item For neutral $W$ and baryonic electric gauge field $A_0(r)$ without magnetic monopoles, the coupled scalar equation contains the negative-sign coupling $-q_\varphi^2 e^{-2\delta} f^{-1} A_0^2 W$, driving $m_{\rm eff}^2(0) < -\lambda_W W_0^2$ and pushing $W(0)$ above $W_0$---eliminating any regular static $W=0$ core.
+\item Spherical magnetic flux $B_r \propto r^{-2}$ violates Abelian $\nabla\cdot\mathbf{B} = 0$ unless magnetic charge is present, and exact $SU(2)\to U(1)$ Breitenlohner--Forg\'acs--Maison (BFM) non-Abelian monopoles~\cite{BFM1992,BFM1995} form horizon-approaching regular cores ($\min N = 0.0321$, Reissner--Nordstr\"om exterior error $<10^{-10}$) only near $\alpha_{G,\rm crit} \approx 1.175$, separated by $19$ orders of magnitude from $\alpha_{G,\rm NVG} = 2.49\times 10^{-19}$.
+\end{enumerate}
+
+Resolving singularity avoidance without magnetic monopoles therefore shifts the arena from \emph{static} cores to \emph{dynamical Kantowski--Sachs black-hole interiors}~\cite{AOS2018PRL,AOS2018PRD,Bodendorfer2019} and raises four concrete questions (\texttt{Frontiers 47, 48, 55}): can scalar or isotropic limiting-curvature fields trigger a bounce, does anisotropic holonomy dynamics pass Solar-System \texttt{Cassini} tests, what echo delays emerge for LIGO/ET, and can primordial black-hole-to-white-hole explosions power $1\,\mathrm{GHz}$ Fast Radio Bursts (FRBs)?
+
+\section{Dynamic Kantowski--Sachs Interiors and Anisotropic Bounce}\label{sec:ks}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_paper22_ks_interior_bounce_and_cassini_airbag.pdf}
+\caption{(a)~Monopole-free anisotropic polymer Kantowski--Sachs interior bounce (\texttt{Frontier 47}) across $M/\ell_{\rm NVG} \in [2,100]$ ($2.98\text{--}149.1\,M_\odot$): $R_{\min}$ scales as $M^{0.3333}$ ($2.47\text{--}9.11\,\mathrm{km}$) at mass-independent bounce curvature $K_{\rm bounce} = 146.2\,\ell_{\rm NVG}^{-4}$, whereas dynamical scalar $W(t)$ and isotropic mimetic $\chi$ collapse via shear divergence ($|\Sigma|=1732$). (b)~Exterior \texttt{Cassini} PPN bound (\texttt{Frontier 48}): unscreened global $\ell_{\rm NVG}=2.20\,\mathrm{km}$ fails \texttt{Cassini} by $1.52\times 10^4\times$ ($\ell_{\rm poly,max}=0.92\,\mathrm{mm}$), resolved by covariant curvature gating $S(K)$ (\texttt{Frontier 55}: $|\gamma_{\rm PPN}-1| \sim 10^{-145}$ at the Sun).}
+\label{fig:paper22_bounce}
+\end{figure*}
+
+Inside a spherically symmetric black hole ($r < 2M$), the interior geometry is homogeneous Kantowski--Sachs spacetime $ds^2 = -d\tau^2 + A(\tau)^2 dx^2 + R(\tau)^2 d\Omega^2$ with expansion rates $H_R = \dot{R}/R$ and $H_A = \dot{A}/A$. After verifying exact Schwarzschild vacuum evolution (\texttt{DOP853}, relative Hamiltonian error $< 7.2\times 10^{-15}$, Kretschmann $K = 48M^2/R^6$), \texttt{Frontier 47} proves two dynamical results:
+
+\begin{enumerate}
+\item \emph{Anisotropic Shear-Singularity Theorem:} Adding dynamical scalar $W(\tau)$ (hilltop or bag potentials) or an isotropic mimetic/cuscuton limiting-trace constraint capping $|\chi| = |H_A + 2H_R| \le \chi_m$~\cite{Chamseddine2017,Afshordi2007} fails to prevent collapse. While trace $|\chi|$ stays strictly bounded ($|\chi|/\chi_m \le 1.00$), tidal anisotropy amplifies shear $\Sigma = H_A - H_R$ to $|\Sigma| = 1732$ and drives $R \to 0$ with diverging Kretschmann invariant $K \sim 10^{13}\text{--}10^{21}$.
+\item \emph{Monopole-Free Anisotropic Polymer Bounce:} Replacing isotropic trace bounds by anisotropic holonomy/polymer corrections along both Kantowski--Sachs phase-space connections $(b, c)$ (Ashtekar--Olmedo--Singh scaling tied to $\ell_{\rm NVG} = 2.201673\,\mathrm{km}$~\cite{AOS2018PRL,AOS2018PRD}) produces smooth, monopole-free bounces across $M/\ell_{\rm NVG} \in \{2, 5, 10, 50, 100\}$ ($2.98\text{--}149.1\,M_\odot$, Table~\ref{tab:f47}, Fig.~\ref{fig:paper22_bounce}(a)). All five trajectories satisfy the effective Hamiltonian constraint to $|H_{\rm eff}| < 2.6\times 10^{-11}$, reach $R_{\min} = 2.47\text{--}9.11\,\mathrm{km} \propto M^{0.3333}$ at universal mass-independent bounce curvature $K_{\rm bounce} = \mathbf{146.2\,\ell_{\rm NVG}^{-4}}$ ($5.1\%$ spread across $50\times$ mass), and expand smoothly into a future white-hole horizon.
+\end{enumerate}
+
+\begin{table*}[t]
+\caption{Monopole-free anisotropic polymer Kantowski--Sachs bounces across $50\times$ black-hole mass (\texttt{Frontier 47}, $\ell_{\rm NVG}=2.202\,\mathrm{km}$).}
+\label{tab:f47}
+\begin{ruledtabular}
+{\small
+\begin{tabular}{cccccc}
+$M/\ell_{\rm NVG}$ & $M$ [$M_\odot$] & $R_{\min}$ [km] & $K_{\rm bounce}\ell_{\rm NVG}^4$ & $R_{\rm WH}/\ell_{\rm NVG}$ & $|H_{\rm eff}|_{\max}$ \\
+\hline
+$2$ & $2.98$ & $2.466$ & $143.1$ & $8.98$ & $4.0\times 10^{-13}$ \\
+$5$ & $7.46$ & $3.347$ & $146.9$ & $27.86$ & $8.3\times 10^{-13}$ \\
+$10$ & $14.91$ & $4.229$ & $150.0$ & $59.51$ & $1.7\times 10^{-12}$ \\
+$50$ & $74.55$ & $7.228$ & $146.7$ & $342.46$ & $7.7\times 10^{-12}$ \\
+$100$ & $149.10$ & $9.107$ & $142.5$ & $715.07$ & $2.5\times 10^{-11}$ \\
+\end{tabular}}
+\end{ruledtabular}
+\end{table*}
+
+\section{Cassini PPN Bound and Curvature-Gated ``Airbag'' Exterior}\label{sec:airbag}
+
+Extending the canonical polymer Hamiltonian analytically outside the event horizon ($b \to i\tilde{b}, p_b \to -i\tilde{p}_b$, integrating to $R=200\,M$ with $|H_{\rm ext}| < 3\times 10^{-15}$, \texttt{Frontier 48}) exposes a critical phenomenology constraint: if polymer parameters $(\delta_b, \delta_c)$ act \emph{globally} outside horizons at macroscopic QCD length $\ell_{\rm NVG} = 2.201673\,\mathrm{km}$, asymptotic spatial-curvature drift $\varepsilon \approx \sqrt{1+\delta_b^2}-1$ reaches $0.350$ for $1\,M_\odot$, violating the \texttt{Cassini} Shapiro time-delay limit $|\gamma_{\rm PPN}-1| < 2.3\times 10^{-5}$~\cite{Bertotti2003} by $\mathbf{1.52\times 10^4\times}$ and capping any global polymer scale at $\mathbf{\ell_{\rm poly,max} = 0.921\,\mathrm{mm}}$ (Fig.~\ref{fig:paper22_bounce}(b); Planck-scale $\ell_P$ clears \texttt{Cassini} by $>21$ orders of magnitude).
+
+To retain macroscopic bounce physics strictly inside black holes without modifying weak-field gravity, \texttt{Frontier 55} activates regularization through a covariant Kretschmann ``airbag'' gate,
+\begin{align}
+S(K) &= \frac{(K/K_{\rm th})^4}{1 + (K/K_{\rm th})^4}, \\
+f(r) &= 1 - \frac{2Mr^2}{r^3 + 2M\ell_{\rm NVG}^2 S(K_{\rm cl}(r))},
+\end{align}
+with $K_{\rm cl}(r) = 48M^2/r^6$ and $K_{\rm th} = 0.05\times 48/\ell_{\rm NVG}^4$ (Table~\ref{tab:airbag}). At the Solar surface, $\log_{10} S_\odot = -128.2$, yielding $|\gamma_{\rm PPN}-1| \sim 2.8\times 10^{-145}$, leaving the $10\,M_\odot$ photon sphere undisturbed to $3.6\times 10^{-11}$, while regularizing $r \to 0$ to an exact de~Sitter core $K(0) = 24/\ell_{\rm NVG}^4$ (\texttt{ratio = 1.00006}). Simultaneously, we verify an instructive canonical subtlety: simply making $\delta_c(R)$ vanish continuously post-bounce inside a single Kantowski--Sachs phase chart drives $c \sim \pi / (\delta_c S) > 3.1\times 10^{10}$, confirming that a dynamical polymer transition must glue onto a separate external white-hole chart across the future trapping horizon.
+
+\begin{table*}[t]
+\caption{Curvature-gated ``airbag'' vs.\ global polymer exterior (\texttt{Frontiers 48, 55}).}
+\label{tab:airbag}
+\begin{ruledtabular}
+{\small
+\begin{tabular}{lcc}
+Observable & Global AOS ($\ell_{\rm NVG}$) & Curvature-Gated Airbag \\
+\hline
+$\log_{10} S(K_\odot)$ & $0$ (unscreened) & $\mathbf{-128.18}$ \\
+Solar $|\gamma_{\rm PPN}-1|$ proxy & $0.3499$ (\textbf{fails $1.5\times 10^4\times$}) & $\mathbf{2.80{\times}10^{-145}}$ (\textbf{safe}) \\
+$10\,M_\odot$ $R_{\rm ph}/M$ shift & $+0.0106$ ($+1.06\%$) & $\mathbf{3.64{\times}10^{-11}}$ \\
+Central core Kretschmann & Bounce $146.2/\ell_{\rm NVG}^4$ & Regular $24/\ell_{\rm NVG}^4$ \\
+\end{tabular}}
+\end{ruledtabular}
+\end{table*}
+
+\section{Echo Cavities and White-Hole FRB Bounds}\label{sec:echo_frb}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2_paper22_echo_delays_and_bh_wh_tunneling_frb.pdf}
+\caption{(a)~Tortoise echo cavity round-trip delays $\Delta t_{\rm echo}$ and fundamental echo frequencies $f_{\rm echo} = 4.4\text{--}204\,\mathrm{Hz}$ for near-horizon reflective surfaces at Planck ($\ell_P$) vs.\ QCD/dilaton ($\ell_{\rm QCD}\approx 0.14\,\mathrm{fm}$) proper distances across GW150914 ($62\,M_\odot$), stellar ($10\,M_\odot$), and BNS ($2.7\,M_\odot$) remnants. (b)~Hawking evaporation ($\propto M^3$) vs.\ quadratic BH$\to$WH tunneling ($\propto M^2$): $10\,M_\odot$ BHs live $1.43\times 10^{27}\,\mathrm{yr}$, explosions today peak at $365\,\mathrm{GHz}$ sub-mm wavelengths ($2.77\times 10^{23}\,\mathrm{kg}$), and $1\,\mathrm{GHz}$ FRBs are ruled out under standard quadratic tunneling ($\tau = 1.84\times 10^{15}\,\mathrm{yr} \gg t_{\rm univ}$).}
+\label{fig:paper22_echo_frb}
+\end{figure*}
+
+If near-horizon quantum reflection occurs at proper distance $\delta_l$ outside $r_H = 2M$, $r_0 = 2M(1 + \delta_l^2/[16M^2])$, exact Schwarzschild tortoise delays $\Delta t_{\rm echo} = 2|r_*(3M) - r_*(r_0)|/c$~\cite{Cardoso2016,Abedi2017} fall squarely inside ground-based interferometer bands (Table~\ref{tab:echo}, Fig.~\ref{fig:paper22_echo_frb}(a)), spanning $4.4\text{--}8.3\,\mathrm{Hz}$ for GW150914 ($62\,M_\odot$), $27.9\text{--}53.6\,\mathrm{Hz}$ for $10\,M_\odot$, and $105\text{--}204\,\mathrm{Hz}$ for BNS remnants ($2.7\,M_\odot$) across $\delta_l \in \{\ell_P, \ell_{\rm QCD}\}$. Explicitly, classical waves inside a strict horizon cannot echo outward unless quantum backreaction or tunneling creates effective reflectivity outside $r_H$.
+
+Finally, comparing Rovelli--Vidotto / Haggard--Rovelli quadratic black-hole-to-white-hole tunneling lifetimes ($\tau_{\rm HR} = (M/m_P)^2 t_P$, $\tau_{\rm BRV} = 0.05(M/m_P)^2 t_P$~\cite{RovelliVidotto2014,HaggardRovelli2015,BarrauRovelli2014}) against Hawking evaporation ($\tau_{\rm Hawk} = 5120\pi(M/m_P)^3 t_P$~\cite{Hawking1975}) establishes clear empirical bounds (Fig.~\ref{fig:paper22_echo_frb}(b)):
+\begin{itemize}
+\item Astrophysical $10\,M_\odot$ black holes have $\tau_{\rm HR} = 1.43\times 10^{27}\,\mathrm{yr}$ ($\gg 1.38\times 10^{10}\,\mathrm{yr}$), remaining completely stable today; moreover, macroscopic Euclidean tunneling at $1.5\,M_\odot$ still carries Planck action $S_E \sim (M/m_P)^2 = 1.88\times 10^{76}$.
+\item Primordial black holes exploding at $t_{\rm univ} = 13.8\,\mathrm{Gyr}$ in the $\tau_{\rm BRV}$ model have mass $M_{\rm today} = 2.77\times 10^{23}\,\mathrm{kg}$ and horizon radius $r_H = 0.411\,\mathrm{mm}$, emitting low-energy signals around $\lambda = 2r_H = 0.82\,\mathrm{mm}$ ($f = \mathbf{365\,\mathrm{GHz}}$, sub-millimeter/THz) rather than centimeter radio waves.
+\item Emitting $1\,\mathrm{GHz}$ Fast Radio Bursts ($\lambda = 0.30\,\mathrm{m}$) requires $M_{\rm FRB} = 1.01\times 10^{26}\,\mathrm{kg}$, whose quadratic lifetime $\tau_{\rm BRV} = \mathbf{1.84\times 10^{15}\,\mathrm{yr}}$ exceeds the age of the Universe by $1.33\times 10^5\times$---an honest no-go barring a $\sim 10^{-6}$ suppression of the tunneling timescale.
+\end{itemize}
+
+\begin{table}[t]
+\caption{Tortoise echo cavity delays [ms] and frequencies [Hz] for LIGO/ET (\texttt{Frontier 55}).}
+\label{tab:echo}
+\begin{ruledtabular}
+{\scriptsize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcccc}
+Remnant & $\Delta t(\ell_P)$ & $f(\ell_P)$ & $\Delta t(\ell_{\rm QCD})$ & $f(\ell_{\rm QCD})$ \\
+\hline
+GW150914 ($62\,M_\odot$) & $226.8$ & $4.41$ & $120.2$ & $8.32$ \\
+Stellar ($10\,M_\odot$) & $35.86$ & $27.89$ & $18.67$ & $53.55$ \\
+BNS ($2.7\,M_\odot$) & $9.54$ & $104.8$ & $4.90$ & $204.2$ \\
+\end{tabular}}
+\end{ruledtabular}
+\end{table}
+
+\section{Conclusions and Data Availability}\label{sec:concl}
+
+Tracing gravitational collapse from static field equations through dynamical Kantowski--Sachs interiors to Solar-System and radio observations yields a disciplined roadmap: neither static zero-monopole Abelian fields nor isotropic trace-limiting mimetic scalars avert singularities; anisotropic holonomy dynamics achieves universal monopole-free bounces ($K_{\rm bounce}=146.2\,\ell_{\rm NVG}^{-4}$); \texttt{Cassini} requires curvature-threshold gating ($|\gamma_{\rm PPN}-1| \sim 10^{-145}$) rather than unscreened macroscopic polymer modifications; near-horizon echoes span $4.4\text{--}204\,\mathrm{Hz}$; and standard quadratic white-hole tunneling produces sub-mm ($365\,\mathrm{GHz}$) bursts today rather than $1\,\mathrm{GHz}$ Fast Radio Bursts.
+
+\paragraph*{Data and Code Availability.}
+All deterministic solvers, JSON tables, and pytest verification gates (\texttt{evidence\_weight = 0.0}) are archived at \url{https://github.com/infosave2007/vmf} (modules \texttt{nvg\_frontier42\_...}, \texttt{47\_...}, \texttt{48\_...}, \texttt{55\_...}).
+
+\begin{thebibliography}{99}
+\bibitem{KirichenkoPaper4} O.~Kirichenko, ``Nonsingular gravity from a bounded QCD vacuum condensate: Evading the Horndeski bounce no-go theorem, regular Hayward black-hole quasinormal modes, and observational tests for LiteBIRD, EHT, and LISA,'' Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24633046}{doi:10.5281/zenodo.24633046}.
+\bibitem{KirichenkoPaper19} O.~Kirichenko, ``Joint neutron-star and nuclear symmetry-energy constraints, Type-II Abelian--Higgs core stabilization, and thermal QCD crossover curvature in a two-condensate effective theory,'' Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24841537}{doi:10.5281/zenodo.24841537}.
+\bibitem{Hayward2006} S.~A.~Hayward, ``Formation and evaporation of nonsingular black holes,'' \emph{Phys.\ Rev.\ Lett.} \textbf{96}, 031103 (2006), \href{https://doi.org/10.1103/PhysRevLett.96.031103}{doi:10.1103/PhysRevLett.96.031103}.
+\bibitem{Frolov2016} V.~P.~Frolov, ``Notes on nonsingular models of black holes,'' \emph{Phys.\ Rev.\ D} \textbf{94}, 104056 (2016), \href{https://doi.org/10.1103/PhysRevD.94.104056}{doi:10.1103/PhysRevD.94.104056}.
+\bibitem{BFM1992} P.~Breitenlohner, P.~Forg\'acs, and D.~Maison, ``Gravitating monopole solutions,'' \emph{Nucl.\ Phys.\ B} \textbf{383}, 357--376 (1992), \href{https://doi.org/10.1016/0550-3213(92)90682-2}{doi:10.1016/0550-3213(92)90682-2}.
+\bibitem{BFM1995} P.~Breitenlohner, P.~Forg\'acs, and D.~Maison, ``Gravitating monopole solutions II,'' \emph{Nucl.\ Phys.\ B} \textbf{442}, 126--156 (1995), \href{https://doi.org/10.1016/0550-3213(95)00100-X}{doi:10.1016/0550-3213(95)00100-X}.
+\bibitem{Chamseddine2017} A.~H.~Chamseddine and V.~Mukhanov, ``Nonsingular black hole,'' \emph{Eur.\ Phys.\ J.\ C} \textbf{77}, 183 (2017), \href{https://doi.org/10.1140/epjc/s10052-017-4759-z}{doi:10.1140/epjc/s10052-017-4759-z}.
+\bibitem{Afshordi2007} N.~Afshordi, D.~J.~H.~Chung, and G.~Geshnizjani, ``Cuscuton: A causal field theory with an infinite speed of sound,'' \emph{Phys.\ Rev.\ D} \textbf{75}, 083513 (2007), \href{https://doi.org/10.1103/PhysRevD.75.083513}{doi:10.1103/PhysRevD.75.083513}.
+\bibitem{AOS2018PRL} A.~Ashtekar, J.~Olmedo, and P.~Singh, ``Quantum transfiguration of Kruskal black holes,'' \emph{Phys.\ Rev.\ Lett.} \textbf{121}, 241301 (2018), \href{https://doi.org/10.1103/PhysRevLett.121.241301}{doi:10.1103/PhysRevLett.121.241301}.
+\bibitem{AOS2018PRD} A.~Ashtekar, J.~Olmedo, and P.~Singh, ``Quantum extension of the Kruskal spacetime,'' \emph{Phys.\ Rev.\ D} \textbf{98}, 126003 (2018), \href{https://doi.org/10.1103/PhysRevD.98.126003}{doi:10.1103/PhysRevD.98.126003}.
+\bibitem{Bodendorfer2019} N.~Bodendorfer, F.~M.~Mele, and J.~M\"unch, ``Effective quantum extended spacetime of polymer Schwarzschild black hole,'' \emph{Class.\ Quantum Grav.} \textbf{36}, 195015 (2019), \href{https://doi.org/10.1088/1361-6382/ab3f16}{doi:10.1088/1361-6382/ab3f16}.
+\bibitem{Bertotti2003} B.~Bertotti, L.~Iess, and P.~Tortora, ``A test of general relativity using radio links with the Cassini spacecraft,'' \emph{Nature} \textbf{425}, 374--376 (2003), \href{https://doi.org/10.1038/nature01997}{doi:10.1038/nature01997}.
+\bibitem{Cardoso2016} V.~Cardoso, E.~Franzin, and P.~Pani, ``Is the gravitational-wave ringdown a probe of the event horizon?,'' \emph{Phys.\ Rev.\ Lett.} \textbf{116}, 171101 (2016), \href{https://doi.org/10.1103/PhysRevLett.116.171101}{doi:10.1103/PhysRevLett.116.171101}.
+\bibitem{Abedi2017} J.~Abedi, H.~Dykaar, and N.~Afshordi, ``Echoes from the abyss: Tentative evidence for Planck-scale structure at black hole horizons,'' \emph{Phys.\ Rev.\ D} \textbf{96}, 082004 (2017), \href{https://doi.org/10.1103/PhysRevD.96.082004}{doi:10.1103/PhysRevD.96.082004}.
+\bibitem{RovelliVidotto2014} C.~Rovelli and F.~Vidotto, ``Planck stars,'' \emph{Int.\ J.\ Mod.\ Phys.\ D} \textbf{23}, 1442026 (2014), \href{https://doi.org/10.1142/S0218271814420267}{doi:10.1142/S0218271814420267}.
+\bibitem{HaggardRovelli2015} H.~M.~Haggard and C.~Rovelli, ``Quantum-gravity effects outside the horizon spark black to white hole tunneling,'' \emph{Phys.\ Rev.\ D} \textbf{92}, 104020 (2015), \href{https://doi.org/10.1103/PhysRevD.92.104020}{doi:10.1103/PhysRevD.92.104020}.
+\bibitem{BarrauRovelli2014} A.~Barrau, C.~Rovelli, and F.~Vidotto, ``Fast radio bursts and white hole signals,'' \emph{Phys.\ Rev.\ D} \textbf{90}, 127503 (2014), \href{https://doi.org/10.1103/PhysRevD.90.127503}{doi:10.1103/PhysRevD.90.127503}.
+\bibitem{Hawking1975} S.~W.~Hawking, ``Particle creation by black holes,'' \emph{Commun.\ Math.\ Phys.} \textbf{43}, 199--220 (1975), \href{https://doi.org/10.1007/BF02345020}{doi:10.1007/BF02345020}.
+\bibitem{KirichenkoPaper7} O.~Kirichenko, ``Gravitational-wave echoes and cosmological phase-transition spectra in a bounded vacuum-condensate theory,'' Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24841523}{doi:10.5281/zenodo.24841523}.
+\bibitem{KirichenkoPaper12} O.~Kirichenko, ``Hawking evaporation of regular Hayward black holes, $^{229}\mathrm{Th}$ nuclear-clock bounds on vacuum drift, and tabletop quantum-gravity constraints,'' Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24841525}{doi:10.5281/zenodo.24841525}.
+\end{thebibliography}
+
+\end{document}

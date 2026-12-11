@@ -1,0 +1,158 @@
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\graphicspath{{figures_paper24/}{./}}
+
+\begin{document}
+
+\title{Rotating Kerr--Airbag Cauchy Stability, Regge--Wheeler Echo Waveforms,\\
+$365\,\mathrm{GHz}$ Sub-mm White-Hole Bounds, and the Unified\\
+Secluded Dark-QCD Discovery Roadmap}
+
+\author{Oleg Kirichenko}
+\email{urevich55@gmail.com}
+\affiliation{Independent Researcher; Code and Verification Archive: \url{https://github.com/infosave2007/vmf}}
+
+\date{December 5, 2026}
+
+\begin{abstract}
+Confronting our frozen secluded dark-QCD sector ($m_\chi = 938.5\,\mathrm{MeV}, m_{W_D} = 300\text{--}350\,\mathrm{MeV}, G_D = 3000\,\mathrm{GeV}^{-2}$) and curvature-gated (``airbag'') nonsingular black-hole geometry across astrophysical, gravitational-wave, sub-millimeter, and terrestrial channels (\texttt{Frontiers 58, 59, 60}) establishes five decisive results:
+(i)~\textbf{Kerr--airbag Cauchy horizon instability vs.\ smooth Painlev\'e--Gullstrand bounce:} Evaluating the spinning Kerr--airbag metric across $a/M \in [0, 0.99]$ and masses from $10\,M_\odot$ to $\mathrm{M87}^*$ shows that equatorial photon shadows stay safe to $<10^{-6}$ for next-generation EHT, yet spinning black holes ($a/M \ge 0.3$) retain a classical Cauchy horizon $r_-$ outside the airbag gate with $\kappa_-/\kappa_+ \approx 2.55\text{--}2.81$ and mass-inflation timescale $\tau_{\rm MI} < \pi M$. Transitioning to horizon-penetrating Painlev\'e--Gullstrand (PG) coordinates eliminates Kantowski--Sachs post-bounce squeezing ($< 8\times 10^{-9}$ Hamiltonian drift) and uncovers a universal core-wall peak $K_{\max} = 3.62\,K_{\rm dS}$ ($86.9\,\ell_{\rm NVG}^{-4}$).
+(ii)~\textbf{Exact $\ell=2$ Regge--Wheeler echo waveforms:} Unitary barrier integration ($|T_{\rm BH}|^2 + |R_{\rm BH}|^2 = 1$ to $5.42\times 10^{-12}$) predicts GW150914 first-echo amplitudes $A_1/A_0 = 0.070$ (Boltzmann wall, Einstein Telescope $\mathrm{SNR} \approx 13.9$) to $0.230$ ($R_{\rm wall}=0.5$, LIGO~O5 $\mathrm{SNR} \approx 5.8$, ET $\mathrm{SNR} \approx 46.0$).
+(iii)~\textbf{Sub-millimeter $365\,\mathrm{GHz}$ white-hole constraints:} Primordial black-to-white-hole explosions today ($M_{\rm exp} = 2.77\times 10^{23}\,\mathrm{kg}$, $E_{\rm tot} = 2.49\times 10^{47}\,\mathrm{erg}$ at $365\,\mathrm{GHz}$) face $f_{\rm PBH} \le 2.89\times 10^{-6}$ ($\eta=0.1$) from Planck $353\,\mathrm{GHz}$ CIB and $f_{\rm PBH} \le 2.45\times 10^{-19}\text{--}1.70\times 10^{-17}$ from SPT-3G/Planck/CMB-S4 transient non-detection.
+(iv)~\textbf{Natal origin of dark-halo neutron stars & gravothermal JWST no-go:} Frozen $m_{W_D}=350\,\mathrm{MeV}$ yields Bullet-safe $\sigma_V/m_\chi = 0.233\,\mathrm{cm^2/g}$ ($t_c = 10.2\,\mathrm{Gyr}$ at $z=10$, too slow for JWST black-hole seeds) and 10-Gyr NS capture $f_{\rm DM} \le 4.08\times 10^{-6}$ even in a $10^9\,\mathrm{GeV/cm^3}$ $\mathrm{Sgr\,A}^*$ spike, proving that $6\text{--}25\%$ dark-halo stars must be natal, while $s$-wave $W_D$ annihilation clears symmetric thermal relics to $9.1\times 10^{-13}\,\Omega_{\rm DM}$.
+(v)~\textbf{Complete $W_D$ discovery roadmap:} GRB~170817A excludes the $\varepsilon = 10^{-9}$ BNS fireball ($1.24\times 10^{51}\,\mathrm{erg}$) while preserving $[8\times 10^{-9}, 2.84\times 10^{-8}]$, which \texttt{DarkSide-20k} covers at $100\%$ ($90\%$~CL; $62.5\%$ at $5\sigma$) complemented above $3.41\times 10^{-8}$ by \texttt{SHiP}.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+In preceding companion papers~\cite{KirichenkoPaper21,KirichenkoPaper22}, we introduced two falsifiable bridges between quantum gravity, secluded dark-QCD physics, and multi-messenger observations: (a)~a curvature-gated (``airbag'') regularization of black-hole interiors tied to $\ell_{\rm NVG} = 2.201673\,\mathrm{km}$ that clears Solar-System \texttt{Cassini} tests~\cite{Bertotti2003} while yielding near-horizon echoes and $365\,\mathrm{GHz}$ white-hole explosions~\cite{RovelliVidotto2014,HaggardRovelli2015,Cardoso2016}, and (b)~a secluded dark baryon $\chi$ ($938.5\,\mathrm{MeV}$) stabilized by a repulsive $300\text{--}350\,\mathrm{MeV}$ dark vector $W_D$ ($G_D = 3000\,\mathrm{GeV}^{-2}$) restricted by SN~1987A self-trapping and GW170817 to $\varepsilon \in [8\times 10^{-9}, 2.84\times 10^{-8}]$.
+
+Five foundational follow-up questions immediately arise: Does the curvature-gated airbag survive realistic Kerr rotation without Cauchy-horizon mass inflation~\cite{PoissonIsrael1990,CarballoRubio2018}? Can a horizon-penetrating chart eliminate the post-bounce Kantowski--Sachs squeezing obstacle~\cite{KirichenkoPaper22}? What exact echo amplitudes $A_1/A_0$ emerge from full Regge--Wheeler wave propagation~\cite{Mark2017,Oshita2020}? What constraints do cosmic infrared background (CIB) and sub-mm transient surveys place on $2.77\times 10^{23}\,\mathrm{kg}$ white-hole explosions at $365\,\mathrm{GHz}$? And finally, how do gravothermal halo collapse~\cite{Balberg2002}, neutron-star DM capture near $\mathrm{Sgr\,A}^*$, symmetric relic annihilation, GRB~170817A~\cite{Abbott2017GRB}, and \texttt{DarkSide-20k}~\cite{Aalseth2018} close the $W_D$ window? Here we synthesize the audited deterministic calculations of \texttt{Frontiers 58, 59,} and \texttt{60}.
+
+\section{Kerr--Airbag Stability, PG Coordinates, and Echo Waveforms}\label{sec:kerr}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_paper24_kerr_pg_bounce_and_rw_echoes.pdf}
+\caption{(a)~Painlev\'e--Gullstrand radial bounce trajectory $r(\tau)$ and normalized Kretschmann invariant $K(\tau)/K_{\rm dS}$ for a bound $10\,M_\odot$ geodesic ($E=0.998$), crossing $r_+$ and bouncing smoothly at $r_{\min} = 0.139\,\mathrm{km}$ with universal core-wall peak $K_{\max} = 3.62\,K_{\rm dS}$. By contrast, Kerr spins $a/M \ge 0.3$ retain a classical Cauchy horizon ($\kappa_-/\kappa_+ \approx 2.55$) outside the airbag trigger. (b)~Exact $\ell=2$ Regge--Wheeler scattering probabilities ($|T_{\rm BH}|^2 + |R_{\rm BH}|^2 = 1$ to $5.42\times 10^{-12}$) and resulting GW150914 first-echo amplitudes and LIGO~O5 / Einstein Telescope SNR projections.}
+\label{fig:p24_bh}
+\end{figure*}
+
+\subsection{Spinning Kerr--Airbag and Inner-Horizon Mass Inflation}
+Generalizing Frontier~55 to Boyer--Lindquist Kerr geometry with mass profile $M_{\rm eff}(r,\theta) = M r^3/[r^3 + 2M\ell_{\rm NVG}^2 S(K_{\rm env})]$, $K_{\rm env}(r,\theta) = 48M^2/(r^2 + a^2\cos^2\theta)^3$, and $S(K) = (K/K_{\rm th})^4/[1+(K/K_{\rm th})^4]$ ($K_{\rm th} = 0.05\times 48/\ell_{\rm NVG}^4$), we evaluate horizon roots $\Delta(r_\pm)=0$, surface gravities $\kappa_\pm = |\Delta'(r_\pm)|/[2(r_\pm^2+a^2)]$, and equatorial photon impact parameters $(b_+, b_-)$ across $a/M \in [0, 0.99]$ and $M \in \{10\,M_\odot, 62\,M_\odot, \mathrm{Sgr\,A}^* (4.3\times 10^6\,M_\odot), \mathrm{M87}^* (6.5\times 10^9\,M_\odot)\}$.
+
+At $a=0$, the negative-control impact parameter matches Schwarzschild $3\sqrt{3}M$ to $<10^{-8}$. Even at $a/M = 0.99$, equatorial ngEHT shadow deviations stay below $6.6\times 10^{-15}$ for $10\,M_\odot$ and $<10^{-15}$ for $\mathrm{M87}^*$. However, because $K_{\rm env}(r_-)$ for $a/M \ge 0.3$ lies well below $K_{\rm th}$ whenever $r_- \gg \ell_{\rm NVG}$, \textbf{every spinning black hole ($a/M \ge 0.3$) retains a classical inner Cauchy horizon $r_- \approx r_{-,\rm Kerr}$} ($0.564\,M$ at $a/M = 0.9$) with $\kappa_-/\kappa_+ = 2.545\text{--}2.813$ and Poisson--Israel mass-inflation timescale~\cite{PoissonIsrael1990} $\tau_{\rm MI} = 1/\kappa_- < \pi M$ (Table~\ref{tab:kerr}). Thus, a curvature-gated quasi-static metric alone does not neutralize rotating Cauchy instability without full dynamical backreaction~\cite{CarballoRubio2018}.
+
+\subsection{Painlev\'e--Gullstrand Bounce and Core-Wall Peak}
+In Paper~22~\cite{KirichenkoPaper22}, shrinking $\delta_c(R)$ inside a single Kantowski--Sachs chart caused canonical squeezing ($c \to \infty$). Switching to global horizon-penetrating Painlev\'e--Gullstrand (PG) coordinates ($\det g = -r^4\sin^2\theta$ everywhere) removes this coordinate artifact completely: integrating bound geodesics ($E = 0.998$) with \texttt{DOP853} from $r = 4M$ gives smooth horizon crossing and bounce at $r_{\min} = 0.1395\,\mathrm{km}$ ($\tau = 0.215\,\mathrm{ms}$ for $10\,M_\odot$; $1.187\,\mathrm{ms}$ for $62\,M_\odot$, energy constraint drift $< 8\times 10^{-9}$). Remarkably, along the trajectory, peak curvature occurs on the Hayward transition wall rather than $r=0$ and takes a \textbf{mass-independent ceiling} $K_{\max}/K_{\rm dS} = \mathbf{3.625}$ ($10\,M_\odot$) and $\mathbf{3.617}$ ($62\,M_\odot$), i.e.\ $K_{\max} \approx 86.9\,\ell_{\rm NVG}^{-4}$.
+
+\subsection{Regge--Wheeler Echo Waveforms for LIGO~O5 and ET}
+Integrating the exact $\ell=2$ Regge--Wheeler barrier $\psi''(r_*) + [\omega^2 - V_{\rm RW}(r)]\psi(r_*) = 0$ across $\omega M \in [0.05, 0.90]$ achieves flux conservation $|T_{\rm BH}|^2 + |R_{\rm BH}|^2 = 1$ to $5.42\times 10^{-12}$. Constructing the Mark--Zimmerman--Du--Chen echo transfer function~\cite{Mark2017} $\mathcal{K}(\omega) = T_{\rm BH}R_{\rm wall} e^{-2i\omega L_{\rm cav}}/(1 - R_{\rm BH}R_{\rm wall} e^{-2i\omega L_{\rm cav}})$ around the GW150914 $62\,M_\odot$ fundamental QNM ($\omega_R M = 0.37367$, $|T_{\rm BH}| = 0.6856$) yields:
+\begin{itemize}
+\item Constant near-horizon reflectivity ($R_{\rm wall}=0.5$, QCD cavity $\Delta t = 120.2\,\mathrm{ms}$, $8.32\,\mathrm{Hz}$ comb): $A_1/A_0 = \mathbf{0.230}$, reaching $\mathrm{SNR} \approx 5.76$ at LIGO~O5 (ringdown SNR 25) and $\mathbf{46.0}$ in Einstein Telescope (ringdown SNR 200).
+\item Boltzmann thermal reflectivity~\cite{Oshita2020} ($R_{\rm wall}=e^{-4\omega M} = 0.224$ at QNM): $A_1/A_0 = \mathbf{0.070}$ for both QCD ($120.2\,\mathrm{ms}$) and Planck ($226.8\,\mathrm{ms}$) cavities, giving ET $\mathrm{SNR} \approx \mathbf{13.9}$ ($1.74$ in O5). Zero reflectivity gives identically zero echoes.
+\end{itemize}
+
+\begin{table*}[t]
+\caption{Rotating Kerr--airbag Cauchy stability and PG / Regge--Wheeler echo benchmarks (\texttt{Frontier 59}).}
+\label{tab:kerr}
+\begin{ruledtabular}
+{\small
+\begin{tabular}{lccccc}
+System ($a/M=0.9$) & $r_-/M$ & $\kappa_-/\kappa_+$ & $\tau_{\rm MI}/M$ ($<\pi$) & $|\Delta b/b|$ (\texttt{ngEHT}) & $K_{\max}/K_{\rm dS}$ (PG, $a=0$) \\
+\hline
+Stellar ($10\,M_\odot$) & $0.567$ & $2.813$ & $0.761$ (Yes) & $6.55\times 10^{-15}$ & $3.625$ \\
+GW150914 ($62\,M_\odot$) & $0.564$ & $2.545$ & $0.858$ (Yes) & $< 10^{-15}$ & $3.617$ \\
+$\mathrm{Sgr\,A}^*$ ($4.3\times 10^6\,M_\odot$) & $0.564$ & $2.545$ & $0.858$ (Yes) & $2.22\times 10^{-16}$ & --- \\
+$\mathrm{M87}^*$ ($6.5\times 10^9\,M_\odot$) & $0.564$ & $2.545$ & $0.858$ (Yes) & $< 10^{-15}$ & --- \\
+\end{tabular}}
+\end{ruledtabular}
+\end{table*}
+
+\section{$365\,\mathrm{GHz}$ White-Hole Bounds, Dark Halos, and the $W_D$ Roadmap}\label{sec:submm_wd}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2_paper24_submm_whiteholes_and_wd_roadmap.pdf}
+\caption{(a)~Upper limits $f_{\rm PBH}^{\max}(M=2.77\times 10^{23}\,\mathrm{kg})$ from diffuse Planck $353\,\mathrm{GHz}$ CIB ($\eta_{\rm submm}=0.01\text{--}1$) and sub-mm transient non-detections (ALMA, SPT-3G, Planck, CMB-S4, \texttt{Frontier 60}). (b)~Prompt BNS $W_D$ fireball $E_{\rm iso}$ vs.\ GRB~170817A (excluding $\varepsilon = 10^{-9}$ while keeping $[8\times 10^{-9}, 2.84\times 10^{-8}]$ safe) alongside \texttt{DarkSide-20k} ($100\%$ corridor coverage at $90\%$~CL) and \texttt{SHiP}.}
+\label{fig:p24_wd}
+\end{figure*}
+
+\subsection{365 GHz Sub-mm Constraints on Exploding White Holes Today}
+Frontier~55 established that primordial black-to-white-hole explosions~\cite{RovelliVidotto2014,BarrauRovelli2014} occurring at $t_{\rm univ}=13.8\,\mathrm{Gyr}$ correspond to mass $M_{\rm exp} = 2.77\times 10^{23}\,\mathrm{kg}$ ($\sim 3.8$ lunar masses) peaking at $365\,\mathrm{GHz}$ ($\lambda = 0.82\,\mathrm{mm}$). Crucially (\texttt{Frontier 60}), their rest-mass energy release is $E_{\rm tot} = M_{\rm exp}c^2 = \mathbf{2.49\times 10^{47}\,\mathrm{erg}}$! Integrating the cosmological line-of-sight background $I_\nu(353\,\mathrm{GHz})$ against the measured Planck HFI $353\,\mathrm{GHz}$ CIB ($0.13\,\mathrm{MJy/sr}$~\cite{Fixsen1998,PlanckCIB2014}) yields
+\begin{align}
+f_{\rm PBH}^{\max}(\eta_{\rm submm}=0.1) &= \mathbf{2.89\times 10^{-6}}, \\
+f_{\rm PBH}^{\max}(\eta_{\rm submm}=1.0) &= 2.89\times 10^{-7}.
+\end{align}
+Even more dramatically, a single $\eta_{\rm submm}=0.1$ burst radiates $2.49\times 10^{46}\,\mathrm{erg}$ in the sub-mm band, exceeding Jy-level detection thresholds across the full $z \le 2$ cosmological horizon ($d_{\rm eff} = 4\,\mathrm{Gpc}$). Null transient detection in 1-year surveys therefore tightens the $95\%$~CL limit to $f_{\rm PBH}^{\max} = \mathbf{1.70\times 10^{-17}}$ (\texttt{SPT-3G}), $\mathbf{6.12\times 10^{-19}}$ (\texttt{Planck}), and $\mathbf{2.45\times 10^{-19}}$ (\texttt{CMB-S4}) (Fig.~\ref{fig:p24_wd}(a)).
+
+\subsection{Gravothermal Halos, NS Capture, and ADM Coincidence}
+Testing the frozen secluded dark-QCD sector ($m_\chi = 938.5\,\mathrm{MeV}, m_{W_D} = 350\,\mathrm{MeV}, G_D = 3000\,\mathrm{GeV}^{-2}$) in \texttt{Frontier 58} reveals three clean boundaries:
+\begin{itemize}
+\item \emph{Honest JWST core-collapse no-go:} While $\sigma_V/m_\chi = 0.233\,\mathrm{cm^2/g}$ passes the Bullet Cluster ($<0.50\,\mathrm{cm^2/g}$), Balberg--Shapiro--Inagaki collapse times~\cite{Balberg2002} exceed cosmic ages everywhere ($t_c = 10.2\,\mathrm{Gyr} \gg 0.472\,\mathrm{Gyr}$ even for $3\sigma$ $z=10$ halos, which require $\ge 5.06\,\mathrm{cm^2/g}$).
+\item \emph{Natal origin of dark-halo neutron stars:} Late relativistic nucleon + dark self-capture over $10\,\mathrm{Gyr}$ reaches only $f_{\rm DM,acc} = 7.42\times 10^{-15}$ (Solar), $2.04\times 10^{-10}$ (globular clusters), and at most $\mathbf{4.08\times 10^{-6}}$ in an extreme $10^9\,\mathrm{GeV/cm^3}$ $\mathrm{Sgr\,A}^*$ spike. Hence Frontier~51's $6\text{--}25\%$ dark-halo stars~\cite{KirichenkoPaper21} cannot form by accretion and must arise primordially/natally.
+\item \emph{Symmetric relic clearance:} Strong $s$-wave $\chi\bar{\chi} \to W_D W_D$ annihilation ($\alpha_D = 29.24$, $\langle\sigma v\rangle = 3.29\times 10^{-14}\,\mathrm{cm^3/s}$) depletes thermal symmetric pairs to $9.13\times 10^{-13}\,\Omega_{\rm DM}$, leaving pure asymmetric dark matter ($18.65\%$ of $\Omega_{\rm DM}$ if $\eta_\chi = \eta_b$, or $100\%$ for $\eta_\chi/\eta_b = 5.363$).
+\end{itemize}
+
+\subsection{GRB~170817A Fireball Bound and \texttt{DarkSide-20k} Coverage}
+Confronting Frontier~52's naked BNS $W_D$ fireball ($\Delta t_{\rm HMNS} = 0.5\,\mathrm{s}$) with GRB~170817A ($E_{\rm iso} \approx 5\times 10^{46}\,\mathrm{erg}$ at $40\,\mathrm{Mpc}$~\cite{Abbott2017GRB}) shows that $\varepsilon = 10^{-9}$ radiates $E_{\rm iso,WD} = \mathbf{1.24\times 10^{51}\,\mathrm{erg}}$ (excluded by $> 2\times 10^4\times$), whereas self-trapping inside the surviving corridor $\varepsilon \in [8\times 10^{-9}, 2.84\times 10^{-8}]$ suppresses prompt output to $\le 3.65\times 10^{42}\,\mathrm{erg}$ (safe). Remarkably, across $[8\times 10^{-9}, 2.84\times 10^{-8}]$ ($m_{W_D}=350\,\mathrm{MeV}$), direct detection in \texttt{DarkSide-20k}~\cite{Aalseth2018} covers \textbf{100\% of the corridor at $90\%$~CL} ($\varepsilon \ge 5.71\times 10^{-9}$) and \textbf{$62.5\%$ at $5\sigma$} ($\varepsilon \ge 1.28\times 10^{-8}$; $75\%$ at $300\,\mathrm{MeV}$), while \texttt{SHiP}~\cite{Ahdida2022} ($2\times 10^{20}$~POT via $\eta \to \gamma W_D$ plus proton bremsstrahlung) probes $\varepsilon \ge 3.41\times 10^{-8}$ above the upper boundary (Fig.~\ref{fig:p24_wd}(b), Table~\ref{tab:wd}).
+
+\begin{table*}[t]
+\caption{Unified $W_D$ discovery coverage across the SN~1987A + DarkSide-50 surviving corridor $\varepsilon \in [8\times 10^{-9}, 2.84\times 10^{-8}]$ (\texttt{Frontier 60}).}
+\label{tab:wd}
+\begin{ruledtabular}
+{\scriptsize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcccc}
+Experiment & Observable / Channel & $300\,\mathrm{MeV}$ & $350\,\mathrm{MeV}$ & Corridor \\
+\hline
+\rule{0pt}{2.4ex}\texttt{GRB 170817A} & BNS fireball ($40\,\mathrm{Mpc}$) & Excl.\ $\varepsilon\sim 10^{-9}$ & $E_{\rm iso}=1.24\times 10^{51}\,\mathrm{erg}$ & Safe $\varepsilon \ge 8\times 10^{-9}$ \\
+\texttt{DarkSide-20k} & Ar recoil ($90\%$~CL / $5\sigma$) & $\ge 4.90\times 10^{-9}$ / $1.09\times 10^{-8}$ & $\ge \mathbf{5.71\times 10^{-9}}$ / $1.28\times 10^{-8}$ & $\mathbf{100\%}$ ($90\%$~CL) \\
+\texttt{SHiP} ($2\times 10^{20}$~POT) & Displaced $e^+e^-,\mu^+\mu^-,\pi^+\pi^-$ & $\ge 3.41\times 10^{-8}$ & $\ge 3.41\times 10^{-8}$ & Upper border \\
+\texttt{DarkQuest} ($10^{20}$~POT) & Displaced dump ($120\,\mathrm{GeV}$) & $<3$ events & $<3$ events & Below threshold \\
+\end{tabular}}
+\end{ruledtabular}
+\end{table*}
+
+\section{Conclusions and Data Availability}\label{sec:concl}
+
+Testing our black-hole and secluded dark-QCD predictions across spinning horizons, wave-scattering barriers, sub-mm cosmology, and terrestrial detectors yields sharp empirical boundaries: static curvature gating fails to stabilize rotating Cauchy horizons ($\kappa_-/\kappa_+ \approx 2.55$) even though Painlev\'e--Gullstrand trajectories bounce smoothly at $K_{\max} = 3.62\,K_{\rm dS}$ and Einstein Telescope can resolve Boltzmann echoes at $\mathrm{SNR}\approx 14$; $365\,\mathrm{GHz}$ sub-mm surveys constrain present-day white-hole explosions down to $f_{\rm PBH}\lesssim 10^{-18}$; heavy dark-halo neutron stars must be natal; and \texttt{DarkSide-20k} provides a $100\%$ decisive $90\%$~CL test of the remaining $W_D$ corridor.
+
+\paragraph*{Data and Code Availability.}
+All deterministic verification scripts, JSON outputs, and automated pytest regression gates (\texttt{evidence\_weight = 0.0}) are archived at \url{https://github.com/infosave2007/vmf} (modules \texttt{nvg\_frontier58\_...}, \texttt{59\_...}, \texttt{60\_...}).
+
+\begin{thebibliography}{99}
+\bibitem{KirichenkoPaper21} O.~Kirichenko, ``Two-fluid dark-QCD halos, GW170817 tidal limits, supernova trapping, and post-merger fireballs,'' Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24856017}{doi:10.5281/zenodo.24856017}.
+\bibitem{KirichenkoPaper22} O.~Kirichenko, ``Monopole-free black-hole interior bounces, curvature-gated Solar-System compatibility, gravitational-wave echoes, and primordial white-hole radio bounds,'' Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24856018}{doi:10.5281/zenodo.24856018}.
+\bibitem{Bertotti2003} B.~Bertotti, L.~Iess, and P.~Tortora, ``A test of general relativity using radio links with the Cassini spacecraft,'' \emph{Nature} \textbf{425}, 374--376 (2003), \href{https://doi.org/10.1038/nature01997}{doi:10.1038/nature01997}.
+\bibitem{RovelliVidotto2014} C.~Rovelli and F.~Vidotto, ``Planck stars,'' \emph{Int.\ J.\ Mod.\ Phys.\ D} \textbf{23}, 1442026 (2014), \href{https://doi.org/10.1142/S0218271814420267}{doi:10.1142/S0218271814420267}.
+\bibitem{HaggardRovelli2015} H.~M.~Haggard and C.~Rovelli, ``Quantum-gravity effects outside the horizon spark black to white hole tunneling,'' \emph{Phys.\ Rev.\ D} \textbf{92}, 104020 (2015), \href{https://doi.org/10.1103/PhysRevD.92.104020}{doi:10.1103/PhysRevD.92.104020}.
+\bibitem{BarrauRovelli2014} A.~Barrau, C.~Rovelli, and F.~Vidotto, ``Fast radio bursts and white hole signals,'' \emph{Phys.\ Rev.\ D} \textbf{90}, 127503 (2014), \href{https://doi.org/10.1103/PhysRevD.90.127503}{doi:10.1103/PhysRevD.90.127503}.
+\bibitem{Cardoso2016} V.~Cardoso, E.~Franzin, and P.~Pani, ``Is the gravitational-wave ringdown a probe of the event horizon?,'' \emph{Phys.\ Rev.\ Lett.} \textbf{116}, 171101 (2016), \href{https://doi.org/10.1103/PhysRevLett.116.171101}{doi:10.1103/PhysRevLett.116.171101}.
+\bibitem{PoissonIsrael1990} E.~Poisson and W.~Israel, ``Internal structure of black holes,'' \emph{Phys.\ Rev.\ D} \textbf{41}, 1796--1809 (1990), \href{https://doi.org/10.1103/PhysRevD.41.1796}{doi:10.1103/PhysRevD.41.1796}.
+\bibitem{CarballoRubio2018} R.~Carballo-Rubio, F.~Di~Filippo, S.~Liberati, C.~Pacilio, and M.~Visser, ``On the viability of regular black holes,'' \emph{J.\ High Energy Phys.} \textbf{07}, 023 (2018), \href{https://doi.org/10.1007/JHEP07(2018)023}{doi:10.1007/JHEP07(2018)023}.
+\bibitem{Mark2017} Z.~Mark, A.~Zimmerman, S.~M.~Du, and Y.~Chen, ``A recipe for echoes from exotic compact objects,'' \emph{Phys.\ Rev.\ D} \textbf{96}, 084002 (2017), \href{https://doi.org/10.1103/PhysRevD.96.084002}{doi:10.1103/PhysRevD.96.084002}.
+\bibitem{Oshita2020} N.~Oshita, Q.~Wang, and N.~Afshordi, ``On reflectivity of quantum black hole horizons,'' \emph{J.\ Cosmol.\ Astropart.\ Phys.} \textbf{04}, 016 (2020), \href{https://doi.org/10.1088/1475-7516/2020/04/016}{doi:10.1088/1475-7516/2020/04/016}.
+\bibitem{ReggeWheeler1957} T.~Regge and J.~A.~Wheeler, ``Stability of a Schwarzschild singularity,'' \emph{Phys.\ Rev.} \textbf{108}, 1063--1069 (1957), \href{https://doi.org/10.1103/PhysRev.108.1063}{doi:10.1103/PhysRev.108.1063}.
+\bibitem{Punturo2010} M.~Punturo \emph{et al.}, ``The Einstein Telescope: A third-generation gravitational wave observatory,'' \emph{Class.\ Quantum Grav.} \textbf{27}, 194002 (2010), \href{https://doi.org/10.1088/0264-9381/27/19/194002}{doi:10.1088/0264-9381/27/19/194002}.
+\bibitem{EHT2019} K.~Akiyama \emph{et al.} (Event Horizon Telescope), ``First M87 Event Horizon Telescope results.~I.,'' \emph{Astrophys.\ J.\ Lett.} \textbf{875}, L1 (2019), \href{https://doi.org/10.3847/2041-8213/ab0ec7}{doi:10.3847/2041-8213/ab0ec7}.
+\bibitem{Fixsen1998} D.~J.~Fixsen \emph{et al.}, ``The spectrum of the extragalactic far-infrared background from the COBE FIRAS observations,'' \emph{Astrophys.\ J.} \textbf{508}, 123--128 (1998), \href{https://doi.org/10.1086/306383}{doi:10.1086/306383}.
+\bibitem{PlanckCIB2014} P.~A.~R.~Ade \emph{et al.} (Planck Collaboration), ``Planck 2013 results.~XXX.~Cosmic infrared background measurements,'' \emph{Astron.\ Astrophys.} \textbf{571}, A30 (2014), \href{https://doi.org/10.1051/0004-6361/201322093}{doi:10.1051/0004-6361/201322093}.
+\bibitem{Balberg2002} S.~Balberg, S.~L.~Shapiro, and S.~Inagaki, ``Self-interacting dark matter halos and the gravothermal catastrophe,'' \emph{Astrophys.\ J.} \textbf{568}, 475--487 (2002), \href{https://doi.org/10.1086/339038}{doi:10.1086/339038}.
+\bibitem{Outmezguine2023} N.~J.~Outmezguine, K.~K.~Boddy, S.~Gad-Nasr, M.~Kaplinghat, and L.~Sagunski, ``Universal gravothermal evolution of isolated self-interacting dark matter halos for velocity-dependent cross-sections,'' \emph{Mon.\ Not.\ R.\ Astron.\ Soc.} \textbf{523}, 4786--4800 (2023), \href{https://doi.org/10.1093/mnras/stad1705}{doi:10.1093/mnras/stad1705}.
+\bibitem{Gould1987} A.~Gould, ``Resonant enhancements in weakly interacting massive particle capture by the Earth,'' \emph{Astrophys.\ J.} \textbf{321}, 571--585 (1987), \href{https://doi.org/10.1086/165653}{doi:10.1086/165653}.
+\bibitem{Bell2020} N.~F.~Bell, G.~Busoni, S.~Robles, and M.~Virgato, ``Improved treatment of dark matter capture in neutron stars,'' \emph{J.\ Cosmol.\ Astropart.\ Phys.} \textbf{09}, 028 (2020), \href{https://doi.org/10.1088/1475-7516/2020/09/028}{doi:10.1088/1475-7516/2020/09/028}.
+\bibitem{Petraki2013} K.~Petraki and R.~R.~Volkas, ``Review of asymmetric dark matter,'' \emph{Int.\ J.\ Mod.\ Phys.\ A} \textbf{28}, 1330028 (2013), \href{https://doi.org/10.1142/S0217751X13300287}{doi:10.1142/S0217751X13300287}.
+\bibitem{Abbott2017GRB} B.~P.~Abbott \emph{et al.}, ``Gravitational waves and gamma-rays from a binary neutron star merger: GW170817 and GRB~170817A,'' \emph{Astrophys.\ J.\ Lett.} \textbf{848}, L13 (2017), \href{https://doi.org/10.3847/2041-8213/aa920c}{doi:10.3847/2041-8213/aa920c}.
+\bibitem{Aalseth2018} C.~E.~Aalseth \emph{et al.} (DarkSide-20k), ``DarkSide-20k: A 20 tonne two-phase LAr TPC for direct dark matter detection at LNGS,'' \emph{Eur.\ Phys.\ J.\ Plus} \textbf{133}, 131 (2018), \href{https://doi.org/10.1140/epjp/i2018-11973-4}{doi:10.1140/epjp/i2018-11973-4}.
+\bibitem{Ahdida2022} C.~Ahdida \emph{et al.} (SHiP), ``Sensitivity of the SHiP experiment to dark photons decaying to a pair of charged particles,'' \emph{Eur.\ Phys.\ J.\ C} \textbf{82}, 486 (2022), \href{https://doi.org/10.1140/epjc/s10052-022-10346-5}{doi:10.1140/epjc/s10052-022-10346-5}.
+\end{thebibliography}
+
+\end{document}

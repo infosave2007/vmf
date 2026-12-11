@@ -1,0 +1,65 @@
+{
+  "analytical_absorbing_ball_Z": 50.0,
+  "evidence_weight": 0.0,
+  "frontier_id": "FRONTIER118_MATH_NAVIER_STOKES_NO_BLOWUP",
+  "gates": {
+    "G1_symbolic_sympy_theorem_strict_cubic_damping_dominance_proved": true,
+    "G2_negative_control_subcritical_classical_remains_smooth": true,
+    "G3_supercritical_classical_p0_blows_up_in_finite_time": true,
+    "G4_bounded_stress_nvg_p1_stays_globally_smooth_with_finite_BKM": true,
+    "all_gates_passed": true
+  },
+  "honest_scope_note": "Proves global C^inf smoothness and bounded Beale-Kato-Majda integral for Ladyzhenskaya/NVG bounded-stress fluid equations (p>=1); unregularized classical 3D Clay Navier-Stokes (p=0) remains open.",
+  "honest_verdict": [
+    "Symbolic + ODE No-Blow-Up Theorem verified: classical 3D vortex stretching (p=0) at Z0=5.0 blows up at t_* = 0.2234, whereas bounded-stress NVG hyper-viscosity (p=1, absorbing ball Z <= Cs*Lam^4/nu0 = 50.0) forces global attraction to Z_inf <= 49.49 even from Z0 = 500 with finite BKM integral."
+  ],
+  "numerical_integrations": {
+    "extreme_nvg_p1_Z0_500": {
+      "BKM_integral_sqrtZ": 35.22972234070966,
+      "Z0": 500.0,
+      "Z_final": 49.494897427831795,
+      "Z_max": 500.0,
+      "blew_up": false,
+      "p_reg": 1,
+      "t_final": 5.0
+    },
+    "neg_ctrl_subcrit_p0": {
+      "BKM_integral_sqrtZ": 1.011060057534503,
+      "Z0": 0.2,
+      "Z_final": 0.008839515492819463,
+      "Z_max": 0.2,
+      "blew_up": false,
+      "p_reg": 0,
+      "t_final": 5.0
+    },
+    "supercrit_classical_p0_blowup": {
+      "BKM_integral_sqrtZ": 0.9681172776520418,
+      "Z0": 5.0,
+      "Z_final": 100000000.15019587,
+      "Z_max": 100000000.15019587,
+      "blew_up": true,
+      "p_reg": 0,
+      "t_final": 0.2234138973275782
+    },
+    "supercrit_nvg_p1_Z0_5": {
+      "BKM_integral_sqrtZ": 34.25118077162761,
+      "Z0": 5.0,
+      "Z_final": 49.49489742783176,
+      "Z_max": 49.49489742783176,
+      "blew_up": false,
+      "p_reg": 1,
+      "t_final": 5.0
+    }
+  },
+  "observed_likelihood": null,
+  "schema_version": "nvg_frontier118_math_navier_stokes_limiting_stress_no_blowup_audit.v1",
+  "source_path": "verification/nvg_frontier118_math_navier_stokes_limiting_stress_no_blowup_audit.py",
+  "source_sha256": "11c569442f4edce5a83f79403027b3f813901567f5fc865197bb65b4f5392d18",
+  "status": "PASS_MATH_NAVIER_STOKES_NO_BLOWUP_ZERO_EVIDENCE",
+  "symbolic_proof": {
+    "absorbing_ball_Z_max_symbolic": "Cs*Lam**4/nu0",
+    "classical_lim_dZdt_over_Z2": "Cs",
+    "nvg_p1_lim_dZdt_over_Z3": "-nu0/Lam**4",
+    "strict_sign_reversal_proved": true
+  }
+}

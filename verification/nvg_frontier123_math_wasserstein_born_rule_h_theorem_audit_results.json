@@ -1,0 +1,53 @@
+{
+  "evidence_weight": 0.0,
+  "frontier_id": "FRONTIER123_MATH_WASSERSTEIN_BORN_RULE_H_THEOREM",
+  "gates": {
+    "G1_negative_control_D0_freezes_relative_entropy_and_W2": true,
+    "G2_exact_mass_conservation_and_strict_H_theorem_monotonicity": true,
+    "G3_otto_villani_log_sobolev_exponential_decay_and_talagrand_W2_verified": true,
+    "all_gates_passed": true
+  },
+  "honest_verdict": [
+    "Otto-Villani Wasserstein-2 Born-Rule H-Theorem verified: bimodal non-Born initial data (KL F_0 = 1.093, W2^2 = 0.969) relaxes monotonically (mass error 6.7e-16) to Born equilibrium F(2.0) = 0.00257 <= LSI bound 0.02002, satisfying Talagrand W_2^2 <= 2 sigma^2 F at every checkpoint."
+  ],
+  "negative_control_D0": {
+    "D": 0.0,
+    "F0": 1.0930949393518392,
+    "F_final": 1.0930949393518392,
+    "W2_sq_0": 0.9690269428021187,
+    "W2_sq_final": 0.9690269428021187,
+    "log_sobolev_bound_satisfied": true,
+    "mass_err_max": 2.220446049250313e-16,
+    "monotone_H_theorem": true,
+    "talagrand_W2_bound_satisfied": true
+  },
+  "observed_likelihood": null,
+  "schema_version": "nvg_frontier123_math_wasserstein_born_rule_h_theorem_audit.v1",
+  "source_path": "verification/nvg_frontier123_math_wasserstein_born_rule_h_theorem_audit.py",
+  "source_sha256": "60d6ccbff7933d6401e4e57c621961250e1c9b674035771ae1c7252bac151cb5",
+  "status": "PASS_MATH_WASSERSTEIN_BORN_RULE_H_THEOREM_ZERO_EVIDENCE",
+  "wasserstein_flow_D1": {
+    "D": 1.0,
+    "F0": 1.0930949393518392,
+    "F_final": 0.0025740327438166944,
+    "LSI_bound_final": 0.020020732180271075,
+    "W2_sq_0": 0.9690269428021187,
+    "W2_sq_final": 0.004809341154630191,
+    "log_sobolev_bound_satisfied": true,
+    "mass_err_max": 6.661338147750939e-16,
+    "monotone_H_theorem": true,
+    "talagrand_W2_bound_satisfied": true
+  },
+  "wasserstein_flow_D2": {
+    "D": 2.0,
+    "F0": 1.0930949393518392,
+    "F_final": 4.476360756954219e-05,
+    "LSI_bound_final": 0.0003666925009019048,
+    "W2_sq_0": 0.9690269428021187,
+    "W2_sq_final": 8.901452046579256e-05,
+    "log_sobolev_bound_satisfied": true,
+    "mass_err_max": 9.658940314238862e-15,
+    "monotone_H_theorem": true,
+    "talagrand_W2_bound_satisfied": true
+  }
+}

@@ -1,0 +1,188 @@
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\graphicspath{{figures_paper23/}{./}}
+
+\begin{document}
+
+\title{Density-Inverted $\Delta(1232)$ Post-Merger Bulk Viscosity, Full 1D Relativistic\\
+Neutron-Star Cooling Bifurcation, and the Hyperon Puzzle with\\
+Hidden-Strangeness $\phi(1020)$ Repulsion}
+
+\author{Oleg Kirichenko}
+\email{urevich55@gmail.com}
+\affiliation{Independent Researcher; Code and Verification Archive: \url{https://github.com/infosave2007/vmf}}
+
+\date{December 5, 2026}
+
+\begin{abstract}
+Extending our frozen two-condensate hadronic framework (\texttt{Bridge8-Soft}: $J=31.5\,\mathrm{MeV}, L=48.0\,\mathrm{MeV}$) plus microphysical $\Delta(1232)$ isobars (\texttt{Frontiers 43, 53}), we resolve three dynamical and compositional questions across hot binary neutron-star mergers, isolated neutron-star thermal evolution, and the hyperon puzzle (\texttt{Frontiers 56, 57}):
+(i)~\textbf{Density-inverted resonant $\Delta(1232)$ bulk viscosity:} Solving exact $\beta$-disequilibrium susceptibilities $C = n_B (\partial \mu_{\rm dis}/\partial n_B)_{Y_Q,T}$ and $B = -n_B^{-1}(\partial\mu_{\rm dis}/\partial Y_Q)_{n_B,T}$ across $T = 1\text{--}50\,\mathrm{MeV}$ at the post-merger peak frequency $\omega = 2\pi f_{\rm peak}$ ($2.808\,\mathrm{kHz}$ with $\Delta$ vs.\ $2.562\,\mathrm{kHz}$ without $\Delta$) uncovers a striking density-inverted signature. At $n_B = 1.5\,n_0$, thermal $\Delta$ excitation amplifies resonant bulk viscosity by $3.76\times$ at the $T = 10\,\mathrm{MeV}$ peak ($\zeta_{\max} = 4.30\times 10^{28}\,\mathrm{g\,cm^{-1}\,s^{-1}}$) and by $5.53\times$ at $T = 15\,\mathrm{MeV}$, slashing the post-merger oscillation damping time from $31.1\,\mathrm{ms}$ down to $6.90\,\mathrm{ms}$; conversely, above $2.0\text{--}3.0\,n_0$, $\Delta$ buffering suppresses $C^2/B$ to $0.54\times$ and $0.17\times$, concentrating viscous dissipation in the outer core ($1.4\text{--}1.7\,n_0$).
+(ii)~\textbf{Full 1D general-relativistic cooling curves:} Integrating exact TOV radial structures and stiff Radau cooling evolution from $10$ to $10^6\,\mathrm{yr}$ (with shell-resolved nucleon Direct Urca, modified Urca, bremsstrahlung, $^{1}S_0$ proton and $^{3}P_2$ neutron superfluidity, and PBF emission) predicts $T_{\rm eff}^\infty(330\,\mathrm{yr}) = 2.12\times 10^6\,\mathrm{K}$ for canonical $1.45\,M_\odot$ iron-envelope stars---matching Cassiopeia~A ($\approx 2.0\times 10^6\,\mathrm{K}$)---while generating a sharp $4.65\times$ cooling bifurcation at Vela age ($11\,\mathrm{kyr}$: $1.62\times 10^6\,\mathrm{K}$ at $1.45\,M_\odot$ vs.\ $3.47\times 10^5\,\mathrm{K}$ at $1.80\,M_\odot$) across the $M_{\rm dUrca} = 1.631\,M_\odot$ threshold.
+(iii)~\textbf{Quantitative boundary on the $\Delta + Y + \phi(1020)$ hyperon puzzle:} Solving the exact 12-baryon $\beta$-equilibrated system ($N + \Delta + \Lambda,\Sigma,\Xi$) calibrated parameter-free to hypernuclear potentials ($U_{\Lambda,\Sigma,\Xi} = -28, +30, -14\,\mathrm{MeV}$) shows that $\Delta^-$ electron-chemical-potential suppression ($\mu_e: 184 \to 154\,\mathrm{MeV}$ at $4\,n_0$) delays $\Xi^-$ onset from $2.84\,n_0$ to $3.69\,n_0$ and $\Lambda$ onset from $2.38\,n_0$ to $2.59\,n_0$. However, standard SU(6) $\phi(1020)$ repulsion ($\alpha_\phi = 1.0$) reaches only $M_{\max} = 1.860\,M_\odot$ ($1.831\,M_\odot$ without $\Delta$; $1.682\,M_\odot$ at $\alpha_\phi = 0$), establishing an honest SU(6) shortfall: sustaining $M_{\max} \ge 2.00\,M_\odot$ ($2.05\,M_\odot$) requires enhanced strangeness vector repulsion $\alpha_\phi \ge 2.35$ ($\alpha_\phi = 4.0$).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Relativistic equations of state (EOS) incorporating the spin-$\frac{3}{2}$, isospin-$\frac{3}{2}$ $\Delta(1232)$ resonance quartet simultaneously satisfy NICER millisecond-pulsar radii (including the ultra-compact PSR~J0614$-$3329~\cite{Mauviard2025}), heavy $2.08\,M_\odot$ pulsar bounds (PSR~J0740+6620~\cite{Fonseca2021}), and gravitational-wave tidal constraints (GW170817~\cite{Abbott2019}) while inducing a $+245.8\,\mathrm{Hz}$ post-merger peak shift for next-generation detectors~\cite{KirichenkoPaper19,KirichenkoPaper20,Drago2014,Li2018}. Before treating $\Delta(1232)$ matter as a complete astrophysical description, three decisive dynamical and compositional tests must be evaluated quantitatively without post-hoc refitting.
+
+First, finite-temperature matter in binary neutron-star (BNS) post-merger remnants oscillates at $\sim 2.5\text{--}3\,\mathrm{kHz}$~\cite{Bauswein2012,AlfordHarris2018,AlfordHarris2019}. Does thermal $\Delta(1232)$ excitation alter the weak-interaction resonant bulk viscosity $\zeta(\omega, n_B, T)$ strongly enough to shift gravitational-wave ringdown damping times into the millisecond merger window? Second, when the cold \texttt{Bridge8-Soft} + $\Delta(1232)$ Direct-Urca (dUrca) threshold drops from $2.025$ to $1.631\,M_\odot$~\cite{KirichenkoPaper20}, does a full one-dimensional general-relativistic thermal evolution~\cite{Yakovlev2004,Page2004,Page2011} reproduce young slow coolers like Cassiopeia~A while cleanly explaining observed cold pulsars? Third, how does the $\Delta(1232)$ quartet interact with the full strange hyperon octet ($\Lambda, \Sigma^{-,0,+}, \Xi^{-,0}$) and hidden-strangeness $\phi(1020)$ vector repulsion~\cite{Schaffner1996,Weissenborn2012,Lonardoni2015,Ribes2019,Drago2014b}?
+
+Here we synthesize the zero-refit deterministic solutions of \texttt{Frontiers 56} and \texttt{57}, uncovering a new density-inverted $\Delta(1232)$ bulk-viscosity resonance, quantitative 1D cooling agreement with Cassiopeia~A and Vela bimodality, and a sharp honest boundary on SU(6) vs.\ super-SU(6) $\phi(1020)$ hyperon stabilization.
+
+\section{Resonant $\Delta(1232)$ Bulk Viscosity in Hot Post-Merger Matter}\label{sec:bulk}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_paper23_delta_bulk_viscosity_and_1d_cooling.pdf}
+\caption{(a)~Resonant weak-interaction bulk viscosity $\zeta(\omega_{\rm peak}, n_B, T)$ across $T = 1\text{--}50\,\mathrm{MeV}$ for $N+\Delta(1232)$ vs.\ pure nucleons (\texttt{Frontier 57}). Thermal $\Delta$ activation amplifies peak viscosity by $3.76\times$ ($5.53\times$ at $15\,\mathrm{MeV}$) at $1.5\,n_0$ ($\tau_{\rm damp} = 6.90\,\mathrm{ms}$) while buffering susceptibility at $3.0\,n_0$ ($0.17\times$), producing a distinctive density-inverted dissipation zone. (b)~Full 1D general-relativistic cooling curves $T_{\rm eff}^\infty(t)$ ($10$--$10^6\,\mathrm{yr}$) across $1.20\text{--}2.00\,M_\odot$, matching Cassiopeia~A at $1.45\,M_\odot$ ($2.12\times 10^6\,\mathrm{K}$) and exhibiting a $4.65\times$ bifurcation across $M_{\rm dUrca} = 1.631\,M_\odot$.}
+\label{fig:p23_bulk_cool}
+\end{figure*}
+
+Out-of-$\beta$-equilibrium density oscillations at angular frequency $\omega = 2\pi f_{\rm peak}$ ($2.808\,\mathrm{kHz}$ with $\Delta$ vs.\ $2.562\,\mathrm{kHz}$ without $\Delta$~\cite{KirichenkoPaper20}) generate weak-interaction bulk viscosity governed by the resonant relaxation formula~\cite{Haensel2000,AlfordHarris2018,AlfordHarris2019},
+\begin{equation}
+\zeta(\omega, n_B, T) = \frac{C^2}{B}\,\frac{\gamma}{\omega^2 + \gamma^2}, \qquad \gamma = \lambda B,
+\end{equation}
+where $\mu_{\rm dis}(n_B, Y_Q, T) \equiv \mu_n - \mu_p - \mu_e^{\rm lep}$ measures the instantaneous chemical imbalance relative to exact $\beta$-equilibrium ($\mu_{\rm dis} = 0$), and the off-equilibrium thermodynamic susceptibilities are
+\begin{equation}
+C = n_B \left(\frac{\partial \mu_{\rm dis}}{\partial n_B}\right)_{Y_Q, T}, \qquad
+B = -\frac{1}{n_B} \left(\frac{\partial \mu_{\rm dis}}{\partial Y_Q}\right)_{n_B, T}.
+\end{equation}
+Using the finite-temperature 64-point Gauss--Legendre \texttt{Bridge8-Soft} + $\Delta(1232)$ solver of Ref.~\cite{KirichenkoPaper20} augmented by exact finite-$T$ electron--positron neutrality ($m_e = 0.511\,\mathrm{MeV}$), we extract $\beta$-equilibrium $Y_Q^{\rm eq}(n_B, T)$ and evaluate $(C, B)$ via centered differences at $n_B \in \{1.5, 2.0, 3.0\}\,n_0$ over $T \in [1, 50]\,\mathrm{MeV}$, with combined modified-Urca and thermally broadened Direct-Urca relaxation rate $\lambda(n_B, T)$~\cite{Yakovlev2001,AlfordHarris2018}. The oscillation damping time is evaluated via $\tau_{\rm damp} = K_{\rm incomp} n_B / (\zeta \omega^2)$ ($K_{\rm incomp} = 240\,\mathrm{MeV}$).
+
+Table~\ref{tab:bulk} and Fig.~\ref{fig:p23_bulk_cool}(a) expose an unexpected \emph{density-inverted} bulk-viscosity resonance:
+\begin{itemize}
+\item \emph{Outer-core amplification at $1.5\,n_0$:} As $\Delta(1232)$ states populate thermally in the threshold window ($T \sim 7\text{--}20\,\mathrm{MeV}$), the density derivative $|C|$ steepens sharply, raising the $T=10\,\mathrm{MeV}$ resonant peak from $\zeta_{\max}^{(N)} = 1.14\times 10^{28}$ to $\zeta_{\max}^{(N+\Delta)} = \mathbf{4.30\times 10^{28}\,\mathrm{g\,cm^{-1}\,s^{-1}}}$ ($\mathbf{3.76\times}$ overall boost; $\mathbf{5.53\times}$ at $T=15\,\mathrm{MeV}$). Correspondingly, the merger oscillation damping time drops from $31.1\,\mathrm{ms}$ to $\mathbf{6.90\,\mathrm{ms}}$---comparable to the hypermassive neutron-star ringdown lifetime ($10\text{--}30\,\mathrm{ms}$) and thus directly observable as enhanced post-merger damping in Einstein Telescope and Cosmic Explorer~\cite{Punturo2010}.
+\item \emph{Deep-core buffering at $2.0\text{--}3.0\,n_0$:} Once the $\Delta$ reservoir saturates at high density, charge redistribution among the four isobar states ($\Delta^{++},\Delta^+,\Delta^0,\Delta^-$) buffers $\mu_{\rm dis}$ against compression, reducing peak $\zeta$ relative to pure nucleons to $0.536\times$ at $2.0\,n_0$ ($1.95\times 10^{28}$ vs.\ $3.64\times 10^{28}$) and $0.173\times$ at $3.0\,n_0$ ($9.57\times 10^{27}$ vs.\ $5.52\times 10^{28}\,\mathrm{g\,cm^{-1}\,s^{-1}}$). Zero-rate negative controls ($\gamma = 0 \implies \zeta = 0$; $C = 0 \implies \zeta = 0$) pass identically.
+\end{itemize}
+
+\begin{table*}[t]
+\caption{Resonant $\Delta(1232)$ bulk viscosity at $\omega = 2\pi f_{\rm peak}$ in hot BNS post-merger matter (\texttt{Frontier 57}).}
+\label{tab:bulk}
+\begin{ruledtabular}
+{\small
+\begin{tabular}{ccccccc}
+$n_B / n_0$ & $\zeta_{\rm peak}^{(N)}$ [$\mathrm{g\,cm^{-1}\,s^{-1}}$] & $\zeta_{\rm peak}^{(N+\Delta)}$ [$\mathrm{g\,cm^{-1}\,s^{-1}}$] & Ratio ($N{+}\Delta / N$) & Ratio ($15\,\mathrm{MeV}$) & $\tau_{\rm damp}^{(N)}$ [ms] & $\tau_{\rm damp}^{(N+\Delta)}$ [ms] \\
+\hline
+$1.5$ & $1.14\times 10^{28}$ & $\mathbf{4.30\times 10^{28}}$ & $\mathbf{3.76\times}$ & $\mathbf{5.53\times}$ & $31.13$ & $\mathbf{6.90}$ \\
+$2.0$ & $3.64\times 10^{28}$ & $1.95\times 10^{28}$ & $0.536\times$ & $0.536\times$ & $13.06$ & $20.28$ \\
+$3.0$ & $5.52\times 10^{28}$ & $9.57\times 10^{27}$ & $0.173\times$ & $0.173\times$ & $12.91$ & $61.99$ \\
+\end{tabular}}
+\end{ruledtabular}
+\end{table*}
+
+\section{Full 1D General-Relativistic Cooling Curves}\label{sec:cooling}
+
+To verify whether the $M_{\rm dUrca} = 1.631\,M_\odot$ nucleon Direct-Urca threshold found in \texttt{Frontier 53} quantitatively accounts for both slow and fast-cooling neutron stars, we integrate full Tolman--Oppenheimer--Volkoff radial structure profiles $(r, m(r), \Phi(r), n_B(r), x_p(r), M_N^*(r))$ for $M \in [1.20, 2.00]\,M_\odot$ and solve the stiff relativistic isothermal-core energy-balance equation~\cite{Yakovlev2004,Page2004} using \texttt{Radau} over $t \in [1, 10^6]\,\mathrm{yr}$:
+\begin{equation}
+C_V(T_i^\infty)\,\frac{dT_i^\infty}{dt} = -L_\nu^\infty(T_i^\infty) - L_\gamma^\infty\!\left(T_s(T_i^\infty)\right).
+\end{equation}
+Local emissivities incorporate modified Urca, $NN$ bremsstrahlung, shell-resolved nucleon Direct Urca strictly active where $k_{Fp}(r)+k_{Fe}(r)\ge k_{Fn}(r)$, proton $^{1}S_0$ ($T_{cp,\max}=5\times 10^9\,\mathrm{K}$) and neutron $^{3}P_2$ ($T_{cn,\max}=5\times 10^8\,\mathrm{K}$) pairing suppressions, $^{3}P_2$ pair-breaking-and-formation (PBF) emission~\cite{Page2011}, and Gudmundsson--Pethick--Epstein iron vs.\ accreted light-element ($\mathrm{He/C}$) surface envelopes~\cite{Gudmundsson1983,Potekhin1997}.
+
+As shown in Fig.~\ref{fig:p23_bulk_cool}(b) and Table~\ref{tab:cooling}, the 1D simulation reproduces both thermal populations without ad hoc cooling tuning:
+\begin{enumerate}
+\item \emph{Cassiopeia~A safety ($330\,\mathrm{yr}$):} All canonical slow-cooling stars ($M \le 1.60\,M_\odot$) have strictly $L_{\rm dUrca} \equiv 0$. A canonical $1.45\,M_\odot$ star yields $T_{\rm eff}^\infty(330\,\mathrm{yr}) = \mathbf{2.12\times 10^6\,\mathrm{K}}$ (Fe envelope; $3.29\times 10^6\,\mathrm{K}$ light envelope), closely matching Cassiopeia~A's observed $\approx 2.0\times 10^6\,\mathrm{K}$~\cite{HoHeinke2009,Page2011}.
+\item \emph{Bimodal splitting at Vela age ($11\,\mathrm{kyr}$) and beyond:} Crossing $M_{\rm dUrca} = 1.631\,M_\odot$ drops $T_{\rm eff}^\infty(11\,\mathrm{kyr})$ precipitously from $1.62\times 10^6\,\mathrm{K}$ ($1.45\,M_\odot$) to $\mathbf{4.48\times 10^5\,\mathrm{K}}$ ($1.65\,M_\odot$) and $\mathbf{3.47\times 10^5\,\mathrm{K}}$ ($1.80\,M_\odot$)---a $\mathbf{4.65\times}$ temperature separation that brackets Vela ($6.8\times 10^5\,\mathrm{K}$) and ultra-cold middle-aged neutron stars ($< 2.1\times 10^5\,\mathrm{K}$ at $10^5\,\mathrm{yr}$). Zero-neutrino controls keep $L_\nu = 0$ identically.
+\end{enumerate}
+
+\begin{table}[t]
+\caption{1D GR redshifted cooling temperatures $T_{\rm eff}^\infty$ [$10^5\,\mathrm{K}$] (Fe envelope) on \texttt{Bridge8-Soft} + $\Delta(1232)$ (\texttt{Frontier 57}).}
+\label{tab:cooling}
+\begin{ruledtabular}
+{\scriptsize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{cccccc}
+$M$ [$M_\odot$] & dUrca & $330\,\mathrm{yr}$ (Cas A) & $11\,\mathrm{kyr}$ (Vela) & $110\,\mathrm{kyr}$ & $1\,\mathrm{Myr}$ \\
+\hline
+$1.20$ & No & $21.0$ & $16.3$ & $11.4$ & $0.24$ \\
+$1.45$ & No & $\mathbf{21.2}$ & $16.2$ & $11.1$ & $0.27$ \\
+$1.60$ & No & $21.2$ & $16.0$ & $10.9$ & $0.29$ \\
+$1.65$ & Yes & $\mathbf{5.8}$ & $4.48$ & $2.48$ & $0.15$ \\
+$1.80$ & Yes & $4.3$ & $\mathbf{3.47}$ & $2.07$ & $0.16$ \\
+$2.00$ & Yes & $3.2$ & $2.30$ & $1.48$ & $0.16$ \\
+\end{tabular}}
+\end{ruledtabular}
+\end{table}
+
+\section{The Hyperon Puzzle: $\Delta(1232)$ Quartet vs.\ $\phi(1020)$ Meson}\label{sec:hyperons}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2_paper23_hyperon_delta_phi_puzzle.pdf}
+\caption{(a)~Maximum neutron-star mass $M_{\max}$ vs.\ hidden-strangeness $\phi(1020)$ vector coupling scale $\alpha_\phi = g_{\phi Y}/g_{\phi Y}^{\rm SU(6)}$ for 12-baryon $N+\Delta+\Lambda,\Sigma,\Xi$ matter (\texttt{Frontier 56}). While $\Delta$ + SU(6) $\phi(1020)$ ($\alpha_\phi=1$) improves $M_{\max}$ from $1.646$ to $1.860\,M_\odot$, reaching the PSR~J0740+6620 band requires $\alpha_\phi \ge 2.35$ ($2.004\,M_\odot$) or $\alpha_\phi = 4.0$ ($2.051\,M_\odot$). (b)~$\Delta^-$ lowers $\mu_e(4\,n_0)$ from $184$ to $154\,\mathrm{MeV}$, shifting the $\Xi^-$ threshold from $2.84$ to $3.69\,n_0$.}
+\label{fig:p23_hyperons}
+\end{figure*}
+
+A standard critique of $\Delta(1232)$ models is whether strange baryons ($\Lambda, \Sigma^{-,0,+}, \Xi^{-,0}$) soften the core below the $2.08\,M_\odot$ pulsar limit~\cite{Drago2014b,Lonardoni2015}. In \texttt{Frontier 56}, we solve the full 12-baryon $\beta$-equilibrated RMF system (7 coupled field and chemical-potential equations to Gibbs--Duhem accuracy $< 10^{-10}$, with $n_Y(n \le n_0) = 0$) including PDG hyperon masses, SU(6) $\omega/\rho$ couplings ($x_{\omega\Lambda}=x_{\omega\Sigma}=2/3$, $x_{\omega\Xi}=1/3$, $x_{\rho\Sigma}=x_{\rho\Xi}=1$), and zero-parameter analytical scalar calibration at $n_0$ to empirical hypernuclear optical potentials ($U_\Lambda = -28$, $U_\Sigma = +30$, $U_\Xi = -14\,\mathrm{MeV}$):
+\begin{equation}
+x_{\sigma Y} = \frac{x_{\omega Y} g_\omega A_0(n_0) - U_Y(n_0)}{\Phi_s(n_0)},
+\end{equation}
+together with the hidden-strangeness vector meson $\phi(1020)$ ($m_\phi = 1019.461\,\mathrm{MeV}$) scaled by $\alpha_\phi \ge 0$ relative to exact SU(6) ($g_{\phi\Lambda}=g_{\phi\Sigma}=-\frac{\sqrt{2}}{3}g_\omega\alpha_\phi$, $g_{\phi\Xi}=-\frac{2\sqrt{2}}{3}g_\omega\alpha_\phi$).
+
+All branches remain strictly monotonic and causal ($c_s^2 \le 0.377$ everywhere). Comparing the branches (Table~\ref{tab:hyperons}, Fig.~\ref{fig:p23_hyperons}) reveals a two-part physical answer:
+\begin{itemize}
+\item \emph{Real $\Delta$ hyperon shielding:} Replacing neutrons with $\Delta^-$ above $1.41\,n_0$ suppresses $\mu_e(4\,n_0)$ from $184.0$ to $153.6\,\mathrm{MeV}$, which pushes the $\Xi^-$ onset upward by $+0.84\,n_0$ ($2.84 \to \mathbf{3.69\,n_0}$) and delays $\Lambda$ onset ($2.38 \to 2.59\,n_0$), lifting $M_{\max}$ by $\approx +0.03\,M_\odot$ relative to $\Delta$-free hyperonic matter.
+\item \emph{Honest SU(6) shortfall and super-SU(6) requirement:} Without $\phi(1020)$, hyperons crush $M_{\max}$ to $1.646\,M_\odot$ ($1.682\,M_\odot$ with $\Delta$). Turning on exact SU(6) $\phi(1020)$ repulsion ($\alpha_\phi = 1.0$) lifts $M_{\max}$ to $1.831\,M_\odot$ ($N{+}Y$) and $\mathbf{1.860\,M_\odot}$ ($N{+}\Delta{+}Y$, or $1.855\,M_\odot$ at $U_\Lambda = -30\,\mathrm{MeV}$), leaving it honestly below $2.0\,M_\odot$. Overcoming the hyperon puzzle simultaneously with $\Delta(1232)$ requires breaking SU(6) to $\alpha_\phi \ge \mathbf{2.35}$ ($M_{\max} = 2.004\,M_\odot$) or $\alpha_\phi = \mathbf{4.0}$ ($M_{\max} = 2.051\,M_\odot$), consistent with chiral effective-field and three-body $YNN$ stiffening conclusions~\cite{Weissenborn2012,Lonardoni2015,Ribes2019}. Note that because hyperons appear only above $2.59\,n_0$, $R(1.44) = 12.24\text{--}12.25\,\mathrm{km}$ remains completely unaffected across all $\alpha_\phi$.
+\end{itemize}
+
+\begin{table*}[t]
+\caption{12-baryon $\beta$-equilibrated EOS sequences with $\Delta(1232)$ and hidden-strangeness $\phi(1020)$ on \texttt{Bridge8-Soft} (\texttt{Frontier 56}).}
+\label{tab:hyperons}
+\begin{ruledtabular}
+{\small
+\begin{tabular}{lccccccc}
+Branch ($\alpha_\phi$) & $M_{\max}$ [$M_\odot$] & $R(1.44)$ [km] & $n_{\rm onset}(\Lambda)$ [$n_0$] & $n_{\rm onset}(\Xi^-)$ [$n_0$] & $\mu_e(4n_0)$ [MeV] & $f_Y(4n_0)$ & $\max(c_s^2)$ \\
+\hline
+$N$ only (control) & $2.096$ & $12.75$ & --- & --- & $233.9$ & $0$ & $0.431$ \\
+$N+\Delta$ (control) & $2.086$ & $12.25$ & --- & --- & $174.1$ & $0$ & $0.443$ \\
+$N+Y$ ($\alpha_\phi=0$) & $1.646$ & $12.75$ & $2.28$ & $2.78$ & $157.8$ & $0.303$ & $0.415$ \\
+$N+Y$ SU(6) ($\alpha_\phi=1$) & $1.831$ & $12.75$ & $2.38$ & $2.84$ & $184.0$ & $0.207$ & $0.376$ \\
+$N+\Delta+Y$ ($\alpha_\phi=0$) & $1.682$ & $12.24$ & $2.50$ & $3.47$ & $132.3$ & $0.274$ & $0.377$ \\
+$N+\Delta+Y$ SU(6) ($\alpha_\phi=1$) & $1.860$ & $12.24$ & $2.59$ & $\mathbf{3.69}$ & $\mathbf{153.6}$ & $0.192$ & $0.377$ \\
+$N+\Delta+Y$ ($\alpha_\phi=2.35$) & $\mathbf{2.004}$ & $12.25$ & $2.59$ & $4.44$ & $169.3$ & $0.090$ & $0.377$ \\
+$N+\Delta+Y$ ($\alpha_\phi=4.00$) & $\mathbf{2.051}$ & $12.25$ & $2.62$ & $5.34$ & $173.3$ & $0.036$ & $0.402$ \\
+\end{tabular}}
+\end{ruledtabular}
+\end{table*}
+
+\section{Conclusions and Data Availability}\label{sec:concl}
+
+Across hot post-merger dynamics, isolated neutron-star thermal evolution, and hyperonic composition on \texttt{Bridge8-Soft} + $\Delta(1232)$, two sharp positive signatures and one quantitative compositional boundary emerge: (1)~$\Delta(1232)$ amplifies $1.5\,n_0$ post-merger bulk viscosity by $3.76\text{--}5.53\times$ ($\tau_{\rm damp} = 6.90\,\mathrm{ms}$) while buffering deep-core dissipation; (2)~full 1D GR cooling reproduces Cassiopeia~A ($2.12\times 10^6\,\mathrm{K}$) at $1.45\,M_\odot$ and splits slow and fast coolers by $4.65\times$ across $M_{\rm dUrca}=1.631\,M_\odot$; and (3)~while $\Delta^-$ delays $\Xi^-$ onset to $3.69\,n_0$, sustaining $M_{\max}\ge 2.00\,M_\odot$ alongside hyperons requires super-SU(6) $\phi(1020)$ repulsion ($\alpha_\phi \ge 2.35\text{--}4.0$).
+
+\paragraph*{Data and Code Availability.}
+All deterministic verification scripts, JSON outputs, and automated pytest regression gates (\texttt{evidence\_weight = 0.0}) are publicly archived at \url{https://github.com/infosave2007/vmf} (modules \texttt{nvg\_frontier56\_...} and \texttt{nvg\_frontier57\_...}).
+
+\begin{thebibliography}{99}
+\bibitem{KirichenkoPaper19} O.~Kirichenko, ``Joint neutron-star and nuclear symmetry-energy constraints, Type-II Abelian--Higgs core stabilization, and thermal QCD crossover curvature in a two-condensate effective theory,'' Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24841537}{doi:10.5281/zenodo.24841537}.
+\bibitem{KirichenkoPaper20} O.~Kirichenko, ``Eliminating isovector mixing via density-dependent relativistic Hartree--Fock exchange and microphysical $\Delta(1232)$ isobar signatures in neutron-star cooling and hot binary mergers,'' Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24856012}{doi:10.5281/zenodo.24856012}.
+\bibitem{Mauviard2025} L.~Mauviard \emph{et al.}, ``A NICER view of the 1.4 solar-mass edge-on pulsar PSR~J0614$-$3329,'' \emph{Astrophys.\ J.} (2025), \href{https://arxiv.org/abs/2506.14883}{arXiv:2506.14883}.
+\bibitem{Fonseca2021} E.~Fonseca \emph{et al.}, ``Refined mass and geometric measurements of the high-mass PSR~J0740+6620,'' \emph{Astrophys.\ J.\ Lett.} \textbf{915}, L12 (2021), \href{https://doi.org/10.3847/2041-8213/ac03b8}{doi:10.3847/2041-8213/ac03b8}.
+\bibitem{Abbott2019} B.~P.~Abbott \emph{et al.} (LIGO Scientific and Virgo), ``Properties of the binary neutron star merger GW170817,'' \emph{Phys.\ Rev.\ X} \textbf{9}, 011001 (2019), \href{https://doi.org/10.1103/PhysRevX.9.011001}{doi:10.1103/PhysRevX.9.011001}.
+\bibitem{Drago2014} A.~Drago, A.~Lavagno, G.~Pagliara, and D.~Pigato, ``Early appearance of $\Delta$ isobars in neutron stars,'' \emph{Phys.\ Rev.\ C} \textbf{90}, 065809 (2014), \href{https://doi.org/10.1103/PhysRevC.90.065809}{doi:10.1103/PhysRevC.90.065809}.
+\bibitem{Drago2014b} A.~Drago, A.~Lavagno, and G.~Pagliara, ``Can very compact and very massive neutron stars both exist?,'' \emph{Phys.\ Rev.\ D} \textbf{89}, 043014 (2014), \href{https://doi.org/10.1103/PhysRevD.89.043014}{doi:10.1103/PhysRevD.89.043014}.
+\bibitem{Li2018} J.~J.~Li, A.~Sedrakian, and F.~Weber, ``Competition between delta isobars and hyperons and properties of compact stars,'' \emph{Phys.\ Lett.\ B} \textbf{783}, 234--240 (2018), \href{https://doi.org/10.1016/j.physletb.2018.06.051}{doi:10.1016/j.physletb.2018.06.051}.
+\bibitem{Bauswein2012} A.~Bauswein, H.-T.~Janka, K.~Hebeler, and A.~Schwenk, ``Equation-of-state dependence of the gravitational-wave signal from the ring-down phase of neutron-star mergers,'' \emph{Phys.\ Rev.\ D} \textbf{86}, 063001 (2012), \href{https://doi.org/10.1103/PhysRevD.86.063001}{doi:10.1103/PhysRevD.86.063001}.
+\bibitem{AlfordHarris2018} M.~G.~Alford and S.~P.~Harris, ``Beta equilibrium in neutron star mergers,'' \emph{Phys.\ Rev.\ C} \textbf{98}, 065806 (2018), \href{https://doi.org/10.1103/PhysRevC.98.065806}{doi:10.1103/PhysRevC.98.065806}.
+\bibitem{AlfordHarris2019} M.~G.~Alford and S.~P.~Harris, ``Damping of density oscillations in neutrino-transparent nuclear matter,'' \emph{Phys.\ Rev.\ C} \textbf{100}, 035803 (2019), \href{https://doi.org/10.1103/PhysRevC.100.035803}{doi:10.1103/PhysRevC.100.035803}.
+\bibitem{Haensel2000} P.~Haensel, K.~P.~Levenfish, and D.~G.~Yakovlev, ``Bulk viscosity in superfluid neutron star cores.~I.~Direct Urca processes in $npe\mu$ matter,'' \emph{Astron.\ Astrophys.} \textbf{357}, 1157--1169 (2000), \href{https://arxiv.org/abs/astro-ph/0004183}{astro-ph/0004183}.
+\bibitem{Yakovlev2001} D.~G.~Yakovlev, A.~D.~Kaminker, O.~Y.~Gnedin, and P.~Haensel, ``Neutrino emission from neutron stars,'' \emph{Phys.\ Rep.} \textbf{354}, 1--155 (2001), \href{https://doi.org/10.1016/S0370-1573(00)00131-9}{doi:10.1016/S0370-1573(00)00131-9}.
+\bibitem{Yakovlev2004} D.~G.~Yakovlev and C.~J.~Pethick, ``Neutron star cooling,'' \emph{Annu.\ Rev.\ Astron.\ Astrophys.} \textbf{42}, 169--210 (2004), \href{https://doi.org/10.1146/annurev.astro.42.053102.134013}{doi:10.1146/annurev.astro.42.053102.134013}.
+\bibitem{Page2004} D.~Page, J.~M.~Lattimer, M.~Prakash, and A.~W.~Steiner, ``Minimal cooling of neutron stars: A new paradigm,'' \emph{Astrophys.\ J.\ Suppl.\ Ser.} \textbf{155}, 623--650 (2004), \href{https://doi.org/10.1086/424844}{doi:10.1086/424844}.
+\bibitem{Page2011} D.~Page, M.~Prakash, J.~M.~Lattimer, and A.~W.~Steiner, ``Rapid cooling of the neutron star in Cassiopeia~A triggered by neutron superfluidity in dense matter,'' \emph{Phys.\ Rev.\ Lett.} \textbf{106}, 081101 (2011), \href{https://doi.org/10.1103/PhysRevLett.106.081101}{doi:10.1103/PhysRevLett.106.081101}.
+\bibitem{HoHeinke2009} W.~C.~G.~Ho and C.~O.~Heinke, ``A neutron star with a carbon atmosphere in the Cassiopeia~A supernova remnant,'' \emph{Nature} \textbf{462}, 71--73 (2009), \href{https://doi.org/10.1038/nature08525}{doi:10.1038/nature08525}.
+\bibitem{Gudmundsson1983} E.~H.~Gudmundsson, C.~J.~Pethick, and R.~I.~Epstein, ``Structure of neutron star envelopes,'' \emph{Astrophys.\ J.} \textbf{272}, 286--300 (1983), \href{https://doi.org/10.1086/161292}{doi:10.1086/161292}.
+\bibitem{Potekhin1997} A.~Y.~Potekhin, G.~Chabrier, and D.~G.~Yakovlev, ``Internal temperatures and cooling of neutron stars with accreted envelopes,'' \emph{Astron.\ Astrophys.} \textbf{323}, 415--428 (1997), \href{https://arxiv.org/abs/astro-ph/9706148}{astro-ph/9706148}.
+\bibitem{Punturo2010} M.~Punturo \emph{et al.}, ``The Einstein Telescope: A third-generation gravitational wave observatory,'' \emph{Class.\ Quantum Grav.} \textbf{27}, 194002 (2010), \href{https://doi.org/10.1088/0264-9381/27/19/194002}{doi:10.1088/0264-9381/27/19/194002}.
+\bibitem{Schaffner1996} J.~Schaffner and I.~N.~Mishustin, ``Hyperon-rich matter in neutron stars,'' \emph{Phys.\ Rev.\ C} \textbf{53}, 1416--1429 (1996), \href{https://doi.org/10.1103/PhysRevC.53.1416}{doi:10.1103/PhysRevC.53.1416}.
+\bibitem{Weissenborn2012} S.~Weissenborn, D.~Chatterjee, and J.~Schaffner-Bielich, ``Hyperons and massive neutron stars: Vector repulsion and SU(3) symmetry,'' \emph{Phys.\ Rev.\ C} \textbf{85}, 065802 (2012), \href{https://doi.org/10.1103/PhysRevC.85.065802}{doi:10.1103/PhysRevC.85.065802}.
+\bibitem{Lonardoni2015} D.~Lonardoni, A.~Lovato, S.~Gandolfi, and F.~Pederiva, ``Hyperon puzzle: Hints from quantum Monte Carlo calculations,'' \emph{Phys.\ Rev.\ Lett.} \textbf{114}, 092301 (2015), \href{https://doi.org/10.1103/PhysRevLett.114.092301}{doi:10.1103/PhysRevLett.114.092301}.
+\bibitem{Ribes2019} P.~Ribes, \`A.~Ramos, L.~Tolos, C.~Gonzalez-Boquera, and M.~Centelles, ``Interplay between $\Delta$ particles and hyperons in neutron stars,'' \emph{Astrophys.\ J.} \textbf{883}, 168 (2019), \href{https://doi.org/10.3847/1538-4357/ab3a93}{doi:10.3847/1538-4357/ab3a93}.
+\end{thebibliography}
+
+\end{document}

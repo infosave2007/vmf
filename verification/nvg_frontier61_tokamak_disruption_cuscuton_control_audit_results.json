@@ -1,0 +1,154 @@
+{
+  "evidence_weight": 0.0,
+  "frontier_id": "FRONTIER61_TOKAMAK_DISRUPTION_CUSCUTON_CONTROL",
+  "gates": {
+    "G1_negative_controls_exact": true,
+    "G2_kappasig2_beats_rms_early_disruption_warning": true,
+    "G3_cuscuton_cuts_elm_coil_spike_and_wall_excursion": true,
+    "all_gates_passed": true
+  },
+  "observed_likelihood": null,
+  "part_a_disruption_precursor": {
+    "negative_control_gaussian_AUC": {
+      "ExcessKurtosis": 0.5243,
+      "RMS": 0.4785
+    },
+    "snr_benchmarks": {
+      "SNR_-3dB": {
+        "early_warning_lead_80pctTPR_ms": {
+          "KappaSig2": 20.0,
+          "RMS": 0.0
+        },
+        "lead_time_scan": [
+          {
+            "ExcessKurtosis_ROC_AUC": 0.7815,
+            "KappaSig2_ROC_AUC": 0.7791,
+            "RMS_ROC_AUC": 0.4355,
+            "TPR_at_5pctFPR_KappaSig2": 0.41,
+            "TPR_at_5pctFPR_RMS": 0.04,
+            "lead_before_TQ_ms": 50.0
+          },
+          {
+            "ExcessKurtosis_ROC_AUC": 0.9186,
+            "KappaSig2_ROC_AUC": 0.9179,
+            "RMS_ROC_AUC": 0.413,
+            "TPR_at_5pctFPR_KappaSig2": 0.69,
+            "TPR_at_5pctFPR_RMS": 0.02,
+            "lead_before_TQ_ms": 35.0
+          },
+          {
+            "ExcessKurtosis_ROC_AUC": 0.9989,
+            "KappaSig2_ROC_AUC": 0.9994,
+            "RMS_ROC_AUC": 0.9035,
+            "TPR_at_5pctFPR_KappaSig2": 1.0,
+            "TPR_at_5pctFPR_RMS": 0.56,
+            "lead_before_TQ_ms": 20.0
+          },
+          {
+            "ExcessKurtosis_ROC_AUC": 0.9995,
+            "KappaSig2_ROC_AUC": 0.9998,
+            "RMS_ROC_AUC": 0.9556,
+            "TPR_at_5pctFPR_KappaSig2": 1.0,
+            "TPR_at_5pctFPR_RMS": 0.73,
+            "lead_before_TQ_ms": 10.0
+          }
+        ]
+      },
+      "SNR_-6dB": {
+        "early_warning_lead_80pctTPR_ms": {
+          "KappaSig2": 10.0,
+          "RMS": 0.0
+        },
+        "lead_time_scan": [
+          {
+            "ExcessKurtosis_ROC_AUC": 0.5847,
+            "KappaSig2_ROC_AUC": 0.5864,
+            "RMS_ROC_AUC": 0.5004,
+            "TPR_at_5pctFPR_KappaSig2": 0.12,
+            "TPR_at_5pctFPR_RMS": 0.08,
+            "lead_before_TQ_ms": 50.0
+          },
+          {
+            "ExcessKurtosis_ROC_AUC": 0.6712,
+            "KappaSig2_ROC_AUC": 0.6723,
+            "RMS_ROC_AUC": 0.453,
+            "TPR_at_5pctFPR_KappaSig2": 0.2,
+            "TPR_at_5pctFPR_RMS": 0.02,
+            "lead_before_TQ_ms": 35.0
+          },
+          {
+            "ExcessKurtosis_ROC_AUC": 0.9176,
+            "KappaSig2_ROC_AUC": 0.92,
+            "RMS_ROC_AUC": 0.8032,
+            "TPR_at_5pctFPR_KappaSig2": 0.76,
+            "TPR_at_5pctFPR_RMS": 0.29,
+            "lead_before_TQ_ms": 20.0
+          },
+          {
+            "ExcessKurtosis_ROC_AUC": 0.9579,
+            "KappaSig2_ROC_AUC": 0.9615,
+            "RMS_ROC_AUC": 0.8603,
+            "TPR_at_5pctFPR_KappaSig2": 0.88,
+            "TPR_at_5pctFPR_RMS": 0.27,
+            "lead_before_TQ_ms": 10.0
+          }
+        ]
+      }
+    }
+  },
+  "part_b_vde_elm_cuscuton_control": {
+    "cuscuton_vs_hardclamp_displacement_reduction_x": 1.254585642554372,
+    "cuscuton_vs_linear_coil_energy_reduction_x": 130.51354438085573,
+    "cuscuton_vs_linear_peak_effort_reduction_x": 12.034198620489573,
+    "elm_spike_comparison": {
+      "Cuscuton_PD": {
+        "final_z_mm": 2.4665824191471567e-05,
+        "max_wall_displacement_mm": 3.016102348764518,
+        "peak_coil_effort_m_s2": 44.758670062269715,
+        "post_elm_coil_energy_int_u2_dt": 4.190879496147971,
+        "post_elm_displacement_mm": 0.6896509914366572
+      },
+      "HardClamp_PD": {
+        "final_z_mm": 0.00021530667628809485,
+        "max_wall_displacement_mm": 3.0161005331444364,
+        "peak_coil_effort_m_s2": 110.0,
+        "post_elm_coil_energy_int_u2_dt": 27.066001530087718,
+        "post_elm_displacement_mm": 0.8652262322298182
+      },
+      "Linear_PD": {
+        "final_z_mm": 0.0013105402922803655,
+        "max_wall_displacement_mm": 5.976579907339145,
+        "peak_coil_effort_m_s2": 538.6347255183141,
+        "post_elm_coil_energy_int_u2_dt": 546.9665371153266,
+        "post_elm_displacement_mm": 5.976579907339145
+      }
+    },
+    "negative_control_zero_disturbance": {
+      "Cuscuton_PD": {
+        "final_z_mm": 0.0,
+        "max_wall_displacement_mm": 0.0,
+        "peak_coil_effort_m_s2": 0.0,
+        "post_elm_coil_energy_int_u2_dt": 0.0,
+        "post_elm_displacement_mm": 0.0
+      },
+      "HardClamp_PD": {
+        "final_z_mm": 0.0,
+        "max_wall_displacement_mm": 0.0,
+        "peak_coil_effort_m_s2": 0.0,
+        "post_elm_coil_energy_int_u2_dt": 0.0,
+        "post_elm_displacement_mm": 0.0
+      },
+      "Linear_PD": {
+        "final_z_mm": 0.0,
+        "max_wall_displacement_mm": 0.0,
+        "peak_coil_effort_m_s2": 0.0,
+        "post_elm_coil_energy_int_u2_dt": 0.0,
+        "post_elm_displacement_mm": 0.0
+      }
+    }
+  },
+  "schema_version": "nvg_frontier61_tokamak_disruption_cuscuton_control_audit.v1",
+  "source_path": "/Users/oleg/Documents/NVG-Research/verification/nvg_frontier61_tokamak_disruption_cuscuton_control_audit.py",
+  "source_sha256": "a3a984cfb40d2941ccdf26739d53cd2b7d9a72cc64b9e9f12aaf4ad5aec0e375",
+  "status": "PASS_TOKAMAK_DISRUPTION_CUSCUTON_CONTROL_ZERO_EVIDENCE"
+}

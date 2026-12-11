@@ -1,0 +1,92 @@
+{
+  "evidence_weight": 0.0,
+  "frontier_id": "FRONTIER130_LINDBLAD_EINSELECTION_T2_FLOOR",
+  "gates": {
+    "G1_negative_control_gamma0_preserves_purity_coherence_and_zero_entropy": true,
+    "G2_lindblad_einselection_preserves_unequal_born_weights_and_cptp": true,
+    "G3_hardware_t2_hierarchy_honest_qubit_nogo_and_1um_nb_window": true,
+    "all_gates_passed": true
+  },
+  "honest_verdict": [
+    "Exact Lindblad master equation verified: unequal Born pointer weights (0.70, 0.30) remain conserved to 1.11e-16, off-diagonal coherence decays as exp(-2 gamma t) (err 1.26e-08), and S_vN converges to Shannon 0.61086 (while gamma=0 preserves purity = 1.00000).",
+    "Honest hardware verdict: superconducting transmons (T2_DP = 3.2e+14 s) and trapped ions (1.6e+11 s) are completely blind to DP collapse; laserless 1 um Meissner Nb microspheres predict T2_DP = 3.85 ms inside cryogenic windows."
+  ],
+  "lindblad_einselection_70_30": {
+    "S_vN_final": 0.6108643020381005,
+    "S_vN_vs_Shannon_err": 1.6793011425875193e-11,
+    "Shannon_exact": 0.6108643020548935,
+    "T_final": 4.0,
+    "coherence_0": 0.45825756949558405,
+    "coherence_analytic_final": 2.815631819500928e-06,
+    "coherence_final": 2.8156317839817946e-06,
+    "coherence_rel_err": 1.2614978049047144e-08,
+    "gamma": 1.5,
+    "max_born_weight_drift": 1.1102230246251565e-16,
+    "max_trace_err": 2.220446049250313e-16,
+    "min_eigenvalue": 4.2188474935755955e-17,
+    "monotone_entropy": true,
+    "p0": 0.7,
+    "p1": 0.30000000000000004,
+    "purity_final": 0.5800000000158557
+  },
+  "negative_control_unitary": {
+    "S_vN_final": 6.48481056682738e-11,
+    "S_vN_vs_Shannon_err": 0.6108643019900454,
+    "Shannon_exact": 0.6108643020548935,
+    "T_final": 4.0,
+    "coherence_0": 0.45825756949558405,
+    "coherence_analytic_final": 0.45825756949558405,
+    "coherence_final": 0.4582575694930374,
+    "coherence_rel_err": 5.5572013282580905e-12,
+    "gamma": 0.0,
+    "max_born_weight_drift": 1.1102230246251565e-16,
+    "max_trace_err": 2.220446049250313e-16,
+    "min_eigenvalue": 4.2188474935755955e-17,
+    "monotone_entropy": true,
+    "p0": 0.7,
+    "p1": 0.30000000000000004,
+    "purity_final": 0.9999999999953322
+  },
+  "observed_likelihood": null,
+  "quantum_hardware_t2_bounds": [
+    {
+      "DP_dominant_over_lab": false,
+      "Gamma_DP_Hz": 3.1644596851576967e-15,
+      "T2_DP_limit_s": 316009713977495.75,
+      "lab_T2_s": 0.0005,
+      "platform": "Superconducting_Transmon_Qubit"
+    },
+    {
+      "DP_dominant_over_lab": false,
+      "Gamma_DP_Hz": 6.1255838487859e-12,
+      "T2_DP_limit_s": 163249744789.33978,
+      "lab_T2_s": 10.0,
+      "platform": "Trapped_171Yb_Ion"
+    },
+    {
+      "DP_dominant_over_lab": false,
+      "Gamma_DP_Hz": 0.0012856313652083876,
+      "T2_DP_limit_s": 777.8279428006257,
+      "lab_T2_s": 0.01,
+      "platform": "Optical_SiO2_100nm_Sphere"
+    },
+    {
+      "DP_dominant_over_lab": true,
+      "Gamma_DP_Hz": 259.96723720115773,
+      "T2_DP_limit_s": 0.0038466385640211227,
+      "lab_T2_s": 0.1,
+      "platform": "Cryo_Meissner_Nb_1um_Sphere_F111"
+    },
+    {
+      "DP_dominant_over_lab": false,
+      "Gamma_DP_Hz": 232.41342513043833,
+      "T2_DP_limit_s": 0.0043026774354311325,
+      "lab_T2_s": 0.001,
+      "platform": "Cryo_10um_Nb_Membrane"
+    }
+  ],
+  "schema_version": "nvg_frontier130_lindblad_pointer_einselection_qubit_t2_floor_audit.v1",
+  "source_path": "verification/nvg_frontier130_lindblad_pointer_einselection_qubit_t2_floor_audit.py",
+  "source_sha256": "5fc2a9c35ca4426b7f8f68756e8d10842aa8815aacb4dfbc9a0be90b0cdf1662",
+  "status": "PASS_LINDBLAD_EINSELECTION_T2_FLOOR_ZERO_EVIDENCE"
+}
