@@ -1,0 +1,108 @@
+{
+ "g_s": {
+  "m_p/W0": 1.0922841538533177,
+  "M_N(939)/W0": 1.0931315483119908,
+  "m_W_MeV": 1244.8092624976728,
+  "note": "g_s is defined as M_N/W0: a calibration, not a prediction"
+ },
+ "yukawa": {
+  "ranges": {
+   "W_scalar_1245": {
+    "range_fm": 0.15851985227364815,
+    "exponent_at_a0_e^-x": 333823.9364426715,
+    "exponent_at_muH_a_mu": 1796.2894814724154
+   },
+   "omega_vector_782.6": {
+    "range_fm": 0.25214283209813443,
+    "exponent_at_a0_e^-x": 209872.00250731036,
+    "exponent_at_muH_a_mu": 1129.3104819767038
+   },
+   "Walecka_sigma_500": {
+    "range_fm": 0.3946539608,
+    "exponent_at_a0_e^-x": 134086.38033945207,
+    "exponent_at_muH_a_mu": 721.511935839959
+   },
+   "Walecka_sigma_550": {
+    "range_fm": 0.358776328,
+    "exponent_at_a0_e^-x": 147495.01837339727,
+    "exponent_at_muH_a_mu": 793.663129423955
+   },
+   "light_scalar_23MeV": {
+    "range_fm": 8.579433930434783,
+    "exponent_at_a0_e^-x": 6167.973495614794,
+    "exponent_at_muH_a_mu": 33.18954904863811
+   },
+   "light_scalar_198MeV": {
+    "range_fm": 0.996600911111111,
+    "exponent_at_a0_e^-x": 53098.20661442302,
+    "exponent_at_muH_a_mu": 285.7187265926238
+   }
+  },
+  "a0_fm": 52917.7210903,
+  "muonic_bohr_radius_fm": 284.7475432437153,
+  "g_omega^2/4pi": 8.149879001895302,
+  "tree_level_lepton_coupling": 0.0,
+  "note": "W and A couple to nucleons/baryon current only; electron and muon couplings are zero in the action, so the tree-level e-p and mu-p shift is exactly 0"
+ },
+ "finite_size": {
+  "H_1S_kHz_rp0.84075": 1105.4417912952222,
+  "H_1S_kHz_difference_0.8775_vs_0.84075": 98.75198250654728,
+  "H_1S2S_measured_uncertainty_Hz": 10,
+  "muH_2S_meV_rp0.84075": 3.6738747717061986,
+  "muH_coeff_meV_per_fm2_leading": 5.197453312026017,
+  "muH_puzzle_difference_meV": 0.3281967626370346,
+  "muH_Lamb_exp_uncertainty_meV": 0.0023
+ },
+ "hypothetical_eps_mixing": {
+  "delta_r2_allowed_fm2": 0.00107616,
+  "eps_max_if_A_mixes_with_photon": 8.441884897638113e-05,
+  "VMD_omega_pole_r2_fm2": 0.3814560466708081,
+  "VMD_r_fm": 0.6176212809406812,
+  "note": "a vector of 782.6 MeV acts as a contact term, indistinguishable from r_p in both H and muH; with VMD it is the standard omega pole already inside the measured proton form factor"
+ },
+ "Darwin_term_1S": {
+  "eV": 0.000724521587996027,
+  "GHz": 175.18854054326746,
+  "note": "ZB is unobservable for a free electron; in the atom it appears as the Darwin contact term (Dirac/QED, not NVG)"
+ },
+ "H_1S_F1_hyperfine": {
+  "lifetime_s": 347133600000000.0,
+  "memory_horizon_laps": 2.284029366187887e+30,
+  "lap_s": 1.519829846055685e-16
+ },
+ "H_2s_two_photon": {
+  "Gamma_s^-1": 8.2290823,
+  "lifetime_s": 0.12152023318566155,
+  "script_value": 0.1222
+ },
+ "Lya_reduced_mass": {
+  "NR_reduced_mass_Hz": 2466038423686932.5,
+  "script_Hz": 2467381470188118.0,
+  "measured_1S2P_Hz_approx": 2466000000000000.0
+ },
+ "Rydberg_wavepacket_period_n50_s": 1.8997872500000002e-11,
+ "cuscuton_clocks": {
+  "x0": 2.6e-46,
+  "H0_per_yr": 6.893079993505647e-11,
+  "drift_if_W0_tracked_x_per_yr": 5.376602394934405e-56,
+  "mu_dot_bound_per_yr": 3.6e-17,
+  "redshift_correction_Earth_surface": 3.619862785027765e-55,
+  "PPN_preferred_frame_order_x0_U_wcmb2": 3.905328284342968e-60,
+  "clock_fractional_precision_today": 1e-18,
+  "note": "cuscuton couples to atoms only through the metric (and is not derived from the NVG action); no channel changes W0 or alpha"
+ },
+ "LV": {
+  "b_n_GeV": 1e-33,
+  "b_n_over_mp": 1.0660980810234543e-33,
+  "margin_as_in_script": 4100377234705.5933,
+  "note": "b is CPT-odd spin coupling; a timelike-foliation field gives at most CPT-even c_mu nu ~ x0 u_mu u_nu (spin-independent); and minimal coupling gives only gravitational (PPN) effects ~x0*U"
+ },
+ "BH": {
+  "years": 7.134889129516679e+20,
+  "limit_surface_r_over_rs": [
+   0.67,
+   0.75
+  ],
+  "note": "inside the event horizon (r<r_s): no signal reaches outside observers; the lapse ratio is a foliation label, not an observable redshift"
+ }
+}
