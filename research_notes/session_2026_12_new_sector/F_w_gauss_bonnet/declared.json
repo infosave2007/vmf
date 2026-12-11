@@ -1,0 +1,54 @@
+{
+  "task": "F_w_gauss_bonnet: candidate F, curvature-gated melting of the NVG condensate W through a Gauss-Bonnet coupling",
+  "declared_at": "2026-12-11T16:46Z, before any F_w_gauss_bonnet script was written or run (only pencil estimates were made; they are listed under expectations_before_computation)",
+  "conventions": {
+    "signature": "(-,+,+,+) for all computations here (the NVG contract uses (+,-,-,-); the translation only flips the sign of the kinetic terms)",
+    "kappa": "kappa = 8 pi G / c^4; rho_c = U_W(0) = lambda W0^4/4 = 1.4292e11 MeV^4; ell^2 = 3/(kappa rho_c), ell = 2.2017 km; W0 = 859 MeV, lambda = 1.05",
+    "action": "S = Int sqrt(-g) [ R/(2 kappa) - (1/2)(dW)^2 - U(W) - (xi/2) W^2 GB ] + (rest of the NVG action, unchanged) + S_matter,  U = lambda (W^2 - W0^2)^2/4,  GB = R^2 - 4 R_mn R^mn + R_mnrs R^mnrs",
+    "relation_to_task_text": "the task writes -(eta/2)|Phi|^2 GB; with the contract normalisation Phi = W exp(i theta)/sqrt(2), |Phi|^2 = W^2/2, so eta = 2 xi (to be confirmed symbolically). xi is DEFINED by m_eff^2(W=0) = -lambda W0^2 + xi GB exactly (canonical W); sign: positive GB stabilises W = 0",
+    "scalar_GB_form": "f(W) GB with f(W) = -(xi/2) W^2; scalar equation box W = U'(W) + xi W GB",
+    "dimensionless": "w = W/W0, q = w^2, s = xi / (lambda W0^2 ell^4/24), g = s GB ell^4/24, u = ell^2 r_s/r^3 (anchor-map bridge variable), x = rho/rho_c, eps_kin = 4/(lambda W0^2 ell^2) (ratio of the canonical W kinetic term to the Gauss-Bonnet scale)"
+  },
+  "bootstrap": {
+    "statement": "the melted state W = 0 is de Sitter with rho_c (GR + cosmological constant exactly, because f(0) = 0); its GB invariant GB_dS is computed (expected 24/ell^4). Self-sustaining: m_eff^2(W=0) >= 0 in the core, i.e. s >= 1 (inequality, a derivation). Marginal: s = 1 exactly (a CONVENTION / structural principle 'minimal coupling for which a de Sitter core exists', not a derivation). This distinction is reported under C7.",
+    "primary": "s = 1",
+    "scan": "s in {0.5, 1, 2, 4}: every headline number is reported for the scan; s is NOT chosen after seeing which value passes. If some criterion can be met only for s != 1 this is reported as a second structural condition and C7 is marked accordingly (allowed by the round-3 rule only if the condition is a self-consistency condition of the core that does not depend on the mass of the hole)."
+  },
+  "criteria": {
+    "C1": "cosmological bounce at rho_c = U_W(0) with no new free number. Test: the Friedmann constraint of the W-GB system on flat FLRW with matter; does H = 0 at finite positive matter density exist; if nonsingular solutions exist (Kanti-Rizos-Tamvakis type), at which density; integrate the tracking branch from low density towards rho_c and report its fate. PASS iff a bounce (H = 0, dH/dt > 0) occurs at rho = rho_c within 1 percent for radiation. Emergent/loitering solutions or a bounce at another density = FAIL.",
+    "C2": "collapse of any mass ends with bounded Kretschmann, fate of the interior computed. Test: static spherically symmetric Einstein-W-GB solution in the limit eps_kin -> 0 (W algebraic, equivalent to R/(2 kappa) + F(GB)), integrated from the weak-field region through the horizon to the melting surface g = 1 for M = 3, 10, 1e6 Msun; junction to the W = 0 region (GR + Lambda, Schwarzschild-de Sitter with residual mass M'); Kretschmann at r -> 0; existence of a horizon versus mass; comparison with Hayward (ell = 2.2017 km, M_crit = 1.9369 Msun). Also the matter side: sign of GB inside collapsing matter (does the matter region melt at all). PASS iff the Kretschmann scalar is bounded on the whole solution for all three masses (residual mass M' = 0 within numerical accuracy, or another regular centre) AND the collapsing matter region is regularised. A singular Schwarzschild-de Sitter centre (M' != 0) = FAIL. If only the decoupling-limit profile and thin-wall balance are obtained, the verdict is OPEN and what is missing is stated.",
+    "C3": "exterior passes solar-system tests (Cassini, Mercury, LLR, GP-B, LAGEOS) and does not contradict EHT shadows / LIGO ringdowns of 10-100 Msun holes. Test: first-order (in the GB stress) correction to Schwarzschild from the tracking W profile; relative metric corrections at Earth surface, GP-B and LAGEOS orbits, Sun surface, Mercury, and at the horizon/light ring of 10 and 62 Msun. PASS iff all corrections are below the experimental accuracies (|gamma-1| < 2.3e-5; GP-B 0.28 percent; shadow/QNM 1 percent) AND flat space is exact at M = 0 AND the exterior W = W0 state is not destroyed by an instability on a time shorter than the age of the system (see C4-c; an unstable exterior makes C3 FAIL even if the static corrections are small).",
+    "C4": {
+      "statement": "no ghost and no gradient instability at linear order on FLRW and on the black-hole exterior, or an explicit justified EFT cutoff",
+      "tests": {
+        "a_tensor_FLRW": "G_T, F_T > 0 and c_T on FLRW along the tracking solution (direct second-order expansion in sympy)",
+        "b_scalar_FLRW": "G_S > 0 and c_s^2 >= 0 for the scalar mode in the radiation and matter eras with the fluid included (Horndeski formulas with matter; formula source: Kobayashi-Yamaguchi-Yokoyama 2011 and De Felice-Tsujikawa 2012, from memory, cross-checked on quintessence and against the minisuperspace Hessian)",
+        "c_kinetic_matrix_Weyl": "kinetic (velocity-Hessian) matrix of the homogeneous sector (W, shear) on a vacuum anisotropic background (Bianchi I / Kantowski-Sachs minisuperspace, exact), and independently the WKB effective dispersion of W after integrating out the graviton. Define Z = (mixing-induced kinetic term)/(canonical kinetic term) in the Weyl-dominated vacuum. PASS requires the kinetic matrix to keep the healthy signature at: Earth surface, Sun surface, neutron-star surface, horizons of 3, 10, 62, 1e6 Msun. If the signature flips, the growth rate is reported.",
+        "d_microscopic": "inside matter with W varying on the nuclear scale (NVG identity W^2 = W0^2 + q^2 A0^2/lambda, delta(w^2) ~ 7e-4 at n0): size of the GB term in the Einstein equations relative to the Einstein tensor, 4 s ell^2 |dd(w^2)| (exact coefficient to be derived). Reported; counts against C4/C3 if >> 1 with indefinite sign (effective sign flip of the tensor kinetic term)."
+      },
+      "pass_rule": "PASS iff a, b, c all pass. Any failure of a, b or c = FAIL (no EFT cutoff is available below the W mass, 1245 MeV, unless derived)."
+    },
+    "C5": "c_T = c within 1e-15 today: |c_T^2 - 1| from F_T/G_T with the cosmological tracking value of W today.",
+    "C6": "BBN: |delta H/H| at T = 1 MeV below 1e-3 (tracking solution in the radiation era, g_* = 10.75).",
+    "C7": "no new free number: count (i) s (bootstrap: derivation or convention), (ii) the choice of the invariant (GB rather than Kretschmann/Weyl^2) and of the function f(W) ~ W^2, (iii) anything else that had to be added. PASS iff nothing continuous is fixed by data or by hand; a convention-fixed s is reported as 'PASS with a declared convention'; a continuous number needed to rescue any other criterion = FAIL.",
+    "C8": {
+      "statement": "neutron stars: (i) delta W/W0 and the induced relative change of the omega mass (m_omega = q_phi W) and of the effective coupling g_omega/y at 2, 2.8, 4 n0, compared with the needed dip corridor 0.378-1.133 / 0.581-1.742 / 0.364-1.092 percent (T4_omega); evaluated with the local centre formula and along TW99 and Bridge8 star profiles; (ii) M_max and R(1.4) shifts versus GR for TW99 and Bridge8 from the modified TOV equations with the tracking W profile (first-order iteration on the GR background), with the EOS feedback of the shifted omega mass included for TW99 if the host exposes its vector pressure, otherwise bounded.",
+      "pass_rule": "PASS iff D(x) is inside the corridor at all three densities (sign and size) AND M_max stays >= 2.07 for TW99. If the shifts are below 1e-3 the sector is 'harmless but does not repair the nuclear cluster' and C8 = FAIL as a bridge (reported separately from 'does not spoil')."
+    },
+    "C9": "the W = 0 core is dynamically stable inside the core: m_eff^2(W=0) >= 0 and healthy kinetic sign there (no tachyon on the core time scale ell/c), including with a residual mass and with baryon density (the NVG no-go 'vector energy ~ W^-2 for g_omega n_B != 0' is re-examined). Also the W = W0 exterior (overlaps with C4-c). PASS iff both the core and the exterior are stable; core stable but exterior unstable = FAIL with the split reported."
+  },
+  "what_is_not_allowed": [
+    "choosing s, the sign of xi, the invariant or f(W) after seeing which choice passes",
+    "declaring C2 passed from the decoupling-limit profile alone",
+    "changing host EOS parameters, the crust or the likelihood",
+    "editing any file outside F_w_gauss_bonnet/, committing"
+  ],
+  "expectations_before_computation": [
+    "pencil estimate: tracking W gives w^2 = 1 - s GB ell^4/24; on Schwarzschild GB ell^4/12 = u^2, so w^2 = 1 - s u^2/2 and the melt is at u = sqrt(2/s): the anchor-map bridge variable u appears by itself; exterior corrections are expected ~ u^3 (negligible), flat space exact at M = 0",
+    "pencil estimate: the Friedmann constraint contains the GB term only as H^3 df/dt, so H = 0 needs zero total energy; a bounce is expected to be impossible (C1 FAIL expected)",
+    "pencil estimate: naive thin-wall matching gives a residual mass M' = M (1 - sqrt(s/2)) (singular centre for s = 1; zero for s = 2 in the decoupling limit); backreaction not yet included",
+    "pencil estimate: inside matter GB < 0, so W grows instead of melting; delta W/W0 ~ x(x+3p/rho_c)/4 ~ 1e-4..1e-3 in neutron stars, expected well below the needed dip",
+    "pencil estimate: the coupling function is extremely steep in canonical units (f changes by ~ell^2/kappa over a field range W0 ~ 1e-19 M_Planck), so kinetic mixing with the graviton, Z ~ 8 s^2 u^2/eps_kin with eps_kin ~ 4e-38, is expected to exceed 1 wherever u > ~1e-19 (Earth surface: u = 1.7e-16). This is the main risk for C4/C3/C9 and is tested in C4-c with two independent derivations",
+    "arXiv/INSPIRE may be blocked: literature (Kanti-Rizos-Tamvakis 1999; De Felice-Tsujikawa f(G) papers; De Felice-Mota-Tsujikawa 2009 matter instabilities; De Felice-Suyama-Tanaka 2011; Ripley-Pretorius 2019; Kovacs-Reall 2020; Antoniou-Bakopoulos-Kanti 2018; Doneva-Yazadjiev 2018) is quoted from memory and flagged unverified"
+  ]
+}

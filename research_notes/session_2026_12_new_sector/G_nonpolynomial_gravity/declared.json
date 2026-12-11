@@ -1,0 +1,65 @@
+{
+ "task": "G_nonpolynomial_gravity: candidate G, curvature-gated pure-gravity sector (resummed towers of higher-curvature terms whose spherical vacuum solution is a mass-suppressed regular black hole), all couplings fixed by ell",
+ "declared_at": "2026-12-11, written before any G script was written or run",
+ "user_request": "take what definitely converges and find the bridge between those points",
+ "inputs_fixed": {
+  "rho_c": "U_W(0) = lambda W0^4/4 = 1.4292e11 MeV^4 (W0 = 859 MeV, lambda = 1.05)",
+  "ell_km": 2.2017,
+  "ell_definition": "ell^2 = 3 c^2/(8 pi G rho_c)",
+  "no_other_number": true
+ },
+ "conventions": {
+  "units": "G = c = 1 in formulas; km and Msun in tables (G Msun/c^2 = 1.476625 km)",
+  "static_ansatz": "ds^2 = -N^2 f dt^2 + dr^2/f + r^2 dOmega^2, f = 1 - r^2 psi(r)",
+  "class_definition": "'h-class': a theory whose spherically symmetric vacuum equations reduce to N = 1 and h(psi) = 2M/r^3, and whose FLRW equation is h(H^2 + k/a^2) = 8 pi G rho/3, with h(psi) = psi + sum_{n>=2} alpha_n psi^n. In the anchor-map variable u = 2 M ell^2/r^3 (= rho/rho_c on FLRW): ell^2 psi = G(u) = u F(u), G = inverse function of ell^2 h.",
+  "towers_declared_before_compute": {
+   "GH (Hayward / limiting curvature)": "alpha_n = ell^(2(n-1)), h = psi/(1 - ell^2 psi), F = 1/(1+u). Primary tower for the black-hole core.",
+   "GC (Catalan / qOS-LQC)": "alpha_n = Catalan(n-1) ell^(2(n-1)), h = (1 - sqrt(1 - 4 ell^2 psi))/(2 ell^2), F = 1 - u. Primary tower for the bounce."
+  },
+  "realizations_to_examine": [
+   "(i) quasi-topological gravities, D >= 5 (Bueno-Cano-Hennigar 2024-2025), from memory; Lovelock subclass recomputed here by brute force as a check of the h-structure",
+   "(ii) 4D non-polynomial gravities (Colleaux et al.), from memory",
+   "(iii) 4D scalar-tensor (Horndeski) 'regularized Lovelock' towers = D -> 4 limit of the Kaluza-Klein reduction of the Lovelock tower (4D Einstein-Gauss-Bonnet of Lu-Pang / Fernandes / Hennigar-Kubiznak-Mann-Pollack is the n = 2 term); recomputed here from the reduced actions",
+   "(iv) anything else known (Aoki-Gorji-Mukohyama type, generalized quasi-topological, etc.), from memory"
+  ],
+  "best_one_rule": "the 'best' realization is the one that is a 4D covariant action with second-order field equations and no extra dimensions; if only (iii) qualifies, all numbers are computed for (iii)",
+  "matter_coupling": "matter couples minimally to the metric g only; any extra field (scalar of the realization) has no direct matter coupling"
+ },
+ "criteria": {
+  "C1": "cosmological bounce at rho_c = U_W(0) with no new free number. PASS iff the flat FLRW solution with radiation has H = 0, dH/dt > 0 at rho_B with |rho_B/rho_c - 1| < 1e-9 and the solution through the bounce is a solution of the same action (same branch of the equations, or the branch change is forced by the equations and not chosen by hand). A limiting-curvature (de Sitter past, no H = 0) solution is FAIL for C1.",
+  "C2": "gravitational collapse of any mass ends without curvature singularity: Kretschmann of the vacuum solution bounded for all r >= 0 and for all M > 0, dust collapse (Oppenheimer-Snyder and inhomogeneous LTB) computed, fate of the interior stated (static core / bounce to another region / asymptotic core), shell crossing or shock checked. PASS only if bounded for all M and the junction/Birkhoff property is either computed here or explicitly marked as taken from the literature (then OPEN at best if arXiv cannot be checked and no own check exists).",
+  "C3": "exterior passes: Cassini |gamma_eff - 1| < 2.3e-5; Mercury perihelion shift |delta|/GR < 1e-4; GP-B geodetic |delta|/GR < 2.8e-3; LAGEOS-II perigee |delta|/GR < 2e-2; Earth-surface |delta g|/g < 1e-9; 10 Msun and 62 Msun light-ring (eikonal QNM) frequency and damping shifts < 5e-2 (reported; LIGO precision ~ 10 percent); EHT shadow shift for Sgr A* and M87* < 1e-2. If the realization has an extra field, its effect on these tests must be stated (computed or OPEN).",
+  "C4": "no ghost and no gradient instability at linear order on FLRW (tensor: G_T > 0, F_T > 0; scalar: G_S > 0, F_S > 0) over the whole range of densities the declared cosmology passes through (including through the bounce for GC, up to the limiting density for GH), and on the black-hole exterior, or an explicit justified EFT cutoff. An identically vanishing kinetic term (strong coupling) is OPEN, not PASS. A theory whose perturbation theory is not defined around Minkowski or FLRW is FAIL.",
+  "C5": "|c_T - c|/c < 1e-15 today (rho = rho_crit,0, w = 0)",
+  "C6": "|delta H/H| < 1e-3 at T = 1 MeV (g_* = 10.75)",
+  "C7": "no new free number. Counted against C7: any coupling not fixed by ell; a mass-dependent coupling; an integration constant that must be tuned. The choice of the tower (an infinite sequence of pure numbers alpha_n/ell^(2(n-1))) is a structural assumption: it is recorded as a caveat; it becomes a C7 FAIL if the tower is chosen or changed after seeing a result, or if the two anchors (core and bounce) need two different towers (then the verdict is 'ANCHORS_SPLIT persists', not a pass).",
+  "C8": "neutron stars: M_max, R(1.4), R(2.0) shifts versus GR for TW99 and Bridge8 with the modified TOV of the best realization (derived here). Declared pass rule for the shift test: TW99 M_max stays >= 2.07 Msun and |delta R(1.4)| reported. The 8-term joint likelihood is run only if tidal deformability can be computed in the modified theory; otherwise 'joint test not feasible' is reported and C8 is at best OPEN.",
+  "C9": "W = 0 core stable inside the core. Candidate G uses rho_c as a constant of geometry and has no W = 0 core; C9 is then recorded as BYPASSED (reported as OPEN, never as PASS), plus a statement on whether the regular core of G is dynamically stable (inner horizon: kappa_-/kappa_+, mass inflation; core perturbations).",
+  "GX_dimension": "extra criterion: the realization must be a 4D action. 'Needs D >= 5' is FAIL for GX. 'Needs an extra scalar field' is recorded as a structural addition (not a number) and judged under C4."
+ },
+ "pre_registered_decision_rules": {
+  "overall": "G PASSES only if one single tower in one single 4D realization passes C1-C8 and GX. If GH passes the core criteria and GC the bounce criteria but no single tower passes both, the verdict is ANCHORS_SPLIT_PERSISTS (bridge exists as a class, not as one action).",
+  "bounce_vs_core_theorem_test": "it will be tested whether any h can give both a bounce (G(u) with a simple zero at u = 1) and a regular static core; the rule: if the same function G(u) governs both FLRW and the static solution (to be verified), then bounce <=> G(1) = 0 and the static vacuum solution has psi = 0 at u = 1; regularity at r = 0 then decides.",
+  "tensor_health_rule": "if the tensor kinetic coefficient on FLRW is proportional to h'(H^2) (to be verified on the 4D realization order by order), any sign change of h' on the cosmological solution is a C4 FAIL."
+ },
+ "what_is_not_allowed": [
+  "choosing the tower, the sign conventions or the scalar branch after seeing which one passes",
+  "introducing any coupling not fixed by ell",
+  "quoting literature results as verified when arXiv is not reachable",
+  "calling a D >= 5 result a 4D result"
+ ],
+ "known_risks_declared_in_advance": [
+  "arXiv/INSPIRE likely blocked: papers of Bueno-Cano-Hennigar(-Hu), Colleaux et al., Fernandes 2025, Di Filippo-Kolar-Kubiznak, Kobayashi 2020, Bonifacio-Hinterbichler-Johnson 2020, Clifton et al. 2020, Charmousis et al. 2021 are recalled from memory and flagged",
+  "the 4D scalar-tensor realization is known (for n = 2) to have a strongly coupled scalar around flat space; this is expected to carry over to the tower",
+  "rotating solutions are not known in these theories: the spin anchors (a_max(M), 9 of 9 spins) cannot be derived and will be OPEN",
+  "quasinormal modes are computed in the eikonal (light-ring) approximation only; true gravitational perturbations of the modified theory are not computed"
+ ],
+ "planned_scripts": [
+  "g1_tower_reduction.py: Lovelock combinatorial engine (diagonal curvature operator), Wheeler polynomial check in D dimensions, D -> 4 limit with a KK scalar, reduced static and FLRW actions, solution checks, h-class identity, towers GH and GC",
+  "g2_horndeski.py: 4D Horndeski functions of the tower by matching the FLRW minisuperspace, independent check on the static ansatz, tensor and scalar perturbation coefficients on FLRW, strong coupling",
+  "g3_tests.py: horizons, M_crit, kappa_+-, solar system, light ring, FLRW, BBN, c_T",
+  "g4_collapse.py: Oppenheimer-Snyder and LTB dust in the h-class, shell crossing, curvature bound under mass inflation",
+  "g5_neutron_stars.py: modified TOV for TW99 and Bridge8",
+  "g6_collect.py: summary.json"
+ ]
+}

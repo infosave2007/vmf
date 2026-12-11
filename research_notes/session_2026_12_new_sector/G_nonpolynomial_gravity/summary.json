@@ -1,0 +1,249 @@
+{
+ "candidate": "G: curvature-gated pure-gravity tower (h-class), couplings alpha_n = c_n ell^(2(n-1)); towers GH (Hayward) and GC (Catalan/qOS)",
+ "overall_verdict": "ANCHORS_SPLIT_PERSISTS / G does not pass as one action: bridge exists as a class (one function G(u) for FLRW and black holes, covariant in the spherical sector), core passes in GH, bounce only in GC with a branch point and a tensor ghost window; perturbative health fails or is unknown",
+ "checks": {
+  "engine_vs_brute_force_Riemann": true,
+  "wheeler_polynomial_D_to_4 (n = 1..5)": true,
+  "closed_form_L_n": true,
+  "vaidya_birkhoff_n4_n5": true,
+  "flrw_perfect_fluid_n1_to_5": true,
+  "ltb_dust_n1_to_4": true,
+  "horndeski_coefficients_closed_formula": true,
+  "horndeski_vs_KK_static (n = 2, 3)": true,
+  "G_T = 2h', F_T = 2(h' + 2 Hdot h''), G_S = 0, E = -6h": true,
+  "GH_resummed_2D_generating_functions": true,
+  "NS_GR_regression (TW99 2.076/12.34/11.41, Bridge8 2.097/12.95/12.37)": true
+ },
+ "all_checks_pass": true,
+ "key_numbers": {
+  "ell_km": 2.2016727557685685,
+  "M_crit_GH_Msun": 1.9368876538638975,
+  "M_min_GC_Msun": 2.295570552727582,
+  "GH_sup_ell4_K": 24.0,
+  "GH_sup_K_km^-4": 1.0214100763584446,
+  "kappa_minus/kappa_plus": {
+   "GH": {
+    "3.0": 4.436656917641229,
+    "10.0": 23.02537759511484,
+    "62.0": 162.36725208685164,
+    "1000000.0": 2682728.9981403523
+   },
+   "GC": {
+    "3.0": 5.081374645751654,
+    "10.0": 62.75020778410603,
+    "62.0": 975.3204045015294,
+    "1000000.0": 443724194.13178855
+   }
+  },
+  "solar": {
+   "Earth dg/g": -6.650726344128212e-16,
+   "GP-B geodetic rel": -2.493161325558705e-16,
+   "LAGEOS-II perigee rel": -1.311179700808395e-07,
+   "Mercury rel": -6.3703967732155045e-15,
+   "Cassini gamma_eff-1": -2.44813634531033e-18
+  },
+  "light_ring_10Msun": {
+   "GH": {
+    "dOmega/Omega (Re omega)": 0.0016591051266910727,
+    "dlambda/lambda (Im omega)": -0.0033431637540032857,
+    "d b_c/b_c (shadow)": -0.001656357056207488
+   },
+   "GC": {
+    "dOmega/Omega (Re omega)": 0.0016618901457645574,
+    "dlambda/lambda (Im omega)": -0.0033656268251108625,
+    "d b_c/b_c (shadow)": -0.0016591328492319046
+   }
+  },
+  "light_ring_62Msun_dOmega": {
+   "GH": 4.284811017208634e-05,
+   "GC": 4.284994668348835e-05
+  },
+  "FLRW": {
+   "GH": "ell^2 H^2 = x/(1+x), no bounce, H -> c/ell",
+   "GC": "ell^2 H^2 = x(1-x), bounce at rho_c, branch point of h at rho_c/2",
+   "BBN dH/H": -1.2372436408725207e-11,
+   "c_T-1 today (Horndeski lift)": -2.4316906864004713e-46
+  },
+  "tensor (Horndeski lift)": {
+   "G_T": "2 h'(H^2)",
+   "c_T^2 GH radiation": "(1-7x)/(1+x) < 0 for rho > rho_c/7 (T > 178-190 MeV)",
+   "c_T^2 GC radiation": "1 - 8x/(1-2x) < 0 for rho > rho_c/10; G_T < 0 for rho_c/2 < rho < rho_c",
+   "G_S": "0 identically"
+  },
+  "neutron_stars": {
+   "TW99": {
+    "GR": {
+     "M_max": 2.075875620067971,
+     "R_1.4": 12.340078364353369,
+     "R_2.0": 11.412300038575102
+    },
+    "GH": {
+     "M_max": 2.4003669326332013,
+     "R_1.4": 12.677299639966018,
+     "R_2.0": 12.259527922870765
+    },
+    "GC": {
+     "M_max": 2.432767913795022,
+     "R_1.4": 12.685919670763077,
+     "R_2.0": 12.283797180688039
+    }
+   },
+   "Bridge8": {
+    "GR": {
+     "M_max": 2.0967085265204153,
+     "R_1.4": 12.951979464011915,
+     "R_2.0": 12.370322407337245
+    },
+    "GH": {
+     "M_max": 2.372613732263482,
+     "R_1.4": 13.220267160327019,
+     "R_2.0": 13.012510436994505
+    },
+    "GC": {
+     "M_max": 2.394040201970502,
+     "R_1.4": 13.2262180831963,
+     "R_2.0": 13.028640314120539
+    }
+   }
+  },
+  "neutron_star_shifts": {
+   "TW99": {
+    "GH": {
+     "dM_max": 0.3244913125652302,
+     "dR_1.4_km": 0.3372212756126487,
+     "dR_2.0_km": 0.8472278842956626
+    },
+    "GC": {
+     "dM_max": 0.3568922937270509,
+     "dR_1.4_km": 0.34584130640970834,
+     "dR_2.0_km": 0.8714971421129363
+    }
+   },
+   "Bridge8": {
+    "GH": {
+     "dM_max": 0.2759052057430669,
+     "dR_1.4_km": 0.2682876963151042,
+     "dR_2.0_km": 0.6421880296572606
+    },
+    "GC": {
+     "dM_max": 0.29733167545008676,
+     "dR_1.4_km": 0.27423861918438597,
+     "dR_2.0_km": 0.658317906783294
+    }
+   }
+  },
+  "NS_partial_5_term_static": {
+   "TW99": {
+    "GR": {
+     "chi2": 9.991679259699652,
+     "max|z| radii": 2.0055644582631906
+    },
+    "GH": {
+     "chi2": 7.578135519083489,
+     "max|z| radii": 2.351010851058225
+    },
+    "GC": {
+     "chi2": 7.62203149926939,
+     "max|z| radii": 2.3600159895877444
+    }
+   },
+   "Bridge8": {
+    "GR": {
+     "chi2": 11.056165782866227,
+     "max|z| radii": 2.6293000877409964
+    },
+    "GH": {
+     "chi2": 12.581991541830945,
+     "max|z| radii": 2.9031850273624147
+    },
+    "GC": {
+     "chi2": 12.658141926574473,
+     "max|z| radii": 2.9093667927156397
+    }
+   }
+  },
+  "one_function_illustration": {
+   "M_min_Msun": 2.470721082006696,
+   "sup ell^4 K": 48.914705703717246,
+   "ghost window x": [
+    0.41421356237309515,
+    1.0
+   ]
+  }
+ },
+ "criteria": [
+  {
+   "id": "C1 (GH tower)",
+   "result": "FAIL",
+   "detail": "ell^2 H^2 = x/(1+x): no H = 0 at finite density, de Sitter past with H = c/ell (e-fold 7.34 us). No bounce; T_max is not defined."
+  },
+  {
+   "id": "C1 (GC tower)",
+   "result": "OPEN",
+   "detail": "bounce exactly at rho_c (ell^2 H^2 = x(1-x), residual 0), but H^2 reaches the branch point of h at rho_c/2: the power-series action ends there; the bounce lives on the second sheet (h' < 0, no GR limit). By the declared rule this is not a clean pass."
+  },
+  {
+   "id": "C2 (GH tower)",
+   "result": "PASS",
+   "detail": "vacuum solution = Hayward for every M, ell^4 K <= 24 (K <= 1.02 km^-4) independent of M; Birkhoff and generalized Vaidya checked here for n = 1..5, FLRW n = 1..5, LTB dust n = 1..4 from the 2D action. E = 0 dust: no bounce, R ~ exp(-tau/ell), matter density unbounded while curvature is bounded; bound dust bounces at R ~ 0.3-0.65 ell inside r_minus (rho = 14-2600 rho_c) and leaves through the inner horizon. kappa_-/kappa_+ = 4.4, 23, 2.7e6 (3, 10, 1e6 Msun) but K stays <= 24/ell^4 for any mass function. Caveats: spherical sector only; pressure and the global fate behind r_minus not computed."
+  },
+  {
+   "id": "C2 (GC tower)",
+   "result": "FAIL",
+   "detail": "vacuum qOS solution is singular at r = 0 (ell^4 K ~ 468 u^4); E = 0 dust bounces at rho_c before reaching it, shell crossing after the bounce for realistic profiles, curvature unbounded under mass growth (kappa_-/kappa_+ = 5.1, 63, 4.4e8)."
+  },
+  {
+   "id": "C3",
+   "result": "PASS",
+   "detail": "both towers, corrections scale with u = 2 M ell^2/r^3: Earth dg/g = -6.7e-16, GP-B geodetic -2.5e-16, LAGEOS-II perigee -1.3e-7 of GR, Mercury -6.4e-15 of GR, Cassini gamma_eff - 1 = -2.4e-18; light ring 10 Msun: +1.66e-3 (Re), -3.3e-3 (Im), shadow -1.7e-3; 62 Msun 4.3e-5; Sgr A* 9e-15. Not computed: frame dragging, binaries, true gravitational QNMs (non-spherical sector of the 4D lift unknown)."
+  },
+  {
+   "id": "C4 (Horndeski lift, cosmology)",
+   "result": "FAIL",
+   "detail": "G_T = 2 h'(H^2), F_T = 2(h' + 2 Hdot h''), G_S = 0 identically (scalar strongly coupled at all times). GH: c_T^2 = (1-7x)/(1+x) < 0 for rho > rho_c/7 in radiation; GC: c_T^2 < 0 for rho > rho_c/10 and G_T < 0 (ghost) for rho_c/2 < rho < rho_c. Any bounce in the class needs a sign change of h'. Agrees with Tsujikawa 2505.20586 (abstract only)."
+  },
+  {
+   "id": "C4 (non-polynomial lift, black holes)",
+   "result": "OPEN",
+   "detail": "the 4D pure-metric lift is non-polynomial in curvature and is controlled only on spherical and FLRW backgrounds (literature, snippets only); linear perturbations around Minkowski/Schwarzschild were not available to me."
+  },
+  {
+   "id": "C5",
+   "result": "PASS",
+   "detail": "c_T - 1 = -3 x_0 = -2.4e-46 today in the Horndeski lift."
+  },
+  {
+   "id": "C6",
+   "result": "PASS",
+   "detail": "dH/H = -1.24e-11 at T = 1 MeV (both towers)."
+  },
+  {
+   "id": "C7",
+   "result": "OPEN",
+   "detail": "no continuous number beyond ell; but the tower is an infinite sequence of pure numbers chosen by hand (geometric for Hayward, Catalan for the bounce), and the Hayward numbers and the bounce need different towers. A one-function tower with bounce + regular (AdS-like) core exists (illustration G = u(1-u)/(1+u^2), M_min = 2.47 Msun) but is not unique and does not give the Hayward numbers."
+  },
+  {
+   "id": "C8",
+   "result": "OPEN",
+   "detail": "modified TOV (derived here, GR regression exact): TW99 M_max 2.076 -> 2.400 (GH), 2.433 (GC); R(1.4) 12.34 -> 12.68, 12.69 km; R(2.0) 11.41 -> 12.26, 12.28 km. Bridge8: M_max 2.097 -> 2.373, 2.394; R(1.4) 12.95 -> 13.22, 13.23. Shift rule (M_max >= 2.07) holds; joint 8-term test not feasible (no tidal equations). Partial 5-term static statistic: TW99 9.99 -> 7.58 with J0614 |z| 2.01 -> 2.35; Bridge8 11.06 -> 12.58."
+  },
+  {
+   "id": "C9",
+   "result": "OPEN",
+   "detail": "bypassed: rho_c enters as a constant of geometry, there is no W = 0 core. The NVG matter itself is compressed far above rho_c inside the hole (14-2600 rho_c at the bounce of a bound ball, unbounded for E = 0)."
+  },
+  {
+   "id": "GX (4D, no extra dimensions)",
+   "result": "OPEN",
+   "detail": "polynomial pure gravity needs D >= 5 (single zero (D-4) of the Wheeler coefficient at every order, checked n <= 5). In 4D: non-polynomial metric theories (spherical sector = the 2D action used here) or the Horndeski tower with an extra scalar, which has FLRW and planar but no common spherical branch (scalar current factor (2n-3) f (w-1)^2 - 1, n = 2, 3, 4)."
+  }
+ ],
+ "literature_not_verified (arXiv blocked; search snippets or memory only)": [
+  "Bueno-Cano-Hennigar 2403.04827; Bueno-Cano-Hennigar-Hu 2412.02740, 2412.02742, 2505.09680",
+  "Bueno-Cano-Hennigar-Murcia 2509.19016 (4D non-polynomial quasi-topological gravities); Bueno-Hennigar-Murcia 2510.25823",
+  "Borissova-Carballo-Rubio 2602.16773; Borissova-Magueijo 2603.17654; Konoplya 2603.03189",
+  "Fernandes 2504.07692; Tsujikawa 2505.20586",
+  "Frolov-Zelnikov 2601.01861; Di Filippo-Kolar-Kubiznak 2404.07058; Di Filippo-Kubiznak-Srinivasan (number not seen)",
+  "Colleaux-Chinaglia-Zerbini 2017; Casalino-Colleaux-Rinaldi-Vicentini 2020 (memory only)"
+ ]
+}

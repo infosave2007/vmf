@@ -1,0 +1,159 @@
+{
+ "status": "OWN_UNVERIFIED",
+ "ell_km": 2.2016727557685685,
+ "R5_symbolic": {
+  "qOS_minus_[1-(2M/r)(1-u)]": "0",
+  "Hayward_minus_[1-(2M/r)/(1+u)]": "0",
+  "F_Hayward_series": "1 - u + u**2 - u**3 + O(u**4)",
+  "F_Hayward_minus_F_qOS_leading": "u**2 + O(u**3)",
+  "u^2_minus_ell^4K/12": "0",
+  "by_F": {
+   "qOS": {
+    "rho_eff/rho_c": "u**2",
+    "leading": "u**2",
+    "rho+p_r": "0",
+    "(rho+p_t)/rho_c": "3*u**2",
+    "(rho+p_t) leading": "3*u**2",
+    "FLRW_H2_ell2": "x*(1 - x)",
+    "FLRW_zeros_x>0": [
+     "1"
+    ],
+    "FLRW_H2_ell2_max": "1/4",
+    "Hdot_ell2/(1+w)": "3*x*(2*x - 1)/2",
+    "Hdot_ell2/(1+w)_at_x=1": "3/2",
+    "extremal": [
+     {
+      "M/ell": "8*sqrt(3)/9",
+      "r/ell": "4*sqrt(3)/3",
+      "M_Msun": 2.295570552727582
+     }
+    ]
+   },
+   "Hayward": {
+    "rho_eff/rho_c": "u**2/(u + 1)**2",
+    "leading": "u**2 - 2*u**3 + O(u**4)",
+    "rho+p_r": "0",
+    "(rho+p_t)/rho_c": "3*u**2/(u + 1)**3",
+    "(rho+p_t) leading": "3*u**2 - 9*u**3 + O(u**4)",
+    "FLRW_H2_ell2": "x/(x + 1)",
+    "FLRW_zeros_x>0": [],
+    "FLRW_H2_ell2_max": "1",
+    "Hdot_ell2/(1+w)": "-3*x/(2*(x + 1)**2)",
+    "Hdot_ell2/(1+w)_at_x=1": "-3/8",
+    "extremal": [
+     {
+      "M/ell": "3*sqrt(3)/4",
+      "r/ell": "sqrt(3)",
+      "M_Msun": 1.9368876538638975
+     }
+    ]
+   }
+  },
+  "ratio_Mmin_qOS/Mcrit_Hayward": "32/27"
+ },
+ "R5_exterior_difference": [
+  {
+   "M_Msun": 3.0,
+   "where": "r = 2M",
+   "u": 0.061753642529883024,
+   "common_first_order_shift_of_m": -0.061753642529883024,
+   "Hayward_minus_qOS_in_m": 0.003591711121067598
+  },
+  {
+   "M_Msun": 3.0,
+   "where": "r = 3M (photon sphere)",
+   "u": 0.018297375564409784,
+   "common_first_order_shift_of_m": -0.018297375564409784,
+   "Hayward_minus_qOS_in_m": 0.000328778174803257
+  },
+  {
+   "M_Msun": 3.0,
+   "where": "r = 6M (ISCO)",
+   "u": 0.002287171945551223,
+   "common_first_order_shift_of_m": -0.002287171945551223,
+   "Hayward_minus_qOS_in_m": 5.219218258800673e-06
+  },
+  {
+   "M_Msun": 10.0,
+   "where": "r = 2M",
+   "u": 0.00555782782768947,
+   "common_first_order_shift_of_m": -0.00555782782768947,
+   "Hayward_minus_qOS_in_m": 3.071872080084859e-05
+  },
+  {
+   "M_Msun": 10.0,
+   "where": "r = 3M (photon sphere)",
+   "u": 0.0016467638007968799,
+   "common_first_order_shift_of_m": -0.0016467638007968799,
+   "Hayward_minus_qOS_in_m": 2.707372612431591e-06
+  },
+  {
+   "M_Msun": 10.0,
+   "where": "r = 6M (ISCO)",
+   "u": 0.00020584547509960998,
+   "common_first_order_shift_of_m": -0.00020584547509960998,
+   "Hayward_minus_qOS_in_m": 4.2363639152220856e-08
+  },
+  {
+   "M_Msun": 62.0,
+   "where": "r = 2M",
+   "u": 0.00014458449083479375,
+   "common_first_order_shift_of_m": -0.00014458449083479375,
+   "Hayward_minus_qOS_in_m": 2.090165296397828e-08
+  },
+  {
+   "M_Msun": 62.0,
+   "where": "r = 3M (photon sphere)",
+   "u": 4.28398491362352e-05,
+   "common_first_order_shift_of_m": -4.28398491362352e-05,
+   "Hayward_minus_qOS_in_m": 1.8351739017319346e-09
+  },
+  {
+   "M_Msun": 62.0,
+   "where": "r = 6M (ISCO)",
+   "u": 5.3549811420294e-06,
+   "common_first_order_shift_of_m": -5.3549811420294e-06,
+   "Hayward_minus_qOS_in_m": 2.867561743613578e-11
+  }
+ ],
+ "R5_verdict": {
+  "bounce_at_rho_c_with_F=1-u": true,
+  "bounce_with_Hayward_F": false,
+  "verdict": "ANCHORS_SPLIT",
+  "reason": "a bounce needs F(1) = 0 with a simple zero; a Hayward de Sitter core needs F > 0 for all u"
+ },
+ "R6_a_max": {
+  "2.2": {
+   "Hayward": 0.37965085049137376,
+   "bounce_branch_F=1-u": null
+  },
+  "2.4": {
+   "Hayward": 0.48398932525113936,
+   "bounce_branch_F=1-u": 0.2545303520114208
+  },
+  "2.6": {
+   "Hayward": 0.5576387260445158,
+   "bounce_branch_F=1-u": 0.4147462423057965
+  },
+  "3": {
+   "Hayward": 0.658453862537501,
+   "bounce_branch_F=1-u": 0.58032730733865
+  },
+  "5.4": {
+   "Hayward": 0.8763343839180341,
+   "bounce_branch_F=1-u": 0.8652205166172264
+  },
+  "8": {
+   "Hayward": 0.9385733468416624,
+   "bounce_branch_F=1-u": 0.9355126267794743
+  },
+  "12.4": {
+   "Hayward": 0.9727947693919108,
+   "bounce_branch_F=1-u": 0.9721332436165631
+  },
+  "21.2": {
+   "Hayward": 0.990333878009287,
+   "bounce_branch_F=1-u": 0.9902445454605108
+  }
+ }
+}

@@ -1,0 +1,116 @@
+{
+ "task": "ANCHOR MAP 2026-12-11",
+ "rule": "no fitting; only scale rho_c = U_W(0)",
+ "labels": {
+  "V": "independently verified in the cited report",
+  "V*": "verified with caveat",
+  "OWN": "computed in this task only, not independently verified",
+  "POSTHOC": "verified numbers, but constructed after looking at data"
+ },
+ "a_identities": [
+  {
+   "id": "A1",
+   "statement": "rho_c = U_W(0) = lambda W0^4/4 is the only non-zero de Sitter density of the action",
+   "number": "1.4292e11 MeV^4 = 18601 MeV/fm^3",
+   "source": "session_2026_12_no_fit_closure/T1_rho_c",
+   "depends": "source_complete_action, W0, lambda",
+   "label": "V"
+  },
+  {
+   "id": "A2",
+   "statement": "T_kk = (k.dW)^2 + W^2 (k.g)^2 + |E_perp + n x B|^2 >= 0, U absent",
+   "number": "residual 0 (sympy), 4e-14 on 20000 random configs",
+   "source": "T3_bounce",
+   "depends": "classical fields + equilibrium fluid",
+   "label": "V*"
+  },
+  {
+   "id": "A3",
+   "statement": "flat FLRW: dH/dt = -(Wdot^2 + W^2 g0^2 + (rho+p)_fl)/(2M^2) <= 0",
+   "number": "0 sign changes of H in 300 + 60 runs",
+   "source": "T3_bounce",
+   "depends": "A2",
+   "label": "V"
+  },
+  {
+   "id": "A4",
+   "statement": "after eliminating W: P(X) = W0^2 X + X^2/lambda, P_X = W^2 >= 0, convex; cuscuton branch needs W^2 < 0",
+   "number": "Legendre check 6e-6",
+   "source": "T3_bounce",
+   "depends": "action",
+   "label": "V"
+  },
+  {
+   "id": "A5",
+   "statement": "tree-level W-omega mixing W^2 = W0^2 + q^2 A0^2/lambda, equivalent omega^4 term",
+   "number": "zeta_eq = 6 q^4/(lambda g^4) = 3.75e-4 (g = 10.12), 1.26e-4 (g = 13.29)",
+   "source": "T4_omega",
+   "depends": "action, g_omega",
+   "label": "V"
+  },
+  {
+   "id": "A6",
+   "statement": "stationary condensate: Lambda4 y^4 (y^2-1) = C n^2 with Lambda4 = lambda W0^4 = 4 rho_c; dP = -(S/K)(n S' - S/2); no rearrangement term",
+   "number": "C n^2/(lambda W0^4) = 6.97e-4 at n0 (TW99)",
+   "source": "session_2026_11_round3/vector_mass_mechanism_refute.json; T4_omega",
+   "depends": "Hellmann-Feynman",
+   "label": "V"
+  },
+  {
+   "id": "A7",
+   "statement": "static NVG fields: rho + p_r = W'^2 + m_A^2 A0^2 + (rho_B + p_B), rho + p_t = m_A^2 A0^2 + E^2 + (rho_B + p_B); Hayward needs rho + p_r = 0, rho + p_t > 0",
+   "number": "-",
+   "source": "T1_rho_c (scalar part by worker; vector part by the verifier only)",
+   "depends": "static, regular centre",
+   "label": "V*"
+  },
+  {
+   "id": "A8",
+   "statement": "cuscuton: L_X + 2X L_XX = 0 (no propagating mode); any finite-speed completion has c_s^2 < 0 on the bounce branch at the bounce",
+   "number": "-",
+   "source": "session_2026_12_time_thread/RING_OF_UNIVERSES_RU.md",
+   "depends": "NEC theorem for k-essence",
+   "label": "V"
+  },
+  {
+   "id": "A9",
+   "statement": "cuscuton V = -rho_c cos^4 q gives H^2 = rho (1 - rho/rho_c)/(3M^2) exactly; Legendre form F(K) of Chamseddine-Mukhanov type",
+   "number": "K_max = 3c/(2 ell) = 0.6813 /km",
+   "source": "verification/covariant_bounce_completion_audit.py; time_thread/LAYERED_TIME_BRIDGE_RU.md",
+   "depends": "cuscuton is an added sector; rho_c there is an input",
+   "label": "V"
+  },
+  {
+   "id": "A10",
+   "statement": "Q4 drop theorem: E > N_B M_N when C = 3 pi^2 lambda W0^4/(8 M_N^4) > 1/4; equivalently rho_c > M_N^4/(6 pi^2)",
+   "number": "C = 2.7216; rho_c is 10.9 times the threshold (the rewriting through rho_c is OWN arithmetic)",
+   "source": "NVG_NO_FIT_CLOSURE_2026_10_30_RU.md sec 4.1; NVG_HANDOFF sec 4.1",
+   "depends": "one-field action",
+   "label": "V"
+  }
+ ],
+ "bridge_identity_OWN": {
+  "statement": "qOS (bounce-law collapse) and Hayward are both m_eff = m F(u), u = ell^2 * 2Gm/(c^2 r^3) = rho_mean/rho_c = sqrt(ell^4 K/12) in Schwarzschild, = rho/rho_c on FLRW. F_qOS = 1 - u, F_Hayward = 1/(1+u). Same first order; rho_eff = +rho_c u^2 for both; rho + p_r = 0 and rho + p_t = 3 rho_c u^2 > 0 automatically.",
+  "split": "bounce at rho_c needs F(1) = 0 (M_min = 8/(3 sqrt3) ell = 2.2956 Msun); Hayward core needs F > 0 (M_crit = 3 sqrt3/4 ell = 1.9369 Msun, FLRW law H^2 ell^2 = x/(1+x), no bounce). Ratio 32/27.",
+  "files": [
+   "bridge_function.py",
+   "bridge_function.json"
+  ],
+  "label": "OWN"
+ },
+ "bridge_properties_minimal": [
+  "P1 one scale: ell^2 = 3c^2/(8 pi G U_W(0)); the identification is the single declared structural assumption (no mechanism derives it)",
+  "P2 gate variable is a curvature/mean-density scalar u (FLRW: rho/rho_c; vacuum: ell^2 r_s/r^3), not ell^2/r^2; M = 0 must be exactly flat",
+  "P3 acts in vacuum inside r_s (u = 1 at R_b = (2 M ell^2)^(1/3)); matter-only triggers fail C2",
+  "P4 one covariant action, Birkhoff-type, foliation independent (D step-1 test)",
+  "P5 effective NEC violation from the gravity side with zero new propagating modes, c_T = c, tensor modes regular through the bounce",
+  "P6 choose the branch: F(1) = 0 (bounce, lose Hayward numbers) or F > 0 (Hayward, lose bounce and T_max)",
+  "P7 fate of interior: no shock with ms lifetime, no inner horizon with kappa_- > kappa_+ unless stability is proved",
+  "P8 rho_c enters as a coupling of geometry, not as the W = 0 state (tachyon 1e-19, baryons, C9 unreachable)",
+  "P9 neutron stars: u, x = 1-8 percent; the sector must not lower M_max of the TW99 family below 2.07; C8 is the sharpest test",
+  "P10 nuclear cluster needs its own repair (slope of g_omega(n), Walecka-strength scalar, 195 MeV gradient scale); it cannot come from lambda W0^4"
+ ],
+ "not_checked": [
+  "arxiv.org, export.arxiv.org, inspirehep.net: HTTP 403 from the session proxy; all literature statements are from memory or from the cited reports"
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "task": "ANCHOR MAP: compile independently verified no-fit results of NVG and state minimal bridge-sector properties",
+ "written_before_compute": true,
+ "date": "2026-12-11",
+ "inputs_fixed": {"W0_MeV": 859.0, "lambda": 1.05, "M_N_MeV": 939.0, "m_omega_MeV": 782.6, "g_omega": 10.12,
+                  "rho_c": "U_W(0) = lambda W0^4/4", "no_new_number": true},
+ "what_is_computed_here": [
+  "R1 recomputation of the parameter-free numbers quoted in the map (rho_c, ell, K_max, M_crit, M_baby, M_min_qOS, T_max, tachyon, a_max(M), zeta_eq, C n^2/(lambda W0^4), EiBI kappa) as a cross-check of the compiled table; tolerance 1e-3 relative to the quoted numbers",
+  "R2 gate hierarchy: ell^4 * Kretschmann and ell^2/r^2 at Earth surface, LAGEOS, GP-B, Sun surface, neutron-star surface, 10 Msun horizon, M_crit horizon; x = eps/rho_c along TW99 beta-equilibrium at 1, 1.5, 2, 2.8, 3, 4 n0",
+  "R3 nuclear-side bridge gap: pressure shift of the matter-gated rho_c sector with the bounce sign (EiBI apparent fluid, kappa = -1/rho_c, formulas of E_eibi, verified there) at 1.5, 2, 3, 4 n0 against the required rearrangement pattern of T4 (-19.3, -20.7, -0.9, +4.9 percent)",
+  "R4 Hayward inner horizon: kappa_-/kappa_+ for 3, 10, 1e6 Msun at ell = 2.2017 km (is the Hayward anchor exposed to the same mass-inflation objection as qOS in D_decider step 3)"
+ ],
+ "criteria_R3": {
+  "shape_match": "sign(dP) < 0 at 1.5 and 2 n0 AND sign(dP) > 0 at 4 n0",
+  "size_match": "|dP| within a factor 2 of the required value at 2 n0 and at 4 n0",
+  "verdict": "BRIDGE_SHAPE_OK only if both hold; otherwise NUCLEAR_GAP_REMAINS and the ratio required/obtained is reported"
+ },
+ "criteria_R4": {
+  "exposed": "kappa_-/kappa_+ > 1 for all three masses means the Hayward anchor inherits the Cauchy-horizon objection",
+  "not_decisive": "R4 is my own calculation, not independently verified; reported as such"
+ },
+ "labels": {"VERIFIED": "result recomputed by an independent checker in the cited report",
+            "OWN_UNVERIFIED": "computed in this task only"},
+ "forbidden": ["choosing a gate exponent or a functional form after seeing which one fits the omega corridor",
+               "calling a post hoc pass (DD family) a no-fit pass"]
+}

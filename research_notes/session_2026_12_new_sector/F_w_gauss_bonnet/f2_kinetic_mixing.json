@@ -1,0 +1,516 @@
+{
+ "constants": {
+  "rho_c_MeV4": 142922947167.2625,
+  "ell_km": 2.2016727557685685,
+  "eps_kin": 4.1471693308655733e-38,
+  "W0_ell": 9.584279318375463e+18,
+  "m_W_MeV": 1244.8092624976728,
+  "u_threshold_Z=1_for_s=1": 7.199973377438257e-20
+ },
+ "Z_table": {
+  "Earth surface": {
+   "u": 1.6626903571500283e-16,
+   "w2_minus_1_tracking_s=1": -1.3822696118798445e-32,
+   "s=0.5": {
+    "Z": 1333217.4325192987,
+    "healthy": false,
+    "growth_rate_MeV": 1.07808370604867,
+    "growth_time_s": 6.1053882291982715e-22
+   },
+   "s=1.0": {
+    "Z": 5332869.730077195,
+    "healthy": false,
+    "growth_rate_MeV": 0.5390417014055846,
+    "growth_time_s": 1.2210779892978067e-21
+   },
+   "s=2.0": {
+    "Z": 21331478.92030878,
+    "healthy": false,
+    "growth_rate_MeV": 0.2695208317504585,
+    "growth_time_s": 2.4421561503246596e-21
+   },
+   "s=4.0": {
+    "Z": 85325915.68123512,
+    "healthy": false,
+    "growth_rate_MeV": 0.1347604135061878,
+    "growth_time_s": 4.884312386513839e-21
+   }
+  },
+  "GP-B orbit (642 km)": {
+   "u": 1.2465872384723714e-16,
+   "w2_minus_1_tracking_s=1": -7.769898715610864e-33,
+   "s=0.5": {
+    "Z": 749417.0694003638,
+    "healthy": false,
+    "growth_rate_MeV": 1.4379418067316374,
+    "growth_time_s": 4.577458933446545e-22
+   },
+   "s=1.0": {
+    "Z": 2997668.2776014553,
+    "healthy": false,
+    "growth_rate_MeV": 0.7189705436005329,
+    "growth_time_s": 9.154922447917546e-22
+   },
+   "s=2.0": {
+    "Z": 11990673.110405821,
+    "healthy": false,
+    "growth_rate_MeV": 0.3594852268296479,
+    "growth_time_s": 1.8309847186346606e-21
+   },
+   "s=4.0": {
+    "Z": 47962692.441623285,
+    "healthy": false,
+    "growth_rate_MeV": 0.17974260779349796,
+    "growth_time_s": 3.6619695517948875e-21
+   }
+  },
+  "LAGEOS-II orbit": {
+   "u": 2.389527720718468e-17,
+   "w2_minus_1_tracking_s=1": -2.8549213640409987e-34,
+   "s=0.5": {
+    "Z": 27536.096419242527,
+    "healthy": false,
+    "growth_rate_MeV": 7.501696857771163,
+    "growth_time_s": 8.774174288556389e-23
+   },
+   "s=1.0": {
+    "Z": 110144.38567697011,
+    "healthy": false,
+    "growth_rate_MeV": 3.750797347189479,
+    "growth_time_s": 1.754858756613995e-22
+   },
+   "s=2.0": {
+    "Z": 440577.54270788044,
+    "healthy": false,
+    "growth_rate_MeV": 1.875392288545772,
+    "growth_time_s": 3.5097294625776385e-22
+   },
+   "s=4.0": {
+    "Z": 1762310.1708315217,
+    "healthy": false,
+    "growth_rate_MeV": 0.93769534614686,
+    "growth_time_s": 7.0194648998173875e-22
+   }
+  },
+  "Moon orbit (Earth field)": {
+   "u": 7.56979391836752e-22,
+   "w2_minus_1_tracking_s=1": -2.865088998327695e-43,
+   "s=0.5": {
+    "Z": 2.7634164604797654e-05,
+    "healthy": true,
+    "growth_rate_MeV": null,
+    "growth_time_s": null
+   },
+   "s=1.0": {
+    "Z": 0.00011053665841919062,
+    "healthy": true,
+    "growth_rate_MeV": null,
+    "growth_time_s": null
+   },
+   "s=2.0": {
+    "Z": 0.00044214663367676246,
+    "healthy": true,
+    "growth_rate_MeV": null,
+    "growth_time_s": null
+   },
+   "s=4.0": {
+    "Z": 0.0017685865347070498,
+    "healthy": true,
+    "growth_rate_MeV": null,
+    "growth_time_s": null
+   }
+  },
+  "Sun surface": {
+   "u": 4.2516047469074663e-17,
+   "w2_minus_1_tracking_s=1": -9.03807146196305e-34,
+   "s=0.5": {
+    "Z": 87173.4018159965,
+    "healthy": false,
+    "growth_rate_MeV": 4.216123318439572,
+    "growth_time_s": 1.5611781420653763e-22
+   },
+   "s=1.0": {
+    "Z": 348693.607263986,
+    "healthy": false,
+    "growth_rate_MeV": 2.1080525907760497,
+    "growth_time_s": 3.1223697159172324e-22
+   },
+   "s=2.0": {
+    "Z": 1394774.429055944,
+    "healthy": false,
+    "growth_rate_MeV": 1.054025161841701,
+    "growth_time_s": 6.244746147709647e-22
+   },
+   "s=4.0": {
+    "Z": 5579097.716223776,
+    "healthy": false,
+    "growth_rate_MeV": 0.5270124392278457,
+    "growth_time_s": 1.248949565335463e-21
+   }
+  },
+  "Mercury orbit (Sun field)": {
+   "u": 7.375359636038382e-23,
+   "w2_minus_1_tracking_s=1": -2.719796488045211e-45,
+   "s=0.5": {
+    "Z": 2.623279901115155e-07,
+    "healthy": true,
+    "growth_rate_MeV": null,
+    "growth_time_s": null
+   },
+   "s=1.0": {
+    "Z": 1.049311960446062e-06,
+    "healthy": true,
+    "growth_rate_MeV": null,
+    "growth_time_s": null
+   },
+   "s=2.0": {
+    "Z": 4.197247841784248e-06,
+    "healthy": true,
+    "growth_rate_MeV": null,
+    "growth_time_s": null
+   },
+   "s=4.0": {
+    "Z": 1.6788991367136992e-05,
+    "healthy": true,
+    "growth_rate_MeV": null,
+    "growth_time_s": null
+   }
+  },
+  "1 AU (Sun field)": {
+   "u": 4.2758662581867475e-24,
+   "w2_minus_1_tracking_s=1": -9.141516128949968e-48,
+   "s=0.5": {
+    "Z": 8.817113939297003e-10,
+    "healthy": true,
+    "growth_rate_MeV": null,
+    "growth_time_s": null
+   },
+   "s=1.0": {
+    "Z": 3.5268455757188012e-09,
+    "healthy": true,
+    "growth_rate_MeV": null,
+    "growth_time_s": null
+   },
+   "s=2.0": {
+    "Z": 1.4107382302875205e-08,
+    "healthy": true,
+    "growth_rate_MeV": null,
+    "growth_time_s": null
+   },
+   "s=4.0": {
+    "Z": 5.642952921150082e-08,
+    "healthy": true,
+    "growth_rate_MeV": null,
+    "growth_time_s": null
+   }
+  },
+  "neutron star surface 1.4 Msun, 12 km": {
+   "u": 0.011598536429151695,
+   "w2_minus_1_tracking_s=1": -6.726302364917947e-05,
+   "s=0.5": {
+    "Z": 6.48760812813406e+33,
+    "healthy": false,
+    "growth_rate_MeV": 1.5454697417590146e-14,
+    "growth_time_s": 4.258976666543078e-08
+   },
+   "s=1.0": {
+    "Z": 2.595043251253624e+34,
+    "healthy": false,
+    "growth_rate_MeV": 7.727348708795073e-15,
+    "growth_time_s": 8.517953333086156e-08
+   },
+   "s=2.0": {
+    "Z": 1.0380173005014496e+35,
+    "healthy": false,
+    "growth_rate_MeV": 3.8636743543975366e-15,
+    "growth_time_s": 1.7035906666172313e-07
+   },
+   "s=4.0": {
+    "Z": 4.1520692020057986e+35,
+    "healthy": false,
+    "growth_rate_MeV": 1.9318371771987683e-15,
+    "growth_time_s": 3.4071813332344625e-07
+   }
+  },
+  "horizon 3 Msun": {
+   "u": 0.061749907868940204,
+   "w2_minus_1_tracking_s=1": -0.0019065255609113016,
+   "s=0.5": {
+    "Z": 1.8388692708753057e+35,
+    "healthy": false,
+    "growth_rate_MeV": 2.9028686387659928e-15,
+    "growth_time_s": 2.267453470370624e-07
+   },
+   "s=1.0": {
+    "Z": 7.355477083501223e+35,
+    "healthy": false,
+    "growth_rate_MeV": 1.4514343193829964e-15,
+    "growth_time_s": 4.534906940741248e-07
+   },
+   "s=2.0": {
+    "Z": 2.942190833400489e+36,
+    "healthy": false,
+    "growth_rate_MeV": 7.257171596914982e-16,
+    "growth_time_s": 9.069813881482496e-07
+   },
+   "s=4.0": {
+    "Z": 1.1768763333601957e+37,
+    "healthy": false,
+    "growth_rate_MeV": 3.628585798457491e-16,
+    "growth_time_s": 1.8139627762964992e-06
+   }
+  },
+  "horizon 10 Msun": {
+   "u": 0.005557491708204617,
+   "w2_minus_1_tracking_s=1": -1.5442857043381534e-05,
+   "s=0.5": {
+    "Z": 1.489484109408997e+33,
+    "healthy": false,
+    "growth_rate_MeV": 3.225409598628882e-14,
+    "growth_time_s": 2.0407081233335612e-08
+   },
+   "s=1.0": {
+    "Z": 5.957936437635988e+33,
+    "healthy": false,
+    "growth_rate_MeV": 1.612704799314441e-14,
+    "growth_time_s": 4.0814162466671223e-08
+   },
+   "s=2.0": {
+    "Z": 2.383174575054395e+34,
+    "healthy": false,
+    "growth_rate_MeV": 8.063523996572204e-15,
+    "growth_time_s": 8.162832493334245e-08
+   },
+   "s=4.0": {
+    "Z": 9.53269830021758e+34,
+    "healthy": false,
+    "growth_rate_MeV": 4.031761998286102e-15,
+    "growth_time_s": 1.632566498666849e-07
+   }
+  },
+  "horizon 62 Msun": {
+   "u": 0.0001445757468315457,
+   "w2_minus_1_tracking_s=1": -1.0451073285949597e-08,
+   "s=0.5": {
+    "Z": 1.0080199241604933e+30,
+    "healthy": false,
+    "growth_rate_MeV": 1.2398474497129422e-12,
+    "growth_time_s": 5.30881405653892e-10
+   },
+   "s=1.0": {
+    "Z": 4.032079696641973e+30,
+    "healthy": false,
+    "growth_rate_MeV": 6.199237248564711e-13,
+    "growth_time_s": 1.061762811307784e-09
+   },
+   "s=2.0": {
+    "Z": 1.6128318786567892e+31,
+    "healthy": false,
+    "growth_rate_MeV": 3.0996186242823556e-13,
+    "growth_time_s": 2.123525622615568e-09
+   },
+   "s=4.0": {
+    "Z": 6.451327514627157e+31,
+    "healthy": false,
+    "growth_rate_MeV": 1.5498093121411778e-13,
+    "growth_time_s": 4.247051245231136e-09
+   }
+  },
+  "horizon 1e6 Msun": {
+   "u": 5.557491708204617e-13,
+   "w2_minus_1_tracking_s=1": -1.5442857043381536e-25,
+   "s=0.5": {
+    "Z": 14894841094089.969,
+    "healthy": false,
+    "growth_rate_MeV": 0.000322540959862899,
+    "growth_time_s": 2.0407081233334928e-18
+   },
+   "s=1.0": {
+    "Z": 59579364376359.875,
+    "healthy": false,
+    "growth_rate_MeV": 0.00016127047993144542,
+    "growth_time_s": 4.081416246667088e-18
+   },
+   "s=2.0": {
+    "Z": 238317457505439.5,
+    "healthy": false,
+    "growth_rate_MeV": 8.063523996572221e-05,
+    "growth_time_s": 8.162832493334227e-18
+   },
+   "s=4.0": {
+    "Z": 953269830021758.0,
+    "healthy": false,
+    "growth_rate_MeV": 4.0317619982861044e-05,
+    "growth_time_s": 1.6325664986668478e-17
+   }
+  },
+  "horizon Sgr A* 4.3e6 Msun": {
+   "u": 3.0056742607921135e-14,
+   "w2_minus_1_tracking_s=1": -4.517038880994109e-28,
+   "s=0.5": {
+    "Z": 43567441024.177704,
+    "healthy": false,
+    "growth_rate_MeV": 0.005963782347933244,
+    "growth_time_s": 1.1036820569551874e-19
+   },
+   "s=1.0": {
+    "Z": 174269764096.71082,
+    "healthy": false,
+    "growth_rate_MeV": 0.002981891173940956,
+    "growth_time_s": 2.207364113929374e-19
+   },
+   "s=2.0": {
+    "Z": 697079056386.8433,
+    "healthy": false,
+    "growth_rate_MeV": 0.0014909455869672695,
+    "growth_time_s": 4.414728227868249e-19
+   },
+   "s=4.0": {
+    "Z": 2788316225547.373,
+    "healthy": false,
+    "growth_rate_MeV": 0.0007454727934832337,
+    "growth_time_s": 8.829456455741247e-19
+   }
+  },
+  "horizon M87* 6.5e9 Msun": {
+   "u": 1.3153826528294948e-20,
+   "w2_minus_1_tracking_s=1": -8.651157616823796e-41,
+   "s=0.5": {
+    "Z": 0.008344156629860277,
+    "healthy": true,
+    "growth_rate_MeV": null,
+    "growth_time_s": null
+   },
+   "s=1.0": {
+    "Z": 0.03337662651944111,
+    "healthy": true,
+    "growth_rate_MeV": null,
+    "growth_time_s": null
+   },
+   "s=2.0": {
+    "Z": 0.13350650607776443,
+    "healthy": true,
+    "growth_rate_MeV": null,
+    "growth_time_s": null
+   },
+   "s=4.0": {
+    "Z": 0.5340260243110577,
+    "healthy": true,
+    "growth_rate_MeV": null,
+    "growth_time_s": null
+   }
+  }
+ },
+ "Z_formula": "Z = 8 kappa f'(W)^2 GB = 8 s^2 u^2 w^2/eps_kin in vacuum (GB = 12 u^2/ell^4); healthy kinetic matrix iff Z < 1",
+ "distance_from_Earth_where_Z=1_s=1_km": 84210.7950402137,
+ "distance_from_Sun_where_Z=1_s=1_AU": 0.0390149517408444,
+ "BianchiI_toy": {
+  "units": "kappa = 1, W0 = 1, xi = 1, lambda = 1e4 (m_W^2 = 2e4); vacuum Kasner (2/3, 2/3, -1/3); Z(t) = 8 GB(t) = 18.9630/t^4, Z = 1 at t = 2.0868",
+  "healthy_Z<1": {
+   "t0": 2.6,
+   "Z_initial": 0.41496627750610443,
+   "t_end": 2.9,
+   "Z_final": 0.2681107362273688,
+   "delta_initial": 1e-06,
+   "max_abs_deviation_from_tracking": 1.0000000000287557e-06,
+   "terminated_by_runaway(|W-W0|>0.05)": false,
+   "constraint_initial": 0.0,
+   "constraint_final": 8.604228440844963e-16,
+   "sign_changes_of_deviation": 17,
+   "a3_end_over_Kasner": 1.0000003473540369,
+   "runaway": false,
+   "measured_omega": 173.4055075459709,
+   "predicted_omega_m/sqrt(1-Z)": 172.76453620753713
+  },
+  "healthy_Z=0.9": {
+   "t0": 2.1424757838524044,
+   "Z_initial": 0.9000000000000002,
+   "t_end": 2.2424757838524045,
+   "Z_final": 0.7498858338119324,
+   "delta_initial": 1e-06,
+   "max_abs_deviation_from_tracking": 1.0000000000287557e-06,
+   "terminated_by_runaway(|W-W0|>0.05)": false,
+   "constraint_initial": 0.0,
+   "constraint_final": 4.718447854656915e-16,
+   "sign_changes_of_deviation": 11,
+   "a3_end_over_Kasner": 1.0000008355905838,
+   "runaway": false,
+   "measured_omega": 342.78933210656436,
+   "predicted_omega_m/sqrt(1-Z)": 334.7578815549473
+  },
+  "unhealthy_Z=1.5": {
+   "t0": 1.8856180831641267,
+   "Z_initial": 1.5,
+   "t_end": 2.005618083164127,
+   "Z_final": 1.1719612440656588,
+   "delta_initial": 1e-06,
+   "max_abs_deviation_from_tracking": 0.012938432973897851,
+   "terminated_by_runaway(|W-W0|>0.05)": false,
+   "constraint_initial": 2.7755575615628914e-17,
+   "constraint_final": 1.8552714919906066e-11,
+   "sign_changes_of_deviation": 0,
+   "a3_end_over_Kasner": 0.8995359723179065,
+   "runaway": true,
+   "fitted_growth_rate": 190.00249445615032,
+   "predicted_growth_rate_m/sqrt(Z-1)": 214.4713824096378
+  },
+  "unhealthy_Z=3": {
+   "t0": 1.5856094866702948,
+   "Z_initial": 2.9999999999999996,
+   "t_end": 1.8856094866702948,
+   "Z_final": 1.5000273541876403,
+   "delta_initial": 1e-06,
+   "max_abs_deviation_from_tracking": 0.029320000065999774,
+   "terminated_by_runaway(|W-W0|>0.05)": false,
+   "constraint_initial": 0.0,
+   "constraint_final": 5.810196768152309e-11,
+   "sign_changes_of_deviation": 0,
+   "a3_end_over_Kasner": 0.3743446776871581,
+   "runaway": true,
+   "fitted_growth_rate": 103.96789719888343,
+   "predicted_growth_rate_m/sqrt(Z-1)": 107.89379892528794
+  },
+  "unhealthy_Z=30": {
+   "t0": 0.8916537399685627,
+   "Z_initial": 30.0,
+   "t_end": 1.1916537399685627,
+   "Z_final": 9.40385394757788,
+   "delta_initial": 1e-06,
+   "max_abs_deviation_from_tracking": 0.009590715616209389,
+   "terminated_by_runaway(|W-W0|>0.05)": false,
+   "constraint_initial": -5.551115123125783e-17,
+   "constraint_final": 5.789146939605416e-12,
+   "sign_changes_of_deviation": 0,
+   "a3_end_over_Kasner": 0.9131732285735907,
+   "runaway": true,
+   "fitted_growth_rate": 37.121868541084176,
+   "predicted_growth_rate_m/sqrt(Z-1)": 31.64820636271234
+  },
+  "unhealthy_Z=3_negative_delta": {
+   "t0": 1.5856094866702948,
+   "Z_initial": 2.9999999999999996,
+   "t_end": 1.6438501234098188,
+   "Z_final": 2.5969125336779806,
+   "delta_initial": -1e-06,
+   "max_abs_deviation_from_tracking": 0.000335694377854745,
+   "terminated_by_runaway(|W-W0|>0.05)": false,
+   "constraint_initial": 0.0,
+   "constraint_final": 6.36435348866371e-14,
+   "sign_changes_of_deviation": 0,
+   "a3_end_over_Kasner": 1.000389369465585,
+   "runaway": true,
+   "fitted_growth_rate": 112.19504955594542,
+   "predicted_growth_rate_m/sqrt(Z-1)": 107.45986529446955
+  }
+ },
+ "microscopic": {
+  "delta_w2_at_n0_from_NVG_identity": 0.000697,
+  "4 ell^2 delta(w^2)/L^2 for L = 1 fm": 1.3514447830700055e+34,
+  "delta_w2_from_GB_gate_itself_at_n0 (x = 0.008)": 3.2e-05,
+  "4 ell^2 delta(w^2)_gate/L^2": 6.20462454207176e+32,
+  "largest scale-free bound": "the Einstein tensor is the subleading term wherever 4 s ell^2 |dd w^2| > 1, i.e. wherever w^2 changes by more than L^2/(4 s ell^2) over a length L: 5e-38 over 1 fm",
+  "neutron_star_macroscopic": {
+   "delta_w2 ~ 3e-3 over 10 km": 0.0005816835508192276
+  }
+ }
+}

@@ -1,0 +1,149 @@
+{
+ "A_engine_check": {
+  "static_residuals": {
+   "(0, 1)": "0",
+   "(0, 2)": "0",
+   "(1, 2)": "0",
+   "(2, 3)": "0",
+   "(0, 4)": "0",
+   "(1, 4)": "0",
+   "(2, 4)": "0",
+   "(4, 5)": "0"
+  },
+  "static_offdiagonal_nonzero": 0,
+  "flrw_residuals": {
+   "(0, 1)": "0",
+   "(1, 2)": "0",
+   "(0, 4)": "0",
+   "(1, 4)": "0",
+   "(4, 5)": "0"
+  },
+  "flrw_offdiagonal_nonzero": 0,
+  "pass": true
+ },
+ "B_wheeler": {
+  "1": {
+   "E_N/(r^(D-1) psi^n)'": "D - 2",
+   "E_f/(N' r^(D-3) n psi^(n-1))": "D - 2",
+   "D->4 coefficient of p (E_N)": "2",
+   "expected 2 (2n-4)!": 2
+  },
+  "2": {
+   "E_N/(r^(D-1) psi^n)'": "(D - 4)*(D - 3)*(D - 2)",
+   "E_f/(N' r^(D-3) n psi^(n-1))": "(D - 4)*(D - 3)*(D - 2)",
+   "D->4 coefficient of p (E_N)": "2",
+   "expected 2 (2n-4)!": 2
+  },
+  "3": {
+   "E_N/(r^(D-1) psi^n)'": "(D - 6)*(D - 5)*(D - 4)*(D - 3)*(D - 2)",
+   "E_f/(N' r^(D-3) n psi^(n-1))": "(D - 6)*(D - 5)*(D - 4)*(D - 3)*(D - 2)",
+   "D->4 coefficient of p (E_N)": "4",
+   "expected 2 (2n-4)!": 4
+  },
+  "4": {
+   "E_N/(r^(D-1) psi^n)'": "(D - 8)*(D - 7)*(D - 6)*(D - 5)*(D - 4)*(D - 3)*(D - 2)",
+   "E_f/(N' r^(D-3) n psi^(n-1))": "(D - 8)*(D - 7)*(D - 6)*(D - 5)*(D - 4)*(D - 3)*(D - 2)",
+   "D->4 coefficient of p (E_N)": "48",
+   "expected 2 (2n-4)!": 48
+  },
+  "5": {
+   "E_N/(r^(D-1) psi^n)'": "(D - 10)*(D - 9)*(D - 8)*(D - 7)*(D - 6)*(D - 5)*(D - 4)*(D - 3)*(D - 2)",
+   "E_f/(N' r^(D-3) n psi^(n-1))": "(D - 10)*(D - 9)*(D - 8)*(D - 7)*(D - 6)*(D - 5)*(D - 4)*(D - 3)*(D - 2)",
+   "D->4 coefficient of p (E_N)": "1440",
+   "expected 2 (2n-4)!": 1440
+  }
+ },
+ "C_closed_form_L_n_matches_engine": {
+  "1": true,
+  "2": true,
+  "3": true,
+  "4": true,
+  "5": true
+ },
+ "C_2D_lagrangians": {
+  "1": "2*R**2*(K2 + psi_ + 2*trS)",
+  "2": "2*R**2*(4*K2*psi_*log(R) + 6*K2*psi_ + 8*detS*log(R) + 12*detS - psi_**2 + 4*psi_*trS)",
+  "3": "-6*R**2*psi_*(K2*psi_ + 4*detS + psi_**2 - 2*psi_*trS)",
+  "4": "-2*R**2*psi_**2*(2*K2*psi_ + 12*detS + 5*psi_**2 - 8*psi_*trS)"
+ },
+ "C_K2_check_(-f''/2)": "0",
+ "C_psi_check": "0",
+ "C_2D_equations_on_Vaidya_ansatz": {
+  "1": {
+   "E_A / (N_r r h'/N^2)": "2*sqrt(N(v, r)**2)/N(v, r)",
+   "E_B / d_r W  at N=1": "2",
+   "E_C / d_v W  at N=1": "(-r**3*psi(v, r)*Derivative(psi(v, r), r) - 3*r**2*psi(v, r)**2 + r*Derivative(psi(v, r), r) - r*Derivative(psi(v, r), v) + 3*psi(v, r))/(r*Derivative(psi(v, r), v))",
+   "E_C at N=1 minus [c1 d_v W + c2 f d_r W]": "[{c1: -1, c2: 1}]",
+   "E_R at N=1 on d_rW=0? (expressed)": "0"
+  },
+  "2": {
+   "E_A / (N_r r h'/N^2)": "2*sqrt(N(v, r)**2)/N(v, r)",
+   "E_B / d_r W  at N=1": "2",
+   "E_C / d_v W  at N=1": "(-r**3*psi(v, r)*Derivative(psi(v, r), r) - 3*r**2*psi(v, r)**2/2 + r*Derivative(psi(v, r), r) - r*Derivative(psi(v, r), v) + 3*psi(v, r)/2)/(r*Derivative(psi(v, r), v))",
+   "E_C at N=1 minus [c1 d_v W + c2 f d_r W]": "[{c1: -1, c2: 1}]",
+   "E_R at N=1 on d_rW=0? (expressed)": "0"
+  },
+  "3": {
+   "E_A / (N_r r h'/N^2)": "2*(N(v, r)**2)**(7/2)/N(v, r)**7",
+   "E_B / d_r W  at N=1": "2",
+   "E_C / d_v W  at N=1": "(-r**3*psi(v, r)*Derivative(psi(v, r), r) - r**2*psi(v, r)**2 + r*Derivative(psi(v, r), r) - r*Derivative(psi(v, r), v) + psi(v, r))/(r*Derivative(psi(v, r), v))",
+   "E_C at N=1 minus [c1 d_v W + c2 f d_r W]": "[{c1: -1, c2: 1}]",
+   "E_R at N=1 on d_rW=0? (expressed)": "0"
+  }
+ },
+ "C_statement": "On ds^2 = -N^2 f dv^2 + 2N dv dr + r^2 dOmega the order-n equations are: E_A ~ N_r r h'(psi) (so N = N(v), gauge), E_B ~ d_r[r^3 psi^n], E_C ~ d_v[r^3 psi^n] + f d_r[...]; summing the tower: r^3 h(psi) = 2 m(v) with dm/dv fixed by T_vv (generalized Vaidya), and in vacuum m = const (Birkhoff). Checked for n = 1, 2, 3.",
+ "D_h_class": {
+  "GH_series_coeffs": [
+   "1",
+   "1",
+   "1",
+   "1",
+   "1",
+   "1",
+   "1"
+  ],
+  "GC_series_coeffs": [
+   "1",
+   "1",
+   "2",
+   "5",
+   "14",
+   "42",
+   "132"
+  ],
+  "Catalan(n-1)": [
+   "1",
+   "1",
+   "2",
+   "5",
+   "14",
+   "42",
+   "132"
+  ],
+  "GH_inverse G(u)": "u/(u + 1)",
+  "GC_inverse G(u) (check u(1-u))": "0",
+  "f_GH": "(2*M*ell**2 - 2*M*r**2 + r**3)/(2*M*ell**2 + r**3)   (Hayward: 1 - 2 M r^2/(r^3 + 2 M ell^2))",
+  "f_GH_minus_Hayward": "0",
+  "f_GC_minus_qOS": "0",
+  "GH_rho/rho_c": "u**2/(u + 1)**2",
+  "GH_(rho+p_t)/rho_c": "3*u**2/(u + 1)**3",
+  "GC_rho/rho_c": "u**2",
+  "GC_(rho+p_t)/rho_c": "3*u**2"
+ },
+ "E_flat_KK_static_scalar_current": {
+  "2": {
+   "E_phi + dJ/dr": "0",
+   "J_total(N=1), w = r phi'": "-4*(-2*f*w + fp*r)*(f*w**2 - 2*f*w + f - kappa)/r"
+  },
+  "3": {
+   "E_phi + dJ/dr": "0",
+   "J_total(N=1), w = r phi'": "24*f*w**2*(-2*f*w + fp*r)*(3*f*w**2 - 6*f*w + 3*f - kappa)/r**3"
+  },
+  "4": {
+   "E_phi + dJ/dr": "0",
+   "J_total(N=1), w = r phi'": "-576*f**2*w**4*(-2*f*w + fp*r)*(5*f*w**2 - 10*f*w + 5*f - kappa)/r**5"
+  }
+ },
+ "E_statement": "Shift-symmetric (flat internal space) tower: the scalar current at order n factorizes as (f' - 2 f phi')(...)(c_n f (w-1)^2 - kappa) with an order-dependent c_n for the sphere (kappa = 1): no common spherical branch for the whole tower; for kappa = 0 (plane) w = 1 solves every order.",
+ "runtime_s": 122.0
+}

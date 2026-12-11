@@ -1,0 +1,17 @@
+{
+ "note": "Addendum written AFTER R1-R4 were run and BEFORE R5-R6 are computed. declared.json is unchanged. Reason: reading D_decider (qOS f = 1 - 2M/r + 4 ell^2 M^2/r^4) next to the Hayward mass function suggested that both are m_eff = m*F(u) with one variable u = ell^2 * 2Gm/(c^2 r^3) = (mean enclosed density)/rho_c, which on FLRW equals rho/rho_c. No data are involved in R5-R6.",
+ "R5": {
+  "claims_to_check": [
+   "qOS: F(u) = 1 - u exactly; Hayward: F(u) = 1/(1+u) exactly; they agree to first order in u",
+   "FLRW with the same F: H^2 ell^2 = x F(x), x = rho/rho_c; bounce at rho_c iff F has a simple zero at u = 1",
+   "extremal (minimal black-hole) mass: 8/(3 sqrt 3) ell for F = 1-u, 3 sqrt 3/4 ell for Hayward, ratio 32/27",
+   "leading effective vacuum density rho_eff/rho_c = c2 u^2 with c2 = +1 for both (mimetic A has -1/16, from the judge file)"
+  ],
+  "decision_rule": "ONE_F_COMPATIBLE if a single F can give both a bounce at rho_c with dH/dt > 0 there (simple zero at u = 1) and a regular de Sitter core of Hayward type (F > 0 for all u, F -> 1/u); otherwise ANCHORS_SPLIT, and the anchor numbers that belong to each branch are listed"
+ },
+ "R6": {
+  "what": "horizon threshold a_max(M) for the Kerr-like metric with m(r) = M (1 - 2 M ell^2/r^3) (same Newman-Janis substitution as the Kerr-Hayward anchor) at 2.6, 3, 5.4, 8, 12.4, 21.2 Msun, next to the Hayward values",
+  "status": "OWN_UNVERIFIED; the rotating metric is not derived from any action in either case",
+  "no_criterion": "informational: shows how the anchor curve a_max(M) moves between the two branches"
+ }
+}

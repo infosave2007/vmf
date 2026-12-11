@@ -1,0 +1,125 @@
+{
+ "1_KK_FLRW": {
+  "2": {
+   "E_N(N=1)/a^3": "-6*h*(-2*H + h)*(2*H**2 - 2*H*h + h**2)",
+   "E_N at h = H divided by a^3 H^(2n)": "6",
+   "E_phi + dP/dt": "0",
+   "P(N=1)": "8*(-H + h)**3*a(t)**3"
+  },
+  "3": {
+   "E_N(N=1)/a^3": "-6*h**3*(-20*H**3 + 45*H**2*h - 36*H*h**2 + 10*h**3)",
+   "E_N at h = H divided by a^3 H^(2n)": "6",
+   "E_phi + dP/dt": "0",
+   "P(N=1)": "72*h**2*(-H + h)**3*a(t)**3"
+  },
+  "4": {
+   "E_N(N=1)/a^3": "-6*h**5*(-56*H**3 + 140*H**2*h - 120*H*h**2 + 35*h**3)",
+   "E_N at h = H divided by a^3 H^(2n)": "6",
+   "E_phi + dP/dt": "0",
+   "P(N=1)": "240*h**4*(-H + h)**3*a(t)**3"
+  },
+  "5": {
+   "E_N(N=1)/a^3": "-6*h**7*(-120*H**3 + 315*H**2*h - 280*H*h**2 + 84*h**3)",
+   "E_N at h = H divided by a^3 H^(2n)": "6",
+   "E_phi + dP/dt": "0",
+   "P(N=1)": "560*h**6*(-H + h)**3*a(t)**3"
+  }
+ },
+ "1_statement": "scalar momentum P ~ a^3 h^(2n-4) (h - H)^3: the branch h = dphi/dt = H solves every order; the general solution of order 2 is h = H + C/a (dark-radiation-like integration constant). On h = H the constraint is E_N = -6 a^3 H^(2n) (GR: -6 a^3 H^2), i.e. Friedmann: h(H^2) = sum alpha_n H^(2n) = 8 pi G rho/3.",
+ "2_horndeski_coefficients": {
+  "2": {
+   "a_n": "8",
+   "b_n": "-8",
+   "c_n": "4",
+   "d_n": "-4",
+   "check_E_phi_difference": "0",
+   "check_E_a_difference": "0"
+  },
+  "3": {
+   "a_n": "96",
+   "b_n": "-72",
+   "c_n": "12",
+   "d_n": "-24",
+   "check_E_phi_difference": "0",
+   "check_E_a_difference": "0"
+  },
+  "4": {
+   "a_n": "480",
+   "b_n": "-320",
+   "c_n": "32",
+   "d_n": "-48",
+   "check_E_phi_difference": "0",
+   "check_E_a_difference": "0"
+  },
+  "5": {
+   "a_n": "1792",
+   "b_n": "-1120",
+   "c_n": "80",
+   "d_n": "-320/3",
+   "check_E_phi_difference": "0",
+   "check_E_a_difference": "0"
+  }
+ },
+ "2_closed_formula": {
+  "a_n": "2^(n+1) (n-1)(2n-3)",
+  "b_n": "-2^n n (2n-3)",
+  "c_n": "2^(n-1) n",
+  "d_n": "-2^(n-1) n (n-1)/(n-2)  (n = 2: G5 = -4 ln X)",
+  "matches_computed_orders": {
+   "2": true,
+   "3": true,
+   "4": true,
+   "5": true
+  },
+  "resummed (z = 2X = -(d phi)^2, units 16 pi G = 1, h(z) = z + sum alpha_n z^n)": {
+   "G2": "4 z^2 h''(z) - 6 z h'(z) + 6 h(z)",
+   "G3": "-4 z h''(z) + 2 h'(z)",
+   "G4": "h'(z)",
+   "G5": "-2 Int h''(z) dz / z"
+  },
+  "n=2 is the known regularized 4D Einstein-Gauss-Bonnet theory": "G2 = 8 alpha X^2, G3 = -8 alpha X, G4 = 1 + 4 alpha X, G5 = -4 alpha ln X (sign of G3, G5 = sign convention of phi)"
+ },
+ "2b_static_check_Horndeski_vs_KK": {
+  "2": {
+   "E_N difference": "0",
+   "E_f difference": "0",
+   "E_phi difference": "0"
+  },
+  "3": {
+   "E_N difference": "0",
+   "E_f difference": "0",
+   "E_phi difference": "0"
+  }
+ },
+ "4_perturbations_on_branch": {
+  "G_T": "2*Derivative(h(z), z)",
+  "F_T": "4*Hdot*Derivative(h(z), (z, 2)) + 2*Derivative(h(z), z)",
+  "Sigma": "-6*z*Derivative(h(z), z)",
+  "Theta": "2*sqrt(z)*Derivative(h(z), z)",
+  "Friedmann constraint E (must be -6 h(H^2), sourced by -rho in units 16 pi G = 1)": "-6*h(z)",
+  "G_S = Sigma G_T^2/Theta^2 + 3 G_T": "0",
+  "c_T^2 = F_T/G_T": "2*Hdot*Derivative(h(z), (z, 2))/Derivative(h(z), z) + 1"
+ },
+ "4_checks_polynomial_h": {
+  "G_T - 2h'": "0",
+  "G_S": "0",
+  "E + 6h": "0",
+  "F_T - 2(h' + 2 Hdot h'')": "0"
+ },
+ "4_towers_tensor_speed": {
+  "GH": {
+   "h'(H^2) on the solution": "x*(x + 1) + x + 1",
+   "c_T^2(x, w)": "-(6*w*x + 5*x - 1)/(x + 1)",
+   "c_T^2 radiation": "-(7*x - 1)/(x + 1)",
+   "c_T^2 dust": "-(5*x - 1)/(x + 1)"
+  },
+  "GC": {
+   "h'(H^2) on the solution": "1/sqrt(-4*x*(1 - x) + 1)",
+   "c_T^2(x, w)": "-(6*w*x + 6*x - sqrt(4*x**2 - 4*x + 1))/Abs(2*x - 1)",
+   "c_T^2 radiation": "-(8*x - sqrt(4*x**2 - 4*x + 1))/Abs(2*x - 1)",
+   "c_T^2 dust": "-(6*x - sqrt(4*x**2 - 4*x + 1))/Abs(2*x - 1)"
+  }
+ },
+ "4_towers_note": "GC: the formula with the principal sheet of sqrt is valid for x < 1/2 only; at x = 1/2 (H^2 maximal) h' = 1/(1-2x) diverges and for 1/2 < x < 1 the solution lives on the second sheet h = (1 + sqrt(1-4q))/2 where h' = 1/(1-2x) < 0: G_T = 2h' < 0 (tensor ghost) between rho_c/2 and the bounce.",
+ "runtime_s": 55.1
+}

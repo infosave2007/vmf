@@ -1,0 +1,26 @@
+{
+ "function": "G_X(u) = u(1-u)/(1+u^2)  (post hoc illustration, not a declared tower)",
+ "FLRW": {
+  "bounce_at_x": 1.0,
+  "H^2 ell^2 maximal at x": 0.41421356237309515,
+  "max H^2 ell^2": 0.20710678118654752,
+  "branch point of h (h' diverges, changes sign) at x": 0.41421356237309515,
+  "tensor ghost window in the Horndeski lift": [
+   0.41421356237309515,
+   1.0
+  ]
+ },
+ "static_core": {
+  "G(u -> inf)": -1.0,
+  "core": "f -> 1 + r^2/ell^2 (anti-de Sitter-like, regular)",
+  "sup ell^4 K": 48.914705703717246,
+  "argmax u": 2.1140008943,
+  "ell^4 K(u -> inf)": 23.999999832
+ },
+ "minimal_black_hole_mass_Msun": 2.470721082006696,
+ "compare": {
+  "GH (Hayward)": 1.9369,
+  "GC (qOS)": 2.2956
+ },
+ "verdict": "ONE_FUNCTION_EXISTS_AS_A_CLASS: a bounce at rho_c and a regular static core are compatible in one tower (anti-de Sitter-like core), but (1) the Hayward numbers (M_crit = 1.937, a_max(M)) are not reproduced, (2) the function is not unique (infinitely many pure numbers), (3) any bounce needs a maximum of G, i.e. a branch point of h with a sign change of h' (tensor kinetic term in the Horndeski lift): the C4 obstruction is structural."
+}

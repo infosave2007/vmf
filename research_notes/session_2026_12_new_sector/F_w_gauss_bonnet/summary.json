@@ -1,0 +1,182 @@
+{
+ "candidate": "F: -(xi/2) W^2 GB coupling (eta = 2 xi), xi = s lambda W0^2 ell^4/24, primary s = 1",
+ "verdict": "FAIL (C1, C2, C3, C4, C8, C9 fail; C5, C6, C7 pass)",
+ "criteria": {
+  "C1": {
+   "result": "FAIL",
+   "detail": "exact: the Friedmann constraint is 3H^2/kappa = rho_m + Wdot^2/2 + U - 24 H^3 fdot, so at H = 0 it demands rho_m + Wdot^2/2 + U = 0; no flat-FLRW bounce for any f(W) GB and any s. Tracking branch (radiation, s = 1): W grows (GB < 0), H^2/H_GR^2 = 0.661 at rho = rho_c, expansion never stops up to rho = 50 rho_c; no T_max."
+  },
+  "C2": {
+   "result": "FAIL",
+   "detail": "matter side: GB = -(4/3) kappa^2 rho (rho + 3p) < 0 inside matter, W grows, the collapsing matter never melts; homogeneous dust on the tracking branch keeps collapsing (H^2/H_GR^2 = 0.771 at rho_c, no turnaround up to 50 rho_c). Vacuum side: decoupling melt at u = sqrt(2/s) (r = 3.12 km for 3 Msun, 4.66 km for 10 Msun, 216.32 km for 1e6 Msun; s = 1), naive residual mass M' = M(1 - sqrt(s/2)) = 0.293 M -> singular Schwarzschild-de Sitter centre. With backreaction the tracking branch exists only as an asymptotic series for s^2 u^3 <~ 1e-3; inside the horizon the homogeneous mode is tachyonic (proper rate 1/(s u ell)); 36 direct integrations (3 masses x 4 values of s x 3 starts): 0 reach the melt, W grows instead (q_stop = 0.94..1.65) and the solutions end at a singular point at u = 0.032..23.77 that depends on the starting radius. With deviations of both signs from the O(z)-improved tracking value (40 runs): 0 reach the melt; deviation below tracking -> partial melting only (w^2 = 0.65..0.86) and the singular surface D = 0."
+  },
+  "C3": {
+   "result": "FAIL",
+   "detail": "static corrections are negligible and flat space is exact at M = 0: delta A/A = (4/3) s^2 u^3, delta B = 6 s^2 u^3 (Earth surface 6.1e-48, 10 Msun light ring 9.7e-09); but by the declared rule C3 fails because the W = W0 exterior is unstable (C4-c): growth time 1.2e-21 s at the Earth surface."
+  },
+  "C4": {
+   "result": "FAIL",
+   "detail": "a (tensor, FLRW): PASS, G_T = 1/kappa + 8 H fdot, F_T = 1/kappa + 8 fddot verified directly, corrections ~ s^2 x^3. b (scalar, FLRW with matter): G_S > 0 but c_s^2 = 1 + (4/3) Hdot/H^2 = -5/3 (radiation), -1 (dust): gradient instability (pipeline reproduces the vacuum f(G) value 1 + 2 Hdot/H^2 exactly). c (kinetic matrix on Weyl backgrounds): V_eff = 1 - Z, Z = 8 kappa f'^2 GB = 8 s^2 u^2/eps_kin, eps_kin = 4.15e-38; Z = 5.3e+06 (Earth surface), 3.5e+05 (Sun surface), 6.0e+33 (10 Msun horizon); healthy only for u < 7.2e-20; three derivations agree (Bianchi-I Hessian, graviton exchange, static ODE linearisation) and the exact Bianchi-I dynamics shows the runaway (fitted rate 104 vs predicted 108). d (microscopic): 4 ell^2 dd(w^2) = 1.4e+34 in a nucleus."
+  },
+  "C5": {
+   "result": "PASS",
+   "detail": "|c_T^2 - 1| ~ 3e-136 today (W pinned, g_today = 3.5e-92)."
+  },
+  "C6": {
+   "result": "PASS",
+   "detail": "delta H/H = -7.5 s^2 x^3 = -1.14e-31 at T = 1 MeV (background only; the perturbative instability of C4-b is counted under C4)."
+  },
+  "C7": {
+   "result": "PASS",
+   "detail": "no number fitted to data; s >= 1 is derived (existence and stability of the de Sitter core), s = 1 is a convention (threshold of existence); the invariant (GB) and f ~ W^2 are structural choices. No value of s in the scan {0.5, 1, 2, 4} rescues C1-C4, C8."
+  },
+  "C8": {
+   "result": "FAIL",
+   "detail": "sign right (W and m_omega grow with density), size far too small: D = 0.0061/0.0167/0.0494 percent (TW99, s = 1) vs needed 0.38-1.13/0.58-1.74/0.36-1.09; with the NVG mixing (T4 R2) added: 0.077/0.164/0.344. M_max shift -0.0017 Msun (TW99), -0.0009 (Bridge8); R(1.4) shift -0.39 m, -0.26 m: harmless, repairs nothing."
+  },
+  "C9": {
+   "result": "FAIL",
+   "detail": "vacuum core W = 0: m_eff^2 = lambda W0^2 (g - 1) >= 0 for s >= 1 and f'(0) = 0 (no kinetic mixing): the 880 MeV tachyon is removed (massless at s = 1 in exact de Sitter). But (i) with baryons W = 0 is still impossible (vector energy ~ W^-2), (ii) any state with W != 0 in a Weyl field has Z >> 1: the W = W0 exterior is unstable (growth time 1.2e-21 s at the Earth surface, 4.1e-08 s at a 10 Msun horizon)."
+  }
+ },
+ "C8_numbers": {
+  "TW99": {
+   "D_percent_s=1 at 2/2.8/4 n0": [
+    0.006065810881650258,
+    0.01665080858772594,
+    0.04942227552553469
+   ],
+   "needed_percent": [
+    [
+     0.378,
+     1.133
+    ],
+    [
+     0.581,
+     1.742
+    ],
+    [
+     0.364,
+     1.092
+    ]
+   ],
+   "shortfall_factor_vs_lower_edge": [
+    62.316482886647755,
+    34.89320034753634,
+    7.365099970193288
+   ],
+   "D_percent_s=4": [
+    0.02425426575616285,
+    0.06654691093730403,
+    0.19723147988971457
+   ],
+   "R2_plus_gate_percent_s=1": [
+    0.07736581088165026,
+    0.16415080858772593,
+    0.34442227552553467
+   ],
+   "any_inside_corridor_s=1": false,
+   "GR": {
+    "M_max_refined": 2.0758761062607123,
+    "R_1p4_km": 12.340088446894999
+   },
+   "modified_TOV": {
+    "gate_only, s=1.0": {
+     "delta_M_max_Msun": -0.0016941493953821962,
+     "M_max_mod": 2.07418195686533,
+     "delta_R_1p4_fixed_M_km": -0.00038781657672171105
+    },
+    "gate_only, s=4.0": {
+     "delta_M_max_Msun": -0.028232483716703994,
+     "M_max_mod": 2.0476436225440082,
+     "delta_R_1p4_fixed_M_km": -0.006739599593616043
+    },
+    "A6_plus_gate, s=1.0": {
+     "delta_M_max_Msun": -0.007890993048014461,
+     "M_max_mod": 2.0679851132126976,
+     "delta_R_1p4_fixed_M_km": -0.005537455960030454
+    },
+    "A6_plus_gate, s=4.0": {
+     "delta_M_max_Msun": -0.05342198288924796,
+     "M_max_mod": 2.0224541233714644,
+     "delta_R_1p4_fixed_M_km": -0.0247461711584048
+    }
+   }
+  },
+  "Bridge8": {
+   "D_percent_s=1 at 2/2.8/4 n0": [
+    0.007261748388120992,
+    0.020823492912069863,
+    0.06086341895652492
+   ],
+   "needed_percent": [
+    [
+     0.378,
+     1.133
+    ],
+    [
+     0.581,
+     1.742
+    ],
+    [
+     0.364,
+     1.092
+    ]
+   ],
+   "shortfall_factor_vs_lower_edge": [
+    52.05357990898513,
+    27.90117884897382,
+    5.980603887205338
+   ],
+   "D_percent_s=4": [
+    0.029034409258255067,
+    0.08320714158587261,
+    0.24276324516659953
+   ],
+   "R2_plus_gate_percent_s=1": [
+    0.078561748388121,
+    0.16832349291206986,
+    0.3558634189565249
+   ],
+   "any_inside_corridor_s=1": false,
+   "GR": {
+    "M_max_refined": 2.096708684862519,
+    "R_1p4_km": 12.951979968002037
+   },
+   "modified_TOV": {
+    "gate_only, s=1.0": {
+     "delta_M_max_Msun": -0.0009465928005660664,
+     "M_max_mod": 2.0957620920619533,
+     "delta_R_1p4_fixed_M_km": -0.0002598332030076234
+    },
+    "gate_only, s=4.0": {
+     "delta_M_max_Msun": -0.01548669808644717,
+     "M_max_mod": 2.081221986776072,
+     "delta_R_1p4_fixed_M_km": -0.004159233607340102
+    }
+   }
+  }
+ },
+ "interior_runs_with_kicks_of_both_signs": {
+  "runs": 40,
+  "reach_melt": 0,
+  "end_at_D=0 (deviation below tracking)": 15,
+  "q_at_D=0_range": [
+   0.6452291229601682,
+   0.8577459476761548
+  ],
+  "end_at_B->0_or_r->0 (deviation above tracking)": 25
+ },
+ "bridge_variable": "on Schwarzschild GB ell^4/12 = u^2 exactly, tracking w^2 = 1 - s u^2/2: the anchor-map variable u appears by itself; in matter g = -(s/2) x (x + 3p/rho_c)",
+ "general_no_go": {
+  "bounce": "any canonical scalar with U >= 0 coupled as f(W) GB: no H = 0 at positive density in flat FLRW",
+  "kinetic_mixing": "a gate that melts W at ell^4 GB ~ 1 over a field range W0 needs f' ~ rho_c ell^4/W0, hence Z = 8 kappa f'^2 GB ~ (lambda W0^2 ell^2) x ell^4 GB ~ 1e38 x ell^4 GB",
+  "sign": "V_eff = 1 + 64 kappa f'^2 [(kappa rho)^2/6 - E_ij E^ij]: mixing is healthy in homogeneous matter and ghost-like in vacuum tidal fields; F'' > 0 cannot be stable in both"
+ },
+ "unverified": [
+  "arXiv/INSPIRE blocked (HTTP 403): literature quoted from memory",
+  "Horndeski formula for F_S with matter (De Felice-Tsujikawa 2012) from memory; cross-checked: quintessence limit, vacuum f(G) value 1 + 2 Hdot/H^2, minisuperspace Hessian",
+  "no independent verifier has recomputed these numbers",
+  "EOS feedback of the heavier omega not propagated through TOV (bounded)"
+ ]
+}

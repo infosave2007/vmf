@@ -1,0 +1,65 @@
+{
+ "S.S (k = omega, q_r, q_theta)": "6*e**2*(omega**4 - 2*omega**2*q_r**2 + omega**2*q_theta**2 + q_r**4 - q_r**2*q_theta**2 + q_theta**4)",
+ "S.S radial == 6 e^2 (omega^2-q^2)^2": true,
+ "S.S tangential == 6 e^2 (omega^4 + omega^2 q^2 + q^4)": true,
+ "E.E = 6 e^2, GB = 48 e^2 = 8 E.E  -> 64 kappa f'^2 E.E = 8 kappa f'^2 GB = Z": true,
+ "tangential high-q roots": {
+  "0.01": {
+   "omega^2/q^2": [
+    "(1.1898873120404663+0j)",
+    "(0.8404157182625639+0j)"
+   ],
+   "hyperbolic": true,
+   "max growth rate / q": 0.0
+  },
+  "0.5": {
+   "omega^2/q^2": [
+    "(4.79128784747792+0j)",
+    "(0.20871215252207997+0j)"
+   ],
+   "hyperbolic": true,
+   "max growth rate / q": 0.0
+  },
+  "0.99": {
+   "omega^2/q^2": [
+    "(298.9966554809837+0j)",
+    "(0.003344519016078427+0j)"
+   ],
+   "hyperbolic": true,
+   "max growth rate / q": 0.0
+  },
+  "1.5": {
+   "omega^2/q^2": [
+    "(-6.854101966249685+0j)",
+    "(-0.14589803375031546+0j)"
+   ],
+   "hyperbolic": false,
+   "max growth rate / q": 2.618033988749895
+  },
+  "3.9": {
+   "omega^2/q^2": [
+    "(-1.2037354107998626+0j)",
+    "(-0.8307473478208274+0j)"
+   ],
+   "hyperbolic": false,
+   "max growth rate / q": 1.0971487642065056
+  },
+  "10.0": {
+   "omega^2/q^2": [
+    "(-0.6666666666666666+0.74535599249993j)",
+    "(-0.6666666666666666-0.74535599249993j)"
+   ],
+   "hyperbolic": false,
+   "max growth rate / q": 0.9128709291752768
+  },
+  "5300000.0": {
+   "omega^2/q^2": [
+    "(-0.5000002830189212+0.8660252403833264j)",
+    "(-0.5000002830189212-0.8660252403833264j)"
+   ],
+   "hyperbolic": false,
+   "max growth rate / q": 0.86602548548496
+  }
+ },
+ "reading": "Z < 1: two real positive speeds^2 (birefringent, 1 +- sqrt(3Z)/2 at small Z); 1 < Z < 4: both omega^2 < 0 (elliptic); Z > 4: complex, growth -> (sqrt3/2) q"
+}
