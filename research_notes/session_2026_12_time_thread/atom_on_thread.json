@@ -1,0 +1,127 @@
+{
+  "space_ring_Bohr": {
+    "n=1": {
+      "radius_m": 5.29177210903e-11,
+      "speed_m_s": 2187691.2636430627,
+      "speed_over_c": 0.007297352569300001,
+      "de_Broglie_m": 3.324918476449379e-10,
+      "wavelengths_per_orbit": 0.99999999999718,
+      "lap_time_s": 1.519829846055685e-16
+    },
+    "n=2": {
+      "radius_m": 2.116708843612e-10,
+      "speed_m_s": 1093845.6318215313,
+      "speed_over_c": 0.0036486762846500006,
+      "de_Broglie_m": 6.649836952898758e-10,
+      "wavelengths_per_orbit": 1.99999999999436,
+      "lap_time_s": 1.215863876844548e-15
+    },
+    "n=3": {
+      "radius_m": 4.762594898127e-10,
+      "speed_m_s": 729230.4212143542,
+      "speed_over_c": 0.0024324508564333336,
+      "de_Broglie_m": 9.974755429348138e-10,
+      "wavelengths_per_orbit": 2.9999999999915397,
+      "lap_time_s": 4.10354058435035e-15
+    },
+    "n=10": {
+      "radius_m": 5.2917721090299995e-09,
+      "speed_m_s": 218769.12636430626,
+      "speed_over_c": 0.0007297352569300001,
+      "de_Broglie_m": 3.3249184764493793e-09,
+      "wavelengths_per_orbit": 9.999999999971799,
+      "lap_time_s": 1.519829846055685e-13
+    }
+  },
+  "fiber_ring_for_comparison": {
+    "light_speed_in_glass_m_s": 200000000.0,
+    "lap_time_s": 3.2768e-06,
+    "cells": 32768
+  },
+  "time_ring_forgetting": {
+    "H 2p -> 1s (Lyman alpha)": {
+      "transition_eV": 10.2042698422455,
+      "frequency_Hz": 2467381470188118.0,
+      "lifetime_s": 1.5961e-09,
+      "quality_factor_omega_over_Gamma": 24744362.242606338,
+      "phase_cycles_before_1_over_e": 3938187.5645672553,
+      "amplitude_gamma_per_lap": 0.9999996191142018,
+      "memory_horizon_laps": 1312729.1881902553
+    },
+    "H 3p -> 1s": {
+      "transition_eV": 12.093949442661334,
+      "frequency_Hz": 2924303964667399.5,
+      "lifetime_s": 5.27e-09,
+      "quality_factor_omega_over_Gamma": 96830683.3228479,
+      "phase_cycles_before_1_over_e": 15411081.893797196,
+      "amplitude_gamma_per_lap": 0.9999996106698495,
+      "memory_horizon_laps": 1284256.8244842442
+    },
+    "H 2s -> 1s (two-photon)": {
+      "transition_eV": 10.2042698422455,
+      "frequency_Hz": 2467381470188118.0,
+      "lifetime_s": 0.1222,
+      "quality_factor_omega_over_Gamma": 1894468433084703.0,
+      "phase_cycles_before_1_over_e": 301514015656988.06,
+      "amplitude_gamma_per_lap": 0.999999999999995,
+      "memory_horizon_laps": 100504671885752.27
+    },
+    "Sr-87 clock 3P0 -> 1S0": {
+      "transition_eV": 1.7747,
+      "frequency_Hz": 429120550792810.4,
+      "lifetime_s": 150.0,
+      "quality_factor_omega_over_Gamma": 4.044365909625296e+17,
+      "phase_cycles_before_1_over_e": 6.436808261892155e+16
+    },
+    "Th-229m in CaF2 (nuclear clock)": {
+      "transition_eV": 8.35574,
+      "frequency_Hz": 2020408942965863.5,
+      "lifetime_s": 630.0,
+      "quality_factor_omega_over_Gamma": 7.997600384510532e+18,
+      "phase_cycles_before_1_over_e": 1.272857634068494e+18
+    },
+    "H 1s ground state": {
+      "amplitude_gamma_per_lap": 1.0,
+      "memory_horizon_laps": "infinite",
+      "why": "no lower state to decay to: the thread cannot hold less than one wavelength"
+    }
+  },
+  "Embryo_gamma_grid_for_comparison": {
+    "gamma_min": 0.8825,
+    "gamma_max": 0.9995,
+    "horizon_tokens": [
+      8,
+      2048
+    ]
+  },
+  "inner_threads": {
+    "electron_Compton_frequency_Hz": 1.235589963807414e+20,
+    "electron_Zitterbewegung_angular_freq_per_s": 1.55268814125866e+21,
+    "electron_Zitterbewegung_radius_m": 1.9307963398044529e-13,
+    "proton_Compton_frequency_Hz": 2.2687318153206176e+23,
+    "NVG_W0_frequency_Hz": 2.077052758950945e+23,
+    "NVG_g_s_if_M_equals_g_s_W0": 1.0922841538538886,
+    "Compton_ticks_per_Bohr_lap_electron": 18778.865044813716,
+    "proton_ticks_per_electron_tick": 1836.1526734400013,
+    "measured_Compton_clock": "Lan et al., Science 339, 554 (2013): Cs atom Compton frequency via atom interferometry"
+  },
+  "layer_lapse": {
+    "fractional_rate_change_per_metre": 1.0911369672198217e-16,
+    "per_millimetre": 1.0911369672198218e-19,
+    "measured": "Bothwell et al., Nature 602, 420 (2022): redshift across a 1 mm Sr sample",
+    "Sr_clock_shift_per_cm_Hz": 0.0004683465381658297
+  },
+  "layer_direction": {
+    "NVG_cuscuton_effect_today_relative": 2.6e-46,
+    "Hughes_Drever_type_bound_neutron_b_GeV": 1e-33,
+    "Hughes_Drever_bound_relative_to_proton_mass": 1.0660980810234543e-33,
+    "margin": 4100377234705.5933,
+    "note": "atoms already confirm isotropy of the time flow at 1e-33; NVG layering predicts 1e-46"
+  },
+  "atom_at_black_hole_limit_surface": {
+    "lapse_floor_10Msun": 1.8e-44,
+    "Lyman_alpha_rate_seen_on_outer_layers_Hz": 4.441286646338612e-29,
+    "one_Lyman_alpha_cycle_takes_years": 7.134889129516679e+20,
+    "note": "on the falling atom's own clock nothing changes; it is the outer layers that stop"
+  }
+}
