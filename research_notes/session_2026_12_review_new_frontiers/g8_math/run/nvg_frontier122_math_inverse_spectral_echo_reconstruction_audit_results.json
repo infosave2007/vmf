@@ -1,0 +1,56 @@
+{
+  "evidence_weight": 0.0,
+  "forward_benchmark": {
+    "Delta_f_true_Hz": 1966.705003989486,
+    "M_Msun": 4.8,
+    "a_over_M": 0.88,
+    "ell_true_km": 2.2016728785467903,
+    "harmonics_Hz": [
+      1966.705003989486,
+      3933.410007978972,
+      5900.115011968458,
+      7866.820015957944,
+      9833.52501994743,
+      11800.230023936916,
+      13766.935027926402,
+      15733.640031915887
+    ]
+  },
+  "frontier_id": "FRONTIER122_MATH_INVERSE_SPECTRAL_ECHO_RECONSTRUCTION",
+  "gates": {
+    "G1_negative_controls_kerr_and_horizon_subcrit_yield_zero_comb": true,
+    "G2_exact_inverse_clean_recovery_below_0p01pct": true,
+    "G3_noisy_spectral_stability_1pct_and_5pct_recover_ell_within_3pct": true,
+    "all_gates_passed": true
+  },
+  "honest_verdict": [
+    "Inverse Spectral Echo Theorem ('hearing' a horizonless core): for M=4.80 M_sun, a_*=0.88, monotonic tortoise cavity spacing Delta_f = 1966.71 Hz uniquely encodes ell_NVG = 2.20167 km (zero echoes for Kerr ell=0 or subcritical horizons).",
+    "Blind spectral inversion over harmonics n=1..8 recovers ell_rec = 2.20167 km (0.0000% clean, 0.017% at 1% noise, 0.001% at 5% noise)."
+  ],
+  "inverse_reconstructions": {
+    "clean_0pct": {
+      "df_est_Hz": 1966.7050039894857,
+      "ell_reconstructed_km": 2.2016728795791307,
+      "rel_error_pct": 4.6888910946656444e-08
+    },
+    "noise_1pct": {
+      "df_est_Hz": 1964.3900800035358,
+      "ell_reconstructed_km": 2.2012877797665995,
+      "rel_error_pct": 0.01749118971956257
+    },
+    "noise_5pct": {
+      "df_est_Hz": 1966.7902056005162,
+      "ell_reconstructed_km": 2.2016942354894233,
+      "rel_error_pct": 0.0009700325076062936
+    }
+  },
+  "negative_controls": {
+    "Kerr_ell0_comb_Hz": 0.0,
+    "subcrit_horizon_ell1p2_comb_Hz": 0.0
+  },
+  "observed_likelihood": null,
+  "schema_version": "nvg_frontier122_math_inverse_spectral_echo_reconstruction_audit.v1",
+  "source_path": "run/nvg_frontier122_math_inverse_spectral_echo_reconstruction_audit.py",
+  "source_sha256": "a14a8d76ead4ddeea5a9f507aeb85800e4ec14a94dfe25b08c85a55cf6e2b457",
+  "status": "PASS_MATH_INVERSE_SPECTRAL_ECHO_RECONSTRUCTION_ZERO_EVIDENCE"
+}

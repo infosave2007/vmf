@@ -1,0 +1,24 @@
+/home/user/vmf/research_notes/session_2026_12_review_new_frontiers/g8_math/run/nvg_frontier118_math_navier_stokes_limiting_stress_no_blowup_audit.py:100: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  bkm_int = float(np.trapz(np.sqrt(z_arr), sol.t))
+{
+  "gates": {
+    "G1_symbolic_sympy_theorem_strict_cubic_damping_dominance_proved": true,
+    "G2_negative_control_subcritical_classical_remains_smooth": true,
+    "G3_supercritical_classical_p0_blows_up_in_finite_time": true,
+    "G4_bounded_stress_nvg_p1_stays_globally_smooth_with_finite_BKM": true,
+    "all_gates_passed": true
+  },
+  "sym": {
+    "classical_lim_dZdt_over_Z2": "Cs",
+    "nvg_p1_lim_dZdt_over_Z3": "-nu0/Lam**4",
+    "absorbing_ball_Z_max_symbolic": "Cs*Lam**4/nu0",
+    "strict_sign_reversal_proved": true
+  },
+  "blowup_t": 0.2234,
+  "nvg_Zfin_5": 49.495,
+  "nvg_Zfin_500": 49.495
+}
+
+real	0m0.788s
+user	0m0.730s
+sys	0m0.046s

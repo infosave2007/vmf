@@ -1,0 +1,34 @@
+/home/user/vmf/research_notes/session_2026_12_review_new_frontiers/g8_math/run/nvg_frontier124_math_3d_pseudospectral_navier_stokes_nvg_audit.py:107: DeprecationWarning: `axes` should not be `None` if `s` is not `None` (Deprecated in NumPy 2.0). In a future version of NumPy, this will raise an error and `s[i]` will correspond to the size along the transformed axis specified by `axes[i]`. To retain current behaviour, pass a sequence [0, ..., k-1] to `axes` for an array of dimension k.
+  return np.stack([np.fft.irfftn(uh[i], s=(self.n, self.n, self.n)) for i in range(3)], axis=0)
+/home/user/vmf/research_notes/session_2026_12_review_new_frontiers/g8_math/run/nvg_frontier124_math_3d_pseudospectral_navier_stokes_nvg_audit.py:173: DeprecationWarning: `axes` should not be `None` if `s` is not `None` (Deprecated in NumPy 2.0). In a future version of NumPy, this will raise an error and `s[i]` will correspond to the size along the transformed axis specified by `axes[i]`. To retain current behaviour, pass a sequence [0, ..., k-1] to `axes` for an array of dimension k.
+  div_u = np.fft.irfftn(div_hat, s=(self.n, self.n, self.n))
+/home/user/vmf/research_notes/session_2026_12_review_new_frontiers/g8_math/run/nvg_frontier124_math_3d_pseudospectral_navier_stokes_nvg_audit.py:136: DeprecationWarning: `axes` should not be `None` if `s` is not `None` (Deprecated in NumPy 2.0). In a future version of NumPy, this will raise an error and `s[i]` will correspond to the size along the transformed axis specified by `axes[i]`. To retain current behaviour, pass a sequence [0, ..., k-1] to `axes` for an array of dimension k.
+  grad[i][j] = np.fft.irfftn(1j * ks[j] * uh_d[i], s=(self.n, self.n, self.n))
+/home/user/vmf/research_notes/session_2026_12_review_new_frontiers/g8_math/run/nvg_frontier124_math_3d_pseudospectral_navier_stokes_nvg_audit.py:221: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  bkm = float(np.trapz(wi_arr, t_arr))
+{
+  "gates": {
+    "G1_negative_controls_zero_and_exact_shear_decay_and_div_free": true,
+    "G2_classical_3d_taylor_green_strong_vortex_stretching": true,
+    "G3_nvg_limiting_stress_3d_pde_suppresses_enstrophy_vorticity_and_bkm": true,
+    "all_gates_passed": true
+  },
+  "summary": {
+    "Omega_0": 0.84375,
+    "peak_Omega_classical": 2.2556635284989097,
+    "peak_Omega_nvg": 1.1210582384877446,
+    "enstrophy_reduction_frac": 0.5030028972300749,
+    "w_inf_0": 3.0000000000000044,
+    "peak_w_inf_classical": 5.166778494191702,
+    "peak_w_inf_nvg": 3.0000000000000044,
+    "vorticity_inf_reduction_frac": 0.41936740594308586,
+    "BKM_classical": 8.795843077773476,
+    "BKM_nvg": 6.863414898515561,
+    "BKM_reduction_frac": 0.21969789162576528,
+    "peak_classical_t": 2.8
+  }
+}
+
+real	0m6.865s
+user	0m6.383s
+sys	0m0.391s

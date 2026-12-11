@@ -1,0 +1,43 @@
+== F132: threshold remnant mass (Msun) for horizon vs spin
+  a*=0.00: ell/M_crit=0.7698 -> M_f threshold=1.937 Msun
+  a*=0.50: ell/M_crit=0.6114 -> M_f threshold=2.439 Msun
+  a*=0.60: ell/M_crit=0.5429 -> M_f threshold=2.746 Msun
+  a*=0.68: ell/M_crit=0.4789 -> M_f threshold=3.113 Msun
+  a*=0.70: ell/M_crit=0.4615 -> M_f threshold=3.231 Msun
+  a*=0.80: ell/M_crit=0.3647 -> M_f threshold=4.089 Msun
+  a*=0.88: ell/M_crit=0.2714 -> M_f threshold=5.494 Msun
+  a*=0.95: ell/M_crit=0.1665 -> M_f threshold=8.953 Msun
+  a*=0.99: ell/M_crit=0.0716 -> M_f threshold=20.835 Msun
+== F132: spin needed to lose horizon for low-mass events
+  GW170817: M_f=2.8 ell/M=0.5325: horizonless for a* > 0.6138
+  GW190425: M_f=3.23 ell/M=0.4616: horizonless for a* > 0.6999
+  GW230529: M_f=4.826 ell/M=0.3090: horizonless for a* > 0.8497
+  GW200115: M_f=7.2 ell/M=0.2071: horizonless for a* > 0.9257
+  GW230518: M_f=9.1295 ell/M=0.1633: horizonless for a* > 0.9518
+  GW190814: M_f=25.7 ell/M=0.0580: horizonless for a* > 0.9934
+== F131: eta/s table range T=[100, 450] MeV, eta/s=[0.112, 0.214]
+== F131: gate G2 pass vs kappa
+  kappa=0.05: C(7.7)=0.996 S(200)=1.986 C(200)=0.553 pass=False
+  kappa=0.10: C(7.7)=0.992 S(200)=1.395 C(200)=0.240 pass=False
+  kappa=0.20: C(7.7)=0.984 S(200)=0.688 C(200)=0.000 pass=True
+  kappa=0.30: C(7.7)=0.976 S(200)=0.339 C(200)=0.000 pass=True
+  kappa=0.50: C(7.7)=0.960 S(200)=0.082 C(200)=0.000 pass=True
+  kappa=0.75: C(7.7)=0.941 S(200)=0.014 C(200)=0.000 pass=True
+  kappa=1.00: C(7.7)=0.922 S(200)=0.002 C(200)=0.000 pass=True
+  kappa=1.50: C(7.7)=0.884 S(200)=0.000 C(200)=0.000 pass=True
+  kappa=2.00: C(7.7)=0.848 S(200)=0.000 C(200)=0.000 pass=True
+  kappa=3.00: C(7.7)=0.778 S(200)=0.000 C(200)=0.000 pass=True
+  kappa=5.00: C(7.7)=0.648 S(200)=0.000 C(200)=0.000 pass=False
+== F131: T0 = 90 s^0.29: T0(200)/T0(7.7)=2.57; T0(5020)=1065 MeV
+   (Bjorken T0^3 ~ dN/dy ~ s^0.15 => T0 ratio 200/7.7 ~ 1.18)
+== F131: Lambda in-fireball fraction by the same formula: 1.27e-13 (script hard-codes 1.0)
+== F133: fine-grid T_max=0.017684 /ell at M=1.6876 ell (script grid: 0.017681 at 1.70)
+== F133: ell=0 branch returns 1/(8 pi M) directly -> 'negative control' error is 0 by construction
+== F133: T dS_area/dM (should be 1 if first law with area entropy holds): at M=1.35:0.586, 2:0.860, 4:0.968
+   S_BH(3.5 ell)=147.45, S_BH(Mcrit)=9.42, Delta S_BH=138.02; script S_rad_thermal_final=212.75 (=1.54x Delta S_BH)
+   evap {} -> t_Page=0.26 peak=79.90 end=0.723 Srad=212.75 Mend=1.29930
+   evap {'sample': 25} -> t_Page=0.26 peak=25.88 end=0.723 Srad=212.75 Mend=1.29930
+   evap {'sigma0': 30000.0} -> t_Page=2.54 peak=80.91 end=1.503 Srad=209.54 Mend=1.30371
+   evap {'sigma0': 3000000.0} -> t_Page=0.04 peak=60.65 end=0.500 Srad=219.75 Mend=1.29904
+   evap {'s_rem': 5.0} -> t_Page=0.28 peak=83.25 end=5.223 Srad=212.75 Mend=1.29930
+   evap {'dt': 0.002, 'n': 10000} -> t_Page=0.254 peak=80.91 end=0.723 Srad=211.74 Mend=1.29930

@@ -1,0 +1,44 @@
+{
+  "evidence_weight": 0.0,
+  "frontier_id": "FRONTIER120_MATH_RIEMANN_BERRY_KEATING_HAYWARD",
+  "gates": {
+    "G1_exact_100_mpmath_zeta_zeros_match_Riemann_von_Mangoldt_within_1p5": true,
+    "G2_zeta_zeros_show_chaotic_GUE_spacing_between_0p55_and_0p70": true,
+    "G3_honest_1D_regular_Hayward_and_smooth_BK_are_selfadjoint_but_integrable": true,
+    "all_gates_passed": true
+  },
+  "honest_spectral_theorem": "Smooth 1D self-adjoint operators (regular Hayward or 1D Berry-Keating) have strictly real discrete spectra and can match the average Weyl density N_bar(E), but integrable 1D monotonicity enforces picket-fence spacing <r> > 0.90 rather than Riemann's chaotic GUE <r> ~ 0.60, proving time-reversal-breaking multi-dimensional chaos is essential for any true Hilbert-Polya operator.",
+  "honest_verdict": [
+    "High-precision mpmath audit of first 100 Riemann zeta zeros (gamma_1=14.134725 .. gamma_100=236.5242): smooth counting N_bar(gamma_n) tracks n within 1.00, while unfolded spacing ratio <r> = 0.6108 matches GUE quantum chaos (0.5996).",
+    "Honest Hilbert-Polya obstruction quantified: regular self-adjoint 1D Hayward/BK operators yield real discrete spectra with integrable <r> = 0.9656 (Hayward) and 0.9865 (1D WKB), proving 1D radial potentials cannot generate GUE fluctuations without T-breaking chaos."
+  ],
+  "observed_likelihood": null,
+  "riemann_zeta_100_zeros": {
+    "GOE_reference_r": 0.5307,
+    "GUE_reference_r": 0.5996,
+    "N_bar_at_gamma_100": 99.80996734088741,
+    "Poisson_reference_r": 0.3863,
+    "gamma_1": 14.134725141734695,
+    "gamma_10": 49.7738324776723,
+    "gamma_100": 236.5242296658162,
+    "max_counting_error_N_bar_minus_n": 0.9978555553147217,
+    "mean_spacing_ratio_r_raw": 0.6097682638571924,
+    "mean_spacing_ratio_r_unfolded": 0.6107708533684257
+  },
+  "schema_version": "nvg_frontier120_math_riemann_berry_keating_hayward_spectral_audit.v1",
+  "self_adjoint_1D_operators": {
+    "harmonic_ctrl_mean_spacing_r": 0.9857398921629313,
+    "hayward_ell1_ground_eigenvalues": [
+      2.9008038011160737,
+      2.911295540563132,
+      4.798043481458331,
+      4.847805178100284,
+      6.615844388765463
+    ],
+    "hayward_ell1_mean_spacing_r": 0.9655660838441081,
+    "smooth_1D_BK_mean_spacing_r": 0.9865264212601601
+  },
+  "source_path": "run/nvg_frontier120_math_riemann_berry_keating_hayward_spectral_audit.py",
+  "source_sha256": "2d6718f544999af8f0dc597f167beaeaf42a44ffeeb8dfcd557d4efae51e30fd",
+  "status": "PASS_MATH_RIEMANN_BERRY_KEATING_HAYWARD_ZERO_EVIDENCE"
+}

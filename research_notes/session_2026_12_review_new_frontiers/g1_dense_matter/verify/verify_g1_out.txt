@@ -1,0 +1,37 @@
+======================================================================
+F46 THD(%) at A=0.35 for x/(1+|x|^n)^(1/n), and tanh:
+  n=1: 5.0132
+  n=2: 1.4340
+  n=3: 0.4090
+  n=4: 0.1186
+  n=6: 0.0106
+  tanh: 0.9906
+  -> leading nonlinearity: n=1: x|x| (even-order-like |x| term), n=3: x|x|^3, tanh: x^3/3
+======================================================================
+F49 kF=263.0 MeV, M*=582, S_kin = kF^2/(6E_F*) = 18.05 MeV (reader 18.05)
+  sigma: nonrel Fock E/A(SNM)=+44.2 MeV (contact limit +57.4); J contrib = E_PNM-E_SNM = +34.7 MeV
+  omega: nonrel Fock E/A(SNM)=-33.1 MeV (contact limit -37.4); J contrib = E_PNM-E_SNM = -29.2 MeV
+  -> author's relativistic channel values: sigma J +30.40, omega J -17.07; reader's SNM E/A shifts +41.7/-26.2 => same order; saturation shifted by O(+15) MeV
+======================================================================
+F51 f_DM(Lambda=720): linear 5.998%  log-interp 6.104%  (node spacing 2%)
+======================================================================
+F52 eps=1e-09: rest-frame c*tau = 111.45 km  (author 116 / 1.81 km incl. boost)
+F52 eps=8e-09: rest-frame c*tau = 1.74 km  (author 116 / 1.81 km incl. boost)
+======================================================================
+F53 R1.6=12.729 f270 = 2.5378 kHz, x(2.74/2.7)^0.65 = 2.5621
+F53 R1.6=12.235 f270 = 2.7813 kHz, x(2.74/2.7)^0.65 = 2.8080
+  df = 0.493*0.494*(2.74/2.7)^0.65 = 245.9 Hz
+======================================================================
+F54 L_DD - L_const = -6*a*J(1)  (i.e. -6 a J_i(n0): chain rule)
+  Empirical: Ksym ~ -100+-100 MeV; author Ksym(L=48)=+107.7, zero-IV=+145.1, const RHF=+218.5
+======================================================================
+F56 implied g_s*sigma0=356.2 MeV -> M*/M=0.621; g_w*omega0=284.2 MeV
+  check mu_N - M = E_F* + g_w w0 - M = -15.4 MeV (saturation ~ -16)
+  x_Xi/x_Lambda = 0.5000 (=1/2 since U_Xi=U_L/2 and x_wXi = x_wL/2 in SU(6))
+  SU(6) phi: g_phiL/g_wN = -0.4714, g_phiXi/g_wN = -0.9428
+======================================================================
+F57 lambda_dU = pref*M*^2*mu_e*T^n must be MeV^3 => n = 4; author uses T**2 (line ~203)
+  T= 1.0 MeV: gamma_dU(T^4) = 5.197e+02 s^-1, author-style T^2 = 5.197e+02 s^-1
+  T=10.0 MeV: gamma_dU(T^4) = 5.197e+06 s^-1, author-style T^2 = 5.197e+04 s^-1
+  author JSON gamma at 3n0,T=10 (N+Delta, dUrca 99.7%): 4.97e3 s^-1; Alford-Harris 2018 quote (in code comment): ~1e6 s^-1
+  author's comment 'at T=0.08617 MeV ... = 1.2e-15 MeV^3': T^0 -> 1.59e-15, T^2 -> 1.18e-17, T^4 -> 8.76e-20

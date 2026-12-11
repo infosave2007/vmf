@@ -1,0 +1,38 @@
+=== F107: one-parameter calibration ===
+c_flu=1.0e-05: <d rho00(phi)>=0.0056; K* = 0.07 x that = 0.00039
+c_flu=3.2e-05: <d rho00(phi)>=0.0178; K* = 0.07 x that = 0.00125
+c_flu=1.0e-04: <d rho00(phi)>=0.0518; K* = 0.07 x that = 0.00363
+c_flu that reproduces STAR 0.3512 exactly: 3.206e-05 (script uses 3.20e-5)
+  sqrt(s)=7.7: rho00(phi)=0.3820
+  sqrt(s)=11.5: rho00(phi)=0.3652
+  sqrt(s)=19.6: rho00(phi)=0.3533
+  sqrt(s)=27.0: rho00(phi)=0.3491
+  sqrt(s)=39.0: rho00(phi)=0.3457
+  sqrt(s)=62.4: rho00(phi)=0.3427
+  sqrt(s)=200.0: rho00(phi)=0.3388
+
+=== F109: NVG-derived thawing theta (F19 ODE) on DESI DR2 13x13 ===
+  LCDM: chi2=10.284, Om=0.2971, h*rd=101.549
+  F19 thawing-theta ODE (NVG-derived): chi2=8.740, Om=0.3032, h*rd=99.616
+  F19 'cuscuton' (CPL fitted to BAO+CMB in F19): chi2=7.946, Om=0.3273, h*rd=98.156
+  free CPL wider bounds: chi2=5.618, x=[ 0.386 91.258 -0.18  -2.712]
+
+=== F112: spin degeneracy of NVG HFQPO shift ===
+  GRO J1655-40 M=5.4 a=0.70: Kerr nu_U=317.33 Hz, NVG nu_U=323.25 Hz
+  Kerr spin mimicking NVG shift: a=0.7138 (da=+0.0138)
+  or Kerr a=0.70 with mass M=5.301 Msun (dM=-0.099)
+  Kerr spin needed for observed 450 Hz upper HFQPO at M=5.4: a=0.9105
+  GRS1915 ell/M=0.1202: min Delta(r)=1.4070e-02 (horizon exists iff <=0)
+
+=== F113: KSVZ g_ae with correct log argument ===
+  C_ae script=1.973e-04 -> g_ae=9.423e-19; standard (E/N=0, log(GeV/m_e))=5.889e-05 -> g_ae=2.812e-19
+
+=== F117: raw kinetic-decoupling T without hand floor ===
+  m_WD=350.0: raw T_kd=49.2 MeV, floor min(m/3,200)=116.7 MeV -> reported 116.7
+    literature-style M_ao=2.14e-09 Msun, M_fs=9.96e-05 Msun (script M_half reports ~0.41 / 5.19 Msun)
+  m_WD=150.0: raw T_kd=32.2 MeV, floor min(m/3,200)=50.0 MeV -> reported 50.0
+    literature-style M_ao=2.72e-08 Msun, M_fs=3.13e-04 Msun (script M_half reports ~0.41 / 5.19 Msun)
+
+=== F111: superposition-preparation time vs DP rate (1 um diamond) ===
+  trap 1e+05 Hz: x_zpf=7.55e-14 m, free-expansion to 1 um takes 21.1 s; free-fall drop in that time 2179.9 m
+  trap 1e+03 Hz: x_zpf=7.55e-13 m, free-expansion to 1 um takes 210.8 s; free-fall drop in that time 217985.2 m

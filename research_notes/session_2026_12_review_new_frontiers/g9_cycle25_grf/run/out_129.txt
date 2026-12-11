@@ -1,0 +1,26 @@
+/home/user/vmf/research_notes/session_2026_12_review_new_frontiers/g9_cycle25_grf/run/verification/nvg_frontier129_gup_entropic_uncertainty_quantum_speed_limit_audit.py:66: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  norm = math.sqrt(float(np.trapz(np.abs(psi_raw) ** 2, x)))
+/home/user/vmf/research_notes/session_2026_12_review_new_frontiers/g9_cycle25_grf/run/verification/nvg_frontier129_gup_entropic_uncertainty_quantum_speed_limit_audit.py:70: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  mean_x = float(np.trapz(x * rho_x, x))
+/home/user/vmf/research_notes/session_2026_12_review_new_frontiers/g9_cycle25_grf/run/verification/nvg_frontier129_gup_entropic_uncertainty_quantum_speed_limit_audit.py:71: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  var_x = float(np.trapz(((x - mean_x) ** 2) * rho_x, x))
+{
+  "gates": {
+    "G1_negative_control_gaussian_saturates_heisenberg_bbm_and_cramer_rao": true,
+    "G2_cat_and_double_slit_satisfy_bbm_and_show_strict_entropic_tightness": true,
+    "G3_gup_minimum_length_and_qsl_scaling_verified": true,
+    "all_gates_passed": true
+  },
+  "cat": {
+    "Delta_x": 2.570785595117071,
+    "Delta_p": 0.8321039265397988,
+    "Heisenberg_dx_dp": 2.1391607879888683,
+    "S_x": 1.6020906306627305,
+    "S_p": 0.9279722444500269,
+    "BBM_sum_Sx_Sp": 2.5300628751127574,
+    "BBM_excess": 0.38533298926335746,
+    "Fisher_I_F": 2.769587778251804,
+    "Cramer_Rao_varx_IF": 18.304035507476623
+  },
+  "dx_min_fm": 0.22971709010477298
+}

@@ -1,0 +1,55 @@
+=== F62/F66 synchrotron coefficient from first principles ===
+P_syn/(B^2 n_e T_keV) [W m^3 T^-2 keV^-1] = 6.211593347637591e-17  (author code uses 6.21e-22)
+NRL CGS->SI: 6.21e-28*1e8(G^2)*1e3(eV)*1e-6(n)*1e6(W/m3) = 6.209999999999998e-17
+pB11 NS-fit(memory) T=50: 7.929e-25 m3/s
+pB11 NS-fit(memory) T=100: 1.232e-24 m3/s
+pB11 NS-fit(memory) T=200: 9.126e-25 m3/s
+pB11 NS-fit(memory) T=300: 6.357e-25 m3/s
+pB11 NS-fit(memory) T=350: 5.413e-25 m3/s
+DHe3 BH 100 keV: 1.7184772663480242e-22  DT 65 keV: 8.94435512442372e-22
+DHe3 pol=True B=10T Te=Ti phi=0.03 best over T: Ti=85 Pf=2.81 Pb=0.47 Ps=4.49 Q=0.567
+DHe3 pol=False B=10T Te=Ti phi=0.03 best over T: Ti=85 Pf=1.87 Pb=0.47 Ps=4.49 Q=0.378
+ at 105 keV: Pf=3.53 Pb=0.573 Ps=5.92 Q=0.543
+  phi needed for Q=1: 0.0150
+  phi needed for Q=3: 0.0031
+  phi needed for Q=5: 0.0007
+  B=3T pol best Q_rad+syn=3.23 at Ti=93  (P_fus fixed n, so not a beta-limited comparison)
+  B=5T pol best Q_rad+syn=1.77 at Ti=89  (P_fus fixed n, so not a beta-limited comparison)
+  B=7T pol best Q_rad+syn=1.05 at Ti=86  (P_fus fixed n, so not a beta-limited comparison)
+=== F66 part C (75 keV, Te/Ti 0.85, 12 T) ===
+ boost=1.5: Pf=2.37 Pb=0.376 Ps(corr)=4.49 rad_frac=2.054; with 1e-5 coef rad_frac=0.159
+ boost=1.213: Pf=1.92 Pb=0.376 Ps(corr)=4.49 rad_frac=2.540; with 1e-5 coef rad_frac=0.196
+ polarisation boost 1+0.5*P_D*P_He = 1.2135
+ steady T inventory for 36.8 kg/yr decay: 654.0833068580747 kg
+=== F64 ===
+ implied lambda_c = 149934382.0478722  Q_th(5GeV)= 0.46683859999999994
+ fissions per neutron k/(nu(1-k)) = 9.59999999999999
+ Th229m MJ/kg = 3.5206612831887045  Pu238 W/kg= 567.8727881323399
+ muCF neutrons per 5 GeV muon = 132.7  vs spallation ~25-30 n/GeV*5 = 125 - 150
+=== F65 ===
+ f=0.1: Au 778 kg/yr, A0=6.590e+10 Bq/g, t_clear=18.31 yr, LCOE drop 3.11 $/MWh
+ f=0.25: Au 1946 kg/yr, A0=6.590e+10 Bq/g, t_clear=18.31 yr, LCOE drop 7.77 $/MWh
+ f=0.4: Au 3113 kg/yr, A0=6.590e+10 Bq/g, t_clear=18.31 yr, LCOE drop 12.43 $/MWh
+ Mo-99 mass check: ~1e4 6-day Ci/week *~4.5 EOB factor / 4.8e5 Ci/g *52 = 4.875 g/yr
+=== F67 ===
+ geodesy 1e-19 c^2/g [mm]= 0.9164752272558088  nav 1e-17*100d*c [cm]= 2.59020683712
+ lambda nm= 148.38206841428797  kJ/kg= 4.209865216282755  ratio Li-ion 213.78356639994425
+ full-inversion emitted power per cm^3 (tau 630 s): 0.021249795853617713 W ; Rayleigh (193/148.38)^2= 1.6918579035213046
+ gamma Th229 MHz/T= 1.0976544000000001  supp= 651868502.9731196  n^3 for tau 630->2510: 3.984126984126984
+=== F68 (own roofline) ===
+ L=4096: save NVG=0.421, generic INT4 g128(+6% ovh)=0.441, INT4 no ovh=0.473; J/token independent of N_GPU (TDP*bytes/(BW*B))
+ L=32768: save NVG=0.445, generic INT4 g128(+6% ovh)=0.455, INT4 no ovh=0.486; J/token independent of N_GPU (TDP*bytes/(BW*B))
+ L=131072: save NVG=0.460, generic INT4 g128(+6% ovh)=0.464, INT4 no ovh=0.495; J/token independent of N_GPU (TDP*bytes/(BW*B))
+=== F69 ===
+ f GHz= 12.815342983050066  B0 T= 0.4572833255173621
+ m_a(QCD) at fa=1.07e11: 53.18691588785047 ueV; fa from m_nu=0.05eV via (alpha_s/4pi)^2 v^2/fa with alpha_s=0.118: 1.067196756015615e-07 GeV
+ g_aee DFSZ(cos^2b=1)= 1.5918970404984424e-15
+ b_a DFSZ [T] = 3.461988667234388e-23 (script convention; Barbieri-amplitude convention is /sqrt2)
+ P poly 1L=1.567e-30 W, SC 10cm3=6.159e-31, per-cm3 SC/poly=39.3, ratio volumes-driven=2.54
+ SPD dark=0.0001 eta=0.7: g_min(1L poly,100h)=4.952e-14
+ SPD dark=0.01 eta=0.7: g_min(1L poly,100h)=1.305e-13
+ SPD dark=1 eta=0.5: g_min(1L poly,100h)=4.794e-13
+ SPD dark=85 eta=0.43: g_min(1L poly,100h)=1.567e-12
+ QUAX-like P at g=1.7e-11, 10.7GHz, V=80 cm3 (script) [80.0000 cm3]: 2.667e-22 W
+ QUAX-like P at g=1.7e-11, 10.7GHz, V=10x2.1mm spheres (QUAX 2020) [0.0485 cm3]: 1.617e-25 W
+ lambda in YIG (eps~15) at 12.8 GHz [mm]= 6.040109883329061  vs 1 L cube side 100 mm

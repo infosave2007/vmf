@@ -1,0 +1,53 @@
+=== F48: global polymer drift and Cassini ===
+delta_b(1Msun)=0.9067 eps=0.3499 ratio_to_Cassini=1.521e+04
+delta_b,max=6.782e-03  l_poly,max=0.921 mm
+extra force eps*c^2/(2r) vs GM/r^2 at 1 AU: 1.77e+07
+
+=== F55: tunneling, today mass, frequency ===
+M_today=2.766e+23 kg r_H=0.411 mm f=c/(2 r_H)=364.8 GHz
+tau_HR(10Msun)=1.426e+27 yr
+M(1GHz)=1.009e+26 kg, tau_BRV=1.837e+15 yr, /t_U=1.331e+05
+  M=62 lP: dt_echo=2dr*/c=226.8 ms  (8M ln(4M/d) est 227.0 ms)
+  M=62 lQCD: dt_echo=2dr*/c=120.2 ms  (8M ln(4M/d) est 120.5 ms)
+  M=10 lP: dt_echo=2dr*/c=35.9 ms  (8M ln(4M/d) est 35.9 ms)
+  M=10 lQCD: dt_echo=2dr*/c=18.7 ms  (8M ln(4M/d) est 18.7 ms)
+  M=2.7 lP: dt_echo=2dr*/c=9.5 ms  (8M ln(4M/d) est 9.6 ms)
+  M=2.7 lQCD: dt_echo=2dr*/c=4.9 ms  (8M ln(4M/d) est 4.9 ms)
+
+=== F59: airbag/Hayward inner horizon at a=0 ===
+  M=10 Msun: inner roots (km, kappa_- M, tau/M) = [(2.2925, '5.69', '0.176')]; author scan start=1.569 km -> missed=False
+  M=62 Msun: inner roots (km, kappa_- M, tau/M) = [(2.2151, '40.6', '0.0246')]; author scan start=2.883 km -> missed=True
+  M=4.3e+06 Msun: inner roots (km, kappa_- M, tau/M) = [(2.2017, '2.88e+06', '3.47e-07')]; author scan start=118.455 km -> missed=True
+  M=6.5e+09 Msun: inner roots (km, kappa_- M, tau/M) = [(2.2017, '4.36e+09', '2.29e-10')]; author scan start=1359.468 km -> missed=True
+
+=== F59: K_max/K_dS for static gated metric ===
+  M=10: Hayward=1.000, frac0.05,p4=3.658, frac0.05,p8=48.311, frac0.2,p4=32.218, frac0.01,p4=1.000, frac0.05,p2=1.000
+  M=62: Hayward=1.000, frac0.05,p4=3.658, frac0.05,p8=48.309, frac0.2,p4=32.218, frac0.01,p4=1.000, frac0.05,p2=1.000
+  M=1000: Hayward=1.000, frac0.05,p4=3.658, frac0.05,p8=48.307, frac0.2,p4=32.218, frac0.01,p4=1.000, frac0.05,p2=1.000
+
+=== F59: Regge-Wheeler l=2 scattering (own solver) + echo first-pulse ===
+  |T(omR)|^2=0.4686 |R|^2=0.5314
+  R_wall code exp(-4 omM)=0.2243; Boltzmann exp(-omega/(2T_H)) = exp(-4 pi omM)=0.00913; ratio=24.6
+  Kerr a=0.67: omega_tilde=0.1481, T_H=0.0339, R_Boltz=exp(-omt/(2TH))=0.113
+  QCD L/M=196.9  Rwall=0.5          A1/A0=0.2230  ETx200=44.61  O5x25=5.576
+  QCD L/M=196.9  Rwall=exp(-4w)     A1/A0=0.0700  ETx200=14.00  O5x25=1.750
+  QCD L/M=196.9  Rwall=exp(-4 pi w) A1/A0=0.0026  ETx200=0.51  O5x25=0.064
+  Planck L/M=371.3  Rwall=0.5          A1/A0=0.2221  ETx200=44.42  O5x25=5.553
+  Planck L/M=371.3  Rwall=exp(-4w)     A1/A0=0.0702  ETx200=14.03  O5x25=1.754
+  Planck L/M=371.3  Rwall=exp(-4 pi w) A1/A0=0.0026  ETx200=0.51  O5x25=0.064
+
+=== F58: annihilation vs unitarity, ADM ===
+  alpha_D=29.24 sv_pert=3041 GeV^-2 (3.55e-14 cm^3/s); unitarity(v_rel=0.3)=47.4 GeV^-2 -> overshoot x64; Omega_sym/Omega_DM ~ 3e-26/sv_u = 5.4e-11
+  alpha_D=29.24 sv_pert=3041 GeV^-2 (3.55e-14 cm^3/s); unitarity(v_rel=0.5)=28.4 GeV^-2 -> overshoot x107; Omega_sym/Omega_DM ~ 3e-26/sv_u = 9.0e-11
+  ADM: (mchi/mp)/(Oc/Ob) = 0.1868; needed eta ratio = 5.354
+  s-wave hard-core est (ln only): a=12.5/GeV sigma/m=0.45 cm^2/g; k a at 4000 km/s=0.078
+  s-wave hard-core est (ln+2gammaE): a=15.8/GeV sigma/m=0.73 cm^2/g; k a at 4000 km/s=0.099
+
+=== F60: CIB line-of-sight, transients ===
+  E=2.490e+47 erg, ndot=1.720e+07 Mpc^-3 yr^-1
+/home/user/vmf/research_notes/session_2026_12_review_new_frontiers/g2_bh_bounce/verify/indep_checks.py:194: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  I = np.trapz((c * 100) / (4 * math.pi) * ndot * E * spec / ((1 + z) * Hz), z) / 1e-17
+  I_353(f=1,eta=1)=4.192e+05 MJy/sr -> f_PBH<= 3.10e-07 (eta=1), 3.10e-06 (eta=0.1)
+  Planck: f_PBH(author f_sky)=6.50e-19; with instantaneous coverage 1.5e-06: 4.34e-13 (factor 6.7e+05)
+  SPT-3G: f_PBH(author f_sky)=1.81e-17; with instantaneous coverage 4.6e-05: 1.41e-14 (factor 7.8e+02)
+  CMB-S4: f_PBH(author f_sky)=2.60e-19; with instantaneous coverage 5.0e-04: 2.60e-16 (factor 1.0e+03)
