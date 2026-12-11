@@ -1,0 +1,46 @@
+{
+  "task": "T4_omega",
+  "date": "2026-12-11",
+  "written_before_computation": true,
+  "question": "Does the bound NVG action, with no new parameters, produce the density dependence of the effective omega coupling that the TW99-saturation DD family needs to pass the pre-registered joint 8-term likelihood (a weakening of g_omega by 0.6-1.7 percent near 2.8 n0, hand-inserted in round 3 as h(x) = 1 + a u^3 exp(-u/b), b = 0.6, a = -0.02..-0.06, u = max(x-1,0))? Sign and size at 2-4 n0, and the joint test on every EOS that can be built from the derivation.",
+  "action_source": "verification/contracts/source_complete_action.md (FINAL): S = int [ -F^2/4 + (dW)^2/2 + W^2 g^2/2 - lambda(W^2-W0^2)^2/4 + Nbar(i dslash - g_s W)N - g_omega A J_B + L_spectator ], g_mu = d theta - q_phi A. Homogeneous generator G = F_B(n, g_s W) + lambda(W^2-W0^2)^2/4 - q_phi^2 W^2 A0^2/2 + g_omega A0 n - mu n.",
+  "fixed_inputs": {
+    "W0_MeV": 859.0,
+    "lambda": 1.05,
+    "Lambda4 = lambda W0^4 [MeV^4]": "5.7172e11",
+    "M_N_MeV": "938.918 for the bare action R0; 939.0 inside the TW99 host (host convention)",
+    "g_s": "M_N/W0",
+    "m_omega_MeV": 782.6,
+    "q_phi": "m_omega/W0 = 0.911059",
+    "g_omega_bare_action": 10.12,
+    "host": "TW99 exactly as in verification/nvg_heldout_joint_likelihood_audit.py RMF_MODELS['TW99'] (imported, not edited); the host's own g_omega(n) is used as the omega-baryon coupling when NVG is grafted on it",
+    "hbar_c": 197.3269804
+  },
+  "effective_vector_strength": "Gauss law q_phi^2 W^2 A0 = g_omega n gives the vector energy g_omega^2 n^2 /(2 m_omega^2 y^2), y = W/W0. Equivalent coupling g_eff(n) = g_omega(n)/y(n). Dip definition (coupling level, normalised to n0 and to the host): D(x) = 1 - y(x=1)/y(x), x = n/n0, symmetric matter. D > 0 means the vector coupling weakens (the needed sign).",
+  "readings_computed": {
+    "R0_bare_action": "the bound action alone, no host: one field, M* = g_s W, m_A = q_phi W, g_omega = 10.12, nucleons p,n + e,mu; no rho meson, no sigma. W from the full equation lambda W (W^2-W0^2) + g_s n_s - W (q_phi A0)^2 = 0. Zero parameters. EOS built and run through the joint test.",
+    "R1_forward_chain": "the built-in NVG members of the joint audit (y* = 0.84 quintic island, y* = 0.87 quartic): y(n) = M*/M from the forward chain (its scalar polynomial is calibrated to saturation, so R1 is REPORTED but does not count for PASS). D(x) from the chain; joint test from the audit's evaluate_nvg.",
+    "R2_two_condensate_on_TW99": "W gives only the omega mass (m_omega -> m_omega y); nucleon mass from the TW99 sigma sector. W equation Lambda4 y^4 (y^2 - 1) = g_omega(n)^2 n^2 / m_omega^2. Exact tree identity: W^2 = W0^2 + q_phi^2 A0^2/lambda (W-omega mixing through the shared condensate), equivalent to an induced omega^4 term L = q_phi^4 A0^4/(4 lambda), zeta_eq = 6 q_phi^4/(lambda g_omega^4). No renormalisation of the host (raw).",
+    "R3_full_W_equation_on_TW99": "as R2 but the W equation keeps the scalar-density source of the bound action: M*_i = M_i y - Phi (Phi = TW99 sigma field), W equation Lambda4 y (y^2-1) + sum_i M_i n_s,i - g_omega(n)^2 n^2 /(m_omega^2 y^3) = 0. Zero new parameters, host raw (no renormalisation).",
+    "loops": "one-loop Coleman-Weinberg corrections that the action fixes once the vacuum conditions U'(W0) = 0 and U''(W0) = m_W^2 (and the physical omega mass at W0) are imposed: (i) the A loop (3 dof, m_A = q_phi W), (ii) the W loop with its in-medium mass m_W^2(y) - q_phi^2 A0^2, (iii) the nucleon Dirac-sea loop with M* = g_s W. Reported as their shift of D(x); a loop whose finite part is not fixed by the action (scheme dependence that needs a counterterm not present in the action) is reported as NOT derivable, with a natural-scheme size estimate, and does not count for PASS.",
+    "not_computed": "Fock/RPA correlation terms (not NVG-specific; inside a DBHF-derived DD host they double count); the dimension-6 operator m_A = m_omega y^2 (not the bound action; round-3 result quoted only)."
+  },
+  "target_from_round3": {
+    "family": "h(x) = 1 + a u^3 exp(-u/0.6), u = max(x-1, 0), a in [-0.06, -0.02] (the four c = 0 passing points; NVG_ANCHORS_AND_MISSING_ELEMENT_2026_11_14_RU.md section 5.5)",
+    "dip_envelope_percent": {"x=2.0": [0.378, 1.133], "x=2.8": [0.581, 1.742], "x=4.0": [0.364, 1.092]},
+    "pressure_signature": "P_beta lower by 10-31 percent at 1.5-2 n0 and higher by 2.5-7.3 percent at 4 n0 (slope-driven, rearrangement)"
+  },
+  "criteria": {
+    "PASS_dip": "for a counted reading (R0, R2, R3): D(x) > 0 on the whole interval x in [2, 4] AND D(x) inside the round-3 envelope at each of x = 2.0, 2.8, 4.0 (i.e. right sign, right size 0.6-1.7 percent at the maximum, right edges).",
+    "PASS_joint": "for a counted reading: the derived EOS (no renormalisation, no refit) passes S of the pre-registered joint test: p = chi2.sf(chi2, 8) > 0.05 AND all |z_PIT| < 2 (verification/nvg_heldout_joint_likelihood_audit.py evaluate_table, rotation-corrected radii). O (16O 1p in [4.9, 7.4] MeV) and G (ground state) reported alongside; full convergence = S and O and G (and V for R0).",
+    "T4_PASS": "PASS_dip OR PASS_joint for at least one of R0, R2, R3 (three readings declared up front; this is a look-elsewhere factor of 3 and is stated).",
+    "T4_FAIL": "otherwise. A failure is reported as a failure; no parameter is adjusted after the numbers are seen.",
+    "diagnostics_not_criteria": "sign of Delta P_beta / P_beta at x = 1.5, 2, 3, 4 vs the round-3 signature; R1 numbers; loop shifts; analytic proof of the sign of Delta P for any stationary-condensate mechanism."
+  },
+  "numerics": {
+    "dip_grid": "x = 1.0, 1.5, 2.0, 2.4, 2.8, 3.2, 3.6, 4.0 (+ 5, 6 for context), symmetric matter",
+    "eos_table": "beta equilibrium npe-mu, x = 0.1-12 n0, 250 points per decade (host build_table convention)",
+    "thermo_check": "P = n^2 d(eps/n)/dn by finite differences, relative deviation < 1e-6 required for every EOS before the joint test"
+  },
+  "do_not": "no edits under verification/; no commit; no change of this file after computation (declared_v2.json if needed, with the reason)"
+}
