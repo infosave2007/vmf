@@ -1,0 +1,115 @@
+{
+  "setup": {
+    "nodes_per_input": 30,
+    "node_time_over_lifetime": 0.1,
+    "input_step_ns": 4.7883000000000004,
+    "inputs_per_second_single_atom": 208842386.65079463,
+    "fiber_ring_cells_per_second": 10000000000.0
+  },
+  "open_atom_with_spontaneous_emission": {
+    "continuous_inputs": {
+      "memory_capacity": 1.9931631626941102,
+      "recall_r2_by_delay_1_to_5": [
+        0.999,
+        0.993,
+        0.001,
+        0.0,
+        0.0
+      ],
+      "product_u_k_u_k-1": 0.9993810998457314,
+      "XOR_b_k_b_k-1": 0.5093333333333333,
+      "NARMA2": 0.9166912100571267
+    },
+    "binary_inputs": {
+      "memory_capacity": 1.9972894153760388,
+      "recall_r2_by_delay_1_to_5": [
+        0.999,
+        0.994,
+        0.002,
+        0.002,
+        0.0
+      ],
+      "product_u_k_u_k-1": 0.9992877603555744,
+      "XOR_b_k_b_k-1": 1.0,
+      "NARMA2": 0.9056360742299512
+    }
+  },
+  "closed_atom_no_forgetting": {
+    "continuous_inputs": {
+      "memory_capacity": 0.0,
+      "recall_r2_by_delay_1_to_5": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "product_u_k_u_k-1": 0.0,
+      "XOR_b_k_b_k-1": 0.488,
+      "NARMA2": 0.0
+    },
+    "binary_inputs": {
+      "memory_capacity": 0.0020554958875879104,
+      "recall_r2_by_delay_1_to_5": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "product_u_k_u_k-1": 0.0012670508074138498,
+      "XOR_b_k_b_k-1": 0.49666666666666665,
+      "NARMA2": 2.7887036976648183e-05
+    }
+  },
+  "linear_window_control": {
+    "continuous_inputs": {
+      "memory_capacity": 14.0,
+      "recall_r2_by_delay_1_to_5": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "product_u_k_u_k-1": 0.8566234334638604,
+      "XOR_b_k_b_k-1": 0.5026666666666667,
+      "NARMA2": 0.820210225097554
+    },
+    "binary_inputs": {
+      "memory_capacity": 14.0,
+      "recall_r2_by_delay_1_to_5": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "product_u_k_u_k-1": 0.6499411425747372,
+      "XOR_b_k_b_k-1": 0.5133333333333333,
+      "NARMA2": 0.9988566619169124
+    }
+  },
+  "shot_noise_open_atom": {
+    "shots=1": {
+      "XOR_accuracy": 0.492,
+      "NARMA2_r2": 0.002213134897327773
+    },
+    "shots=10": {
+      "XOR_accuracy": 0.52,
+      "NARMA2_r2": 0.0824988873155853
+    },
+    "shots=100": {
+      "XOR_accuracy": 0.522,
+      "NARMA2_r2": 0.39284155777661245
+    },
+    "shots=1000": {
+      "XOR_accuracy": 0.5926666666666667,
+      "NARMA2_r2": 0.6028236553344952
+    },
+    "shots=10000": {
+      "XOR_accuracy": 0.7886666666666666,
+      "NARMA2_r2": 0.7103916441254865
+    }
+  }
+}
