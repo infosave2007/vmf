@@ -1,0 +1,43 @@
+# Brief: a new sector that gives both the regular core and the bounce (11.12.2026)
+
+User request: add a new sector so that the black-hole core and the cosmological bounce both work.
+Rule: NO fitting. The only allowed scale is the one the action already fixes:
+rho_c = U_W(0) = lambda W0^4/4 = 1.4292e11 MeV^4 (W0 = 859 MeV, lambda = 1.05), i.e.
+ell = sqrt(3 c^2/(8 pi G rho_c)) = 2.2017 km, K_max = 3c/(2 ell) = sqrt(6 pi G rho_c)/c = 0.6813 /km.
+A new sector may introduce a structural assumption (stated explicitly) but no new free number.
+If a candidate needs a free number, say so and count it as a failure of the no-fit rule.
+
+Repository /home/user/vmf; python: `source /home/user/vmf/.venv-research/bin/activate`.
+Write only into research_notes/session_2026_12_new_sector/<candidate>/. Do not edit other files.
+Do not commit. Subagents cannot write .md files: put the Russian report text in your returned output.
+
+What is already known (do not redo):
+- NVG fields alone cannot bounce: T_kk >= 0 identically (research_notes/session_2026_12_no_fit_closure/T3_bounce).
+- W = 0 core is not stable (tachyon 880 MeV, 7.5e-25 s), baryons destroy it, scalar gives no Hayward
+  anisotropy (T1_rho_c).
+- The repo's cuscuton reconstruction V = -rho_c cos^4 q gives H^2 = rho(1-rho/rho_c)/(3M^2) exactly
+  (verification/covariant_bounce_completion_audit.py). Its Legendre transform is
+  F(K) = (rho_c/2)[1 + s^2/2 - sqrt(1-s^2) - s arcsin s], s = K/K_max, i.e. the Chamseddine-Mukhanov
+  limiting-curvature form (research_notes/session_2026_12_time_thread/LAYERED_TIME_BRIDGE_RU.md).
+  The cuscuton is classically stable cosmologically but its layers stall at the BH limit surface and
+  it does not regularize collapse (V constant on a layer).
+- Frontier 47: an AOS-like polymer (holonomy) interior with area scale ell^2 gives a nonsingular
+  KS bounce, K_bounce ~ 146/ell^4, R_min ~ M^(1/3). Frontier 48: the same polymer exterior with
+  ell_NVG violates Cassini by 1.5e4 (needs l_poly <= 0.92 mm).
+- Mimetic gravity (g^{mu nu} d phi d phi = 1, f(box phi)) is known to have ghost/gradient
+  instabilities in its simplest forms (Ijjas-Ripley-Steinhardt 2016; Takahashi-Kobayashi 2017;
+  Langlois et al. 2019); check what is known and compute what you can.
+
+Pre-declared acceptance criteria (the same for every candidate):
+C1 cosmological bounce at rho_c = U_W(0) with no new free number;
+C2 gravitational collapse of any mass ends without curvature singularity (bounded Kretschmann),
+   and the fate of the interior (static core, white hole, separate region) is computed;
+C3 exterior passes solar-system tests (Cassini |gamma-1| < 2.3e-5, Mercury perihelion, lunar laser
+   ranging) and does not contradict EHT shadows or LIGO ringdowns of 10-100 Msun holes;
+C4 no ghost and no gradient instability at linear order on FLRW (including through the bounce) and
+   on the black-hole exterior, or an explicit, justified EFT cutoff;
+C5 GW speed c_T = c within 1e-15 today;
+C6 BBN unaffected (correction to H at T = 1 MeV below 1e-3);
+C7 no new free number.
+Write <candidate>/declared.json with these criteria (and any candidate-specific details) BEFORE
+computing.
