@@ -1,0 +1,98 @@
+{
+  "cycling_benchmarks": {
+    "LFP_LinKK_BMS": {
+      "bms_mode": "Adaptive_LinKK_Hayward",
+      "charge_time_overhead_pct": 64.14005939582883,
+      "chemistry": "LFP",
+      "cycles_to_80pct_SOH": 8000,
+      "final_SOH": 0.8032260179800192,
+      "kk_trigger_cycle": 151,
+      "mean_charge_time_h": 1.0942670626388589,
+      "plating_loss_frac": 0.0,
+      "reached_80pct_SOH": false,
+      "sei_loss_frac": 0.19677398201998075
+    },
+    "LFP_Standard": {
+      "bms_mode": "Standard_CCCV",
+      "charge_time_overhead_pct": 2.220446049250313e-14,
+      "chemistry": "LFP",
+      "cycles_to_80pct_SOH": 1175,
+      "final_SOH": 0.7969531094842861,
+      "kk_trigger_cycle": null,
+      "mean_charge_time_h": 0.6666666666666667,
+      "plating_loss_frac": 0.12763468991130247,
+      "reached_80pct_SOH": true,
+      "sei_loss_frac": 0.07541220060441142
+    },
+    "NaIon_LinKK_BMS": {
+      "bms_mode": "Adaptive_LinKK_Hayward",
+      "charge_time_overhead_pct": 72.13421108989519,
+      "chemistry": "Na_ion",
+      "cycles_to_80pct_SOH": 6308,
+      "final_SOH": 0.7999949655598657,
+      "kk_trigger_cycle": 701,
+      "mean_charge_time_h": 1.147561407265968,
+      "plating_loss_frac": 0.001447737923487119,
+      "reached_80pct_SOH": true,
+      "sei_loss_frac": 0.19855729651664725
+    },
+    "NaIon_Standard": {
+      "bms_mode": "Standard_CCCV",
+      "charge_time_overhead_pct": 0.0,
+      "chemistry": "Na_ion",
+      "cycles_to_80pct_SOH": 2205,
+      "final_SOH": 0.7998616421311946,
+      "kk_trigger_cycle": null,
+      "mean_charge_time_h": 0.6666666666666666,
+      "plating_loss_frac": 0.08274478905006631,
+      "reached_80pct_SOH": true,
+      "sei_loss_frac": 0.11739356881873905
+    }
+  },
+  "evidence_weight": 0.0,
+  "frontier_id": "FRONTIER63_SMART_BMS_LINKK_GRID_STORAGE_LCOS",
+  "gates": {
+    "G1_negative_controls_exact": true,
+    "G2_linkk_extends_cycle_life_and_cuts_plating": true,
+    "G3_dispatchable_solar_storage_beats_gas_and_coal": true,
+    "all_gates_passed": true
+  },
+  "lcos_economics": {
+    "CCGT_gas_benchmark_USD_MWh": 60.0,
+    "Coal_benchmark_USD_MWh": 85.0,
+    "LFP_LinKK_BMS": {
+      "LCOS_USD_MWh": 80.34149725075066,
+      "SolarPlus4h_dispatchable_LCOE_USD_MWh": 49.9036737628378,
+      "cap_component_USD_MWh": 52.25160961030123,
+      "life_yr": 20.0
+    },
+    "LFP_Standard": {
+      "LCOS_USD_MWh": 231.26714348684683,
+      "SolarPlus4h_dispatchable_LCOE_USD_MWh": 117.82021456908107,
+      "cap_component_USD_MWh": 203.1772558463974,
+      "life_yr": 3.219178082191781
+    },
+    "NaIon_LinKK_BMS": {
+      "LCOS_USD_MWh": 67.30162743309003,
+      "SolarPlus4h_dispatchable_LCOE_USD_MWh": 44.03573234489052,
+      "cap_component_USD_MWh": 38.565995249181995,
+      "life_yr": 17.28219178082192
+    },
+    "NaIon_Standard": {
+      "LCOS_USD_MWh": 112.69258183011004,
+      "SolarPlus4h_dispatchable_LCOE_USD_MWh": 64.46166182354952,
+      "cap_component_USD_MWh": 83.95694964620199,
+      "life_yr": 6.041095890410959
+    }
+  },
+  "negative_controls": {
+    "zero_capex_LCOS_USD_MWh": 28.40909090909091,
+    "zero_plating_kk_cycles": 8000,
+    "zero_plating_std_cycles": 8000
+  },
+  "observed_likelihood": null,
+  "schema_version": "nvg_frontier63_smart_bms_linkk_grid_storage_lcos_audit.v1",
+  "source_path": "/home/user/vmf/verification/nvg_frontier63_smart_bms_linkk_grid_storage_lcos_audit.py",
+  "source_sha256": "20f47b0f084badc5349e8a3c14b785a9280b5fe89ec0e876221b7f8f7f59354a",
+  "status": "PASS_SMART_BMS_LINKK_GRID_STORAGE_LCOS_ZERO_EVIDENCE"
+}

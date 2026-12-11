@@ -1,0 +1,265 @@
+{
+  "evidence_weight": 0.0,
+  "frontier_id": "FRONTIER69_FERROMAGNON_YIG_FERRITE_HALOSCOPE_12P8GHZ",
+  "gates": {
+    "all_gates_passed": true,
+    "bulk_poly_yig_1L_beats_10cm3_single_crystal": true,
+    "cryo_4K_beats_quax_and_spd_beats_wd": true,
+    "mnzn_power_ferrite_fails_bulk_skin_depth": true,
+    "negative_controls_exact_zero": true,
+    "quax_crosscheck_matches_1e22W_scale": true,
+    "tuning_B0_under_0p5T_permanent_magnet": true
+  },
+  "negative_controls": {
+    "Ms_zero_P_out_W": 0.0,
+    "V_zero_P_out_W": 0.0,
+    "g_zero_b_a_T": 0.0,
+    "rho_zero_b_a_T": 0.0
+  },
+  "observed_likelihood": null,
+  "part_a_axion_wind_and_calibration": {
+    "T_to_GeV2": 1.9535277128183204e-16,
+    "axion_linewidth_kHz": 12.815342983050067,
+    "b_a_rms_DFSZ_tesla": 3.461939561697733e-23,
+    "f_a_GeV": 107000000000.0,
+    "f_theta_GHz": 12.815342983050067,
+    "g_aee_DFSZ": 1.591897042647975e-15,
+    "m_theta_ueV": 53.0,
+    "quax_crosscheck_g1p7e11": {
+      "P_out_W_80cm3": 2.592723051719884e-22,
+      "b_a_rms_tesla": 3.9212965600836564e-19
+    },
+    "tuning_B0_tesla": 0.4572833254576327
+  },
+  "part_b_ferrite_material_comparison": [
+    {
+      "B_external_T": 0.4572833254576327,
+      "DFSZ_photons_per_day_practical": 0.006266708058710345,
+      "FoM_Ms_over_dH": 0.49,
+      "P_out_1cm3_DFSZ_W": 6.159025241430052e-32,
+      "P_out_practical_DFSZ_W": 6.159025241430052e-31,
+      "V_practical_cm3": 10.0,
+      "V_times_FoM": 4.9,
+      "delta_H_Oe": 0.5,
+      "df_magnon_MHz": 1.4012475712103578,
+      "eddy_safe_for_bulk": true,
+      "material": "SingleCrystal_YIG",
+      "mu0_Ms_T": 0.245,
+      "notes": "Very expensive defect-free spheres (~$10k+ at 10 cm^3)",
+      "rho_elec_Ohm_m": 10000000000.0,
+      "skin_depth_12p8GHz_mm": 444585.2138344671
+    },
+    {
+      "B_external_T": 0.4572833254576327,
+      "DFSZ_photons_per_day_practical": 0.015946044396642198,
+      "FoM_Ms_over_dH": 0.01225,
+      "P_out_1cm3_DFSZ_W": 1.56720384960928e-33,
+      "P_out_practical_DFSZ_W": 1.5672038496092805e-30,
+      "V_practical_cm3": 1000.0,
+      "V_times_FoM": 12.25,
+      "delta_H_Oe": 20.0,
+      "df_magnon_MHz": 56.0499028484143,
+      "eddy_safe_for_bulk": true,
+      "material": "Polycrystal_YIG",
+      "mu0_Ms_T": 0.245,
+      "notes": "Sintered ceramic YIG bricks (~$500-$1500 for 1 L); easy machining",
+      "rho_elec_Ohm_m": 10000000000.0,
+      "skin_depth_12p8GHz_mm": 444585.2138344671
+    },
+    {
+      "B_external_T": 0.4572833254576327,
+      "DFSZ_photons_per_day_practical": 0.014647674024483087,
+      "FoM_Ms_over_dH": 0.01125,
+      "P_out_1cm3_DFSZ_W": 1.4395978430754677e-33,
+      "P_out_practical_DFSZ_W": 1.4395978430754677e-30,
+      "V_practical_cm3": 1000.0,
+      "V_times_FoM": 11.25,
+      "delta_H_Oe": 40.0,
+      "df_magnon_MHz": 112.0998056968286,
+      "eddy_safe_for_bulk": true,
+      "material": "Microwave_LiZn_NiZn_Ferrite",
+      "mu0_Ms_T": 0.45,
+      "notes": "Low-cost commercial microwave circulator ceramic (~$200-$500 for 1 L)",
+      "rho_elec_Ohm_m": 1000000.0,
+      "skin_depth_12p8GHz_mm": 4445.852138344671
+    },
+    {
+      "B_external_T": 0.4572833254576327,
+      "DFSZ_photons_per_day_practical": 0.002930070631361218,
+      "FoM_Ms_over_dH": 0.0022500000000000003,
+      "P_out_1cm3_DFSZ_W": 2.8797223053407202e-34,
+      "P_out_practical_DFSZ_W": 2.8797223053407207e-31,
+      "V_practical_cm3": 1000.0,
+      "V_times_FoM": 2.2500000000000004,
+      "delta_H_Oe": 200.0,
+      "df_magnon_MHz": 560.499028484143,
+      "eddy_safe_for_bulk": false,
+      "material": "Power_MnZn_Ferrite_NOGO",
+      "mu0_Ms_T": 0.45,
+      "notes": "NO-GO: conductive (~1 Ohm*m) -> severe eddy/dielectric loss at 12.8 GHz",
+      "rho_elec_Ohm_m": 1.0,
+      "skin_depth_12p8GHz_mm": 4.445852138344671
+    },
+    {
+      "B_external_T": 0.0,
+      "DFSZ_photons_per_day_practical": 0.006185280421766982,
+      "FoM_Ms_over_dH": 0.00475,
+      "P_out_1cm3_DFSZ_W": 6.078996801205028e-34,
+      "P_out_practical_DFSZ_W": 6.0789968012050276e-31,
+      "V_practical_cm3": 1000.0,
+      "V_times_FoM": 4.75,
+      "delta_H_Oe": 80.0,
+      "df_magnon_MHz": 224.1996113936572,
+      "eddy_safe_for_bulk": true,
+      "material": "SelfBiased_BaFe_Hexaferrite",
+      "mu0_Ms_T": 0.38,
+      "notes": "Zero external B magnet needed via uniaxial anisotropy, but broad 80 Oe linewidth",
+      "rho_elec_Ohm_m": 1000000.0,
+      "skin_depth_12p8GHz_mm": 4445.852138344671
+    }
+  ],
+  "part_c_receiver_tiers_and_bounds": {
+    "Microwave_LiZn_NiZn_1L": {
+      "P_out_DFSZ_W": 1.4395978430754677e-30,
+      "V_cm3": 1000.0,
+      "material": "Microwave_LiZn_NiZn_Ferrite",
+      "tiers": [
+        {
+          "P_min_SNR5_W": 9.305282813256532e-21,
+          "T_sys_K": 350.0,
+          "days_to_reach_DFSZ": 4.17808027112963e+19,
+          "g_aee_min_SNR5": 1.2798502889323462e-10,
+          "ratio_to_DFSZ": 80397.80555176058,
+          "t_int_hr": 24.0,
+          "tier": "DIY_RoomTemp_300K_LNA"
+        },
+        {
+          "P_min_SNR5_W": 7.814809647349189e-23,
+          "T_sys_K": 6.0,
+          "days_to_reach_DFSZ": 1.2278439980462586e+16,
+          "g_aee_min_SNR5": 1.172880009532928e-11,
+          "ratio_to_DFSZ": 7367.813232330336,
+          "t_int_hr": 100.0,
+          "tier": "Cryo_4K_HEMT"
+        },
+        {
+          "P_min_SNR5_W": 8.010693848272981e-24,
+          "T_sys_K": 0.6150394604421544,
+          "days_to_reach_DFSZ": 129016914758732.75,
+          "g_aee_min_SNR5": 3.755168674569018e-12,
+          "ratio_to_DFSZ": 2358.9268488888197,
+          "t_int_hr": 100.0,
+          "tier": "Quantum_JPA"
+        },
+        {
+          "P_min_SNR5_W": 1.5163663254155581e-27,
+          "R_dc_total_Hz": 0.00010000441151549379,
+          "T_sys_K": 0.02,
+          "days_to_reach_DFSZ": 2057096.0016620469,
+          "g_aee_min_SNR5": 5.1665001690718556e-14,
+          "ratio_to_DFSZ": 32.45498942869983,
+          "t_int_hr": 100.0,
+          "tier": "SPD_20mK_PhotonCounter"
+        }
+      ]
+    },
+    "Polycrystal_YIG_1L": {
+      "P_out_DFSZ_W": 1.5672038496092805e-30,
+      "V_cm3": 1000.0,
+      "material": "Polycrystal_YIG",
+      "tiers": [
+        {
+          "P_min_SNR5_W": 9.305282813256532e-21,
+          "T_sys_K": 350.0,
+          "days_to_reach_DFSZ": 3.5253981690061775e+19,
+          "g_aee_min_SNR5": 1.2266397088456919e-10,
+          "ratio_to_DFSZ": 77055.21625979587,
+          "t_int_hr": 24.0,
+          "tier": "DIY_RoomTemp_300K_LNA"
+        },
+        {
+          "P_min_SNR5_W": 7.814809647349189e-23,
+          "T_sys_K": 6.0,
+          "days_to_reach_DFSZ": 1.0360353802793662e+16,
+          "g_aee_min_SNR5": 1.1241167860379753e-11,
+          "ratio_to_DFSZ": 7061.491766880287,
+          "t_int_hr": 100.0,
+          "tier": "Cryo_4K_HEMT"
+        },
+        {
+          "P_min_SNR5_W": 8.010693848272981e-24,
+          "T_sys_K": 0.6150394604421544,
+          "days_to_reach_DFSZ": 108862435746905.4,
+          "g_aee_min_SNR5": 3.599045176981081e-12,
+          "ratio_to_DFSZ": 2260.852982674306,
+          "t_int_hr": 100.0,
+          "tier": "Quantum_JPA"
+        },
+        {
+          "P_min_SNR5_W": 1.5163663254155581e-27,
+          "R_dc_total_Hz": 0.00010000441151549379,
+          "T_sys_K": 0.02,
+          "days_to_reach_DFSZ": 1735927.490769734,
+          "g_aee_min_SNR5": 4.951699677646062e-14,
+          "ratio_to_DFSZ": 31.105652846803228,
+          "t_int_hr": 100.0,
+          "tier": "SPD_20mK_PhotonCounter"
+        }
+      ]
+    },
+    "SingleCrystal_YIG_10cm3": {
+      "P_out_DFSZ_W": 6.159025241430052e-31,
+      "V_cm3": 10.0,
+      "material": "SingleCrystal_YIG",
+      "tiers": [
+        {
+          "P_min_SNR5_W": 9.305282813256532e-21,
+          "T_sys_K": 350.0,
+          "days_to_reach_DFSZ": 2.282628241661384e+20,
+          "g_aee_min_SNR5": 1.9566978710856678e-10,
+          "ratio_to_DFSZ": 122916.10692553835,
+          "t_int_hr": 24.0,
+          "tier": "DIY_RoomTemp_300K_LNA"
+        },
+        {
+          "P_min_SNR5_W": 7.814809647349189e-23,
+          "T_sys_K": 6.0,
+          "days_to_reach_DFSZ": 6.708131975494678e+16,
+          "g_aee_min_SNR5": 1.793156463328604e-11,
+          "ratio_to_DFSZ": 11264.274103718746,
+          "t_int_hr": 100.0,
+          "tier": "Cryo_4K_HEMT"
+        },
+        {
+          "P_min_SNR5_W": 8.010693848272981e-24,
+          "T_sys_K": 0.6150394604421544,
+          "days_to_reach_DFSZ": 704863559743621.8,
+          "g_aee_min_SNR5": 5.741085980631594e-12,
+          "ratio_to_DFSZ": 3606.443021642796,
+          "t_int_hr": 100.0,
+          "tier": "Quantum_JPA"
+        },
+        {
+          "P_min_SNR5_W": 1.5163663254155581e-27,
+          "R_dc_total_Hz": 0.00010000441151549379,
+          "T_sys_K": 0.02,
+          "days_to_reach_DFSZ": 11230997.679846456,
+          "g_aee_min_SNR5": 7.898798765142932e-14,
+          "ratio_to_DFSZ": 49.618779063776664,
+          "t_int_hr": 100.0,
+          "tier": "SPD_20mK_PhotonCounter"
+        }
+      ]
+    },
+    "blackbody_rate_100kHz_at_20mK_Hz": 4.411515493784034e-09,
+    "blackbody_rate_100kHz_at_50mK_Hz": 0.45481742890523247,
+    "poly_YIG_liters_needed_for_DFSZ_100h_SPD": 967.5616390258377,
+    "poly_YIG_liters_needed_for_DFSZ_fdm024_100h_SPD": 4031.506829274324,
+    "quantum_temp_K": 0.6150394604421544,
+    "quax_published_g_aee_bound": 1.7e-11,
+    "white_dwarf_g_aee_bound": 2.8e-13
+  },
+  "schema_version": "nvg_frontier69_ferromagnon_yig_ferrite_haloscope_12p8ghz_audit.v1",
+  "source_sha256": "49025db59eaaaeb6b71c71433515f3a51c6cdc379cb5d8ad342b9a41f892e80f",
+  "status": "PASS_FERROMAGNON_YIG_FERRITE_HALOSCOPE_12P8GHZ_ZERO_EVIDENCE"
+}

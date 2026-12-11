@@ -1,0 +1,183 @@
+{
+  "evidence_weight": 0.0,
+  "frontier_id": "FRONTIER54_DD_RHF_LAMBDA_V_ZERO_PREX2_CREX",
+  "gates": {
+    "G1_analytic_dd_slope_law_exact": true,
+    "G2_dd_rhf_reaches_L48_at_Lambda_v_zero": true,
+    "G3_zero_isovector_dd_rhf_hits_both_J_and_L": true,
+    "G4_honest_prex2_crex_improvement_and_gap_tension": true,
+    "all_gates_passed": true
+  },
+  "observed_likelihood": null,
+  "part_a_analytic_dd_slope_theorem": {
+    "L_PKO1_analytic_MeV": 73.25688937153123,
+    "L_PKO1_numerical_MeV": 73.25658526561014,
+    "L_const_RHF_MeV": 107.0385475659549,
+    "abs_diff_MeV": 0.00030410592108864876,
+    "channels_at_n0_MeV": {
+      "W_F": 0.0947205722489054,
+      "kin": 18.05092854055132,
+      "omega_F": -17.06988261699524,
+      "pi_F": -2.3005153482627225,
+      "rho_F": 0.4442775238342439,
+      "rho_H": 1.8826157309273481,
+      "sigma_F": 30.39785559769615
+    }
+  },
+  "part_b_dd_rhf_lambda_v_zero_scan": [
+    {
+      "J_MeV": 31.5,
+      "Ksym_MeV": 218.48301758240044,
+      "L_MeV": 107.0385475659549,
+      "Lambda_v": 0.0,
+      "a_omega": 0.0,
+      "a_pi": 0.0,
+      "a_rho": 0.0,
+      "a_sigma": 0.0,
+      "g_rho0": 2.7136630585083843,
+      "label": "Const_RHF_F49_baseline"
+    },
+    {
+      "J_MeV": 31.5,
+      "Ksym_MeV": 47.5912083911112,
+      "L_MeV": 79.04957474324021,
+      "Lambda_v": 0.0,
+      "a_omega": 0.35,
+      "a_pi": 0.0,
+      "a_rho": 0.0,
+      "a_sigma": 0.35,
+      "g_rho0": 2.7136630585083843,
+      "label": "DD_isoscalar_only"
+    },
+    {
+      "J_MeV": 31.5,
+      "Ksym_MeV": 75.09077732350988,
+      "L_MeV": 73.25658526561014,
+      "Lambda_v": 0.0,
+      "a_omega": 0.38,
+      "a_pi": 0.93,
+      "a_rho": 0.64,
+      "a_sigma": 0.42,
+      "g_rho0": 2.7136630585083843,
+      "label": "PKO1_like"
+    },
+    {
+      "J_MeV": 31.5,
+      "Ksym_MeV": 30.28858436891824,
+      "L_MeV": 57.555202276649446,
+      "Lambda_v": 0.0,
+      "a_omega": 0.4,
+      "a_pi": 0.0,
+      "a_rho": 0.6,
+      "a_sigma": 0.45,
+      "g_rho0": 2.7136630585083843,
+      "label": "PKO2_like"
+    },
+    {
+      "J_MeV": 31.5,
+      "Ksym_MeV": 107.69608627995808,
+      "L_MeV": 47.999999999997904,
+      "Lambda_v": 0.0,
+      "a_omega": 0.43,
+      "a_pi": 0.5,
+      "a_rho": 0.6,
+      "a_sigma": 0.5570764654360872,
+      "g_rho0": 2.7136630585083843,
+      "label": "DD_NVG_Bridge8Soft_L48"
+    },
+    {
+      "J_MeV": 31.5,
+      "Ksym_MeV": 124.16095912939795,
+      "L_MeV": 42.21971190611206,
+      "Lambda_v": 0.0,
+      "a_omega": 0.45,
+      "a_pi": 0.5,
+      "a_rho": 0.6,
+      "a_sigma": 0.6,
+      "g_rho0": 2.7136630585083843,
+      "label": "DD_NVG_target_L42"
+    },
+    {
+      "J_MeV": 29.173106745238414,
+      "Ksym_MeV": 145.1003748066171,
+      "L_MeV": 43.82810388369726,
+      "Lambda_v": 0.0,
+      "a_omega": 0.45,
+      "a_pi": 0.5,
+      "a_rho": 0.0,
+      "a_sigma": 0.6,
+      "g_rho0": 0.0,
+      "label": "DD_Zero_Isovector_g_rho_0"
+    }
+  ],
+  "part_c_prex2_crex_skin_evaluation": {
+    "Const_RHF_107": {
+      "Delta_R_np_Ca48_fm": 0.2233311450111149,
+      "Delta_R_np_Pb208_fm": 0.2692032399865304,
+      "L_MeV": 107.0385475659549,
+      "joint_chi2_PREX2_CREX": 8.401708755616118,
+      "model": "Const_RHF (L=107.0 MeV)",
+      "pull_CREX_sigma": 2.8920491479554697,
+      "pull_PREX2_sigma": -0.19432056356999408,
+      "pull_skin_gap_sigma": -1.4638875777201021,
+      "reproduces_prex2_minus_crex_gap_within_1sigma": false,
+      "skin_gap_Pb_minus_Ca_fm": 0.0458720949754155,
+      "tensor_shift_Ca48_fm": 0.0,
+      "within_2sigma_individually": false
+    },
+    "DD_RHF_42_with_tensor": {
+      "Delta_R_np_Ca48_fm": 0.1499672716544119,
+      "Delta_R_np_Pb208_fm": 0.15893043965988926,
+      "L_MeV": 42.21971190611206,
+      "joint_chi2_PREX2_CREX": 3.72382147172024,
+      "model": "DD_RHF (L=42.2 MeV + RHF tensor -0.020 fm)",
+      "pull_CREX_sigma": 0.8186634997354638,
+      "pull_PREX2_sigma": -1.7474585963395877,
+      "pull_skin_gap_sigma": -1.9291549024585666,
+      "reproduces_prex2_minus_crex_gap_within_1sigma": false,
+      "skin_gap_Pb_minus_Ca_fm": 0.008963168005477362,
+      "tensor_shift_Ca48_fm": -0.02,
+      "within_2sigma_individually": true
+    },
+    "DD_RHF_48_no_tensor": {
+      "Delta_R_np_Ca48_fm": 0.17472605139285438,
+      "Delta_R_np_Pb208_fm": 0.16876413303495647,
+      "L_MeV": 48.0,
+      "joint_chi2_PREX2_CREX": 4.894241075740991,
+      "model": "DD_RHF (L=48.0 MeV, no tensor)",
+      "pull_CREX_sigma": 1.518387985757802,
+      "pull_PREX2_sigma": -1.6089558727470918,
+      "pull_skin_gap_sigma": -2.1172978687776385,
+      "reproduces_prex2_minus_crex_gap_within_1sigma": false,
+      "skin_gap_Pb_minus_Ca_fm": -0.005961918357897916,
+      "tensor_shift_Ca48_fm": 0.0,
+      "within_2sigma_individually": true
+    },
+    "DD_RHF_48_with_tensor": {
+      "Delta_R_np_Ca48_fm": 0.1547260513928544,
+      "Delta_R_np_Pb208_fm": 0.16876413303495647,
+      "L_MeV": 48.0,
+      "joint_chi2_PREX2_CREX": 3.4972426286849405,
+      "model": "DD_RHF (L=48.0 MeV + RHF tensor -0.020 fm)",
+      "pull_CREX_sigma": 0.9531545668135807,
+      "pull_PREX2_sigma": -1.6089558727470918,
+      "pull_skin_gap_sigma": -1.865181449832477,
+      "reproduces_prex2_minus_crex_gap_within_1sigma": false,
+      "skin_gap_Pb_minus_Ca_fm": 0.014038081642102074,
+      "tensor_shift_Ca48_fm": -0.02,
+      "within_2sigma_individually": true
+    },
+    "edf_linear_fit_Ca48": {
+      "intercept_fm": 0.1352087429585616,
+      "slope_fm_per_MeV": 0.0008232772590477661
+    },
+    "edf_linear_fit_Pb208": {
+      "intercept_fm": 0.08710431360444483,
+      "slope_fm_per_MeV": 0.001701246238135659
+    },
+    "honest_conclusion": "Exponential density dependence g_i(n) = g_i0 exp(-a_i (n/n0 - 1)) in full 4-meson RHF eliminates the Lambda_v omega^2-rho^2 parameter completely (Lambda_v = 0), lowering L from 107.04 MeV cleanly to 42.2-48.0 MeV while even the zero-isovector (g_rho = 0, Lambda_v = 0) point yields J_0 = 29.17 MeV and L_0 = 43.83 MeV. On PREX-2 x CREX, softening L + Fock tensor shift cuts joint chi^2 from 8.40 to 3.50 (both within 2 sigma), though the Pb-Ca skin gap (0.014 fm vs 0.162 fm) still retains ~1.87 sigma tension."
+  },
+  "schema_version": "nvg_frontier54_dd_rhf_lambda_v_zero_and_prex2_crex_audit.v1",
+  "source_sha256": "fb2fc907fc4fa4ce7362d8517846f2635add104a889ed79af127ee50762fd891",
+  "status": "PASS_DD_RHF_LAMBDA_V_ZERO_SOFTENS_L_AND_PREX2_CREX_AUDIT_ZERO_EVIDENCE"
+}
