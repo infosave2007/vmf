@@ -1,0 +1,43 @@
+{
+ "script": "v4_tensor_A_Z3.py",
+ "R": {
+  "nonzero c_IJ (exact polynomials in H, Hdot)": {
+   "At*At": "1/2",
+   "Az*Az": "-1/2"
+  },
+  "canonical": {
+   "c44": "0",
+   "G_T": "1",
+   "F_T": "1",
+   "g2": "0",
+   "f4": "0"
+  },
+  "couplings with undifferentiated A all zero": true
+ },
+ "Z3": {
+  "nonzero c_IJ (exact polynomials in H, Hdot)": {
+   "At*At": "-21*H**4/2 - 9*H**2*Hdot",
+   "At*Att": "-3*H**3",
+   "At*Azz": "6*H**3 + 6*H*Hdot",
+   "Az*Az": "-3*H**4/2 - 3*H**2*Hdot",
+   "Att*Azz": "3*H**2",
+   "Atz*Atz": "-6*H**2 + 6*Hdot",
+   "Azz*Azz": "-6*Hdot"
+  },
+  "canonical": {
+   "c44": "0",
+   "G_T": "-3*H**4",
+   "F_T": "-3*H**4 - 12*H**2*Hdot",
+   "g2": "12*Hdot",
+   "f4": "12*Hdot"
+  },
+  "couplings with undifferentiated A all zero": true
+ },
+ "claims_for_Z3": {
+  "c44 == 0": true,
+  "G_T == -3 H^4": true,
+  "F_T == -3 H^4 - 12 Hdot H^2": true,
+  "g2 == 12 Hdot": true,
+  "f4 == 12 Hdot": true
+ }
+}

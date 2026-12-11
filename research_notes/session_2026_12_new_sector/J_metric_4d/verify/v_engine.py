@@ -266,10 +266,12 @@ def invariants(bg, h=None, h2=None):
     R2C = np.einsum("mn,rs,rmns->", Ricu, Ricu, C)          # R^{mu nu} R^{rho sigma} C_{rho mu nu sigma}
     Zu = np.einsum("am,bn,mn->ab", gi, gi, Zd)
     WZZ = np.einsum("abcd,ac,bd->", C, Zu, Zu)               # W_abcd Z^ac Z^bd  (action A convention)
+    Xbd = np.einsum("abcd,ac->bd", C, Zu)                     # X_bd = W_abcd Z^ac
+    XX = np.einsum("bd,be,df,ef->", Xbd, gi, gi, Xbd)
     Riem2 = np.einsum("abcd,abcd->", np.einsum("ae,bf,efcd->abcd", gi, gi, Rd), np.einsum("abef,ec,fd->abcd", Rd, gi, gi))
     Ric2 = np.einsum("ab,ab->", Ricu, Ric)
     GB = Rs * Rs - 4 * Ric2 + Riem2
-    return {"R": Rs, "C2": C2, "C3": C3, "Z2": Z2, "Z3": Z3, "Z4": Z4, "R2C": R2C, "WZZ": WZZ, "GB": GB}
+    return {"R": Rs, "C2": C2, "C3": C3, "Z2": Z2, "Z3": Z3, "Z4": Z4, "R2C": R2C, "WZZ": WZZ, "GB": GB, "XX": XX}
 
 
 def blocks(inv):
@@ -316,6 +318,16 @@ def Z3_density(inv):
     pol = R ** 3 / 144 + R * W2 / 8 - R * Z2 / 4 + W3 * Fr(5, 2) + 3 * WZZ + Z3
     D = WZZ * W2 - 2 * W3 * Z2
     rat = Fr(9, 2) * W3 * Z3 * W2 / D
+    return pol, rat
+
+
+def Z4_density(inv):
+    """Z_(4) of arXiv:2509.19016 (polynomial part, rational part)."""
+    R, W2, W3, Z2, Z3, Z4, WZZ, XX = (inv[k] for k in ("R", "C2", "C3", "Z2", "Z3", "Z4", "WZZ", "XX"))
+    pol = (R ** 4 / 1728 + R * R * W2 / 48 - R * R * Z2 / 24 + R * W3 * Fr(5, 6) + R * WZZ + R * Z3 / 3
+           - Fr(9, 4) * W2 * Z2 + 21 * XX + W2 * W2 / 2 - 3 * Z4 + Fr(3, 2) * Z2 * Z2)
+    D = WZZ * W2 - 2 * W3 * Z2
+    rat = 3 * W3 * Z3 / D * (4 * WZZ + R * W2 / 2 + 6 * W3)
     return pol, rat
 
 
