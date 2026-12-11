@@ -42,6 +42,25 @@ def dU_W(y, L4=LAMBDA4):
     return L4 * y * (y * y - 1.0)
 
 
+# ============================================================================ Chin RHA vacuum loop (sensitivity only, mode R3C)
+def chin_V(Ms, M, gamma=4.0):
+    Ms = max(Ms, 1e-9)
+    d = M - Ms
+    return -(gamma / (16 * math.pi ** 2)) * (Ms ** 4 * math.log(Ms / M) + M ** 3 * d - 3.5 * M * M * d * d + 13.0 / 3.0 * M * d ** 3 - 25.0 / 12.0 * d ** 4)
+
+
+def chin_dV(Ms, M, gamma=4.0):
+    Ms = max(Ms, 1e-9)
+    d = M - Ms
+    return -(gamma / (16 * math.pi ** 2)) * (4 * Ms ** 3 * math.log(Ms / M) + Ms ** 3 - M ** 3 + 7 * M * M * d - 13 * M * d * d + 25.0 / 3.0 * d ** 3)
+
+
+def chin_V_v(Ms, M, gamma=4.0):
+    Ms = np.asarray(Ms, float)
+    d = M - Ms
+    return -(gamma / (16 * math.pi ** 2)) * (Ms ** 4 * np.log(np.maximum(Ms, 1e-12) / M) + M ** 3 * d - 3.5 * M * M * d * d + 13.0 / 3.0 * M * d ** 3 - 25.0 / 12.0 * d ** 4)
+
+
 # ============================================================================ R2 / R3 / TGT on the TW99 host
 class TW99W(JL.DDModel):
     """TW99 (published, unchanged) + NVG condensate y = W/W0.
@@ -76,7 +95,11 @@ class TW99W(JL.DDModel):
         gs, _ = super().coupling("s", nb)
         A = self.p["m_s"] ** 2 / gs ** 2
         Mp, Mn = self.Mp * y, self.Mn * y
-        f = lambda Phi: A * Phi - fermi(kp, Mp - Phi)[2] - fermi(kn, Mn - Phi)[2]
+        if self.mode == "R3C":   # Delta E = V(M y - Phi) - V(M - Phi): only the W-dependence of the Dirac sea
+            f = lambda Phi: (A * Phi - fermi(kp, Mp - Phi)[2] - fermi(kn, Mn - Phi)[2]
+                             - chin_dV(self.Mp * y - Phi, self.Mp) + chin_dV(self.Mp - Phi, self.Mp))
+        else:
+            f = lambda Phi: A * Phi - fermi(kp, Mp - Phi)[2] - fermi(kn, Mn - Phi)[2]
         hi = min(Mp, Mn) * (1 - 1e-9)
         grid = np.linspace(0.0, hi, 97)
         fv = [f(g) for g in grid]
@@ -98,6 +121,8 @@ class TW99W(JL.DDModel):
         def g(y):
             Phi = self._phi_root(kp, kn, nb, y)
             rs = fermi(kp, self.Mp * y - Phi)[2] * self.Mp + fermi(kn, self.Mn * y - Phi)[2] * self.Mn
+            if self.mode == "R3C":
+                rs += self.Mp * chin_dV(self.Mp * y - Phi, self.Mp)
             return dU_W(y, self.L4) + rs - S / y ** 3
         y = brentq(g, 0.95, 1.05, xtol=1e-15, rtol=1e-15, maxiter=200)
         return y, self._phi_root(kp, kn, nb, y)
@@ -111,7 +136,7 @@ class TW99W(JL.DDModel):
         gr, dgr = self.coupling("r", nb)
         kp, kn = kf(n_p), kf(n_n)
         y, Phi = self._solve_y(kp, kn, nb, gw)
-        ym = y if self.mode == "R3" else 1.0
+        ym = y if self.mode in ("R3", "R3C") else 1.0
         ep, pp, rsp, Ep = fermi(kp, self.Mp * ym - Phi)
         en, pn, rsn, En = fermi(kn, self.Mn * ym - Phi)
         ms2, mw2, mr2 = p["m_s"] ** 2, p["m_w"] ** 2, p["m_r"] ** 2
@@ -119,8 +144,12 @@ class TW99W(JL.DDModel):
         omega = gw * nb / (mw2 * y * y)
         rho = gr * n3 / mr2
         SigmaR = dgw * omega * nb + dgr * rho * n3 - dgs * sigma * (rsp + rsn)
+        if self.mode == "R3C" and nb > 0:   # rearrangement of Delta E through Phi = g_s(n) sigma
+            SigmaR += dgs * sigma * (-chin_dV(self.Mp * y - Phi, self.Mp) + chin_dV(self.Mp - Phi, self.Mp))
         Vw, Vr = gw * omega, gr * rho
-        Uw = U_W(y, self.L4) if self.mode in ("R2", "R3") else 0.0
+        Uw = U_W(y, self.L4) if self.mode in ("R2", "R3", "R3C") else 0.0
+        if self.mode == "R3C" and nb > 0:
+            Uw += chin_V(self.Mp * y - Phi, self.Mp) - chin_V(self.Mp - Phi, self.Mp)
         eps = ep + en + 0.5 * ms2 * sigma ** 2 + 0.5 * mw2 * y * y * omega ** 2 + 0.5 * mr2 * rho ** 2 + Uw
         P = pp + pn - 0.5 * ms2 * sigma ** 2 + 0.5 * mw2 * y * y * omega ** 2 + 0.5 * mr2 * rho ** 2 + nb * SigmaR - Uw
         Phi_eff = Phi + self.Mp * (1.0 - ym)        # M - M*  (for S = -Phi_eff and m*/M)
@@ -133,10 +162,12 @@ class TW99W(JL.DDModel):
         gs, _ = self.coupling("s", nb)
         gw, _ = self.coupling("w", nb)
         kp, kn = kf(n_p), kf(n_n)
-        ym = y if self.mode == "R3" else 1.0
+        ym = y if self.mode in ("R3", "R3C") else 1.0
         e = (JL.rmf_fermi_v(kp, self.Mp * ym - Phi)[0] + JL.rmf_fermi_v(kn, self.Mn * ym - Phi)[0]
              + 0.5 * self.p["m_s"] ** 2 / gs ** 2 * Phi ** 2)
-        if self.mode in ("R2", "R3"):
+        if self.mode == "R3C":
+            e = e + chin_V_v(self.Mp * ym - Phi, self.Mp) - chin_V_v(self.Mp - Phi, self.Mp)
+        if self.mode in ("R2", "R3", "R3C"):
             e = e + U_W(y, self.L4) + gw * gw * nb * nb / (2 * self.p["m_w"] ** 2 * y * y)
         return e
 
@@ -151,7 +182,7 @@ class TW99W(JL.DDModel):
             e_d = float(self.energy_Phi_y(np.array([s["Phi_sigma"]]), s["y"], n_p, n_n)[0])
             emin = math.inf
             for y in ys:
-                ym = y if self.mode == "R3" else 1.0
+                ym = y if self.mode in ("R3", "R3C") else 1.0
                 grid = np.linspace(0.0, min(self.Mp, self.Mn) * ym * (1 - 1e-9), n_phi)
                 emin = min(emin, float(np.min(self.energy_Phi_y(grid, y, n_p, n_n))))
             gap = (e_d - emin) / n   # > 0 would mean a lower state exists (beyond grid resolution)

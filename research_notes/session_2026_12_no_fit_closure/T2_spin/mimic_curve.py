@@ -37,7 +37,10 @@ def kerr_inv(target, key):
 def one(args):
     name, ell, M = args
     l2 = (ell / (G_KM * M)) ** 2
-    am = a_max(l2)
+    try:
+        am = a_max(l2)
+    except RuntimeError:
+        am = mp.mpf(0)
     if am <= 0:
         return {"ell": name, "M": M, "a_max": 0.0, "note": "no horizon for any a"}
     row = {"ell": name, "M": M, "ell_over_M": float(mp.sqrt(l2)), "a_max": float(am)}

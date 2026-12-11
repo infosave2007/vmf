@@ -1,0 +1,2773 @@
+{
+ "schema": "T2_spin.results.v1",
+ "declared_file": "declared.json",
+ "validation": {
+  "kerr": [
+   {
+    "a": -0.9,
+    "r_isco_num": 8.71735227961,
+    "r_isco_BPT": 8.71735227961,
+    "rel_err_r": 1.1228067661042455e-25,
+    "rel_err_E": 0.0
+   },
+   {
+    "a": 0.0,
+    "r_isco_num": 6.0,
+    "r_isco_BPT": 6.0,
+    "rel_err_r": 2.2521295164608694e-25,
+    "rel_err_E": 1.0458916790526295e-31
+   },
+   {
+    "a": 0.5,
+    "r_isco_num": 4.23300252953,
+    "r_isco_BPT": 4.23300252953,
+    "rel_err_r": 2.0807950381743234e-25,
+    "rel_err_E": 1.074295088443423e-31
+   },
+   {
+    "a": 0.9,
+    "r_isco_num": 2.32088304176,
+    "r_isco_BPT": 2.32088304176,
+    "rel_err_r": 5.685161104426975e-25,
+    "rel_err_E": 7.0079689155603055e-31
+   },
+   {
+    "a": 0.99,
+    "r_isco_num": 1.45449793806,
+    "r_isco_BPT": 1.45449793806,
+    "rel_err_r": 4.226469982526928e-25,
+    "rel_err_E": 3.751530013265098e-30
+   },
+   {
+    "a": 0.998,
+    "r_isco_num": 1.23697065518,
+    "r_isco_BPT": 1.23697065518,
+    "rel_err_r": 2.567071359162609e-25,
+    "rel_err_E": 1.6555480571976068e-29
+   },
+   {
+    "a": 0.9999,
+    "r_isco_num": 1.07852643465,
+    "r_isco_BPT": 1.07852643465,
+    "rel_err_r": 8.79819835188213e-26,
+    "rel_err_E": 6.781723647316001e-29
+   }
+  ],
+  "a_max_review": [
+   {
+    "M": 5.4,
+    "a_max": 0.87633437,
+    "review": 0.876
+   },
+   {
+    "M": 12.4,
+    "a_max": 0.97279477,
+    "review": 0.973
+   },
+   {
+    "M": 21.2,
+    "a_max": 0.99033388,
+    "review": 0.99
+   }
+  ],
+  "tiny_ell_check_rel_diff_a0.9": 2.6407582236032526e-12,
+  "passed": true
+ },
+ "repo_crosscheck": {
+  "case": "M=12.4, a=0.9, ell_A",
+  "repo_r_isco": 2.2243311311606795,
+  "own_r_isco": 2.224331132,
+  "rel_diff": 3.1178714430280474e-10
+ },
+ "ell": {
+  "ell_A_2.2017km": {
+   "ell_km": 2.20167287855,
+   "monotonic_in_a_checked_at_5.4Msun": true,
+   "objects": [
+    {
+     "name": "Cyg X-1",
+     "confidence": "high",
+     "a_interval_kerr": [
+      0.9985,
+      1.0
+     ],
+     "R_obs": [
+      1.0,
+      1.2120757
+     ],
+     "Eta_obs": [
+      0.32919501,
+      0.42264973
+     ],
+     "mass_options": [
+      {
+       "label": "primary",
+       "M": [
+        21.2,
+        2.2,
+        2.2
+       ],
+       "M_ref": "Miller-Jones+2021",
+       "pass_risco_any_M": true,
+       "pass_eta_any_M": true,
+       "PASS": true,
+       "pass_at_lowest_mass": true,
+       "n_mass_points_passing": 41,
+       "lowest_mass_KH_r_min": 1.0232071,
+       "lowest_mass_KH_eta_max": 0.38983801,
+       "info_Thorne_like_cap_pass_any_of_3_masses": false,
+       "detail_min_central_max_mass": [
+        {
+         "M_msun": 19.0,
+         "ell_over_M": 0.078474573,
+         "a_max": 0.98802897,
+         "r_degenerate_horizon": 1.0223973,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.0232071,
+          8.9647497
+         ],
+         "KH_eta_range": [
+          0.037898928,
+          0.38983801
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.272611,
+          "eta_max": 0.30298968,
+          "pass_r": false,
+          "pass_eta": false
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.98708888,
+         "a_req_over_a_max_r": 0.99904851,
+         "one_minus_areq_over_amax_r": 0.0009515,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.98742192,
+         "one_minus_areq_over_amax_eta": 0.0006144,
+         "a_KH_for_Kerr_r_at_a_hi": null
+        },
+        {
+         "M_msun": 21.2,
+         "ell_over_M": 0.070330986,
+         "a_max": 0.99033388,
+         "r_degenerate_horizon": 1.0183054,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.0190998,
+          8.9715485
+         ],
+         "KH_eta_range": [
+          0.037870035,
+          0.39578904
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.2658394,
+          "eta_max": 0.30628605,
+          "pass_r": false,
+          "pass_eta": false
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.98930225,
+         "a_req_over_a_max_r": 0.99895831,
+         "one_minus_areq_over_amax_r": 0.001042,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.98958961,
+         "one_minus_areq_over_amax_eta": 0.0007515,
+         "a_KH_for_Kerr_r_at_a_hi": null
+        },
+        {
+         "M_msun": 23.4,
+         "ell_over_M": 0.063718671,
+         "a_max": 0.99203463,
+         "r_degenerate_horizon": 1.0152232,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.0160067,
+          8.9765617
+         ],
+         "KH_eta_range": [
+          0.037848756,
+          0.40025766
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.2608213,
+          "eta_max": 0.30876663,
+          "pass_r": false,
+          "pass_eta": false
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.99093089,
+         "a_req_over_a_max_r": 0.9988874,
+         "one_minus_areq_over_amax_r": 0.001113,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.99117888,
+         "one_minus_areq_over_amax_eta": 0.0008626,
+         "a_KH_for_Kerr_r_at_a_hi": null
+        }
+       ]
+      }
+     ],
+     "PASS": true
+    },
+    {
+     "name": "GRS 1915+105",
+     "confidence": "high",
+     "a_interval_kerr": [
+      0.98,
+      1.0
+     ],
+     "R_obs": [
+      1.0,
+      1.6140297
+     ],
+     "Eta_obs": [
+      0.23387003,
+      0.42264973
+     ],
+     "mass_options": [
+      {
+       "label": "primary",
+       "M": [
+        12.4,
+        1.8,
+        2.0
+       ],
+       "M_ref": "Reid+2014",
+       "pass_risco_any_M": true,
+       "pass_eta_any_M": true,
+       "PASS": true,
+       "pass_at_lowest_mass": true,
+       "n_mass_points_passing": 41,
+       "lowest_mass_KH_r_min": 1.062117,
+       "lowest_mass_KH_eta_max": 0.33155828,
+       "info_Thorne_like_cap_pass_any_of_3_masses": true,
+       "detail_min_central_max_mass": [
+        {
+         "M_msun": 10.6,
+         "ell_over_M": 0.14066197,
+         "a_max": 0.9634465,
+         "r_degenerate_horizon": 1.0610451,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.062117,
+          8.8919017
+         ],
+         "KH_eta_range": [
+          0.038211003,
+          0.33155828
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.3446473,
+          "eta_max": 0.27160386,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.95163892,
+         "a_req_over_a_max_r": 0.98774444,
+         "one_minus_areq_over_amax_r": 0.01226,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.95435566,
+         "one_minus_areq_over_amax_eta": 0.009436,
+         "a_KH_for_Kerr_r_at_a_hi": null
+        },
+        {
+         "M_msun": 12.4,
+         "ell_over_M": 0.1202433,
+         "a_max": 0.97279477,
+         "r_degenerate_horizon": 1.0473011,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.0482426,
+          8.9196761
+         ],
+         "KH_eta_range": [
+          0.038091476,
+          0.35285966
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.3170556,
+          "eta_max": 0.28282534,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.95916297,
+         "a_req_over_a_max_r": 0.98598698,
+         "one_minus_areq_over_amax_r": 0.01401,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.96127149,
+         "one_minus_areq_over_amax_eta": 0.01185,
+         "a_KH_for_Kerr_r_at_a_hi": null
+        },
+        {
+         "M_msun": 14.4,
+         "ell_over_M": 0.10354284,
+         "a_max": 0.97954305,
+         "r_degenerate_horizon": 1.0366938,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.0375689,
+          8.9396714
+         ],
+         "KH_eta_range": [
+          0.038005842,
+          0.36880773
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.2973741,
+          "eta_max": 0.29143804,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.96448895,
+         "a_req_over_a_max_r": 0.98463151,
+         "one_minus_areq_over_amax_r": 0.01537,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.96611587,
+         "one_minus_areq_over_amax_eta": 0.01371,
+         "a_KH_for_Kerr_r_at_a_hi": null
+        }
+       ]
+      }
+     ],
+     "PASS": true
+    },
+    {
+     "name": "GRO J1655-40",
+     "confidence": "medium (CF vs reflection/QPO spins disagree)",
+     "a_interval_kerr": [
+      0.65,
+      0.75
+     ],
+     "R_obs": [
+      3.1580392,
+      3.6159372
+     ],
+     "Eta_obs": [
+      0.096877075,
+      0.11180039
+     ],
+     "mass_options": [
+      {
+       "label": "primary",
+       "M": [
+        6.3,
+        0.27,
+        0.27
+       ],
+       "M_ref": "Greene+2001 (mass used in the CF spin fit)",
+       "pass_risco_any_M": true,
+       "pass_eta_any_M": true,
+       "PASS": true,
+       "pass_at_lowest_mass": true,
+       "n_mass_points_passing": 41,
+       "lowest_mass_KH_r_min": 1.4351575,
+       "lowest_mass_KH_eta_max": 0.22015543,
+       "info_Thorne_like_cap_pass_any_of_3_masses": true,
+       "detail_min_central_max_mass": [
+        {
+         "M_msun": 6.03,
+         "ell_over_M": 0.24726648,
+         "a_max": 0.89810002,
+         "r_degenerate_horizon": 1.1361529,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.4351575,
+          8.6953943
+         ],
+         "KH_eta_range": [
+          0.039076549,
+          0.22015543
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.5801217,
+          "eta_max": 0.20973596,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.62253687,
+         "a_req_over_a_max_r": 0.69317098,
+         "one_minus_areq_over_amax_r": 0.3068,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.62884019,
+         "one_minus_areq_over_amax_eta": 0.2998,
+         "a_KH_for_Kerr_r_at_a_hi": 0.71575463
+        },
+        {
+         "M_msun": 6.3,
+         "ell_over_M": 0.23666935,
+         "a_max": 0.90569277,
+         "r_degenerate_horizon": 1.1288417,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.3810203,
+          8.7184347
+         ],
+         "KH_eta_range": [
+          0.038973213,
+          0.22831581
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.5472269,
+          "eta_max": 0.21566412,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.62483395,
+         "a_req_over_a_max_r": 0.68989614,
+         "one_minus_areq_over_amax_r": 0.3101,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.63061967,
+         "one_minus_areq_over_amax_eta": 0.3037,
+         "a_KH_for_Kerr_r_at_a_hi": 0.71861383
+        },
+        {
+         "M_msun": 6.57,
+         "ell_over_M": 0.22694321,
+         "a_max": 0.9124647,
+         "r_degenerate_horizon": 1.1220629,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.331334,
+          8.7389387
+         ],
+         "KH_eta_range": [
+          0.038881674,
+          0.23636788
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.5192357,
+          "eta_max": 0.22121083,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.62685464,
+         "a_req_over_a_max_r": 0.68699056,
+         "one_minus_areq_over_amax_r": 0.313,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.63218356,
+         "one_minus_areq_over_amax_eta": 0.3072,
+         "a_KH_for_Kerr_r_at_a_hi": 0.72112975
+        }
+       ]
+      },
+      {
+       "label": "alt",
+       "M": [
+        5.4,
+        0.3,
+        0.3
+       ],
+       "M_ref": "Beer & Podsiadlowski 2002 (value used in the review)",
+       "pass_risco_any_M": true,
+       "pass_eta_any_M": true,
+       "PASS": true,
+       "pass_at_lowest_mass": true,
+       "n_mass_points_passing": 41,
+       "lowest_mass_KH_r_min": 1.6661381,
+       "lowest_mass_KH_eta_max": 0.19111491,
+       "info_Thorne_like_cap_pass_any_of_3_masses": true,
+       "detail_min_central_max_mass": [
+        {
+         "M_msun": 5.1,
+         "ell_over_M": 0.29235625,
+         "a_max": 0.86339502,
+         "r_degenerate_horizon": 1.1661913,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.6661381,
+          8.589397
+         ],
+         "KH_eta_range": [
+          0.039558527,
+          0.19111491
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.7470555,
+          "eta_max": 0.18629841,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.61165368,
+         "a_req_over_a_max_r": 0.70842855,
+         "one_minus_areq_over_amax_r": 0.2916,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.62038454,
+         "one_minus_areq_over_amax_eta": 0.2815,
+         "a_KH_for_Kerr_r_at_a_hi": 0.70221995
+        },
+        {
+         "M_msun": 5.4,
+         "ell_over_M": 0.27611424,
+         "a_max": 0.87633437,
+         "r_degenerate_horizon": 1.1555889,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.5827507,
+          8.6290478
+         ],
+         "KH_eta_range": [
+          0.039376952,
+          0.20065328
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.6822153,
+          "eta_max": 0.19436967,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.61578059,
+         "a_req_over_a_max_r": 0.70267767,
+         "one_minus_areq_over_amax_r": 0.2973,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.62359579,
+         "one_minus_areq_over_amax_eta": 0.2884,
+         "a_KH_for_Kerr_r_at_a_hi": 0.70735007
+        },
+        {
+         "M_msun": 5.7,
+         "ell_over_M": 0.26158191,
+         "a_max": 0.88749651,
+         "r_degenerate_horizon": 1.1458889,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.5083399,
+          8.6631276
+         ],
+         "KH_eta_range": [
+          0.039222116,
+          0.21002456
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.6285483,
+          "eta_max": 0.20195663,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.61927601,
+         "a_req_over_a_max_r": 0.69777853,
+         "one_minus_areq_over_amax_r": 0.3022,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.626311,
+         "one_minus_areq_over_amax_eta": 0.2943,
+         "a_KH_for_Kerr_r_at_a_hi": 0.7116973
+        }
+       ]
+      }
+     ],
+     "PASS": true
+    },
+    {
+     "name": "LMC X-1",
+     "confidence": "high",
+     "a_interval_kerr": [
+      0.85,
+      0.97
+     ],
+     "R_obs": [
+      1.7375165,
+      2.6321007
+     ],
+     "Eta_obs": [
+      0.13587218,
+      0.21494548
+     ],
+     "mass_options": [
+      {
+       "label": "primary",
+       "M": [
+        10.91,
+        1.41,
+        1.41
+       ],
+       "M_ref": "Orosz+2009",
+       "pass_risco_any_M": true,
+       "pass_eta_any_M": true,
+       "PASS": true,
+       "pass_at_lowest_mass": true,
+       "n_mass_points_passing": 41,
+       "lowest_mass_KH_r_min": 1.0736704,
+       "lowest_mass_KH_eta_max": 0.31323377,
+       "info_Thorne_like_cap_pass_any_of_3_masses": true,
+       "detail_min_central_max_mass": [
+        {
+         "M_msun": 9.5,
+         "ell_over_M": 0.15694915,
+         "a_max": 0.95518179,
+         "r_degenerate_horizon": 1.0723979,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.0736704,
+          8.8672748
+         ],
+         "KH_eta_range": [
+          0.038317553,
+          0.31323377
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.369674,
+          "eta_max": 0.26227949,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.83157987,
+         "a_req_over_a_max_r": 0.87059854,
+         "one_minus_areq_over_amax_r": 0.1294,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.83515333,
+         "one_minus_areq_over_amax_eta": 0.1257,
+         "a_KH_for_Kerr_r_at_a_hi": 0.93757985
+        },
+        {
+         "M_msun": 10.91,
+         "ell_over_M": 0.13666516,
+         "a_max": 0.96536737,
+         "r_degenerate_horizon": 1.0583037,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.0593434,
+          8.8976158
+         ],
+         "KH_eta_range": [
+          0.038186357,
+          0.33587594
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.3389286,
+          "eta_max": 0.27384799,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.83601925,
+         "a_req_over_a_max_r": 0.8660115,
+         "one_minus_areq_over_amax_r": 0.134,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.83874878,
+         "one_minus_areq_over_amax_eta": 0.1312,
+         "a_KH_for_Kerr_r_at_a_hi": 0.945306
+        },
+        {
+         "M_msun": 12.32,
+         "ell_over_M": 0.1210241,
+         "a_max": 0.97245899,
+         "r_degenerate_horizon": 1.0478131,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.0487583,
+          8.91868
+         ],
+         "KH_eta_range": [
+          0.038095751,
+          0.35208038
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.3180381,
+          "eta_max": 0.28240865,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.83902866,
+         "a_req_over_a_max_r": 0.86279079,
+         "one_minus_areq_over_amax_r": 0.1372,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.84117976,
+         "one_minus_areq_over_amax_eta": 0.135,
+         "a_KH_for_Kerr_r_at_a_hi": 0.95057366
+        }
+       ]
+      }
+     ],
+     "PASS": true
+    },
+    {
+     "name": "M33 X-7",
+     "confidence": "medium (mass revised)",
+     "a_interval_kerr": [
+      0.79,
+      0.89
+     ],
+     "R_obs": [
+      2.3871749,
+      2.9584966
+     ],
+     "Eta_obs": [
+      0.1198521,
+      0.1510419
+     ],
+     "mass_options": [
+      {
+       "label": "primary",
+       "M": [
+        15.65,
+        1.45,
+        1.45
+       ],
+       "M_ref": "Orosz+2007",
+       "pass_risco_any_M": true,
+       "pass_eta_any_M": true,
+       "PASS": true,
+       "pass_at_lowest_mass": true,
+       "n_mass_points_passing": 41,
+       "lowest_mass_KH_r_min": 1.038471,
+       "lowest_mass_KH_eta_max": 0.36747206,
+       "info_Thorne_like_cap_pass_any_of_3_masses": true,
+       "detail_min_central_max_mass": [
+        {
+         "M_msun": 14.2,
+         "ell_over_M": 0.10500119,
+         "a_max": 0.97898747,
+         "r_degenerate_horizon": 1.037591,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.038471,
+          8.938027
+         ],
+         "KH_eta_range": [
+          0.038012872,
+          0.36747206
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.2989918,
+          "eta_max": 0.29071104,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.78311437,
+         "a_req_over_a_max_r": 0.79992277,
+         "one_minus_areq_over_amax_r": 0.2001,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.78457181,
+         "one_minus_areq_over_amax_eta": 0.1986,
+         "a_KH_for_Kerr_r_at_a_hi": 0.88043015
+        },
+        {
+         "M_msun": 15.65,
+         "ell_over_M": 0.095272645,
+         "a_max": 0.98256766,
+         "r_degenerate_horizon": 1.0317289,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.0325789,
+          8.9486185
+         ],
+         "KH_eta_range": [
+          0.037967637,
+          0.37616128
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.2885651,
+          "eta_max": 0.2954564,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.78432995,
+         "a_req_over_a_max_r": 0.79824523,
+         "one_minus_areq_over_amax_r": 0.2018,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.78553163,
+         "one_minus_areq_over_amax_eta": 0.2005,
+         "a_KH_for_Kerr_r_at_a_hi": 0.88211747
+        },
+        {
+         "M_msun": 17.1,
+         "ell_over_M": 0.08719397,
+         "a_max": 0.98531062,
+         "r_degenerate_horizon": 1.0271036,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.0279327,
+          8.9567243
+         ],
+         "KH_eta_range": [
+          0.037933083,
+          0.38296101
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.2805642,
+          "eta_max": 0.29919327,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.78524998,
+         "a_req_over_a_max_r": 0.79695678,
+         "one_minus_areq_over_amax_r": 0.203,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.78625765,
+         "one_minus_areq_over_amax_eta": 0.202,
+         "a_KH_for_Kerr_r_at_a_hi": 0.88339514
+        }
+       ]
+      },
+      {
+       "label": "alt",
+       "M": [
+        11.4,
+        1.7,
+        3.3
+       ],
+       "M_ref": "Ramachandran+2022 (revised; CF spin not refit) -- UNCERTAIN",
+       "pass_risco_any_M": true,
+       "pass_eta_any_M": true,
+       "PASS": true,
+       "pass_at_lowest_mass": true,
+       "n_mass_points_passing": 41,
+       "lowest_mass_KH_r_min": 1.0713426,
+       "lowest_mass_KH_eta_max": 0.31696804,
+       "info_Thorne_like_cap_pass_any_of_3_masses": true,
+       "detail_min_central_max_mass": [
+        {
+         "M_msun": 9.7,
+         "ell_over_M": 0.15371308,
+         "a_max": 0.95687858,
+         "r_degenerate_horizon": 1.0701231,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.0713426,
+          8.8723363
+         ],
+         "KH_eta_range": [
+          0.03829561,
+          0.31696804
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.3644718,
+          "eta_max": 0.26415175,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.77526436,
+         "a_req_over_a_max_r": 0.8102014,
+         "one_minus_areq_over_amax_r": 0.1898,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.77835734,
+         "one_minus_areq_over_amax_eta": 0.1866,
+         "a_KH_for_Kerr_r_at_a_hi": 0.86955491
+        },
+        {
+         "M_msun": 11.4,
+         "ell_over_M": 0.13079096,
+         "a_max": 0.96811121,
+         "r_degenerate_horizon": 1.0543156,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.0553149,
+          8.9057718
+         ],
+         "KH_eta_range": [
+          0.038151228,
+          0.34209238
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.3308092,
+          "eta_max": 0.27710741,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.77932382,
+         "a_req_over_a_max_r": 0.80499411,
+         "one_minus_areq_over_amax_r": 0.195,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.78157452,
+         "one_minus_areq_over_amax_eta": 0.1927,
+         "a_KH_for_Kerr_r_at_a_hi": 0.87517428
+        },
+        {
+         "M_msun": 14.7,
+         "ell_over_M": 0.10142972,
+         "a_max": 0.98033634,
+         "r_degenerate_horizon": 1.0354048,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.0362732,
+          8.942019
+         ],
+         "KH_eta_range": [
+          0.037995811,
+          0.37072275
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.2950642,
+          "eta_max": 0.29248199,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.78357428,
+         "a_req_over_a_max_r": 0.79929127,
+         "one_minus_areq_over_amax_r": 0.2007,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.78493503,
+         "one_minus_areq_over_amax_eta": 0.1993,
+         "a_KH_for_Kerr_r_at_a_hi": 0.88106844
+        }
+       ]
+      }
+     ],
+     "PASS": true
+    },
+    {
+     "name": "4U 1543-47",
+     "confidence": "low-medium (later analyses give lower spins) -- UNCERTAIN",
+     "a_interval_kerr": [
+      0.7,
+      0.9
+     ],
+     "R_obs": [
+      2.320883,
+      3.3931285
+     ],
+     "Eta_obs": [
+      0.10360473,
+      0.15575299
+     ],
+     "mass_options": [
+      {
+       "label": "primary",
+       "M": [
+        9.4,
+        1.0,
+        1.0
+       ],
+       "M_ref": "Orosz 2003",
+       "pass_risco_any_M": true,
+       "pass_eta_any_M": true,
+       "PASS": true,
+       "pass_at_lowest_mass": true,
+       "n_mass_points_passing": 41,
+       "lowest_mass_KH_r_min": 1.0895761,
+       "lowest_mass_KH_eta_max": 0.28841321,
+       "info_Thorne_like_cap_pass_any_of_3_masses": true,
+       "detail_min_central_max_mass": [
+        {
+         "M_msun": 8.4,
+         "ell_over_M": 0.17750201,
+         "a_max": 0.9437997,
+         "r_degenerate_horizon": 1.0869784,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.0895761,
+          8.83325
+         ],
+         "KH_eta_range": [
+          0.038465653,
+          0.28841321
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.4056771,
+          "eta_max": 0.2502386,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.68425718,
+         "a_req_over_a_max_r": 0.72500254,
+         "one_minus_areq_over_amax_r": 0.275,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.68779947,
+         "one_minus_areq_over_amax_eta": 0.2712,
+         "a_KH_for_Kerr_r_at_a_hi": 0.87165935
+        },
+        {
+         "M_msun": 9.4,
+         "ell_over_M": 0.15861882,
+         "a_max": 0.95429595,
+         "r_degenerate_horizon": 1.0735745,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.0748785,
+          8.8646312
+         ],
+         "KH_eta_range": [
+          0.038329022,
+          0.31128879
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.3724048,
+          "eta_max": 0.26131033,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.68742331,
+         "a_req_over_a_max_r": 0.72034605,
+         "one_minus_areq_over_amax_r": 0.2797,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.69026038,
+         "one_minus_areq_over_amax_eta": 0.2767,
+         "a_KH_for_Kerr_r_at_a_hi": 0.87733035
+        },
+        {
+         "M_msun": 10.4,
+         "ell_over_M": 0.14336701,
+         "a_max": 0.96212206,
+         "r_degenerate_horizon": 1.0629119,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.0640083,
+          8.8879597
+         ],
+         "KH_eta_range": [
+          0.038228022,
+          0.32859597
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.3486093,
+          "eta_max": 0.27007402,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.6897225,
+         "a_req_over_a_max_r": 0.7168763,
+         "one_minus_areq_over_amax_r": 0.2831,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.69204516,
+         "one_minus_areq_over_amax_eta": 0.2807,
+         "a_KH_for_Kerr_r_at_a_hi": 0.8814573
+        }
+       ]
+      }
+     ],
+     "PASS": true
+    },
+    {
+     "name": "LMC X-3",
+     "confidence": "high",
+     "a_interval_kerr": [
+      0.09,
+      0.38
+     ],
+     "R_obs": [
+      4.6884197,
+      5.7027592
+     ],
+     "Eta_obs": [
+      0.060267312,
+      0.073822005
+     ],
+     "mass_options": [
+      {
+       "label": "primary",
+       "M": [
+        6.98,
+        0.56,
+        0.56
+       ],
+       "M_ref": "Orosz+2014",
+       "pass_risco_any_M": true,
+       "pass_eta_any_M": true,
+       "PASS": true,
+       "pass_at_lowest_mass": true,
+       "n_mass_points_passing": 41,
+       "lowest_mass_KH_r_min": 1.3584228,
+       "lowest_mass_KH_eta_max": 0.23190751,
+       "info_Thorne_like_cap_pass_any_of_3_masses": true,
+       "detail_min_central_max_mass": [
+        {
+         "M_msun": 6.42,
+         "ell_over_M": 0.23224562,
+         "a_max": 0.90879645,
+         "r_degenerate_horizon": 1.1257661,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.3584228,
+          8.7278373
+         ],
+         "KH_eta_range": [
+          0.038931186,
+          0.23190751
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.5342379,
+          "eta_max": 0.21817554,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.078954633,
+         "a_req_over_a_max_r": 0.086878236,
+         "one_minus_areq_over_amax_r": 0.9131,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.081921705,
+         "one_minus_areq_over_amax_eta": 0.9099,
+         "a_KH_for_Kerr_r_at_a_hi": 0.36441381
+        },
+        {
+         "M_msun": 6.98,
+         "ell_over_M": 0.21361274,
+         "a_max": 0.92143215,
+         "r_degenerate_horizon": 1.1126822,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.2631948,
+          8.7660238
+         ],
+         "KH_eta_range": [
+          0.038761358,
+          0.24840121
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.4841531,
+          "eta_max": 0.22894173,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.080655155,
+         "a_req_over_a_max_r": 0.087532387,
+         "one_minus_areq_over_amax_r": 0.9125,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.08316671,
+         "one_minus_areq_over_amax_eta": 0.9097,
+         "a_KH_for_Kerr_r_at_a_hi": 0.36681233
+        },
+        {
+         "M_msun": 7.54,
+         "ell_over_M": 0.1977476,
+         "a_max": 0.93161522,
+         "r_degenerate_horizon": 1.1014185,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.1819615,
+          8.7966883
+         ],
+         "KH_eta_range": [
+          0.038625962,
+          0.26448782
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.4469468,
+          "eta_max": 0.2382701,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.081991226,
+         "a_req_over_a_max_r": 0.088009754,
+         "one_minus_areq_over_amax_r": 0.912,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.084144558,
+         "one_minus_areq_over_amax_eta": 0.9097,
+         "a_KH_for_Kerr_r_at_a_hi": 0.36869708
+        }
+       ]
+      }
+     ],
+     "PASS": true
+    },
+    {
+     "name": "XTE J1550-564",
+     "confidence": "high",
+     "a_interval_kerr": [
+      0.06,
+      0.54
+     ],
+     "R_obs": [
+      4.07455,
+      5.8025967
+     ],
+     "Eta_obs": [
+      0.059197731,
+      0.085460362
+     ],
+     "mass_options": [
+      {
+       "label": "primary",
+       "M": [
+        9.1,
+        0.61,
+        0.61
+       ],
+       "M_ref": "Orosz+2011",
+       "pass_risco_any_M": true,
+       "pass_eta_any_M": true,
+       "PASS": true,
+       "pass_at_lowest_mass": true,
+       "n_mass_points_passing": 41,
+       "lowest_mass_KH_r_min": 1.0878231,
+       "lowest_mass_KH_eta_max": 0.29076483,
+       "info_Thorne_like_cap_pass_any_of_3_masses": true,
+       "detail_min_central_max_mass": [
+        {
+         "M_msun": 8.49,
+         "ell_over_M": 0.17562036,
+         "a_max": 0.94488414,
+         "r_degenerate_horizon": 1.0856374,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.0878231,
+          8.8364971
+         ],
+         "KH_eta_range": [
+          0.038451474,
+          0.29076483
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.4021525,
+          "eta_max": 0.25134859,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.053875076,
+         "a_req_over_a_max_r": 0.057017652,
+         "one_minus_areq_over_amax_r": 0.943,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.055529704,
+         "one_minus_areq_over_amax_eta": 0.9412,
+         "a_KH_for_Kerr_r_at_a_hi": 0.52864984
+        },
+        {
+         "M_msun": 9.1,
+         "ell_over_M": 0.16384801,
+         "a_max": 0.95147647,
+         "r_degenerate_horizon": 1.0772708,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.0786997,
+          8.8562122
+         ],
+         "KH_eta_range": [
+          0.038365591,
+          0.30511631
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.3811698,
+          "eta_max": 0.25826271,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.054668515,
+         "a_req_over_a_max_r": 0.057456508,
+         "one_minus_areq_over_amax_r": 0.9425,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.056109131,
+         "one_minus_areq_over_amax_eta": 0.941,
+         "a_KH_for_Kerr_r_at_a_hi": 0.5301192
+        },
+        {
+         "M_msun": 9.71,
+         "ell_over_M": 0.15355478,
+         "a_max": 0.9569609,
+         "r_degenerate_horizon": 1.070012,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.0712291,
+          8.8725818
+         ],
+         "KH_eta_range": [
+          0.038294546,
+          0.31714952
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.3642204,
+          "eta_max": 0.26424312,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.05531721,
+         "a_req_over_a_max_r": 0.057805089,
+         "one_minus_areq_over_amax_r": 0.9422,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.056582782,
+         "one_minus_areq_over_amax_eta": 0.9409,
+         "a_KH_for_Kerr_r_at_a_hi": 0.53132073
+        }
+       ]
+      }
+     ],
+     "PASS": true
+    },
+    {
+     "name": "A0620-00",
+     "confidence": "high",
+     "a_interval_kerr": [
+      -0.07,
+      0.31
+     ],
+     "R_obs": [
+      4.9428429,
+      6.2267781
+     ],
+     "Eta_obs": [
+      0.055047337,
+      0.069879119
+     ],
+     "mass_options": [
+      {
+       "label": "primary",
+       "M": [
+        6.61,
+        0.25,
+        0.25
+       ],
+       "M_ref": "Cantrell+2010 (mass used in CF fit)",
+       "pass_risco_any_M": true,
+       "pass_eta_any_M": true,
+       "PASS": true,
+       "pass_at_lowest_mass": true,
+       "n_mass_points_passing": 41,
+       "lowest_mass_KH_r_min": 1.3696151,
+       "lowest_mass_KH_eta_max": 0.2301143,
+       "info_Thorne_like_cap_pass_any_of_3_masses": true,
+       "detail_min_central_max_mass": [
+        {
+         "M_msun": 6.36,
+         "ell_over_M": 0.23443662,
+         "a_max": 0.90726415,
+         "r_degenerate_horizon": 1.1272911,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.3696151,
+          8.7231963
+         ],
+         "KH_eta_range": [
+          0.03895192,
+          0.2301143
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.5406169,
+          "eta_max": 0.21692918,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": -0.079618616,
+         "a_req_over_a_max_r": -0.08775682,
+         "one_minus_areq_over_amax_r": 1.088,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": -0.076980118,
+         "one_minus_areq_over_amax_eta": 1.085,
+         "a_KH_for_Kerr_r_at_a_hi": 0.29551566
+        },
+        {
+         "M_msun": 6.61,
+         "ell_over_M": 0.22556988,
+         "a_max": 0.91340548,
+         "r_degenerate_horizon": 1.121101,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.324317,
+          8.7417837
+         ],
+         "KH_eta_range": [
+          0.038869004,
+          0.23755195
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.5154494,
+          "eta_max": 0.22200106,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": -0.07890503,
+         "a_req_over_a_max_r": -0.086385544,
+         "one_minus_areq_over_amax_r": 1.086,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": -0.076461823,
+         "one_minus_areq_over_amax_eta": 1.084,
+         "a_KH_for_Kerr_r_at_a_hi": 0.29658972
+        },
+        {
+         "M_msun": 6.86,
+         "ell_over_M": 0.2173494,
+         "a_max": 0.9189557,
+         "r_degenerate_horizon": 1.1153209,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.2823024,
+          8.7585516
+         ],
+         "KH_eta_range": [
+          0.038794483,
+          0.24490258
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.4936179,
+          "eta_max": 0.22676219,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": -0.078267997,
+         "a_req_over_a_max_r": -0.085170587,
+         "one_minus_areq_over_amax_r": 1.085,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": -0.075999192,
+         "one_minus_areq_over_amax_eta": 1.083,
+         "a_KH_for_Kerr_r_at_a_hi": 0.29754863
+        }
+       ]
+      },
+      {
+       "label": "alt",
+       "M": [
+        5.86,
+        0.24,
+        0.24
+       ],
+       "M_ref": "van Grunsven+2017 -- UNCERTAIN",
+       "pass_risco_any_M": true,
+       "pass_eta_any_M": true,
+       "PASS": true,
+       "pass_at_lowest_mass": true,
+       "n_mass_points_passing": 41,
+       "lowest_mass_KH_r_min": 1.5273919,
+       "lowest_mass_KH_eta_max": 0.20754111,
+       "info_Thorne_like_cap_pass_any_of_3_masses": true,
+       "detail_min_central_max_mass": [
+        {
+         "M_msun": 5.62,
+         "ell_over_M": 0.2653055,
+         "a_max": 0.88467429,
+         "r_degenerate_horizon": 1.1483926,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.5273919,
+          8.6545218
+         ],
+         "KH_eta_range": [
+          0.039261109,
+          0.20754111
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.6418797,
+          "eta_max": 0.19998132,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": -0.082317174,
+         "a_req_over_a_max_r": -0.093048,
+         "one_minus_areq_over_amax_r": 1.093,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": -0.078940805,
+         "one_minus_areq_over_amax_eta": 1.089,
+         "a_KH_for_Kerr_r_at_a_hi": 0.2914546
+        },
+        {
+         "M_msun": 5.86,
+         "ell_over_M": 0.25443974,
+         "a_max": 0.89283598,
+         "r_degenerate_horizon": 1.1410527,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.4718176,
+          8.6793888
+         ],
+         "KH_eta_range": [
+          0.039148631,
+          0.21495883
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.6038195,
+          "eta_max": 0.20580244,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": -0.08132933,
+         "a_req_over_a_max_r": -0.091091009,
+         "one_minus_areq_over_amax_r": 1.091,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": -0.078222947,
+         "one_minus_areq_over_amax_eta": 1.088,
+         "a_KH_for_Kerr_r_at_a_hi": 0.29294108
+        },
+        {
+         "M_msun": 6.1,
+         "ell_over_M": 0.244429,
+         "a_max": 0.90015469,
+         "r_degenerate_horizon": 1.1342035,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.4206601,
+          8.7016346
+         ],
+         "KH_eta_range": [
+          0.039048512,
+          0.22228185
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.5710663,
+          "eta_max": 0.21131025,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": -0.080455716,
+         "a_req_over_a_max_r": -0.089379877,
+         "one_minus_areq_over_amax_r": 1.089,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": -0.077588216,
+         "one_minus_areq_over_amax_eta": 1.086,
+         "a_KH_for_Kerr_r_at_a_hi": 0.29425579
+        }
+       ]
+      }
+     ],
+     "PASS": true
+    }
+   ],
+   "n_pass": 9,
+   "n_fail": 0,
+   "tension_survives": false
+  },
+  "ell_B_1.128km": {
+   "ell_km": 1.128,
+   "monotonic_in_a_checked_at_5.4Msun": true,
+   "objects": [
+    {
+     "name": "Cyg X-1",
+     "confidence": "high",
+     "a_interval_kerr": [
+      0.9985,
+      1.0
+     ],
+     "R_obs": [
+      1.0,
+      1.2120757
+     ],
+     "Eta_obs": [
+      0.32919501,
+      0.42264973
+     ],
+     "mass_options": [
+      {
+       "label": "primary",
+       "M": [
+        21.2,
+        2.2,
+        2.2
+       ],
+       "M_ref": "Miller-Jones+2021",
+       "pass_risco_any_M": true,
+       "pass_eta_any_M": true,
+       "PASS": true,
+       "pass_at_lowest_mass": true,
+       "n_mass_points_passing": 41,
+       "lowest_mass_KH_r_min": 1.0070503,
+       "lowest_mass_KH_eta_max": 0.41315377,
+       "info_Thorne_like_cap_pass_any_of_3_masses": false,
+       "detail_min_central_max_mass": [
+        {
+         "M_msun": 19.0,
+         "ell_over_M": 0.040205482,
+         "a_max": 0.9967925,
+         "r_degenerate_horizon": 1.0062953,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.0070503,
+          8.99057
+         ],
+         "KH_eta_range": [
+          0.037789409,
+          0.41315377
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.2466559,
+          "eta_max": 0.31594187,
+          "pass_r": false,
+          "pass_eta": false
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.99546443,
+         "a_req_over_a_max_r": 0.99866766,
+         "one_minus_areq_over_amax_r": 0.001332,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.99557685,
+         "one_minus_areq_over_amax_eta": 0.00122,
+         "a_KH_for_Kerr_r_at_a_hi": null
+        },
+        {
+         "M_msun": 21.2,
+         "ell_over_M": 0.036033215,
+         "a_max": 0.99741972,
+         "r_degenerate_horizon": 1.0050826,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.0058341,
+          8.9924149
+         ],
+         "KH_eta_range": [
+          0.037781606,
+          0.41490182
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.2447717,
+          "eta_max": 0.31691548,
+          "pass_r": false,
+          "pass_eta": false
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.99605942,
+         "a_req_over_a_max_r": 0.99863618,
+         "one_minus_areq_over_amax_r": 0.001364,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.99615118,
+         "one_minus_areq_over_amax_eta": 0.001272,
+         "a_KH_for_Kerr_r_at_a_hi": null
+        },
+        {
+         "M_msun": 23.4,
+         "ell_over_M": 0.032645477,
+         "a_max": 0.99787971,
+         "r_degenerate_horizon": 1.0041877,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.0049366,
+          8.9937676
+         ],
+         "KH_eta_range": [
+          0.037775886,
+          0.41619149
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.243387,
+          "eta_max": 0.31763384,
+          "pass_r": false,
+          "pass_eta": false
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.99649534,
+         "a_req_over_a_max_r": 0.99861269,
+         "one_minus_areq_over_amax_r": 0.001387,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.99657154,
+         "one_minus_areq_over_amax_eta": 0.001311,
+         "a_KH_for_Kerr_r_at_a_hi": null
+        }
+       ]
+      }
+     ],
+     "PASS": true
+    },
+    {
+     "name": "GRS 1915+105",
+     "confidence": "high",
+     "a_interval_kerr": [
+      0.98,
+      1.0
+     ],
+     "R_obs": [
+      1.0,
+      1.6140297
+     ],
+     "Eta_obs": [
+      0.23387003,
+      0.42264973
+     ],
+     "mass_options": [
+      {
+       "label": "primary",
+       "M": [
+        12.4,
+        1.8,
+        2.0
+       ],
+       "M_ref": "Reid+2014",
+       "pass_risco_any_M": true,
+       "pass_eta_any_M": true,
+       "PASS": true,
+       "pass_at_lowest_mass": true,
+       "n_mass_points_passing": 41,
+       "lowest_mass_KH_r_min": 1.0199485,
+       "lowest_mass_KH_eta_max": 0.39456108,
+       "info_Thorne_like_cap_pass_any_of_3_masses": true,
+       "detail_min_central_max_mass": [
+        {
+         "M_msun": 10.6,
+         "ell_over_M": 0.07206643,
+         "a_max": 0.98986197,
+         "r_degenerate_horizon": 1.0191511,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.0199485,
+          8.970157
+         ],
+         "KH_eta_range": [
+          0.037875946,
+          0.39456108
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.2672283,
+          "eta_max": 0.30560514,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.97244162,
+         "a_req_over_a_max_r": 0.98240124,
+         "one_minus_areq_over_amax_r": 0.0176,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.97327493,
+         "one_minus_areq_over_amax_eta": 0.01676,
+         "a_KH_for_Kerr_r_at_a_hi": null
+        },
+        {
+         "M_msun": 12.4,
+         "ell_over_M": 0.061605174,
+         "a_max": 0.99254537,
+         "r_degenerate_horizon": 1.0142868,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.0150671,
+          8.9780666
+         ],
+         "KH_eta_range": [
+          0.037842373,
+          0.40161326
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.2593102,
+          "eta_max": 0.30951988,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.97446831,
+         "a_req_over_a_max_r": 0.98178717,
+         "one_minus_areq_over_amax_r": 0.01821,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.97508559,
+         "one_minus_areq_over_amax_eta": 0.01759,
+         "a_KH_for_Kerr_r_at_a_hi": null
+        },
+        {
+         "M_msun": 14.4,
+         "ell_over_M": 0.0530489,
+         "a_max": 0.99444738,
+         "r_degenerate_horizon": 1.010754,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.0115227,
+          8.9836684
+         ],
+         "KH_eta_range": [
+          0.037818628,
+          0.40672038
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.2536641,
+          "eta_max": 0.31236016,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.97589377,
+         "a_req_over_a_max_r": 0.98134279,
+         "one_minus_areq_over_amax_r": 0.01866,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.97635583,
+         "one_minus_areq_over_amax_eta": 0.01819,
+         "a_KH_for_Kerr_r_at_a_hi": null
+        }
+       ]
+      }
+     ],
+     "PASS": true
+    },
+    {
+     "name": "GRO J1655-40",
+     "confidence": "medium (CF vs reflection/QPO spins disagree)",
+     "a_interval_kerr": [
+      0.65,
+      0.75
+     ],
+     "R_obs": [
+      3.1580392,
+      3.6159372
+     ],
+     "Eta_obs": [
+      0.096877075,
+      0.11180039
+     ],
+     "mass_options": [
+      {
+       "label": "primary",
+       "M": [
+        6.3,
+        0.27,
+        0.27
+       ],
+       "M_ref": "Greene+2001 (mass used in the CF spin fit)",
+       "pass_risco_any_M": true,
+       "pass_eta_any_M": true,
+       "PASS": true,
+       "pass_at_lowest_mass": true,
+       "n_mass_points_passing": 41,
+       "lowest_mass_KH_r_min": 1.0525349,
+       "lowest_mass_KH_eta_max": 0.34634603,
+       "info_Thorne_like_cap_pass_any_of_3_masses": true,
+       "detail_min_central_max_mass": [
+        {
+         "M_msun": 6.03,
+         "ell_over_M": 0.12668394,
+         "a_max": 0.96997251,
+         "r_degenerate_horizon": 1.0515601,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.0525349,
+          8.9113001
+         ],
+         "KH_eta_range": [
+          0.038127451,
+          0.34634603
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.3253296,
+          "eta_max": 0.27935584,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.64277456,
+         "a_req_over_a_max_r": 0.66267297,
+         "one_minus_areq_over_amax_r": 0.3373,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.64445689,
+         "one_minus_areq_over_amax_eta": 0.3356,
+         "a_KH_for_Kerr_r_at_a_hi": 0.74097662
+        },
+        {
+         "M_msun": 6.3,
+         "ell_over_M": 0.12125463,
+         "a_max": 0.97235952,
+         "r_degenerate_horizon": 1.0479645,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.0489108,
+          8.9183849
+         ],
+         "KH_eta_range": [
+          0.038097018,
+          0.35184975
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.3183292,
+          "eta_max": 0.28228541,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.64338014,
+         "a_req_over_a_max_r": 0.661669,
+         "one_minus_areq_over_amax_r": 0.3383,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.64492212,
+         "one_minus_areq_over_amax_eta": 0.3367,
+         "a_KH_for_Kerr_r_at_a_hi": 0.74173251
+        },
+        {
+         "M_msun": 6.57,
+         "ell_over_M": 0.11627156,
+         "a_max": 0.97447521,
+         "r_degenerate_horizon": 1.0447172,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.0456406,
+          8.9246596
+         ],
+         "KH_eta_range": [
+          0.038070101,
+          0.35677843
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.3121445,
+          "eta_max": 0.28492703,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.64391268,
+         "a_req_over_a_max_r": 0.66077893,
+         "one_minus_areq_over_amax_r": 0.3392,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.64533113,
+         "one_minus_areq_over_amax_eta": 0.3378,
+         "a_KH_for_Kerr_r_at_a_hi": 0.74239728
+        }
+       ]
+      },
+      {
+       "label": "alt",
+       "M": [
+        5.4,
+        0.3,
+        0.3
+       ],
+       "M_ref": "Beer & Podsiadlowski 2002 (value used in the review)",
+       "pass_risco_any_M": true,
+       "pass_eta_any_M": true,
+       "PASS": true,
+       "pass_at_lowest_mass": true,
+       "n_mass_points_passing": 41,
+       "lowest_mass_KH_r_min": 1.0685393,
+       "lowest_mass_KH_eta_max": 0.32143831,
+       "info_Thorne_like_cap_pass_any_of_3_masses": true,
+       "detail_min_central_max_mass": [
+        {
+         "M_msun": 5.1,
+         "ell_over_M": 0.14978513,
+         "a_max": 0.95890213,
+         "r_degenerate_horizon": 1.0673733,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.0685393,
+          8.8783688
+         ],
+         "KH_eta_range": [
+          0.038269487,
+          0.32143831
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.3583141,
+          "eta_max": 0.26641238,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.6399025,
+         "a_req_over_a_max_r": 0.66732827,
+         "one_minus_areq_over_amax_r": 0.3327,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.64224887,
+         "one_minus_areq_over_amax_eta": 0.3302,
+         "a_KH_for_Kerr_r_at_a_hi": 0.73739269
+        },
+        {
+         "M_msun": 5.4,
+         "ell_over_M": 0.14146373,
+         "a_max": 0.96305598,
+         "r_degenerate_horizon": 1.0615975,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.0626764,
+          8.8907396
+         ],
+         "KH_eta_range": [
+          0.038216019,
+          0.33068363
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.3458138,
+          "eta_max": 0.27115131,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.64099214,
+         "a_req_over_a_max_r": 0.66558139,
+         "one_minus_areq_over_amax_r": 0.3344,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.64308689,
+         "one_minus_areq_over_amax_eta": 0.3322,
+         "a_KH_for_Kerr_r_at_a_hi": 0.73875223
+        },
+        {
+         "M_msun": 5.7,
+         "ell_over_M": 0.13401827,
+         "a_max": 0.96661551,
+         "r_degenerate_horizon": 1.0565002,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.0575209,
+          8.9013268
+         ],
+         "KH_eta_range": [
+          0.038170366,
+          0.33869619
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.3352285,
+          "eta_max": 0.27532268,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.64191452,
+         "a_req_over_a_max_r": 0.66408465,
+         "one_minus_areq_over_amax_r": 0.3359,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.64379598,
+         "one_minus_areq_over_amax_eta": 0.334,
+         "a_KH_for_Kerr_r_at_a_hi": 0.73990325
+        }
+       ]
+      }
+     ],
+     "PASS": true
+    },
+    {
+     "name": "LMC X-1",
+     "confidence": "high",
+     "a_interval_kerr": [
+      0.85,
+      0.97
+     ],
+     "R_obs": [
+      1.7375165,
+      2.6321007
+     ],
+     "Eta_obs": [
+      0.13587218,
+      0.21494548
+     ],
+     "mass_options": [
+      {
+       "label": "primary",
+       "M": [
+        10.91,
+        1.41,
+        1.41
+       ],
+       "M_ref": "Orosz+2009",
+       "pass_risco_any_M": true,
+       "pass_eta_any_M": true,
+       "PASS": true,
+       "pass_at_lowest_mass": true,
+       "n_mass_points_passing": 41,
+       "lowest_mass_KH_r_min": 1.0242286,
+       "lowest_mass_KH_eta_max": 0.38835434,
+       "info_Thorne_like_cap_pass_any_of_3_masses": true,
+       "detail_min_central_max_mass": [
+        {
+         "M_msun": 9.5,
+         "ell_over_M": 0.080410964,
+         "a_max": 0.98744739,
+         "r_degenerate_horizon": 1.0234149,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.0242286,
+          8.9630334
+         ],
+         "KH_eta_range": [
+          0.037906228,
+          0.38835434
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.2743152,
+          "eta_max": 0.30216936,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.84514974,
+         "a_req_over_a_max_r": 0.85589343,
+         "one_minus_areq_over_amax_r": 0.1441,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.84610881,
+         "one_minus_areq_over_amax_eta": 0.1431,
+         "a_KH_for_Kerr_r_at_a_hi": 0.96136734
+        },
+        {
+         "M_msun": 10.91,
+         "ell_over_M": 0.070018713,
+         "a_max": 0.99041767,
+         "r_degenerate_horizon": 1.0181549,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.0189487,
+          8.9717956
+         ],
+         "KH_eta_range": [
+          0.037868986,
+          0.39600761
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.2655926,
+          "eta_max": 0.30640729,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.8463214,
+         "a_req_over_a_max_r": 0.85450959,
+         "one_minus_areq_over_amax_r": 0.1455,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.84704996,
+         "one_minus_areq_over_amax_eta": 0.1448,
+         "a_KH_for_Kerr_r_at_a_hi": 0.96344605
+        },
+        {
+         "M_msun": 12.32,
+         "ell_over_M": 0.062005207,
+         "a_max": 0.99244993,
+         "r_degenerate_horizon": 1.0144621,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.015243,
+          8.9777854
+         ],
+         "KH_eta_range": [
+          0.037843565,
+          0.40135945
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.2595927,
+          "eta_max": 0.30937883,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.8471147,
+         "a_req_over_a_max_r": 0.85355913,
+         "one_minus_areq_over_amax_r": 0.1464,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.84768676,
+         "one_minus_areq_over_amax_eta": 0.1459,
+         "a_KH_for_Kerr_r_at_a_hi": 0.96485585
+        }
+       ]
+      }
+     ],
+     "PASS": true
+    },
+    {
+     "name": "M33 X-7",
+     "confidence": "medium (mass revised)",
+     "a_interval_kerr": [
+      0.79,
+      0.89
+     ],
+     "R_obs": [
+      2.3871749,
+      2.9584966
+     ],
+     "Eta_obs": [
+      0.1198521,
+      0.1510419
+     ],
+     "mass_options": [
+      {
+       "label": "primary",
+       "M": [
+        15.65,
+        1.45,
+        1.45
+       ],
+       "M_ref": "Orosz+2007",
+       "pass_risco_any_M": true,
+       "pass_eta_any_M": true,
+       "PASS": true,
+       "pass_at_lowest_mass": true,
+       "n_mass_points_passing": 41,
+       "lowest_mass_KH_r_min": 1.011815,
+       "lowest_mass_KH_eta_max": 0.40629952,
+       "info_Thorne_like_cap_pass_any_of_3_masses": true,
+       "detail_min_central_max_mass": [
+        {
+         "M_msun": 14.2,
+         "ell_over_M": 0.053796067,
+         "a_max": 0.99429198,
+         "r_degenerate_horizon": 1.0110454,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.011815,
+          8.9832109
+         ],
+         "KH_eta_range": [
+          0.037820566,
+          0.40629952
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.2541266,
+          "eta_max": 0.31212598,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.78819093,
+         "a_req_over_a_max_r": 0.79271576,
+         "one_minus_areq_over_amax_r": 0.2073,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.78857588,
+         "one_minus_areq_over_amax_eta": 0.2069,
+         "a_KH_for_Kerr_r_at_a_hi": 0.88748284
+        },
+        {
+         "M_msun": 15.65,
+         "ell_over_M": 0.048811767,
+         "a_max": 0.99528948,
+         "r_degenerate_horizon": 1.0091663,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.0099301,
+          8.9861473
+         ],
+         "KH_eta_range": [
+          0.037808128,
+          0.4090125
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.2511539,
+          "eta_max": 0.3136359,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.78851054,
+         "a_req_over_a_max_r": 0.79224241,
+         "one_minus_areq_over_amax_r": 0.2078,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.78882759,
+         "one_minus_areq_over_amax_eta": 0.2074,
+         "a_KH_for_Kerr_r_at_a_hi": 0.8879274
+        },
+        {
+         "M_msun": 17.1,
+         "ell_over_M": 0.044672758,
+         "a_max": 0.99604727,
+         "r_degenerate_horizon": 1.0077249,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.0084842,
+          8.9883774
+         ],
+         "KH_eta_range": [
+          0.037798687,
+          0.4110922
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.2488891,
+          "eta_max": 0.3147938,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.78875237,
+         "a_req_over_a_max_r": 0.79188247,
+         "one_minus_areq_over_amax_r": 0.2081,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.78901801,
+         "one_minus_areq_over_amax_eta": 0.2079,
+         "a_KH_for_Kerr_r_at_a_hi": 0.88826382
+        }
+       ]
+      },
+      {
+       "label": "alt",
+       "M": [
+        11.4,
+        1.7,
+        3.3
+       ],
+       "M_ref": "Ramachandran+2022 (revised; CF spin not refit) -- UNCERTAIN",
+       "pass_risco_any_M": true,
+       "pass_eta_any_M": true,
+       "PASS": true,
+       "pass_at_lowest_mass": true,
+       "n_mass_points_passing": 41,
+       "lowest_mass_KH_r_min": 1.0233529,
+       "lowest_mass_KH_eta_max": 0.38962625,
+       "info_Thorne_like_cap_pass_any_of_3_masses": true,
+       "detail_min_central_max_mass": [
+        {
+         "M_msun": 9.7,
+         "ell_over_M": 0.078753006,
+         "a_max": 0.98794613,
+         "r_degenerate_horizon": 1.0225426,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.0233529,
+          8.9645053
+         ],
+         "KH_eta_range": [
+          0.037899967,
+          0.38962625
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.2728539,
+          "eta_max": 0.30287256,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.78612452,
+         "a_req_over_a_max_r": 0.79571597,
+         "one_minus_areq_over_amax_r": 0.2043,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.78694741,
+         "one_minus_areq_over_amax_eta": 0.2035,
+         "a_KH_for_Kerr_r_at_a_hi": 0.88461012
+        },
+        {
+         "M_msun": 11.4,
+         "ell_over_M": 0.067009136,
+         "a_max": 0.99120766,
+         "r_degenerate_horizon": 1.0167287,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.0175175,
+          8.9741245
+         ],
+         "KH_eta_range": [
+          0.037859099,
+          0.39807627
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.2632638,
+          "eta_max": 0.30755522,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.78719364,
+         "a_req_over_a_max_r": 0.7941763,
+         "one_minus_areq_over_amax_r": 0.2058,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.78779019,
+         "one_minus_areq_over_amax_eta": 0.2052,
+         "a_KH_for_Kerr_r_at_a_hi": 0.88609608
+        },
+        {
+         "M_msun": 14.7,
+         "ell_over_M": 0.051966269,
+         "a_max": 0.99466889,
+         "r_degenerate_horizon": 1.0103378,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.0111052,
+          8.9843205
+         ],
+         "KH_eta_range": [
+          0.037815865,
+          0.40732141
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.2530044,
+          "eta_max": 0.31269462,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.78831187,
+         "a_req_over_a_max_r": 0.79253696,
+         "one_minus_areq_over_amax_r": 0.2075,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.78867113,
+         "one_minus_areq_over_amax_eta": 0.2071,
+         "a_KH_for_Kerr_r_at_a_hi": 0.88765105
+        }
+       ]
+      }
+     ],
+     "PASS": true
+    },
+    {
+     "name": "4U 1543-47",
+     "confidence": "low-medium (later analyses give lower spins) -- UNCERTAIN",
+     "a_interval_kerr": [
+      0.7,
+      0.9
+     ],
+     "R_obs": [
+      2.320883,
+      3.3931285
+     ],
+     "Eta_obs": [
+      0.10360473,
+      0.15575299
+     ],
+     "mass_options": [
+      {
+       "label": "primary",
+       "M": [
+        9.4,
+        1.0,
+        1.0
+       ],
+       "M_ref": "Orosz 2003",
+       "pass_risco_any_M": true,
+       "pass_eta_any_M": true,
+       "PASS": true,
+       "pass_at_lowest_mass": true,
+       "n_mass_points_passing": 41,
+       "lowest_mass_KH_r_min": 1.0300577,
+       "lowest_mass_KH_eta_max": 0.37985627,
+       "info_Thorne_like_cap_pass_any_of_3_masses": true,
+       "detail_min_central_max_mass": [
+        {
+         "M_msun": 8.4,
+         "ell_over_M": 0.090940971,
+         "a_max": 0.98406482,
+         "r_degenerate_horizon": 1.0292193,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.0300577,
+          8.9530437
+         ],
+         "KH_eta_range": [
+          0.037948766,
+          0.37985627
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.2842004,
+          "eta_max": 0.29748474,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.6958613,
+         "a_req_over_a_max_r": 0.70712954,
+         "one_minus_areq_over_amax_r": 0.2929,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.69680115,
+         "one_minus_areq_over_amax_eta": 0.2919,
+         "a_KH_for_Kerr_r_at_a_hi": 0.89251376
+        },
+        {
+         "M_msun": 9.4,
+         "ell_over_M": 0.081266399,
+         "a_max": 0.98718642,
+         "r_degenerate_horizon": 1.0238695,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.0246851,
+          8.9622631
+         ],
+         "KH_eta_range": [
+          0.037909505,
+          0.38769082
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.2750794,
+          "eta_max": 0.30180271,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.69669466,
+         "a_req_over_a_max_r": 0.70573769,
+         "one_minus_areq_over_amax_r": 0.2943,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.69744576,
+         "one_minus_areq_over_amax_eta": 0.2935,
+         "a_KH_for_Kerr_r_at_a_hi": 0.89401905
+        },
+        {
+         "M_msun": 10.4,
+         "ell_over_M": 0.073452322,
+         "a_max": 0.98947757,
+         "r_degenerate_horizon": 1.0198369,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.0206368,
+          8.9690233
+         ],
+         "KH_eta_range": [
+          0.037880762,
+          0.39356453
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.2683587,
+          "eta_max": 0.30505281,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.69729953,
+         "a_req_over_a_max_r": 0.70471484,
+         "one_minus_areq_over_amax_r": 0.2953,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.69791346,
+         "one_minus_areq_over_amax_eta": 0.2947,
+         "a_KH_for_Kerr_r_at_a_hi": 0.89511227
+        }
+       ]
+      }
+     ],
+     "PASS": true
+    },
+    {
+     "name": "LMC X-3",
+     "confidence": "high",
+     "a_interval_kerr": [
+      0.09,
+      0.38
+     ],
+     "R_obs": [
+      4.6884197,
+      5.7027592
+     ],
+     "Eta_obs": [
+      0.060267312,
+      0.073822005
+     ],
+     "mass_options": [
+      {
+       "label": "primary",
+       "M": [
+        6.98,
+        0.56,
+        0.56
+       ],
+       "M_ref": "Orosz+2014",
+       "pass_risco_any_M": true,
+       "pass_eta_any_M": true,
+       "PASS": true,
+       "pass_at_lowest_mass": true,
+       "n_mass_points_passing": 41,
+       "lowest_mass_KH_r_min": 1.0474165,
+       "lowest_mass_KH_eta_max": 0.35410623,
+       "info_Thorne_like_cap_pass_any_of_3_masses": true,
+       "detail_min_central_max_mass": [
+        {
+         "M_msun": 6.42,
+         "ell_over_M": 0.11898819,
+         "a_max": 0.9733308,
+         "r_degenerate_horizon": 1.0464809,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.0474165,
+          8.9212661
+         ],
+         "KH_eta_range": [
+          0.038084654,
+          0.35410623
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.315488,
+          "eta_max": 0.28349277,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.087099649,
+         "a_req_over_a_max_r": 0.089486174,
+         "one_minus_areq_over_amax_r": 0.9105,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.087880665,
+         "one_minus_areq_over_amax_eta": 0.9097,
+         "a_KH_for_Kerr_r_at_a_hi": 0.37590564
+        },
+        {
+         "M_msun": 6.98,
+         "ell_over_M": 0.10944186,
+         "a_max": 0.97725546,
+         "r_degenerate_horizon": 1.0403597,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.0412556,
+          8.9328984
+         ],
+         "KH_eta_range": [
+          0.03803481,
+          0.36333591
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.3040365,
+          "eta_max": 0.28846591,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.087546317,
+         "a_req_over_a_max_r": 0.089583861,
+         "one_minus_areq_over_amax_r": 0.9104,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.088207141,
+         "one_minus_areq_over_amax_eta": 0.9097,
+         "a_KH_for_Kerr_r_at_a_hi": 0.37653611
+        },
+        {
+         "M_msun": 7.54,
+         "ell_over_M": 0.10131355,
+         "a_max": 0.98037955,
+         "r_degenerate_horizon": 1.0353344,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.0362024,
+          8.9421468
+         ],
+         "KH_eta_range": [
+          0.037995265,
+          0.37082733
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.2949384,
+          "eta_max": 0.29253905,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.087897222,
+         "a_req_over_a_max_r": 0.089656319,
+         "one_minus_areq_over_amax_r": 0.9103,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.0884636,
+         "one_minus_areq_over_amax_eta": 0.9098,
+         "a_KH_for_Kerr_r_at_a_hi": 0.37703143
+        }
+       ]
+      }
+     ],
+     "PASS": true
+    },
+    {
+     "name": "XTE J1550-564",
+     "confidence": "high",
+     "a_interval_kerr": [
+      0.06,
+      0.54
+     ],
+     "R_obs": [
+      4.07455,
+      5.8025967
+     ],
+     "Eta_obs": [
+      0.059197731,
+      0.085460362
+     ],
+     "mass_options": [
+      {
+       "label": "primary",
+       "M": [
+        9.1,
+        0.61,
+        0.61
+       ],
+       "M_ref": "Orosz+2011",
+       "pass_risco_any_M": true,
+       "pass_eta_any_M": true,
+       "PASS": true,
+       "pass_at_lowest_mass": true,
+       "n_mass_points_passing": 41,
+       "lowest_mass_KH_r_min": 1.0295059,
+       "lowest_mass_KH_eta_max": 0.38066332,
+       "info_Thorne_like_cap_pass_any_of_3_masses": true,
+       "detail_min_central_max_mass": [
+        {
+         "M_msun": 8.49,
+         "ell_over_M": 0.089976932,
+         "a_max": 0.98438974,
+         "r_degenerate_horizon": 1.0286699,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.0295059,
+          8.9540038
+         ],
+         "KH_eta_range": [
+          0.037944674,
+          0.38066332
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.2832525,
+          "eta_max": 0.2979285,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.058391955,
+         "a_req_over_a_max_r": 0.059317923,
+         "one_minus_areq_over_amax_r": 0.9407,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.058826933,
+         "one_minus_areq_over_amax_eta": 0.9402,
+         "a_KH_for_Kerr_r_at_a_hi": 0.53701844
+        },
+        {
+         "M_msun": 9.1,
+         "ell_over_M": 0.083945511,
+         "a_max": 0.98635314,
+         "r_degenerate_horizon": 1.0253135,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.026135,
+          8.959803
+         ],
+         "KH_eta_range": [
+          0.037919974,
+          0.38558131
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.2775176,
+          "eta_max": 0.30063796,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.058600301,
+         "a_req_over_a_max_r": 0.059411075,
+         "one_minus_areq_over_amax_r": 0.9406,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.058978944,
+         "one_minus_areq_over_amax_eta": 0.9402,
+         "a_KH_for_Kerr_r_at_a_hi": 0.53740468
+        },
+        {
+         "M_msun": 9.71,
+         "ell_over_M": 0.0786719,
+         "a_max": 0.98797029,
+         "r_degenerate_horizon": 1.0225003,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.0233104,
+          8.9645766
+         ],
+         "KH_eta_range": [
+          0.037899664,
+          0.38968799
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.272783,
+          "eta_max": 0.3029067,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": 0.058770631,
+         "a_req_over_a_max_r": 0.059486233,
+         "one_minus_areq_over_amax_r": 0.9405,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": 0.059103213,
+         "one_minus_areq_over_amax_eta": 0.9402,
+         "a_KH_for_Kerr_r_at_a_hi": 0.53772046
+        }
+       ]
+      }
+     ],
+     "PASS": true
+    },
+    {
+     "name": "A0620-00",
+     "confidence": "high",
+     "a_interval_kerr": [
+      -0.07,
+      0.31
+     ],
+     "R_obs": [
+      4.9428429,
+      6.2267781
+     ],
+     "Eta_obs": [
+      0.055047337,
+      0.069879119
+     ],
+     "mass_options": [
+      {
+       "label": "primary",
+       "M": [
+        6.61,
+        0.25,
+        0.25
+       ],
+       "M_ref": "Cantrell+2010 (mass used in CF fit)",
+       "pass_risco_any_M": true,
+       "pass_eta_any_M": true,
+       "PASS": true,
+       "pass_at_lowest_mass": true,
+       "n_mass_points_passing": 41,
+       "lowest_mass_KH_r_min": 1.0481552,
+       "lowest_mass_KH_eta_max": 0.35299169,
+       "info_Thorne_like_cap_pass_any_of_3_masses": true,
+       "detail_min_central_max_mass": [
+        {
+         "M_msun": 6.36,
+         "ell_over_M": 0.12011072,
+         "a_max": 0.97285161,
+         "r_degenerate_horizon": 1.0472143,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.0481552,
+          8.9198447
+         ],
+         "KH_eta_range": [
+          0.038090752,
+          0.35299169
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.3168893,
+          "eta_max": 0.28289598,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": -0.072525455,
+         "a_req_over_a_max_r": -0.07454935,
+         "one_minus_areq_over_amax_r": 1.075,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": -0.071831419,
+         "one_minus_areq_over_amax_eta": 1.074,
+         "a_KH_for_Kerr_r_at_a_hi": 0.30619557
+        },
+        {
+         "M_msun": 6.61,
+         "ell_over_M": 0.11556795,
+         "a_max": 0.97476806,
+         "r_degenerate_horizon": 1.0442631,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.0451835,
+          8.9255278
+         ],
+         "KH_eta_range": [
+          0.038066379,
+          0.3574647
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.3112896,
+          "eta_max": 0.28529613,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": -0.072338051,
+         "a_req_over_a_max_r": -0.074210527,
+         "one_minus_areq_over_amax_r": 1.074,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": -0.071695486,
+         "one_minus_areq_over_amax_eta": 1.074,
+         "a_KH_for_Kerr_r_at_a_hi": 0.30647785
+        },
+        {
+         "M_msun": 6.86,
+         "ell_over_M": 0.11135629,
+         "a_max": 0.97649024,
+         "r_degenerate_horizon": 1.0415695,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.0424727,
+          8.9306316
+         ],
+         "KH_eta_range": [
+          0.038044514,
+          0.36152138
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.3062665,
+          "eta_max": 0.28748404,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": -0.072170758,
+         "a_req_over_a_max_r": -0.073908325,
+         "one_minus_areq_over_amax_r": 1.074,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": -0.071574144,
+         "one_minus_areq_over_amax_eta": 1.073,
+         "a_KH_for_Kerr_r_at_a_hi": 0.30672984
+        }
+       ]
+      },
+      {
+       "label": "alt",
+       "M": [
+        5.86,
+        0.24,
+        0.24
+       ],
+       "M_ref": "van Grunsven+2017 -- UNCERTAIN",
+       "pass_risco_any_M": true,
+       "pass_eta_any_M": true,
+       "PASS": true,
+       "pass_at_lowest_mass": true,
+       "n_mass_points_passing": 41,
+       "lowest_mass_KH_r_min": 1.0588333,
+       "lowest_mass_KH_eta_max": 0.33666665,
+       "info_Thorne_like_cap_pass_any_of_3_masses": true,
+       "detail_min_central_max_mass": [
+        {
+         "M_msun": 5.62,
+         "ell_over_M": 0.13592601,
+         "a_max": 0.96571785,
+         "r_degenerate_horizon": 1.057799,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.0588333,
+          8.898658
+         ],
+         "KH_eta_range": [
+          0.038181865,
+          0.33666665
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.3378884,
+          "eta_max": 0.27426076,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": -0.073234222,
+         "a_req_over_a_max_r": -0.075833973,
+         "one_minus_areq_over_amax_r": 1.076,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": -0.072345568,
+         "one_minus_areq_over_amax_eta": 1.075,
+         "a_KH_for_Kerr_r_at_a_hi": 0.30512805
+        },
+        {
+         "M_msun": 5.86,
+         "ell_over_M": 0.13035907,
+         "a_max": 0.96830917,
+         "r_degenerate_horizon": 1.0540245,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.0550211,
+          8.9063599
+         ],
+         "KH_eta_range": [
+          0.038148698,
+          0.3425433
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.3302254,
+          "eta_max": 0.27734508,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": -0.072974756,
+         "a_req_over_a_max_r": -0.075363075,
+         "one_minus_areq_over_amax_r": 1.075,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": -0.07215734,
+         "one_minus_areq_over_amax_eta": 1.075,
+         "a_KH_for_Kerr_r_at_a_hi": 0.30551884
+        },
+        {
+         "M_msun": 6.1,
+         "ell_over_M": 0.12523019,
+         "a_max": 0.97061992,
+         "r_degenerate_horizon": 1.0505918,
+         "KH_r_isco_range_[a_max,-a_max]": [
+          1.0515586,
+          8.9132222
+         ],
+         "KH_eta_range": [
+          0.03811919,
+          0.34783315
+         ],
+         "Thorne_like_cap_0.998a_max": {
+          "r_min": 1.3234282,
+          "eta_max": 0.28014521,
+          "pass_r": true,
+          "pass_eta": true
+         },
+         "a_req_KH_for_Kerr_r_bound_at_a_lo": -0.072745305,
+         "a_req_over_a_max_r": -0.074947262,
+         "one_minus_areq_over_amax_r": 1.075,
+         "a_req_KH_for_Kerr_eta_bound_at_a_lo": -0.071990894,
+         "one_minus_areq_over_amax_eta": 1.074,
+         "a_KH_for_Kerr_r_at_a_hi": 0.30586443
+        }
+       ]
+      }
+     ],
+     "PASS": true
+    }
+   ],
+   "n_pass": 9,
+   "n_fail": 0,
+   "tension_survives": false
+  }
+ },
+ "validation_gate_passed": true
+}
