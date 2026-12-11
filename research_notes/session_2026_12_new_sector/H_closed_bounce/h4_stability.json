@@ -1,0 +1,271 @@
+{
+ "cT2 (flat, GH)": {
+  "formula": "-(6*w*x + 5*x - 1)/(x + 1)",
+  "radiation": "-(7*x - 1)/(x + 1)",
+  "dust": "-(5*x - 1)/(x + 1)",
+  "zero at x": "[1/(6*w + 5)]",
+  "limit x->inf": "-6*w - 5",
+  "G_T = 2 h' = 2 (1+x)^2 > 0": true,
+  "status": "derived from the round-3 formulas (flat FLRW); reproduces (1-7x)/(1+x)"
+ },
+ "bounce_vs_window (derived)": "a bounce needs x_b > (1+3w)/2 (>= 1/2); c_T^2 < 0 for x > 1/(5+6w) (<= 1/5). So in the variable x EVERY GH bounce (any k > 0, dust or radiation) lies inside the gradient-unstable window of the scalar-tensor realisation, provided the flat formula keeps its form in x for k != 0 (the natural guess does; not derived).",
+ "our_universe": {
+  "-0.0005": {
+   "x_bounce": 5.492188307623875e+47,
+   "unstable window in x": [
+    0.14285714285714285,
+    5.492188307623875e+47
+   ],
+   "T at x = 1/7 (MeV), g = 61.75 / 47.5": [
+    178.05210712255288,
+    190.1222545452456
+   ],
+   "efolds of expansion inside the window after the bounce": 27.96768407367902,
+   "Gamma/n accumulated on one side, only where curvature term < 1% of psi (y > 10)": 0.26501808586189274,
+   "Gamma/n, only where curvature term < 10% of psi (y > sqrt(10))": 0.8512719511284118,
+   "Gamma/n if the flat formula held down to y = 1.001 (guess)": 4.037664114258096,
+   "reading": "tensor harmonic n on S^3 grows by exp(Gamma) on each side of the bounce; Gamma is proportional to n with no cutoff: the problem is ill-posed (Hadamard) in this realisation. sqrt(7)/10 = 0.2646 is the analytic value for y > 10."
+  },
+  "-0.002": {
+   "x_bounce": 3.432617692264922e+46,
+   "unstable window in x": [
+    0.14285714285714285,
+    3.432617692264922e+46
+   ],
+   "T at x = 1/7 (MeV), g = 61.75 / 47.5": [
+    178.05210712255288,
+    190.1222545452456
+   ],
+   "efolds of expansion inside the window after the bounce": 27.274536893119073,
+   "Gamma/n accumulated on one side, only where curvature term < 1% of psi (y > 10)": 0.2650180858596296,
+   "Gamma/n, only where curvature term < 10% of psi (y > sqrt(10))": 0.8512719511261488,
+   "Gamma/n if the flat formula held down to y = 1.001 (guess)": 4.03766411425583,
+   "reading": "tensor harmonic n on S^3 grows by exp(Gamma) on each side of the bounce; Gamma is proportional to n with no cutoff: the problem is ill-posed (Hadamard) in this realisation. sqrt(7)/10 = 0.2646 is the analytic value for y > 10."
+  },
+  "-0.01": {
+   "x_bounce": 1.3730470769059694e+45,
+   "unstable window in x": [
+    0.14285714285714285,
+    1.3730470769059694e+45
+   ],
+   "T at x = 1/7 (MeV), g = 61.75 / 47.5": [
+    178.05210712255288,
+    190.1222545452456
+   ],
+   "efolds of expansion inside the window after the bounce": 26.469817936902025,
+   "Gamma/n accumulated on one side, only where curvature term < 1% of psi (y > 10)": 0.2650180858540352,
+   "Gamma/n, only where curvature term < 10% of psi (y > sqrt(10))": 0.8512719511205543,
+   "Gamma/n if the flat formula held down to y = 1.001 (guess)": 4.03766411425023,
+   "reading": "tensor harmonic n on S^3 grows by exp(Gamma) on each side of the bounce; Gamma is proportional to n with no cutoff: the problem is ill-posed (Hadamard) in this realisation. sqrt(7)/10 = 0.2646 is the analytic value for y > 10."
+  }
+ },
+ "our_universe_status": "computed from the flat formula in the region where it is justified (curvature term below 1% / 10% of psi)",
+ "balls": [
+  {
+   "M_sun": 3.0,
+   "R0/M": 2.5,
+   "x_bounce": 4.308739608890085,
+   "x_b > 1/5": true,
+   "R at x = 1/5 (km)": 5.988237361323678,
+   "R(x=1/5) > r_plus (window opens outside the horizon)": false,
+   "curvature fraction -E/V at x = 1/5": 0.6289699640828581,
+   "cT2 at bounce if the guess holds": -3.869788228084813
+  },
+  {
+   "M_sun": 3.0,
+   "R0/M": 5.0,
+   "x_bounce": 14.47542805881024,
+   "x_b > 1/5": true,
+   "R at x = 1/5 (km)": 5.988237361323678,
+   "R(x=1/5) > r_plus (window opens outside the horizon)": false,
+   "curvature fraction -E/V at x = 1/5": 0.32315115703415986,
+   "cT2 at bounce if the guess holds": -4.612288592134667
+  },
+  {
+   "M_sun": 3.0,
+   "R0/M": 20.0,
+   "x_bounce": 125.76200924533049,
+   "x_b > 1/5": true,
+   "R at x = 1/5 (km)": 5.988237361323678,
+   "R(x=1/5) > r_plus (window opens outside the horizon)": false,
+   "curvature fraction -E/V at x = 1/5": 0.08110207308666384,
+   "cT2 at bounce if the guess holds": -4.952667206557228
+  },
+  {
+   "M_sun": 3.0,
+   "R0/M": 100.0,
+   "x_bounce": 1421.2348118062853,
+   "x_b > 1/5": true,
+   "R at x = 1/5 (km)": 5.988237361323678,
+   "R(x=1/5) > r_plus (window opens outside the horizon)": false,
+   "curvature fraction -E/V at x = 1/5": 0.016221408273170347,
+   "cT2 at bounce if the guess holds": -4.995781287344261
+  },
+  {
+   "M_sun": 3.0,
+   "R0/M": 10000.0,
+   "x_bounce": 1422732.5213229756,
+   "x_b > 1/5": true,
+   "R at x = 1/5 (km)": 5.988237361323678,
+   "R(x=1/5) > r_plus (window opens outside the horizon)": false,
+   "curvature fraction -E/V at x = 1/5": 0.00016221416287010717,
+   "cT2 at bounce if the guess holds": -4.999995782766126
+  },
+  {
+   "M_sun": 10.0,
+   "R0/M": 2.5,
+   "x_bounce": 17.30477396744467,
+   "x_b > 1/5": true,
+   "R at x = 1/5 (km)": 8.945238444848963,
+   "R(x=1/5) > r_plus (window opens outside the horizon)": false,
+   "curvature fraction -E/V at x = 1/5": 0.28995383287577736,
+   "cT2 at bounce if the guess holds": -4.672216657213518
+  },
+  {
+   "M_sun": 10.0,
+   "R0/M": 5.0,
+   "x_bounce": 51.54320690313765,
+   "x_b > 1/5": true,
+   "R at x = 1/5 (km)": 8.945238444848963,
+   "R(x=1/5) > r_plus (window opens outside the horizon)": false,
+   "curvature fraction -E/V at x = 1/5": 0.1453377671027201,
+   "cT2 at bounce if the guess holds": -4.885808264214613
+  },
+  {
+   "M_sun": 10.0,
+   "R0/M": 20.0,
+   "x_bounce": 422.6799808256754,
+   "x_b > 1/5": true,
+   "R at x = 1/5 (km)": 8.945238444848963,
+   "R(x=1/5) > r_plus (window opens outside the horizon)": false,
+   "curvature fraction -E/V at x = 1/5": 0.036347163960983385,
+   "cT2 at bounce if the guess holds": -4.985838367939152
+  },
+  {
+   "M_sun": 10.0,
+   "R0/M": 100.0,
+   "x_bounce": 4740.946974937706,
+   "x_b > 1/5": true,
+   "R at x = 1/5 (km)": 8.945238444848963,
+   "R(x=1/5) > r_plus (window opens outside the horizon)": false,
+   "curvature fraction -E/V at x = 1/5": 0.007269472871232713,
+   "cT2 at bounce if the guess holds": -4.9987346969437425
+  },
+  {
+   "M_sun": 10.0,
+   "R0/M": 10000.0,
+   "x_bounce": 4742445.237740854,
+   "x_b > 1/5": true,
+   "R at x = 1/5 (km)": 8.945238444848963,
+   "R(x=1/5) > r_plus (window opens outside the horizon)": false,
+   "curvature fraction -E/V at x = 1/5": 7.269473194452218e-05,
+   "cT2 at bounce if the guess holds": -4.9999987348301485
+  },
+  {
+   "M_sun": 62.0,
+   "R0/M": 2.5,
+   "x_bounce": 114.73587610227835,
+   "x_b > 1/5": true,
+   "R at x = 1/5 (km)": 16.433213014655994,
+   "R(x=1/5) > r_plus (window opens outside the horizon)": false,
+   "curvature fraction -E/V at x = 1/5": 0.08615285143156254,
+   "cT2 at bounce if the guess holds": -4.948157821048525
+  },
+  {
+   "M_sun": 62.0,
+   "R0/M": 5.0,
+   "x_bounce": 327.24084940372165,
+   "x_b > 1/5": true,
+   "R at x = 1/5 (km)": 16.433213014655994,
+   "R(x=1/5) > r_plus (window opens outside the horizon)": false,
+   "curvature fraction -E/V at x = 1/5": 0.04307921591598185,
+   "cT2 at bounce if the guess holds": -4.98172073947865
+  },
+  {
+   "M_sun": 62.0,
+   "R0/M": 20.0,
+   "x_bounce": 2628.3998824452356,
+   "x_b > 1/5": true,
+   "R at x = 1/5 (km)": 16.433213014655994,
+   "R(x=1/5) > r_plus (window opens outside the horizon)": false,
+   "curvature fraction -E/V at x = 1/5": 0.010769902079218633,
+   "cT2 at bounce if the guess holds": -4.997718110493555
+  },
+  {
+   "M_sun": 62.0,
+   "R0/M": 100.0,
+   "x_bounce": 29401.66981225243,
+   "x_b > 1/5": true,
+   "R at x = 1/5 (km)": 16.433213014655994,
+   "R(x=1/5) > r_plus (window opens outside the horizon)": false,
+   "curvature fraction -E/V at x = 1/5": 0.0021539807247844306,
+   "cT2 at bounce if the guess holds": -4.999795936898305
+  },
+  {
+   "M_sun": 62.0,
+   "R0/M": 10000.0,
+   "x_bounce": 29403168.273991857,
+   "x_b > 1/5": true,
+   "R at x = 1/5 (km)": 16.433213014655994,
+   "R(x=1/5) > r_plus (window opens outside the horizon)": false,
+   "curvature fraction -E/V at x = 1/5": 2.153980727275886e-05,
+   "cT2 at bounce if the guess holds": -4.999999795940365
+  },
+  {
+   "M_sun": 1000000.0,
+   "R0/M": 2.5,
+   "x_bounce": 1874615.1716625446,
+   "x_b > 1/5": true,
+   "R at x = 1/5 (km)": 415.2011887961467,
+   "R(x=1/5) > r_plus (window opens outside the horizon)": false,
+   "curvature fraction -E/V at x = 1/5": 0.00013496762242243507,
+   "cT2 at bounce if the guess holds": -4.999996799344799
+  },
+  {
+   "M_sun": 1000000.0,
+   "R0/M": 5.0,
+   "x_bounce": 5302215.142630279,
+   "x_b > 1/5": true,
+   "R at x = 1/5 (km)": 415.2011887961467,
+   "R(x=1/5) > r_plus (window opens outside the horizon)": false,
+   "curvature fraction -E/V at x = 1/5": 6.748381121123434e-05,
+   "cT2 at bounce if the guess holds": -4.999998868397697
+  },
+  {
+   "M_sun": 1000000.0,
+   "R0/M": 20.0,
+   "x_bounce": 42417731.64104054,
+   "x_b > 1/5": true,
+   "R at x = 1/5 (km)": 415.2011887961467,
+   "R(x=1/5) > r_plus (window opens outside the horizon)": false,
+   "curvature fraction -E/V at x = 1/5": 1.6870952802809174e-05,
+   "cT2 at bounce if the guess holds": -4.999999858549724
+  },
+  {
+   "M_sun": 1000000.0,
+   "R0/M": 100.0,
+   "x_bounce": 474244672.2740616,
+   "x_b > 1/5": true,
+   "R at x = 1/5 (km)": 415.2011887961467,
+   "R(x=1/5) > r_plus (window opens outside the horizon)": false,
+   "curvature fraction -E/V at x = 1/5": 3.374190560561836e-06,
+   "cT2 at bounce if the guess holds": -4.9999999873483025
+  },
+  {
+   "M_sun": 1000000.0,
+   "R0/M": 10000.0,
+   "x_bounce": 474244673772.5617,
+   "x_b > 1/5": true,
+   "R at x = 1/5 (km)": 415.2011887961467,
+   "R(x=1/5) > r_plus (window opens outside the horizon)": false,
+   "curvature fraction -E/V at x = 1/5": 3.374190560561836e-08,
+   "cT2 at bounce if the guess holds": -4.999999999987349
+  }
+ ],
+ "balls_status": "computed; note: inside the ball only. The vacuum exterior has no scalar-tensor Hayward solution at all (round 3), so the ball problem is not even posed in this realisation.",
+ "verdict_part4": {
+  "scalar_tensor_realisation": "FAIL for the bounce: G_S = 0 (strong coupling, round 3) and c_T^2 < 0 from x = 1/7 (radiation) or 1/5 (dust) up to the bounce; the growth exponent is proportional to the wavenumber. The quasi-de Sitter phase of ~26-27.5 e-folds that the closed bounce needs lies entirely inside the window.",
+  "k_not_zero": "NOT derived: G_T, F_T, G_S for k != 0 were not computed. Only the part of the trajectory where the curvature term is < 1-10% of psi is used.",
+  "metric_realisation": "UNKNOWN (OPEN): no perturbation theory of the non-polynomial 4D metric theory is available in the repo; task J."
+ }
+}

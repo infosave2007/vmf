@@ -1,0 +1,73 @@
+k>0 1 {'E_N - 6 Lam R^2 psi^n': '0', 'E_b': '0', 'E_Lam - 2 R^2 P_n': '0', 'E_R - 4 Lam R P_n': '0'} 3.2
+k>0 2 {'E_N - 6 Lam R^2 psi^n': '0', 'E_b': '0', 'E_Lam - 2 R^2 P_n': '0', 'E_R - 4 Lam R P_n': '0'} 15.7
+k>0 3 {'E_N - 6 Lam R^2 psi^n': '0', 'E_b': '0', 'E_Lam - 2 R^2 P_n': '0', 'E_R - 4 Lam R P_n': '0'} 26.3
+k>0 4 {'E_N - 6 Lam R^2 psi^n': '0', 'E_b': '0', 'E_Lam - 2 R^2 P_n': '0', 'E_R - 4 Lam R P_n': '0'} 40.0
+k>0 5 {'E_N - 6 Lam R^2 psi^n': '0', 'E_b': '0', 'E_Lam - 2 R^2 P_n': '0', 'E_R - 4 Lam R P_n': '0'} 57.0
+k=0 1 {'E_N - 6 Lam R^2 psi^n': '0', 'E_b': '0', 'E_Lam - 2 R^2 P_n': '0', 'E_R - 4 Lam R P_n': '0'} 58.3
+k=0 2 {'E_N - 6 Lam R^2 psi^n': '0', 'E_b': '0', 'E_Lam - 2 R^2 P_n': '0', 'E_R - 4 Lam R P_n': '0'} 66.1
+k=0 3 {'E_N - 6 Lam R^2 psi^n': '0', 'E_b': '0', 'E_Lam - 2 R^2 P_n': '0', 'E_R - 4 Lam R P_n': '0'} 72.5
+k=0 4 {'E_N - 6 Lam R^2 psi^n': '0', 'E_b': '0', 'E_Lam - 2 R^2 P_n': '0', 'E_R - 4 Lam R P_n': '0'} 79.0
+k=0 5 {'E_N - 6 Lam R^2 psi^n': '0', 'E_b': '0', 'E_Lam - 2 R^2 P_n': '0', 'E_R - 4 Lam R P_n': '0'} 85.8
+k<0 1 {'E_N - 6 Lam R^2 psi^n': '0', 'E_b': '0', 'E_Lam - 2 R^2 P_n': '0', 'E_R - 4 Lam R P_n': '0'} 87.3
+k<0 2 {'E_N - 6 Lam R^2 psi^n': '0', 'E_b': '0', 'E_Lam - 2 R^2 P_n': '0', 'E_R - 4 Lam R P_n': '0'} 100.0
+k<0 3 {'E_N - 6 Lam R^2 psi^n': '0', 'E_b': '0', 'E_Lam - 2 R^2 P_n': '0', 'E_R - 4 Lam R P_n': '0'} 110.7
+k<0 4 {'E_N - 6 Lam R^2 psi^n': '0', 'E_b': '0', 'E_Lam - 2 R^2 P_n': '0', 'E_R - 4 Lam R P_n': '0'} 124.6
+k<0 5 {'E_N - 6 Lam R^2 psi^n': '0', 'E_b': '0', 'E_Lam - 2 R^2 P_n': '0', 'E_R - 4 Lam R P_n': '0'} 141.7
+Kretschmann k=+1 {'K - 12[(addot/a)^2 + psi^2]': '0'} 142.5
+Kretschmann k=-1 {'K - 12[(addot/a)^2 + psi^2]': '0'} 143.2
+Kretschmann k=0 {'K - 12[(addot/a)^2 + psi^2]': '0'} 143.4
+{
+ "selftest_K2_dS2 (must be 1)": "1",
+ "FLRW_all_residuals_zero": true,
+ "field_equations": {
+  "matter_coupling": "E_N = 16 pi G Lam R^2 rho, E_b = 0, E_Lam = -16 pi G N R^2 p, E_R = -32 pi G N Lam R p (from delta S_m = 1/2 Int sqrt(-g) T^{mu nu} delta g_{mu nu})",
+  "order_n": "psi^n = 8 pi G rho_n/3 ;  3 psi^n + 2 n psi^(n-1)(Hdot - k/a^2) = -8 pi G p_n",
+  "tower": "h(psi) = 8 pi G rho/3,  h'(psi)(Hdot - k/a^2) = -4 pi G (rho + p),  psi = H^2 + k/a^2,  h = psi + sum_n c_n ell^(2(n-1)) psi^n",
+  "n=1 check": "3(H^2 + k/a^2) = 8 pi G rho and 2 addot/a + H^2 + k/a^2 = -8 pi G p: the GR Friedmann equations with curvature (fixes the overall normalisation and sign)"
+ },
+ "GH_equations (ell = 1)": {
+  "ell^2 psi": "x/(x + 1)",
+  "ell^2 H^2": "x/(x + 1) - k/a**2",
+  "ell^2 Hdot": "(-3*a**2*x*(w + 1)/2 + k*(x*(x + 1) + x + 1))/(a**2*(x*(x + 1) + x + 1))",
+  "ell^2 Hdot at H = 0": "x*(-3*w + 2*x - 1)/(2*(x + 1)**2)",
+  "ell^2 addot/a (k-independent)": "x*(-3*w + 2*x - 1)/(2*(x + 1)**2)",
+  "bounce condition": "H = 0 with Hdot > 0  <=>  k ell^2/a^2 = x/(1+x) and x > (1+3w)/2  [radiation: x > 1, dust: x > 1/2]",
+  "series convergence": "ell^2 psi = x/(1+x) < 1 for every finite density: the power series of the tower converges on the whole solution, bounce included; h' = (1+x)^2 is finite at the bounce"
+ },
+ "Kretschmann_closed_FLRW": {
+  "k=+1": {
+   "K - 12[(addot/a)^2 + psi^2]": "0"
+  },
+  "k=-1": {
+   "K - 12[(addot/a)^2 + psi^2]": "0"
+  },
+  "k=0": {
+   "K - 12[(addot/a)^2 + psi^2]": "0"
+  }
+ },
+ "GH_ell4_K(x, w)": {
+  "formula": "ell^4 K = 12 [ (x (x - (1+3w)/2)/(1+x)^2)^2 + (x/(1+x))^2 ]  (k-independent as a function of x)",
+  "limit x->inf": "24",
+  "24 - ell^4 K, radiation (numerator over (1+x)^4)": "24*(4*x**3 + 5*x**2 + 4*x + 1)",
+  "24 - ell^4 K, dust (numerator over (1+x)^4)": "3*(28*x**3 + 43*x**2 + 32*x + 8)",
+  "Ricci scalar": "ell^2 R_4 = 6 (addot/a + psi) ell^2 = 6 x (2x + 1 - 3w)/(2 (1+x)^2) -> 12; Weyl = 0",
+  "numerator coefficients in x (highest first)": [
+   "12*(3*w + 7)",
+   "-3*(9*w**2 + 6*w - 43)",
+   "96",
+   "24"
+  ]
+ },
+ "uniqueness_lemma": {
+  "statement": "g(a) = a^2 x/(1+x) (so that ell^2 H^2 = (g - k ell^2)/a^2).  g -> 0 for a -> 0 (g ~ a^2) and for a -> inf (g ~ a^2 x).  d ln g/d ln a = s/(1+x), s = 2(1+x) - (3 + f_r).  At any zero of s: ds/dlna = -2*f_r**2 - 3*f_r - 3 < 0, so s has exactly one zero and g exactly one maximum g_max at x = (1 + f_r)/2.",
+  "ds/dlna at a root": "-2*f_r**2 - 3*f_r - 3",
+  "consequences": [
+   "k ell^2 > g_max: no real solution (such a closed universe does not exist in GH)",
+   "k ell^2 = g_max: static universe at x = (1+f_r)/2 (double root)",
+   "k ell^2 < g_max: exactly two roots a_min < a_max; a_min is on the rising side of g, where x > (1+f_r)/2 = (1+3w_eff)/2, so Hdot > 0 there: a bounce; a_max is a turnaround. The solution oscillates between them: a unique bounce per cycle."
+  ],
+  "g_max radiation (ell = 1, x = x_r/a^4)": "sqrt(x_r)/2 at x = 1",
+  "g_max dust (ell = 1, x = x_m/a^3)": "(2 x_m)^(2/3)/3 at x = 1/2"
+ },
+ "runtime_s": 143.6
+}

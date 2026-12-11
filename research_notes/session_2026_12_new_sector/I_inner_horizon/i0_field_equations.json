@@ -1,0 +1,68 @@
+{
+ "check_vs_g_engine2d (exact rational ratios, must be n-independent constants)": {
+  "1": {
+   "E_A/(r^2 e^{-2s} G_vv)": "2",
+   "E_C/(r^2 e^{-2s} G_uu)": "-2",
+   "E_B/(r^2 e^{-2s} G_uv)": "-4",
+   "E_R/(r e^{2s} G^th_th[b=u])": "-2",
+   "E_R/(r e^{2s} G^th_th[b=v])": "-2"
+  },
+  "2": {
+   "E_A/(r^2 e^{-2s} G_vv)": "2",
+   "E_C/(r^2 e^{-2s} G_uu)": "-2",
+   "E_B/(r^2 e^{-2s} G_uv)": "-4",
+   "E_R/(r e^{2s} G^th_th[b=u])": "-2",
+   "E_R/(r e^{2s} G^th_th[b=v])": "-2"
+  },
+  "3": {
+   "E_A/(r^2 e^{-2s} G_vv)": "2",
+   "E_C/(r^2 e^{-2s} G_uu)": "-2",
+   "E_B/(r^2 e^{-2s} G_uv)": "-4",
+   "E_R/(r e^{2s} G^th_th[b=u])": "-2",
+   "E_R/(r e^{2s} G^th_th[b=v])": "-2"
+  },
+  "4": {
+   "E_A/(r^2 e^{-2s} G_vv)": "2",
+   "E_C/(r^2 e^{-2s} G_uu)": "-2",
+   "E_B/(r^2 e^{-2s} G_uv)": "-4",
+   "E_R/(r e^{2s} G^th_th[b=u])": "-2",
+   "E_R/(r e^{2s} G^th_th[b=v])": "-2"
+  },
+  "5": {
+   "E_A/(r^2 e^{-2s} G_vv)": "2",
+   "E_C/(r^2 e^{-2s} G_uu)": "-2",
+   "E_B/(r^2 e^{-2s} G_uv)": "-4",
+   "E_R/(r e^{2s} G^th_th[b=u])": "-2",
+   "E_R/(r e^{2s} G^th_th[b=v])": "-2"
+  }
+ },
+ "check_statement": "E_A = 2 r^2 e^{-2s} G_vv, E_C = 2 r^2 e^{-2s} G_uu, E_B = -4 r^2 e^{-2s} G_uv, E_R = 2 r e^{2s} G^theta_theta expected (n-independent). The two Bianchi evaluations (b = u, b = v) of G^theta_theta must agree off shell.",
+ "angular: Bianchi b=u minus b=v (0 = consistent, general h)": "0",
+ "angular_Gthth_general_h": "(8*D_uu*D_vv*h2*r**2 - 3*h*r**4*exp(4*s) - 4*h1*r**4*s_uv*exp(2*s) - 4*h1*r**3*r_uv*exp(2*s) + 12*h1*r**2*r_u*r_v*exp(2*s) + 3*h1*r**2*exp(4*s) - 8*h2*r**2*r_uv**2 + 32*h2*r*r_u*r_uv*r_v + 8*h2*r*r_uv*exp(2*s) - 32*h2*r_u**2*r_v**2 - 16*h2*r_u*r_v*exp(2*s) - 2*h2*exp(4*s))*exp(-4*s)/r**4",
+ "angular_trial_residual (informative only)": "(8*D_uu*D_vv*h2*r**2 - 8*D_uu*D_vv*h2*r - 3*h*r**4*exp(4*s) - 8*h1*r**4*s_uv*exp(2*s) - 8*h1*r**3*r_uv*exp(2*s) + 12*h1*r**2*r_u*r_v*exp(2*s) + 3*h1*r**2*exp(4*s) - 8*h2*r**2*r_uv**2 + 64*h2*r*r_u*r_uv*r_v + 8*h2*r*r_uv**2 + 16*h2*r*r_uv*exp(2*s) - 32*h2*r_u**2*r_v**2 - 16*h2*r_u*r_v*exp(2*s) - 2*h2*exp(4*s))*exp(-4*s)/r**4",
+ "s_uv_general_h_off_shell": "(-4*h1*r**3*r_uv*exp(2*s) + 3*h1*r**2*(4*r_u*r_v + exp(2*s))*exp(2*s) + 8*h2*r**2*(D_uu*D_vv - r_uv**2) + 32*h2*r*r_u*r_uv*r_v + 8*h2*r*r_uv*exp(2*s) - 32*h2*r_u**2*r_v**2 - 2*h2*(8*r_u*r_v + exp(2*s))*exp(2*s) - r**4*(2*Q*Tth + 3*h)*exp(4*s))*exp(-2*s)/(4*h1*r**4)",
+ "s_uv_on_shell_general_h": "(2*h1**2*(3*h1*r**2*(4*r_u*r_v + exp(2*s))*exp(2*s) - 32*h2*r_u**2*r_v**2 - 2*h2*(8*r_u*r_v + exp(2*s))*exp(2*s) + r**4*(3*h - 2*h1*psi)*exp(4*s) - r**4*(2*Q*Tth + 3*h)*exp(4*s)) - 4*h1*h2*r**2*(3*h - 2*h1*psi)*(4*r_u*r_v + exp(2*s))*exp(2*s) + h2*r**4*(16*Q**2*T_uu*T_vv - (3*h - 2*h1*psi)**2*exp(4*s)))*exp(-2*s)/(8*h1**3*r**4)",
+ "s_uv_GH_on_shell": "(-16*Q**2*T_uu*T_vv*ell**8*psi**3 + 48*Q**2*T_uu*T_vv*ell**6*psi**2 - 48*Q**2*T_uu*T_vv*ell**4*psi + 16*Q**2*T_uu*T_vv*ell**2 - 2*Q*Tth*ell**4*psi**2*exp(4*s) + 4*Q*Tth*ell**2*psi*exp(4*s) - 2*Q*Tth*exp(4*s) + 9*ell**4*psi**3*exp(4*s) - 9*ell**2*psi**2*exp(4*s) + psi*exp(4*s))*exp(-2*s)/4",
+ "s_uv_GH minus trial closed form (informative)": "(-Q*Tth*ell**4*psi**2*r**2 + 2*Q*Tth*ell**2*psi*r**2 - Q*Tth*r**2 + 3*ell**4*psi**3*r**2 - 15*ell**2*psi**2*r**2/4 + psi*r**2/2 - 1/4)*exp(2*s)/r**2",
+ "s_uv_GR_limit": "(-Q*Tth*r**2*exp(2*s)/2 + r_u*r_v + exp(2*s)/4)/r**2",
+ "s_uv_GR_limit_minus_textbook (0 expected)": "0",
+ "GH flux-flux coefficient d^2 s_uv/dT_uu dT_vv": "4*Q**2*ell**2*(-ell**6*psi**3 + 3*ell**4*psi**2 - 3*ell**2*psi + 1)*exp(-2*s)",
+ "GH s_uv at T = 0": "psi*(9*ell**4*psi**2 - 9*ell**2*psi + 1)*exp(2*s)/4",
+ "GH s_uv coefficient of Tth": "Q*(-ell**4*psi**2 + 2*ell**2*psi - 1)*exp(2*s)/2",
+ "GH r_uv on shell": "psi*r*(3*ell**2*psi - 1)*exp(2*s)/4",
+ "mass_equation M_v on shell (T_uv = 0)": "-2*Q*T_vv*r**2*r_u*exp(-2*s)",
+ "mass_equation expected": "-2 Q r^2 e^{-2s} T_vv r_u  (Q = 4 pi G), i.e. dM/dv = -8 pi G r^2 e^{-2s} T_vv r_u; same with u <-> v",
+ "mass_equation residual": "0",
+ "invariants_formulas": {
+  "K2": "4 e^{-2s} s_uv",
+  "tr S": "4 e^{-2s} r_uv / r",
+  "S^a_b S^b_a": "8 e^{-4s} (D_uu D_vv + r_uv^2)/r^2",
+  "Kretschmann": "4 K2^2 + 4 psi^2 + 8 S.S",
+  "R_mn R^mn": "2 K2^2 + 4 K2 trS + 4 S.S + 2 (psi + trS)^2",
+  "R": "2 K2 + 4 trS + 2 psi"
+ },
+ "static check: K formula minus textbook": "0",
+ "GH static: ell^4 K as function of u": "12*u_**2*(2*u_**4 - 2*u_**3 + 18*u_**2 - 4*u_ + 1)/(u_ + 1)**6",
+ "GH static: ell^4 K at u -> infinity": "24",
+ "runtime_s": 33.8
+}

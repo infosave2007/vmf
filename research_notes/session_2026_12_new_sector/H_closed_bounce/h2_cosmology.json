@@ -1,0 +1,415 @@
+{
+ "constants": {
+  "ell_km": 2.201672755768569,
+  "ell_over_c_us": 7.343989807003647,
+  "rho_c_MeV4": 142922947167.2625,
+  "rho_c_J_m3": 2.9802517138030936e+36,
+  "T_Planck_GeV": 1.2208901282098643e+19,
+  "rho_Planck_over_rho_c": 1.55454882192542e+77,
+  "l_Planck_m": 1.61625502392855e-35,
+  "status": "ell, rho_c: fixed inputs (recomputed, 2.2017 km); the rest CODATA from memory"
+ },
+ "A_scan": {
+  "n_cases": 3000,
+  "n_no_solution": 225,
+  "n_two_roots": 2775,
+  "n_other": 0,
+  "n_bounce_plus_turnaround": 2775,
+  "n_k_above_gmax_but_roots": 0,
+  "n_k_below_gmax_but_no_roots": 0,
+  "max |x_at_gmax - (1+f_r)/2|": 0.00019995212710322008,
+  "min x_bounce - (1+f_r)/2": 0.12548160284306464,
+  "max x_turnaround - (1+f_r)/2": -0.10258305611008167,
+  "status": "computed",
+  "reading": "every sampled closed universe either has no real solution (k ell^2 > g_max) or has exactly two roots: a bounce (Hdot > 0) at the smaller a and a turnaround (Hdot < 0) at the larger a"
+ },
+ "A_existence_thresholds": {
+  "dust: minimal total rest mass of a closed universe, (9 sqrt3 pi/8) ell": {
+   "km": 13.477700175743797,
+   "Msun": 9.127368036311386,
+   "in units of ell": 6.121572854290485,
+   "numerical g_max at threshold (must be 1)": 0.999999999962247
+  },
+  "radiation: curvature radius at rho = rho_c must exceed sqrt(2) ell": {
+   "km": 3.1136354711152574
+  },
+  "radiation: minimal total entropy S_min = 2 pi^2 (sqrt2 ell)^3 s(rho_c), k_B": {
+   "61.75": 5.102613823270167e+58,
+   "47.5": 4.778668048298916e+58
+  },
+  "T(rho_c) MeV": {
+   "61.75": 289.6153842064479,
+   "47.5": 309.2484031004368,
+   "106.75": 252.5741482923945
+  },
+  "status": "derived here (own), not an anchor; assumes ideal-gas g*"
+ },
+ "B_ode": [
+  {
+   "case": "radiation, x_b ~ 4e2",
+   "x_r": 100.0,
+   "x_m": 0.0,
+   "k": 0.5,
+   "a_bounce (root)": 0.7079945545962939,
+   "x_bounce": 397.9974874213239,
+   "Hdot_bounce": 0.9924937185533098,
+   "a_turnaround (root)": 14.124402419595008,
+   "events (ODE)": [
+    {
+     "t": 2.3152770835489385,
+     "a": 0.7079945545962953,
+     "Hdot": 0.9924937185533058,
+     "kind": "bounce"
+    },
+    {
+     "t": 24.410771737361255,
+     "a": 14.124402419789556,
+     "Hdot": -0.0024937185531049475,
+     "kind": "turnaround"
+    },
+    {
+     "t": 46.506265991170096,
+     "a": 0.7079945545964242,
+     "Hdot": 0.992493718552939,
+     "kind": "bounce"
+    }
+   ],
+   "max |a_event/a_root - 1|": 1.3773870932709542e-11,
+   "period (bounce to bounce, units ell/c)": 44.19098890762116,
+   "constraint_violation_max": 3.6548541970660153e-13,
+   "sup ell^4 K on the run": 23.76044999905284
+  },
+  {
+   "case": "dust",
+   "x_r": 0.0,
+   "x_m": 100.0,
+   "k": 0.3,
+   "a_bounce (root)": 0.5481734842242109,
+   "x_bounce": 607.0800019086571,
+   "Hdot_bounce": 0.9958927555395973,
+   "a_turnaround (root)": 333.33243332847326,
+   "events (ODE)": [
+    {
+     "t": 5.927523671608326,
+     "a": 0.5481734842242468,
+     "Hdot": 0.9958927555394658,
+     "kind": "bounce"
+    },
+    {
+     "t": 964.5351012996571,
+     "a": 333.33240807505706,
+     "Hdot": -1.349996866329249e-06,
+     "kind": "turnaround"
+    },
+    {
+     "t": 1923.1419381871817,
+     "a": 0.5481734842243703,
+     "Hdot": 0.9958927555390145,
+     "kind": "bounce"
+    }
+   ],
+   "max |a_event/a_root - 1|": 7.576045313317792e-08,
+   "period (bounce to bounce, units ell/c)": 1917.2144145155735,
+   "constraint_violation_max": 6.400457421007477e-13,
+   "sup ell^4 K on the run": 23.862192528934827
+  },
+  {
+   "case": "mix",
+   "x_r": 50.0,
+   "x_m": 80.0,
+   "k": 0.7,
+   "a_bounce (root)": 0.8384238530456929,
+   "x_bounce": 236.92212255817606,
+   "Hdot_bounce": 0.9886251089791147,
+   "a_turnaround (root)": 114.90127347122306,
+   "events (ODE)": [
+    {
+     "t": 4.321537778368446,
+     "a": 0.8384238530457423,
+     "Hdot": 0.988625108978996,
+     "kind": "bounce"
+    },
+    {
+     "t": 221.2237594094152,
+     "a": 114.90127317020315,
+     "Hdot": -2.6649725448231992e-05,
+     "kind": "turnaround"
+    },
+    {
+     "t": 438.1259435176887,
+     "a": 0.8384238530458223,
+     "Hdot": 0.9886251089788035,
+     "kind": "bounce"
+    }
+   ],
+   "max |a_event/a_root - 1|": 2.61981347726703e-09,
+   "period (bounce to bounce, units ell/c)": 433.80440573932026,
+   "constraint_violation_max": 3.2252333941572287e-13,
+   "sup ell^4 K on the run": 23.627893917876072
+  },
+  {
+   "case": "radiation, deep de Sitter phase",
+   "x_r": 1000000.0,
+   "x_m": 0.0,
+   "k": 1.0,
+   "a_bounce (root)": 1.000000500000875,
+   "x_bounce": 999997.9999990003,
+   "Hdot_bounce": 0.9999969999990002,
+   "a_turnaround (root)": 999.999499999375,
+   "events (ODE)": [
+    {
+     "t": 4.2601753857507365,
+     "a": 1.000000500000945,
+     "Hdot": 0.9999969999988598,
+     "kind": "bounce"
+    },
+    {
+     "t": 1008.256392367479,
+     "a": 999.9995216711129,
+     "Hdot": -9.999988699679054e-07,
+     "kind": "turnaround"
+    },
+    {
+     "t": 2012.2516093614659,
+     "a": 1.0000005000010221,
+     "Hdot": 0.9999969999987057,
+     "kind": "bounce"
+    }
+   ],
+   "max |a_event/a_root - 1|": 2.167174883993539e-08,
+   "period (bounce to bounce, units ell/c)": 2007.9914339757152,
+   "constraint_violation_max": 4.684030940893535e-13,
+   "sup ell^4 K on the run": 23.999904000065275
+  },
+  {
+   "case": "radiation, close to the existence threshold (g_max = 1.049)",
+   "x_r": 4.4,
+   "x_m": 0.0,
+   "k": 1.0,
+   "a_bounce (root)": 1.239626976928511,
+   "x_bounce": 1.8633249580710818,
+   "Hdot_bounce": 0.19621021774342767,
+   "a_turnaround (root)": 1.692136211441349,
+   "events (ODE)": [
+    {
+     "t": 1.4668706111775263,
+     "a": 1.2396269769284796,
+     "Hdot": 0.19621021774347475,
+     "kind": "bounce"
+    },
+    {
+     "t": 4.723125245871251,
+     "a": 1.6921362114412941,
+     "Hdot": -0.10530112683433163,
+     "kind": "turnaround"
+    },
+    {
+     "t": 7.979379876164922,
+     "a": 1.2396269769285018,
+     "Hdot": 0.19621021774344166,
+     "kind": "bounce"
+    }
+   ],
+   "max |a_event/a_root - 1|": 3.241851231905457e-14,
+   "period (bounce to bounce, units ell/c)": 6.512509264987395,
+   "constraint_violation_max": 1.3067671944533288e-14,
+   "sup ell^4 K on the run": 5.543776734757672
+  }
+ ],
+ "B_status": "computed; the ODE uses dH/dt = Hdot(a), so the passage through H = 0 is integrated, not assumed",
+ "B_sup_ell4K_over_all_x": {
+  "values": {
+   "w=0.0000": 24.0,
+   "w=0.1667": 24.0,
+   "w=0.3333": 24.0
+  },
+  "bound": 24.0,
+  "status": "computed from the derived formula; analytically 24 - ell^4 K > 0 for every finite x (h1)"
+ },
+ "C_our_universe": {
+  "-0.0005": {
+   "R_K0_m": 6.137992443666473e+27,
+   "R_K0_Gpc": 198.91878790200315,
+   "R_K0_Gly": 648.788402937042,
+   "a_0/a_b": 2.787876821196253e+24,
+   "curvature_radius_at_bounce_km": 2.201672755768569,
+   "curvature_radius_at_bounce_over_ell - 1": 9.103839344072283e-49,
+   "3-volume_at_bounce_km3 (2 pi^2 R_Kb^3)": 210.6628940232586,
+   "g_star_bounce": 106.75,
+   "T_bounce_GeV": 217432896850.05276,
+   "T_bounce_over_T_Planck": 1.780937463790167e-08,
+   "rho_bounce_GeV4": 7.849597393231839e+46,
+   "x_bounce = rho_b/rho_c": 5.492188307623875e+47,
+   "rho_bounce_over_rho_Planck": 3.532978977669808e-30,
+   "rho_bounce_kg_m3": 1.821197140619585e+67,
+   "Hdot>0 at H=0 (x_b > 1)": true,
+   "rho_matter/rho_radiation at bounce (cold-matter scaling)": 3.197928219095435e-21,
+   "duration_i_t_core_us = 1/sqrt(Hdot_b)": 7.343989807003647,
+   "duration_ii_t_above_rho_c_us": 415.4839804023038,
+   "duration_iii_1/H_max_us": 7.343989807003648,
+   "x at H_max": 4.2307852400860296e+16,
+   "1 - ell H_max": 1.1102230246251565e-16,
+   "efolds_x>1_after_bounce (constant g)": 27.48120653641519,
+   "efolds_x>1_after_bounce (g: 106.75 -> 61.75)": 27.52682284279858,
+   "sensitivity": "T_b ~ g*^(-1/3), rho_b ~ g*^(-1/3), T_b ~ |Omega_K|^(-1/2), rho_b ~ Omega_K^(-2)",
+   "T_bounce_GeV if g* = 228.75 (MSSM-like count, sensitivity only)": 168653041996.7701,
+   "data_status_from_repo (verify_horizon/REPORT_RU.md, constraints quoted there from memory)": {
+    "sigma_from_Planck2018+BAO (0.0007 +- 0.0019)": 0.6315789473684211,
+    "sigma_from_DESI_DR2+CMB (+0.0023 +- 0.0011)": 2.5454545454545454,
+    "discussed_in_repo": false
+   },
+   "total_entropy_today_kB (2 pi^2 R_K0^3 s_0)": 1.319743411632993e+94
+  },
+  "-0.002": {
+   "R_K0_m": 3.0689962218332366e+27,
+   "R_K0_Gpc": 99.45939395100157,
+   "R_K0_Gly": 324.394201468521,
+   "a_0/a_b": 1.3939384105981266e+24,
+   "curvature_radius_at_bounce_km": 2.201672755768569,
+   "curvature_radius_at_bounce_over_ell - 1": 1.4566142950515652e-47,
+   "3-volume_at_bounce_km3 (2 pi^2 R_Kb^3)": 210.6628940232586,
+   "g_star_bounce": 106.75,
+   "T_bounce_GeV": 108716448425.02638,
+   "T_bounce_over_T_Planck": 8.904687318950836e-09,
+   "rho_bounce_GeV4": 4.9059983707698995e+45,
+   "x_bounce = rho_b/rho_c": 3.432617692264922e+46,
+   "rho_bounce_over_rho_Planck": 2.20811186104363e-31,
+   "rho_bounce_kg_m3": 1.1382482128872406e+66,
+   "Hdot>0 at H=0 (x_b > 1)": true,
+   "rho_matter/rho_radiation at bounce (cold-matter scaling)": 6.39585643819087e-21,
+   "duration_i_t_core_us = 1/sqrt(Hdot_b)": 7.343989807003647,
+   "duration_ii_t_above_rho_c_us": 405.30304874473273,
+   "duration_iii_1/H_max_us": 7.343989807003649,
+   "x at H_max": 8567361102999783.0,
+   "1 - ell H_max": 3.3306690738754696e-16,
+   "efolds_x>1_after_bounce (constant g)": 26.788059355855246,
+   "efolds_x>1_after_bounce (g: 106.75 -> 61.75)": 26.833675662238633,
+   "sensitivity": "T_b ~ g*^(-1/3), rho_b ~ g*^(-1/3), T_b ~ |Omega_K|^(-1/2), rho_b ~ Omega_K^(-2)",
+   "T_bounce_GeV if g* = 228.75 (MSSM-like count, sensitivity only)": 84326520998.38506,
+   "data_status_from_repo (verify_horizon/REPORT_RU.md, constraints quoted there from memory)": {
+    "sigma_from_Planck2018+BAO (0.0007 +- 0.0019)": 1.4210526315789473,
+    "sigma_from_DESI_DR2+CMB (+0.0023 +- 0.0011)": 3.9090909090909087,
+    "discussed_in_repo": true
+   },
+   "total_entropy_today_kB (2 pi^2 R_K0^3 s_0)": 1.6496792645412413e+93
+  },
+  "-0.01": {
+   "R_K0_m": 1.3724968349418283e+27,
+   "R_K0_Gpc": 44.47959317507418,
+   "R_K0_Gly": 145.07349719807502,
+   "a_0/a_b": 6.23388208509085e+23,
+   "curvature_radius_at_bounce_km": 2.201672755768569,
+   "curvature_radius_at_bounce_over_ell - 1": 3.6415357376289114e-46,
+   "3-volume_at_bounce_km3 (2 pi^2 R_Kb^3)": 210.6628940232586,
+   "g_star_bounce": 106.75,
+   "T_bounce_GeV": 48619473790.1418,
+   "T_bounce_over_T_Planck": 3.982297232710885e-09,
+   "rho_bounce_GeV4": 1.9623993483079608e+44,
+   "x_bounce = rho_b/rho_c": 1.3730470769059694e+45,
+   "rho_bounce_over_rho_Planck": 8.832447444174524e-33,
+   "rho_bounce_kg_m3": 4.552992851548965e+64,
+   "Hdot>0 at H=0 (x_b > 1)": true,
+   "rho_matter/rho_radiation at bounce (cold-matter scaling)": 1.4301569770124466e-20,
+   "duration_i_t_core_us = 1/sqrt(Hdot_b)": 7.343989807003647,
+   "duration_ii_t_above_rho_c_us": 393.48335312081156,
+   "duration_iii_1/H_max_us": 7.343989807003653,
+   "x at H_max": 2644273139122276.0,
+   "1 - ell H_max": 8.881784197001252e-16,
+   "efolds_x>1_after_bounce (constant g)": 25.983340399638195,
+   "efolds_x>1_after_bounce (g: 106.75 -> 61.75)": 26.02895670602158,
+   "sensitivity": "T_b ~ g*^(-1/3), rho_b ~ g*^(-1/3), T_b ~ |Omega_K|^(-1/2), rho_b ~ Omega_K^(-2)",
+   "T_bounce_GeV if g* = 228.75 (MSSM-like count, sensitivity only)": 37711966651.69049,
+   "data_status_from_repo (verify_horizon/REPORT_RU.md, constraints quoted there from memory)": {
+    "sigma_from_Planck2018+BAO (0.0007 +- 0.0019)": 5.63157894736842,
+    "sigma_from_DESI_DR2+CMB (+0.0023 +- 0.0011)": 11.181818181818182,
+    "discussed_in_repo": false
+   },
+   "total_entropy_today_kB (2 pi^2 R_K0^3 s_0)": 1.47551799063443e+92
+  }
+ },
+ "C_inputs_status": {
+  "H0, Omega_m, T_CMB, g_s0": "memory (Planck-2018-like, same as repo scripts)",
+  "g* = 106.75": "derived by counting SM degrees of freedom; assumption: no BSM species, no entropy production after the bounce",
+  "Omega_K": "scanned values given by the task; not predicted by the sector"
+ },
+ "C_Planck_threshold": {
+  "|Omega_K| below which T_b > T_P": 1.585869124965677e-19,
+  "|Omega_K| below which rho_b > rho_P": 9.398110152671396e-19,
+  "status": "computed; a closed universe flatter than this has a trans-Planckian bounce (g* = 106.75 assumed)"
+ },
+ "D_ring_numbers": {
+  "T_at_rho_c_MeV (the old T_max)": {
+   "g=61.75": 289.6153842064479,
+   "g=47.5": 309.2484031004368,
+   "status": "computed; on GH this is where H saturates, not the maximal temperature"
+  },
+  "old_bounce_duration_us (2 ell/c, GC law, repo)": 14.687979614007293,
+  "GH_efold_time_us (ell/c)": 7.343989807003647,
+  "horizon_scale_GW_frequency_today_nHz": {
+   "repo (GC, H_max = c/2ell at x = 1/2)": 4.16475303481838,
+   "GH closed bounce: largest comoving aH, at x = 1 (H = c/(sqrt2 ell))": 4.952753941235193,
+   "status": "computed, g = 61.75 at rho_c; amplitude not computed"
+  },
+  "Tolman": {
+   "-0.0005": {
+    "S_total_today_kB": 1.319743411632993e+94,
+    "ln(S_total/S_min)": 81.54074775755582,
+    "old span ln(S_thermal) (repo)": 206.30631730173644,
+    "past laps if BH entropy returns (growth 7.8e14, repo)": 2.3777017288547024,
+    "past laps if exported, delta = 6e-3 (repo)": 13630.854351612514,
+    "past laps if exported, delta implied by the repo's lower figure 1.5e4": 5928.617370327333,
+    "future laps until T_b = T_P, growth 7.8e14": 1.5609355727928043,
+    "future laps until T_b = T_P, delta = 6e-3": 8948.50905257922,
+    "T_b of the next bounce if entropy grows by 7.8e14 (GeV)": 2.0039218568835616e+16
+   },
+   "-0.002": {
+    "S_total_today_kB": 1.6496792645412413e+93,
+    "ln(S_total/S_min)": 79.46130621587598,
+    "old span ln(S_thermal) (repo)": 206.30631730173644,
+    "past laps if BH entropy returns (growth 7.8e14, repo)": 2.317065888680594,
+    "past laps if exported, delta = 6e-3 (repo)": 13283.242077175111,
+    "past laps if exported, delta implied by the repo's lower figure 1.5e4": 5777.426541402896,
+    "future laps until T_b = T_P, growth 7.8e14": 1.6215714129669125,
+    "future laps until T_b = T_P, delta = 6e-3": 9296.12132701662,
+    "T_b of the next bounce if entropy grows by 7.8e14 (GeV)": 1.0019609284417808e+16
+   },
+   "-0.01": {
+    "S_total_today_kB": 1.47551799063443e+92,
+    "ln(S_total/S_min)": 77.04714934722483,
+    "old span ln(S_thermal) (repo)": 206.30631730173644,
+    "past laps if BH entropy returns (growth 7.8e14, repo)": 2.2466698582519133,
+    "past laps if exported, delta = 6e-3 (repo)": 12879.676724103163,
+    "past laps if exported, delta implied by the repo's lower figure 1.5e4": 5601.899424718416,
+    "future laps until T_b = T_P, growth 7.8e14": 1.6919674433955934,
+    "future laps until T_b = T_P, delta = 6e-3": 9699.686680088571,
+    "T_b of the next bounce if entropy grows by 7.8e14 (GeV)": 4480905493589249.5
+   }
+  },
+  "Tolman_status": "growth factors per lap taken from the ring note (repo); S_total, S_min and the spans computed here; the old count ran down to S = 1 k_B, the GH count stops at S_min below which no closed solution exists",
+  "old_laps (repo)": {
+   "BH entropy returns": 6.015825226186144,
+   "text of the ring note": "2-6 and 1.5e4-4e4"
+  }
+ },
+ "E_GC_closed_universe": {
+  "values": {
+   "-0.0005": {
+    "curvature_radius_at_rho_c_m": 1983809808965029.5,
+    "1 - x_bounce (GC)": 1.2317014993427174e-24,
+    "T_bounce_MeV (g = 61.75)": 289.6153842064479
+   },
+   "-0.002": {
+    "curvature_radius_at_rho_c_m": 991904904482514.8,
+    "1 - x_bounce (GC)": 4.92680599737087e-24,
+    "T_bounce_MeV (g = 61.75)": 289.6153842064479
+   },
+   "-0.01": {
+    "curvature_radius_at_rho_c_m": 443593358727667.75,
+    "1 - x_bounce (GC)": 2.4634029986854353e-23,
+    "T_bounce_MeV (g = 61.75)": 289.6153842064479
+   }
+  },
+  "formula": "GC: ell^2 H^2 = x(1-x) - (ell/R_K)^2; bounce at x_b = 1 - (ell/R_K)^2 + ...",
+  "status": "computed; GC keeps the bounce at rho_c to 1e-23, on the second sheet of h (branch point at rho_c/2 passed before)"
+ }
+}

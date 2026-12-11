@@ -1,0 +1,142 @@
+{
+ "n=1": {
+  "k=0, sigma=1": {
+   "constraint E_N/a^3 (N=1; y = phidot, kappa = k/a^2)": "6*H**2",
+   "scalar current J/a^3": "0"
+  },
+  "k=0, sigma=-1": {
+   "constraint E_N/a^3 (N=1; y = phidot, kappa = k/a^2)": "6*H**2",
+   "scalar current J/a^3": "0"
+  },
+  "k>0, sigma=1": {
+   "constraint E_N/a^3 (N=1; y = phidot, kappa = k/a^2)": "6*(H**2 + kappa)",
+   "scalar current J/a^3": "0"
+  },
+  "k>0, sigma=-1": {
+   "constraint E_N/a^3 (N=1; y = phidot, kappa = k/a^2)": "6*(H**2 + kappa)",
+   "scalar current J/a^3": "0"
+  },
+  "k<0, sigma=1": {
+   "constraint E_N/a^3 (N=1; y = phidot, kappa = k/a^2)": "6*(H**2 + kappa)",
+   "scalar current J/a^3": "0"
+  },
+  "k<0, sigma=-1": {
+   "constraint E_N/a^3 (N=1; y = phidot, kappa = k/a^2)": "6*(H**2 + kappa)",
+   "scalar current J/a^3": "0"
+  }
+ },
+ "n=2": {
+  "k=0, sigma=1": {
+   "constraint E_N/a^3 (N=1; y = phidot, kappa = k/a^2)": "6*(2*H - y(t))*(2*H**2 - 2*H*y(t) + y(t)**2)*y(t)",
+   "scalar current J/a^3": "-8*(H - y(t))**3"
+  },
+  "k=0, sigma=-1": {
+   "constraint E_N/a^3 (N=1; y = phidot, kappa = k/a^2)": "-6*(2*H + y(t))*(2*H**2 + 2*H*y(t) + y(t)**2)*y(t)",
+   "scalar current J/a^3": "8*(H + y(t))**3"
+  },
+  "k>0, sigma=1": {
+   "constraint E_N/a^3 (N=1; y = phidot, kappa = k/a^2)": "6*(2*H - y(t))*(2*H**2 - 2*H*y(t) + 2*kappa + y(t)**2)*y(t)",
+   "scalar current J/a^3": "-8*(H - y(t))*(H**2 - 2*H*y(t) + 3*kappa + y(t)**2)"
+  },
+  "k>0, sigma=-1": {
+   "constraint E_N/a^3 (N=1; y = phidot, kappa = k/a^2)": "-6*(2*H + y(t))*(2*H**2 + 2*H*y(t) + 2*kappa + y(t)**2)*y(t)",
+   "scalar current J/a^3": "8*(H + y(t))*(H**2 + 2*H*y(t) + 3*kappa + y(t)**2)"
+  },
+  "k<0, sigma=1": {
+   "constraint E_N/a^3 (N=1; y = phidot, kappa = k/a^2)": "6*(2*H - y(t))*(2*H**2 - 2*H*y(t) + 2*kappa + y(t)**2)*y(t)",
+   "scalar current J/a^3": "-8*(H - y(t))*(H**2 - 2*H*y(t) + 3*kappa + y(t)**2)"
+  },
+  "k<0, sigma=-1": {
+   "constraint E_N/a^3 (N=1; y = phidot, kappa = k/a^2)": "-6*(2*H + y(t))*(2*H**2 + 2*H*y(t) + 2*kappa + y(t)**2)*y(t)",
+   "scalar current J/a^3": "8*(H + y(t))*(H**2 + 2*H*y(t) + 3*kappa + y(t)**2)"
+  }
+ },
+ "n=3": {
+  "k=0, sigma=1": {
+   "constraint E_N/a^3 (N=1; y = phidot, kappa = k/a^2)": "6*(20*H**3 - 45*H**2*y(t) + 36*H*y(t)**2 - 10*y(t)**3)*y(t)**3",
+   "scalar current J/a^3": "-72*(H - y(t))**3*y(t)**2"
+  },
+  "k=0, sigma=-1": {
+   "constraint E_N/a^3 (N=1; y = phidot, kappa = k/a^2)": "-6*(20*H**3 + 45*H**2*y(t) + 36*H*y(t)**2 + 10*y(t)**3)*y(t)**3",
+   "scalar current J/a^3": "72*(H + y(t))**3*y(t)**2"
+  },
+  "k>0, sigma=1": {
+   "constraint E_N/a^3 (N=1; y = phidot, kappa = k/a^2)": "6*(20*H**3 - 45*H**2*y(t) + 12*H*kappa + 36*H*y(t)**2 - 9*kappa*y(t) - 10*y(t)**3)*y(t)**3",
+   "scalar current J/a^3": "-72*(H - y(t))*(H**2 - 2*H*y(t) + kappa + y(t)**2)*y(t)**2"
+  },
+  "k>0, sigma=-1": {
+   "constraint E_N/a^3 (N=1; y = phidot, kappa = k/a^2)": "-6*(20*H**3 + 45*H**2*y(t) + 12*H*kappa + 36*H*y(t)**2 + 9*kappa*y(t) + 10*y(t)**3)*y(t)**3",
+   "scalar current J/a^3": "72*(H + y(t))*(H**2 + 2*H*y(t) + kappa + y(t)**2)*y(t)**2"
+  },
+  "k<0, sigma=1": {
+   "constraint E_N/a^3 (N=1; y = phidot, kappa = k/a^2)": "6*(20*H**3 - 45*H**2*y(t) + 12*H*kappa + 36*H*y(t)**2 - 9*kappa*y(t) - 10*y(t)**3)*y(t)**3",
+   "scalar current J/a^3": "-72*(H - y(t))*(H**2 - 2*H*y(t) + kappa + y(t)**2)*y(t)**2"
+  },
+  "k<0, sigma=-1": {
+   "constraint E_N/a^3 (N=1; y = phidot, kappa = k/a^2)": "-6*(20*H**3 + 45*H**2*y(t) + 12*H*kappa + 36*H*y(t)**2 + 9*kappa*y(t) + 10*y(t)**3)*y(t)**3",
+   "scalar current J/a^3": "72*(H + y(t))*(H**2 + 2*H*y(t) + kappa + y(t)**2)*y(t)**2"
+  }
+ },
+ "branch_phidot=H": {
+  "n=1, k>0": {
+   "E_N(y=H)/a^3 - 6 H^(2n-2)(H^2 + n kappa)": "0",
+   "J(y=H)": "0",
+   "E_N(y=H)/a^3 - 6 (H^2+kappa)^n [tower]": "0"
+  },
+  "n=1, k<0": {
+   "E_N(y=H)/a^3 - 6 H^(2n-2)(H^2 + n kappa)": "0",
+   "J(y=H)": "0",
+   "E_N(y=H)/a^3 - 6 (H^2+kappa)^n [tower]": "0"
+  },
+  "n=2, k>0": {
+   "E_N(y=H)/a^3 - 6 H^(2n-2)(H^2 + n kappa)": "0",
+   "J(y=H)": "0",
+   "E_N(y=H)/a^3 - 6 (H^2+kappa)^n [tower]": "-6*kappa**2"
+  },
+  "n=2, k<0": {
+   "E_N(y=H)/a^3 - 6 H^(2n-2)(H^2 + n kappa)": "0",
+   "J(y=H)": "0",
+   "E_N(y=H)/a^3 - 6 (H^2+kappa)^n [tower]": "-6*kappa**2"
+  },
+  "n=3, k>0": {
+   "E_N(y=H)/a^3 - 6 H^(2n-2)(H^2 + n kappa)": "0",
+   "J(y=H)": "0",
+   "E_N(y=H)/a^3 - 6 (H^2+kappa)^n [tower]": "-6*kappa**2*(3*H**2 + kappa)"
+  },
+  "n=3, k<0": {
+   "E_N(y=H)/a^3 - 6 H^(2n-2)(H^2 + n kappa)": "0",
+   "J(y=H)": "0",
+   "E_N(y=H)/a^3 - 6 (H^2+kappa)^n [tower]": "-6*kappa**2*(3*H**2 + kappa)"
+  },
+  "n=4, k>0": {
+   "E_N(y=H)/a^3 - 6 H^(2n-2)(H^2 + n kappa)": "0",
+   "J(y=H)": "0",
+   "E_N(y=H)/a^3 - 6 (H^2+kappa)^n [tower]": "-6*kappa**2*(6*H**4 + 4*H**2*kappa + kappa**2)"
+  },
+  "n=4, k<0": {
+   "E_N(y=H)/a^3 - 6 H^(2n-2)(H^2 + n kappa)": "0",
+   "J(y=H)": "0",
+   "E_N(y=H)/a^3 - 6 (H^2+kappa)^n [tower]": "-6*kappa**2*(6*H**4 + 4*H**2*kappa + kappa**2)"
+  },
+  "n=5, k>0": {
+   "E_N(y=H)/a^3 - 6 H^(2n-2)(H^2 + n kappa)": "0",
+   "J(y=H)": "0",
+   "E_N(y=H)/a^3 - 6 (H^2+kappa)^n [tower]": "-6*kappa**2*(10*H**6 + 10*H**4*kappa + 5*H**2*kappa**2 + kappa**3)"
+  },
+  "n=5, k<0": {
+   "E_N(y=H)/a^3 - 6 H^(2n-2)(H^2 + n kappa)": "0",
+   "J(y=H)": "0",
+   "E_N(y=H)/a^3 - 6 (H^2+kappa)^n [tower]": "-6*kappa**2*(10*H**6 + 10*H**4*kappa + 5*H**2*kappa**2 + kappa**3)"
+  }
+ },
+ "reading": "scalar-tensor realisation, homogeneous branch phidot = H: constraint is h(H^2) + (k/a^2) h'(H^2) = 8 pi G rho/3, i.e. only the first-order Taylor term of the tower equation h(H^2 + k/a^2) in k. For GH: H^2/(1-H^2) + kappa/(1-H^2)^2 = x (ell = 1) -> H = 0 only at kappa = x (the GR turnaround); for a -> 0 with radiation H^2 -> 1: NO closed bounce in this realisation.",
+ "GH_scalar_tensor_closed: ell^2 H^2 roots": [
+  "(2*x - sqrt(4*kappa*x + 4*kappa + 1) + 1)/(2*(x + 1))",
+  "(2*x + sqrt(4*kappa*x + 4*kappa + 1) + 1)/(2*(x + 1))"
+ ],
+ "GH_scalar_tensor_closed numeric (x_r = 100, k = 1)": {
+  "min ell^2 H^2 for a < a_turn = 10": 1.9675464050031268e-05,
+  "ell^2 H^2 at a = 1e-3": 0.999899999999995,
+  "tower value at a = 1 (x/(1+x) - k/a^2)": -0.00990099009900991
+ }
+}

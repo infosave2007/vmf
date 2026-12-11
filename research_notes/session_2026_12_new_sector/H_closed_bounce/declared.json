@@ -1,0 +1,72 @@
+{
+ "task": "H_closed_bounce: closed-universe (k > 0) bounce on the Hayward tower GH, h(psi) = psi/(1 - ell^2 psi); cosmology, Oppenheimer-Snyder ball, causal structure, stability, comparison with tower GC",
+ "declared_at": "2026-12-11 18:12 UTC, written before any H script was written or run",
+ "honesty_note": "Before writing this file I read the round-3 reports and did hand algebra on the hypothesis formula given in the task (H^2 = x/((1+x) ell^2) - k/a^2). I therefore already expect: a bounce at curvature radius ~ ell when x >> 1, the bounce density NOT equal to rho_c, and Hdot > 0 at H = 0 only for x > (1+3w)/2. No script of this task existed and no number was computed by code when the rules below were fixed. The decision rule is the one given in the task text; I only fix the meaning of its words.",
+ "inputs_fixed": {
+  "rho_c": "U_W(0) = lambda W0^4/4 = 1.4292e11 MeV^4 (W0 = 859 MeV, lambda = 1.05)",
+  "ell_km": 2.2017,
+  "ell_definition": "ell^2 = 3 c^2/(8 pi G rho_c)",
+  "tower": "GH only: c_n = 1, h(psi) = psi/(1 - ell^2 psi), F(u) = 1/(1+u); GC (h = (1 - sqrt(1 - 4 ell^2 psi))/(2 ell^2)) only for the comparison in part 5",
+  "no_new_theory_number": true,
+  "observational_inputs_from_memory_not_theory_numbers": {
+   "H0_km_s_Mpc": 67.4, "Omega_m": 0.315, "T_CMB_K": 2.7255, "g_s_today": 3.909,
+   "note": "Planck-2018-like values as already used in the repo (verify/v3_numbers.py, universe_ring_model.py). Omega_K is an observable initial condition of the universe, not a coupling; it is NOT predicted by the sector and this will be said in the report."
+  },
+  "g_star_at_bounce": "Standard Model count: 28 bosonic + (7/8) 90 fermionic = 106.75 if T_bounce > ~200 GeV; 61.75 (gamma, gluons, u d s, e mu, 3 nu) is used only at rho = rho_c as in the ring note. ASSUMPTION: no particles beyond the Standard Model and no entropy production between the bounce and today. Sensitivity T_b ~ g^(-1/3) will be quoted.",
+  "Planck_scale": "rho_P = c^5/(hbar G^2), T_P = sqrt(hbar c^5/G)/k_B, l_P = sqrt(hbar G/c^3)"
+ },
+ "conventions": {
+  "units": "G = c = 1 in formulas; km, microseconds, Msun (G Msun/c^2 = 1.476625 km), MeV/GeV in tables",
+  "closed_FLRW": "ds^2 = -N^2 dt^2 + a(t)^2 [dchi^2 + S_k(chi)^2 dOmega^2], S_k = sin(sqrt(k) chi)/sqrt(k); areal radius R = a S_k; psi = H^2 + k/a^2; x = rho/rho_c",
+  "curvature_radius": "R_K = a/sqrt(k); today R_K0 = c/(H0 sqrt(|Omega_K|))",
+  "Kretschmann": "K = R_abcd R^abcd of the 4D metric, to be computed symbolically here for closed FLRW (not taken from memory)",
+  "bounce": "a point with H = 0 and dH/dt > 0 at finite a > 0 and finite density; a point with H = 0 and dH/dt < 0 is a turnaround (maximum), not a bounce",
+  "OS_ball": "homogeneous dust ball, surface R(tau): Rdot^2 = V(R) + E, V(R) = R^2 psi = 2 M R^2/(R^3 + 2 M ell^2); released from rest at R0: E = -V(R0); exterior = Hayward with mass M (Birkhoff, verified in round 3)",
+  "bounce_duration_definitions": "(i) t_core = 1/sqrt(dH/dt at the bounce); (ii) t_above = total proper time with rho > rho_c (contraction + expansion); (iii) 1/H_max. All three are reported; none is chosen after the result."
+ },
+ "what_is_computed": {
+  "part1": [
+   "own 2D engine (ADM variables N, shift, Lambda, R; closed-form Lagrangians L_1, L_2 (with ln R), L_n as printed in the G report; nothing imported from g_engine2d.py or verify/): Euler-Lagrange expressions for N, shift, Lambda, R on FLRW with k > 0, k = 0, k < 0, orders n = 1..5, with a perfect fluid coupled through delta S_m = (1/2) Int sqrt(-g) T^{mu nu} delta g_{mu nu}",
+   "claim to test: E_N^(n) = 6 Lambda R^2 psi^n; E_shift^(n) = 0; E_Lambda^(n) = 2 R^2 P_n; E_R^(n) = 4 Lambda R P_n with P_n = 3 psi^n + 2 n psi^(n-1) (Hdot - k/a^2); hence h(psi) = 8 pi G rho/3 and h'(psi)(Hdot - k/a^2) = -4 pi G (rho + p)",
+   "existence and uniqueness of the bounce for k > 0 with x = x_r/a^4 + x_m/a^3 (x_r, x_m >= 0): analytic argument plus a numerical scan over (x_r, x_m, k) that counts the roots of H^2 = 0 and the sign of Hdot at each",
+   "a_bounce, rho_bounce; sup over the whole solution of ell^4 K, checked against 24"
+  ],
+  "part2": [
+   "for Omega_K = -0.0005, -0.002, -0.01: R_K0, a_b/a_0, curvature radius at the bounce, T_b (g* = 106.75), rho_b, x_b, rho_b/rho_P, T_b/T_P, the three durations, number of e-folds with x > 1",
+   "status of each Omega_K versus Planck/DESI ONLY from the repo file research_notes/session_2026_12_time_thread/verify_horizon/REPORT_RU.md (which itself quotes the constraints from memory); for values not discussed there only the arithmetic distance in sigma from the constraints quoted there is given",
+   "which ring numbers survive: T_max 290-310 MeV, 14.7 us, Tolman lap limits (growth factors per lap are TAKEN from the ring note: 7.8e14 and delta = 6e-3; only the entropy span is recomputed), horizon-scale GW frequency, baryogenesis and relic statements, M_baby"
+  ],
+  "part3": [
+   "OS ball on GH, M = 3, 10, 62, 1e6 Msun, released from rest at R0/M = 2.5, 5, 20, 100, 1e4 (fixed now): E, R_min, rho_max/rho_c, rho_max/rho_P, position relative to r_-, proper times (R0 -> r_+, r_+ -> r_-, r_- -> R_min, full period), identification with closed FLRW (chi_0, a_max, a_min), quasi-de-Sitter e-folds",
+   "causal structure: ingoing Eddington-Finkelstein advanced time v along the surface worldline (finite at the inward crossings; behaviour at the outward crossing of r_-), i.e. whether the re-expansion lies beyond the Cauchy horizon of the original exterior; statement on which asymptotic region it reaches and with which mass",
+   "E = 0: time to Planck density; release radius R0 needed for the E < 0 bounce density to reach rho_P; E > 0 (unbound) case reported as well, whatever it gives",
+   "extra check fixed now: inhomogeneous LTB ball with rho_0(r) ~ 1 - (r/R0)^2 released from rest (M = 10 Msun, R0 = 5M and 20M): do shells cross before/at/after the bounce (sign of dR/dr on a grid)"
+  ],
+  "part4": "tensor speed c_T^2 = 1 + 2 Hdot h''/h' (flat-FLRW formula of the scalar-tensor realisation, verified in round 3 for k = 0 only) evaluated along the part-2 and part-3 solutions where the curvature term is negligible; the k != 0 generalisation is NOT derived here and will be labelled as such; G_S = 0 quoted from round 3. Metric (non-polynomial) realisation: unknown, stated as OPEN.",
+  "part5": "table GH-with-closed-bounce versus GC: anchors kept/lost, using the anchor ids of anchors/REPORT_RU.md; the GC closed-universe bounce density is computed from ell^2 psi = x(1-x)"
+ },
+ "decision_rule_fixed_before_any_result": {
+  "PASS": "all three hold: (a) for every k > 0 closed FLRW solution of GH that exists (H^2 >= 0 somewhere) with radiation, dust or their mixture, the contracting branch ends in a bounce (H = 0, Hdot > 0, finite a > 0, finite rho) and that bounce is unique per cycle; (b) ell^4 K <= 24 (tolerance 1e-9) along the whole solution; (c) for our universe at each listed Omega_K = -0.0005, -0.002, -0.01 the bounce has rho_b < rho_P and T_b < T_P",
+  "FAIL": "any of (a), (b), (c) fails",
+  "OPEN": "only if a required quantity cannot be computed; the reason must be given",
+  "clarifications_fixed_now": [
+   "parameter sets (k too large for the given content) for which NO real solution exists at all are reported separately as an existence threshold; they are not counted as a bounce failure, but they are reported",
+   "the rule does NOT test stability (part 4), the inner horizon (task I), the 4D realisation (task J), nor criterion C1 of the BRIEF as worded ('bounce at rho_c'): a bounce at a density different from rho_c is a FAIL of C1 as worded even if this task's rule gives PASS; this will be stated",
+   "E >= 0 balls and k <= 0 universes are outside the rule; their fate is reported plainly"
+  ],
+  "separate_statement_baby_universe": "LARGE_UNIVERSE only if the classical GH solution itself takes a stellar-mass ball to a region whose maximal areal radius or comoving content after the bounce exceeds the pre-collapse one (net growth) and that region is not asymptotically flat with the same M. If the ball returns to the same R0 with the same M in another asymptotically flat region: OSCILLATING_BALL. What would be needed for a large universe is then listed, not assumed."
+ },
+ "what_is_not_allowed": [
+  "any new coupling or scale besides ell",
+  "choosing g*, the duration definition, the release radii or the LTB profile after seeing results",
+  "quoting literature as verified (arxiv.org is blocked); Novikov/Boulware-type statements about Reissner-Nordstrom-like diagrams are from memory and will be flagged, the EF-time computation is own",
+  "calling the flat-FLRW c_T^2 formula a result for k != 0"
+ ],
+ "planned_scripts": [
+  "h1_derivation.py -> h1_derivation.json (2D action on FLRW with k, Kretschmann, analytic uniqueness lemma)",
+  "h2_cosmology.py -> h2_cosmology.json (scan, our universe, durations, ring numbers)",
+  "h3_ball.py -> h3_ball.json (OS ball, EF time, E = 0, E > 0, LTB shell crossing)",
+  "h4_stability.py -> h4_stability.json",
+  "h5_collect.py -> summary.json (includes GH vs GC table)"
+ ]
+}

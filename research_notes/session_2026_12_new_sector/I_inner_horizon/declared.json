@@ -1,0 +1,50 @@
+{
+ "task": "I_inner_horizon: inner (Cauchy) horizon of the Hayward tower GH with two crossing fluxes (criterion C10)",
+ "declared_at": "2026-12-11, written before any script of this task was written or run",
+ "honesty_note": "Before writing this file I read the reports of G and of its verifier and thought about the problem on paper. Expectation formed on paper, NOT yet computed: the generalised Misner-Sharp mass M = r^3 h(psi)/2 probably still inflates, psi ell^2 = u/(1+u) < 1 probably saturates, and a frame component of the curvature along the Cauchy horizon may still diverge. The decision rule below is the one given in the task text and is not adapted to this expectation.",
+ "inputs_fixed": {
+  "ell_km": 2.2017,
+  "ell_origin": "ell^2 = 3 c^2/(8 pi G rho_c), rho_c = U_W(0) = lambda W0^4/4 = 1.4292e11 MeV^4",
+  "tower": "GH: h(psi) = psi/(1 - ell^2 psi); vacuum m_eff = m/(1+u), u = 2 G m ell^2/(c^2 r^3)",
+  "G Msun/c^2 km": 1.476625,
+  "masses_Msun": [3, 10, 62, 1e6],
+  "Price_exponent_p": 12,
+  "no_new_number": true
+ },
+ "conventions": {
+  "units": "G = c = 1; lengths in units of ell in the codes, km and Msun in tables",
+  "2D action": "the reduced action of G (g_engine2d.py, checked by the verifier v1_2d_action.py): S = (1/16 pi G) 4 pi Int d^2x sqrt(-gamma) sum_n c_n ell^(2(n-1)) L_n + S_matter, GH: c_n = 1",
+  "double null gauge": "ds^2 = -e^{2 sigma} du dv + r^2 dOmega^2; psi = (1 + 4 e^{-2 sigma} r_u r_v)/r^2; f := (grad r)^2 = 1 - r^2 psi",
+  "mass function": "M := r^3 h(psi)/2 (generalised Misner-Sharp mass; reduces to the Vaidya-GH mass function m(v)); u := 2 M ell^2/r^3, ell^2 psi = u/(1+u), eps := 1 - ell^2 psi = 1/(1+u)",
+  "matter": "minimally coupled to the metric only. (1),(2): null dust, T_uu and T_vv with r^2 T conserved along the other null direction. (3): massless scalar, T_ab = phi_a phi_b - g_ab (dphi)^2/2",
+  "curvature invariants (fixed here)": "polynomial scalar invariants of the 4D Riemann tensor of the metric: Kretschmann K, Ricci scalar R, R_mn R^mn, and the two sectional-curvature scalars psi and K2. Bound for PASS: |K| ell^4 <= 100 and the others correspondingly O(100) in units of ell, uniformly in advanced time v up to the last computed v, with no growing trend.",
+  "surface gravities": "kappa_pm = |f'(r_pm)|/2 of the static GH metric"
+ },
+ "what_is_computed": {
+  "step0": "re-derive the field equations of the tower in double-null gauge with matter: uu, vv, uv, and angular (sigma_uv) equations for general h; check each against the Euler-Lagrange expressions of g_engine2d.py for n = 1..5 on arbitrary (off-shell) r(u,v), sigma(u,v); check Vaidya-GH; derive the mass equation",
+  "step1": "generalised DTR relation for two crossing null shells: derive from the tower equations (thin-shell limit of the double-null equations), check against (a) the GR limit f_A f_D = f_B f_C and (b) a direct numerical double-null evolution of two crossing thick null-dust shells; then evaluate post-crossing mass and curvature for the crossing point approaching r_minus, ingoing shell energy delta m ~ v^-p (p = 12), weak outgoing shell, for 3/10/62/1e6 Msun",
+  "step2": "Ori-type model: ingoing Vaidya-GH with m(v) = m0 - dm (v/v0)^-(p-1) plus thin outgoing null shell; ODE for the mass function behind the shell; M_2, u_2, psi ell^2, K ell^4, and the frame components of the Ricci tensor behind the shell as v -> infinity",
+  "step3": "if feasible: full double-null characteristic evolution of the massless scalar in the GH 2D theory on 3 and 10 Msun backgrounds, small ingoing pulse on the initial outgoing ray plus small outgoing pulse on the initial ingoing ray; monitors: psi ell^2, K ell^4, R_mn R^mn ell^4, G_eff (dphi)^2 = eps^2 (dphi)^2, (dphi)^2 itself, M, constraint residuals; convergence test with at least three resolutions (ratio 2), order of convergence reported; if not feasible, the blocking reason is stated",
+  "step4": "what an infalling observer measures at r_minus: frame components of curvature along the geodesic (tidal acceleration), their first and second proper-time integrals (finite deformation or not), energy density of the matter, C^0/C^1 extendibility of the metric"
+ },
+ "decision_rule_fixed_before_any_result": {
+  "PASS": "with two crossing fluxes all curvature invariants (list above) stay bounded by O(100)/ell^4 uniformly in advanced time",
+  "FAIL": "any curvature invariant of the list grows without bound; the growth law is stated",
+  "OPEN": "only steps 1-2 are done and they disagree or are inconclusive; also OPEN if step 3 is done but does not reach the asymptotic regime or is not convergent, and steps 1-2 alone cannot decide",
+  "adversarial_flags_reported_separately_whatever_the_verdict": [
+   "F1: does the mass function M diverge at the Cauchy horizon (growth law)",
+   "F2: does the matter energy density / flux measured by a free-falling observer diverge, and is its integral over proper time finite",
+   "F3: does any frame (parallel-propagated) component of the curvature diverge; if yes, are the first and second integrals finite (finite tidal deformation). If the tidal DEFORMATION is infinite, the verdict is FAIL even when scalar invariants are bounded",
+   "F4: does any first-derivative curvature invariant (e.g. (grad psi)^2) grow without bound; reported, counted as a caveat, not as FAIL by itself",
+   "F5: can the dynamics drive psi ell^2 through 1 (pole of h, change of sheet) in finite advanced time; if yes -> FAIL (the bound 24/ell^4 would not be dynamical)",
+   "F6: is the spacetime extendible beyond the Cauchy horizon and is the extension determined by the equations"
+  ],
+  "status_words": "each number in the report is labelled: derived (symbolic), computed (numerical, this task), or literature/memory (unverified; arxiv.org is blocked)"
+ },
+ "protocol": {
+  "no_fitting": true,
+  "perturbation_amplitudes": "amplitudes of the test fluxes are free initial data, not parameters of the theory; results are reported for at least two amplitudes to show that the conclusion does not depend on them",
+  "write_only_into": "research_notes/session_2026_12_new_sector/I_inner_horizon/",
+  "reuse": "g_engine2d.py is imported read-only from G_nonpolynomial_gravity after checking it"
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "role": "adversarial verifier of I_inner_horizon",
+ "written": "before any verifier script",
+ "what_is_recomputed": {
+  "V1": "own Euler-Lagrange code for the 2D action written from the formula in the text of G REPORT_RU (explicit L_1, L_2, L_n>=3), own Christoffels/curvature, generic symmetric 2D metric, evaluated on an off-shell background in null gauge different from the builder's; compare uu, vv, uv and the DIRECT r-variation (not the Bianchi route) with the builder's closed forms; then own on-shell reduction to s_uv for GH and the coefficient of T_uu T_vv",
+  "V2": "own evolution code with a different formulation that never uses the s_uv equation: variables r, M, alpha = ln(-r_u), nu = ln(-2 e^{-2s} r_u); u-ODEs r_u = -e^alpha, M_u = -f Eu e^{-alpha}/2, nu_u = eps^2 Eu e^{-alpha}/r (uu constraint + uv equation) and v-ODE alpha_v = f_r/(2N) (uv equation); null dust, 3 Msun, same physical data as builder run i4 (eta_in = 1e-2, A = 2e-2); K2 from finite differences of s = (alpha + ln 2 - nu)/2 and from the builder's formula; three resolutions",
+  "V3": "spot checks of kappa ratios, vacuum K(u), thin-shell gDTR table and Ori slope with own code",
+  "V4": "leading-edge and amplitude scaling of the per-ray peak of K with own code; file timestamps; consistency of the builder's convergence and constraint statements with his own json/logs"
+ },
+ "decision_rule": {
+  "CONFIRMED": "flux-flux term reproduced with the same coefficient by the direct r-variation AND own evolution gives max K ell^4 > 1e6 growing with advanced time in a run converged to 10 % in ln K, with independent vv-constraint residual small; builder verdict FAIL then follows from the pre-declared rule",
+  "CONFIRMED_WITH_CAVEAT": "as above but some reported numbers or side claims are wrong or overstated, or 'grows without bound' is supported only as growth to a large finite value",
+  "REFUTED": "flux-flux term absent or with a different sign/power such that K stays O(100)/ell^4 in own evolution, or builder's growth is a numerical artefact"
+ },
+ "tolerances": "decisive numbers: max K at kv = 20, 25, 30, 35 within a factor 1.5 of the builder (different grid placement and K2 evaluation); growth rate d ln Kmax / d(kappa_minus v) within 0.15"
+}

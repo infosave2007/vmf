@@ -1,0 +1,20 @@
+{
+ "verdict": "CONFIRMED_WITH_CAVEAT",
+ "builder_verdict_checked": "FAIL (C10) follows from the pre-declared rule",
+ "V1_field_equations": "own Euler-Lagrange code, Lagrangians typed from the text of G REPORT_RU, n = 1..5, off-shell background: E_P, E_W, E_Q, E_R ratios to builder's closed forms = -2, -2, -4, -2 (n-independent); direct r-variation reproduces the angular equation; flux-flux term = 2 h''/h'^3 (4 pi G)^2 e^{-2s} T_uu T_vv = 64 pi^2 G^2 ell^2 eps^3 e^{-2s} T_uu T_vv for GH",
+ "V2_dust_3Msun_maxK_kv_15_20_25_30_35_40_45": {"verifier": [492, 1.22e9, 7.82e15, 8.89e22, 1.14e29, 4.64e34, 1.24e40], "builder": [490, 1.21e9, 7.83e15, 8.91e22, 1.14e29, 4.62e34, 1.2e40]},
+ "V2_FD_test_of_flux_flux_term": "K2 from mixed finite difference of s in an evolution that never uses the angular equation / K2 from builder's formula: median 1.0000 for u >= 0.05 (3 Msun dust, scalar 3 and 10 Msun)",
+ "V2_vv_constraint_residual_bulk_finest": 1.4e-5,
+ "V3_scalar_3Msun_maxK_kv_15_20_25_30_35": {"verifier": [14.2, 2.23e7, 1.75e14, 2.81e21, 6.66e28], "builder": [14.2, 2.23e7, 1.75e14, 2.79e21, 6.65e28]},
+ "V3_scalar_10Msun_maxK_kv_10_15_20_25_30": {"verifier": [50.9, 3.41e8, 8.51e15, 1.50e23, 9.46e28], "builder": [50.8, 3.42e8, 8.46e15, 1.50e23, 9.44e28]},
+ "V4_long_run_kv_90": {"row_max_K_kv_40_50_60_70_80_90": [4.65e34, 2.34e45, 8.12e55, 3.11e66, 1.32e77, 6.0e87], "rate_per_efold_40_90": 2.44,
+                        "u_1.2_lnK_kv_40_45_50_60_70_80_90": [70.43, 69.97, 69.88, 70.66, 71.94, 73.32, 74.70], "u_1.2_dlnK_dlnv_60_70_80_90": [8.8, 11.0, 12.3]},
+ "V5_thin_shells": "gDTR table and Ori slopes/saturation times reproduced to all quoted digits",
+ "V6_gDTR_thick": "mismatch 3.68e-3 / 1.84e-3 / 9.2e-4 / 4.6e-4 for widths 0.08 / 0.04 / 0.02 / 0.01; classical relation off by 18-19 %",
+ "errors_found": ["post-peak decline 'factor 10 over 6 e-folds' is not converged in builder data (K at u=1.2, kv=46: 3.75e38 / 6.3e26 / 3.4e29 at his three resolutions; converged 2.3e30); K regrows as a power of v afterwards",
+                  "max psi ell^2 = 0.9994 for 10 Msun is from an unconverged region; converged 0.9933 up to kv = 44",
+                  "pointwise uu-constraint residual is O(1) in every builder run (max Cuu 0.9-1.0); only the integrated value 1e-4 is quoted",
+                  "convergence order 2.0 is the all-point median; for ln K at kv <= 35 his own json gives median -3.5 (v-sampling offset), values agree to 0.008",
+                  "growth law exp(4 kappa v) v^-2p holds on fixed rays before saturation only; the grid maximum later grows as exp(2.44 kappa v) for this turn-on profile",
+                  "observer impulses are truncated at kv = 44 and are not uniformly bounded towards the leading edge; they scale as 1/A"]
+}
