@@ -1,0 +1,335 @@
+{
+  "inputs": {
+    "W0": 859.0,
+    "lambda": 1.05,
+    "M_N": 938.918,
+    "m_omega": 782.6,
+    "q_phi": 0.911059371362049,
+    "g_omega": 10.12,
+    "hbar_c": 197.3269804,
+    "R_g_sun_km": 1.4766251340718246
+  },
+  "M1_symbolic": {
+    "rho_homogeneous": "lambda*(W**2 - W0**2)**2/4",
+    "p_homogeneous": "-lambda*(W**2 - W0**2)**2/4",
+    "stationary_points_of_U": [
+      "0",
+      "W0"
+    ],
+    "homogeneous_static_states": [
+      {
+        "W": "0",
+        "rho": "W0**4*lambda/4",
+        "p": "-W0**4*lambda/4",
+        "w_minus_minus1": "0",
+        "U_second_derivative": "-W0**2*lambda",
+        "rho_numeric_MeV4": 142922947167.2625
+      },
+      {
+        "W": "W0",
+        "rho": "0",
+        "p": "0",
+        "w_minus_minus1": "0",
+        "U_second_derivative": "2*W0**2*lambda",
+        "rho_numeric_MeV4": 0.0
+      }
+    ],
+    "static_radial_identities": {
+      "rho_plus_p_r": "Wprime**2*h",
+      "rho_plus_p_t": "0"
+    }
+  },
+  "C1_candidates": {
+    "U_W(0)": {
+      "value_MeV4": 142922947167.2625,
+      "equals_T00_of_exact_solution": true,
+      "solution": "W=0, A=0, n_B=0"
+    },
+    "W0^4": {
+      "value_MeV4": 544468370161.0,
+      "ratio_to_U_W(0)": 3.8095238095238093,
+      "equals_T00_of_exact_solution": false,
+      "note": "equals U_W(0) only if lambda = 4; kappa_g = 4/lambda = 80/21 has no term in the action"
+    },
+    "U_MS(0)": {
+      "value_MeV4": 71461473583.63126,
+      "equals_T00_of_exact_solution": false,
+      "note": "needs a different potential (trace-anomaly dilaton), not the bound quartic"
+    },
+    "cuscuton_rho_c": {
+      "equals_T00_of_exact_solution": false,
+      "note": "no cuscuton in the bound action; covariant_bounce_completion_audit.py states rho_c is a new INPUT"
+    },
+    "rho_c,density": {
+      "value_MeV_fm3": 0.375,
+      "equals_T00_of_exact_solution": false,
+      "note": "from the old phase-chemical-potential branch; contract: vacuum phase frequency is not an observable, density W->0 is a no-go"
+    }
+  },
+  "C3_stability": {
+    "U''(0)_MeV2": -774775.05,
+    "m_tach_MeV": 880.2130707959295,
+    "tau_efold_s": 7.477870742192162e-25,
+    "growth_rate_in_dS_MeV": 880.2130707959295,
+    "H_core_hbar_MeV": 8.962593551972139e-17,
+    "t_dyn_ell_over_c_s": 7.343989807003646e-06,
+    "tau_over_t_dyn": 1.0182300001370971e-19,
+    "pass": false
+  },
+  "C4_baryon_loading": {
+    "n_B_fm3": 0.16,
+    "rows": [
+      {
+        "W_over_W0": 1.0,
+        "E_vector_over_UW0_at_n0": 0.0008841137914910046
+      },
+      {
+        "W_over_W0": 0.5,
+        "E_vector_over_UW0_at_n0": 0.0035364551659640186
+      },
+      {
+        "W_over_W0": 0.2,
+        "E_vector_over_UW0_at_n0": 0.022102844787275113
+      },
+      {
+        "W_over_W0": 0.1,
+        "E_vector_over_UW0_at_n0": 0.08841137914910045
+      },
+      {
+        "W_over_W0": 0.05,
+        "E_vector_over_UW0_at_n0": 0.3536455165964018
+      },
+      {
+        "W_over_W0": 0.01,
+        "E_vector_over_UW0_at_n0": 8.841137914910046
+      },
+      {
+        "W_over_W0": 0.001,
+        "E_vector_over_UW0_at_n0": 884.1137914910046
+      }
+    ],
+    "W_over_W0_where_E_vec_equals_UW0": 0.029734051044064017,
+    "limit_W_to_0": "infinite for any n_B > 0 (E ~ W^-2)"
+  },
+  "C5_identities": {
+    "rho_plus_p_r": "Wprime**2*h",
+    "rho_plus_p_t": "0"
+  },
+  "MS_variant": {
+    "U_MS_second_derivative_at_x1_over_E": "16*E",
+    "E_vac_from_curvature_match": "lam/8 * W0^4",
+    "U_MS(0)_MeV4": 71461473583.63126,
+    "U_MS''(0)": "0",
+    "U_MS'(x) sign on (0,1)": "16 E x^3 ln x < 0 -> W=0 is still a maximum",
+    "in_bound_action": false
+  },
+  "consequences": {
+    "U_W(0)=lambda W0^4/4": {
+      "label": "U_W(0)",
+      "rho_c_MeV4": 142922947167.2625,
+      "rho_c_MeV_fm3": 18601.26811587925,
+      "rho_c_g_cm3": 3.3159772364169052e+16,
+      "rho_c_quarter_root_MeV": 614.8589382182321,
+      "ell_km": 2.2016727557685685,
+      "ell_over_c_s": 7.343989807003646e-06,
+      "M_crit_Hayward_Msun": 1.9368875281750366,
+      "M_baby_sharp_core_Msun": 0.7455083571879242,
+      "T_max_MeV": {
+        "g61.75_QGP_uds_plus_leptons": 289.6153842064479,
+        "g47.5_QGP_uds_only": 309.2484031004368
+      },
+      "a_max_by_mass_Msun": {
+        "2.6": 0.557638779661876,
+        "3.0": 0.6584539016216755,
+        "5.4": 0.8763343979238603,
+        "8.0": 0.9385733540875907,
+        "12.4": 0.9727947727385989,
+        "21.2": 0.9903338792364664,
+        "30.0": 0.9951183821071516,
+        "62.0": 0.9988466376517006
+      },
+      "spin_tests": {
+        "Cyg_X-1": {
+          "M_Msun": 21.2,
+          "a_obs_lower": 0.9985,
+          "a_max_model": 0.9903338792364664,
+          "horizon_allowed": false,
+          "M_min_for_this_spin_Msun": 54.342918419943096
+        },
+        "GRS_1915+105": {
+          "M_Msun": 12.4,
+          "a_obs_lower": 0.98,
+          "a_max_model": 0.9727947727385989,
+          "horizon_allowed": false,
+          "M_min_for_this_spin_Msun": 14.570646275252155
+        }
+      }
+    },
+    "W0^4 (legacy, kappa_g=4/lambda)": {
+      "label": "W0^4",
+      "rho_c_MeV4": 544468370161.0,
+      "rho_c_MeV_fm3": 70861.97377477809,
+      "rho_c_g_cm3": 1.2632294233969158e+17,
+      "rho_c_quarter_root_MeV": 859.0,
+      "ell_km": 1.1280216165557557,
+      "ell_over_c_s": 3.762675098903775e-06,
+      "M_crit_Hayward_Msun": 0.9923595570205394,
+      "M_baby_sharp_core_Msun": 0.3819593715858041,
+      "T_max_MeV": {
+        "g61.75_QGP_uds_plus_leptons": 404.6125047059807,
+        "g47.5_QGP_uds_only": 432.0411752215432
+      },
+      "a_max_by_mass_Msun": {
+        "2.6": 0.8622093133840998,
+        "3.0": 0.8926879094953201,
+        "5.4": 0.9630546638958174,
+        "8.0": 0.9824910028629895,
+        "12.4": 0.9925450887983033,
+        "21.2": 0.997419626282121,
+        "30.0": 0.9987073340010822,
+        "62.0": 0.9996966025107593
+      },
+      "spin_tests": {
+        "Cyg_X-1": {
+          "M_Msun": 21.2,
+          "a_obs_lower": 0.9985,
+          "a_max_model": 0.997419626282121,
+          "horizon_allowed": false,
+          "M_min_for_this_spin_Msun": 27.842460476385796
+        },
+        "GRS_1915+105": {
+          "M_Msun": 12.4,
+          "a_obs_lower": 0.98,
+          "a_max_model": 0.9925450887983033,
+          "horizon_allowed": true,
+          "M_min_for_this_spin_Msun": 7.465234750536073
+        }
+      }
+    },
+    "U_MS(0)=lambda W0^4/8 (not in bound action)": {
+      "label": "U_MS(0)",
+      "rho_c_MeV4": 71461473583.63126,
+      "rho_c_MeV_fm3": 9300.634057939626,
+      "rho_c_g_cm3": 1.6579886182084526e+16,
+      "rho_c_quarter_root_MeV": 517.0326770344165,
+      "ell_km": 3.1136354711152565,
+      "ell_over_c_s": 1.0385969986994326e-05,
+      "M_crit_Hayward_Msun": 2.7391726111364374,
+      "M_baby_sharp_core_Msun": 1.0543080295976481,
+      "T_max_MeV": {
+        "g61.75_QGP_uds_plus_leptons": 243.53653838152928,
+        "g47.5_QGP_uds_only": 260.04587359009304
+      },
+      "a_max_by_mass_Msun": {
+        "2.6": 0.0,
+        "3.0": 0.3230601557246936,
+        "5.4": 0.7750927191191875,
+        "8.0": 0.885987626129259,
+        "12.4": 0.9480453414451908,
+        "21.2": 0.9810621052789416,
+        "30.0": 0.9903456464166509,
+        "62.0": 0.9976997800288777
+      },
+      "spin_tests": {
+        "Cyg_X-1": {
+          "M_Msun": 21.2,
+          "a_obs_lower": 0.9985,
+          "a_max_model": 0.9810621052789416,
+          "horizon_allowed": false,
+          "M_min_for_this_spin_Msun": 76.85249224841822
+        },
+        "GRS_1915+105": {
+          "M_Msun": 12.4,
+          "a_obs_lower": 0.98,
+          "a_max_model": 0.9480453414451908,
+          "horizon_allowed": false,
+          "M_min_for_this_spin_Msun": 20.60600557500262
+        }
+      }
+    },
+    "rho_c,density=0.375 MeV/fm^3 (superseded branch)": {
+      "label": "rho_c,density",
+      "rho_c_MeV4": 2881314.588545193,
+      "rho_c_MeV_fm3": 0.37499999999999994,
+      "rho_c_g_cm3": 668498220610.4617,
+      "rho_c_quarter_root_MeV": 41.200043022119,
+      "ell_km": 490.3525191665714,
+      "ell_over_c_s": 0.0016356399438393191,
+      "M_crit_Hayward_Msun": 431.380038788461,
+      "M_baby_sharp_core_Msun": 166.03825434503275,
+      "T_max_MeV": {
+        "g61.75_QGP_uds_plus_leptons": 19.406347614870466,
+        "g47.5_QGP_uds_only": 20.721903383532517
+      },
+      "a_max_by_mass_Msun": {
+        "2.6": 0.0,
+        "3.0": 0.0,
+        "5.4": 0.0,
+        "8.0": 0.0,
+        "12.4": 0.0,
+        "21.2": 0.0,
+        "30.0": 0.0,
+        "62.0": 0.0
+      },
+      "spin_tests": {
+        "Cyg_X-1": {
+          "M_Msun": 21.2,
+          "a_obs_lower": 0.9985,
+          "a_max_model": 0.0,
+          "horizon_allowed": false,
+          "M_min_for_this_spin_Msun": 12103.155147042036
+        },
+        "GRS_1915+105": {
+          "M_Msun": 12.4,
+          "a_obs_lower": 0.98,
+          "a_max_model": 0.0,
+          "horizon_allowed": false,
+          "M_min_for_this_spin_Msun": 3245.1476216140923
+        }
+      }
+    }
+  },
+  "spin_bounds_on_rho_c": {
+    "Cyg_X-1": {
+      "ell_max_km": 0.8589060687098543,
+      "rho_c_min_MeV4": 939109334049.756,
+      "rho_c_min_over_UW0": 6.570738657877785,
+      "rho_c_min_over_W0_4": 1.7248188976929186
+    },
+    "GRS_1915+105": {
+      "ell_max_km": 1.873680937399449,
+      "rho_c_min_MeV4": 197340499464.16013,
+      "rho_c_min_over_UW0": 1.3807474823004653,
+      "rho_c_min_over_W0_4": 0.3624462141038722
+    }
+  },
+  "reproduction": {
+    "values": {
+      "ell_UW0_km": 2.2016727557685685,
+      "M_crit_UW0_Msun": 1.9368875281750366,
+      "ell_W04_km": 1.1280216165557557,
+      "a_max_UW0": [
+        0.8763343979238603,
+        0.9727947727385989,
+        0.9903338792364664
+      ]
+    },
+    "pass": true
+  },
+  "verdict": {
+    "C1": {
+      "U_W(0)": true,
+      "W0^4": false,
+      "U_MS(0)": false,
+      "cuscuton": false,
+      "rho_c,density": false
+    },
+    "C2_count_de_Sitter_states_rho_ne_0": 1,
+    "C2": true,
+    "C3": false,
+    "C4": false,
+    "C5": false,
+    "C6": false,
+    "overall": "UNIQUE_VALUE_NO_CORE"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "task": "T3_bounce",
+  "date": "2026-12-11",
+  "written_before_computation": true,
+  "question": "Does a cosmological bounce (H = 0 with dH/dt > 0 joining a contracting to an expanding phase), or a maximal density rho_c as in H^2 = rho(1 - rho/rho_c)/(3 M^2), follow from the bound NVG action itself (complex scalar Phi = W e^{i theta}/sqrt2, local U(1) vector A with Stueckelberg mass q_phi W, quartic U(W), nucleons with M* = g_s W and vector coupling g_omega), minimally coupled to Einstein gravity, with NO added sector (no cuscuton, no Proca, no non-minimal coupling, no higher-curvature term)?",
+  "action_source": "verification/contracts/source_complete_action.md (FINAL): S = int sqrt(-g)[ M^2 R/2 - F^2/4 + (dW)^2/2 + W^2 g^2/2 - lambda(W^2-W0^2)^2/4 + L_B(N, g_s W) - g_omega A J_B + L_spectator ], g_mu = d_mu theta - q_phi A_mu, signature (+---). The repository bounce law uses an ADDED cuscuton L = -mu2 sqrt(2X) - V; that sector is excluded here.",
+  "fixed_inputs": {
+    "W0_MeV": 859.0,
+    "lambda": 1.05,
+    "M_N_MeV": 938.918,
+    "g_s": "M_N/W0",
+    "m_omega_MeV": 782.6,
+    "q_phi": "m_omega/W0",
+    "g_omega": 10.12,
+    "M_reduced_Planck_MeV": "(8 pi G_N)^(-1/2) with G_N = 6.70883e-45 MeV^-2",
+    "g_star_values_for_radiation": [47.5, 61.75],
+    "nucleon_dof_coupled_to_W": "p and n, Dirac, 8 fermionic dof",
+    "U_W0": "lambda W0^4/4"
+  },
+  "candidates": {
+    "a_radial_restoration": "W driven to 0 by a hot radiation/nucleon bath or by density; U(0) = lambda W0^4/4 acts as vacuum energy.",
+    "b_phase_vector_kessence": "Phase/vector sector in unitary gauge; eliminate W and/or A0 to get P(X); look for DBI-like, sqrt(X) or constrained limit.",
+    "c_large_coupling_cuscuton": "Limits lambda -> inf or 0, q_phi -> 0 or inf, g_s -> inf, g_omega -> inf, W -> 0: does any field become non-dynamical with an L proportional to sqrt(X) (Afshordi 2009 / Horava IR)?",
+    "d_closed_universe_control": "k = +1 with NVG fields only: SEC violation by U(W) instead of NEC violation. Checked because GR allows a closed de Sitter-like bounce without NEC violation."
+  },
+  "method": [
+    "M1 (sympy): minisuperspace action with lapse N for flat/closed FLRW, fields W(t), theta(t), A0(t) plus an ideal fluid (radiation + nucleons) with rho+p = T s + mu n. Derive Friedmann, Raychaudhuri and the Gauss constraint; reduce dH/dt to an explicit expression.",
+    "M2 (sympy): covariant null contraction T_{mu nu} k^mu k^nu for an arbitrary (inhomogeneous) bosonic NVG configuration at a point, k null; show whether it is a sum of squares.",
+    "M3 (sympy): eliminate W (heavy-radial / tree level) to get P(X) for the phase; test P_X >= 0, P_XX >= 0; test whether any coupling limit yields P proportional to sqrt(X) of either sign; general Legendre-transform argument P(X) = sup_s [s X - U(sqrt s)].",
+    "M4 (numeric): one-loop thermal curvature of U at W = 0: m^2(T) = -lambda W0^2 + 2 c_T T^2 with c_T = (4 lambda + 3 q_phi^2)/24 + g_s^2/6; spinodal T_0; temperature T_eq where rho_rad = U(0); ratio rho_rad(T_0)/U(0); tachyon time 1/(sqrt(lambda) W0) versus Hubble time sqrt(3 M^2/U(0)).",
+    "M5 (numeric ODE): flat FLRW with W, charged condensate (Gauss-eliminated), radiation and a baryon fluid, 300 random initial states integrated forward and backward in rescaled units (M/W0 in {3, 10, 30}); record max of dH/dt and any H sign change.",
+    "M6 (numeric ODE + analytic): closed FLRW started at H = 0 with W at rest at the hilltop W = 0 (best case for SEC violation); measure the expansion factor before recollapse and the time to crunch; analytic scaling to physical M.",
+    "M7 (estimates): size of loop/anomaly-induced curvature corrections at rho = U(0), (N/(16 pi^2)) rho/M^4; field value and density needed for a slow-roll closed bounce in lambda W^4 (epsilon < 1).",
+    "M8: compare the sign and power of every NVG correction to H^2 with the repository law term -rho^2/(3 M^2 rho_c)."
+  ],
+  "criteria": {
+    "B1_flat_bounce": "In flat FLRW, a solution of the NVG equations exists with H changing sign from negative to positive (H = 0, dH/dt > 0). Requires rho + p < 0 somewhere. FAIL if an identity gives dH/dt <= 0 for every state; numerically FAIL if max(dH/dt)/H_scale^2 <= 1e-8 over all M5 runs and no H sign change from - to + occurs.",
+    "B2_rho_c_bound": "A finite maximal density rho_c, fixed by action parameters, bounds every NVG cosmology (or the law H^2 = rho(1-rho/rho_c)/(3M^2) is reproduced to first order in rho/rho_c, i.e. a correction -rho^2/(3 M^2 rho_c) with rho_c within a factor 10 of U(0) or W0^4). FAIL if rho is unbounded as a -> 0 for an allowed state, or if every NVG correction to H^2 has the opposite sign.",
+    "B3_NEC_accounting": "Any bounce must come with an explicit NEC-violating (flat) or SEC-violating (closed) NVG contribution derived from the action. FAIL if T_kk >= 0 is an identity of the bosonic sector and rho+p >= 0 holds for the fluid.",
+    "B4_kessence_route": "Candidates b and c PASS only if some limit of the NVG couplings yields P(X) with P_X < 0 on the bounce branch (needed for dH/dt > 0 in k-essence) or a sqrt(X) cuscuton term. FAIL if P_X >= 0 and P_XX >= 0 for all couplings (closed under limits).",
+    "B5_restoration_route": "Candidate a PASS only if W can sit at 0 while U(0) dominates the energy density (rho_rad < U(0)) for at least one Hubble time, AND the U(0) term enters H^2 with the bounce sign. FAIL if T_0 > T_eq (W = 0 unstable before vacuum domination) or if U(0) enters with + sign.",
+    "B6_closed_control": "Closed-universe bounce counts only if it is a singularity-resolving bounce: a grows by >= 10x on both sides of H = 0 without crunch within 10 Hubble times, and the bounce density is fixed by the action (not by initial data). FAIL otherwise; a local wiggle of a near maximal expansion is not a bounce."
+  },
+  "verdict_rule": {
+    "PASS": "B1 or (B6 and B3) passes, and B2 passes (rho_c follows from NVG fields with no added sector).",
+    "PARTIAL": "a bounce exists only in a restricted geometry (closed) or only with an initial-data-dependent scale, with no rho_c from the action.",
+    "NO_GO_PROVED": "B1, B2, B4, B5 fail by identities (not by a numeric scan alone) and B6 fails; the cuscuton is then necessarily an added sector.",
+    "FAIL": "none of the above established rigorously."
+  },
+  "do_not_edit": "verification/"
+}

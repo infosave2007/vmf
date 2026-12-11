@@ -1,0 +1,71 @@
+{
+  "M1_minisuperspace": {
+    "Friedmann_residual": "0",
+    "Raychaudhuri_residual_vs_claim": "0",
+    "claim": "dH/dt = -(Wdot^2 + W^2 g0^2 + (rho+p)_fluid)/(2 M^2) + k/a^2",
+    "fluid_rho_plus_p": "-aa*Derivative(rho_f(aa, ww), aa)/3  (= -(a/3) d rho_f/da at fixed comoving entropy and baryon number = T s + mu n >= 0)",
+    "Gauss_constraint_EL_A0": "-g_omega*nB0 + q_phi*(q_phi*A0(t) - Derivative(theta(t), t))*W(t)**2*a(t)**3 = 0  ->  q_phi W^2 g0 = -g_omega n_B",
+    "rho_total": "Wdot^2/2 + W^2 g0^2/2 + lambda(W^2-W0^2)^2/4 + rho_f >= 0 (every term non-negative)",
+    "passed": true
+  },
+  "M2_covariant_NEC": {
+    "T00_equals_positive_energy_residual": "0",
+    "T_kk_minus_sum_of_squares_residual": "0",
+    "identity": "T_{mu nu}k^mu k^nu = (k.dW)^2 + W^2 (k.g)^2 + |E_perp + n x B|^2 >= 0 for any configuration; U(W) drops out (g_{mu nu}k^mu k^nu = 0)",
+    "passed": true
+  },
+  "M3_kessence": {
+    "tree_level_elimination_of_W": {
+      "W2_star": "W0**2 + 2*X/lambda",
+      "P_of_X": "X*(W0**2*lambda + X)/lambda",
+      "P_X": "W0**2 + 2*X/lambda",
+      "P_XX": "2/lambda",
+      "rho": "X*(W0**2*lambda + 3*X)/lambda",
+      "rho_plus_p": "2*X*(W0**2*lambda + 2*X)/lambda",
+      "c_s2": "(W0**2*lambda + 2*X)/(W0**2*lambda + 6*X)",
+      "P_X_is_W2": true
+    },
+    "Legendre_theorem": "P(X) = sup_{s>=0}[s X - U(sqrt s)] with s = W^2: a supremum of affine functions of X with slopes s >= 0, hence convex (P_XX >= 0) and non-decreasing (P_X = s* >= 0) for ANY U and ANY couplings; both properties are closed under pointwise limits, so every coupling limit keeps them. k-essence dH/dt = -2 X P_X/(2M^2) <= 0 on timelike X > 0.",
+    "targets": {
+      "cuscuton_bounce_branch(-mu2 sqrt(2X))": {
+        "P": "-sqrt(2)*sqrt(X)*mu2",
+        "P_X": "-sqrt(2)*mu2/(2*sqrt(X))",
+        "P_XX": "sqrt(2)*mu2/(4*X**(3/2))",
+        "P_X_sign_X=1": "-1",
+        "P_XX_sign_X=1": "1"
+      },
+      "cuscuton_other_branch(+mu2 sqrt(2X))": {
+        "P": "sqrt(2)*sqrt(X)*mu2",
+        "P_X": "sqrt(2)*mu2/(2*sqrt(X))",
+        "P_XX": "-sqrt(2)*mu2/(4*X**(3/2))",
+        "P_X_sign_X=1": "1",
+        "P_XX_sign_X=1": "-1"
+      },
+      "DBI": {
+        "P": "(1 - sqrt(-2*X*f + 1))/f",
+        "P_X": "1/sqrt(-2*X*f + 1)",
+        "P_XX": "f/(-2*X*f + 1)**(3/2)",
+        "P_X_sign_X=1": "1",
+        "P_XX_sign_X=1": "1"
+      }
+    },
+    "verdict": "-mu2 sqrt(2X) has P_X < 0: would need W^2 < 0 (ghost phase) -> excluded. +mu2 sqrt(2X) is concave -> excluded by convexity. DBI is convex with P_X > 0 -> allowed in principle but satisfies NEC -> no bounce.",
+    "limits": {
+      "lambda->inf": {
+        "P": "W0**2*X",
+        "P_X": "W0**2"
+      },
+      "lambda->0+": {
+        "P": "W0**2*X + X**2/lambda",
+        "P_X": "W0^2 + 2X/lambda -> +inf (>0)"
+      }
+    },
+    "W_to_0_limit": "0 : theta becomes non-dynamical but its Lagrangian is 0, not -mu2 sqrt(2X)",
+    "vector_A0_sector": {
+      "rho_V": "g_omega**2*n_B**2/(2*Wq**2*q_phi**2)",
+      "p_V": "g_omega**2*n_B**2/(2*Wq**2*q_phi**2)",
+      "rho_plus_p": "g_omega**2*n_B**2/(Wq**2*q_phi**2)",
+      "note": "A0 is auxiliary in FLRW (no time derivative in F^2); eliminating it gives a p = rho stiff component, rho+p = 2 rho_V >= 0; g_omega -> inf only makes it stiffer."
+    }
+  }
+}
