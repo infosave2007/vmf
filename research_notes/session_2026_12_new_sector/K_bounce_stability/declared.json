@@ -1,0 +1,78 @@
+{
+  "task": "K: stability of the closed-universe bounce on the Hayward tower (GH) under spherical perturbations with two crossing fluxes",
+  "written_utc": "2026-12-11, before any script of this directory exists (see file times; directory is not in git)",
+  "fixed_inputs": {
+    "ell_km": 2.2017,
+    "tower": "h(psi) = psi/(1 - ell^2 psi)  (GH), psi = (1 - (grad r)^2)/r^2",
+    "new_numbers": "none"
+  },
+  "honest_note_on_prior_paper_work": [
+    "Before writing this file I did algebra on paper only (no script, no number from a run).",
+    "Paper expectation 1: with a perfect fluid in comoving gauge the 2D tower reduces to Misner-Sharp form with the single replacement 2GM/r^3 = h(psi); the Gaussian curvature of the (t,chi) part is algebraic: K2 ell^2 = s(1-9s+9s^2) + (3/2) eps^2 [(1-6s)(y-x) - 2y] + 9 eps^3 x y, with u = 2 G M ell^2/r^3, eps = 1/(1+u), s = u/(1+u), x = rho/rho_c, y = p/rho_c. The last term is the flux-flux term of task I written for a fluid (det T = -rho p).",
+    "Paper expectation 2: on the contracting side the ratio q = u/x (Misner-Sharp mean density over local density) relaxes to 1; d(q-1)/dN = (q-1)(x-1)/(x+1) per e-fold of expansion for radiation, i.e. decay during contraction and growth by about (x_b/4)^(1/4) during the expanding quasi-de Sitter phase. If q is driven far below 1 while x >> 1, the screening eps^3 x^2 is lost and K ell^4 can exceed the bound AFTER the bounce.",
+    "These are expectations to be tested, not results. They are written here so that the decision rule below cannot be adjusted to them afterwards."
+  ],
+  "matter_model": {
+    "primary": "Perfect fluid with p = rho/3 (radiation), evolved in comoving (fluid-orthogonal) gauge ds^2 = -N^2 dt^2 + Lambda^2 dchi^2 + r^2 dOmega^2, chi in [0, pi] with a regular centre and a regular antipode.",
+    "why": [
+      "It is the matter of the background of task H, so the bounce condition x_b > 1 and the numbers 26-27.5 e-folds are unchanged.",
+      "A massless scalar field cannot be homogeneous radiation; two null dust streams are not isotropic.",
+      "A perfect fluid carries both T_uu and T_vv already in the background; its spherical perturbations are ingoing and outgoing sound waves (speed c/sqrt(3)), i.e. two crossing fluxes. The flux-flux term of task I is kept exactly.",
+      "Radiation is conformally invariant, so on a rigid quasi-de Sitter background the acoustic problem is exactly solvable and gives an analytic check."
+    ],
+    "gauge": "lapse N = (C/x)^(w/(1+w)) (for w = 1/3 this is conformal time, N = a on the background); x from exact particle-number-like conservation x^(1/(1+w)) Lambda r^2 = f(chi).",
+    "supplementary_optional": "Stiff fluid p = rho (equivalent in spherical symmetry to a massless scalar field with timelike gradient; perturbations are null fluxes). Bounce condition changes to x_b > 2, e-folds = (1/6) ln x_b. Run only if time allows; it does not enter the verdict unless it contradicts the primary outcome, in which case the verdict is OPEN with both stated."
+  },
+  "equations_and_method": {
+    "variables": "b = ln(r/sin chi), lam = ln Lambda, H_r = (dr/dt)/(N r), H_par = (dLambda/dt)/(N Lambda), ln u; all even and smooth at both poles",
+    "evolution": "free evolution of the five fields; the three constraints (mass, momentum, Hamiltonian) are monitored, never imposed",
+    "space": "Fourier (cosine) pseudo-spectral on a staggered grid chi_j = (j+1/2) pi/Nc; the homogeneous background is represented exactly",
+    "time": "adaptive explicit Runge-Kutta of order 8 (DOP853) with relative tolerance; convergence by changing tolerance and Nc",
+    "derivation_check": "own symbolic Euler-Lagrange check of the comoving equations against the 2D Lagrangians L_n as printed in the G report (n = 1..4 and a mixed tower), exact arithmetic at off-shell points"
+  },
+  "background_family": "closed radiation FLRW on GH: ell^2 H^2 = x/(1+x) - ell^2/a^2, x a^4 = C = (1+x_b)^2/x_b ell^4, a_b^2 = ell^2 (1+x_b)/x_b",
+  "x_b_values": {"required": [10, 100, 1000, 10000], "larger_if_code_allows": [1e6, 1e8, 1e10, 1e12]},
+  "initial_data": {
+    "where": "on a comoving slice where the background has x = 1, contracting side (H < 0)",
+    "construction": "exact algebraic solution of all three constraints: r = a0 sin chi; u(chi) and kappa(chi) = (1 - Gamma^2)/r^2 are the two free functions; x = u + tan(chi) u'/3; H_r = -sqrt(s(u) - kappa); H_par from the momentum constraint; Lambda = r'/Gamma",
+    "profiles": {
+      "P1": "u = 1 + A cos^2(chi), kappa unperturbed (equator-symmetric standing wave, harmonics n = 1 and 3)",
+      "P2": "u = 1 + A cos^3(chi), kappa unperturbed (centre overdense, antipode underdense)",
+      "P3": "u = 1 + A cos^2(chi) ((1+cos chi)/2)^6, kappa unperturbed (bump localised at the centre)",
+      "V1": "u = 1, kappa = (1 - beta cos^2 chi)/a0^2 with beta = 2 A a0^2 H0^2 (relative perturbation A of the areal expansion rate at the centre)"
+    },
+    "amplitudes_A": [1e-2, 1e-5, 1e-8],
+    "meaning_of_A": "for P1-P3 the local density contrast at the centre on the initial comoving slice equals A; for V1 the relative perturbation of H_r at the centre equals A",
+    "extra_amplitude_for_the_nonlinear_regime": "A = 1e-1 (and combinations with A x_b^(1/4) >= 1) only to find out what the nonlinear end state is; flagged as extra"
+  },
+  "window": "from the initial slice (x = 1, contracting) through the bounce until every point of the slice has x <= 1 on the expanding side",
+  "monitors": [
+    "max over the window of K ell^4 = 4 K2^2 + 9 eps^4 (x+y)^2 + 4 B^2 + 4 s^2, B = s(3 eps - 2) + (3/2) eps^2 (y - x) (algebraic, exact for the 2D tower with a perfect fluid)",
+    "eps = 1 - ell^2 psi = 1/(1+u): min and max, and min/max of q = u/x",
+    "density contrast on comoving slices: (max x - min x)/mean x, and the local gradient ell |d ln x/d(proper length)|",
+    "shell crossing: Lambda -> 0 or r' / Lambda sign structure changing other than the single equator; u <= 0",
+    "shocks: growth of the high-wavenumber tail of the cosine spectrum; loss of spectral convergence",
+    "constraint residuals (mass, momentum, Hamiltonian)"
+  ],
+  "convergence_requirement": "every decisive number is given at two or more values of Nc (factor 2) and two or more tolerances (factor 100) and must agree to the stated digits; runs that fail this are reported as not converged and are not used",
+  "analytic_check": [
+    "linear theory of the comoving system; growth rate of q - 1 per e-fold: lambda(x) = 3w - (3/2)(1+w)/(1+x), for radiation (x-1)/(x+1)",
+    "rigid quasi-de Sitter limit: conformal acoustic oscillator delta'' + ((n^2-1)/3) delta = 0 in conformal time; u/x - 1 = 4 (a'/a) V with V = int v sin^3 / sin^3",
+    "numerical growth factors are compared with these without adjustable constants"
+  ],
+  "decision_rule": {
+    "threshold": "the bound is K ell^4 <= 100 (background supremum is 24)",
+    "SURVIVES": "K ell^4 stays below 100 through the bounce over the whole window for all three amplitudes (all profiles, required x_b), with demonstrated convergence, AND the growth with x_b extrapolates to a bounded result for our universe (x_b = 1e45-1e48, amplitude >= 1e-5): either the extrapolated invariant measure max|q-1| stays below 1 inside the window, or converged nonlinear runs show that K ell^4 stays below 100 when it does not.",
+    "FAILS": "K ell^4 exceeds 100 and grows with decreasing amplitude or with the number of e-folds such that our universe (26-27.5 e-folds, primordial amplitude >= 1e-5) is driven beyond the bound or into shell crossing before the bounce.",
+    "clause_fixed_in_advance_for_the_expanding_side": "If the violation (K ell^4 > 100 or shell crossing) occurs only after the bounce but inside the window (before the expanding universe is back at x = 1), and the measured scaling with x_b puts our universe in that regime, the verdict is FAILS with the flag POST_BOUNCE: a universe that cannot come back to x = 1 with bounded curvature has not survived the bounce phase. The flag and the fact that the contracting side and the bounce itself are passed are reported separately.",
+    "OPEN": "the code does not converge where the decisive numbers are needed (near the pole, or in the nonlinear regime needed for the extrapolation); then the scaling law from the converged range is given and the verdict is OPEN.",
+    "extrapolation_is_called_controlled_only_if": "the numerical growth factor follows the analytic exponent within 20 % over the scanned x_b range for all amplitudes in the linear regime, and at least one converged run reaches the nonlinear regime A x_b^(1/4) >= 1"
+  },
+  "not_covered_declared_in_advance": [
+    "non-spherical modes, tensor modes, vorticity: outside the 2D theory",
+    "4D realisation of the tower",
+    "matter other than a barotropic perfect fluid; dissipation, shocks after formation",
+    "perturbations imposed earlier than x = 1 (GR contraction epoch)"
+  ],
+  "protocol": "no fitting; no names of AI vendors or models in files; write only into this directory; no commits"
+}
