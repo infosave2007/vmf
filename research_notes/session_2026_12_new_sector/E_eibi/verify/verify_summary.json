@@ -1,0 +1,13 @@
+{
+ "verifier": "E_eibi adversarial verification, 2026-12-11",
+ "independent_code": ["v1_flrw.py (sympy Ricci of q; own map; FLRW, sound speeds)", "v2_ns.py (own map via mpmath, own TOV+Hinderer; producer engine only for HT rotation on my map)"],
+ "C1": {"rho_bounce": "rho_c exactly for w=0,1/3,1 (kappa<0)", "Hdot_B_c2_over_ell2": "-> 4.00 (w=0,1/3,1)", "K_bounce": "192/ell^4", "T_max_MeV": {"61.75": 289.6, "106.75": 252.6}, "kappa_pos": "dust H^2 -> 8 c^2/ell^2 (=8/(3kappa)), radiation/stiff loiter at x=1/w", "field_eq_residual": "<2e-6 (finite-difference limited)", "status": "CONFIRMED"},
+ "C2": {"status": "CONFIRMED FAIL", "correction": "dust c_q^2 = -x/(4-x) exactly (builder: -x/4, leading order only)"},
+ "C3": {"status": "REFUTED as PASS -> FAIL/OPEN-likely-FAIL", "reason": "EiBI+Maxwell = GR + Born-Infeld-type electrodynamics with scale rho_c^(1/4) ~ 0.61 GeV; contact T^2/rho_c amplitudes ~ s^2/rho_c ~ 7e4 at m_gg = 10 GeV vs ATLAS light-by-light = SM; Beltran Jimenez-Delhom-Olmo-Orazi 2021 (2104.01647) bound |kappa| <~ 4e-24 m^5/kg/s^2 (search snippet, unverified); Avelino 2012 nuclear bound 1e-3 (search snippet) vs kappa_A = 2.71e-3; own estimate EiBI/Coulomb inside proton ~ 2.7"},
+ "C4": {"status": "CONFIRMED FAIL", "rad_cq2_zero_x": 0.39445, "stiff_cq2_zero_x": 0.5, "literature": "tensor blow-up at the kappa<0 bounce (Escamilla-Rivera-Banados-Ferreira 1204.1691/1301.5264; Yang-Du-Liu 1307.2969), search abstracts only"},
+ "C8": {"status": "CONFIRMED FAIL (but GR baselines fail too: not discriminating)",
+        "TW99_EiBI": {"M_max": 1.99459, "R1.4": 12.0706, "R2.0": null, "Lambda1.4": 356.63, "static_chi2_own": 13.689, "primary_chi2_engine_on_own_map": 14.021, "max_abs_zPIT": 2.2965},
+        "Bridge8_EiBI": {"M_max": 2.01689, "R1.4": 12.7197, "R2.0": 11.8161, "Lambda1.4": 524.71, "static_chi2_own": 24.707, "primary_chi2_engine_on_own_map": 25.616, "max_abs_zPIT": 2.687},
+        "GR_regression_own": {"TW99_static_chi2": 10.603, "Bridge8_static_chi2": 23.935}},
+ "preregistration": "declared.json mtime 15:29:24 precedes all scripts (15:35-15:38); kappa fixed by rho_c, sign by bounce (verified); kappa>0 reported info-only; Bridge8 baseline primary as declared; no tuning found"
+}

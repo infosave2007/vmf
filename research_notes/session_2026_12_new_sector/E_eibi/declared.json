@@ -1,0 +1,36 @@
+{
+  "task": "E_eibi: candidate E, matter-triggered covariant sector = Eddington-inspired Born-Infeld gravity (EiBI)",
+  "declared_at": "2026-12-11T15:29Z, before any E_eibi script was written or run",
+  "action": "S = (1/(8 pi G kappa)) Int d^4x [ sqrt|g_mn + kappa R_(mn)(Gamma)| - lambda sqrt|g| ] + S_M[g, psi]  (Palatini; Banados & Ferreira 2010), lambda = 1 (no cosmological constant, asymptotically flat); matter couples minimally to g only",
+  "field_equations_used": "sqrt|q| q^mn = lambda sqrt|g| g^mn - 8 pi G kappa sqrt|g| T^mn, q_mn = g_mn + kappa R_mn(q); for a perfect fluid this is exactly GR for q with an apparent perfect fluid (Delsate & Steinhoff 2012): rho_q = (1 - tau)/k + tau (rho + 3p)/2, p_q = (tau - 1)/k + tau (rho - p)/2, tau = [(1 + k rho)(1 - k p)^3]^(-1/2), k = 8 pi G kappa / c^4, g_mn = q_ma tau (delta - k T)^a_n",
+  "fixing_kappa": {
+    "magnitude_convention": "8 pi G |kappa| rho_c / c^4 = 1 with rho_c = U_W(0) = 1.4292e11 MeV^4 (energy density); equivalently |kappa| = ell^2/3 = 1.6158 km^2 (geometric), kappa_Avelino = 8 pi G |kappa| = c^2/rho_c (m^5 kg^-1 s^-2)",
+    "sign_rule": "sign of kappa chosen as the one that gives a cosmological bounce (H = 0 with H-dot > 0 at finite density) for radiation and dust. Expected (to be verified, not assumed): kappa < 0 bounces at 1 + k rho = 0; kappa > 0 only loiters (H -> 0 asymptotically). If kappa < 0 is the bouncing sign, the two conventions '8 pi G |kappa| rho_c = 1' and 'exact bounce density = rho_c' coincide; this will be checked numerically and reported. If they do not coincide, the primary convention is 'exact bounce density = rho_c' and the other is reported as a variant.",
+    "no_other_number": "lambda = 1; no other parameter. Any extra parameter counts as C7 failure."
+  },
+  "criteria": {
+    "C1": "cosmological bounce at rho_c = U_W(0) with no new free number: compute EiBI FLRW H^2(rho) for radiation (w = 1/3) and dust (w = 0), bounce density, H-dot at bounce, T_max for radiation (ideal gas g_*), behaviour of the auxiliary metric q at the bounce",
+    "C2": "gravitational collapse of any mass ends without curvature singularity (bounded Kretschmann of the physical metric g), and the fate of the interior is computed. Compute Oppenheimer-Snyder-type homogeneous dust interior in EiBI (bounce or not, Kretschmann at the bounce), the junction to the vacuum (exact GR) exterior including inside r_s, and whether a curvature singularity forms anywhere in the physical spacetime (including the vacuum region adjacent to the matter edge). FAIL if a physical curvature singularity is unavoidable or the problem is ill-posed.",
+    "C3": "exterior passes solar-system tests (Cassini |gamma-1| < 2.3e-5, Mercury, LLR, GP-B, LAGEOS) and does not contradict EHT or LIGO ringdowns of 10-100 Msun holes. Vacuum EiBI = GR exactly; additionally evaluate stellar interiors (Sun: helioseismology bound on kappa; white dwarfs) and literature bounds on kappa (Casanellas et al. 2012, Avelino 2012 a,b) against the fixed kappa.",
+    "C4": "no ghost and no gradient instability at linear order on FLRW (including through the bounce) and on the BH exterior, or an explicit justified EFT cutoff. Evaluate: apparent sound speed c_q^2 = dp_q/drho_q for dust, radiation, stiff matter and the NS EOS; tensor modes through the bounce (Escamilla-Rivera, Banados, Ferreira 2012 type instability); surface singularities of polytropes (Pani & Sotiriou 2012) for the SLy outer crust with this kappa. BH exterior is vacuum = GR (Schwarzschild/Kerr stable).",
+    "C5": "GW speed c_T = c within 1e-15 today (vacuum and cosmological background density)",
+    "C6": "BBN: |delta H / H| at T = 1 MeV below 1e-3",
+    "C7": "no new free number",
+    "C8": {
+      "statement": "neutron stars: EiBI-modified TOV via the exact apparent-EOS map (Delsate-Steinhoff; equivalent to the Pani-Cardoso-Delsate equations) with kappa fixed as above, for the TW99 host EOS and the NVG Bridge8 EOS (baseline J = 31, L = 60, y* = 0.62, zeta = 0.0165, as in verification/nvg_frontier40_joint_heldout_bridge8_and_type2_hayward_audit.py; Bridge8-Soft reported as secondary only, since its J, L were changed post hoc). Report M_max, R(1.4), R(2.0) and run the pre-registered 8-term joint likelihood of verification/nvg_heldout_joint_likelihood_audit.py (imported unchanged; the EiBI map is applied to the full SLy-crust + core EOS before the stellar block; TOV + Hinderer tidal + Hartle-Thorne rotation then run in the q frame, exact because the exterior is vacuum (g = q) and the apparent fluid is a barotropic perfect fluid; the surface of the star is defined by the same P_surf = 1e-9 MeV/fm^3).",
+      "pass_rule": "PASS iff the declared S test passes as pre-registered: p = chi2.sf(chi2, nu = 8) > 0.05 and all |z_PIT| < 2 (rotation-corrected radii), with no tuning.",
+      "nuclear_terms_7_8": "S_2(0.10) and E_PNM/N(0.10) are taken from the host functional unchanged (continuous-fluid convention: EiBI acts on the coarse-grained stress tensor). The alternative microscopic reading (Avelino 2012) is reported as an open issue with an order-of-magnitude estimate, not used in the verdict.",
+      "validation": "(a) kappa -> 0 reproduces the GR numbers of the producer (TW99 chi2 = 11.149); (b) physical hydrostatic equilibrium dp/dr = -(rho + p) d ln sqrt(-g_tt)/dr is checked along a q-frame solution (independent check of the map); (c) monotonicity of p_q(p) and positivity of c_q^2 on the stellar branch."
+    }
+  },
+  "what_is_not_allowed": [
+    "choosing the sign of kappa or the convention after seeing the neutron-star or likelihood result",
+    "changing the host EOS parameters, the crust or the likelihood terms",
+    "using Bridge8-Soft as the primary NVG EOS"
+  ],
+  "known_risks_declared_in_advance": [
+    "arXiv / INSPIRE may be blocked: literature results (bounds on kappa, tensor instability, surface singularities, collapse results) are recalled from memory and flagged as unverified if no access",
+    "kappa < 0 is expected to soften the NS EOS (extra attraction), lowering M_max; this is a prediction, not a fit",
+    "the EiBI auxiliary metric q degenerates at the bounce (b -> 0); whether this counts as a singularity is reported separately from the physical-metric Kretschmann"
+  ]
+}
