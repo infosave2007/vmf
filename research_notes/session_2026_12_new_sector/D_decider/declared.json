@@ -1,0 +1,31 @@
+{
+  "task": "D_decider: the deciding calculation for candidate B (holonomy/polymer sector, gamma^2 Delta = ell^2)",
+  "declared_at": "2026-12-11, before any script of D_decider was written or run",
+  "inputs_fixed": {
+    "rho_c_MeV4": 1.4292e11,
+    "ell_km": 2.2017,
+    "GM_sun_over_c2_km": 1.4766,
+    "masses_Msun": [3, 10, 1.0e6],
+    "no_other_number": "ell is the only scale; any extra polymer parameter (lambda, zeta, delta_b, ...) not fixed by ell counts as a new number (C7 failure)"
+  },
+  "outcomes": {
+    "O1_SHOCK": "collapse of a homogeneous (and/or realistically inhomogeneous) marginally bound dust ball through the bounce forms a shock / shell crossing (Husain-Kelly-Santacruz-Wilson-Ewing type) in the formulation that carries the qOS exterior -> B closed (stellar BH lifetimes of milliseconds excluded)",
+    "O2_SMOOTH": "the solution continues smoothly through the bounce into a white-hole / next-region branch while the exterior stays the static qOS metric f = 1 - 2M/r + 4 ell^2 M^2/r^4 -> go to step 3 (Cauchy horizon / mass inflation)",
+    "O3_NOT_CLOSABLE": "no covariant (anomaly-free) formulation reproduces the qOS exterior with the single scale ell; covariant versions either need a new number or change the exterior -> B fails C7 (or C3 if the ell-only covariant exterior fails solar-system tests)"
+  },
+  "decision_rules": {
+    "step1_covariance": "O3 holds if (a) no known anomaly-free spherically symmetric holonomy formulation (ABBV 2022, Zhang-Lewandowski-Ma-Yang 2024 models 1 and 2, emergent modified gravity of Bojowald-Duque et al.) has the qOS vacuum with ell only, AND (b) each of them with ell only fails a C3 test (Cassini |gamma-1| < 2.3e-5, Mercury |beta-1| < 8e-5 equivalently perihelion to 1e-4, LLR, Gravity Probe B geodetic 0.3 percent, LAGEOS perigee) or needs a new number to pass. The qOS metric itself is tested for gauge (slicing) dependence within the same effective Hamiltonian.",
+    "step2_dynamics": "Formulation used: the one surviving step 1, or the qOS/KSWE LTB effective equations in Painleve-Gullstrand gauge if none survives. O1 if the entropy (Godunov / vanishing-viscosity) weak solution of the homogeneous ball develops a discontinuity at or after the bounce, or if any non-homogeneous ball with t_b'(m) > 0 has shell crossing (dR/dm = 0) before its matter leaves r_-. O2 only if neither happens. Lifetime seen from outside = time between horizon formation and disappearance of the trapped region (v < -1 in PG).",
+    "step3_cauchy": "Computed only as decisive if O2; computed in any case as conditional information. Unstable if kappa_- > 0 with Price-law power-law tails (Ori model: m(v) ~ v^-p exp(kappa_- v)), i.e. no degenerate inner horizon."
+  },
+  "what_is_not_allowed": [
+    "choosing branch, gauge or scheme after seeing which one passes C3",
+    "fitting any number other than ell",
+    "declaring O2 on the basis of the qOS gluing construction alone if the dynamical equations of the same formulation give a shock"
+  ],
+  "known_risks_declared_in_advance": [
+    "literature recall without arXiv access (arXiv may be blocked): metrics of ABBV and ZLMY are taken from memory and stated with that caveat",
+    "the weak solution of d_t B + d_x F = 0 depends on the branch of theta = ell B/x^2 in empty regions (B4 caveat); report sensitivity",
+    "B4 direct simulation (9.6 M^2) disagrees with its RH estimate (5.1 M^2) at M = 2 ell; check entropy admissibility (Oleinik) of the RH shock"
+  ]
+}

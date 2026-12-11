@@ -1,0 +1,75 @@
+{
+ "verdict": "CONFIRMED_WITH_CAVEAT",
+ "declared_before_scripts": {
+  "declared.json_mtime": "14:53:44",
+  "first_script_mtime": "14:56:28"
+ },
+ "step1": {
+  "all builder solar-system numbers reproduced with independent methods (isotropic PPN, r-quadrature + epicyclic periapsis, Fermi-Walker transport)": true,
+  "ZLMY2_zeta=ell": {
+   "GPB_rel": -51.84,
+   "LAGEOS2_rel": -14.98,
+   "Mercury_rel": -1e-08
+  },
+  "ZLMY1_zeta=ell": {
+   "Mercury_rel": -0.3705,
+   "g_earth_m_s2": 1674.9,
+   "GPB": "no circular orbit (builder's -104 is for a non-existent orbit)"
+  },
+  "ABBV_r0=ell": {
+   "gamma-1": 0.7455,
+   "GPB_rel": 165500.0
+  },
+  "ABBV_r0=R_b": {
+   "gamma-1": 0.8222
+  }
+ },
+ "step2": {
+  "RH_lifetime_ell": {
+   "3": 23.826,
+   "10": 361.38,
+   "1e6": 3768400000000.0
+  },
+  "RH_lifetime": {
+   "3": "0.175 ms",
+   "10": "2.654 ms",
+   "1e6": "2.767e7 s = 0.877 yr"
+  },
+  "EO_finite_volume_lifetime_from_analytic_horizon_ell": {
+   "3": [
+    23.72,
+    23.99
+   ],
+   "10": [
+    360.75,
+    362.41
+   ]
+  },
+  "theta_min_over_pi_EO": -0.999,
+  "Rusanov_M=2ell_life_over_M2_dx_0.02_0.01_0.005": [
+   10.0,
+   11.4,
+   12.3
+  ],
+  "Rusanov_theta_min_over_pi": -3.1,
+  "shell_crossing_criterion": "-dln rho_bar/dln m > 2 sqrt(q-1)/q, q = rho_c/rho_bar",
+  "nearly_homogeneous_compact_profile_3_10Msun": "no crossing"
+ },
+ "step3": {
+  "kappa_minus_per_ell": {
+   "3": 0.509,
+   "10": 2.312,
+   "1e6": 165.4
+  },
+  "kappa_plus_per_ell": {
+   "3": 0.1002,
+   "10": 0.03685,
+   "1e6": 3.728e-07
+  },
+  "rho_over_rho_c_at_r_minus": {
+   "3": 0.503,
+   "10": 0.81,
+   "1e6": 1.0
+  }
+ }
+}

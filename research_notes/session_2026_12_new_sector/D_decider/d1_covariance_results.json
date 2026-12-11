@@ -1,0 +1,161 @@
+{
+ "gauge_test_qOS": {
+  "polymer_terms_and_first_derivatives_at_K=0": [
+   "0",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0"
+  ],
+  "statement": "static slicing K_x=K_phi=0 solves the polymerised equations with classical lapse -> Schwarzschild; PG slicing of the same Hamiltonian -> qOS. Two different geometries in the same region x > r_+.",
+  "Kretschmann_Schw": "48*M**2/r**6",
+  "Kretschmann_qOS": "48*M**2*(156*M**2*ell**4 - 20*M*ell**2*r**3 + r**6)/r**12",
+  "invariant_mismatch": [
+   {
+    "M_Msun": 3,
+    "x_over_M": 3.0,
+    "K_qOS/K_Schw - 1": -0.16991680903224393
+   },
+   {
+    "M_Msun": 3,
+    "x_over_M": 10.0,
+    "K_qOS/K_Schw - 1": -0.004930773425737112
+   },
+   {
+    "M_Msun": 10,
+    "x_over_M": 3.0,
+    "K_qOS/K_Schw - 1": -0.016361878415842912
+   },
+   {
+    "M_Msun": 10,
+    "x_over_M": 10.0,
+    "K_qOS/K_Schw - 1": -0.00044454917584080267
+   },
+   {
+    "M_Msun": 1000000.0,
+    "x_over_M": 3.0,
+    "K_qOS/K_Schw - 1": -1.6467938124264947e-12
+   },
+   {
+    "M_Msun": 1000000.0,
+    "x_over_M": 10.0,
+    "K_qOS/K_Schw - 1": -4.451994328746878e-14
+   }
+  ]
+ },
+ "solar_system": {
+  "qOS": {
+   "PPN_formal_Sun": {
+    "gamma_symbolic": "1",
+    "beta_symbolic": "1",
+    "gamma_minus_1_Sun": 0.0,
+    "beta_minus_1_Sun": 0.0
+   },
+   "mercury_perihelion_rel_change": -6.370386535166189e-15,
+   "cassini_gamma_eff_minus_1_b=1.6Rsun": 4.3819175855695714e-15,
+   "lageos2_perigee_rel_change": -1.311411540814867e-07,
+   "gpb_geodetic_rel_change": -2.4778665889968314e-16,
+   "earth_surface_accel_m_s2": -9.82025040689139,
+   "earth_surface_accel_GR_m_s2": -9.820250406891395
+  },
+  "ZLMY1_zeta=ell": {
+   "PPN_formal_Sun": {
+    "gamma_symbolic": "1",
+    "beta_symbolic": "1 + ell**2/(2*M**2)",
+    "gamma_minus_1_Sun": 0.0,
+    "beta_minus_1_Sun": 1.1115656898142916
+   },
+   "mercury_perihelion_rel_change": -0.37052185779900937,
+   "cassini_gamma_eff_minus_1_b=1.6Rsun": -6.948746488394571e-06,
+   "lageos2_perigee_rel_change": "no bound orbit (L^2 < 0)",
+   "gpb_geodetic_rel_change": -103.68675030202154,
+   "earth_surface_accel_m_s2": 1674.8858498631162,
+   "earth_surface_accel_GR_m_s2": -9.820250406891395
+  },
+  "ZLMY2_zeta=ell": {
+   "PPN_formal_Sun": {
+    "gamma_symbolic": "1",
+    "beta_symbolic": "1",
+    "gamma_minus_1_Sun": 0.0,
+    "beta_minus_1_Sun": 0.0
+   },
+   "mercury_perihelion_rel_change": -1.0073649116738468e-08,
+   "cassini_gamma_eff_minus_1_b=1.6Rsun": -2.3162463222532748e-06,
+   "lageos2_perigee_rel_change": -14.982187683729318,
+   "gpb_geodetic_rel_change": -51.843376423141585,
+   "earth_surface_accel_m_s2": -9.820250993276497,
+   "earth_surface_accel_GR_m_s2": -9.820250406891395
+  },
+  "ABBV_r0=ell": {
+   "PPN_formal_Sun": {
+    "gamma_symbolic": "(M + r0/2)/M",
+    "beta_symbolic": "(M + r0/2)/M",
+    "gamma_minus_1_Sun": 0.745508447240637,
+    "beta_minus_1_Sun": 0.745508447240637
+   },
+   "mercury_perihelion_rel_change": 0.24850281344753772,
+   "cassini_gamma_eff_minus_1_b=1.6Rsun": 0.7455252794128706,
+   "lageos2_perigee_rel_change": 82749.2683015046,
+   "gpb_geodetic_rel_change": 165489.02265948686,
+   "earth_surface_accel_m_s2": -9.818553432536191,
+   "earth_surface_accel_GR_m_s2": -9.820250406891395
+  },
+  "ABBV_r0=R_b(M)": {
+   "PPN_formal_Sun": {
+    "gamma_symbolic": "(M + r0/2)/M",
+    "beta_symbolic": "(M + r0/2)/M",
+    "gamma_minus_1_Sun": 0.822182784906941,
+    "beta_minus_1_Sun": 0.822182784906941
+   },
+   "mercury_perihelion_rel_change": 0.2740609266234505,
+   "cassini_gamma_eff_minus_1_b=1.6Rsun": 0.8222015452846068,
+   "lageos2_perigee_rel_change": 1316.5296288490738,
+   "gpb_geodetic_rel_change": 2633.0568469254376,
+   "earth_surface_accel_m_s2": -9.820223406946742,
+   "earth_surface_accel_GR_m_s2": -9.820250406891395
+  }
+ },
+ "GR_reference": {
+  "mercury_rad_per_orbit": 5.018663560747556e-07,
+  "lageos2_rad_per_orbit": 6.875020716068618e-09,
+  "gpb_rad_per_orbit": 5.948025467398153e-09
+ },
+ "bounds_used": {
+  "cassini_gamma": 2.3e-05,
+  "mercury_beta": 8e-05,
+  "mercury_perihelion_relative": "about 1e-4 (planetary ephemerides)",
+  "gpb_geodetic_relative": 0.0028,
+  "lageos2_perigee_relative": "about 2e-3 to 2e-2",
+  "earth_surface_g": "|delta g/g| << 1e-8 (gravimetry/free fall)"
+ },
+ "ABBV_lambda_free_number": {
+  "gamma-1": "lam^2/(1+lam^2)",
+  "Cassini_lam2_max": 2.300052901216728e-05,
+  "needs_new_number": true
+ },
+ "zeta_bounds_km": {
+  "ZLMY1_Mercury_1e-4": 0.036169780740485255,
+  "ZLMY2_GPB_2.8e-3": 0.016180247821683032,
+  "ZLMY2_LAGEOS_2e-2": 0.08044150249213498,
+  "note": "zeta^2 scaling assumed (linear regime); ZLMY1 has no bound Earth orbit at zeta = ell"
+ },
+ "ZLMY_inner_root_density": [
+  {
+   "M_Msun": 3,
+   "r_T_km": 3.043557184086973,
+   "rho(r_T)/rho_c": 1.5232902623675546
+  },
+  {
+   "M_Msun": 10,
+   "r_T_km": 4.9227126583222045,
+   "rho(r_T)/rho_c": 1.2000306803855034
+  },
+  {
+   "M_Msun": 1000000.0,
+   "r_T_km": 242.80448270490893,
+   "rho(r_T)/rho_c": 1.0000822227852395
+  }
+ ],
+ "ZLMY1_M0_Kretschmann": "56*ell**4/r**8"
+}

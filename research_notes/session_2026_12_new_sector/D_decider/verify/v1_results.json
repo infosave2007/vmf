@@ -1,0 +1,89 @@
+{
+ "ppn_isotropic_symbolic": {
+  "qOS": {
+   "gamma": "1",
+   "beta": "1",
+   "A_iso_w1": "-2*M"
+  },
+  "ZLMY1": {
+   "gamma": "1",
+   "beta": "1 + zeta**2/(2*M**2)",
+   "A_iso_w1": "-2*M"
+  },
+  "ZLMY2": {
+   "gamma": "1",
+   "beta": "1",
+   "A_iso_w1": "-2*M"
+  },
+  "ABBV": {
+   "gamma": "(M + r0/2)/M",
+   "beta": "(M + r0/2)/M",
+   "A_iso_w1": "-2*M"
+  }
+ },
+ "ppn_numeric_Sun": {
+  "ABBV_r0=ell": {
+   "gamma-1": 0.7455084472406369,
+   "beta-1": 0.7455084472406369
+  },
+  "ABBV_r0=R_b": {
+   "gamma-1": 0.8221827849069407,
+   "beta-1": 0.8221827849069407
+  },
+  "ZLMY1": {
+   "gamma-1": 0.0,
+   "beta-1": 1.1115656898142912
+  }
+ },
+ "GR_reference": {
+  "merc": 5.018663560747531e-07,
+  "lag": 6.875020715915886e-09,
+  "lag_epi": 6.873730343428182e-09,
+  "gpb": 5.94802546739617e-09,
+  "g": -1.092650216612496e-13
+ },
+ "tests": {
+  "qOS": {
+   "mercury_rel": -7.927486383362116e-15,
+   "lageos2_rel_quadrature": -1.3116393874709922e-07,
+   "lageos2_rel_epicyclic_circular": -1.3108577889764613e-07,
+   "gpb_geodetic_rel": -2.4778665889972535e-16,
+   "g_earth_m_s2": -9.820250406881568
+  },
+  "ZLMY1": {
+   "mercury_rel": -0.37052185779901287,
+   "lageos2_rel_quadrature": "no bound orbit",
+   "lageos2_rel_epicyclic_circular": "no circular orbit",
+   "gpb_geodetic_rel": "no circular orbit (repulsive)",
+   "g_earth_m_s2": 1674.8858498597567
+  },
+  "ZLMY2": {
+   "mercury_rel": -1.0073649116738518e-08,
+   "lageos2_rel_quadrature": -14.982187684062156,
+   "lageos2_rel_epicyclic_circular": -14.977970069637703,
+   "gpb_geodetic_rel": -51.843376423158865,
+   "g_earth_m_s2": -9.820250993266677
+  },
+  "ABBV_r0=ell": {
+   "mercury_rel": 0.24850281344753894,
+   "lageos2_rel_quadrature": 82749.26830334292,
+   "lageos2_rel_epicyclic_circular": 82749.26513718693,
+   "gpb_geodetic_rel": 165489.02265954204,
+   "g_earth_m_s2": -9.818553432526372
+  },
+  "ABBV_r0=R_b": {
+   "mercury_rel": 0.27406092662345183,
+   "lageos2_rel_quadrature": 1316.5296288783213,
+   "lageos2_rel_epicyclic_circular": 1316.5296280482846,
+   "gpb_geodetic_rel": 2633.0568469263153,
+   "g_earth_m_s2": -9.820223406936922
+  }
+ },
+ "GPB_GR_mas_per_yr": 6603.8762381469505,
+ "K_qOS": "48*M**2*(156*M**2*ell**4 - 20*M*ell**2*r**3 + r**6)/r**12",
+ "K_ratio_minus1_at_3M": {
+  "3": -0.16991640694796328,
+  "10": -0.016361836745981684,
+  "1000000.0": -1.6467938124264947e-12
+ }
+}

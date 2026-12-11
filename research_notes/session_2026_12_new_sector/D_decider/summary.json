@@ -1,0 +1,275 @@
+{
+ "verdict": "O3 (covariance) and O1 (shock) both hold; O2 does not occur. Step 3 computed conditionally: Cauchy horizon unstable for 3, 10, 1e6 Msun.",
+ "step1": {
+  "qOS_slicing_dependence_K_ratio_minus_1_at_3M": {
+   "3": -0.16991680903224393,
+   "10": -0.016361878415842912,
+   "1000000.0": -1.6467938124264947e-12
+  },
+  "covariant_models_with_ell_only": {
+   "qOS": {
+    "gamma-1": 0.0,
+    "beta-1": 0.0,
+    "mercury": -6.370386535166189e-15,
+    "cassini_gamma_eff-1": 4.3819175855695714e-15,
+    "gpb": -2.4778665889968314e-16,
+    "lageos2": -1.311411540814867e-07,
+    "g_earth_m_s2": -9.82025040689139
+   },
+   "ZLMY1_zeta=ell": {
+    "gamma-1": 0.0,
+    "beta-1": 1.1115656898142916,
+    "mercury": -0.37052185779900937,
+    "cassini_gamma_eff-1": -6.948746488394571e-06,
+    "gpb": -103.68675030202154,
+    "lageos2": "no bound orbit (L^2 < 0)",
+    "g_earth_m_s2": 1674.8858498631162
+   },
+   "ZLMY2_zeta=ell": {
+    "gamma-1": 0.0,
+    "beta-1": 0.0,
+    "mercury": -1.0073649116738468e-08,
+    "cassini_gamma_eff-1": -2.3162463222532748e-06,
+    "gpb": -51.843376423141585,
+    "lageos2": -14.982187683729318,
+    "g_earth_m_s2": -9.820250993276497
+   },
+   "ABBV_r0=ell": {
+    "gamma-1": 0.745508447240637,
+    "beta-1": 0.745508447240637,
+    "mercury": 0.24850281344753772,
+    "cassini_gamma_eff-1": 0.7455252794128706,
+    "gpb": 165489.02265948686,
+    "lageos2": 82749.2683015046,
+    "g_earth_m_s2": -9.818553432536191
+   },
+   "ABBV_r0=R_b(M)": {
+    "gamma-1": 0.822182784906941,
+    "beta-1": 0.822182784906941,
+    "mercury": 0.2740609266234505,
+    "cassini_gamma_eff-1": 0.8222015452846068,
+    "gpb": 2633.0568469254376,
+    "lageos2": 1316.5296288490738,
+    "g_earth_m_s2": -9.820223406946742
+   }
+  },
+  "ABBV_lambda2_max_Cassini": 2.300052901216728e-05,
+  "zeta_bounds_km": {
+   "ZLMY1_Mercury_1e-4": 0.036169780740485255,
+   "ZLMY2_GPB_2.8e-3": 0.016180247821683032,
+   "ZLMY2_LAGEOS_2e-2": 0.08044150249213498,
+   "note": "zeta^2 scaling assumed (linear regime); ZLMY1 has no bound Earth orbit at zeta = ell"
+  }
+ },
+ "step2": {
+  "godunov": [
+   {
+    "label": "3Msun_dx0.02",
+    "dx": 0.01999147988579753,
+    "t_bounce": 4.883197516482837,
+    "t_trapped_first": 2.8408861166558004,
+    "t_trapped_gone": 26.196115894831582,
+    "lifetime_ell": 23.355229778175783,
+    "lifetime_over_8piM2_3": 0.6886335202593453
+   },
+   {
+    "label": "3Msun_dx0.01",
+    "dx": 0.01000127161967956,
+    "t_bounce": 4.883197516482837,
+    "t_trapped_first": 2.838647389427425,
+    "t_trapped_gone": 26.413822557254363,
+    "lifetime_ell": 23.575175167826938,
+    "lifetime_over_8piM2_3": 0.6951186531130509
+   },
+   {
+    "label": "3Msun_dx0.005",
+    "dx": 0.00500063580983978,
+    "t_bounce": 4.883197516482837,
+    "t_trapped_first": 2.839507380512961,
+    "t_trapped_gone": 26.414833159889866,
+    "lifetime_ell": 23.575325779376904,
+    "lifetime_over_8piM2_3": 0.6951230939240739
+   },
+   {
+    "label": "10Msun_dx0.04",
+    "dx": 0.04000085875651951,
+    "t_bounce": 16.414784132140216,
+    "t_trapped_first": 8.048892192074918,
+    "t_trapped_gone": 366.8065185656408,
+    "lifetime_ell": 358.75762637356587,
+    "lifetime_over_8piM2_3": 0.9520234935146544
+   },
+   {
+    "label": "10Msun_dx0.02",
+    "dx": 0.020000429378259754,
+    "t_bounce": 16.414784132140216,
+    "t_trapped_first": 8.040344005141868,
+    "t_trapped_gone": 372.1617168150527,
+    "lifetime_ell": 364.12137280991084,
+    "lifetime_over_8piM2_3": 0.9662570937095079
+   }
+  ],
+  "rankine_hugoniot": {
+   "3": {
+    "lifetime_ell": 23.82612038150234,
+    "lifetime_s": 0.0001749787949800412,
+    "lifetime_over_8piM2_3": 0.7025178218442875,
+    "fraction_of_path_lax_ok": 1.0,
+    "fraction_of_path_oleinik_ok": 1.0
+   },
+   "10": {
+    "lifetime_ell": 361.3839457014145,
+    "lifetime_s": 0.0026540001616485974,
+    "lifetime_over_8piM2_3": 0.9589928720526315,
+    "fraction_of_path_lax_ok": 1.0,
+    "fraction_of_path_oleinik_ok": 1.0
+   },
+   "1e6": {
+    "lifetime_ell": 3768368571616.282,
+    "lifetime_s": 27674861.922295846,
+    "lifetime_over_8piM2_3": 0.9999997626992055,
+    "fraction_of_path_lax_ok": 1.0,
+    "fraction_of_path_oleinik_ok": 1.0
+   }
+  },
+  "shell_crossing_profiles": [
+   {
+    "M_key": "3",
+    "M_ell": 2.0120496361268274,
+    "profile": "tophat_smoothed_w=0.02R",
+    "q_center": 54.86796392149447,
+    "q_edge": 101.41487911090964,
+    "mass_fraction_with_crossing": 0.09078028015773047,
+    "first_crossing_t_ell": 5.089095665813161,
+    "first_crossing_shell_m_over_M": 0.9623284387567562,
+    "its_bounce_t_ell": 5.01040036416736,
+    "tau_after_bounce_ell": 0.07869530164580096,
+    "tau_after_bounce_us": 0.5779375253750332,
+    "tau_to_reach_r_minus_ell": 0.688301181561909,
+    "crossing_before_r_minus": true,
+    "median_tau_x_over_tau_rminus": 0.0009574017419722808,
+    "center_bounce_t_ell": 4.892986541821058,
+    "edge_bounce_t_ell": 6.680481656318223
+   },
+   {
+    "M_key": "3",
+    "M_ell": 2.0120496361268274,
+    "profile": "parabolic",
+    "q_center": 21.861648292772358,
+    "q_edge": 54.59123785595984,
+    "mass_fraction_with_crossing": 0.4201226716104359,
+    "first_crossing_t_ell": 4.024324365902331,
+    "first_crossing_shell_m_over_M": 0.6834204090446505,
+    "its_bounce_t_ell": 3.7495591287048664,
+    "tau_after_bounce_ell": 0.2747652371974644,
+    "tau_after_bounce_us": 2.0178732138255895,
+    "tau_to_reach_r_minus_ell": 0.9211312257732951,
+    "crossing_before_r_minus": true,
+    "median_tau_x_over_tau_rminus": 0.14589786327105755,
+    "center_bounce_t_ell": 3.0449702273875525,
+    "edge_bounce_t_ell": 4.880402435863476
+   },
+   {
+    "M_key": "10",
+    "M_ell": 6.706832120422759,
+    "profile": "tophat_smoothed_w=0.02R",
+    "q_center": 609.6440626902153,
+    "q_edge": 1126.824589751158,
+    "mass_fraction_with_crossing": 0.1476263552876249,
+    "first_crossing_t_ell": 16.673329387209183,
+    "first_crossing_shell_m_over_M": 0.909429686279488,
+    "its_bounce_t_ell": 16.57062164648793,
+    "tau_after_bounce_ell": 0.10270774072125421,
+    "tau_after_bounce_us": 0.7542846430206098,
+    "tau_to_reach_r_minus_ell": 0.398642724982824,
+    "crossing_before_r_minus": true,
+    "median_tau_x_over_tau_rminus": 0.0010599473221871536,
+    "center_bounce_t_ell": 16.447141767090184,
+    "edge_bounce_t_ell": 22.368873112739674
+   },
+   {
+    "M_key": "10",
+    "M_ell": 6.706832120422759,
+    "profile": "parabolic",
+    "q_center": 242.90716926378886,
+    "q_edge": 606.5693016089754,
+    "mass_fraction_with_crossing": 0.7633457181918684,
+    "first_crossing_t_ell": 11.65038655379242,
+    "first_crossing_shell_m_over_M": 0.27495529793692414,
+    "its_bounce_t_ell": 11.276469503143412,
+    "tau_after_bounce_ell": 0.3739170506490079,
+    "tau_after_bounce_us": 2.7460431617666887,
+    "tau_to_reach_r_minus_ell": 1.245473122554231,
+    "crossing_before_r_minus": true,
+    "median_tau_x_over_tau_rminus": 0.12192076056157605,
+    "center_bounce_t_ell": 10.36891013803152,
+    "edge_bounce_t_ell": 16.4055451548009
+   },
+   {
+    "M_key": "1e6",
+    "M_ell": 670683.2120422759,
+    "profile": "tophat_smoothed_w=0.02R",
+    "q_center": 6096440554382.535,
+    "q_edge": 11268214182056.545,
+    "mass_fraction_with_crossing": 0.6265279766257807,
+    "first_crossing_t_ell": 1646064.7936703025,
+    "first_crossing_shell_m_over_M": 1.0080763848854351e-06,
+    "its_bounce_t_ell": 1646064.742129143,
+    "tau_after_bounce_ell": 0.05154115933085812,
+    "tau_after_bounce_us": 0.37851776987534874,
+    "tau_to_reach_r_minus_ell": 664.0177002445438,
+    "crossing_before_r_minus": true,
+    "median_tau_x_over_tau_rminus": 6.381093927848365e-06,
+    "center_bounce_t_ell": 1646064.742129143,
+    "edge_bounce_t_ell": 2237877.3853865825
+   },
+   {
+    "M_key": "1e6",
+    "M_ell": 670683.2120422759,
+    "profile": "parabolic",
+    "q_center": 2429071557625.8613,
+    "q_edge": 6065692982225.713,
+    "mass_fraction_with_crossing": 0.9999979431727913,
+    "first_crossing_t_ell": 1039031.9502413223,
+    "first_crossing_shell_m_over_M": 1.0028002037994116e-06,
+    "its_bounce_t_ell": 1039031.9335537204,
+    "tau_after_bounce_ell": 0.016687601974341604,
+    "tau_after_bounce_us": 0.122553585637207,
+    "tau_to_reach_r_minus_ell": 665.7622575761225,
+    "crossing_before_r_minus": true,
+    "median_tau_x_over_tau_rminus": 2.6487681486355695e-06,
+    "center_bounce_t_ell": 1039031.9335537204,
+    "edge_bounce_t_ell": 1641908.507699326
+   }
+  ]
+ },
+ "step3": [
+  {
+   "M_Msun": 3,
+   "r_plus_km": 8.159272722655487,
+   "r_minus_km": 4.403424255526792,
+   "kappa_plus_per_ell": 0.10017000857925781,
+   "kappa_minus_per_ell": 0.5090012520080306,
+   "kappa_ratio": 5.081373748763254,
+   "efold_time_us": 14.428236055560513
+  },
+  {
+   "M_Msun": 10,
+   "r_plus_km": 29.365548743919298,
+   "r_minus_km": 5.6119195285923205,
+   "kappa_plus_per_ell": 0.03684796376261075,
+   "kappa_minus_per_ell": 2.312217166933923,
+   "kappa_ratio": 62.75020193327769,
+   "efold_time_us": 3.1761680181131453
+  },
+  {
+   "M_Msun": 1000000.0,
+   "r_plus_km": 2953250.0760986083,
+   "r_minus_km": 242.81779226122063,
+   "kappa_plus_per_ell": 3.727542236199042e-07,
+   "kappa_minus_per_ell": 165.40005515579742,
+   "kappa_ratio": 443724161.0559324,
+   "efold_time_us": 0.044401377071066214
+  }
+ ]
+}
