@@ -1,0 +1,53 @@
+/home/user/vmf/research_notes/session_2026_12_review_new_frontiers/g5_cycles16_18/vcopy/nvg_frontier86_hades_dilepton_fireball_direct_test_audit.py:154: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  dndm_nvg = np.trapz(rate_nvg_t, times, axis=0)
+/home/user/vmf/research_notes/session_2026_12_review_new_frontiers/g5_cycles16_18/vcopy/nvg_frontier86_hades_dilepton_fireball_direct_test_audit.py:155: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  dndm_br = np.trapz(rate_br_t, times, axis=0)
+/home/user/vmf/research_notes/session_2026_12_review_new_frontiers/g5_cycles16_18/vcopy/nvg_frontier86_hades_dilepton_fireball_direct_test_audit.py:156: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  dndm_vac = np.trapz(rate_vac_t, times, axis=0)
+/home/user/vmf/research_notes/session_2026_12_review_new_frontiers/g5_cycles16_18/vcopy/nvg_frontier86_hades_dilepton_fireball_direct_test_audit.py:160: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  yield_imr_nvg = float(np.trapz(dndm_nvg[imr_mask], m_grid[imr_mask]))
+/home/user/vmf/research_notes/session_2026_12_review_new_frontiers/g5_cycles16_18/vcopy/nvg_frontier86_hades_dilepton_fireball_direct_test_audit.py:161: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  yield_pole_nvg = float(np.trapz(dndm_nvg[pole_mask], m_grid[pole_mask]))
+/home/user/vmf/research_notes/session_2026_12_review_new_frontiers/g5_cycles16_18/vcopy/nvg_frontier86_hades_dilepton_fireball_direct_test_audit.py:162: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  yield_imr_br = float(np.trapz(dndm_br[imr_mask], m_grid[imr_mask]))
+/home/user/vmf/research_notes/session_2026_12_review_new_frontiers/g5_cycles16_18/vcopy/nvg_frontier86_hades_dilepton_fireball_direct_test_audit.py:163: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  yield_pole_br = float(np.trapz(dndm_br[pole_mask], m_grid[pole_mask]))
+/home/user/vmf/research_notes/session_2026_12_review_new_frontiers/g5_cycles16_18/vcopy/nvg_frontier86_hades_dilepton_fireball_direct_test_audit.py:164: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  yield_imr_vac = float(np.trapz(dndm_vac[imr_mask], m_grid[imr_mask]))
+/home/user/vmf/research_notes/session_2026_12_review_new_frontiers/g5_cycles16_18/vcopy/nvg_frontier86_hades_dilepton_fireball_direct_test_audit.py:165: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  yield_pole_vac = float(np.trapz(dndm_vac[pole_mask], m_grid[pole_mask]))
+{
+  "gates": {
+    "G1_hades_nvg_pole_stays_stueckelberg_protected": true,
+    "G2_brown_rho_control_falsified_by_large_IMR_excess": true,
+    "G3_hades_teff_within_3sigma_of_71p8MeV": true,
+    "G4_fair_cbm_yield_amplification_and_harder_slope": true,
+    "G5_negative_controls_cold_and_zero_collisional_suppress": true,
+    "all_gates_passed": true
+  },
+  "hades_NVG": {
+    "yield_IMR_400_650": 0.2812104403627582,
+    "yield_pole_740_850": 0.00893987263211397,
+    "IMR_over_pole_ratio": 31.455754677375275,
+    "effective_spectral_peak_MeV": 860.0,
+    "T_eff_slope_280_650_MeV": 68.2660752253193,
+    "z_score_vs_HADES_71p8": -1.6828213212765233
+  },
+  "hades_BrownRho": {
+    "yield_IMR_400_650": 0.76138074320246,
+    "yield_pole_740_850": 0.0004343600822399131,
+    "IMR_over_pole_ratio": 1752.879176364833,
+    "effective_spectral_peak_MeV": 540.0,
+    "T_eff_slope_280_650_MeV": 59.67612534948001,
+    "IMR_excess_vs_NVG": 2.707512360566299
+  },
+  "fair_cbm_NVG": {
+    "yield_IMR_400_650": 1.112042445578139,
+    "yield_pole_740_850": 0.0582636023047944,
+    "IMR_over_pole_ratio": 19.08640045565173,
+    "effective_spectral_peak_MeV": 920.0,
+    "T_eff_slope_280_650_MeV": 78.98756696384689,
+    "z_score_vs_HADES_71p8": 3.4226509351651857
+  }
+}
+exit 0 time 2s

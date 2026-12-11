@@ -1,0 +1,6 @@
+upstream (synthetic, internal) inputs: {'f46_kv4_h3_overall_sqnr_db': 13.6413, 'f46_kv4_uniform_overall_sqnr_db': 10.4574, 'f46_kv4_h3_sqnr_gain_db': 3.1839, 'f46_cumulant_auc': 0.9166, 'f46_cumulant_tpr': 0.935, 'f46_cumulant_fpr': 0.1775, 'f50_adaptive_savings_vs_q5_pct': 11.4804, 'f50_nvg_effective_bpw': 4.426, 'f50_outlier_split_mse_gain': 4.764, 'f50_bf16_rotate_left1_mean_pct': 1.5234}
+FP8                      J/token=2.5450 GPUs=4 saved_vs_FP8=0.000
+NVG H3+bounce            J/token=1.4133 GPUs=2 saved_vs_FP8=0.445
+generic INT4 w4.25/kv4   J/token=1.3867 GPUs=2 saved_vs_FP8=0.455
+F46 4-bit KV overall SQNR dB: {'Hayward_H3': 13.64, 'Reinhard': 16.47, 'Uniform': 10.46, 'tanh': 14.08}
+single-window (no independence squaring): {'effective_tpr': 0.935, 'effective_fpr': 0.1775, 'two_window_confirmation': False, 'train_failure_saved_frac': 0.0707, 'train_checkpoint_io_saved_frac': 0.0006, 'net_training_energy_saved_frac': 0.0713, 'net_inference_loop_saved_frac': 0.019}

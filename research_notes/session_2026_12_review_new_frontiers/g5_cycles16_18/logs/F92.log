@@ -1,0 +1,89 @@
+/home/user/vmf/research_notes/session_2026_12_review_new_frontiers/g5_cycles16_18/vcopy/nvg_frontier92_multi_experiment_hades_star_dalitz_audit.py:89: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  bw /= np.trapz(bw, m_del_grid)
+/home/user/vmf/research_notes/session_2026_12_review_new_frontiers/g5_cycles16_18/vcopy/nvg_frontier92_multi_experiment_hades_star_dalitz_audit.py:106: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  del_term = (1.0 / m) * float(np.trapz(bw * integrand, m_del_grid))
+/home/user/vmf/research_notes/session_2026_12_review_new_frontiers/g5_cycles16_18/vcopy/nvg_frontier92_multi_experiment_hades_star_dalitz_audit.py:177: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  "NVG_ArchA": np.trapz(r_nvg, times, axis=0),
+/home/user/vmf/research_notes/session_2026_12_review_new_frontiers/g5_cycles16_18/vcopy/nvg_frontier92_multi_experiment_hades_star_dalitz_audit.py:178: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  "BrownRho_control": np.trapz(r_br, times, axis=0),
+/home/user/vmf/research_notes/session_2026_12_review_new_frontiers/g5_cycles16_18/vcopy/nvg_frontier92_multi_experiment_hades_star_dalitz_audit.py:179: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  "Vacuum_VMD": np.trapz(r_vac, times, axis=0),
+/home/user/vmf/research_notes/session_2026_12_review_new_frontiers/g5_cycles16_18/vcopy/nvg_frontier92_multi_experiment_hades_star_dalitz_audit.py:232: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  bin_avg[idx] = float(np.trapz(sp_fine[model_name][mask], sub_m) / max(sub_m[-1] - sub_m[0], 1.0))
+{
+  "gates": {
+    "G1_zero_dalitz_negative_control_matches_frontier91": true,
+    "G2_offshell_plus_dalitz_closes_full_23_hades_bins": true,
+    "G3_star_bes_19p6_and_200GeV_consistent_and_beat_respective_controls": true,
+    "G4_system_size_scaling_AuAu_gt_ArKCl_and_STAR_monotone": true,
+    "all_gates_passed": true
+  },
+  "hades_23_tot": {
+    "NVG_ArchA": {
+      "A_thermal": 0.013544078893949844,
+      "A_Dalitz": 0.0,
+      "chi2": 6.931090090925758,
+      "dof": 21,
+      "chi2_per_dof": 0.33005190909170273
+    },
+    "BrownRho_control": {
+      "A_thermal": 0.0053496308380192635,
+      "A_Dalitz": 0.000817501527135552,
+      "chi2": 24.71251404415905,
+      "dof": 21,
+      "chi2_per_dof": 1.1767863830551928
+    },
+    "Vacuum_VMD": {
+      "A_thermal": 0.005220530477989136,
+      "A_Dalitz": 0.0773587591873325,
+      "chi2": 29.993506733020915,
+      "dof": 21,
+      "chi2_per_dof": 1.4282622253819484
+    }
+  },
+  "star_19p6": {
+    "NVG_ArchA": {
+      "norm_A": 3.9627597249659593e-07,
+      "chi2": 7.974163195255508,
+      "dof": 4,
+      "chi2_per_dof": 1.993540798813877
+    },
+    "BrownRho_control": {
+      "norm_A": 3.6796173973337497e-07,
+      "chi2": 11.344645413065944,
+      "dof": 4,
+      "chi2_per_dof": 2.836161353266486
+    },
+    "Vacuum_VMD": {
+      "norm_A": 4.920395563230059e-07,
+      "chi2": 3.1467078203240177,
+      "dof": 4,
+      "chi2_per_dof": 0.7866769550810044
+    }
+  },
+  "star_200": {
+    "NVG_ArchA": {
+      "norm_A": 7.550177214309537e-08,
+      "chi2": 5.924309934775834,
+      "dof": 5,
+      "chi2_per_dof": 1.1848619869551666
+    },
+    "BrownRho_control": {
+      "norm_A": 7.454655666287453e-08,
+      "chi2": 5.554806224484863,
+      "dof": 5,
+      "chi2_per_dof": 1.1109612448969726
+    },
+    "Vacuum_VMD": {
+      "norm_A": 5.6014761666458025e-08,
+      "chi2": 9.404935793659758,
+      "dof": 5,
+      "chi2_per_dof": 1.8809871587319518
+    }
+  },
+  "R_AA": {
+    "ArKCl": 2.868572955903831,
+    "AuAu": 5.2966185925949665
+  }
+}
+exit 0 time 2s

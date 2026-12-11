@@ -1,0 +1,39 @@
+/home/user/vmf/research_notes/session_2026_12_review_new_frontiers/g5_cycles16_18/vcopy/nvg_frontier90_gw_echo_matched_filter_o5_et_ce_audit.py:224: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  rho_gr = math.sqrt(float(4.0 * np.trapz((np.abs(hf_gr) ** 2) / psd, f_band)))
+/home/user/vmf/research_notes/session_2026_12_review_new_frontiers/g5_cycles16_18/vcopy/nvg_frontier90_gw_echo_matched_filter_o5_et_ce_audit.py:225: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  rho_nvg = math.sqrt(float(4.0 * np.trapz((np.abs(hf_nvg) ** 2) / psd, f_band)))
+/home/user/vmf/research_notes/session_2026_12_review_new_frontiers/g5_cycles16_18/vcopy/nvg_frontier90_gw_echo_matched_filter_o5_et_ce_audit.py:226: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  rho_echo = math.sqrt(float(4.0 * np.trapz((np.abs(hf_echo) ** 2) / psd, f_band)))
+/home/user/vmf/research_notes/session_2026_12_review_new_frontiers/g5_cycles16_18/vcopy/nvg_frontier90_gw_echo_matched_filter_o5_et_ce_audit.py:228: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  ov_complex = 4.0 * np.trapz((hf_nvg * np.conj(hf_gr)) / psd, f_band)
+{
+  "gates": {
+    "G1_zero_reflectivity_negative_control_exact_zero": true,
+    "G2_horizonful_events_strictly_zero_classical_echo_honest_nogo": true,
+    "G3_gw230529_4p8Msun_has_gt10x_larger_QNM_shift_than_25p6Msun": true,
+    "G4_nearby_40Mpc_massgap_echo_detected_by_ET_CE_while_O4_and_201Mpc_need_stacking": true,
+    "G5_detector_hierarchy_O4_lt_O5_lt_ET_lt_CE": true,
+    "all_gates_passed": true
+  },
+  "mg40_a0p88_R0p85": {
+    "aLIGO_O4": 0.37,
+    "LIGO_Asharp_O5": 1.02,
+    "ET_D": 8.78,
+    "CE_40km": 15.83
+  },
+  "gw23_201Mpc_a0p88_R0p85": {
+    "aLIGO_O4": 0.07,
+    "LIGO_Asharp_O5": 0.2,
+    "ET_D": 1.75,
+    "CE_40km": 3.15
+  },
+  "bns40_R0p85": {
+    "aLIGO_O4": 0.02,
+    "LIGO_Asharp_O5": 0.06,
+    "ET_D": 0.48,
+    "CE_40km": 0.87
+  },
+  "gw23_nom_df_rel": 0.007971763354632,
+  "gw19_tot_df_rel": 0.00027230504677567467
+}
+exit 0 time 1s

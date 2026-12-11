@@ -1,0 +1,143 @@
+{
+  "inputs": {
+    "rho_c_MeV4": 142922947167.2625,
+    "rho_c_MS_MeV4": 71460000000.0
+  },
+  "scales": {
+    "rho_c_J_m3": 2.9802517138030936e+36,
+    "rho_c_kg_m3": 3.315977236416905e+19,
+    "ell_km": 2.201672755768569,
+    "M_ell_Msun": 1.4909717245078284,
+    "M_baby_Msun": 0.7454858622539142,
+    "M_crit_Msun": 1.9368290846221095,
+    "M_crit_over_M_baby": 2.598076211353316
+  },
+  "loop_bounce": {
+    "gstar_ideal_QGP_uds": 61.75,
+    "T_max_MeV_ideal_QGP": 289.6153842064479,
+    "T_max_MeV_g40": 322.82404152634047,
+    "T_max_MeV_MS_variant_ideal_QGP": 243.5352829000311,
+    "T_QCD_crossover_MeV": 156.5,
+    "T_electroweak_MeV": 159000.0,
+    "heaviest_thermal_freezeout_relic_GeV_x_f_20": 5.792307684128959,
+    "H_max_per_s": 68082.8831656563,
+    "horizon_GW_frequency_today_Hz": 4.164753034818381e-09,
+    "PTA_band_Hz": [
+      1e-09,
+      1e-07
+    ]
+  },
+  "bh_through_bounce": {
+    "min_Hubble_radius_km": 4.403345511537137,
+    "min_Hubble_radius_over_ell": 1.9999999999999996,
+    "M_max_to_survive_Msun": 1.490971724507828,
+    "M_min_for_a_horizon_Msun": 1.9368290846221095,
+    "ratio_M_crit_over_M_survive": 1.2990381056766582,
+    "ratio_exact_3sqrt3_over_4": 1.299038105676658,
+    "window_empty": true
+  },
+  "entropy_per_lap": {
+    "S_thermal_kB": 3.9600000000000004e+89,
+    "S_black_holes_kB": 3.10000059e+104,
+    "growth_per_lap_if_BH_entropy_returns_to_loop": 782828431818182.8,
+    "max_past_laps_without_daughters": 6.015825226186144,
+    "growth_per_lap_if_BH_entropy_exported": {
+      "stars_and_gas_only": 1.000000003080808,
+      "with_starlight_EBL_upper": 1.001
+    },
+    "max_past_laps_with_daughters": {
+      "stars_and_gas_only": 66965001456.83154,
+      "with_starlight_EBL_upper": 206409.45327678486
+    },
+    "stellar_BH_count_observable_universe": 4e+19
+  },
+  "splitter_capacity": {
+    "M_crit": {
+      "throat_capacity_bits": 1.5894422884561466e+77,
+      "BH_entropy_bits": 5.676935311660573e+77,
+      "infalling_matter_bits_10kB_per_nucleon": 3.3219041355567534e+58,
+      "throat_over_content": 4.784732561795481e+18
+    },
+    "10_Msun": {
+      "throat_capacity_bits": 4.748071295192521e+77,
+      "BH_entropy_bits": 1.5133220124066416e+79,
+      "infalling_matter_bits_10kB_per_nucleon": 1.715125078372562e+59,
+      "throat_over_content": 2.7683527895807135e+18
+    },
+    "SgrA": {
+      "throat_capacity_bits": 2.7049725894088084e+81,
+      "BH_entropy_bits": 2.7981324009398806e+90,
+      "infalling_matter_bits_10kB_per_nucleon": 7.375037837002017e+64,
+      "throat_over_content": 3.667740626139474e+16
+    }
+  },
+  "daughters": {
+    "efolds_needed_M_crit_to_Hubble_mass": 17.177332096449113,
+    "efolds_available_quartic_hilltop": 4.6e-18,
+    "efolds_available_MS_variant": 1.54
+  },
+  "river_speed": {
+    "M_crit": {
+      "v_max_over_c": 1.0,
+      "v_max_numeric": 0.9999999996571811,
+      "r_peak_km": 3.813409074631344
+    },
+    "3_Msun": {
+      "v_max_over_c": 1.1570265344259436,
+      "v_max_numeric": 1.157026534226671,
+      "r_peak_km": 4.412215485969147
+    },
+    "10_Msun": {
+      "v_max_over_c": 1.7283680677563367,
+      "v_max_numeric": 1.7283680677438835,
+      "r_peak_km": 6.590974473885055
+    },
+    "SgrA_4.3e6": {
+      "v_max_over_c": 130.45449636474729,
+      "v_max_numeric": 130.454496357921,
+      "r_peak_km": 497.4763602637889
+    },
+    "M87_6.5e9": {
+      "v_max_over_c": 1497.1800087130332,
+      "v_max_numeric": 1497.1800085149596,
+      "r_peak_km": 5709.359831582915
+    }
+  },
+  "cuscuton_time_field": {
+    "cs2_regularized_bounce_branch": "1 - sqrt(2)*mu2/(sqrt(X)*epsilon)",
+    "cs2_regularized_plus_branch": "1 + sqrt(2)*mu2/(sqrt(X)*epsilon)",
+    "pure_cuscuton_kinetic_coefficient": "0"
+  },
+  "matter_perturbation_speed_through_bounce": {
+    "x=1.0": {
+      "cs_long_wave": 0.5773510389892148,
+      "cs_short_wave": 1.7320484981731892,
+      "cs_max": 1.7320484981731892,
+      "K_at_max": 1000000.0
+    },
+    "x=0.9": {
+      "cs_long_wave": 0.7033759598130928,
+      "cs_short_wave": 1.0000485961599515,
+      "cs_max": 1.4777295795871472,
+      "K_at_max": 14.057885444580274
+    },
+    "x=0.5": {
+      "cs_long_wave": 1.0000004444439505,
+      "cs_short_wave": 1.0000029999775002,
+      "cs_max": 1.239313674909965,
+      "K_at_max": 2.598124749634677
+    },
+    "x=0.1": {
+      "cs_long_wave": 1.0473635096713603,
+      "cs_short_wave": 1.0000000666666253,
+      "cs_max": 1.0640269914455978,
+      "K_at_max": 0.17112757652477217
+    },
+    "x=0.01": {
+      "cs_long_wave": 1.006448090996126,
+      "cs_short_wave": 1.0000000006060605,
+      "cs_max": 1.007363185985231,
+      "K_at_max": 0.010700892470311857
+    }
+  }
+}

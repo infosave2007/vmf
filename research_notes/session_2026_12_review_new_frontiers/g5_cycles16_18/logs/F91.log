@@ -1,0 +1,107 @@
+/home/user/vmf/research_notes/session_2026_12_review_new_frontiers/g5_cycles16_18/vcopy/nvg_frontier91_hades_hepdata_acceptance_chi2_audit.py:151: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  "NVG_ArchA": np.trapz(r_nvg, times, axis=0),
+/home/user/vmf/research_notes/session_2026_12_review_new_frontiers/g5_cycles16_18/vcopy/nvg_frontier91_hades_hepdata_acceptance_chi2_audit.py:152: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  "BrownRho_control": np.trapz(r_br, times, axis=0),
+/home/user/vmf/research_notes/session_2026_12_review_new_frontiers/g5_cycles16_18/vcopy/nvg_frontier91_hades_hepdata_acceptance_chi2_audit.py:153: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  "Vacuum_VMD": np.trapz(r_vac, times, axis=0),
+/home/user/vmf/research_notes/session_2026_12_review_new_frontiers/g5_cycles16_18/vcopy/nvg_frontier91_hades_hepdata_acceptance_chi2_audit.py:268: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  norm_k = float(np.trapz(kernel, m_fine))
+/home/user/vmf/research_notes/session_2026_12_review_new_frontiers/g5_cycles16_18/vcopy/nvg_frontier91_hades_hepdata_acceptance_chi2_audit.py:269: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  out[idx] = float(np.trapz(filtered * kernel, m_fine)) / max(norm_k, 1.0e-18)
+{
+  "gates": {
+    "G1_impossible_cut_negative_control_exact_zero": true,
+    "G2_nvg_archA_chi2_per_dof_lt_1_on_20_hepdata_fig3_bins": true,
+    "G3_brown_rho_control_penalized_delta_chi2_gt_10": true,
+    "G4_vacuum_vmd_ruled_out_delta_chi2_gt_75": true,
+    "G5_3d_mc_acceptance_smooth_and_nvg_beats_vacuum_on_fig2": true,
+    "all_gates_passed": true
+  },
+  "fig3_20bins": {
+    "NVG_ArchA": {
+      "norm_A": 0.012749048214013592,
+      "chi2": 10.140769335610683,
+      "dof": 19,
+      "chi2_per_dof": 0.5337247018742465
+    },
+    "BrownRho_control": {
+      "norm_A": 0.0050043721165613335,
+      "chi2": 21.62708413986811,
+      "dof": 19,
+      "chi2_per_dof": 1.1382675863088478
+    },
+    "Vacuum_VMD": {
+      "norm_A": 0.005924882248573251,
+      "chi2": 92.17190461329938,
+      "dof": 19,
+      "chi2_per_dof": 4.851152874384177
+    }
+  },
+  "fig3_20bins_stat": {
+    "NVG_ArchA": {
+      "norm_A": 0.010554545529831524,
+      "chi2": 44.12842719564145,
+      "dof": 19,
+      "chi2_per_dof": 2.3225487997706025
+    },
+    "BrownRho_control": {
+      "norm_A": 0.004585341700740213,
+      "chi2": 36.624198702635724,
+      "dof": 19,
+      "chi2_per_dof": 1.9275894054018803
+    },
+    "Vacuum_VMD": {
+      "norm_A": 0.008273586352440437,
+      "chi2": 560.3139824223614,
+      "dof": 19,
+      "chi2_per_dof": 29.490209601176915
+    }
+  },
+  "fig3_23bins": {
+    "NVG_ArchA": {
+      "norm_A": 0.009695608637143258,
+      "chi2": 26.70385021073871,
+      "dof": 22,
+      "chi2_per_dof": 1.213811373215396
+    },
+    "BrownRho_control": {
+      "norm_A": 0.004846135363618142,
+      "chi2": 22.276702684386503,
+      "dof": 22,
+      "chi2_per_dof": 1.012577394744841
+    },
+    "Vacuum_VMD": {
+      "norm_A": 0.005955534121352225,
+      "chi2": 108.95803888288714,
+      "dof": 22,
+      "chi2_per_dof": 4.952638131040325
+    }
+  },
+  "T_eff": {
+    "HADES_Fig3_data": 76.90810772795749,
+    "NVG_ArchA": 68.88770955082137,
+    "BrownRho_control": 57.04660769765887
+  },
+  "fig2_in_acc_N": 15,
+  "fig2_in_acc": {
+    "NVG_ArchA": {
+      "norm_A": 0.007480053036241849,
+      "chi2": 5.1012629016464395,
+      "dof": 14,
+      "chi2_per_dof": 0.36437592154617426
+    },
+    "BrownRho_control": {
+      "norm_A": 0.003256791543664364,
+      "chi2": 4.909010438955105,
+      "dof": 14,
+      "chi2_per_dof": 0.35064360278250745
+    },
+    "Vacuum_VMD": {
+      "norm_A": 0.0019720151589315065,
+      "chi2": 43.65818894617303,
+      "dof": 14,
+      "chi2_per_dof": 3.118442067583788
+    }
+  }
+}
+exit 0 time 2s

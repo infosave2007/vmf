@@ -1,0 +1,106 @@
+{
+  "gates": {
+    "G1_part_a_f54_baseline_reproduced": true,
+    "G2_part_a_beyond_mf_improves_skin_and_passes_alphaD": true,
+    "G3_part_b_negative_controls_and_gibbs_duhem": true,
+    "G4_part_b_3bf_reaches_2p08_with_hyperons_causal": true,
+    "all_gates_passed": true
+  },
+  "part_a_best": {
+    "model": "4. DD-RHF + a0(980) delta + VMD kappa_rho=6.1 (L=48)",
+    "Delta_R_np_Pb208_fm": 0.1718181870890106,
+    "Delta_R_np_Ca48_fm": 0.13875307841988144,
+    "pull_PREX2_sigma": -1.5659410269153435,
+    "pull_CREX_sigma": 0.5017316606027232,
+    "joint_chi2_PREX2_CREX": 2.703905959027847,
+    "within_2sigma_individually": true,
+    "skin_gap_Pb_minus_Ca_fm": 0.03306510866912915,
+    "pull_skin_gap_sigma": -1.6253301539711338,
+    "reproduces_prex2_minus_crex_gap_within_1sigma": false,
+    "L_MeV": 48.000000000000036,
+    "kappa_rho": 6.1,
+    "has_a0_delta_980": true,
+    "alpha_D_Pb208_fm3": 19.623568798125206,
+    "alpha_D_Ca48_fm3": 2.063149624348152,
+    "pull_alpha_D_Pb208_sigma": 0.03928133020867364,
+    "pull_alpha_D_Ca48_sigma": -0.03113807114476306,
+    "chi2_alpha_D_2": 0.002512602377579182,
+    "chi2_total_skin_plus_alphaD_4": 2.7064185614054264
+  },
+  "part_a_stiff_wall": {
+    "model": "5. Stiff L=100 Control (fits PREX-2, breaks alpha_D & CREX)",
+    "Delta_R_np_Pb208_fm": 0.2602829914720648,
+    "Delta_R_np_Ca48_fm": 0.18156349589036525,
+    "pull_PREX2_sigma": -0.31995786659063635,
+    "pull_CREX_sigma": 1.7116255922662729,
+    "joint_chi2_PREX2_CREX": 3.032035204494101,
+    "within_2sigma_individually": true,
+    "skin_gap_Pb_minus_Ca_fm": 0.07871949558169955,
+    "pull_skin_gap_sigma": -1.0498191270944295,
+    "reproduces_prex2_minus_crex_gap_within_1sigma": false,
+    "L_MeV": 100.0,
+    "kappa_rho": 6.1,
+    "has_a0_delta_980": true,
+    "alpha_D_Pb208_fm3": 22.848543689320383,
+    "alpha_D_Ca48_fm3": 2.3662363334208,
+    "pull_alpha_D_Pb208_sigma": 5.414239482200637,
+    "pull_alpha_D_Ca48_sigma": 1.3465287882763648,
+    "chi2_alpha_D_2": 31.127128948277235,
+    "chi2_total_skin_plus_alphaD_4": 34.15916415277134
+  },
+  "part_b_f56_ref": {
+    "Mmax": 1.8595949804616148,
+    "fY": 0.35813324197431856
+  },
+  "part_b_3bf_scan": [
+    {
+      "du_ynn_2n0_MeV": 15.0,
+      "M_max_Msun": 2.0170406646816037,
+      "f_Hyperon_at_Mmax_center": 0.16179703990134037,
+      "Lambda_1p36": 490.66960852465564,
+      "max_cs2": 0.4877494406035196,
+      "max_gibbs_duhem_rel": 1.5477660651497026e-13
+    },
+    {
+      "du_ynn_2n0_MeV": 25.0,
+      "M_max_Msun": 2.060380863138507,
+      "f_Hyperon_at_Mmax_center": 0.07963865921780902,
+      "Lambda_1p36": 490.67416256515054,
+      "max_cs2": 0.48827717076101546,
+      "max_gibbs_duhem_rel": 1.1686286618977262e-13
+    },
+    {
+      "du_ynn_2n0_MeV": 35.0,
+      "M_max_Msun": 2.080754012895882,
+      "f_Hyperon_at_Mmax_center": 0.034960455844984716,
+      "Lambda_1p36": 490.66368471400415,
+      "max_cs2": 0.4680796703574963,
+      "max_gibbs_duhem_rel": 1.1686286618977262e-13
+    },
+    {
+      "du_ynn_2n0_MeV": 45.0,
+      "M_max_Msun": 2.086202548540915,
+      "f_Hyperon_at_Mmax_center": 0.0,
+      "Lambda_1p36": 490.6640714953787,
+      "max_cs2": 0.454244033010141,
+      "max_gibbs_duhem_rel": 1.1686286618977262e-13
+    },
+    {
+      "du_ynn_2n0_MeV": 55.0,
+      "M_max_Msun": 2.086202544173372,
+      "f_Hyperon_at_Mmax_center": 0.0,
+      "Lambda_1p36": 490.66395577431257,
+      "max_cs2": 0.454244033010141,
+      "max_gibbs_duhem_rel": 1.1686286618977262e-13
+    },
+    {
+      "du_ynn_2n0_MeV": 70.0,
+      "M_max_Msun": 2.0862025411977543,
+      "f_Hyperon_at_Mmax_center": 0.0,
+      "Lambda_1p36": 490.66422857742714,
+      "max_cs2": 0.454244033010141,
+      "max_gibbs_duhem_rel": 1.1686286618977262e-13
+    }
+  ]
+}
+exit 0 time 28s
