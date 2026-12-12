@@ -98,6 +98,7 @@ Lz = sp.simplify(Lr1.subs(Y, ysol))
 A = sp.simplify(sp.diff(Lz, Zd, 2)/2)
 C = sp.simplify(sp.diff(Lz, Zd, Z))
 D = sp.simplify(sp.diff(Lz, Z, 2)/2)
+assert sp.diff(C, p1) == 0 and sp.diff(C, H2) == 0 and sp.diff(cZ, p1) == 0 and sp.diff(cY, p1) == 0
 B = sp.simplify(-(D - Dt(C)/2))                    # L = A Zd^2 - B Z^2
 assert sp.simplify(Lz - (A*Zd**2 + C*Z*Zd + D*Z**2)) == 0
 out['third_derivative_of_H_needed'] = bool(B.has(sp.Symbol('H3')))
