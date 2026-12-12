@@ -1,0 +1,61 @@
+{
+ "E_xx - E_yy (anisotropy constraint)": "k**2*(Phi - Psi)",
+ "E_tx": "k*(-2*H*Phi - 2*Psid + f*p - mu**2*y)",
+ "E_chi": "mu**2*(-3*H1*a**2*mu**2*y - 3*a**2*(2*H1 + p**2)*(H*Phi + Psid) + k**2*mu**2*y)/(a**2*(2*H1 + p**2))",
+ "E_tt": "-6*H**2*Phi - 6*H*Psid + 3*H*f*p - 3*H*mu**2*y + Phi*p**2 - 2*Psi*k**2/a**2 + f*p1 - fd*p",
+ "E_phi": "6*H*Phi*p - 3*H*fd + 2*Phi*p1 + Phid*p + 3*Psid*p - Vpp*f - fdd - f*k**2/a**2",
+ "chi equation has no time derivative of delta chi": true,
+ "Phidot =": "-(3*H*Phi*a**2*p**2 + 2*H*Phi*k**2 + 3*H1*a**2*f*p - f*k**2*p)/(3*a**2*p**2 + 2*k**2)",
+ "delta chi =": "3*a**2*f*p*(2*H1 + p**2)/(mu**2*(3*a**2*p**2 + 2*k**2))",
+ "fddot =": "(-4*a**2*p*(3*H*Phi*a**2*p**2 + 2*H*Phi*k**2 + 3*H1*a**2*f*p - f*k**2*p) + a**2*(3*a**2*p**2 + 2*k**2)*(6*H*Phi*p - 3*H*fd + 2*Phi*p1 - Vpp*f) - f*k**2*(3*a**2*p**2 + 2*k**2))/(a**2*(3*a**2*p**2 + 2*k**2))",
+ "constraint solved: fdot =": "(Phi*a**2*p**2 - 2*Phi*k**2 + a**2*f*p1)/(a**2*p)",
+ "d/dt(energy constraint) on the constraint surface": "0",
+ "E_yy on solutions": "0",
+ "zeta equation: zdd = c1 zd + c0 z; depends on": [
+  "H",
+  "H1",
+  "H2",
+  "a",
+  "k",
+  "p",
+  "p1"
+ ],
+ "cs2 (own, Newtonian gauge route)": "-(48*H**2*H1*a**4*p**3 + 48*H**2*H1*a**2*k**2*p + 6*H**2*a**4*p**5 - 8*H**2*k**4*p + 16*H*H1*a**2*k**2*p1 + 12*H*H2*a**4*p**3 + 8*H*H2*a**2*k**2*p + 12*H*a**4*p**4*p1 + 16*H*a**2*k**2*p**2*p1 - 8*H1**2*a**4*p**3 - 16*H1**2*a**2*k**2*p - 2*H1*a**4*p**5 - 12*H1*a**2*k**2*p**3 + a**4*p**7 - 2*a**2*k**2*p**5)/(p*(3*a**2*p**2 + 2*k**2)*(6*H**2*a**2*p**2 + 4*H**2*k**2 + 2*H1*a**2*p**2 + a**2*p**4))",
+ "friction (own) = -c1": "(54*H**3*a**4*p**5 + 72*H**3*a**2*k**2*p**3 + 24*H**3*k**4*p + 36*H**2*a**4*p**4*p1 + 48*H**2*a**2*k**2*p**2*p1 + 16*H**2*k**4*p1 - 18*H*H1*a**4*p**5 - 44*H*H1*a**2*k**2*p**3 - 16*H*H1*k**4*p + 9*H*a**4*p**7 + 2*H*a**2*k**2*p**5 + 12*H1*a**4*p**4*p1 - 6*H2*a**4*p**5 - 4*H2*a**2*k**2*p**3 - 4*a**2*k**2*p**4*p1)/(p*(3*a**2*p**2 + 2*k**2)*(6*H**2*a**2*p**2 + 4*H**2*k**2 + 2*H1*a**2*p**2 + a**2*p**4))",
+ "residual c1 + Adot/A (builder A)": "0",
+ "residual c0 + B/A (builder A, B)": "0",
+ "numeric residuals at random points [c1 + Adot/A, c0 + B/A]": [
+  [
+   -1.4448886413213451e-15,
+   0.0
+  ],
+  [
+   -3.66354308248286e-16,
+   -4.052217590491743e-16
+  ],
+  [
+   -1.222792391688824e-17,
+   -1.5298563866414427e-15
+  ],
+  [
+   2.807019047242767e-16,
+   0.0
+  ],
+  [
+   7.988227403349891e-16,
+   0.0
+  ],
+  [
+   2.519588912186386e-16,
+   -6.002254011645383e-16
+  ]
+ ],
+ "builder A / a^3 - QY script-A": "0",
+ "own cs2 - QY cs2 for V = 0 (p1 = -3 H p)": "0",
+ "own cs2 - (QY with +H Hddot in A2) for V = 0": "False",
+ "cs2 UV limit, H != 0": "1",
+ "cs2 UV limit at H = 0": "4*H1/p**2 + 1",
+ "cs2 IR limit at H = 0": "(4*H1 - p**2)/(3*p**2)",
+ "cs2 IR limit general": "-(48*H**2*H1 + 6*H**2*p**2 + 12*H*H2 + 12*H*p*p1 - 8*H1**2 - 2*H1*p**2 + p**4)/(3*p**2*(6*H**2 + 2*H1 + p**2))",
+ "cs2 IR limit, free scalar, H^2 and Hdot and H Hddot << p^2": "-1/3"
+}

@@ -43,16 +43,20 @@ class TwoExp:
     """V = -2 V0/(exp(-c1 phi) + exp(c2 phi))"""
     def __init__(self, V0, c1, c2):
         self.V0, self.c1, self.c2 = V0, c1, c2
-    def _D(self, ph):
-        return np.exp(-self.c1*ph) + np.exp(self.c2*ph)
+    def _e(self, ph):
+        # exponent arguments clipped at 150 to avoid overflow; V is below 1e-65 there
+        return np.exp(np.clip(-self.c1*ph, -700, 150)), np.exp(np.clip(self.c2*ph, -700, 150))
     def V(self, ph):
-        return -2*self.V0/self._D(ph)
+        e1, e2 = self._e(ph)
+        return -2*self.V0/(e1 + e2)
     def Vp(self, ph):
-        D = self._D(ph); D1 = -self.c1*np.exp(-self.c1*ph) + self.c2*np.exp(self.c2*ph)
+        e1, e2 = self._e(ph)
+        D = e1 + e2; D1 = -self.c1*e1 + self.c2*e2
         return 2*self.V0*D1/D**2
     def Vpp(self, ph):
-        D = self._D(ph); D1 = -self.c1*np.exp(-self.c1*ph) + self.c2*np.exp(self.c2*ph)
-        D2 = self.c1**2*np.exp(-self.c1*ph) + self.c2**2*np.exp(self.c2*ph)
+        e1, e2 = self._e(ph)
+        D = e1 + e2; D1 = -self.c1*e1 + self.c2*e2
+        D2 = self.c1**2*e1 + self.c2**2*e2
         return 2*self.V0*(D2/D**2 - 2*D1**2/D**3)
 
 

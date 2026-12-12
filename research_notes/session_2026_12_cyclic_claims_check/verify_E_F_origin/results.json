@@ -1,0 +1,22 @@
+{
+ "overall_verdict": "CONFIRMED_WITH_CAVEAT",
+ "rule": "see declared.json (written before any calculation or lookup)",
+ "per_claim": {
+  "N1": {"checker": "PARTLY_TRUE", "verifier": "PARTLY_TRUE", "route": "de Sitter instanton action pi/(G H^2); B = 236.87, 1.029e78, B = 1 at 9.55e18 GeV; Vilenkin gr-qc/0204061 read"},
+  "N2": {"checker": "PARTLY_TRUE", "verifier": "PARTLY_TRUE", "route": "own energies; algebraic minimum of E^2; CPL turnaround by root and quadrature", "caveat": "checker used Omega_m = 0.319 (not 0.315) for the CPL case without saying so in the summary: 159.5 and 81 189 Gyr; with 0.315 it is 157.5 and 80 169 Gyr"},
+  "N3": {"checker": "PARTLY_TRUE", "verifier": "PARTLY_TRUE", "route": "closed-form hypergeometric and ODE in conformal time", "caveat": "95.27 % includes radiation; matter plus Lambda only gives 95.53 % (particle horizon 47.0 Gly)"},
+  "N4": {"checker": "PARTLY_TRUE", "verifier": "PARTLY_TRUE", "route": "Misner-Sharp mass by sympy, slope matching on the time-symmetric slice, free-fall times; Hsu-Reeb and Marolf read"},
+  "N5": {"checker": "TRUE", "verifier": "TRUE", "caveat": "TRUE as arithmetic only; 'at most' holds for a weakly gravitating system in flat space (see L7)"},
+  "N6": {"checker": "TRUE", "verifier": "TRUE"},
+  "L1": {"checker": "TRUE", "verifier": "TRUE"},
+  "L2": {"checker": "PARTLY_TRUE", "verifier": "PARTLY_TRUE", "route": "rank of delay matrix for k sinusoids (2, 4, 6); Henon correlation dimension 1.18 for m = 2..6; unstable modes of a linear delay loop grow as tau/pi"},
+  "L3": {"checker": "PARTLY_TRUE", "verifier": "PARTLY_TRUE"},
+  "L4": {"checker": "PARTLY_TRUE", "verifier": "PARTLY_TRUE"},
+  "L5": {"checker": "PARTLY_TRUE", "verifier": "PARTLY_TRUE"},
+  "L6": {"checker": "PARTLY_TRUE", "verifier": "PARTLY_TRUE", "caveat": "field above the Schwinger value is not by itself a discharge criterion (proton surface: 1537 Schwinger fields); the energetic criterion holds, but the throat is 0.085 Planck lengths"},
+  "L7": {"checker": "PARTLY_TRUE", "verifier": "PARTLY_TRUE", "caveat": "'decisive and undisputed' is too strong: the mass bound is mathematics inside classical Einstein-Maxwell theory, applied at 0.085 Planck lengths, and only for a charged particle; the key finding on VIP-2 is harsher than the evidence (later limits not found on arXiv by either side)"},
+  "L8": {"checker": "NOT_CHECKABLE", "verifier": "NOT_CHECKABLE (AI part); physics part PARTLY_TRUE"},
+  "L9": {"checker": "PARTLY_TRUE", "verifier": "PARTLY_TRUE", "caveat": "both checkers also omit: Tipler Omega Point (from memory), string gas cosmology (arXiv 0808.0746) as a published mechanism for three large dimensions"}
+ },
+ "files": ["declared.json", "v_numbers.py", "v_numbers.json", "v_takens.py", "v_takens.json", "v_charged.py", "v_charged.json", "lit_quotes.json", "fetch_abs.py", "fetch_pdf.sh", "search_arxiv.py"]
+}
