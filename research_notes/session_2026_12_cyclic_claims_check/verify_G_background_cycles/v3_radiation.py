@@ -32,12 +32,15 @@ for name, pot in pots():
     res = {}
     for G0 in (0.0, 0.03, 0.3, 3.0, 30.0):
         m = Model(pot, Gamma0=G0, Gpow=2); y0 = m.bounce_state(2.5)
-        cyc = m.run(y0, 8, **KW); rows = table(m, cyc, y0)
+        cyc = m.run(y0, 8, method='DOP853', rtol=1e-12, atol=1e-15, t_max=3e5); rows = table(m, cyc, y0)   # rho_r is regenerated at each bounce: absolute floor 1e-15 is enough
         rec = {'Delta_N per cycle': [r.get('Delta_N') for r in rows], 'rho_r/rho_c at bounce': [r.get('rho_r_b', 0)/12.0 if 'rho_r_b' in r else None for r in rows],
                'n_phidot_zero': [r.get('n_phidot_zero') for r in rows], 'status': rows[-1].get('status', 'ok'),
                'max_abs_residual': max(r.get('max_abs_residual', 0) for r in rows)}
         # radiation fraction and e-folds of radiation domination in the last full cycle
-        s1, s2 = cyc[-1] if cyc[-1][1] is not None and cyc[-1][1].status == 1 else cyc[-2]
+        good = [c for c in cyc if c[1] is not None and c[1].status == 1]
+        if not good:
+            res['Gamma0=%g' % G0] = rec; continue
+        s1, s2 = good[-1]
         Y = s1.y; E, EP = m.E_EP(Y)
         frac = Y[4]/np.maximum(E, 1e-300)
         dom = frac > 0.5
