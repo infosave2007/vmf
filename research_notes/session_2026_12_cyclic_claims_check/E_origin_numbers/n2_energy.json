@@ -1,0 +1,156 @@
+{
+ "inputs": {
+  "c": 299792458.0,
+  "G": 6.6743e-11,
+  "hbar": 1.0545718176461565e-34,
+  "kB": 1.380649e-23,
+  "m_p_kg": 1.67262192595e-27,
+  "m_P_kg": 2.1764343427178984e-08,
+  "l_P_m": 1.6162550244237053e-35,
+  "t_P_s": 5.391246448313604e-44,
+  "m_P_GeV": 1.2208901285838957e+19,
+  "M_Pl_reduced_GeV": 2.4353234600842885e+18,
+  "H0_km_s_Mpc": 67.4,
+  "H0_SI": 2.1842852410855023e-18,
+  "Omega_m": 0.315,
+  "Omega_r": 9.208952509452375e-05,
+  "Omega_L": 0.6849079104749055,
+  "rho_c_kg_m3": 8.532855163739318e-27,
+  "R_H_m": 1.3724968349418282e+26,
+  "R_H_Gly": 14.507302992296575,
+  "Gyr_s": 3.15576e+16,
+  "ly_m": 9460730472580800.0,
+  "L_sun_W": 3.828e+26,
+  "age_s": 4.3549488e+17
+ },
+ "energies": {
+  "dark_energy_density_J_m3": 5.252522991200094e-10,
+  "dark_energy_density_kg_m3": 5.844220000581704e-27,
+  "dark_energy_inside_J": {
+   "Hubble radius c/H0": 5.688406528846256e+69,
+   "event horizon 16.68 Gly": 8.644514506838789e+69,
+   "particle horizon 46.13 Gly": 1.8292188734391484e+71
+  },
+  "Hubble_sphere_dark_energy_for_other_inputs_J": {
+   "H0=67.4, Omega_L=0.685": 5.6891713654728646e+69,
+   "H0=67.4, Omega_L=0.6847": 5.6866797575755764e+69,
+   "H0=67.66, Omega_L=0.6889": 5.699575774053716e+69,
+   "H0=67.7, Omega_L=0.69": 5.705303637185977e+69,
+   "H0=70.0, Omega_L=0.7": 5.597812409238994e+69,
+   "H0=67.4, Omega_L=0.69": 5.730698163760987e+69
+  },
+  "closed_form_Omega_L_c5_over_2GH0_J": 5.6884065288462564e+69,
+  "brains_8e9_x_20W_x_13.8Gyr_J": 6.96791808e+28,
+  "stars_2e22_x_Lsun_x_13.8Gyr_J": 3.33414880128e+66,
+  "fractions_vs_claimed_5.69e69": {
+   "brains": 1.2245901722319857e-41,
+   "stars": 0.0005859663974130053,
+   "stars_percent": 0.05859663974130053
+  },
+  "fractions_vs_recomputed": {
+   "Hubble radius c/H0": {
+    "brains": 1.2249332119048213e-41,
+    "stars_percent": 0.05861305418964571
+   },
+   "event horizon 16.68 Gly": {
+    "brains": 8.060508284748193e-42,
+    "stars_percent": 0.038569532142520103
+   },
+   "particle horizon 46.13 Gly": {
+    "brains": 3.8092314600381785e-43,
+    "stars_percent": 0.0018227172536282687
+   }
+  },
+  "brains_realistic_3e5yr_J": 1.5147648e+24,
+  "brains_cumulative_1.1e11_people_x_50yr_J": 3.471336e+21,
+  "implied_luminosity_density_Lsun_per_Mpc3": {
+   "2e22 stars spread over Hubble sphere": 54257398567.54811,
+   "2e22 stars spread over observable universe": 1687267416.3348088,
+   "observed bolometric today (from memory, order of magnitude)": 300000000.0
+  },
+  "EBL_energy_density_J_m3_from_memory_100nW_m2_sr": 4.1916900439033635e-15,
+  "EBL_over_dark_energy_density": 7.980336403907197e-06,
+  "CMB_energy_density_J_m3": 4.1748009197940686e-14,
+  "CMB_over_dark_energy_density": 7.948182096086764e-05
+ },
+ "physics": {
+  "deceleration_parameter_q0": -0.527315820949811,
+  "rho_plus_3p_today_in_units_of_rho_c": -1.054631641899622,
+  "extra_dust_to_cancel_acceleration_today_in_rho_c": 1.054631641899622,
+  "that_extra_dust_inside_Hubble_sphere_kg": 9.7458076454127e+52,
+  "that_extra_dust_inside_Hubble_sphere_J": 8.759095092287535e+69,
+  "ratio_to_brain_energy": 1.2570605727166551e+41,
+  "starlight_claim_as_fraction_of_critical_energy_in_Hubble_sphere": 0.0004014454447158265,
+  "change_of_rho_plus_3p_if_that_mass_became_radiation_in_rho_c": 0.0004014454447158265,
+  "brain_energy_as_fraction_of_critical_energy_in_Hubble_sphere": 8.389664466370458e-42,
+  "forward_integrations": {
+   "flat LCDM": {
+    "Omega_m": 0.315,
+    "Omega_K": 0.0,
+    "w0": -1.0,
+    "wa": 0.0,
+    "turnaround_in_Gyr_from_now": null,
+    "note": "a reached 1e6 at t = 241.0 Gyr, expansion never stops"
+   },
+   "closed LCDM, Omega_K=-0.002, constant Lambda": {
+    "Omega_m": 0.315,
+    "Omega_K": -0.002,
+    "w0": -1.0,
+    "wa": 0.0,
+    "turnaround_in_Gyr_from_now": null,
+    "note": "a reached 1e6 at t = 240.7 Gyr, expansion never stops"
+   },
+   "closed LCDM, Omega_K=-0.05, constant Lambda": {
+    "Omega_m": 0.315,
+    "Omega_K": -0.05,
+    "w0": -1.0,
+    "wa": 0.0,
+    "turnaround_in_Gyr_from_now": null,
+    "note": "a reached 1e6 at t = 233.0 Gyr, expansion never stops"
+   },
+   "closed, Omega_K=-0.002, CPL w0=-0.752 wa=-0.86 (repo R3)": {
+    "Omega_m": 0.319,
+    "Omega_K": -0.002,
+    "w0": -0.752,
+    "wa": -0.86,
+    "turnaround_in_Gyr_from_now": 81188.88751478659,
+    "a_at_turnaround": 159.49999894038947
+   },
+   "flat, CPL w0=-0.752 wa=-0.86 (repo R2)": {
+    "Omega_m": 0.319,
+    "Omega_K": 0.0,
+    "w0": -0.752,
+    "wa": -0.86,
+    "turnaround_in_Gyr_from_now": null,
+    "note": "no turnaround within 300000 Gyr; a_end = 675"
+   },
+   "closed dust only, Omega_m=1.002 Omega_K=-0.002": {
+    "Omega_m": 1.002,
+    "Omega_K": -0.002,
+    "w0": -1.0,
+    "wa": 0.0,
+    "turnaround_in_Gyr_from_now": 255277.67270993913,
+    "a_at_turnaround": 500.9999940131473
+   }
+  },
+  "repo_R3_turnaround_Gyr": 81178.12782583038,
+  "analytic_a_max_dust_plus_curvature_Om_over_absOk": 159.5,
+  "CPL_w_at_a=3": 0.968,
+  "CPL_w_at_a=159.5": 135.558,
+  "constant_Lambda_recollapse_critical_Omega_L": {
+   "Omega_m=0.315": 0.0,
+   "Omega_m=1.5": 0.008665856025717861,
+   "Omega_m=2": 0.04188906600158182,
+   "Omega_m=5": 0.5629984151136201
+  },
+  "numeric_check_of_criterion": {
+   "Om=0.315, OL=+1e-4": false,
+   "Om=0.315, OL=-1e-3": true,
+   "Om=2, OL=0.9*crit": true,
+   "Om=2, OL=1.1*crit": false,
+   "Om=0.315, OL=0.687 (Omega_K=-0.002)": false
+  },
+  "flat_negative_Lambda_same_magnitude_turnaround_a": 0.7718625929966068,
+  "note_negative_Lambda": "a < 1: such a universe would already have turned around; shown only to illustrate the sign that is needed"
+ }
+}

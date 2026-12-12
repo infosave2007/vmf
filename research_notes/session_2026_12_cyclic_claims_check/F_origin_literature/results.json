@@ -1,0 +1,23 @@
+{
+ "group": "L (literature and concepts)",
+ "date": "2026-12-12",
+ "verdicts": {
+  "L1": {"verdict": "TRUE", "note": "Vilenkin 1982 (Phys. Lett. B117, 25) and Hartle-Hawking 1983 (Phys. Rev. D28, 2960) confirmed through the reference list of arXiv gr-qc/0204061; 'nothing' there means a state with no classical space and time; Hartle-Hawking is the no-boundary proposal, not tunnelling in the strict sense"},
+  "L2": {"verdict": "PARTLY_TRUE", "note": "theorem exists and is stated correctly in spirit; it reconstructs an existing d-dimensional state space and does not create dimensions; own check: Lorenz correlation dimension saturates at 2.0-2.07 for m >= 4; the correct statement for a delay loop is the infinite-dimensional phase space of a delay equation (Kaplan-Yorke dimension 2.15, 3.61, 6.65, 10.15 for delay 17, 30, 60, 100)"},
+  "L3": {"verdict": "PARTLY_TRUE", "note": "D_S = 4.02 +- 0.1 at large and 1.80 +- 0.25 at small diffusion time (hep-th/0505113); the running variable is a fictitious diffusion time (scale), not cosmic time; later CDT work gives about 3/2; same flow in asymptotic safety and Horava gravity; nothing quantitative for NVG"},
+  "L4": {"verdict": "PARTLY_TRUE", "note": "n > 3 excluded by theorem (own check: U'' proportional to 4 - n), n < 3 only by conjecture; 1e-20 m holds for Standard Model fields, gravity is tested directly only to 52 micrometres; 'ended at 1e-43 s' is an assertion"},
+  "L5": {"verdict": "PARTLY_TRUE", "note": "95.3 % by volume in LCDM with the repo's verified horizons; conditional on a constant Lambda; no event horizon if dark energy decays (repo verify_horizon report, line 44)"},
+  "L6": {"verdict": "PARTLY_TRUE", "note": "semi-closed worlds exist in classical GR; the friedmon is Markov and Frolov 1970-1971, the 1966-1967 paper is about maximons; mass e/sqrt(G) = 1.86e-9 kg, 2.0e21 electron masses; not static inside, quantum-unstable to Schwinger discharge"},
+  "L7": {"verdict": "PARTLY_TRUE", "note": "none of the three is a theorem for a semi-closed world; (1) and (2) are contested in the fetched reviews; (3) is correct logic only if the internal states are different and orthogonal, and does not apply to a single seed particle"},
+  "L8": {"verdict": "NOT_CHECKABLE", "note": "physics half is PARTLY_TRUE; the AI-architecture half cannot be checked here (repositories not available)"},
+  "L9": {"verdict": "PARTLY_TRUE", "note": "main references are covered; omissions listed in the report"}
+ },
+ "files": {"declared": "declared.json", "own_calculations": ["own_checks.py", "own_checks.json"], "literature_quotes": "literature_evidence.json",
+           "fetch_scripts": ["fetch_abs.py", "search_arxiv.py", "fetch_src.py", "extract_quotes.py"], "downloads": "lit/ (gitignored, parsed abstracts only; raw sources removed after quoting)"},
+ "arxiv_ids_read": ["hep-th/0505113", "0902.3657", "gr-qc/9702052", "0810.4886", "0706.3239", "hep-th/0203101", "hep-th/9310101", "hep-th/9412159", "hep-th/9412131", "0901.3156", "1412.8366",
+                    "0907.5201", "1804.04446", "2303.08802", "gr-qc/0204061", "gr-qc/9812027", "1011.3706", "1012.1268", "1012.1305", "hep-th/0612185", "gr-qc/9404011", "hep-th/0208013", "gr-qc/9210011",
+                    "1808.04596", "2111.03332", "2503.14738", "1705.05417", "hep-th/0103019", "0908.1265", "2002.11761", "1504.04215", "hep-th/9905177", "1411.2854", "2002.08950", "2004.06738",
+                    "hep-th/9501106", "0706.2050", "1007.0587", "hep-th/0508202", "1304.3803", "2010.03575", "1210.0232", "1607.01721", "1510.05843", "1010.5938", "2107.13021", "2102.10874",
+                    "astro-ph/0208133", "1003.5914", "1102.3434", "gr-qc/0512034", "2006.06872", "1808.01740", "1909.09672", "1010.5788", "1908.05202", "2010.03218", "hep-ph/9803315", "2609.35222",
+                    "2501.02359", "2507.10649", "2212.02447", "hep-th/0610051", "1411.7712", "astro-ph/9712189", "gr-qc/0110012", "hep-th/0111030", "1904.08022", "astro-ph/9902189"]
+}

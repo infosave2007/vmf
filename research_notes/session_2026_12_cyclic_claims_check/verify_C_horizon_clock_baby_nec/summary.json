@@ -1,0 +1,23 @@
+{
+  "group": "C_horizon_clock_baby_nec",
+  "role": "adversarial verifier",
+  "overall": "CONFIRMED_WITH_CAVEAT",
+  "per_claim": {
+    "C1": {"checker": "PARTLY_TRUE", "verifier": "CONFIRMED_WITH_CAVEAT", "numbers": "S = 2.2654e122 k_B = 3.2683e122 bits (H0 67.4); 2.1003e122 k_B (H0 70); fraction 1.3684e-18; event horizon 2.994e122 now, 3.307e122 asymptotic; like-for-like fraction 4.0e-20 to 4.3e-20 (checker: 3.5e-20)", "files": ["v1_horizon_numeric.json", "v1b_fraction.json"]},
+    "C2": {"checker": "TRUE", "verifier": "CONFIRMED", "numbers": "finite difference along numerical LCDM history: 3.6371e61 bits per Planck time (H0 67.4), 3.5020e61 (H0 70); relative difference to closed formula 1.7e-8", "files": ["v1_horizon_numeric.json"]},
+    "C3": {"checker": "PARTLY_TRUE", "verifier": "CONFIRMED", "numbers": "repo 3.8488e61, external 3.6371e61, ratio 0.945 = 3(1+w)", "files": ["v3_channels.json"]},
+    "C4": {"checker": "TRUE", "verifier": "CONFIRMED", "numbers": "rate 7.37e60 at a=2, 6.41e58 at a=10, 6.7e52 at a=1000 bits per Planck time; S tends to 3.307e122 k_B", "files": ["v1_horizon_numeric.json"]},
+    "C5": {"checker": "PARTLY_TRUE", "verifier": "CONFIRMED_WITH_CAVEAT", "note": "all quotes found in my own fetch; verdict is on the soft side: the universality sentence is contradicted by a published fully autonomous quantum clock model", "files": ["v_lit_quotes.json"]},
+    "C6": {"checker": "PARTLY_TRUE", "verifier": "CONFIRMED", "files": ["v_lit_quotes.json"]},
+    "C7": {"checker": "PARTLY_TRUE", "verifier": "CONFIRMED_WITH_CAVEAT", "numbers": "M_H = 0.6948 M_sun; N = 23.76 with entropy factor, 24.68 without; repo setting 23.73; hilltop 4.57e-18 e-folds, m/H = 9.82e18", "files": ["v7_baby_efolds.json"]},
+    "C8": {"checker": "PARTLY_TRUE", "verifier": "CONFIRMED", "numbers": "numerical Task K background: a_b = 2.309162, 2.212681, 2.202801, 2.201810, 2.201700 km; effective rho+p > 0 on the whole trajectory; effective rho+3p changes sign at x = 1", "files": ["v8_closed_bounce_numeric.json", "v9_johnson_and_hayward.json", "v_lit_quotes.json"]},
+    "C9": {"checker": "TRUE", "verifier": "CONFIRMED_WITH_CAVEAT", "numbers": "qdeco-bench 0.3.0 and 0.3.2, regbh-bench 0.1.0 and 0.2.0; sha256 match; coefficients 1/(64 pi), 1/(32 pi) derived independently; chi_eff(-1) = -3/2, factor 9/4", "files": ["v9_pypi_read.json", "v9_johnson_and_hayward.json"]}
+  },
+  "checker_errors_found": [
+    "C1: like-for-like fraction 3.5e-20 is about 17 percent low (mixes the 1.2e103 k of the source with a different event-horizon radius); consistent routes give 4.0e-20 to 4.3e-20",
+    "C1: not mentioned that the repo's own horizon verifier made the same mixed comparison (verify_horizon/REPORT_RU.md:38)",
+    "C7: 'cites it in exactly that context' is stronger than the fetched text; the 24.7 reconstruction is a hypothesis",
+    "C9: '0.3.1 was never on PyPI' cannot be proven from the JSON API"
+  ],
+  "verdict_changes": "none"
+}

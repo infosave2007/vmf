@@ -1,0 +1,26 @@
+{
+ "group": "A_cyclic_recurrence",
+ "role": "adversarial verifier",
+ "overall": "CONFIRMED_WITH_CAVEAT",
+ "verdict_labels": {"A1": ["PARTLY_TRUE", "PARTLY_TRUE"], "A2": ["PARTLY_TRUE", "PARTLY_TRUE"], "A3": ["TRUE", "TRUE"],
+                    "A4": ["PARTLY_TRUE", "PARTLY_TRUE"], "A5": ["TRUE", "TRUE"], "A6": ["PARTLY_TRUE", "PARTLY_TRUE"]},
+ "format_of_verdict_labels": "[checker, verifier]",
+ "decisive_numbers_reproduced_by_another_route": {
+  "table A3 (decimal, series)": "gamma 4.9787068e-2, 3.0590232e-7, 6.7141843e-79; S*/dS 1.0523957, 1.00000030590, 1+6.71e-79; regions 20.0855, 3.2690174e6, 1.4893842e78",
+  "paper e-folds": "gamma(67.6) = 8.4155e-89, gamma(70) = 6.2829e-92, e^210 = 1.5916e91, (1e28/0.004)^3 = 1.5625e91, ln = 69.994",
+  "dilution, discrete objects MC": "fraction 0.47253 / 0.22328 / 0.05009 versus exp(-3 dN) 0.47237 / 0.22313 / 0.04979 for dN = 0.25 / 0.5 / 1",
+  "particle horizon (own integration, h = 0.705, omega_m = 0.136)": "R = 46.66 Glyr, V = 3.604e80 m^3 (paper 3.65 +- 0.10 e80), V_obs/V_Hubble = 38.1 ... 38.6; one Hubble volume holds 7.9e102 ... 9.1e102 k",
+  "closed bounce, free 3-variable evolution": "|net dN| <= 9.3e-13 per lap for x_b = 10, 1e2, 1e4",
+  "closed bounce, quadrature": "N_exp = 51.9656, 53.5757, 54.9622 for x_b = 1.37e45, 3.43e46, 5.49e47 (= ln(x_b)/2)"
+ },
+ "new_results_not_in_the_checker_files": [
+  "With entropy production integrated dynamically (bulk viscosity) the net dN bounce-to-bounce is NEGATIVE: -7.8e-3 ... -5.5e-5 per lap; a_b falls towards ell, a_max grows by 0.09 ... 1.0 e-folds per lap; a_b^2 x_b/(1+x_b) = 1 to 4e-12.",
+  "Bound for any matter with w >= 0 at the bounce: a_b < sqrt(3) ell, so the sum of all net e-folds bounce-to-bounce is < 0.55 (radiation: < 0.35).",
+  "Conformal time of half a lap is 0.756 pi (x_b = 10) ... 0.999999999997 pi (x_b = 1.37e45): light reaches the antipode in half a lap; there is no permanent 'beyond the horizon'. At x = 1 the 3-sphere still holds 1.2e34 ... 1.1e36 Hubble volumes, so the checker's wording 'no beyond the horizon' needs the word 'permanent'.",
+  "At fixed H the recurrence of A2 also holds in the closed Tolman universe with gamma = 1/(1+delta) < 1 (0.994 for delta = 6e-3, 1.3e-15 for delta = 7.8e14) although the number of past laps stays finite (1.3e4 and 2.2). So gamma < 1 in this bookkeeping does not by itself remove the Tolman limit.",
+  "Tolman, Phys. Rev. 38, 1758 (1931) is cited in the fetched reference lists of 1705.06647 and 2110.15380: the year in the external text is supported; the checker left it as 'from memory'.",
+  "2108.07101 v2 contains the authors' reply on geodesic completeness (Higgs-like scalar, their Ref. [21]); the checker quoted only the critics.",
+  "The baseball paragraph of 1904.08022 (1e28 cm from about 10 cm) implies 62 e-folds, so the paper's own numbers span 62 ... 70, not 67.6 ... 70."
+ ],
+ "files": ["declared.json", "v1_table_recurrence.py/.json", "v2_dilution_census.py/.json", "v3_closed_bounce.py/.json", "lit_notes_verify.json", "lit/ (gitignored)"]
+}

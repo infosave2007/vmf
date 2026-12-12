@@ -26,7 +26,7 @@ class Cusc:
             Upp = sp.diff(U, u, 2)
             den = 3*mu**4 - 2*Upp
             g = 3*mu**2/den                    # du/dt = g * (phidot^2 + 2 rho_sigma)
-            dchidu = sp.Integer(1)
+            dchidu = sp.Integer(1) + 0*u
         elif kind == 'repo':
             Hm = sp.Float(p['Hm'])
             rc = 12*Hm**2
@@ -36,6 +36,15 @@ class Cusc:
             Upp = sp.simplify(3*mu**2*sp.diff(H, u)/dchidu)
             den = 3*mu**4/(1 - sp.cos(u))
             g = 1/(2*Hm) + 0*u
+        elif kind == 'cos':
+            # periodic potential with negative minima (bounces) and negative maxima (turnarounds); demonstration for D6
+            Ubar, Uamp, chi0 = sp.Float(p['Ubar']), sp.Float(p['Uamp']), sp.Float(p['chi0'])
+            U = -Ubar + Uamp*(1 - sp.cos(u/chi0))
+            H = sp.diff(U, u)/(3*mu**2)
+            Upp = sp.diff(U, u, 2)
+            den = 3*mu**4 - 2*Upp
+            g = 3*mu**2/den
+            dchidu = sp.Integer(1) + 0*u
         else:
             raise ValueError(kind)
         h1 = sp.diff(H, u)*g                   # Hdot = h1(u) * S,  S = phidot^2 + 2 rho_sigma

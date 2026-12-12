@@ -1,0 +1,189 @@
+{
+ "inputs": {
+  "c": 299792458.0,
+  "G": 6.6743e-11,
+  "hbar": 1.0545718176461565e-34,
+  "kB": 1.380649e-23,
+  "m_p_kg": 1.67262192595e-27,
+  "m_P_kg": 2.1764343427178984e-08,
+  "l_P_m": 1.6162550244237053e-35,
+  "t_P_s": 5.391246448313604e-44,
+  "m_P_GeV": 1.2208901285838957e+19,
+  "M_Pl_reduced_GeV": 2.4353234600842885e+18,
+  "H0_km_s_Mpc": 67.4,
+  "H0_SI": 2.1842852410855023e-18,
+  "Omega_m": 0.315,
+  "Omega_r": 9.208952509452375e-05,
+  "Omega_L": 0.6849079104749055,
+  "rho_c_kg_m3": 8.532855163739318e-27,
+  "R_H_m": 1.3724968349418282e+26,
+  "R_H_Gly": 14.507302992296575,
+  "Gyr_s": 3.15576e+16,
+  "ly_m": 9460730472580800.0,
+  "L_sun_W": 3.828e+26,
+  "age_s": 4.3549488e+17
+ },
+ "static_table": {
+  "brain 15 cm": {
+   "L_m": 0.15,
+   "round_trip_s": 1.0006922855944562e-09,
+   "round_trip_yr": 3.1710025020738466e-17,
+   "cycles_in_13.8_Gyr": 4.351936017387168e+26,
+   "claimed_time": "1 ns",
+   "claimed_cycles": 4.4e+26,
+   "ratio_recomputed_over_claimed": 0.9890763675879927
+  },
+  "Earth 12740 km": {
+   "L_m": 12740000.0,
+   "round_trip_s": 0.08499213145648914,
+   "round_trip_yr": 2.69323812509472e-09,
+   "cycles_in_13.8_Gyr": 5.12394350555789e+18,
+   "claimed_time": "0.085 s",
+   "claimed_cycles": 5.1e+18,
+   "ratio_recomputed_over_claimed": 1.0046948050113509
+  },
+  "Milky Way 1e5 ly": {
+   "L_m": 9.4607304725808e+20,
+   "round_trip_s": 6311520000000.0,
+   "round_trip_yr": 200000.0,
+   "cycles_in_13.8_Gyr": 69000.0,
+   "claimed_time": "2e5 yr",
+   "claimed_cycles": 69000,
+   "ratio_recomputed_over_claimed": 1.0
+  },
+  "Laniakea 520 Mly (literature diameter, from memory)": {
+   "L_m": 4.919579845742016e+24,
+   "round_trip_s": 3.2819904e+16,
+   "round_trip_yr": 1040000000.0,
+   "cycles_in_13.8_Gyr": 13.26923076923077,
+   "claimed_time": "1 Gyr",
+   "claimed_cycles": 13.8,
+   "ratio_recomputed_over_claimed": 0.9615384615384616
+  },
+  "Laniakea 500 Mly (to get exactly 1 Gyr)": {
+   "L_m": 4.7303652362904e+24,
+   "round_trip_s": 3.15576e+16,
+   "round_trip_yr": 1000000000.0,
+   "cycles_in_13.8_Gyr": 13.8,
+   "claimed_time": "1 Gyr",
+   "claimed_cycles": 13.8,
+   "ratio_recomputed_over_claimed": 1.0
+  },
+  "event horizon 16.7 Gly taken as size": {
+   "L_m": 1.5799419889209934e+26,
+   "round_trip_s": 1.0540238399999999e+18,
+   "round_trip_yr": 33399999999.999996,
+   "cycles_in_13.8_Gyr": 0.4131736526946108,
+   "claimed_time": "33.4 Gyr",
+   "claimed_cycles": 0.41,
+   "ratio_recomputed_over_claimed": 1.0077406163283191
+  },
+  "event horizon, diameter 33.4 Gly (same convention as other rows)": {
+   "L_m": 3.159883977841987e+26,
+   "round_trip_s": 2.1080476799999997e+18,
+   "round_trip_yr": 66799999999.99999,
+   "cycles_in_13.8_Gyr": 0.2065868263473054,
+   "claimed_time": "-",
+   "claimed_cycles": null,
+   "ratio_recomputed_over_claimed": null
+  },
+  "observable universe 93 Gly": {
+   "L_m": 8.798479339500144e+26,
+   "round_trip_s": 5.8697136e+18,
+   "round_trip_yr": 186000000000.0,
+   "cycles_in_13.8_Gyr": 0.07419354838709677,
+   "claimed_time": "186 Gyr",
+   "claimed_cycles": 0.074,
+   "ratio_recomputed_over_claimed": 1.002615518744551
+  }
+ },
+ "static_table_with_real_ages": {
+  "Earth (4.54 Gyr)": 1.6857031532777408e+18,
+  "human brains (3e5 yr, Homo sapiens)": 9.4607304725808e+21,
+  "one brain, 80 yr life": 2.52286145935488e+18,
+  "Milky Way disc (about 13 Gyr)": 65000.0
+ },
+ "LCDM": {
+  "age_Gyr": 13.790687212426747,
+  "particle_horizon_comoving_Gly": 46.13285094592058,
+  "event_horizon_comoving_Gly": 16.67935132430263,
+  "hubble_radius_Gly": 14.507302992296575,
+  "total_conformal_span_Gly": 62.81220227022321,
+  "a_max_comoving_distance_for_round_trip_started_today_Gly": 8.339675662151315,
+  "redshift_today_of_round_trip_limit": 0.6907539994851961,
+  "redshift_today_of_event_horizon": 1.8695704866015077,
+  "round_trip_started_today_to_comoving_distance": {
+   "1e5 ly (galaxy scale, bound, no expansion inside)": {
+    "static_round_trip_Gyr": 0.0002,
+    "LCDM_round_trip_Gyr": 0.00020000137862567449,
+    "scale_factor_at_return": 1.0000137863051262,
+    "ratio_LCDM_over_static": 1.0000068931283723
+   },
+   "260 Mly (Laniakea radius)": {
+    "static_round_trip_Gyr": 0.52,
+    "LCDM_round_trip_Gyr": 0.5294937157194214,
+    "scale_factor_at_return": 1.0368577290676197,
+    "ratio_LCDM_over_static": 1.018257145614272
+   },
+   "520 Mly (Laniakea diameter)": {
+    "static_round_trip_Gyr": 1.04,
+    "LCDM_round_trip_Gyr": 1.0787074000564458,
+    "scale_factor_at_return": 1.0758819423504897,
+    "ratio_LCDM_over_static": 1.0372186539004287
+   },
+   "1 Gly": {
+    "static_round_trip_Gyr": 2.0,
+    "LCDM_round_trip_Gyr": 2.148531798205744,
+    "scale_factor_at_return": 1.1544178847852216,
+    "ratio_LCDM_over_static": 1.074265899102872
+   },
+   "4 Gly": {
+    "static_round_trip_Gyr": 8.0,
+    "LCDM_round_trip_Gyr": 11.205061033273832,
+    "scale_factor_at_return": 2.0056303535510893,
+    "ratio_LCDM_over_static": 1.400632629159229
+   },
+   "6 Gly": {
+    "static_round_trip_Gyr": 11.999999999999998,
+    "LCDM_round_trip_Gyr": 22.00026143500597,
+    "scale_factor_at_return": 3.742053164900025,
+    "ratio_LCDM_over_static": 1.8333551195838311
+   },
+   "8 Gly": {
+    "static_round_trip_Gyr": 16.0,
+    "LCDM_round_trip_Gyr": 55.82198994889116,
+    "scale_factor_at_return": 25.80326786756303,
+    "ratio_LCDM_over_static": 3.4888743718056974
+   },
+   "8.3 Gly": {
+    "static_round_trip_Gyr": 16.6,
+    "LCDM_round_trip_Gyr": 93.46233867824975,
+    "scale_factor_at_return": 220.91052564813683,
+    "ratio_LCDM_over_static": 5.6302613661596235
+   }
+  },
+  "fraction_of_observable_comoving_volume_inside_event_horizon": 0.047261400485637296,
+  "fraction_beyond_event_horizon": 0.9527385995143627,
+  "fraction_inside_round_trip_limit": 0.005907675060704662,
+  "fraction_beyond_round_trip_limit": 0.9940923249392953,
+  "past_round_trips_since_big_bang": {
+   "comoving radius = event horizon 16.7 Gly": 1.3829330064743814,
+   "comoving radius = particle horizon 46.1 Gly": 0.5,
+   "comoving radius = round-trip limit 8.34 Gly": 2.765866012948763
+  },
+  "largest_comoving_radius_with_one_full_round_trip_in_whole_history_Gly": 31.406101135111605,
+  "future_round_trips_to_event_horizon": "0 (one-way arrival only at t = infinity)",
+  "sensitivity_H0_70_Om_0.3": {
+   "particle_Gly": 45.31649716097803,
+   "event_Gly": 15.934107093271699,
+   "age_Gyr": 13.461693649934595,
+   "fraction_beyond": 0.9565275419561626,
+   "round_trip_limit_Gly": 7.967053546635849
+  }
+ },
+ "repo_comparison": {
+  "repo_event_horizon_Gly": 16.679337368069557,
+  "repo_fraction_inside": 0.047245579403154145,
+  "repo_particle_horizon_Gly": 46.1379612538995
+ }
+}

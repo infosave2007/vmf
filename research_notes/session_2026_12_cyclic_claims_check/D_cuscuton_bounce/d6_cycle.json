@@ -1,0 +1,293 @@
+{
+ "well": {
+  "t_bounce": 1.7025334468820674,
+  "H_min_after_bounce": 1.7587929402019934e-05,
+  "H_stays_positive": true,
+  "H(t=1e4)": 1.7587929402019934e-05,
+  "chi(t=1e4)": 4.664513557072456,
+  "a(1e4)/a_bounce": 6.109334647555036,
+  "late d ln a/d ln t": 0.1763861256593926,
+  "GR value for w=1": 0.3333333333333333,
+  "3H^2/rho_phi at t=1e4": 8.203240055031843e-05,
+  "w_phi(1e4)": 1.0,
+  "max residual": 3.84914669582237e-12
+ },
+ "free": {
+  "t_bounce": 3.7236697196605304,
+  "H_min_after_bounce": 1.7591580585243183e-05,
+  "H_stays_positive": true,
+  "H(t=1e4)": 1.7591580585243183e-05,
+  "chi(t=1e4)": 4.664466912230535,
+  "a(1e4)/a_bounce": 6.1293616109696165,
+  "late d ln a/d ln t": 0.17633569471385407,
+  "GR value for w=1": 0.3333333333333333,
+  "3H^2/rho_phi at t=1e4": 8.20486032728713e-05,
+  "w_phi(1e4)": 1.0,
+  "max residual": 3.750333377183779e-12
+ },
+ "analytic": "H = U'(chi)/(3 mu^2) has the sign of chi for the Gaussian, and chidot > 0 always. After the bounce chi > 0 forever, so H > 0 forever: exactly one bounce, no turnaround, no recontraction. H -> 0+ only asymptotically.",
+ "periodic_potential_demo": {
+  "parameters": {
+   "mu": 1.0,
+   "chi0": 1.0,
+   "Ubar": 0.6,
+   "Uamp": 0.2
+  },
+  "note": "U = -Ubar + Uamp (1 - cos(chi/chi0)); minima U=-Ubar at chi = 2 pi n (bounces), maxima U = -Ubar + 2 Uamp < 0 at chi = pi(2n+1) (turnarounds)",
+  "free": {
+   "n_events": 86,
+   "first_events": [
+    {
+     "t": 4.2469290095922885,
+     "type": "turnaround",
+     "ln a": 0.1770435784092077,
+     "rho_phi": 0.20000000000028895,
+     "phi": 3.337016081180273
+    },
+    {
+     "t": 8.861717602822877,
+     "type": "bounce",
+     "ln a": -0.006058469702378705,
+     "rho_phi": 0.600000000001058,
+     "phi": 7.074544609169522
+    },
+    {
+     "t": 13.476506196050519,
+     "type": "turnaround",
+     "ln a": 0.17704357840784787,
+     "rho_phi": 0.20000000000194795,
+     "phi": 10.812073137157448
+    },
+    {
+     "t": 18.091294789262186,
+     "type": "bounce",
+     "ln a": -0.006058469702584302,
+     "rho_phi": 0.6000000000016107,
+     "phi": 14.549601665139857
+    },
+    {
+     "t": 22.70608338248999,
+     "type": "turnaround",
+     "ln a": 0.17704357840290205,
+     "rho_phi": 0.20000000000861243,
+     "phi": 18.287130193128554
+    },
+    {
+     "t": 27.320871975693812,
+     "type": "bounce",
+     "ln a": -0.0060584697026264,
+     "rho_phi": 0.600000000001428,
+     "phi": 22.024658721107553
+    },
+    {
+     "t": 31.9356605689108,
+     "type": "turnaround",
+     "ln a": 0.17704357840191787,
+     "rho_phi": 0.20000000000993778,
+     "phi": 25.76218724909018
+    },
+    {
+     "t": 36.55044916212267,
+     "type": "bounce",
+     "ln a": -0.006058469702211376,
+     "rho_phi": 0.5999999999996175,
+     "phi": 29.499715777073728
+    },
+    {
+     "t": 41.1652377553404,
+     "type": "turnaround",
+     "ln a": 0.17704357840393875,
+     "rho_phi": 0.2000000000071987,
+     "phi": 33.23724430505692
+    },
+    {
+     "t": 45.78002634855636,
+     "type": "bounce",
+     "ln a": -0.006058469702752579,
+     "rho_phi": 0.600000000001077,
+     "phi": 36.97477283304232
+    },
+    {
+     "t": 50.39481494177959,
+     "type": "turnaround",
+     "ln a": 0.17704357840703738,
+     "rho_phi": 0.20000000000253398,
+     "phi": 40.712301361028665
+    },
+    {
+     "t": 55.009603534986105,
+     "type": "bounce",
+     "ln a": -0.006058469703042628,
+     "rho_phi": 0.6000000000019419,
+     "phi": 44.449829889009045
+    }
+   ],
+   "ln a at successive bounces": [
+    -0.006058469702378705,
+    -0.006058469702584302,
+    -0.0060584697026264,
+    -0.006058469702211376,
+    -0.006058469702752579,
+    -0.006058469703042628,
+    -0.006058469702620353,
+    -0.00605846970315896,
+    -0.006058469703465784,
+    -0.006058469702996824
+   ],
+   "max residual": 2.8025194402018887e-11,
+   "min den": 2.600000000019385,
+   "min chidot": 0.3529411765087578,
+   "Delta N per cycle": [
+    -2.055968242875572e-13,
+    -4.2098269315005155e-14,
+    4.150239180100712e-13,
+    -5.412024994821962e-13,
+    -2.900492346302741e-13,
+    4.2227506213965427e-13,
+    -5.386073531621349e-13,
+    -3.068240106429698e-13,
+    4.689599403251421e-13
+   ]
+  },
+  "well": {
+   "n_events": 86,
+   "first_events": [
+    {
+     "t": 3.449576197532062,
+     "type": "turnaround",
+     "ln a": 0.13399366470250207,
+     "rho_phi": 0.1999999999988971,
+     "phi": 2.940073437150414
+    },
+    {
+     "t": 8.054385415752998,
+     "type": "bounce",
+     "ln a": -0.048954747405446586,
+     "rho_phi": 0.6000000000021072,
+     "phi": 6.674346896789474
+    },
+    {
+     "t": 12.669172571900376,
+     "type": "turnaround",
+     "ln a": 0.13414725139341135,
+     "rho_phi": 0.19999999999845486,
+     "phi": 10.41187468738434
+    },
+    {
+     "t": 17.28396116186693,
+     "type": "bounce",
+     "ln a": -0.048954796668418066,
+     "rho_phi": 0.5999999999942967,
+     "phi": 14.149403214310436
+    },
+    {
+     "t": 21.898749755090666,
+     "type": "turnaround",
+     "ln a": 0.13414725143180042,
+     "rho_phi": 0.20000000001262924,
+     "phi": 17.886931742298714
+    },
+    {
+     "t": 26.513538348283138,
+     "type": "bounce",
+     "ln a": -0.0489547966708468,
+     "rho_phi": 0.6000000000020905,
+     "phi": 21.624460270273417
+    },
+    {
+     "t": 31.128326941497658,
+     "type": "turnaround",
+     "ln a": 0.13414725143238362,
+     "rho_phi": 0.20000000001179669,
+     "phi": 25.36198879825548
+    },
+    {
+     "t": 35.74311553470381,
+     "type": "bounce",
+     "ln a": -0.048954796670158174,
+     "rho_phi": 0.5999999999994371,
+     "phi": 29.099517326236505
+    },
+    {
+     "t": 40.357904127931384,
+     "type": "turnaround",
+     "ln a": 0.13414725142641445,
+     "rho_phi": 0.20000000001971502,
+     "phi": 32.83704585422526
+    },
+    {
+     "t": 44.972692721126464,
+     "type": "bounce",
+     "ln a": -0.04895479667105481,
+     "rho_phi": 0.6000000000019996,
+     "phi": 36.574574382201156
+    },
+    {
+     "t": 49.587481314343684,
+     "type": "turnaround",
+     "ln a": 0.13414725144271056,
+     "rho_phi": 0.19999999999861084,
+     "phi": 40.31210291018347
+    },
+    {
+     "t": 54.20226990755377,
+     "type": "bounce",
+     "ln a": -0.04895479666859391,
+     "rho_phi": 0.5999999999939808,
+     "phi": 44.04963143816527
+    }
+   ],
+   "ln a at successive bounces": [
+    -0.048954747405446586,
+    -0.048954796668418066,
+    -0.0489547966708468,
+    -0.048954796670158174,
+    -0.04895479667105481,
+    -0.04895479666859391,
+    -0.04895479667117128,
+    -0.04895479666947246,
+    -0.0489547966714042,
+    -0.04895479666972138
+   ],
+   "max residual": 3.4219304158241174e-11,
+   "min den": 2.600000000026483,
+   "min chidot": 0.35294117650526147,
+   "Delta N per cycle": [
+    -4.9262971479890894e-08,
+    -2.4287308275638964e-12,
+    6.886227699176573e-13,
+    -8.966369313689881e-13,
+    2.4608995397024103e-12,
+    -2.577368873879493e-12,
+    1.698821638917991e-12,
+    -1.931739490590445e-12,
+    1.682820549575581e-12
+   ]
+  },
+  "conclusion": "A cycle needs a cuscuton potential with alternating negative minima and negative maxima: this is put in by hand. With one barotropic component rho(a) is one to one and rho is slaved to chi, so a(t) is strictly periodic: Delta N = 0 per cycle, gamma = 1."
+ },
+ "recurrence": {
+  "gamma_from_ode": false,
+  "reason": "the reported ODE has one bounce; gamma = exp(-3 Delta N) and Delta S are separate inputs; no entropy variable, no reheating, no dark-energy phase, no turnaround exist in the ODE system",
+  "free_functions": [
+   "V(phi)",
+   "U(chi)"
+  ],
+  "parameters_reported_model": [
+   "mu (redundant: can be absorbed in chi)",
+   "U0",
+   "chi0",
+   "V parameters (at least 2)",
+   "initial data (phi, phidot or chi)",
+   "Delta N",
+   "Delta S"
+  ],
+  "NVG_quantities_in_ODE": "none (W0, lambda, l, m_A do not enter; l appears only in the 1e60 extrapolation)"
+ },
+ "bounce_scale": {
+  "H_max = U0 exp(-1/2)/(3 mu^2 chi0)": 0.1213061319425267,
+  "rho_at_bounce = U0": 0.6,
+  "Hdot_b = (r/(1-r)) (phidot_b^2/2)": "set by r = 2U0/(3 mu^4 chi0^2)",
+  "statement": "the bounce scale is set by U0 and chi0 (with mu), free numbers in Planck units; identifying H_max with c/(2 l) or c/l is an extra assumption"
+ }
+}

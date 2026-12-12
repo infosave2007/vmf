@@ -1,0 +1,76 @@
+{
+ "3H^2/|U| in terms of r": "r*x**2*exp(-x**2/2)/2",
+ "argmax x": [
+  "sqrt(2)"
+ ],
+ "max 3H^2/|U|": "r*exp(-1)",
+ "denominator/(3mu^4)": "(r*(x**2 - 1) + exp(x**2/2))*exp(-x**2/2)",
+ "denominator minimum (x = 0)": "1 - r  -> positive iff r < 1",
+ "ceiling bound": "r/e < 1/e = 0.367879",
+ "quoted: r from 0.1962": 0.5333268947436647,
+ "quoted: mu from 0.0875 and r": 0.4999982753926388,
+ "quoted: Upp(0) = r*3mu^4/2": 0.049998706551171175,
+ "quoted: phidot_b^2 from Hdot_b = 0.05714": 0.09999758683523155,
+ "quoted: note": "U0 and chi0 are fixed separately only if V(phi_b) is known: U0 - V_b = phidot_b^2/2 = 0.05, chi0^2 = U0/0.05. The set (mu=0.5, U0=0.05, chi0=1) assumes V_b = 0.",
+ "rounding band: r from 0.19615..0.19625": [
+  0.5331909806522417,
+  0.5334628088350876
+ ],
+ "own r": 0.6941552131056505,
+ "own numeric argmax, max": [
+  1.4142135623730951,
+  0.2553654318835502,
+  0.2553654318835502
+ ],
+ "grid max 3H^2/|U|": 0.25536543183657867,
+ "grid max 3H^2/rho": 0.2034191999878341,
+ "bound (r/e)/(1+r/e)": 0.20341920001763944,
+ "universal bound (1/e)/(1+1/e)": 0.2689414213699951,
+ "rho monotonic decreasing in |chi| (grid)": true,
+ "rho_max = U0 at chi = 0": [
+  0.25,
+  0.25
+ ],
+ "rho >= |U| everywhere": true,
+ "Lambert form rho = 3H^2 + U0 exp(W_b(-(H/h0)^2)/2), relative errors (b = 0 for |x|<1, -1 for |x|>1)": [
+  1.1276497965435897e-16,
+  2.6331179647983685e-16,
+  1.3640399964906399e-16,
+  2.8837235891075966e-16,
+  3.2259514843091433e-16
+ ],
+ "H(rho) two valued in sign, H^2(rho) single valued; rho(H^2) two branches meeting at |x| = 1 (max |H|)": true,
+ "low density: 3H^2/rho versus r (rho/U0) ln(U0/rho)": [
+  {
+   "x": 3.0,
+   "rho/U0": 0.011494491553090326,
+   "3H^2/rho": 0.033537369884305925,
+   "law r (rho/U0) ln(U0/rho)": 0.03563314206910137
+  },
+  {
+   "x": 4.0,
+   "rho/U0": 0.0003360875629280249,
+   "3H^2/rho": 0.0018594410934714212,
+   "law r (rho/U0) ln(U0/rho)": 0.0018659412652106797
+  },
+  {
+   "x": 5.0,
+   "rho/U0": 3.7267736769365858e-06,
+   "3H^2/rho": 3.2334901005807214e-05,
+   "law r (rho/U0) ln(U0/rho)": 3.233690854845281e-05
+  },
+  {
+   "x": 6.0,
+   "rho/U0": 1.5229982642908584e-08,
+   "3H^2/rho": 1.9029542082278926e-07,
+   "law r (rho/U0) ln(U0/rho)": 1.902954912357062e-07
+  },
+  {
+   "x": 7.0,
+   "rho/U0": 2.2897348465372e-11,
+   "3H^2/rho": 3.894106878833175e-10,
+   "law r (rho/U0) ln(U0/rho)": 3.894106881804093e-10
+  }
+ ],
+ "GR limit": "needs 3H^2/|U| >> 1; the ceiling r/e < 0.368 forbids it at every chi"
+}

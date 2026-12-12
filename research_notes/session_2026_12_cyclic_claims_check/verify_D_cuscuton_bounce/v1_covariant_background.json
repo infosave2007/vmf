@@ -1,0 +1,46 @@
+{
+ "E_tt (=0): G_tt - T_tt": "e*mu**2*s*Derivative(chi(t), t) - U(chi(t)) - V(phi(t)) - 3*Derivative(b(t), t)**2 - Derivative(phi(t), t)**2/2 + 3*Derivative(a(t), t)**2/a(t)**2 - mu**2*s*Derivative(chi(t), t)/e",
+ "chi_eq (=0)": "-Derivative(U(chi(t)), chi(t)) - 3*mu**2*s*Derivative(a(t), t)/(e*a(t))",
+ "phi_eq (=0)": "-Derivative(V(phi(t)), phi(t)) - Derivative(phi(t), (t, 2)) - 3*Derivative(a(t), t)*Derivative(phi(t), t)/a(t)",
+ "constraint: 3H^2 - (phidot^2/2 + V + U + 3 bdot^2) residual": "chidot*mu**2*s*(e**2 - 1)/e",
+ "cuscuton kinetic term in T_tt": "absent (2 X P_X - P = U): the sqrt(X) term carries no energy density",
+ "chi_eq cleaned": "-3*H*mu**2*s/e - Up",
+ "U' =": "-3*H*mu**2*s/e",
+ "U' with s=-1, e=+1": "3*H*mu**2",
+ "Hdot from Einstein eqs =": "(-chidot*mu**2*s - e*(6*bdot**2 + phidot**2))/(2*e)",
+ "shear eq (=0)": "9*H*bdot + 3*bddot",
+ "shear eq solved: bddot =": "-3*H*bdot",
+ "Hdot general (s, e)": "Upp*(6*bdot**2 + phidot**2)/(-2*Upp + 3*mu**4*s**2)",
+ "chidot general (s, e)": "3*e*mu**2*s*(6*bdot**2 + phidot**2)/(2*Upp - 3*mu**4*s**2)",
+ "residual Hdot - Upp S/(3mu^4 - 2Upp), s=-1 e=+1": "0",
+ "residual chidot - 3mu^2 S/(3mu^4 - 2Upp), s=-1 e=+1": "0",
+ "residual U' - 3 mu^2 H, s=-1 e=+1": "0",
+ "branches": {
+  "s=-1,e=-1": {
+   "U'": "-3*H*mu**2",
+   "Hdot": "-Upp*(6*bdot**2 + phidot**2)/(2*Upp - 3*mu**4)",
+   "chidot": "3*mu**2*(6*bdot**2 + phidot**2)/(2*Upp - 3*mu**4)",
+   "sign(chidot)=e requires": "3mu^4 - 2Upp > 0"
+  },
+  "s=-1,e=1": {
+   "U'": "3*H*mu**2",
+   "Hdot": "-Upp*(6*bdot**2 + phidot**2)/(2*Upp - 3*mu**4)",
+   "chidot": "3*mu**2*(-6*bdot**2 - phidot**2)/(2*Upp - 3*mu**4)",
+   "sign(chidot)=e requires": "3mu^4 - 2Upp > 0"
+  },
+  "s=1,e=-1": {
+   "U'": "3*H*mu**2",
+   "Hdot": "-Upp*(6*bdot**2 + phidot**2)/(2*Upp - 3*mu**4)",
+   "chidot": "3*mu**2*(-6*bdot**2 - phidot**2)/(2*Upp - 3*mu**4)",
+   "sign(chidot)=e requires": "2Upp - 3mu^4 > 0"
+  },
+  "s=1,e=1": {
+   "U'": "-3*H*mu**2",
+   "Hdot": "-Upp*(6*bdot**2 + phidot**2)/(2*Upp - 3*mu**4)",
+   "chidot": "3*mu**2*(6*bdot**2 + phidot**2)/(2*Upp - 3*mu**4)",
+   "sign(chidot)=e requires": "2Upp - 3mu^4 > 0"
+  }
+ },
+ "s=+1,e=+1: chidot": "3*mu**2*(6*bdot**2 + phidot**2)/(2*Upp - 3*mu**4)  -> positive only if 2Upp > 3mu^4, then Hdot = -Upp*(6*bdot**2 + phidot**2)/(2*Upp - 3*mu**4) < 0",
+ "d rho_m/d chi": "(-3*mu**4 + 2*Derivative(U(c_), (c_, 2)))*Derivative(U(c_), c_)/(3*mu**4)"
+}

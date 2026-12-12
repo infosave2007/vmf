@@ -1,0 +1,51 @@
+{
+  "written_before_any_calculation_or_lookup": true,
+  "role": "adversarial verifier of checker N (E_origin_numbers) and checker L (F_origin_literature)",
+  "verdict_rule_per_claim": {
+    "TRUE": "reproduced by my own calculation along a different route, or read by me in a primary source",
+    "PARTLY_TRUE": "core holds, wording wider than evidence, or a number is off",
+    "FALSE": "contradicted by my calculation or by a primary source",
+    "NOT_CHECKABLE": "cannot be tested with what is reachable here"
+  },
+  "rule_for_judging_a_checker": {
+    "agree": "my independent verdict equals the checker verdict and the decisive numbers match within the declared tolerance",
+    "tolerance_numbers": "relative 2 percent for closed-form numbers, 1 percent for LCDM integrals, exponent within 1 percent for tunnelling exponents",
+    "disagree": "my verdict differs, or a decisive number or quotation of the checker fails to reproduce, or a statement presented as read in a source is not found there",
+    "different_route_required": "LCDM horizons by closed-form hypergeometric and by ODE in conformal time (not the same quadrature as the repo); friedmon junction by Misner-Sharp mass plus embedding geometry numerics; Bekenstein numbers directly from CODATA; tunnelling exponent from de Sitter instanton action; literature re-fetched by me from arxiv.org"
+  },
+  "overall_verdict_rule": {
+    "CONFIRMED": "no checker verdict changes and no decisive number or quotation fails",
+    "CONFIRMED_WITH_CAVEAT": "no verdict flips between TRUE-side and FALSE-side, but at least one verdict should be one step harsher or softer, or a number or quotation is wrong, or memory is presented as fact",
+    "NOT_CONFIRMED": "at least one checker verdict is wrong by more than one step, or a decisive number fails beyond tolerance and changes a conclusion"
+  },
+  "claims": {
+    "N1": "Vilenkin tunnelling weight exp(-24 pi^2 M_Pl^4/V); 1e-103 at 2.4e18 GeV; 10^(-4.5e77) at 0.3 GeV; sign versus Hartle-Hawking; 'works only at Planck energy'",
+    "N2": "dark energy in horizon 5.69e69 J; brains 6.97e28 J (1.2e-41); stars 3.33e66 J (<0.06 %); is energy the right criterion",
+    "N3": "round-trip light table; event horizon fraction about 95 %; meaning of 0.41 cycles",
+    "N4": "friedmon: M_ext = (c^2 a_max/2G) sin^3(delta); delta 2.6e-27; throat 36 cm / 848 km; collapses in ns to ms; checker says 36 cm is not the throat, throat = r_s",
+    "N5": "Bekenstein: proton 36 bits (25.1 k_B); Planck cell pi k_B (4.5 bits); universe 3.1e104 k_B; deficit 1e103",
+    "N6": "9.2e52 kg, R_H and other numbers",
+    "L1": "Vilenkin 1982; Hartle-Hawking 1983; meaning of nothing",
+    "L2": "Takens theorem 'literally': creates or reconstructs dimension; reservoir computing link; repo earlier check",
+    "L3": "CDT spectral dimension 2 to 4 (hep-th/0505113); what runs; Horava; link to NVG cuscuton",
+    "L4": "only 3D stable (Ehrenfest, Tegmark); 1e-20 m and 1 s; 'ended at 1e-43 s'",
+    "L5": "speed of light wall; 95 % beyond event horizon; DESI case",
+    "L6": "friedmon of Markov 1966; references; static or not",
+    "L7": "three hard prohibitions: Bekenstein, remnant catastrophe, identical particles (VIP-2)",
+    "L8": "closing judgement; AI architecture part",
+    "L9": "completeness"
+  },
+  "specific_attack_points_declared_in_advance": [
+    "N4: is the checker right that the minimal sphere of the semi-closed slice is r_s and 0.36 m is the dust boundary? test by integrating the areal radius along the time-symmetric slice",
+    "N4: pinch time pi G M/c^3 and interior lifetime (pi/2) a_max/c",
+    "N3: half-event-horizon rule for round trip, 8.34 Gly, 0.59 %, 56 Gyr round trip to 8 Gly, 1.38 past round trips",
+    "N2: turnaround claims (no turnaround with Lambda and Omega_K=-0.002; CPL case 81 189 Gyr; w=+136 at a=159.5)",
+    "N1: B=1 at V^(1/4)=9.55e18 GeV; sensitivity 1e-109 for literal 2.4e18",
+    "N5: 3.1e104 in Egan-Lineweaver; verdict TRUE versus contested applicability",
+    "L3: numbers 4.02+-0.1, 1.80+-0.25, fit 4.02-119/(54+sigma)",
+    "L7: VIP-2 limit 3.4e-29 in 1804.04446; quotes of Giddings, Banks, Hossenfelder-Smolin, Chen-Ong-Yeom, Marolf, Bousso",
+    "L3: arXiv 2609.35222 existence (id looks unusual for a 5-digit monthly counter)",
+    "L6: 1210.0232 abstract with M = e/G^0.5; Markov-Frolov reference in 1412.8366",
+    "L9/L7: 2004.06738, 2002.08950, 2501.02359, 2507.10649, 2212.02447, 2010.03575 exist and say what is claimed"
+  ]
+}

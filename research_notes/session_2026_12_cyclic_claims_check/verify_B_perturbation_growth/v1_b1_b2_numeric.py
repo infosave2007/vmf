@@ -40,9 +40,10 @@ for name, w in WS:
     sol2 = solve_ivp(rhs2, [0.0, math.log(1e-9)], [1.0, 0.0], rtol=1e-12, atol=1e-18, method="DOP853")
     ms.append({"w": name, "measured d ln|tau dzeta_dtau|/d ln|H| (second mode)": float(slope), "claim (1-w)/(1+w)": (1 - w) / (1 + w),
                "diff": float(slope - (1 - w) / (1 + w)),
-               "constant mode: zeta(end)/zeta(start), k|tau| <= 1e-3": float(sol2.y[0, -1]),
+               "start zeta=1, dzeta=0 at k|tau|=1e-3: zeta(end)/zeta(start)": float(sol2.y[0, -1]),
                "note": "w = 1: tau zeta' = const, i.e. zeta ~ ln|tau| (logarithmic), exponent 0" if w == 1.0 else ""})
 out["MS_finite_k"] = ms
+out["MS_note"] = "For w < 1 (w != 0) the k^2 term feeds the non-constant mode at order w k^2 tau^2; it then grows and overtakes the constant one (w = 1/3: -110 after 9 decades in tau). For w >= 1 the constant mode survives unchanged to 1e-5: it is NOT suppressed by w > 1."
 
 # ---------- (2) Bianchi I + fluid
 bi = []

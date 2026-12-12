@@ -1,0 +1,133 @@
+{
+ "A_takens_lorenz": {
+  "system": "Lorenz (sigma=10, rho=28, beta=8/3), observable x(t), delay 0.1",
+  "known_attractor_correlation_dimension": 2.05,
+  "state_space_dimension_d": 3,
+  "takens_sufficient_m": "2d+1 = 7",
+  "correlation_dimension_vs_number_of_delays_m": {
+   "1": 0.997,
+   "2": 1.823,
+   "3": 1.96,
+   "4": 2.009,
+   "5": 2.03,
+   "6": 2.042,
+   "7": 2.056,
+   "8": 2.07
+  },
+  "reading": "the estimate grows only until m reaches about 3 and then saturates near 2; adding delays does not add dimensions"
+ },
+ "B_mackey_glass_delay_loop": {
+  "system": "Mackey-Glass dx/dt = 0.2 x(t-tau)/(1+x(t-tau)^10) - 0.1 x(t), Euler step 0.1",
+  "results": [
+   {
+    "tau": 17,
+    "cells_in_loop": 170,
+    "n_exponents": 8,
+    "n_positive": 1,
+    "largest_exponent": 0.005796497158484958,
+    "kaplan_yorke_dimension": 2.1512663945492703
+   },
+   {
+    "tau": 30,
+    "cells_in_loop": 300,
+    "n_exponents": 10,
+    "n_positive": 2,
+    "largest_exponent": 0.007390099782667534,
+    "kaplan_yorke_dimension": 3.6142014189362524
+   },
+   {
+    "tau": 60,
+    "cells_in_loop": 600,
+    "n_exponents": 20,
+    "n_positive": 3,
+    "largest_exponent": 0.005475690826280201,
+    "kaplan_yorke_dimension": 6.654862075717156
+   },
+   {
+    "tau": 100,
+    "cells_in_loop": 1000,
+    "n_exponents": 33,
+    "n_positive": 5,
+    "largest_exponent": 0.0035503472547910348,
+    "kaplan_yorke_dimension": 10.151341619596794
+   }
+  ],
+  "literature_from_memory": "Farmer 1982 (Physica D 4, 366): KY dimension about 2.1 at tau=17, 3.6 at tau=30, about 10 at tau=100; roughly linear in tau",
+  "reading": "the dimension of the attractor of a delay loop grows roughly linearly with the delay; this is a dimension of the state space of the loop, not of physical space"
+ },
+ "C_ehrenfest": {
+  "potential": "U_eff = L^2/(2 m r^2) - k/((n-2) r^(n-2)) for a force k/r^(n-1) in n spatial dimensions",
+  "second_derivative_at_circular_orbit_times_r^n_over_k": "4 - n",
+  "stable_circular_orbits": {
+   "3": true,
+   "4": false,
+   "5": false,
+   "6": false
+  },
+  "n_equals_2": "logarithmic potential, U'' > 0: orbits are stable (all orbits bound)",
+  "reading": "classical orbits are stable for n < 4 and unstable for n >= 4 (n = 4 marginal). The theorem excludes n > 3 only; n < 3 is excluded by separate, weaker arguments."
+ },
+ "D_numbers": {
+  "planck_time_s": 5.391246446661944e-44,
+  "planck_length_m": 1.61625502392855e-35,
+  "length_probed_hbar_c_over_E_m": {
+   "13.6 TeV": 1.4509336789587974e-20,
+   "1 TeV": 1.9732698033839643e-19,
+   "40 TeV (contact-interaction scale)": 4.933174508459911e-21
+  },
+  "cosmic_time_at_temperature_s": {
+   "T = 1 MeV (g*=10.75)": 0.7377421765806582,
+   "T = 100 GeV (g*=106.75)": 2.341126618916156e-11,
+   "T = 10 TeV (g*=106.75)": 2.341126618916156e-15,
+   "T = 1e16 GeV (g*=106.75)": 2.3411266189161562e-39
+  },
+  "gravity_inverse_square_tested_down_to_m": 5.2e-05,
+  "ratio_gravity_test_to_1e-20_m": 5200000000000000.0,
+  "friedmon": {
+   "mass_e_over_sqrtG_kg": 1.8592090938305213e-09,
+   "mass_GeV": 1.0429398144841294e+18,
+   "mass_over_planck_mass": 0.08542454315797808,
+   "sqrt_alpha": 0.08542454315797808,
+   "throat_radius_m": 1.3806784704588332e-36,
+   "bekenstein_hawking_entropy_of_throat_nats": 0.022925309236345243,
+   "ratio_friedmon_mass_to_electron_mass": 2.040982304351033e+21,
+   "electron_charge_to_mass_in_geometric_units_Q_over_M": 2.040982304351033e+21,
+   "reading": "the classical friedmon with charge e has mass about 1.9e-9 kg (1e18 GeV), 2e21 electron masses; an electron has Q/M = 2e21 >> 1 and its Reissner-Nordstrom exterior has no throat and no horizon"
+  },
+  "friedmon_schwinger_discharge": {
+   "field_at_throat_V_per_m": 7.553821087233547e+62,
+   "schwinger_critical_field_V_per_m": 1.323285474948166e+18,
+   "ratio": 5.7083835878493534e+44,
+   "reading": "the field at the throat of a charge-e friedmon exceeds the pair-creation field by about 44 orders; quantum mechanically it discharges (Gibbons 1975, from memory)"
+  },
+  "bekenstein_bound_nats": {
+   "electron, R = reduced Compton wavelength": 6.283185307179586,
+   "proton, R = 0.84 fm": 25.095825245081503,
+   "note": "S <= 2 pi E R / (hbar c); derived for weakly gravitating systems in asymptotically flat space"
+  },
+  "species_bound_at_electron_mass": {
+   "N_max = (M_P/m_e)^2": 5.708360128677121e+44,
+   "ln N_max": 103.055675881282,
+   "ln N needed": 1e+104,
+   "source": "Dvali 0706.2050: M_P^2 >= N Lambda^2"
+  },
+  "naive_remnant_production": {
+   "boltzmann_exponent_m_e_c2_over_kT_at_300K": 19766321.91774517,
+   "boltzmann_exponent_m_e_c2_over_kT_at_2.725K": 2176108834.9811196,
+   "log_number_of_internal_states": 1e+104,
+   "reading": "if all exp(1e104) internal states coupled universally as independent species, the factor exp(1e104) would beat any Boltzmann or Schwinger suppression (exponent 2e7 at 300 K). The conclusion depends entirely on that 'if'."
+  },
+  "event_horizon_fraction_LCDM": {
+   "event_horizon_Gly": 16.68,
+   "particle_horizon_Gly": 46.14,
+   "volume_fraction_inside": 0.047244947241657335,
+   "fraction_outside": 0.9527550527583427,
+   "inputs_from": "research_notes/session_2026_12_time_thread/verify_horizon/REPORT_RU.md lines 15-18"
+  },
+  "bag_of_gold_entropy_marolf_scaling": {
+   "S ~ (a/l_P)^(3/2) for a = 1.37e26 m": 2.4678344298689157e+91,
+   "throat_area_entropy_nats": 0.022925309236345243,
+   "note": "interior radiation entropy is unbounded by the throat area in classical GR"
+  }
+ }
+}

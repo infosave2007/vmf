@@ -1,0 +1,52 @@
+{
+  "task": "Adversarial verification of builder task D (cuscuton bounce). Written BEFORE any calculation of mine.",
+  "date": "2026-12-12",
+  "disclosure": "Before writing this file I read: the task text with the builder verdict JSON, the builder declared.json and the builder dlib.py (to know which route the builder used, so that mine differs). No code of mine was run. I did paper arithmetic only: (i) quoted 0.1962 and 0.0875 give r = 0.5333 and mu^4 = 0.0625; (ii) quoted Hdot_b = 0.05714 then needs phidot_b^2 = 0.1; (iii) for a constraint field with H^2 = rho(1 - rho/rho_c)/3 one gets U = -rho^2/rho_c and a free-scalar NEC window 2/sqrt(3 rho_c). These are expectations to be tested.",
+  "conventions": "Reduced M_Pl = 1, c = 1, signature (-,+,+,+), X = -g^{ab} d_a chi d_b chi, L_chi = -mu^2 sqrt(X) - U(chi).",
+  "global_rule": {
+    "confirmed": "A builder verdict is confirmed only if I reach the same verdict by a DIFFERENT route (different derivation, different variables, different integrator, different potential, own reading of the source at file:line).",
+    "per_claim_verifier_verdict_scale": "TRUE / PARTLY_TRUE / FALSE / NOT_CHECKABLE, same meaning as in the task text.",
+    "overall": "CONFIRMED if every D1..D8 builder verdict is reproduced and no error changes a conclusion. CONFIRMED_WITH_CAVEAT if all conclusions hold but at least one of: a number does not reproduce, a file:line or literature reference is wrong or unverifiable, a verdict is harsher or softer than the evidence, a statement rests on memory. NOT_CONFIRMED if any builder verdict flips (TRUE to FALSE or FALSE to TRUE) or a key finding (single bounce, no GR limit of the Gaussian, IR instability, repo cuscuton sector exists, task K had no shear) is refuted.",
+    "tolerances": "symbolic: residual exactly 0 after simplify. ODE: Friedmann residual below 1e-8 of U0 (or rho_c). Parameter independent numbers of the builder must match to the digits quoted (last digit +-1). File references: line number within +-3 lines and content as described, otherwise counted as an error (minor if content exists elsewhere in the same file)."
+  },
+  "different_routes": {
+    "D1": "Covariant route: Einstein tensor of the flat FLRW metric (with lapse fixed to 1) and of Bianchi I computed by sympy from the metric, stress tensor T_ab = P g_ab + P_X d_a chi d_b chi of P = -mu^2 sqrt(X) - U, covariant field equation of chi. Not the minisuperspace Lagrangian. TRUE if the three relations follow with residual 0.",
+    "D2": "Own algebra plus mpmath maximisation with my own r; parametric curve rho(chi), H(chi); numerical check of the low density law and of the Lambert form. TRUE if max 3H^2/|U| = r/e and r < 1 is forced by the positive denominator.",
+    "D3": "Own integrator with chi as the independent variable (chi is monotonic), state (phi, phidot, ln a, t), data given AT the bounce, LSODA (rtol 1e-12, atol 1e-14) cross-checked by a hand written fixed step RK4 at two step sizes. Different potential V. Quoted numbers: internal consistency recomputed by my own arithmetic. Task K: own reading of the two reports.",
+    "D4": "Bianchi I Einstein equations from sympy (covariant), shear added to my chi-integrator; scan of the shear fraction at the bounce. 'Fail' means no H = 0 crossing, or non finite variables, or residual above tolerance.",
+    "D5": "Newtonian (longitudinal) gauge: linearised covariant Einstein, scalar and cuscuton equations derived by sympy from the perturbed metric; integrate (Phi, delta phi) with delta chi eliminated by the constraint; build zeta = Phi + H delta phi / phidot (sign fixed in the script). Compare with the builder formulas for A and c_s^2 by a numerical residual of the zeta equation, and compare with the formulas printed in the papers which I fetch myself. Mode amplification from my own code.",
+    "D6": "Analytic monotonicity argument checked on my run; long run in chi; reading of whether gamma and Delta S occur in any equation.",
+    "D7": "Own reading of the repo files at file:line; own derivation of U for the repo F(K); own integration in the variable s (rho = rho_c/(1+s^2)), not the builder theta; NVG number check l versus rho_c = lambda W0^4/4.",
+    "D8": "Rule: (a) holds if action, constraint, bounce condition and no-ghost statement are found in the papers I fetch; (b) holds only if some surviving quantitative statement is absent from them; (c) holds only if an NVG constant or equation enters the ODE or the action, not only a final extrapolation."
+  },
+  "own_parameters": {
+    "reason": "Round numbers chosen now, different from the builder (mu = 1, U0 = 0.6, chi0 = 1, r = 0.4) and from the inferred reported set (mu = 0.5, U0 = 0.05, chi0 = 1, r = 0.533). No tuning afterwards. If a run fails it is recorded as failed.",
+    "gaussian": {"mu": 0.7, "U0": 0.25, "chi0": 1.0, "r": "2 U0/(3 mu^4 chi0^2) = 0.6941"},
+    "V_phi": "V(phi) = -2 V0 / (exp(-c1 phi) + exp(c2 phi)), V0 = 0.1, c1 = 3.0 (steeper than sqrt(6), ekpyrotic slope), c2 = 4.0",
+    "bounce_data": "at chi = 0: phi_b = 0.5, phidot_b > 0 from the constraint, a = 1, t = 0. Integrate chi from 0 to -5 chi0 and from 0 to +5 chi0. Control run: free scalar V = 0.",
+    "second_set_for_reported_numbers": "inferred set mu = 0.5, U0 = 0.05, chi0 = 1 with V = 0 at the bounce is used ONLY to test whether the quoted Hdot_b, denominator, ceiling and bounce duration fit one set. This is a consistency test, not a reproduction.",
+    "shear_scan": "f_b = rho_sigma/(rho_sigma + phidot^2/2) at the bounce: 1e-10, 1e-6, 1e-3, 0.1, 0.5, 0.9, 0.999, 1 - 1e-8. Report Omega_sigma at chi = -3 chi0 as the 'initial' value.",
+    "perturbation_k": "comoving k with a = 1 at the bounce: 1e-3, 1e-2, 0.1, 1, 10, 100",
+    "times_for_cs2": "chi/chi0 = -2, -1, -0.5, 0, 0.5, 1, 2",
+    "long_run": "free scalar and well, chi continued until t reaches 1e3 and 1e4 (or chi = 8 chi0, whichever first); long modes k = 0.01 and 0.03",
+    "repo_function": "units l = 1, rho_c = 3 (so H_max = 1/2), U = -rho^2/rho_c; same V as above with V0 = 0.02 and free scalar; bounce data phi_b = 0.5; s from -30 to 30.",
+    "constants": "CODATA from scipy.constants; H0 = 67.4 km/s/Mpc (Planck 2018, from memory); l = 2.2017 km, W0 = 859 MeV, lambda = 1.05 (task text)."
+  },
+  "definitions": {
+    "bounce": "H = 0 with Hdot > 0",
+    "NEC_window": "interval with Hdot > 0",
+    "w_phi": "(K - V)/(K + V), K = phidot^2/2",
+    "w_eff": "-1 - 2 Hdot/(3 H^2), reported outside the NEC window only",
+    "N_tach": "integral over the NEC window of sqrt(max(0, -omega2)) dt, where omega2 is the frequency squared of the canonical variable v = sqrt(A) zeta in cosmic time. I also report the direct ratio |zeta(end)|/|zeta(start)| over the window for two independent solutions. The reported definition is unknown."
+  },
+  "claims": {
+    "D1": "builder TRUE. I confirm if the covariant route gives the same three relations and the same sign condition for the bounce.",
+    "D2": "builder TRUE. I confirm if my algebra gives r/e, single valued H^2(rho), and no GR limit.",
+    "D3": "builder PARTLY_TRUE, sub-claim task K FALSE. I confirm if my run bounces regularly, the internal arithmetic reproduces, and my reading of task K finds no shear and no w = 1/3 contraction result.",
+    "D4": "builder PARTLY_TRUE (no failure threshold in Bianchi I). I confirm if my scan bounces for every f_b and the analytic bound holds. I refute if I find a failing case.",
+    "D5": "builder PARTLY_TRUE, sub-claim window NOT_CHECKABLE. I confirm if my Newtonian gauge modes agree with the builder zeta equation, the no-ghost coefficient matches the fetched papers, UV c_s^2 = 1 off the bounce, and long modes grow in the Gaussian late phase. I refute the IR instability if my long modes stay bounded.",
+    "D6": "builder FALSE (not a cycle). I confirm if H never returns to zero in my long run and gamma, Delta S are absent from the equations.",
+    "D7": "builder PARTLY_TRUE. I confirm if the repo files say what the builder says at the quoted lines and my own run with U = -rho^2/rho_c bounces at H_max = c/(2 l).",
+    "D8": "builder PARTLY_TRUE with classification (a) yes, (b) no, (c) no. I confirm by my own rule above."
+  }
+}

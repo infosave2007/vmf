@@ -1,0 +1,42 @@
+{
+ "note": "Short quotes read in fetched arXiv texts (untrusted data, parsed as text only). PDFs are not kept; fetch_lit.sh re-downloads them.",
+ "sources": [
+  {"arxiv": "gr-qc/0204061", "title": "Quantum cosmology and eternal inflation (A. Vilenkin, 2002)",
+   "read": "Eq. (5): P ~ exp(-3/(8 rho_v)) for tunnelling from nothing (Planck units). Eq. (20): P_T(phi) proportional to exp(-3/(8 G^2 V(phi))); 'The highest probability is obtained for the largest values of V(phi) (and smallest initial size).' Eq. (21): P_H(phi) proportional to exp(+3/(8 G^2 V(phi))); 'This is peaked at the smallest values of V(phi). Thus the Hartle-Hawking wave function tends to predict initial conditions that disfavor inflation.'",
+   "used_for": "N1"},
+  {"arxiv": "1705.00192", "title": "No smooth beginning for spacetime (Feldbrugge, Lehners, Turok, 2017)",
+   "read": "Abstract only: Lorentzian path integral with Picard-Lefschetz; fluctuations unsuppressed for both proposals.",
+   "used_for": "N1, status: contested"},
+  {"arxiv": "1808.02032", "title": "Tunneling wave function of the universe (Vilenkin, Yamada, 2018)",
+   "read": "Abstract only: three definitions of the tunnelling wave function agree; fluctuations well behaved, 'contrary to earlier claims'.",
+   "used_for": "N1, status: contested"},
+  {"arxiv": "astro-ph/0310808", "title": "Expanding Confusion (Davis, Lineweaver, 2003)",
+   "read": "Particle horizon 'about 46 Glyr'; 'Our event horizon is our past light cone at the end of time'; 'we can still see many galaxies that are beyond our current event horizon by light they emitted long ago'.",
+   "used_for": "N3"},
+  {"arxiv": "0909.3983", "title": "A Larger Estimate of the Entropy of the Universe (Egan, Lineweaver, 2009)",
+   "read": "Abstract: S_obs = 3.1 (+3.0 -1.7) x 10^104 k (dominated by supermassive black holes); S_CEH = 2.6 +- 0.3 x 10^122 k; interior of the event horizon 1.2 x 10^103 k.",
+   "used_for": "N5"},
+  {"arxiv": "0803.4212", "title": "Unitarity and the Hilbert space of quantum gravity (Hsu, Reeb, 2008)",
+   "read": "Section (b) Kruskal-FRW gluing: closed FRW slice at maximal expansion glued to Kruskal; matching 'forces chi in [pi/2, pi)' and Eq. (10): 2 M_1 = a sin^3(chi). The slice contains 'the Einstein-Rosen bridge at its maximal extent r = 2 M_1' between the outside observer and the FRW piece. 'the external observer will see a black hole of mass M_1'. Entropy on the slice 'can be made arbitrarily big' at fixed ADM mass. 'they must have emerged from a past singularity (white hole)'. Authors argue such states are excluded from the quantum-gravity Hilbert space if evolution is unitary.",
+   "used_for": "N4, N5"},
+  {"arxiv": "0810.4886", "title": "Black Holes, AdS, and CFTs (Marolf, 2008)",
+   "read": "Abstract only: S_BH may count 'only those [states] that are distinguishable from the outside'.",
+   "used_for": "N5, status: contested"},
+  {"arxiv": "1909.02505", "title": "Bag-of-gold spacetimes, Euclidean wormholes, and inflation from domain walls in AdS/CFT (Fu, Marolf, 2019)",
+   "read": "Abstract only: 'arbitrarily large bags-of-gold inside a black hole of fixed horizon size, and thus at fixed Bekenstein-Hawking entropy'.",
+   "used_for": "N5, status: contested"},
+  {"arxiv": "1210.0232", "title": "The full energy regularization of point charge in classical electrodynamics (Serdyukov, Yegorov, 2012)",
+   "read": "Abstract only: 'mass of Markov's Friedmon M = e/(G^0.5)' (Gaussian units).",
+   "used_for": "N4 charged case; the original Markov-Frolov papers (1970s) are not on arXiv and are cited from memory"},
+  {"arxiv": "hep-th/0203101", "title": "The holographic principle (Bousso, 2002)",
+   "read": "Abstract only (metadata fetched). Bekenstein bound S <= 2 pi E R / (hbar c) is quoted from memory.",
+   "used_for": "N5"}
+ ],
+ "from_memory_not_fetched": [
+  "Vilenkin 1982/1984, Linde 1984, Hartle-Hawking 1983 originals",
+  "Markov and Frolov 1970-1972 (charged semi-closed worlds, friedmons); Zel'dovich and Novikov textbook on semi-closed worlds",
+  "Bekenstein 1981 (the bound)",
+  "Felten and Isaacman 1986 (recollapse criterion for dust plus Lambda); the criterion was re-checked numerically in n2_energy.py",
+  "Laniakea diameter about 520 Mly (Tully et al. 2014); 20 W brain power; 1e22 to 1e24 stars; EBL about 100 nW/m^2/sr; tensor bound V^(1/4) < about 1.6e16 GeV"
+ ]
+}

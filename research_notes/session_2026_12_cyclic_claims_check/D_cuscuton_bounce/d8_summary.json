@@ -1,0 +1,396 @@
+{
+ "verdicts": {
+  "D1": "TRUE",
+  "D2": "TRUE",
+  "D3": "PARTLY_TRUE",
+  "D4": "PARTLY_TRUE",
+  "D5": "PARTLY_TRUE",
+  "D6": "FALSE",
+  "D7": "PARTLY_TRUE",
+  "D8": "PARTLY_TRUE"
+ },
+ "own_run": {
+  "max_friedmann_residual": 9.241447884722476e-12,
+  "min_denominator": 1.8000022423368172,
+  "min_chidot": 0.0024395825623021224,
+  "bounce": {
+   "H": 1.3877787807814457e-17,
+   "Hdot": 0.4184483886496116,
+   "phi": 1.7932732436711485,
+   "phidot": 1.1204218696316288,
+   "chidot": 2.0922419432480575,
+   "rho_phi": 0.6000000000009547,
+   "V": -0.027672582973462635,
+   "a": 0.8555023529827803,
+   "den": 1.8,
+   "w_phi": 1.0922419432447288,
+   "t": 1.7025334468820674,
+   "Hdot_formula_Upp*phidot^2/den": 0.41844838864961154
+  },
+  "bounce_window": {
+   "t_start(chi=-chi0)": 1.0537097097775243,
+   "t_end(chi=+chi0)": 2.412896043091531,
+   "duration": 1.3591863333140068,
+   "efolds_contraction_inside": -0.056089284280122845,
+   "1/sqrt(Hdot_b)": 1.54589164538384,
+   "Hdot_FWHM": 0.528
+  },
+  "w_phi_max": 21.522494026533412,
+  "w_eff_max_contraction_before_window": 36.19716457603054
+ },
+ "own_run_F15.6": {
+  "F": 15.6,
+  "t_from": -2.274000000000001,
+  "chi_from": -2.9415108414482156,
+  "efolds_contraction": 0.14174055226147586,
+  "test_shear: Omega_sigma factor = exp(-6 dN)/F^2": 0.009618196412958378,
+  "test_shear: (rho_sigma/rho_phi) factor": 0.04652900301574903,
+  "rho_phi growth": 50.30591947704706,
+  "mean eps = ln F/|dN|": 19.382391774426445,
+  "GR w=1/3 Omega_sigma factor for the same F": 15.6
+ },
+ "free_scalar_F15.6": {
+  "F": 15.6,
+  "t_from": -22.15,
+  "chi_from": -2.941520777929822,
+  "efolds_contraction": 0.6530254024223033,
+  "test_shear: Omega_sigma factor = exp(-6 dN)/F^2": 0.2067201332126305,
+  "test_shear: (rho_sigma/rho_phi) factor": 0.9999997875046113,
+  "rho_phi growth": 50.307422308721016,
+  "mean eps = ln F/|dN|": 4.206989351508971,
+  "GR w=1/3 Omega_sigma factor for the same F": 15.6
+ },
+ "inferred_parameters_of_reported_run": {
+  "assumed": {
+   "mu": 0.5,
+   "chi0": 1.0,
+   "U0": 0.05,
+   "V_near_bounce": 0.0
+  },
+  "r": 0.5333333333333333,
+  "min_denominator": 0.0875,
+  "quoted_min_denominator": 0.0875,
+  "max 3H^2/|U|": 0.19620236858868004,
+  "quoted": 0.1962,
+  "Hdot_b": 0.057142857142857155,
+  "quoted_Hdot_b": 0.05714,
+  "NEC window duration int_{-chi0}^{chi0} dchi/chidot": 3.8682914876327628,
+  "quoted_bounce_duration": 3.8,
+  "1/sqrt(Hdot_b)": 4.183300132670377,
+  "H_max": 0.04043537731417556,
+  "time from chi=-3.5 to 3.5": 739.9693009711194,
+  "chidot at chi=3, 3.5, 4 (compare quoted min chidot 3.962e-3)": [
+   0.004355622551603482,
+   0.0008698324955160469,
+   0.00013401744842904723
+  ]
+ },
+ "gauss_window_IR": [
+  {
+   "k": 0.001,
+   "A_min_over_run": 1.1270336188123664,
+   "A_positive_everywhere": true,
+   "cs2_min_over_run": -0.4760273003312914,
+   "t_at_cs2_min": 0.3470000000000084,
+   "cs2_max_over_run": 0.1411061606587082,
+   "cs2_min_in_window": -0.15962822110444222,
+   "cs2_max_in_window": 0.14110618736436029,
+   "time_with_cs2<0_in_run": 158.973,
+   "gradient_growth_exponent int sqrt(-cs2) k/a dt over run": 0.06347642433770831,
+   "N_tach_window": 0.7683085864324423,
+   "exp(N_tach_window)": 2.1561162835153045,
+   "omega2_min_window": -4.505554904419842,
+   "N_tach_whole_run": 0.8825145240671821,
+   "exp(N_tach_whole_run)": 2.4169696000010665,
+   "T11: zeta(t2) for zeta=1,zetadot=0": 0.9999999721575917,
+   "max|zeta| in window for that solution": 1.0000000100107174,
+   "T12: zeta(t2)/(zetadot(t1)*dt)": 1.3862239994486782,
+   "max|zeta|/(zetadot1*dt)": 1.3862239994486782,
+   "largest_singular_value": 1.909830576802708,
+   "det_T*A1/A2 (should be 1: Wronskian)": 1.0000000000000058,
+   "A(t1)": 2.04841095017958,
+   "A(t2)": 2.049507218791913
+  },
+  {
+   "k": 1.0,
+   "A_min_over_run": 1.9446290821340537,
+   "A_positive_everywhere": true,
+   "cs2_min_over_run": -0.06641560208222518,
+   "t_at_cs2_min": 0.2980000000000018,
+   "cs2_max_over_run": 1.0521027692244096,
+   "cs2_min_in_window": 0.4217334399901555,
+   "cs2_max_in_window": 1.0482870272696563,
+   "time_with_cs2<0_in_run": 0.48499999999999943,
+   "gradient_growth_exponent int sqrt(-cs2) k/a dt over run": 0.09906885540217965,
+   "N_tach_window": 0.4402879788226836,
+   "exp(N_tach_window)": 1.5531544296986801,
+   "omega2_min_window": -3.0209157346381748,
+   "N_tach_whole_run": 0.7659653003626126,
+   "exp(N_tach_whole_run)": 2.151069801248191,
+   "T11: zeta(t2) for zeta=1,zetadot=0": 0.22986157930182238,
+   "max|zeta| in window for that solution": 1.0,
+   "T12: zeta(t2)/(zetadot(t1)*dt)": 0.9727041961473123,
+   "max|zeta|/(zetadot1*dt)": 0.9727041961473123,
+   "largest_singular_value": 1.0679673116813733,
+   "det_T*A1/A2 (should be 1: Wronskian)": 1.0000000000026776,
+   "A(t1)": 3.4432386327505635,
+   "A(t2)": 3.691438587862324
+  },
+  {
+   "k": 100.0,
+   "A_min_over_run": 20.548007660135116,
+   "A_positive_everywhere": true,
+   "cs2_min_over_run": 0.9973517140524523,
+   "t_at_cs2_min": 0.04800000000000182,
+   "cs2_max_over_run": 2.332030261565359,
+   "cs2_min_in_window": 1.0001331970201626,
+   "cs2_max_in_window": 2.333023729037071,
+   "time_with_cs2<0_in_run": 0.0,
+   "gradient_growth_exponent int sqrt(-cs2) k/a dt over run": 0.0,
+   "N_tach_window": 0.0,
+   "exp(N_tach_window)": 1.0,
+   "omega2_min_window": 11977.742585498414,
+   "N_tach_whole_run": 0.0,
+   "exp(N_tach_whole_run)": 1.0,
+   "T11: zeta(t2) for zeta=1,zetadot=0": 0.3827264841836089,
+   "max|zeta| in window for that solution": 1.108033237908857,
+   "T12: zeta(t2)/(zetadot(t1)*dt)": 0.006946541809742952,
+   "max|zeta|/(zetadot1*dt)": 0.007347161760746148,
+   "largest_singular_value": 126.78650006397746,
+   "det_T*A1/A2 (should be 1: Wronskian)": 0.9999999998603757,
+   "A(t1)": 26.096773944849698,
+   "A(t2)": 21.27108363478131
+  }
+ ],
+ "gauss_long_run_growth": {
+  "free_T80": [
+   [
+    0.001,
+    0.05740936850109794,
+    1.0022868295753842
+   ],
+   [
+    0.003,
+    0.1721603719703198,
+    1.020610927913231
+   ],
+   [
+    0.01,
+    0.5712995306253036,
+    1.232688508525907
+   ],
+   [
+    0.03,
+    1.6460542840770007,
+    3.3461303004189245
+   ],
+   [
+    0.1,
+    2.3630161644677923,
+    2.9264798083370644
+   ],
+   [
+    0.3,
+    0.0,
+    12.941260013302886
+   ],
+   [
+    1.0,
+    0.0,
+    13.776818974214503
+   ]
+  ],
+  "free_T1000": [
+   [
+    0.001,
+    0.47155296681854475,
+    1.1450782547644434
+   ],
+   [
+    0.003,
+    1.4111820852707435,
+    2.5079353991539297
+   ],
+   [
+    0.01,
+    4.572043373698106,
+    63.48375683268348
+   ],
+   [
+    0.03,
+    10.035568496746393,
+    15279.936192200139
+   ],
+   [
+    0.1,
+    2.3630166420967855,
+    107.48780108363313
+   ],
+   [
+    0.3,
+    0.0,
+    30.877798534023224
+   ],
+   [
+    1.0,
+    0.0,
+    41.83689250831045
+   ]
+  ],
+  "free_T10000": [
+   [
+    0.001,
+    3.133592930372274,
+    14.322425254060608
+   ],
+   [
+    0.003,
+    9.281102578116714,
+    7022.824661626349
+   ],
+   [
+    0.01,
+    26.332936559723297,
+    182637998075.17334
+   ],
+   [
+    0.03,
+    11.3425605770971,
+    83577.52128818636
+   ],
+   [
+    0.1,
+    2.363025664934663,
+    271.3927292473365
+   ],
+   [
+    0.3,
+    0.0,
+    140.7451993304548
+   ],
+   [
+    1.0,
+    0.0,
+    201.1832368990928
+   ]
+  ],
+  "well_T10000": [
+   [
+    0.001,
+    3.8671744768288008,
+    20.819509399727817
+   ],
+   [
+    0.003,
+    11.302513851570477,
+    31612.188432850242
+   ],
+   [
+    0.01,
+    24.15678174237727,
+    7497834028.161978
+   ],
+   [
+    0.03,
+    9.142785409064441,
+    55807.22805428446
+   ],
+   [
+    0.1,
+    1.7792775169752635,
+    139.44578421234075
+   ],
+   [
+    0.3,
+    0.37692164018805363,
+    76.30921601866208
+   ],
+   [
+    1.0,
+    0.09906853710498527,
+    95.93332542820713
+   ]
+  ]
+ },
+ "repo_model_free": {
+  "bounce": {
+   "t": 1.4529663145113656,
+   "H": -5.053215498074303e-16,
+   "Hdot": 2.999999999943715,
+   "phidot^2/2": 2.999999999943715,
+   "rho_phi/rho_c": 0.9999999999812382,
+   "a": 0.6069622310050118,
+   "w_phi": 1.0
+  },
+  "NEC_violating_window (rho > rho_c/2)": {
+   "t1": 1.1196329811800991,
+   "t2": 1.7862996478459203,
+   "duration_in_l/c": 0.6666666666658212,
+   "duration_microseconds_for_NVG_l": 4.895993206869971
+  },
+  "max_friedmann_residual": 9.790657867769781e-11,
+  "late: 3H^2/rho_phi at end": 0.9999820397284853
+ },
+ "repo_model_cs2_range_after_turnaround": [
+  [
+   0.001,
+   0.33333404639002373,
+   1.1349022171221366
+  ],
+  [
+   0.01,
+   0.3334081840852298,
+   1.1349409285314485
+  ],
+  [
+   0.1,
+   0.3408011937087705,
+   1.1387712636511846
+  ],
+  [
+   0.3,
+   0.3990715832468256,
+   1.1671515113204722
+  ],
+  [
+   1.0,
+   0.9180208399392061,
+   1.3641628235400212
+  ],
+  [
+   3.0,
+   1.0000000193817544,
+   2.244035372674414
+  ],
+  [
+   10.0,
+   1.0000000017450716,
+   2.9083091309297626
+  ],
+  [
+   30.0,
+   1.000000000193904,
+   2.989490750738193
+  ],
+  [
+   100.0,
+   1.0000000000174518,
+   2.9990494097461915
+  ]
+ ],
+ "cycle": {
+  "gauss_H_positive_forever": true,
+  "periodic_demo_DeltaN_per_cycle": [
+   -2.055968242875572e-13,
+   -4.2098269315005155e-14,
+   4.150239180100712e-13
+  ]
+ },
+ "deviations_from_declaration": [
+  "d5c first version (direct background evaluation in the mode ODE) was stopped for run time and replaced by a splined version; physics unchanged",
+  "d6 periodic-potential demonstration and d3c inferred-parameter cross-check were added after the declaration",
+  "repo-function run: the declared anchor gives a history with an earlier GR-type turnaround (rho_phi = 0) and an earlier bounce; statistics for perturbations are also given restricted to theta > 0.3",
+  "singular value of the window transfer matrix uses variables (zeta, Pi*dt/A(t1)); it grows with k for trivial WKB reasons and is not used as an instability measure",
+  "w_eff maximum is reported on the contraction side before the NEC-violating window only"
+ ]
+}

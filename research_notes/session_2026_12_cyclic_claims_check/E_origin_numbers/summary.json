@@ -1,0 +1,28 @@
+{
+ "group": "N (numbers and formulas)",
+ "inputs": "CODATA via scipy.constants; H0 = 67.4 km/s/Mpc, Omega_m = 0.315, flat, Omega_r from T_CMB = 2.7255 K and N_eff = 3.046; age 13.8 Gyr as in the claims; L_sun = 3.828e26 W",
+ "verdicts": {
+  "N1": {"verdict": "PARTLY_TRUE",
+         "math": "formula with the reduced Planck mass is identical to exp(-3/(8 G^2 V)); exp(-24 pi^2) = 1.3e-103; at 0.3 GeV the exponent is 10^(-4.47e77)",
+         "physics": "relative semiclassical weight, not a rate; Hartle-Hawking has the opposite sign and favours small V",
+         "contested": "which wave function is right; whether either is well defined",
+         "wording": "'works only at the Planck energy' is loose: weight is 1e-103 at V = M_Pl^4 (reduced) and of order one only at V^(1/4) = 9.6e18 GeV, where the nucleated universe is 0.56 Planck lengths and the formula is not trustworthy"},
+  "N2": {"verdict": "PARTLY_TRUE",
+         "math": "5.69e69 J (Hubble sphere), 6.97e28 J, 3.33e66 J, 1.2e-41, 0.059 % all reproduced",
+         "physics": "energy budget is not the criterion; the sign of rho + 3p and of the total density decide; computation creates no energy"},
+  "N3": {"verdict": "PARTLY_TRUE",
+         "math": "static arithmetic reproduced within 4 %; 95.3 % of comoving volume beyond the event horizon",
+         "physics": "rows for the event horizon and the observable universe are not meaningful; a round trip started today is possible only within 8.34 Gly comoving (z = 0.69, 0.59 % of the volume)"},
+  "N4": {"verdict": "PARTLY_TRUE",
+         "math": "M_ext = (c^2 a_max / 2G) sin^3(chi_0) holds for both cuts; delta = 2.63e-27; 0.36 m; 848 km reproduced",
+         "physics": "0.36 m is the dust boundary, the throat is r_s = 2.5e-54 m; 'ns to ms' is R0/c, not a collapse time; charged friedmon has mass sqrt(alpha) m_Planck = 1.86e-9 kg"},
+  "N5": {"verdict": "TRUE",
+         "math": "25.14 k_B = 36.3 bits; pi k_B = 4.53 bits; 3.1e104 k_B (Egan and Lineweaver); ratio 1.2e103",
+         "contested": "whether the bound applies to a semi-closed interior (bag of gold)"},
+  "N6": {"verdict": "TRUE",
+         "math": "9.2e52 kg = c^3/(2 G H0) = critical density times Hubble volume; R_H = 1.372e26 m = 14.5 Gly",
+         "wording": "it is not the mass of matter in the universe and not the total proper mass of the closed model (4.3e53 kg)"}
+ },
+ "files": ["declared.json", "common.py", "n1_vilenkin.py/.json", "n2_energy.py/.json", "n3_lcdm_horizons.py/.json",
+           "n4_friedmon.py/.json", "n5_n6_bounds_and_misc.py/.json", "fetch_lit.sh", "parse_lit.py", "lit_quotes.json"]
+}

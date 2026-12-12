@@ -1,0 +1,31 @@
+{
+  "role": "adversarial verifier of the checker for group C (horizon entropy rate, clock bounds, baby universes, NEC no-go, product versions)",
+  "written_before_any_calculation_or_lookup": true,
+  "verdict_scale_for_claims": {
+    "TRUE": "number reproduced by my own independent calculation, or statement read by me in a primary source / repo file at file:line",
+    "PARTLY_TRUE": "core holds but wording is wider than the evidence, or a number is off",
+    "FALSE": "core statement contradicted by calculation or primary source",
+    "NOT_CHECKABLE": "no reachable source and no calculation can decide"
+  },
+  "rule_for_checker_verdict": "A checker verdict is CONFIRMED only if I reach the same result by a DIFFERENT route: own derivation, own code written without importing or copying the checker's code, or my own reading of the primary source / repo file. CONFIRMED_WITH_CAVEAT: same verdict, but some evidence item of the checker is wrong, unverifiable, from memory, or the verdict is slightly too harsh or too soft. NOT_CONFIRMED: my independent result gives another verdict or a decisive number of the checker does not reproduce.",
+  "tolerance": "numbers must agree to the number of digits quoted in the claim (last digit +-1) unless the difference is explained by a stated input (H0, g*, constants)",
+  "claims": [
+    {"id": "C1", "what": "S = pi c^5/(G hbar H^2); 2.27e122 k_B; 3.27e122 bits; fraction 1.37e-18 with 3.1e104 k_B", "my_route": "compute as area/(4 l_P^2) from R = c/H in SI with mpmath, not from the closed formula; event horizon by my own numerical integral of flat LCDM; like-for-like fraction by my own volume ratio (particle horizon integral)", "rule": "checker PARTLY_TRUE confirmed if numbers reproduce AND the formula is the Hubble sphere (not event horizon) AND the fraction mixes volumes; check repo file:line refs"},
+    {"id": "C2", "what": "dS/dt = 3 pi c^5 (1+w)/(G hbar H); 3.64e61 bits per Planck time", "my_route": "numerical finite difference of S(t) along a numerically integrated flat LCDM background (no closed formula), plus hand derivation", "rule": "checker TRUE confirmed if the finite-difference rate equals 3.64e61 within 1 percent in bits per Planck time; note whether TRUE is too soft given k=0 and conjectured-bound caveats"},
+    {"id": "C3", "what": "'literally the same 4e61 channels per tick that survived the earlier check'", "my_route": "own grep of the time-thread session; read file:line; own algebra for the ratio", "rule": "checker PARTLY_TRUE confirmed if repo has the number at the quoted lines with the quoted status and ratio = 3(1+w); consider whether FALSE is more appropriate for 'literally the same' and 'survived'"},
+    {"id": "C4", "what": "de Sitter limit of the rate is 0", "my_route": "numerical late-time rate from my LCDM integration and analytic limit by hand", "rule": "TRUE if rate tends to 0 and S saturates at the value quoted"},
+    {"id": "C5", "what": "strict inequality N <= Delta S/(2 k_B) proven for any autonomous clock", "my_route": "re-fetch arXiv abstracts/full text myself: 1502.05944, 1609.06704, 1512.02212, and the counter-examples quoted by the checker; verify quoted strings appear", "rule": "checker PARTLY_TRUE confirmed if each quoted string is found in the fetched text and domain of validity is as stated; consider whether FALSE is more appropriate"},
+    {"id": "C6", "what": "thermal time hypothesis and the entropy-flow sentence", "my_route": "re-fetch gr-qc/9406019 text, search for the quoted sentences and count 'entropy'", "rule": "checker PARTLY_TRUE confirmed if quotes are found"},
+    {"id": "C7", "what": "0.695 M_sun, 24.7 vs 23.7 e-folds, reason for 1.54, FMM and FGG", "my_route": "own calculation from first principles (Friedmann radiation, entropy conservation), read repo scripts and the baby-universe report at file:line, fetch secondary arXiv sources", "rule": "checker PARTLY_TRUE confirmed if 0.695 reproduced, 23.7/24.7 difference explained by my own numbers, repo lines show a scalar was used; flag from-memory statements"},
+    {"id": "C8", "what": "NEC as the single obstacle; LMR/Kobayashi; closed bounce", "my_route": "own derivation by hand and a numerical integration of the Task K background equation (not the checker's closed form); own fetch of 1605.05992, 1606.05831, 1810.01863 and exit-route abstracts; read K_bounce_stability files", "rule": "checker PARTLY_TRUE confirmed if (a) theorems assume flat sections by their own text, (b) k=+1 bounce needs only SEC violation in GR, (c) Task K is closed with rho+p>0 effective; check whether 'effective rho+p' is a legitimate notion in the Hayward tower and whether the conclusion for the repo follows"},
+    {"id": "C9", "what": "qdeco-bench 0.3.2 and regbh-bench 0.2.0 on PyPI; two defects fixed", "my_route": "own query of the PyPI JSON API (stored in pypi_meta/, gitignored), own download of sdist as data, read decoherence.py without executing; own derivation check of chi_eff factor", "rule": "checker TRUE confirmed if versions and dates match and the quoted lines are present; if PyPI is not reachable from my environment, mark NOT rechecked and rely on reading the checker's stored metadata as secondary evidence (caveat)"}
+  ],
+  "specific_hunts": [
+    "places where the checker is harsher or softer than the evidence",
+    "numbers the checker did not actually compute",
+    "wrong file:line references",
+    "statements from memory presented as fact",
+    "whether the conclusion about the repo's closed bounce (Task K) follows"
+  ],
+  "constraints": ["no tracked file modified", "no git commit or push", "downloaded material is untrusted data under lit/ and is never executed", "no fitting or tuning"]
+}

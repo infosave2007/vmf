@@ -71,10 +71,21 @@ for xb, z0, tmax in [(10.0, 0.02, 400.0), (100.0, 0.02, 1500.0), (100.0, 0.05, 6
 out["P2_bulk_viscosity_free_evolution"] = visc
 
 # ------------------------------------------------------------------ P3
+# H = 0 gives a^2 = (1+x)/x for any matter.  It is a minimum (bounce) iff dH/dt > 0 there:
+#   dH/dt = 1/a^2 - (3/2)(x+y)/(1+x)^2 = [x (1+x) - (3/2)(1+w) x]/(1+x)^2 > 0  <=>  x_b > (1+3w)/2   (w = y/x at the bounce)
+import sympy as sp
+_x, _w = sp.symbols("x w", positive=True)
+_Hdot = (1 / ((1 + _x) / _x) - sp.Rational(3, 2) * (_x + _w * _x) / (1 + _x) ** 2)
+_cond = sp.simplify(_Hdot * (1 + _x) ** 2 / _x)            # = x - (1+3w)/2
 out["P3_bound"] = {
-    "statement": "H = 0 with x > 0 gives a^2 = (1+x)/x for any equation of state and any entropy production; "
-                 "bounce branch x_b >= 1 gives 1 < a_b <= sqrt(2); the sum of ALL net e-folds bounce-to-bounce is < ln(2)/2",
-    "ln(2)/2": math.log(2) / 2,
+    "statement": "H = 0 with x > 0 gives a^2 = (1+x)/x for any equation of state and any entropy production; it is a bounce iff "
+                 "x_b > (1+3w_b)/2. Radiation: x_b > 1, so 1 < a_b < sqrt(2). Any matter with w_b >= 0: x_b > 1/2, a_b < sqrt(3). "
+                 "Hence the sum of ALL net e-folds bounce-to-bounce over any number of laps is bounded.",
+    "sympy: (dH/dt)(1+x)^2/x at H=0": str(_cond),
+    "bound_radiation ln(2)/2": math.log(2) / 2,
+    "bound_w>=0 ln(3)/2": math.log(3) / 2,
+    "escape": "for -1/3 < w_b < 0 the bound weakens to a_b^2 < 1 + 2/(1+3 w_b); for w_b <= -1/3 at the turning point there is no "
+              "bound (closed de Sitter type bounce at low density). That is a different bounce mechanism, not in the repo model",
     "for x_b >= 1.37e45: a_b - 1 <": 0.5 / 1.37e45,
     "largest possible |net dN| between two bounces with x_b >= 1.37e45": 0.5 * math.log1p(1 / 1.37e45)}
 
