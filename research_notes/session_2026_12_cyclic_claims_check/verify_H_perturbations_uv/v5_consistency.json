@@ -1,0 +1,113 @@
+{
+ "exp(73.4161)": "7.65962e+31",
+ "exp(73.4)": "7.53729e+31",
+ "gamma=exp(-3*73.4161)": "2.22525e-96",
+ "radiation_dilution_per_cycle exp(-4*73.4161)": "2.905e-128",
+ "eps_from_n_t=2eps/(eps-1)": "12.8483",
+ "c=sqrt(2 eps)": "5.06919",
+ "Delta_from_n_s (non-minimal entropic)": "0.0160918",
+ "alternative: standard entropic n_s - 1 = 2/eps - dln eps/dN needs dln eps/dN =": "0.190562",
+ "r(k) exponent n_t - (n_s - 1)": "2.2037",
+ "r_max/r_min": "107.795",
+ "k_max/k_min": "8.3629",
+ "efolds_of_k": "2.1238",
+ "r 10 efolds of k below lower value": "1.207e-14",
+ "r 60 efolds of k below lower value": "1.694e-62",
+ "lattice ratio amp 1e-5": "2428.57",
+ "lattice ratio amp 1e-3": "2282.41",
+ "net efolds per cycle if rho_grad ~ a^-2 (8 cycles)": "0.4872",
+ "net efolds per cycle if rho_grad ~ a^-4 (8 cycles)": "0.2436",
+ "orders of magnitude per cycle expected at 73.4161 efolds, a^-2": "63.768",
+ "final rho_grad ratio (1e-3 vs 1e-5) over 1e4": "1.064",
+ "32/3 = 16(1+r) at r=-1/3": "1.57772181044202361082345713057e-30",
+ "chi-foliation variant: 16(1+2r) at r=-1/3": "5.33333",
+ "G_cosmo_two_definitions_at_rho=1e-4": [
+  {
+   "rho_c": "1.0",
+   "rho_t=rho_w": "1.0e-6",
+   "1 - f/rho": "0.01677",
+   "1 - fprime": "0.0002"
+  },
+  {
+   "rho_c": "1.0",
+   "rho_t=rho_w": "3.0e-6",
+   "1 - f/rho": "0.0501",
+   "1 - fprime": "0.0002"
+  },
+  {
+   "rho_c": "1.0",
+   "rho_t=rho_w": "1.0e-16",
+   "1 - f/rho": "0.0001",
+   "1 - fprime": "0.0002"
+  },
+  {
+   "rho_c": "1.0e+9",
+   "rho_t=rho_w": "1.0e-6",
+   "1 - f/rho": "0.01667",
+   "1 - fprime": "2.0e-13"
+  },
+  {
+   "rho_c": "1.0e+9",
+   "rho_t=rho_w": "3.0e-6",
+   "1 - f/rho": "0.05",
+   "1 - fprime": "2.06e-13"
+  },
+  {
+   "rho_c": "1.0e+9",
+   "rho_t=rho_w": "1.0e-16",
+   "1 - f/rho": "1.767e-12",
+   "1 - fprime": "2.0e-13"
+  }
+ ],
+ "G_cosmo_note": "With G_cosmo/G_N = 3H^2/rho the bound 1 - G >= rho_t/rho holds and 12 digits need rho_t <= 1e-16 (builder's point). With G_cosmo/G_N = f' = -Hdot/P (response of Hdot to matter) and exponential screening, 12 digits at 1e-4 are reached already for rho_w = rho_t <= 3e-6, provided rho_c >= 2e8. The reported definition is unknown.",
+ "C_variant_ghost_band": [
+  {
+   "H/sqrt(P)": 1.0,
+   "mu^2 chidot/phidot^2": 1.0,
+   "M*/sqrt(P)": 1000.0,
+   "kappa_zero/M*": 0.5000014999842503,
+   "kappa_pole/M*": 0.5000019999720007,
+   "relative_width": 9.999725009178806e-07
+  },
+  {
+   "H/sqrt(P)": 1.0,
+   "mu^2 chidot/phidot^2": 1.0,
+   "M*/sqrt(P)": 10.0,
+   "kappa_zero/M*": 0.5136448638662412,
+   "kappa_pole/M*": 0.5176945383890716,
+   "relative_width": 0.007884191603413119
+  },
+  {
+   "H/sqrt(P)": 0.1,
+   "mu^2 chidot/phidot^2": 1.0,
+   "M*/sqrt(P)": 1000.0,
+   "kappa_zero/M*": 1.5811393044253406,
+   "kappa_pole/M*": 1.5811551152270726,
+   "relative_width": 9.999626021524333e-06
+  },
+  {
+   "H/sqrt(P)": 1.0,
+   "mu^2 chidot/phidot^2": 0.01,
+   "M*/sqrt(P)": 1000.0,
+   "kappa_zero/M*": 0.1581186259269337,
+   "kappa_pole/M*": 0.1581186417349969,
+   "relative_width": 9.997597131755875e-08
+  },
+  {
+   "H/sqrt(P)": 3.0,
+   "mu^2 chidot/phidot^2": 0.5,
+   "M*/sqrt(P)": 30.0,
+   "kappa_zero/M*": 0.2460211486214597,
+   "kappa_pole/M*": 0.2460790423097988,
+   "relative_width": 0.0002353199660415226
+  }
+ ],
+ "amplitude_estimate": {
+  "c": 4.0,
+  "N_chi (v3b, V1=30, w=0.3)": 0.1288,
+  "t_end in Planck times for A_s = 2.1e-9": 511.2323108795424,
+  "|V_end| in M_Pl^4": 2.9891894569162836e-07,
+  "|V_end|^(1/4) in M_Pl": 0.023382360954466126,
+  "note": "two extra numbers fix the amplitude: the depth of the ekpyrotic potential at the end of the phase and the conversion factor N_chi; rough estimate (sharp end of the scaling phase assumed)"
+ }
+}

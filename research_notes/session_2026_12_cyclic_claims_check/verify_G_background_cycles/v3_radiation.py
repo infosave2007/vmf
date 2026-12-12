@@ -42,10 +42,11 @@ for name, pot in pots():
             res['Gamma0=%g' % G0] = rec; continue
         s1, s2 = good[-1]
         Y = s1.y; E, EP = m.E_EP(Y)
-        frac = Y[4]/np.maximum(E, 1e-300)
+        frac = np.where(E > 1e-4, Y[4]/np.maximum(E, 1e-300), 0.0)      # away from the turnaround, where E -> 0
         dom = frac > 0.5
         Ndom = float(np.sum(np.diff(Y[3])[dom[:-1]])) if dom.any() else 0.0
-        rec['max radiation fraction in expansion (last cycle)'] = float(frac.max())
+        rec['max radiation fraction in expansion (last cycle, E > 1e-4)'] = float(frac.max())
+        rec['entropy per comoving volume produced per cycle'] = 'S ~ a^3 rho_r^(3/4): rho_r at the bounce is the same each cycle, the comoving volume grows by exp(3 Delta N); in a fixed physical volume S_n = exp(-3 Delta N) S_(n-1) + u with u > 0 only because Gamma > 0'
         rec['e-folds with radiation fraction > 1/2 (last cycle)'] = Ndom
         # entropy bookkeeping: S per comoving volume ~ a^3 rho_r^(3/4), read at the moment of maximal rho_r a^4 after each bounce
         res['Gamma0=%g' % G0] = rec

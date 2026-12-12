@@ -1,0 +1,76 @@
+{
+ "builder fitted cycle (sigma = 0.1971359343738837, kappa = 20)": {
+  "builder": "73.416097...73.416098",
+  "mine Delta_N per cycle": [
+   87.6158523371147,
+   73.41609708168885,
+   73.4160967248431,
+   73.41609637221876,
+   73.41609602395448
+  ],
+  "N_contraction": -0.5937508488069625,
+  "max_abs_residual": 6.144792682495626e-11,
+  "min_phidot": 0.0015329752744755484
+ },
+ "builder first attempt (sigma = 0.30, kappa = 150)": {
+  "builder": 141.8333,
+  "mine Delta_N per cycle": [
+   161.95769446915037,
+   141.83332310335473,
+   141.83332293497972,
+   141.83332276734654
+  ],
+  "status": "ok"
+ },
+ "builder trap (sigma = 0.5, kappa = 150)": {
+  "builder": "field trapped in a side minimum of the plateau, eternal de Sitter",
+  "mine": {
+   "cycle": 1,
+   "status": "no turnaround by t = 3e+05",
+   "N_end": 6302.011037178532,
+   "H_end": 0.020976061072488006,
+   "phi_end": 11.148782059000593,
+   "phidot_end": -3.88418211435138e-16
+  }
+ },
+ "builder trap (sigma = 0.7, kappa = 150)": {
+  "builder": "field trapped in a side minimum of the plateau, eternal de Sitter",
+  "mine": {
+   "cycle": 1,
+   "status": "no turnaround by t = 3e+05",
+   "N_end": 4420.366328406914,
+   "H_end": 0.014699718594219077,
+   "phi_end": 11.145080610603381,
+   "phidot_end": 2.0663182649360127e-16
+  }
+ },
+ "builder dDeltaN/dsigma": {
+  "builder": -391.99,
+  "mine": -392.0067283730398
+ },
+ "builder low-Delta-N background P = 6 (sigma = 0.30, kappa = 20)": {
+  "builder": 0.29,
+  "mine Delta_N last 3": [
+   0.28615280671654375,
+   0.28615280671449206,
+   0.2861528067186807
+  ]
+ },
+ "builder low-Delta-N background P = 6.5 (sigma = 0.30, kappa = 20)": {
+  "builder": 0.61,
+  "mine Delta_N last 3": [
+   0.6074102021396008,
+   0.6074102021226082,
+   0.6074102021054166
+  ]
+ },
+ "mpmath Taylor cross-check (potential A, P = 7, 30 digits, tol 1e-22)": {
+  "Delta_N mpmath": "0.868198217200531427",
+  "Delta_N DOP853 (rtol 1e-12)": "0.868198217213509",
+  "period mpmath": "14.8361894286945407",
+  "period DOP853": "14.8361894288321",
+  "phi_b(next) - P - phi_b(start), mpmath": "-5.8624378e-13",
+  "constraint at the next bounce E - rho_c (mpmath)": "-1.0602e-25",
+  "wall_s": 58.33359217643738
+ }
+}

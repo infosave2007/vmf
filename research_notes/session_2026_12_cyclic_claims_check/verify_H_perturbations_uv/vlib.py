@@ -91,10 +91,20 @@ def derived(law, pot, y):
 
 
 def start_on_plateau(law, pot, x0, rr0=0.0):
-    pd = 0.0
-    for _ in range(300):
-        H = np.sqrt(law.f(0.5*pd*pd + pot.V(x0) + rr0)/3)
-        pd = -pot.Vp(x0)/(3*H)
+    """slow-roll start: phidot = -V'/(3H), 3H^2 = f(rho). Solved with brentq.
+    (The first version used a plain fixed-point iteration; it does not converge for s = 0.01, rho_w = 1000 rho_t and left a
+    constraint violation of order 1e-6, found in the check of that case. For the other cases the audit v1d shows |C| < 1e-12.)"""
+    from scipy.optimize import brentq
+    Vp = pot.Vp(x0); V = pot.V(x0)
+
+    def g(pd):
+        fr = law.f(0.5*pd*pd + V + rr0)
+        return pd + Vp/(3*np.sqrt(max(fr, 1e-300)/3))
+    hi = 1e-8
+    while g(hi) < 0:
+        hi *= 2
+    pd = brentq(g, 0.0 if g(0.0) < 0 else -hi, hi, xtol=1e-22, rtol=1e-15)
+    H = np.sqrt(law.f(0.5*pd*pd + V + rr0)/3)
     return [x0, pd, H, 0.0, rr0]
 
 

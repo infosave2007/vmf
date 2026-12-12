@@ -1,0 +1,62 @@
+{
+ "A_C_minus_closed_form": "0",
+ "closed_form": "A_C = a^3 p^2 [d2 (3 p^2 + 2 kappa^2) - 4 H^2 c] / [d2 (6 H^2 p^2 + 4 H^2 kappa^2 + p^2 d2) - 8 H^4 c], d2 = 2 Hdot + p^2 = mu^2 chidot, c = 16 kappa^4 (c4/M^2 + c6 kappa^2/M^4)",
+ "ghost_band": "A_C < 0 for d2 (3 p^2 + 2 kappa^2) < 4 H^2 c < d2 (3 p^2 + 2 kappa^2) + p^2 d2^2/(2 H^2); pole of A_C at the upper edge. Exists for any H != 0, d2 > 0, c6 > 0.",
+ "ghost_band_examples": [
+  {
+   "H/sqrt(P)": 1.0,
+   "d2/p^2": 1.0,
+   "M*/sqrt(P)": 1000.0,
+   "ghost_band_kappa_over_Mstar": null,
+   "estimate_kappa_g/M* = (d2/(32 H^2 c6))^(1/4)": 0.5
+  },
+  {
+   "H/sqrt(P)": 1.0,
+   "d2/p^2": 0.01,
+   "M*/sqrt(P)": 1000.0,
+   "ghost_band_kappa_over_Mstar": null,
+   "estimate_kappa_g/M* = (d2/(32 H^2 c6))^(1/4)": 0.15811388300841897
+  },
+  {
+   "H/sqrt(P)": 10.0,
+   "d2/p^2": 1.0,
+   "M*/sqrt(P)": 1000.0,
+   "ghost_band_kappa_over_Mstar": null,
+   "estimate_kappa_g/M* = (d2/(32 H^2 c6))^(1/4)": 0.15811388300841897
+  },
+  {
+   "H/sqrt(P)": 0.1,
+   "d2/p^2": 1.0,
+   "M*/sqrt(P)": 1000.0,
+   "ghost_band_kappa_over_Mstar": null,
+   "estimate_kappa_g/M* = (d2/(32 H^2 c6))^(1/4)": 1.5811388300841898
+  }
+ ],
+ "kstar_numbers_M_from_memory": {
+  "M_Pl (2.435e18 GeV)": {
+   "HL/B0 at kappa^2 = P_T": 2.797802410939036e-120,
+   "log10": -119.55318295991886,
+   "UV ratio at H=0 (kappa-independent) = 16 (1 - s) P_T c4/(M^2 (1 - 2 s))": 1.119120964375614e-119,
+   "log10(0.40 M*/sqrt(5 P_T))": 59.48071146261535
+  },
+  "1e15 GeV": {
+   "HL/B0 at kappa^2 = P_T": 1.6588800000000007e-113,
+   "log10": -112.78018502881756,
+   "UV ratio at H=0 (kappa-independent) = 16 (1 - s) P_T c4/(M^2 (1 - 2 s))": 6.635519999999999e-113,
+   "log10(0.40 M*/sqrt(5 P_T))": 56.0942124970647
+  },
+  "1e10 GeV": {
+   "HL/B0 at kappa^2 = P_T": 1.6588800000000005e-103,
+   "log10": -102.78018502881756,
+   "UV ratio at H=0 (kappa-independent) = 16 (1 - s) P_T c4/(M^2 (1 - 2 s))": 6.63552e-103,
+   "log10(0.40 M*/sqrt(5 P_T))": 51.0942124970647
+  },
+  "1e-2 eV": {
+   "HL/B0 at kappa^2 = P_T": 1.6588800000000006e-61,
+   "log10": -60.780185028817556,
+   "UV ratio at H=0 (kappa-independent) = 16 (1 - s) P_T c4/(M^2 (1 - 2 s))": 6.63552e-61,
+   "log10(0.40 M*/sqrt(5 P_T))": 30.094212497064703
+  }
+ },
+ "note_kstar": "At exactly H = 0 the GR+cuscuton part of B also grows as kappa^4 (A ~ kappa^2), so c4 never dominates there; c6 dominates for kappa > M*^2 sqrt((1-2s)/(16 (1-s) P c6)) ... the comparison scale 0.40 M* of the builder refers to H != 0, cs2 = 1: 16 c4 kappa^2/M^2 * (H^2/P) = 1."
+}
