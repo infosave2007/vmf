@@ -15,7 +15,7 @@ class Cosh:
     def Vp(self, ph): return self.V0*self.c*np.tanh(self.c*ph)/np.cosh(self.c*ph)
 
 
-def long_case(cu, pot, c_anchor, y_anchor, T, ks, c_far=8.0):
+def long_case(cu, pot, c_anchor, y_anchor, T, ks, c_far=6.0):
     """y_anchor: background (phi, p, N, t=0) at c_anchor. Returns per-k results over t in [-T_eff, +T_eff] around the bounce time."""
     bw = run_chi(cu, pot, y_anchor, 0.0, c_anchor, -c_far, rtol=1e-12, atol=1e-15)
     fw = run_chi(cu, pot, y_anchor, 0.0, c_anchor, c_far, rtol=1e-12, atol=1e-15)
@@ -46,25 +46,30 @@ def long_case(cu, pot, c_anchor, y_anchor, T, ks, c_far=8.0):
     res['rows'] = rows
     return res
 
-out = {}
-which = sys.argv[1] if len(sys.argv) > 1 else 'all'
-# (i) my model: data at the bounce, a = 1 there, t = 0 there
-g = Gauss(0.7, 0.25, 1.0)
-for name, pot in (('own_well', TwoExp(0.1, 3.0, 4.0)), ('own_free', FreeV())):
-    y0, _ = bounce_data(g, pot, 0.5)
-    for T in (80.0, 1000.0, 10000.0):
-        print(name, T, flush=True)
-        out[f'{name}_T{int(T)}'] = long_case(g, pot, 0.0, y0, T, [0.001, 0.01, 0.03, 0.1, 1.0])
-        json.dump(out, open(__file__.replace('.py', '.json'), 'w'), indent=1)
-# (ii) builder parameters: anchor chi = -2, phi = 0, a = 1, t = 0 there (builder convention: t = 0 at the anchor, window [-T, T] about the anchor)
-gb = Gauss(1.0, 0.6, 1.0)
-for name, pot in (('builder_free', FreeV()), ('builder_well', Cosh(0.5, 2.0))):
-    E = gb.E(-2.0) - pot.V(0.0)
-    ya = np.array([0.0, np.sqrt(2*E), 0.0, 0.0])
-    for T, ks in ((80.0, [0.03]), (1000.0, [0.03]), (10000.0, [0.01])):
-        print(name, T, flush=True)
-        out[f'{name}_T{int(T)}'] = long_case(gb, pot, -2.0, ya, T, ks)
-        json.dump(out, open(__file__.replace('.py', '.json'), 'w'), indent=1)
-out['builder quoted (d5c json)'] = {'free T=1e4 k=0.01': {'A max': 1.826e11, 'exponent': 26.333}, 'free T=1e3 k=0.03': {'A max': 1.528e4, 'exponent': 10.036},
-                                    'free T=80 k=0.03': {'A max': 3.346}, 'well T=1e4 k=0.01': {'A max': 7.498e9, 'exponent': 24.157}}
-json.dump(out, open(__file__.replace('.py', '.json'), 'w'), indent=1)
+def main():
+    out = {}
+    which = sys.argv[1] if len(sys.argv) > 1 else 'all'
+    # (i) my model: data at the bounce, a = 1 there, t = 0 there
+    g = Gauss(0.7, 0.25, 1.0)
+    for name, pot in (('own_well', TwoExp(0.1, 3.0, 4.0)), ('own_free', FreeV())):
+        y0, _ = bounce_data(g, pot, 0.5)
+        for T in (80.0, 1000.0, 10000.0):
+            print(name, T, flush=True)
+            out[f'{name}_T{int(T)}'] = long_case(g, pot, 0.0, y0, T, [0.001, 0.01, 0.03, 0.1, 1.0])
+            json.dump(out, open(__file__.replace('.py', '.json'), 'w'), indent=1)
+    # (ii) builder parameters: anchor chi = -2, phi = 0, a = 1, t = 0 there (builder convention: t = 0 at the anchor, window [-T, T] about the anchor)
+    gb = Gauss(1.0, 0.6, 1.0)
+    for name, pot in (('builder_free', FreeV()), ('builder_well', Cosh(0.5, 2.0))):
+        E = gb.E(-2.0) - pot.V(0.0)
+        ya = np.array([0.0, np.sqrt(2*E), 0.0, 0.0])
+        for T, ks in ((80.0, [0.03]), (1000.0, [0.03]), (10000.0, [0.01])):
+            print(name, T, flush=True)
+            out[f'{name}_T{int(T)}'] = long_case(gb, pot, -2.0, ya, T, ks)
+            json.dump(out, open(__file__.replace('.py', '.json'), 'w'), indent=1)
+    out['builder quoted (d5c json)'] = {'free T=1e4 k=0.01': {'A max': 1.826e11, 'exponent': 26.333}, 'free T=1e3 k=0.03': {'A max': 1.528e4, 'exponent': 10.036},
+                                        'free T=80 k=0.03': {'A max': 3.346}, 'well T=1e4 k=0.01': {'A max': 7.498e9, 'exponent': 24.157}}
+    json.dump(out, open(__file__.replace('.py', '.json'), 'w'), indent=1)
+
+
+if __name__ == '__main__':
+    main()

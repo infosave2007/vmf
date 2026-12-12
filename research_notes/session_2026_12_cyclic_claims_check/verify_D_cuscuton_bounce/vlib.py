@@ -66,10 +66,17 @@ class FreeV:
     def Vpp(self, ph): return 0.0*ph
 
 
+def clockdot(cu, c, S):
+    """d(clock)/dt. Default clock is chi itself; a model may define its own clock through cu.cdot(c, S)."""
+    if hasattr(cu, 'cdot'):
+        return cu.cdot(c, S)
+    return 3*cu.mu**2*S/cu.den(c)
+
+
 def rhs_chi(c, y, cu, pot, s0):
     ph, p, N, t = y
     S = p*p + 2*s0*np.exp(-6*N)
-    cd = 3*cu.mu**2*S/cu.den(c)
+    cd = clockdot(cu, c, S)
     H = cu.H(c)
     return [p/cd, (-3*H*p - pot.Vp(ph))/cd, H/cd, 1.0/cd]
 
@@ -131,3 +138,18 @@ class TwoSided:
     def d(self, c):
         c = np.atleast_1d(np.asarray(c, float))
         return diag(self.cu, self.pot, c, self.y(c), self.s0)
+
+
+class RepoLQC:
+    """Repo cuscuton function U = -rho^2/rho_c (H^2 = rho (1 - rho/rho_c)/3). Clock s: rho = rho_c/(1+s^2), H = sqrt(rho_c/3) s/(1+s^2).
+    mu = 1. chidot = 2 (rho/rho_c) S."""
+    def __init__(self, rho_c):
+        self.rho_c = rho_c; self.mu = 1.0; self.U0 = rho_c
+    def H(self, s): return np.sqrt(self.rho_c/3)*s/(1 + s*s)
+    def U(self, s): return -self.rho_c/(1 + s*s)**2
+    def E(self, s): return self.rho_c/(1 + s*s)
+    def cdot(self, s, S): return 0.5*np.sqrt(3/self.rho_c)*(1 + s*s)*S
+    def h(self, s): return (1 - s*s)/(2*(1 + s*s))            # Hdot = h S
+    def dh(self, s): return -2*s/(1 + s*s)**2
+    def Upp(self, s): return 3*(2/(1 + s*s) - 1)/(4/(1 + s*s))  # 3 (2x - 1)/(4x), x = rho/rho_c, mu = 1
+    def den(self, s): return 3 - 2*self.Upp(s)

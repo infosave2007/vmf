@@ -26,13 +26,16 @@ def bgq(cu, pot, c, y):
     """background quantities at clock value c; y = (phi, p, N, t) arrays"""
     ph, p, N, t = y[0], y[1], y[2], y[3]
     S = p*p
-    den = cu.den(c)
-    cd = 3*cu.mu**2*S/den
     H = cu.H(c)
-    h = cu.Upp(c)/den
-    H1 = h*S
     p1 = -3*H*p - pot.Vp(ph)
-    hp = cu.Uppp(c)*3*cu.mu**4/den**2
+    if hasattr(cu, 'cdot'):
+        cd = cu.cdot(c, S); h = cu.h(c); hp = cu.dh(c)
+    else:
+        den = cu.den(c)
+        cd = 3*cu.mu**2*S/den
+        h = cu.Upp(c)/den
+        hp = cu.Uppp(c)*3*cu.mu**4/den**2
+    H1 = h*S
     H2 = hp*cd*S + h*2*p*p1
     return dict(a=np.exp(N), H=H, H1=H1, H2=H2, p=p, p1=p1, cd=cd, t=t)
 
