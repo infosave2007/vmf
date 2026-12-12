@@ -1,0 +1,34 @@
+{
+  "task": "M (compute): derive the field equations of the 4D vector-tensor action of arXiv 2508.00686 from the covariant action, substitute the Hayward metric with the vector profiles, and answer M1-M6 by computation.",
+  "written_before": "any computation in this directory. Known before writing: the task text and the reading report of the literature subtask (lit_notes/), which gives a provisional reading-only result.",
+  "date": "2026-12-12",
+  "fixed_numbers_no_new_numbers": {
+    "W0_MeV": 859, "lambda": 1.05, "rho_c_MeV4": 1.4292e11, "ell_km": 2.2017,
+    "M_crit_Hayward_Msun": 1.9369, "m_A_MeV": 782.6, "vector_Compton_length_fm": 0.25
+  },
+  "action_to_be_used": "S = (1/16 pi) int sqrt(-g) [ R + ell^2 ( L[A] - kappa L[B] ) ], L[W] = 4 G^{mu nu} W_mu W_nu + 8 W^2 nabla.W + 6 (W^2)^2, kappa = 1 for the Hayward family (to be confirmed against the TeX source eq. (3)-(4) before use)",
+  "questions_and_decision_rules": {
+    "M1": "PASS iff all independent equations obtained by varying the action (metric functions g_tt, g_rr kept independent; all vector components allowed by the ansatz kept independent, incl. radial ones) vanish identically for Hayward f = 1 - 2 M r^2/(r^3 + 2 M ell^2) with the vector profiles of the paper. The angular Einstein equation is checked either directly (a third metric function for the sphere radius) or via the Bianchi identity argument stated explicitly. FAIL if any residual is nonzero. OPEN if derivation cannot be completed.",
+    "M2": "FAIL if ell_Hayward is built from a per-object integration constant with nothing in the theory fixing it. PASS only if fixed by couplings alone.",
+    "M3": "FAIL if kappa_minus = 0 for all masses requires the integration constants to be functions of M. PASS only if it holds with the same couplings and constants for all M.",
+    "M4": "FAIL if the vector cannot be the NVG Higgsed U(1) vector (m_A = 782.6 MeV): e.g. the solution does not survive adding m_A^2 A^2/2 (nonzero residual at r >> 0.25 fm), or two fields / different field type are required.",
+    "M5": "FAIL if the quadratic action on Minkowski (vector = 0) has no kinetic term for the vector sector (strong coupling: perturbations of the vector are not controlled by a quadratic action, as in regularised 4D Gauss-Bonnet-type theories), or 0/0, or a ghost, or strong-coupling scale above 1/ell. PASS if quadratic action is defined and healthy for all fields. OPEN if not computable here. Explicit interpretive choice made now, before computing: 'the vector sector has identically vanishing quadratic action on Minkowski and on the trivial-vector background, while the solution family needs non-zero vectors' counts as FAIL (strong coupling: infinitely strongly coupled modes at the trivial background) ONLY IF the next-order (cubic/quartic) terms give the vectors non-trivial dynamics or constraints that are not determined at quadratic order. If the vectors are pure auxiliary fields with no dynamics at all orders around Minkowski, I report this as its own case and mark M5 by whether the perturbations around the NON-trivial vector background (the one the solution needs, asymptotically A,B -> profile at large r) have a defined quadratic action; if I cannot compute that, M5 = OPEN.",
+    "M6": "PASS iff the FLRW equations of the same action give bounded H^2 or curvature (bounce or limiting-curvature phase) without a new number. FAIL if unbounded or singular. OPEN if not derivable."
+  },
+  "overall_rule_restated_from_BRIEF": {
+    "BRIDGE_CANDIDATE": "M1-M6 all PASS",
+    "EXISTENCE_ONLY": "M1 PASS and (M2 FAIL or M3 FAIL)",
+    "CLOSED": "M1 FAIL or M5 FAIL",
+    "OPEN": "otherwise",
+    "precedence": "The BRIEF does not order the branches. If M5 FAIL and (M1 PASS and M2/M3 FAIL) both hold, I report CLOSED as the overall value (the stricter one) and state explicitly that EXISTENCE_ONLY also applies by the letter of the rule. Stated before computing."
+  },
+  "method": [
+    "sympy; own derivation of the reduced action from the covariant Lagrangian on ansatz ds^2 = -h(r) dt^2 + dr^2/f(r) + S(r)^2 dOmega^2 with independent h, f, S and vector W = w0(r) dt + w1(r) dr for A and B; Euler-Lagrange equations for all free functions; then substitution",
+    "cross-check against covariant equations SM.1-SM.4 of the paper where feasible",
+    "quadratic action on Minkowski: expand covariant Lagrangian to 2nd order in (h_mu_nu, A_mu, B_mu)",
+    "FLRW: minisuperspace with lapse N(t), a(t), A0(t), B0(t)",
+    "no fitting; no new numbers; numbers only from the fixed list plus G, c, Msun"
+  ],
+  "status_tags": {"READ": "read in the paper (eq/section)", "DERIVED": "derived here", "COMPUTED": "computed here", "EXTRAPOLATED": "extrapolation"},
+  "extra_not_in_verdict": {"M7": "mass inflation at kappa_minus = 0: quick estimate and literature; stability of the tuning under accretion"}
+}

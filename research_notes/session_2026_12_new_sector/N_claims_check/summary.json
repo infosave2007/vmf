@@ -1,0 +1,344 @@
+{
+ "rule": "TRUE only if reproduced from repo scripts/results or read in a source; see declared.json",
+ "N1": {
+  "verdict": "PARTLY TRUE",
+  "N1a_Kerr_has_unstable_Cauchy_horizon": "TRUE (read: arXiv 1805.02675 Sec. 2, 2101.05006 abstract and Sec. 2; Poisson-Israel 1990 itself not read, not on arXiv); Kerr kappa-/kappa+ = r+/r- computed here",
+  "N1b_no_worse_than_GR": "PARTLY TRUE: same class (unbounded curvature, finite tidal deformation); task I formula gives exp(4 kappa- v) before saturation versus exp(2 kappa- v) GR-type term; no GR control run exists",
+  "N1c_exterior_unaffected": "TRUE for objects with a horizon (task I and verifier: exterior anchors untouched); but the claim that nothing in NVG depends on the interior is FALSE: see interior-dependent file list in the report",
+  "N1d_horizonless": "task I says nothing about M < M_crit; no inner horizon there, but no horizon hides the core either",
+  "kappa_ratio_Hayward": {
+   "3": 4.437,
+   "10": 23.025,
+   "62": 162.367,
+   "1000000.0": 2682728.847
+  },
+  "efold_microsec_Hayward": {
+   "3": 15.754,
+   "10": 8.654,
+   "62": 7.525,
+   "1000000.0": 7.344
+  },
+  "kerr_10Msun": [
+   {
+    "M_sun": 10,
+    "a": 0.3,
+    "kappa_minus_over_kappa_plus": 42.420871142598806,
+    "efold_time_1_over_kappa_minus_microsec": 4.756530523481439
+   },
+   {
+    "M_sun": 10,
+    "a": 0.7,
+    "kappa_minus_over_kappa_plus": 5.996501399405244,
+    "efold_time_1_over_kappa_minus_microsec": 39.431518606682445
+   },
+   {
+    "M_sun": 10,
+    "a": 0.9,
+    "kappa_minus_over_kappa_plus": 2.545407146553252,
+    "efold_time_1_over_kappa_minus_microsec": 127.4872051280331
+   }
+  ]
+ },
+ "N2": {
+  "verdict": "PARTLY TRUE",
+  "nine_sources": {
+   "GR_ell0": "9/9",
+   "ell_NVG": "9/9",
+   "ell_B_1p128": "9/9"
+  },
+  "curve": {
+   "2": {
+    "a_hor": 0.1939,
+    "a_Kerr_eq_eta": 0.3028,
+    "a_Kerr_eq_r": 0.3462,
+    "quoted": 0.303
+   },
+   "2.5": {
+    "a_hor": 0.5236,
+    "a_Kerr_eq_eta": 0.6489,
+    "a_Kerr_eq_r": 0.6972,
+    "quoted": null
+   },
+   "3": {
+    "a_hor": 0.6585,
+    "a_Kerr_eq_eta": 0.7795,
+    "a_Kerr_eq_r": 0.8244,
+    "quoted": 0.78
+   },
+   "4": {
+    "a_hor": 0.7923,
+    "a_Kerr_eq_eta": 0.8973,
+    "a_Kerr_eq_r": 0.9324,
+    "quoted": null
+   },
+   "5": {
+    "a_hor": 0.8586,
+    "a_Kerr_eq_eta": 0.9477,
+    "a_Kerr_eq_r": 0.9736,
+    "quoted": 0.948
+   },
+   "5.4": {
+    "a_hor": 0.8763,
+    "a_Kerr_eq_eta": 0.9596,
+    "a_Kerr_eq_r": 0.9822,
+    "quoted": null
+   },
+   "6": {
+    "a_hor": 0.8972,
+    "a_Kerr_eq_eta": 0.9726,
+    "a_Kerr_eq_r": 0.9907,
+    "quoted": 0.973
+   },
+   "7": {
+    "a_hor": 0.9218,
+    "a_Kerr_eq_eta": 0.9857,
+    "a_Kerr_eq_r": 0.9975,
+    "quoted": null
+   },
+   "8": {
+    "a_hor": 0.9386,
+    "a_Kerr_eq_eta": 0.9928,
+    "a_Kerr_eq_r": 0.9996,
+    "quoted": null
+   },
+   "10": {
+    "a_hor": 0.9593,
+    "a_Kerr_eq_eta": 0.9981,
+    "a_Kerr_eq_r": 0.9999,
+    "quoted": 0.998
+   },
+   "12.4": {
+    "a_hor": 0.9728,
+    "a_Kerr_eq_eta": 0.9994,
+    "a_Kerr_eq_r": 1.0,
+    "quoted": null
+   },
+   "15": {
+    "a_hor": 0.9811,
+    "a_Kerr_eq_eta": 0.9998,
+    "a_Kerr_eq_r": 1.0,
+    "quoted": null
+   },
+   "21.2": {
+    "a_hor": 0.9903,
+    "a_Kerr_eq_eta": 1.0,
+    "a_Kerr_eq_r": 1.0,
+    "quoted": null
+   },
+   "30": {
+    "a_hor": 0.9951,
+    "a_Kerr_eq_eta": 1.0,
+    "a_Kerr_eq_r": 1.0,
+    "quoted": null
+   },
+   "62": {
+    "a_hor": 0.9988,
+    "a_Kerr_eq_eta": 1.0,
+    "a_Kerr_eq_r": 1.0,
+    "quoted": null
+   }
+  },
+  "definition_of_quoted_numbers": "Kerr-equivalent spin by efficiency eta at a -> a_hor (NOT the horizon threshold a_hor)",
+  "max_abs_diff_quoted_vs_aK_eta": 0.00047312091550044677,
+  "GR_passes_same_test": "9/9 (by construction: the intervals are Kerr fits)",
+  "smallest_ell_with_one_FAIL_km": 4.888181684799077,
+  "ratio_to_ell_NVG": 2.220212517685875,
+  "ell_fail_per_object": {
+   "Cyg X-1": {
+    "ell_fail_km": 4.934944979587929,
+    "ratio_to_ell_NVG": 2.241452409971653,
+    "M_crit_at_ell_fail_Msun": 4.341441742438094
+   },
+   "GRS 1915+105": {
+    "ell_fail_km": 4.888181684799077,
+    "ratio_to_ell_NVG": 2.220212517685875,
+    "M_crit_at_ell_fail_Msun": 4.300302454999228
+   },
+   "GRO J1655-40": {
+    "ell_fail_km": 5.013627866772697,
+    "ratio_to_ell_NVG": 2.2771901837124555,
+    "M_crit_at_ell_fail_Msun": 4.410661799045092
+   },
+   "LMC X-1": {
+    "ell_fail_km": 7.7913051819861066,
+    "ratio_to_ell_NVG": 3.538811445562586,
+    "M_crit_at_ell_fail_Msun": 6.854280581659729
+   },
+   "M33 X-7": {
+    "ell_fail_km": 10.584254398545506,
+    "ratio_to_ell_NVG": 4.807369206242673,
+    "M_crit_at_ell_fail_Msun": 9.311334583970659
+   },
+   "4U 1543-47": {
+    "ell_fail_km": 8.615898544311497,
+    "ratio_to_ell_NVG": 3.913341817608438,
+    "M_crit_at_ell_fail_Msun": 7.579703875849274
+   },
+   "LMC X-3": {
+    "ell_fail_km": 8.570765198814131,
+    "ratio_to_ell_NVG": 3.892842248423048,
+    "M_crit_at_ell_fail_Msun": 7.539998511163627
+   },
+   "XTE J1550-564": {
+    "ell_fail_km": 11.037419963414077,
+    "ratio_to_ell_NVG": 5.0131970425594305,
+    "M_crit_at_ell_fail_Msun": 9.710000001253636
+   },
+   "A0620-00": {
+    "ell_fail_km": 6.933909554403169,
+    "ratio_to_ell_NVG": 3.1493822819763677,
+    "M_crit_at_ell_fail_Msun": 6.1000000004640125
+   }
+  },
+  "sources_below_6Msun": [
+   {
+    "name": "GRO J1655-40",
+    "M_sun": 5.4,
+    "M_lo": 5.1000000000000005,
+    "M_hi": 5.7,
+    "kerr_spin_interval": [
+     0.65,
+     0.75
+    ],
+    "a_hor": 0.8763343718453562,
+    "aK_eta_limit": 0.9596475073248357,
+    "aK_r_limit": 0.9822266337374638,
+    "margin_limit_minus_upper_spin": 0.20964750732483572
+   },
+   {
+    "name": "A0620-00",
+    "M_sun": 5.86,
+    "M_lo": 5.62,
+    "M_hi": 6.1000000000000005,
+    "kerr_spin_interval": [
+     -0.07,
+     0.31
+    ],
+    "a_hor": 0.8928359808169543,
+    "aK_eta_limit": 0.9700084106104042,
+    "aK_r_limit": 0.989080245072129,
+    "margin_limit_minus_upper_spin": 0.6600084106104043
+   }
+  ],
+  "rotating_metric": "Newman-Janis type-I recipe (read: arXiv 1302.6075 abstract and Sec. 3), not derived from any action",
+  "horizonless_above_threshold": "computed here: for a slightly above a_hor the efficiency exceeds the curve; further above, stable circular orbits with E < 0 exist until circular orbits end (edge values not converged)"
+ },
+ "N3": {
+  "verdict": "PARTLY TRUE (count TRUE; no discriminating power against GR)",
+  "unique_events": 282,
+  "heavy": 277,
+  "heavy_with_horizon_a0.88": 277,
+  "GR": 277,
+  "lightest_heavy": {
+   "name": "GW190917_114630",
+   "Mf": 11.6,
+   "a_hor": 0.9691390587438902,
+   "imputed": false,
+   "cat": "GWTC-2.1-confident"
+  },
+  "M_threshold_Msun": {
+   "0.0": 1.9368877622046865,
+   "0.5": 2.438573458263762,
+   "0.68": 3.1134169698109075,
+   "0.8": 4.088630657811322,
+   "0.88": 5.493832332918579,
+   "0.95": 8.953039000109344,
+   "0.99": 20.835080960259955
+  },
+  "ell_first_fail_km": {
+   "a0.0": 13.185795217205678,
+   "a0.68": 8.203014770839992,
+   "a0.88": 4.648741323631739
+  },
+  "ell_first_fail_over_ell_NVG": {
+   "a0.0": 5.9889892570729835,
+   "a0.68": 3.725809974211235,
+   "a0.88": 2.111458686224146
+  }
+ },
+ "N4": {
+  "verdict": "PARTLY TRUE",
+  "N4a_solar_margins_log10": [
+   5.183367730829529,
+   13.050407649937082
+  ],
+  "solar_detail": {
+   "Earth surface g": {
+    "correction": 6.650727026077533e-16,
+    "threshold": 1e-09,
+    "margin": 1503595.0146186955,
+    "log10_margin": 6.177130877079564
+   },
+   "GP-B geodetic (from g3_tests.json)": {
+    "correction": 2.493161325558705e-16,
+    "threshold": 0.0028,
+    "margin": 11230721298681.04,
+    "log10_margin": 13.050407649937082
+   },
+   "LAGEOS-II perigee, fraction of GR effect": {
+    "correction": 1.3111798451335876e-07,
+    "threshold": 0.02,
+    "margin": 152534.37638039907,
+    "log10_margin": 5.183367730829529
+   },
+   "Mercury perihelion, fraction of GR effect": {
+    "correction": 6.370213224764819e-15,
+    "threshold": 0.0001,
+    "margin": 15698061661.616026,
+    "log10_margin": 10.195846030649117
+   },
+   "Cassini gamma-1 (from g3_tests.json)": {
+    "correction": 2.44813634531033e-18,
+    "threshold": 2.3e-05,
+    "margin": 9394901572397.709,
+    "log10_margin": 12.97289223448567
+   }
+  },
+  "N4b_M_crit": 1.9368877622045966,
+  "M_crit_alternatives": {
+   "Hayward_without_psi2_action_A (L report)": 1.491,
+   "example_of_2509.19016 (L report)": 1.2017,
+   "Catalan_tower_qOS (G report)": 2.2956,
+   "old_repo_convention_rho_c=W0^4 (nvg_mcrit_gwtc_check.py)": 0.99
+  },
+  "NS_Mmax_on_tower_from_G": {
+   "TW99_GR": 2.076,
+   "TW99_GH": 2.4,
+   "TW99_GC": 2.433,
+   "Bridge8_GR": 2.097,
+   "Bridge8_GH": 2.373,
+   "Bridge8_GC": 2.394
+  },
+  "N4c_bounce_radius_km": {
+   "x_b=1e1": 2.309133995796121,
+   "x_b=1e2": 2.212653858779044,
+   "x_b=1e3": 2.2027734399144725,
+   "x_b=1e4": 2.2017829594387637,
+   "x_b=1e8": 2.2016728895551547,
+   "x_b=1e12": 2.201672878547891,
+   "x_b=1e45": 2.2016728785467903
+  },
+  "task_K": "bounce itself passes; post-bounce phase FAILS (thresholds 3.5e-12..8.6e-11 versus observed 1e-5, extrapolated)"
+ },
+ "N5": {
+  "verdict": "the review statement is restated exactly; the five external claims as quoted do not dispute any specific item of it",
+  "review_table": {
+   "HOLDS_NEW": 0,
+   "HOLDS_BUT_KNOWN": 29,
+   "PARTIAL": 32,
+   "FIT_OR_CIRCULAR": 34,
+   "ERROR": 16,
+   "UNCLEAR": 1,
+   "total": 112
+  }
+ },
+ "not_done": [
+  "external analysis text itself not available (only the five claims as quoted in the task)",
+  "Poisson-Israel 1990 not read",
+  "no spectral refit in the Kerr-Hayward metric",
+  "measured remnant spins of LVK events not used (not in the CSV)",
+  "heaviest-NS / lightest-BH data not downloaded; only numbers present in repo reports are used",
+  "horizonless-orbit result (N2) is from one code, not independently verified",
+  "papers 2205.13556 and 2303.03562 read only as abstracts"
+ ]
+}

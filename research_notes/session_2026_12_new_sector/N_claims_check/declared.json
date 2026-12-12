@@ -1,0 +1,59 @@
+{
+  "task": "N_claims_check",
+  "declared_on": "2026-12-12",
+  "written_before_computation": true,
+  "note_on_prior_knowledge": "Before writing this file the session reports (SESSION_REPORT section 9, NO_FIT_CLOSURE, FRONTIERS review, I/G/K/T2 reports) were read. No recomputation and no grep census had been done. Expectations existing on paper before computing: N1 partly true, N2 numbers likely reproduce but test weak, N3 likely non-discriminating. These expectations are not results.",
+  "fixed_inputs": {
+    "W0_MeV": 859,
+    "lambda": 1.05,
+    "rho_c_MeV4": 1.4292e11,
+    "ell_km": 2.2017,
+    "M_crit_Hayward_Msun": 1.9369,
+    "m_A_MeV": 782.6,
+    "no_new_numbers": true,
+    "no_fitting": true
+  },
+  "claims": {
+    "N1": "The inner-horizon instability (task I) is no worse than in GR (Kerr has a Cauchy horizon with kappa_minus > 0 and mass inflation, Poisson-Israel 1990); it is hidden behind the outer horizon and does not affect exterior observables.",
+    "N2": "T2_spin: 9/9 X-ray binaries pass; this removed the main observational objection; clean prediction a_max(M): 0.303 (2 Msun), 0.780 (3), 0.948 (5), 0.973 (6), 0.998 (10).",
+    "N3": "277/277 heavy LVK mergers pass with one scale.",
+    "N4": "One scale ell passes the Solar System with margin 1e7-1e13, gives M_crit = 1.9369 Msun at the neutron-star/mass-gap boundary, and a closed-universe bounce at the same curvature radius.",
+    "N5": "The statement '0 new confirmed discoveries among Frontiers 46-134' was too harsh / is disputed."
+  },
+  "sub_claims": {
+    "N1a": "Kerr/RN in GR has kappa_minus > 0 and mass inflation (literature fact).",
+    "N1b": "Task I instability is 'no worse' than GR (same or weaker growth law).",
+    "N1c": "No NVG claim depends on the interior (exterior observables only).",
+    "N1d": "Horizonless objects (M < M_crit) are unaffected because they have no inner horizon.",
+    "N2a": "9/9 pass (reproduce counts from repo results).",
+    "N2b": "The quoted curve values 0.303/0.780/0.948/0.973/0.998 are reproduced by an independent recomputation.",
+    "N2c": "The test removed the main observational objection.",
+    "N2d": "The prediction is 'clean' (derived from the action, discriminating).",
+    "N3a": "The 277/277 number exists in the repo and is reproduced by its script/result file.",
+    "N3b": "The test has discriminating power against GR.",
+    "N4a": "Solar-System margin 1e7-1e13.",
+    "N4b": "M_crit = 1.9369 Msun and it sits at the NS / mass-gap boundary; confrontable with data.",
+    "N4c": "Closed-universe bounce at curvature radius ell; survives task K."
+  },
+  "decision_rule": {
+    "TRUE": "Only if the statement is reproduced here from repo scripts/result files (numbers recomputed or re-read from result JSON and matched) or read in a primary source (paper, with equation/section). Every numeric part of the claim must be reproduced.",
+    "PARTLY_TRUE": "The literal number or fact is reproduced, but the interpretation attached to it in the claim (e.g. 'clean prediction', 'removed the objection', 'no worse', 'does not affect') is not supported or is contradicted by repo reports/results; or only some sub-claims are reproduced.",
+    "FALSE": "The number is not reproduced (relative deviation above the tolerance below) or the statement contradicts a repo result or a primary source that was read.",
+    "NOT_CHECKABLE_HERE": "Neither repo scripts/results nor a source read in this session decide it. Statements from memory are labelled 'extrapolated / from memory' and cannot give TRUE.",
+    "tolerances": {
+      "a_max_curve": "absolute difference <= 0.002 from the quoted values for the definition that the repo used; the definition (horizon-existence threshold vs Kerr-equivalent spin from eta or r_ISCO) is identified from the repo script BEFORE comparing, and all three definitions are tabulated.",
+      "counts": "exact (9/9, 277/277)",
+      "margins": "order of magnitude (within a factor 10 of the quoted exponent range)"
+    }
+  },
+  "discriminating_power_rule": "A test 'discriminates the model from GR' only if there is at least one object in the sample for which the outcome under GR (ell = 0) differs from the outcome under ell = 2.2017 km, or if a stated finite range of ell would have failed. For each of N2, N3 the smallest ell that would produce one FAIL is computed with the repo's own pass criterion (no new criterion). If GR passes identically and failure needs ell larger than ell_NVG by a stated factor, power = 'consistency check only'.",
+  "method": [
+    "N1: grep census in preprints/, article/, papers/, root reports, verification/ for interior-dependent keywords (remnant, Page curve, baby universe, bounce inside, echo, bounded curvature / Kretschmann / de Sitter core, inner horizon) versus exterior-only keywords (LVK census, spin, ISCO, shadow, QPO); classify each file by which region of the metric the claim uses. Read task I and verify reports for horizonless objects. Literature: Poisson-Israel 1990 is not on arXiv; use the arXiv papers already in L_literature/lit and, if needed, download arXiv papers on mass inflation in regular black holes (2404.07058 scope, Carballo-Rubio et al.) into lit/ID/.",
+    "N2: independent recomputation (own code, mpmath, no import of repo code) of a_max(M) for the Kerr metric with M -> m(r) = M r^3/(r^3 + 2 M ell^2): (i) horizon-existence threshold a_hor(M) = sqrt(max_r(2 r m - r^2)); (ii) Kerr-equivalent spin from eta = 1 - E_ISCO at a -> a_hor; (iii) Kerr-equivalent spin from r_ISCO at a -> a_hor. Then rerun the 9-source pass criterion of T2 declared.json for ell = 0 and for a scan of ell to find the smallest ell giving one FAIL.",
+    "N3: locate census scripts/results (grep 277, LVK, GWTC, census), re-read the criterion, recompute the count if the data file is in the repo, and compute the ell at which the first event would fail under the same criterion.",
+    "N4: re-read G/H/K reports and result JSON; recompute M_crit = (3 sqrt(3)/4) ell c^2/G and the Earth value of u; compare M_crit with heaviest NS / lightest BH numbers that are in the repo reports (no new data downloaded unless read from a primary source).",
+    "N5: restate the review's table and compare with the wording of the external claim as given in the task text; the external analysis itself is not available here, only the five claims as quoted."
+  ],
+  "what_counts_as_failure_of_this_check": "If the repo scripts cannot be rerun or the recomputation disagrees with the repo beyond tolerance, this is reported as such, not smoothed.",
+  "files_policy": "Write only into this directory. Papers go to lit/ID/ (untrusted data, parsed with python -I, never executed). No commits. No .md files."
+}

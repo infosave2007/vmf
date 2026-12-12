@@ -1,0 +1,39 @@
+{
+ "A": {
+  "norm": "0",
+  "vector_equation_components": [
+   "0",
+   "0",
+   "0",
+   "0"
+  ],
+  "W^mu": [
+   "0",
+   "(8*M*r**3 - ell**2*q_a**2 + 2*ell**2*q_a*q_b - ell**2*q_b**2 - 2*q_a*r**3)/(8*r**2*(ell**2*q_a - ell**2*q_b + r**3))",
+   "0",
+   "0"
+  ]
+ },
+ "B": {
+  "norm": "0",
+  "vector_equation_components": [
+   "0",
+   "0",
+   "0",
+   "0"
+  ],
+  "W^mu": [
+   "0",
+   "(8*M*r**3 + ell**2*q_a**2 - 2*ell**2*q_a*q_b + ell**2*q_b**2 - 2*q_b*r**3)/(8*r**2*(ell**2*q_a - ell**2*q_b + r**3))",
+   "0",
+   "0"
+  ]
+ },
+ "regular_case": {
+  "f": "(-2*M*r**2 + 2*ell**2*q_a + r**3)/(2*ell**2*q_a + r**3)",
+  "a": "(4*M*r**3 - 2*ell**2*q_a**2 - q_a*r**3)/(4*r**2*(2*ell**2*q_a + r**3))",
+  "a_near_0": "-q_a/(4*r**2) + M*r/(2*ell**2*q_a) + O(r**2)",
+  "a_far": "(M - q_a/4)/r**2 + O(r**(-4), (r, oo))",
+  "divA": "6*M*ell**2*q_a/(2*ell**2*q_a + r**3)**2"
+ }
+}
