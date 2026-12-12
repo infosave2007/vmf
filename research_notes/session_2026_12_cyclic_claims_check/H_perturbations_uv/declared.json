@@ -1,0 +1,74 @@
+{
+ "task": "H / builder Y: perturbations, spectrum, UV terms of the reported 'V2-Complete' cyclic cuscuton model",
+ "written_before_any_calculation": true,
+ "units": "M_Pl = (8 pi G)^(-1/2) = 1, c = 1, signature (-,+,+,+)",
+ "status_of_reported_model": "files and parameters of the reported model are NOT available; its numbers can only be tested for internal consistency and reproducibility in principle",
+ "verdict_rules": {
+  "TRUE": "reproduced by my own derivation or calculation, or read in a primary source / repo file",
+  "PARTLY_TRUE": "core holds but wording is wider than the evidence, or a number is off, or the statement is correct and beside the point",
+  "FALSE": "my derivation contradicts it",
+  "NOT_CHECKABLE": "depends on parameters not given; then internal consistency and reproducibility in principle are tested instead"
+ },
+ "questions": {
+  "Y1": {
+   "question": "Is there a band of k with omega^2 < 0 at a turnaround (H from + to -) of a cyclic cuscuton background; how wide; how much growth over one turnaround and one cycle",
+   "method": "re-derive the quadratic action S2 = int dt [A zetadot^2 - B zeta^2] (ADM, gauge delta phi = 0, non-projectable lapse) with sympy; compare with the D_cuscuton_bounce result only AFTER my own derivation; build my own cyclic background; map c_s^2(k,t) = B a^2/(A k^2); integrate zeta modes with a 2x2 transfer matrix",
+   "growth_measures": ["WKB exponent E_wkb = integral sqrt(max(-B/A,0)) dt", "zeta_out/zeta_in for a frozen long mode (zeta = 1, zetadot = 0 before)", "for short modes: Bogoliubov |beta|^2 between adiabatic vacua before and after"],
+   "rule": "claim 'the turnaround is stable' is TRUE if no k has omega^2 < 0 and |beta|^2 -> 0 for k -> infinity; PARTLY_TRUE if omega^2 < 0 only in a band k/a <~ 1/t_turn with growth factor < 10 per turnaround; FALSE if growth factor of some mode exceeds 10 per turnaround or the non-adiabatic production does not decay with k (UV-sensitive). The exact GR limit (no cuscuton at the turnaround) is used as control: there zeta passes H = 0 regularly."
+  },
+  "Y2": {
+   "question": "Horava-Lifshitz terms (R3)^2 and (grad R3)^2: kinetic coefficient unchanged? no new dof? omega^2 gains k^4, k^6? the limit 32 Y c6/(3 M*^4)? do the UV terms cure an IR band?",
+   "method": "add -sqrt(h) N [c4 R3^2/M*^2 + c6 h^ij d_i R3 d_j R3/M*^4] to the ADM Lagrangian with exact R3 of h_ij = a^2 e^(2 zeta) delta_ij, expand to second order with sympy; non-projectable lapse N(t,x); gauge delta phi = 0",
+   "rule": "each sub-statement checked symbolically. The summary statement 'ultra-short waves are fully stable at the bounce and at the turnaround' is TRUE as mathematics if the k^6 coefficient is positive at all times; it is judged RELEVANT only if the stabilisation scale k_* is at or below the upper edge of any unstable band found in Y1; otherwise verdict for claim (3) as a stability statement is PARTLY_TRUE (true and beside the point).",
+   "M_star_values_from_memory": {"M_Pl": "2.435e18 GeV", "BPS_upper_from_memory": "1e15..1e16 GeV (strong-coupling avoidance, Blas-Pujolas-Sibiryakov)", "matter_LV_lower_from_memory": "about 1e10 GeV if matter Lorentz violation is suppressed by the same scale", "gravity_only_lower_from_memory": "about 1e-2 eV (sub-millimetre tests of gravity)"},
+   "dark_energy_scale": "H0 = 1.44e-33 eV, rho_DE^(1/4) = 2.3e-3 eV (from memory, standard values)"
+  },
+  "Y3": {
+   "question": "entropic spectral index: published formula; my own two-field run; d n_s/d(parameter); width of parameter interval for Planck; what fixes A_s; f_NL; tensors",
+   "method": "fetch the listed arXiv papers (abstract and, where needed, the source text) and quote equations with identifiers; own model: GR, L = -(dphi)^2/2 - exp(-b phi)(dchi)^2/2 - V(phi,chi), V = -V0 exp(-c phi) * cutoff + bending term; modes from Bunch-Davies; covariant two-field Sasaki-Mukhanov equations (from memory, validated by: zeta conservation on a straight trajectory, analytic index of the scaling solution)",
+   "rule": "'n_s = 0.96510 is a prediction' is TRUE only if n_s does not depend on a free continuous parameter at the level of the Planck error; if a parameter interval of relative width w must be chosen, it is a FIT and w is reported. No scan to a target is hidden: if I solve for the parameter value giving 0.9649, I say so."
+  },
+  "Y4": {
+   "question": "does a long mode keep R_k through the cuscuton bounce; what happens to the modes at the next turnaround",
+   "method": "transfer matrix of zeta through the bounce of my background for k/a_b << bounce scale; entropic test field delta s on the same background",
+   "rule": "TRUE (spectrum survives) if |zeta_after/zeta_before - 1| < 0.1 for k -> 0 and the correction scales to zero with k; otherwise PARTLY_TRUE or FALSE"
+  },
+  "Y5": {
+   "question": "internal consistency of quoted numbers: n_t = +2.1688 versus slow-contraction formula; r range versus n_t and n_s; gamma = exp(-3*73.4161); e^73.4; 32/3 coefficient; 'K^3' scaling",
+   "rule": "arithmetical agreement to the quoted digits gives TRUE for the arithmetic only; wording problems are listed"
+  },
+  "Y6": {
+   "question": "overall: (a) standard results reproduced, (b) tuned, (c) not addressed, (d) anything about NVG",
+   "rule": "(a) a claim is 'standard reproduced' if a fetched paper contains the same statement; (b) 'tuned' if a continuous parameter must be set within a relative window narrower than 10 percent to obtain the number; (c) 'not addressed' if the reported text (as quoted in the task) does not mention it and my calculation or fetched literature shows it matters; (d) 'about NVG' only if a quantity of the repo theory enters the equations. Overall verdict PARTLY_TRUE if (a) holds for the core and (b),(c) are non-empty; FALSE if a core claim is contradicted."
+  }
+ },
+ "parameters_chosen_before_running": {
+  "Y1_background": {
+   "law": "3H^2 = f(rho), f = rho - rho^2/rho_c - d0 - d1 (1 - exp(-(rho - rho_t)/rho_w)), d0 = rho_t (1 - rho_t/rho_c), d1 = rho_w (1 - s - 2 rho_t/rho_c); f(rho_t) = 0 (turnaround), f'(rho_t) = s, upper zero near rho_c (bounce). f' < 1 everywhere keeps the cuscuton velocity positive.",
+   "reason_for_form": "LQC-type term for the bounce (repo sector, covariant_bounce_completion_audit.py) plus the minimal addition that gives a turnaround at finite density with cuscuton velocity > 0, as the reported text says ('min Psidot > 0', 'screened turnaround r = -1/3'). My reading, to be tested in Y2: r = Hdot/(phidot^2/2) = -f'(rho_t), so the reported turnaround has s = 1/3.",
+   "rho_c": 1.0, "rho_t": 1e-6, "rho_w": 1e-6,
+   "s_values": [0.3333333333333333, 0.9, 0.99],
+   "s_reason": "1/3 = reported value; 0.9 and 0.99 approach the GR turnaround (s = 1), which is the control",
+   "scalar_potential": "V(phi) = V_DE - (V_DE + V_ek)/cosh(c x), x = ((phi + L/2) mod L) - L/2 : periodic, plateau V_DE, well -V_ek with exponential flanks (ekpyrotic eps = c^2/2)",
+   "V_DE": 4e-6, "V_ek": 1.6e-2, "contrast_V_ek_over_V_DE": 4000, "contrast_reason": "the reported text mentions a contrast of 4000; its definition is unknown; I use it as V_ek/V_DE",
+   "c": 5.07, "c_reason": "eps = c^2/2 = 12.85 reproduces n_t = 2 eps/(eps - 1) = 2.1688 if the reported n_t is the vacuum slow-contraction value (to be checked in Y5)",
+   "L": 10.6, "L_reason": "back-of-envelope estimate made before any run: kinetic coasting after the bounce about 7.7 field units, plus 2.9 units of plateau for about 6 e-folds of dark energy. I accept whatever number of e-folds comes out; 73 e-folds are NOT targeted (cost of mode integration). If the field stalls or overshoots, L is changed and the change is reported.",
+   "initial_state": "on the plateau at x = -2.9 with slow-roll velocity, H > 0 from the constraint",
+   "integrator": "DOP853, rtol 1e-12, atol 1e-18..1e-20, state (phi, phidot, H, N); constraint 3H^2 - f(rho) monitored"
+  },
+  "Y1_modes": {"k_grid": "kappa_t = k/a at the turnaround in units of sqrt(P_t), 13 values log-spaced from 1e-3 to 1e2", "window": "from 3H^2 = 30 (1-f')P before to the same after; and one full cycle between successive DE-phase points for the long modes"},
+  "Y2": {"c4": 1.0, "c6": 1.0, "sign_convention": "Lagrangian term is MINUS sqrt(h) N (c4 R3^2/M^2 + c6 (grad R3)^2/M^4), so that positive c4, c6 add positive k^4, k^6 to omega^2"},
+  "Y3_model": {
+   "c": 5.07, "b_values": "b/c = 1 + Delta, Delta in {-0.02, 0, 0.01, 0.0161, 0.02, 0.04}; also c in {4, 5.07, 7, 10} at fixed Delta",
+   "Delta_reason": "analytic expectation derived by me before the run for the scaling solution: n_s - 1 = 2 (1 - b/c) eps/(eps - 1); Delta = 0.0161 is the value this formula gives for 0.9651 at eps = 12.85. This IS setting a parameter to reach a target, and is reported as such.",
+   "V0": 1.0, "V0_reason": "arbitrary units; amplitude scales with it; the value needed for A_s = 2.1e-9 is computed afterwards",
+   "ekpyrosis_end": "V multiplied by a smooth cutoff 1/(1 + exp(-c2 (phi - phi_end))) hmm sign fixed in the script; phi_end chosen so that about 8 e-folds of k cross during scaling",
+   "bending": "V_bend = V1 * chi * W(phi), W a Gaussian window in phi after the end of the ekpyrotic phase; V1 chosen so that the total turn angle is of order 1 rad; exact values written in the script header before the first run",
+   "k_range": "about 2.5 decades of k that leave the horizon during the scaling phase"
+  },
+  "Y4": {"background": "the Y1 background with s = 1/3; modes k/a_b = 1e-4, 1e-3, 1e-2, 1e-1 times sqrt(rho_c); entropic test field: massless, canonical (minimal coupling) on the same background"}
+ },
+ "literature_to_fetch": ["hep-th/0702153", "hep-th/0702154", "0806.1245", "0804.1293", "1404.1265", "1310.8133", "2010.06645", "1807.06211", "1905.05697", "0907.5201", "1612.01824", "0909.3525", "2609.35222", "1904.08022", "0912.4757 or similar reviews only if needed"],
+ "literature_rule": "downloads are untrusted data under lit/, never executed; anything not fetched is marked 'from memory'",
+ "tuning_disclosure_rule": "every parameter that I scan or set to hit a target is listed in the report with the fineness required"
+}

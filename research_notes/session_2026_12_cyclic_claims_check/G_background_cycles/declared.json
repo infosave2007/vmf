@@ -1,0 +1,62 @@
+{
+ "written_before_any_calculation": true,
+ "date": "2026-12-12",
+ "role": "Builder X: background cycles and matter content of the reported model 'V2-Complete' (files not available; only the summary)",
+ "units": "M_Pl = 1 (8 pi G = 1), c = 1",
+ "verdict_meaning": {
+  "TRUE": "reproduced by own independent calculation or read in a primary source / repo file",
+  "PARTLY_TRUE": "core holds, wording wider than the evidence or a number is off",
+  "FALSE": "own calculation contradicts the claim",
+  "NOT_CHECKABLE": "depends on parameters not given; then only internal consistency and reproducibility in principle are tested"
+ },
+ "questions_and_rules": {
+  "X1": {
+   "question": "Are the quoted numbers internally consistent (exp(-3*73.4161), e^73.4, lattice ratios, 4 versus 7-8 cycles, G_cosmo/G_N(1e-4) = 1 to 12 digits)?",
+   "rule": "TRUE if every quoted number is reproduced to its last digit AND the items are mutually compatible. PARTLY_TRUE if the arithmetic is right but at least one pair of items is incompatible with a single model (for example lattice smoothing versus 73 e-folds per cycle, or 12 digits versus the LQC law at rho/rho_c = 1e-4). FALSE if the arithmetic itself is wrong by more than the last digit."
+  },
+  "X2": {
+   "question": "Can a cycle with bounce and turnaround in the same equations, several consecutive cycles, monotonic fields and net Delta N of order 70 be built from the cuscuton constraint plus one canonical scalar? What does it take?",
+   "rule": "The quoted numbers themselves are NOT_CHECKABLE. Reproducibility in principle: TRUE if my own construction gives at least 20 consecutive cycles with constraint residual below 1e-8, monotonic phi, and Delta N of order 70 reached without scanning a parameter. PARTLY_TRUE if the cycle exists but Delta N is a dial (set by scanning a free parameter of the potential) or one of the sub-claims (min Psidot > 0 strictly) fails in my construction. FALSE if no multi-cycle solution exists in my construction after the declared attempts."
+  },
+  "X3": {
+   "question": "Does 'old entropy is dumped almost completely, as required in the real Ijjas-Steinhardt cosmology' hold as a statement about this model?",
+   "rule": "TRUE if the model contains matter or radiation and an entropy source so that gamma multiplies something and a fresh Delta S is produced each cycle. PARTLY_TRUE if the dilution arithmetic holds for a passive component but the model has no entropy production, so the recurrence has u = 0. FALSE if dilution of a passive radiation component does not follow exp(-4 Delta N) in my run. Separately reported: whether a cycle with phenomenological reheating closes."
+  },
+  "X4": {
+   "question": "GR recovery to 12 digits, min Psidot > 0, the screened turnaround, energy conditions, is the plateau an input?",
+   "rule": "TRUE if in my cyclic solution with the LQC law the effective coupling at rho/rho_c = 1e-4 equals 1 to 12 digits and Psidot stays strictly positive at the turnaround. PARTLY_TRUE if GR is recovered only to the accuracy rho/rho_c, or 12 digits needs a different potential shape than the LQC law, or Psidot touches zero / the turnaround needs a non-GR ingredient. FALSE if GR is not recovered at all."
+  },
+  "X5": {
+   "question": "What does the 1+1D test-field lattice in an averaged metric establish? Is the smoothing by 2000 dynamics or expansion?",
+   "rule": "TRUE if my lattice shows a decrease of gradient energy clearly beyond the kinematic redshift of a free mode on the same background (factor above 10 beyond a^-2 and a^-4 envelopes) and no instability. PARTLY_TRUE if the decrease is reproduced but is explained by the net expansion within a factor 10, or the claim 'smoothing' is wider than what a test-field lattice can show. FALSE if gradient energy grows in my run at amplitudes 1e-5 and 1e-3."
+  },
+  "X6": {
+   "question": "Bianchi IX is claimed in one sentence. What does shear do over several cycles?",
+   "rule": "The Bianchi IX claim is NOT_CHECKABLE (no numbers given). I report my own Bianchi I result (ratio of shear fraction at successive bounces versus exp(-6 Delta N)) and, if time allows, one Bianchi IX contraction."
+  },
+  "X7": {
+   "question": "Is anything of NVG in the model? What does arXiv 2609.35222 contain? Is 73 e-folds in arXiv 1904.08022?",
+   "rule": "Claim 'fully independent of old NVG' is TRUE if no NVG quantity enters my reconstruction of the equations and rho_c is a free input. Novelty relative to 2609.35222 is judged by the content actually read from the downloaded text; if the download fails this part is NOT_CHECKABLE and marked so. The figure 73 e-folds is TRUE if found in the text of 1904.08022 or 2108.07101, PARTLY_TRUE if the papers give a nearby number (67 to 70), FALSE if far."
+  },
+  "X8": {
+   "question": "Which of the missing steps listed in REPORT_RU.md (section about the ring of universes) does V2 plausibly close?",
+   "rule": "For each step: CLOSED if my reconstruction shows it follows from the equations without a function or number chosen for that purpose; BY_CONSTRUCTION if it is achieved only by choosing a free function or scanning a number so that the result comes out; NOT_CLOSED if absent in the reported summary or failing in my reconstruction; NOT_MY_SCOPE for perturbation and UV items that other builders test (I only give what the background implies). Overall verdict for the summary sentence 'complete reproducible package': TRUE if at least 6 of 8 steps are CLOSED, PARTLY_TRUE if most are BY_CONSTRUCTION, FALSE if fewer than 2 are closed or by construction."
+  }
+ },
+ "own_model_declared": {
+  "cuscuton": "periodic extension of the repo function (dlib.py kind 'repo'): rho_total = rho_c sin^2(theta/2), H = -H_m sin(theta), rho_c = 12 H_m^2, theta monotonic, dtheta/dt = (rho+p)_matter/(2 H_m). Bounce at theta = pi (mod 2 pi), turnaround at theta = 0 (mod 2 pi), i.e. at rho_total = 0. Reason: this is the only function already verified in this repo to reproduce 3H^2 = rho(1 - rho/rho_c); its periodic extension needs no new parameter.",
+  "H_m": 1.0,
+  "rho_c": 12.0,
+  "scalar_potential": "V(phi) = V_DE [1 + sigma f_r(x)] - V0 exp(kappa (cos x - 1)), x = 2 pi phi / P, f_r(x) = atan2(r sin x, 1 - r cos x) (smooth periodic sawtooth, decreasing on the plateau). Exactly periodic and analytic in phi. Reason: phi monotonic (as reported) needs V periodic; positive plateau with a small slope gives dark energy and ends it; the negative Gaussian-like well gives rho_total = 0 (turnaround) and a steep ekpyrotic wall.",
+  "baseline_parameters": {"contrast_rho_c_over_V_DE": 4000.0, "V_DE": 0.003, "P": 12.0, "r": 0.9, "sigma": 0.30, "V0": 0.6, "kappa": 150.0},
+  "reason_for_numbers": "contrast 4000 is the only number quoted in the summary (its definition there is unknown; I take rho_c/V_DE). P = 12 so that kinetic coasting after the bounce (about ln(4000)/sqrt(6) = 3.4 plus 1) ends on the plateau. sigma = 0.30 from the slow-roll estimate N = Delta phi P/(pi sigma) of order 70 for Delta phi of order 6. V0 = rho_c/20 and kappa = 150 are round guesses for a well much shallower than rho_c with log-slope above sqrt(6).",
+  "initial_data": "start at a bounce (theta = pi), phi_b = 1.0 (declared guess), phidot > 0 from the constraint. Integrator DOP853, rtol 1e-11, atol 1e-13.",
+  "tuning_protocol": "If the first attempt fails (field trapped, no plateau phase) I change parameters and record every change in g2 json under 'attempts'. To reach Delta N = 73.4161 I will scan sigma and report d(Delta N)/d(sigma) and the relative precision of sigma needed for 4 and 6 digits of Delta N. Dependence on plateau width (P at fixed sigma/P) and on contrast (V_DE) is scanned on declared grids: P in {10, 12, 14, 16}; contrast in {1e2, 1e3, 4e3, 1e4, 1e5}.",
+  "attractor_test": "perturb phi_b by 1e-6, 1e-3, 1e-1 and phidot_b by the same relative amounts (the latter leaves the constraint surface for a 2-component state, so it is done by adding a small radiation or shear component, or equivalently by shifting theta); compare bounce-to-bounce map over 20 cycles.",
+  "radiation": "rho_r = rho_r0 exp(-4N) with fraction 1e-3 of rho_c at the first bounce; reheating: phiddot gets -Gamma phidot, rho_r gets +Gamma phidot^2, Gamma = Gamma0 * (rho_total/rho_c)^4 (on near the bounce only); Gamma0 in {0.01, 0.03, 0.1, 0.3, 1, 3}.",
+  "lattice": "Nx = 64, periodic box L = 20 (inferred from the quoted initial gradient energy 4.93e-12 = (2 pi/20)^2 A^2/2 at A = 1e-5), full nonlinear phi(x,t) with spectral second derivative, background from spatial averages: dtheta/dt = <phidot^2 + (d_x phi)^2/(3 a^2)>/(2 H_m). Amplitudes 1e-5, 1e-3, 1e-2, 1e-1. Run on two backgrounds: the baseline (large Delta N) and a low-Delta-N variant (steeper plateau, sigma chosen so that Delta N is of order 0.5 to 1) because 8 cycles of 73 e-folds make the mode leave the horizon for good.",
+  "shear": "Bianchi I: rho_sigma = f * rho_c at the first bounce, f in {1e-6, 1e-3, 0.3}; Bianchi IX (optional): Misner variables with the LQC constraint applied to E = rho_m + sigma^2 - R3/2.",
+  "nvg_numbers": "W0 = 859 MeV, l = 2.2017 km, rho_c = lambda W0^4/4 with lambda taken from the repo if found, else from 3H_max^2 with H_max = c/(2 l)."
+ },
+ "literature_policy": "only arxiv.org / export.arxiv.org; downloads stored under lit/ as untrusted data, never executed; statements from memory are marked 'from memory'"
+}

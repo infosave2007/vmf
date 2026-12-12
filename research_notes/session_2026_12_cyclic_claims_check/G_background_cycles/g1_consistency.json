@@ -1,0 +1,113 @@
+{
+ "gamma": {
+  "quoted": "2.23e-96",
+  "exp(-3*73.4161)": "2.2252492e-96",
+  "range from rounding of dN (73.41605..73.41615)": [
+   "2.22492e-96",
+   "2.22558e-96"
+  ],
+  "log10": "-95.652621"
+ },
+ "growth": {
+  "quoted": "7e31",
+  "exp(73.4)": "7.53729e+31",
+  "exp(73.4161)": "7.65962e+31"
+ },
+ "lattice": {
+  "1e-5": {
+   "ratio": "2428.57",
+   "ln(ratio)": "7.79506",
+   "total net e-folds if rho_grad ~ a^-2 (frozen mode)": "3.8975",
+   "total net e-folds if rho_grad ~ a^-4 (oscillating mode)": "1.9488",
+   "per cycle for 7 and 8 cycles (a^-2)": [
+    "0.5568",
+    "0.4872"
+   ],
+   "per cycle for 7 and 8 cycles (a^-4)": [
+    "0.2784",
+    "0.2436"
+   ]
+  },
+  "1e-3": {
+   "ratio": "2282.41",
+   "ln(ratio)": "7.73299",
+   "total net e-folds if rho_grad ~ a^-2 (frozen mode)": "3.8665",
+   "total net e-folds if rho_grad ~ a^-4 (oscillating mode)": "1.9332",
+   "per cycle for 7 and 8 cycles (a^-2)": [
+    "0.5524",
+    "0.4833"
+   ],
+   "per cycle for 7 and 8 cycles (a^-4)": [
+    "0.2762",
+    "0.2417"
+   ]
+  },
+  "initial ratio 4.93e-8/4.93e-12": "10000.0 = (1e-3/1e-5)^2: quadratic in amplitude, consistent",
+  "final ratio 2.16e-11/2.03e-15": "10640.4 (1e4 expected in the linear regime on the same background and the same number of cycles; deviation 6.4 percent)",
+  "initial value decoded": {
+   "(2 pi/20)^2 * A^2 / 2 at A=1e-5": "4.9348e-12",
+   "(2 pi/20)^2 * A^2 / 4 (spatial mean of a sine)": "2.4674e-12",
+   "k needed if spatial mean k^2 A^2/4": "0.444072",
+   "note": "4.93e-12 = pi^2/200 * 1e-10 to 3 digits: a round box (L = 20 with rho_grad = k^2 A^2/2, or L = 10 sqrt 2 with the mean). Inferred, not given."
+  },
+  "8 cycles of 73.4161 e-folds": {
+   "total e-folds": "587.3288",
+   "a^-2 factor": "7.1234e-511",
+   "log10": "-510.147",
+   "a^-4 factor log10": "-1020.29",
+   "double precision floor": "exp(-2*587) = 1e-510 underflows IEEE double (min 5e-324): the quoted final value 2.03e-15 cannot come from a 73 e-fold cycle"
+  },
+  "verdict": "the lattice background had a net expansion of about 0.49 e-folds per cycle (a^-2 law, 8 cycles) or 0.24 (a^-4 law): not the 73 e-fold cycle"
+ },
+ "cycles": {
+  "realistic cycle": 4,
+  "lattice": "7-8",
+  "note": "different runs on different backgrounds; the summary does not say so"
+ },
+ "G_eff_LQC": {
+  "x = rho/rho_c = 1e-4": {
+   "G_F = 3H^2/rho = 1 - x": "0.9999",
+   "G_R = -2 Hdot/(rho+p) = 1 - 2x": "0.9998"
+  },
+  "x = 1/4000 (dark energy if contrast = rho_c/rho_DE)": {
+   "G_F = 3H^2/rho = 1 - x": "0.99975",
+   "G_R = -2 Hdot/(rho+p) = 1 - 2x": "0.9995"
+  },
+  "x = 1e-6": {
+   "G_F = 3H^2/rho = 1 - x": "0.999999",
+   "G_R = -2 Hdot/(rho+p) = 1 - 2x": "0.999998"
+  },
+  "x needed for 12 digits (1 - x rounds to 1.000000000000)": "x < 5e-13",
+  "digits of agreement at 1e-4": 4
+ },
+ "G_eff_generalised 3H^2 = rho (1 - (rho/rho_c)^n)": {
+  "n=1": {
+   "1 - x^n": "0.9999",
+   "printed with 12 decimals": "0.9999000000000",
+   "G_R = 1 - (n+1) x^n": "0.9998"
+  },
+  "n=2": {
+   "1 - x^n": "0.99999999",
+   "printed with 12 decimals": "0.9999999900000",
+   "G_R = 1 - (n+1) x^n": "0.99999997"
+  },
+  "n=3": {
+   "1 - x^n": "0.999999999999",
+   "printed with 12 decimals": "0.9999999999990",
+   "G_R = 1 - (n+1) x^n": "0.999999999996"
+  },
+  "n=4": {
+   "1 - x^n": "0.9999999999999999",
+   "printed with 12 decimals": "1.000000000000",
+   "G_R = 1 - (n+1) x^n": "0.9999999999999995"
+  },
+  "n=5": {
+   "1 - x^n": "1.0",
+   "printed with 12 decimals": "1.000000000000",
+   "G_R = 1 - (n+1) x^n": "1.0"
+  },
+  "smallest integer n with |1-G_F| < 5e-13 at x=1e-4": 4,
+  "exponential screening example exp(-1/x) at x=1e-4": "1.1355e-4343"
+ },
+ "alternative reading": "If 1e-4 is not rho/rho_c in units of the bounce density but, for example, a density in units where rho_c is 1e8 or larger, the LQC law itself gives 12 digits. With the quoted contrast 4000 between bounce and plateau the LQC law gives 1 - 2.5e-4 at the plateau. So either the law is not LQC or the number refers to another scale."
+}
