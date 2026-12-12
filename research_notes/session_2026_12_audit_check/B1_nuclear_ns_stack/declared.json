@@ -1,0 +1,15 @@
+{
+  "block": "B1_nuclear_ns_stack",
+  "declared_before_any_check": true,
+  "rule": {
+    "TRUE": "reproduced from repo code/results or by own independent recomputation, or read at a stated file:line",
+    "PARTLY_TRUE": "number is right but the conclusion is wider than the evidence, or only part reproduces",
+    "FALSE": "contradicted by code or recomputation",
+    "NOT_CHECKABLE": "needed file, data or tool is absent here (stated which)"
+  },
+  "numeric_claims": "for each numeric claim report the number obtained and how (ran repo script / own code / read stored JSON / read in tex at file:line)",
+  "preference": "own short independent computation for decisive numbers over stored JSON",
+  "judgements": "publishable/strong/professional are not facts: report (a) correctness established, (b) novelty known (literature not searched unless stated), (c) weaknesses recorded elsewhere in repo",
+  "hygiene": "run copies in output dir; do not leave tracked files changed; write only into output dir",
+  "claims": ["1.1", "1.2", "1.3", "1.4", "1.5"]
+}
