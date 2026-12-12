@@ -1,0 +1,69 @@
+{
+ "flrw_vector_eq_A_components_N=1": [
+  "3*(H**2*a(t)**2 + 2*H*A0(t)*a(t)**2 + k + A0(t)**2*a(t)**2)*A0(t)/a(t)**2",
+  "0",
+  "0",
+  "0"
+ ],
+ "flrw_metric_eq_parts_N=1": {
+  "E^00_R": "-3*(H**2*a(t)**2 + k)/a(t)**2",
+  "E^00_LA": "3*(6*H**2*a(t)**2 + 8*H*A0(t)*a(t)**2 + 2*k + 3*A0(t)**2*a(t)**2)*A0(t)**2/a(t)**2",
+  "E^00_LB": "3*(6*H**2*a(t)**2 + 8*H*B0(t)*a(t)**2 + 2*k + 3*B0(t)**2*a(t)**2)*B0(t)**2/a(t)**2",
+  "E^11_R": "-(k*r**2 - 1)*(3*H**2*a(t)**2 + 2*Hdot*a(t)**2 + k)/a(t)**4",
+  "E^11_LA": "-(k*r**2 - 1)*(-6*H**2*A0(t)*a(t)**2 - 8*H*a(t)**2*Derivative(A0(t), t) - 4*Hdot*A0(t)*a(t)**2 + 2*k*A0(t) + 3*A0(t)**3*a(t)**2 - 8*A0(t)*a(t)**2*Derivative(A0(t), t))*A0(t)/a(t)**4",
+  "E^11_LB": "-(k*r**2 - 1)*(-6*H**2*B0(t)*a(t)**2 - 8*H*a(t)**2*Derivative(B0(t), t) - 4*Hdot*B0(t)*a(t)**2 + 2*k*B0(t) + 3*B0(t)**3*a(t)**2 - 8*B0(t)*a(t)**2*Derivative(B0(t), t))*B0(t)/a(t)**4"
+ },
+ "flat_planewave_vec_eq_A=F(u)du": [
+  "0",
+  "0",
+  "0",
+  "0"
+ ],
+ "flat_planewave_norm_div": [
+  "0",
+  "0"
+ ],
+ "flat_planewave_metric_source_calT^{mu nu}[F(u)du]": {
+  "(0, 0)": "0",
+  "(0, 1)": "0",
+  "(0, 2)": "0",
+  "(0, 3)": "0",
+  "(1, 1)": "0",
+  "(1, 2)": "0",
+  "(1, 3)": "0",
+  "(2, 2)": "0",
+  "(2, 3)": "0",
+  "(3, 3)": "0"
+ },
+ "flat_vec_eq_A=F(u,y,z)du": [
+  "0",
+  "0",
+  "0",
+  "0"
+ ],
+ "flat_metric_source_calT^{mu nu}[F(u,y,z)du]": {
+  "(0, 0)": "0",
+  "(0, 1)": "0",
+  "(0, 2)": "0",
+  "(0, 3)": "0",
+  "(1, 1)": "-4*F(u, y, z)*Derivative(F(u, y, z), (y, 2)) - 4*F(u, y, z)*Derivative(F(u, y, z), (z, 2)) - 4*Derivative(F(u, y, z), y)**2 - 4*Derivative(F(u, y, z), z)**2",
+  "(1, 2)": "0",
+  "(1, 3)": "0",
+  "(2, 2)": "0",
+  "(2, 3)": "0",
+  "(3, 3)": "0"
+ },
+ "vector_eq_on_generic_f(v,r)_with_profile_q(v)": [
+  "0",
+  "0",
+  "0",
+  "0"
+ ],
+ "vector_eq_on_generic_f(v,r)_generic_a(v,r)dv": [
+  "0",
+  "(2*r**2*Derivative(c(v, r), r) + 4*r*c(v, r) + r*Derivative(f(v, r), r) + f(v, r) - 1)*c(v, r)/r**2",
+  "0",
+  "0"
+ ],
+ "seconds": 31.6
+}

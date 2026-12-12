@@ -1,0 +1,46 @@
+{
+  "task": "M (adversarial verification), arXiv 2508.00686 two-vector action",
+  "verdict_on_builder": "CONFIRMED_WITH_CAVEAT",
+  "overall_per_verifier": "CLOSED",
+  "overall_note": "M1 PASS, M2-M6 FAIL reproduced. By the letter of the BRIEF rule both CLOSED (M5 FAIL) and EXISTENCE_ONLY (M1 PASS, M2 and M3 FAIL) hold; the rule does not order them. CLOSED follows from the precedence that the builder and the reader wrote down before computing, and from my own declared_verify.json (M5 FAIL by the strong-coupling trigger, which the task text itself identifies with a vanishing kinetic term on the trivial background). If strong coupling of auxiliary vectors is not counted, the value is EXISTENCE_ONLY. Either way: the action does not predict ell = 2.2017 km nor kappa_minus = 0.",
+  "marks": {"M1": "PASS (caveat: for r > 0; vectors singular at r = 0)", "M2": "FAIL", "M3": "FAIL", "M4": "FAIL", "M5": "FAIL (strong coupling; quadratic action itself is defined and ghost-free)", "M6": "FAIL"},
+  "independent_route": "metric equations by direct first variation of the covariant Lagrangian density w.r.t. each of the 10 metric components (generic perturbation function of all 4 coordinates), in ingoing Eddington-Finkelstein coordinates (v, r, theta, phi); vector equations covariantly; own tensor code vcore.py. Builder: Euler-Lagrange equations of a reduced action in diagonal (t, r) gauge / (v, r, mu) chart.",
+  "evidence": {
+    "M1": ["v1_metric_eqs_by_variation.py", "v2_substitute.py", "v2_substitute_results.json", "v7_offshell_and_kappa.py", "v7_offshell_and_kappa_results.json"],
+    "M2": ["v2_substitute_results.json (dynamic cases)", "v3_flrw_and_planewave_results.json (generic profile on generic f(v,r))", "v6_extra_checks_results.json (first integral)"],
+    "M3": ["v5_numbers.py", "v5_numbers.json"],
+    "M4": ["v6_extra_checks_results.json (mass term, centre divergence)", "v5_numbers.json (sizes)"],
+    "M5": ["v8_minkowski_order_results.json", "v4_ppwave_results.json", "v3_flrw_and_planewave_results.json", "v6_extra_checks_results.json (tensor modes)"],
+    "M6": ["v3_flrw_and_planewave_results.json", "v6_extra_checks_results.json (k != 0)"],
+    "M7": ["v5_numbers.json"]
+  },
+  "findings_beyond_the_builder": [
+    "In the ansatz A = c(v,r) dv on ANY metric -f(v,r) dv^2 + 2 dv dr + r^2 dOmega^2 the vector equation is c * d/dr(2 r^2 c + r f - r) = 0: a radial constraint with no v-derivative; q(v) is its integration function.",
+    "Exact, everywhere regular pp-wave family: ds^2 = -2 du dv + 4 ell^2 (F^2 - G^2) du^2 + dy^2 + dz^2, A = F(u,y,z) du, B = G(u,y,z) du, F and G arbitrary. Not visible in the quadratic action on Minkowski (metric response is second order in the vector amplitude). Effective G_uu = -2 ell^2 Laplace_perp(F^2 - G^2) is sign-indefinite.",
+    "Open FLRW (k < 0) has vector branches A0 = -H +- sqrt(-k)/a; Friedmann equation becomes psi -+ ell^2 psi^2 = 8 pi rho/3 with psi = H^2 + k/a^2. No bounce.",
+    "With a mass term the ingoing ansatz integrates exactly: c = (r - r f - q/2)/(2 r^2) + N_A m_A^2 r/(48 ell^2): the vector grows linearly with r, no asymptotically flat hairy branch in this ansatz.",
+    "Individual vector contribution on Hayward diverges at the centre: calT^{vr}[A] -> 3 M^2/(4 r^6), a -> -M/(4 r^2)."
+  ],
+  "overstated_by_builder": [
+    "'the evolution of the spherical sector is not determined by initial data' is not shown. What is shown: q_a, q_b are arbitrary functions of advanced time (free data of an ingoing mode, i.e. a free radial profile on a spacelike slice or boundary data at past null infinity). Non-uniqueness for fixed Cauchy data was not demonstrated.",
+    "'a Schwarzschild hole can become a Hayward hole for no reason': switching on q needs vectors singular at the centre and, for growing q at fixed M, an effective null-energy-violating inflow (d f/d v > 0). Allowed by the equations, but it is an incoming mode, not spontaneous.",
+    "M4 ratio numbers (1e38-1e48) depend on the assumed normalisation N_A = ell^2 (the builder says so); only 'residual is nonzero for any normalisation' is normalisation-free."
+  ],
+  "understated_by_builder": [
+    "M1 PASS has no caveat about the centre: the vectors diverge as 1/r^2 and each stress tensor as 1/r^6 at r = 0; the substitution holds for r > 0 only.",
+    "M6: open universe branches not reported (do not change FAIL).",
+    "M5: the regular pp-wave family is a cleaner demonstration than the singular spherical family."
+  ],
+  "not_checked_by_verifier": [
+    "the builder's reduced-action scripts were read, not rerun",
+    "star-interior statements (null profile fails inside matter, residual ~ N')",
+    "Maxwell-term residuals",
+    "solution (14) for kappa != 1: numerically at 3 points only (60 digits), not symbolically",
+    "parent single-vector solution of 2504.13084",
+    "explicit second-order GR action (Fierz-Pauli) was not re-expanded; only that the ell^2 part and the vectors are absent at order 2",
+    "non-spherical perturbations of the hairy black hole; Cauchy problem; degree-of-freedom count",
+    "the paper's radial perturbation calculation was not redone; the contradiction is established by the exact q(v) family",
+    "M7 literature (2205.13556, 2303.03562, 2405.08069, Aretakis) not re-read; PDF equation numbers not compared with TeX numbering (counted from TeX v2 by me: (1)-(17), SM.1-SM.13 agree with the reader)",
+    "the Mathematica notebook of the paper"
+  ]
+}

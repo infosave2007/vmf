@@ -1,0 +1,59 @@
+{
+ "flrw_k_vector_roots": [
+  "0",
+  "-H - s",
+  "-H + s"
+ ],
+ "flrw_k_vector_term_on_branch_A0=-H+s_minus_psi^2": "0",
+ "flrw_k_vector_term_on_branch_A0=-H-s_minus_psi^2": "0",
+ "massive_vec_eq_generic": [
+  "0",
+  "(-N_A*m_A**2*r**2 + 16*ell**2*r**2*Derivative(c(v, r), r) + 32*ell**2*r*c(v, r) + 8*ell**2*r*Derivative(f(v, r), r) + 8*ell**2*f(v, r) - 8*ell**2)*c(v, r)/r**2",
+  "0",
+  "0"
+ ],
+ "massive_vec_eq_with_c=(r-rf-q/2)/(2r^2)+N m^2 r/(48 ell^2)": [
+  "0",
+  "0",
+  "0",
+  "0"
+ ],
+ "massive_vec_eq_with_massless_profile": [
+  "0",
+  "N_A*m_A**2*(2*r*f(v, r) - 2*r + q(v))/(4*r**2)",
+  "0",
+  "0"
+ ],
+ "calT^{vr}[A]_on_Hayward": "3*M**2*(-2*M*ell**2 + 3*r**3)*(-4*M**2*ell**4 - 12*M*ell**2*r**3 + 3*r**6)/(4*r**6*(2*M*ell**2 + r**3)**3)",
+ "calT^{vr}[A]_leading_at_r->0": "3*M**2/4 / r^6",
+ "a_leading_at_r->0": "-M/4 / r^2",
+ "first_integral_dQ/dr = alpha E^t + beta E^r": {
+  "solutions": [
+   "{alpha: r**2*(r*w1(r) + 1)*N(r)**2*f(r)/w0(r), beta: r**3/f(r)}"
+  ],
+  "remainder": [
+   "0"
+  ]
+ },
+ "tensor_mode_xy_equation_parts": {
+  "R": {
+   "order0": "0",
+   "coeff_gamma_tt": "-1/(2*a(t)**2)",
+   "coeff_gamma_zz": "1/(2*a(t)**4)",
+   "coeff_gamma_t": "-3*Derivative(a(t), t)/(2*a(t)**3)"
+  },
+  "LA": {
+   "order0": "0",
+   "coeff_gamma_tt": "A0(t)**2/a(t)**2",
+   "coeff_gamma_zz": "A0(t)**2/a(t)**4",
+   "coeff_gamma_t": "(3*A0(t)*Derivative(a(t), t) + 2*a(t)*Derivative(A0(t), t))*A0(t)/a(t)**3"
+  },
+  "LB": {
+   "order0": "0",
+   "coeff_gamma_tt": "B0(t)**2/a(t)**2",
+   "coeff_gamma_zz": "B0(t)**2/a(t)**4",
+   "coeff_gamma_t": "(3*B0(t)*Derivative(a(t), t) + 2*a(t)*Derivative(B0(t), t))*B0(t)/a(t)**3"
+  }
+ },
+ "seconds": 4.6
+}

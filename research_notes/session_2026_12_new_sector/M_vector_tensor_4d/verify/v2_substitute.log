@@ -1,0 +1,222 @@
+sanity R-part = -G^{mu nu}: True 0.3
+static_general_eq9 NONZERO: {
+ "vec_A": [
+  "0",
+  "0",
+  "0",
+  "0"
+ ],
+ "vec_B": [
+  "0",
+  "0",
+  "0",
+  "0"
+ ]
+} 3.8
+static_regular_eq11 NONZERO: {
+ "vec_A": [
+  "0",
+  "0",
+  "0",
+  "0"
+ ],
+ "vec_B": [
+  "0",
+  "0",
+  "0",
+  "0"
+ ]
+} 5.1
+static_Hayward_qa=M_qb=-M NONZERO: {
+ "vec_A": [
+  "0",
+  "0",
+  "0",
+  "0"
+ ],
+ "vec_B": [
+  "0",
+  "0",
+  "0",
+  "0"
+ ]
+} 6.2
+CONTROL_Hayward_no_vectors NONZERO: {
+ "E^vr": "12*M**2*ell**2/(2*M*ell**2 + r**3)**2",
+ "E^rr": "12*M**2*ell**2*(2*M*ell**2 - 2*M*r**2 + r**3)/(2*M*ell**2 + r**3)**3",
+ "E^tt": "-24*M**2*ell**2*(-M*ell**2 + r**3)/(r**2*(2*M*ell**2 + r**3)**3)",
+ "E^pp": "-24*M**2*ell**2*(-M*ell**2 + r**3)/(r**2*(2*M*ell**2 + r**3)**3*sin(theta)**2)",
+ "vec_A": [
+  "0",
+  "0",
+  "0",
+  "0"
+ ],
+ "vec_B": [
+  "0",
+  "0",
+  "0",
+  "0"
+ ]
+} 6.6
+CONTROL_Hayward_qb=+M NONZERO: {
+ "E^vr": "12*M**2*ell**2/(2*M*ell**2 + r**3)**2",
+ "E^rr": "12*M**2*ell**2*(2*M*ell**2 - 2*M*r**2 + r**3)/(2*M*ell**2 + r**3)**3",
+ "E^tt": "-24*M**2*ell**2*(-M*ell**2 + r**3)/(r**2*(2*M*ell**2 + r**3)**3)",
+ "E^pp": "-24*M**2*ell**2*(-M*ell**2 + r**3)/(r**2*(2*M*ell**2 + r**3)**3*sin(theta)**2)",
+ "vec_A": [
+  "0",
+  "0",
+  "0",
+  "0"
+ ],
+ "vec_B": [
+  "0",
+  "0",
+  "0",
+  "0"
+ ]
+} 7.1
+CONTROL_Hayward_profile_wrong_factor NONZERO: {
+ "E^vr": "-36*M**2*ell**2/(2*M*ell**2 + r**3)**2",
+ "E^rr": "-12*M**2*ell**2*(-16*M**2*ell**2 + 6*M*ell**2*r - 6*M*r**3 + 3*r**4)/(r*(2*M*ell**2 + r**3)**3)",
+ "E^tt": "72*M**2*ell**2*(-M*ell**2 + r**3)/(r**2*(2*M*ell**2 + r**3)**3)",
+ "E^pp": "72*M**2*ell**2*(-M*ell**2 + r**3)/(r**2*(2*M*ell**2 + r**3)**3*sin(theta)**2)",
+ "vec_A": [
+  "0",
+  "6*M**3*ell**2*(-2*M*ell**2 + 3*r**3)/(r**2*(2*M*ell**2 + r**3)**3)",
+  "0",
+  "0"
+ ],
+ "vec_B": [
+  "0",
+  "6*M**3*ell**2*(2*M*ell**2 + 5*r**3)/(r**2*(2*M*ell**2 + r**3)**3)",
+  "0",
+  "0"
+ ]
+} 8.2
+CONTROL_Hayward_A_only_B_zero NONZERO: {
+ "E^vr": "3*M**2*ell**2*(2*M*ell**2 + 5*r**3)*(4*M**2*ell**4 - 4*M*ell**2*r**3 + 5*r**6)/(4*r**6*(2*M*ell**2 + r**3)**3)",
+ "E^rr": "3*M**2*ell**2*(2*M*ell**2 + 5*r**3)*(2*M*ell**2 - 2*M*r**2 + r**3)*(4*M**2*ell**4 - 4*M*ell**2*r**3 + 5*r**6)/(4*r**6*(2*M*ell**2 + r**3)**4)",
+ "E^tt": "-3*M**2*ell**2*(-2*M*ell**2 + r**3)*(-8*M**3*ell**6 - 20*M**2*ell**4*r**3 - 30*M*ell**2*r**6 + 25*r**9)/(2*r**8*(2*M*ell**2 + r**3)**4)",
+ "E^pp": "-3*M**2*ell**2*(-2*M*ell**2 + r**3)*(-8*M**3*ell**6 - 20*M**2*ell**4*r**3 - 30*M*ell**2*r**6 + 25*r**9)/(2*r**8*(2*M*ell**2 + r**3)**4*sin(theta)**2)",
+ "vec_A": [
+  "0",
+  "0",
+  "0",
+  "0"
+ ],
+ "vec_B": [
+  "0",
+  "0",
+  "0",
+  "0"
+ ]
+} 9.0
+CONTROL_Hayward_swap_A_B NONZERO: {
+ "E^vr": "24*M**2*ell**2/(2*M*ell**2 + r**3)**2",
+ "E^rr": "24*M**2*ell**2*(2*M*ell**2 - 2*M*r**2 + r**3)/(2*M*ell**2 + r**3)**3",
+ "E^tt": "-48*M**2*ell**2*(-M*ell**2 + r**3)/(r**2*(2*M*ell**2 + r**3)**3)",
+ "E^pp": "-48*M**2*ell**2*(-M*ell**2 + r**3)/(r**2*(2*M*ell**2 + r**3)**3*sin(theta)**2)",
+ "vec_A": [
+  "0",
+  "0",
+  "0",
+  "0"
+ ],
+ "vec_B": [
+  "0",
+  "0",
+  "0",
+  "0"
+ ]
+} 10.0
+Schwarzschild_A=B_any_q (stealth) NONZERO: {
+ "vec_A": [
+  "0",
+  "0",
+  "0",
+  "0"
+ ],
+ "vec_B": [
+  "0",
+  "0",
+  "0",
+  "0"
+ ]
+} 10.2
+dynamic_general_M(v)_qa(v)_qb(v) NONZERO: {
+ "E^rr": "-2*Derivative(M(v), v)/r**2",
+ "vec_A": [
+  "0",
+  "0",
+  "0",
+  "0"
+ ],
+ "vec_B": [
+  "0",
+  "0",
+  "0",
+  "0"
+ ]
+} 15.8
+dynamic_regular_M_const_qa(v)_qb=-qa(v) NONZERO: {
+ "vec_A": [
+  "0",
+  "0",
+  "0",
+  "0"
+ ],
+ "vec_B": [
+  "0",
+  "0",
+  "0",
+  "0"
+ ]
+} 17.2
+CONTROL_dynamic_metric_qa(v)_vectors_static_q NONZERO: {
+ "E^vr": "-12*M*ell**2*(q_a - q_a(v))/(2*ell**2*q_a(v) + r**3)**2",
+ "E^rr": "4*M*ell**2*(6*M*q_a*r**4 - 6*M*r**4*q_a(v) + 4*ell**4*q_a*q_a(v)*Derivative(q_a(v), v) + 2*ell**2*q_a*r**3*Derivative(q_a(v), v) - 6*ell**2*q_a*r**2*q_a(v) + 2*ell**2*r**3*q_a(v)*Derivative(q_a(v), v) + 6*ell**2*r**2*q_a(v)**2 - 3*q_a*r**5 + r**6*Derivative(q_a(v), v) + 3*r**5*q_a(v))/(r**2*(2*ell**2*q_a(v) + r**3)**3)",
+ "E^tt": "24*M*ell**2*(q_a - q_a(v))*(-ell**2*q_a(v) + r**3)/(r**2*(2*ell**2*q_a(v) + r**3)**3)",
+ "E^pp": "24*M*ell**2*(q_a - q_a(v))*(-ell**2*q_a(v) + r**3)/(r**2*(2*ell**2*q_a(v) + r**3)**3*sin(theta)**2)",
+ "vec_A": [
+  "0",
+  "0",
+  "0",
+  "0"
+ ],
+ "vec_B": [
+  "0",
+  "0",
+  "0",
+  "0"
+ ]
+} 18.4
+Minkowski_A=B=-q(v)/(4r^2)dv NONZERO: {
+ "vec_A": [
+  "0",
+  "0",
+  "0",
+  "0"
+ ],
+ "vec_B": [
+  "0",
+  "0",
+  "0",
+  "0"
+ ]
+} 18.6
+Minkowski_A=-qa(v)/(4r^2),B=-qb(v)/(4r^2) with metric eq9 at M=0 NONZERO: {
+ "vec_A": [
+  "0",
+  "0",
+  "0",
+  "0"
+ ],
+ "vec_B": [
+  "0",
+  "0",
+  "0",
+  "0"
+ ]
+} 21.9
