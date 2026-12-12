@@ -1,0 +1,27 @@
+{
+  "task": "M (compute), arXiv 2508.00686 two-vector action",
+  "action_used": "S = (1/16 pi) int d^4x sqrt(-g) [ R + ell^2 ( L[A] - kappa L[B] ) ], L[W] = 4 G^{mu nu} W_mu W_nu + 8 W^2 nabla.W + 6 (W^2)^2; kappa = 1 for the Hayward family (eq. (3)-(4) of the paper, read from TeX v2)",
+  "verdicts": {"M1": "PASS", "M2": "FAIL", "M3": "FAIL", "M4": "FAIL", "M5": "FAIL", "M6": "FAIL"},
+  "overall": "CLOSED",
+  "overall_note": "By the declared precedence (declared.json, written before any computation): M5 FAIL gives CLOSED. By the letter of the BRIEF rule EXISTENCE_ONLY also applies (M1 PASS, M2 FAIL, M3 FAIL). If a reader does not accept 'no kinetic term for the vectors on Minkowski + undetermined time evolution of the hair' as an M5 failure, the result is EXISTENCE_ONLY.",
+  "evidence_files": {
+    "M1": ["m1_static_reduced_action.py", "m1_static_results.json", "m1b_crosschecks.py", "m1b_crosschecks_results.json", "m1b_crosschecks.log"],
+    "M2": ["m2_dynamic_hair.py", "m2_dynamic_hair_results.json", "m2b_dynamic_hair_covariant.py", "m2b_dynamic_hair_covariant_results.json", "m2c_star_hair.py", "m2d_first_integral.py", "m2d_first_integral_results.json"],
+    "M3": ["m3_numbers.py", "m3_numbers.json"],
+    "M4": ["m4_mass_maxwell.py", "m4_mass_maxwell_results.json"],
+    "M5": ["m5_minkowski_expansion.py", "m5_minkowski_results.json", "m2_dynamic_hair_results.json", "m6_flrw_results.json"],
+    "M6": ["m6_flrw.py", "m6_flrw_results.json", "m6b_flrw_branches.py", "m6b_flrw_branches_results.json"],
+    "M7": ["m7_estimates.py", "m7_estimates.json", "m3_numbers.json"]
+  },
+  "new_finding_not_in_the_paper": "With M(v), q_a(v), q_b(v) arbitrary functions of advanced time, metric (9) and profiles (8) solve ALL field equations; the only residual is the Vaidya term 2 M'(v)/r^2 in the vv equation (null dust). In vacuum (M' = 0) the hair is an arbitrary function of time. Two independent routes agree (own reduced action in (v,r); covariant equations with the paper's calT). This contradicts the statement of the Supplemental Material that all radial perturbations vanish; the paper's calculation was not redone here.",
+  "not_done": [
+    "non-radial perturbations on the hairy black-hole background",
+    "characteristic / well-posedness analysis of the full system",
+    "general static solution space of the two-vector theory (only the paper's family and its mutations were substituted)",
+    "non-homogeneous vectors in cosmology (e.g. null vectors on FLRW)",
+    "exact solution of the theory with a mass term or a Maxwell term (only the residual on the Hayward solution and a perturbative argument)",
+    "two-flux mass-inflation model in this theory",
+    "redoing the paper's radial perturbation calculation in its own gauge",
+    "the Mathematica notebook of the paper was not used"
+  ]
+}
