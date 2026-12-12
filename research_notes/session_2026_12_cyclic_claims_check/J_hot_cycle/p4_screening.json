@@ -1,0 +1,655 @@
+{
+ "closed_form_at_H=0": {
+  "c_s^2": "-(4*g*q**2 + 2*g - 2*q**2 + 1)/(2*q**2 + 3)",
+  "difference from [2 q^2 (1-2g) - (1+2g)]/(3+2q^2)": "0",
+  "q": "k/(a |phidot|)",
+  "g": "G_R = F'(E) at the turnaround (Hdot = -g phidot^2/2)",
+  "UV limit": "1 - 2g  (> 0 iff g < 1/2)",
+  "IR limit": "-(1+2g)/3  (< 0 for every g > -1/2)",
+  "unstable band": "q^2 < (1+2g)/(2(1-2g))",
+  "kinetic coefficient A at H=0": "-a**3*(2*q**2 + 3)/(g - 1)",
+  "ghost-free at H=0": "A > 0 iff g < 1",
+  "g = 1/3": {
+   "UV": 0.3333333333333333,
+   "IR": -0.5555555555555556,
+   "band edge q": 1.5811388300841898
+  },
+  "g = 1 (GR turnaround)": {
+   "UV": -1,
+   "IR": -1,
+   "note": "formula degenerate: chidot = 0, A diverges"
+  },
+  "values at g = 1/3": {
+   "q=0.01": -0.5554963002466503,
+   "q=0.3": -0.5052410901467506,
+   "q=1": -0.2,
+   "q=1.5811": -1.0232814121851784e-05,
+   "q=3": 0.2063492063492063,
+   "q=10": 0.3201970443349753,
+   "q=100": 0.3332000199970004
+  }
+ },
+ "reference": {
+  "E_today/rho_c": 5.537428670674155e-113,
+  "Es = x_s E_today": 5.537428670674155e-116,
+  "time unit (s)": 1.5651533203125e-39,
+  "densities/rho_c": {
+   "BBN (T = 1 MeV, g = 10.75)": 3.372772449229896e-78,
+   "CMB (z = 1100)": 3.0816230536864125e-104,
+   "today": 5.537428670674155e-113
+  }
+ },
+ "LQC law, no screening (turnaround at E = 0 by V < 0)": {
+  "law": "LQC: F = E (1 - E)",
+  "E at the turnaround": 0.0,
+  "G_R at the turnaround = F'": 1.0,
+  "chidot mu^2/(E+P) at the turnaround = 1 - G_R": 1.107485734134831e-124,
+  "chidot < 0 window": null,
+  "min (1 - F') on E in (E_t, 0.9 rho_c)": 1.1074857341359385e-121,
+  "deviation from GR": {
+   "BBN (T = 1 MeV, g = 10.75)": {
+    "1 - G_F (double precision)": 0.0,
+    "LQC part E/rho_c": 3.372772449229896e-78,
+    "1 - G_R = 1 - F'": 6.745544898459792e-78
+   },
+   "CMB (z = 1100)": {
+    "1 - G_F (double precision)": 0.0,
+    "LQC part E/rho_c": 3.0816230536864125e-104,
+    "1 - G_R = 1 - F'": 6.163246107372825e-104
+   },
+   "today": {
+    "1 - G_F (double precision)": 0.0,
+    "LQC part E/rho_c": 5.537428670674155e-113,
+    "1 - G_R = 1 - F'": 1.107485734134831e-112
+   }
+  },
+  "cycle": {
+   "Delta_N": 80.49101905754517,
+   "N_kin": 6.060824337106283,
+   "N_rad": 49.33435326929444,
+   "N_mat": 8.370016134583409,
+   "N_DE": 19.99410111862727,
+   "N_contraction": -3.2682758020662277,
+   "z_eq": 5677.975517222317,
+   "u_turn": 33.57164337839802,
+   "E_turn": 6.35211910107626e-125,
+   "G_R_turn": 1.0,
+   "turn_err": 5.628151457808881e-10,
+   "bounce_err_next": 7.429612480791548e-13,
+   "N_today_to_turn": 19.71959112444972,
+   "Delta_N_all": [
+    79.95446930979843,
+    80.49101905757978,
+    80.49101905754517
+   ]
+  },
+  "timing": {
+   "e-folds from today to the turnaround": 19.721553730042245,
+   "time from today to the turnaround (Gyr)": 6575.523951451414,
+   "H0^-1 of the model (Gyr)": 11.543206027998707,
+   "e-folds from today until E = 100 Es": 4.420000000002261,
+   "Gyr from today until E = 100 Es": 99.4924955140686,
+   "e-folds from today until E = 10 Es": 9.120000000004666,
+   "Gyr from today until E = 10 Es": 421.2098739138444,
+   "e-folds from today until E = Es": 13.74000000000703,
+   "Gyr from today until E = Es": 1422.1804707798128
+  },
+  "chidot < 0 along the cycle": null,
+  "G_eff along the cycle": {
+   "G_F = F/E at today": 1.0,
+   "G_R at today": 1.0,
+   "max G_R over the cycle": 1.0,
+   "min G_R (bounce)": -0.999999999982,
+   "G_F one e-fold before the turnaround": 1.0,
+   "G_R one e-fold before the turnaround": 1.0
+  },
+  "ghost check (long waves, field-dominated part of the cycle)": {
+   "min of [6H^2 + (1-F') phidot^2]/phidot^2": 1.3132409995317973e-05,
+   "A_IR > 0 everywhere there": true,
+   "samples": 3555
+  },
+  "turnaround state": {
+   "|phidot|": 3.411744693200268e-58,
+   "H_today/|phidot_turn|": 12.592643843758275,
+   "rho_m/K at the turnaround": 6.0854573990426e-24,
+   "window: e-folds covered": [
+    -0.5215537300324229,
+    -3.2682705516553625
+   ],
+   "samples in the window": 1684
+  },
+  "c_s^2 around the turnaround": {
+   "q=0.01": {
+    "c_s^2 at H = 0 (numeric, general formula)": 1.0000000000009166,
+    "closed form": -1.0,
+    "min c_s^2 in the window": 0.9999999999989584,
+    "time with c_s^2 < 0 in units 1/|phidot_turn|": 0.0,
+    "WKB growth factor through the window": 1.0
+   },
+   "q=0.3": {
+    "c_s^2 at H = 0 (numeric, general formula)": 1.0000000000046283,
+    "closed form": -1.0,
+    "min c_s^2 in the window": 0.999999999999117,
+    "time with c_s^2 < 0 in units 1/|phidot_turn|": 0.0,
+    "WKB growth factor through the window": 1.0
+   },
+   "q=1": {
+    "c_s^2 at H = 0 (numeric, general formula)": 0.9999999999951729,
+    "closed form": -1.0,
+    "min c_s^2 in the window": 0.9999999999951729,
+    "time with c_s^2 < 0 in units 1/|phidot_turn|": 0.0,
+    "WKB growth factor through the window": 1.0
+   },
+   "q=1.5": {
+    "c_s^2 at H = 0 (numeric, general formula)": 1.0000000000026301,
+    "closed form": -1.0,
+    "min c_s^2 in the window": 0.9999999999993509,
+    "time with c_s^2 < 0 in units 1/|phidot_turn|": 0.0,
+    "WKB growth factor through the window": 1.0
+   },
+   "q=2": {
+    "c_s^2 at H = 0 (numeric, general formula)": 0.9999999999980006,
+    "closed form": -1.0,
+    "min c_s^2 in the window": 0.9999999999980006,
+    "time with c_s^2 < 0 in units 1/|phidot_turn|": 0.0,
+    "WKB growth factor through the window": 1.0
+   },
+   "q=3": {
+    "c_s^2 at H = 0 (numeric, general formula)": 0.9999999999995876,
+    "closed form": -1.0,
+    "min c_s^2 in the window": 0.9999999999995876,
+    "time with c_s^2 < 0 in units 1/|phidot_turn|": 0.0,
+    "WKB growth factor through the window": 1.0
+   },
+   "q=10": {
+    "c_s^2 at H = 0 (numeric, general formula)": 1.0000000000000342,
+    "closed form": -1.0,
+    "min c_s^2 in the window": 0.9999999999999692,
+    "time with c_s^2 < 0 in units 1/|phidot_turn|": 0.0,
+    "WKB growth factor through the window": 1.0
+   },
+   "q=100": {
+    "c_s^2 at H = 0 (numeric, general formula)": 0.9999999999999988,
+    "closed form": -1.0,
+    "min c_s^2 in the window": 0.9999999999999766,
+    "time with c_s^2 < 0 in units 1/|phidot_turn|": 0.0,
+    "WKB growth factor through the window": 1.0
+   }
+  }
+ },
+ "A: exponential screening, turnaround at E = 0, delta0 = 1": {
+  "law": "screen A: E(1-E)/(1+2 d0 exp(-E/Es)), Es=5.53743e-116, d0=1",
+  "E at the turnaround": 0.0,
+  "G_R at the turnaround = F'": 0.3333333337777778,
+  "chidot mu^2/(E+P) at the turnaround = 1 - G_R": 0.6666666662222223,
+  "chidot < 0 window": {
+   "E/Es from": 1.4635568272843225,
+   "E/Es to": 265.38597680617613,
+   "E/E_today from": 0.0014635568272843226,
+   "E/E_today to": 0.26538597680617615,
+   "most negative (1 - F')": -0.16366445703029947,
+   "at E/Es": 2.6539488825897055
+  },
+  "deviation from GR": {
+   "BBN (T = 1 MeV, g = 10.75)": {
+    "1 - G_F (double precision)": 0.0,
+    "LQC part E/rho_c": 3.372772449229896e-78,
+    "1 - G_R = 1 - F'": 6.745544898459792e-78,
+    "log10 of the screening part of 1 - G_F (mpmath)": -2.645228589892662e+37
+   },
+   "CMB (z = 1100)": {
+    "1 - G_F (double precision)": 0.0,
+    "LQC part E/rho_c": 3.0816230536864125e-104,
+    "1 - G_R = 1 - F'": 6.163246107372825e-104,
+    "log10 of the screening part of 1 - G_F (mpmath)": -241688329929.72076
+   },
+   "today": {
+    "1 - G_F (double precision)": 0.0,
+    "LQC part E/rho_c": 5.537428670674155e-113,
+    "1 - G_R = 1 - F'": 1.107485734134831e-112,
+    "log10 of the screening part of 1 - G_F (mpmath)": -433.99345190758777
+   }
+  },
+  "cycle": {
+   "Delta_N": 76.65657655152165,
+   "N_kin": 6.060824337132345,
+   "N_rad": 49.33435326927952,
+   "N_mat": 8.37001613452395,
+   "N_DE": 16.132055601130133,
+   "N_contraction": -3.240672790544295,
+   "z_eq": 5677.975516586376,
+   "u_turn": 33.6828699081515,
+   "E_turn": 1.5632500567165095e-127,
+   "G_R_turn": 0.33333333333458803,
+   "turn_err": 1.4844174199566656e-13,
+   "bounce_err_next": 4.75397499144492e-13,
+   "N_today_to_turn": 15.857545607005108,
+   "Delta_N_all": [
+    76.12002680372598,
+    76.65657655148235,
+    76.65657655152165
+   ]
+  },
+  "timing": {
+   "e-folds from today to the turnaround": 15.855591524555933,
+   "time from today to the turnaround (Gyr)": 4594.126202442193,
+   "H0^-1 of the model (Gyr)": 11.543206027998707,
+   "e-folds from today until E = 100 Es": 4.410000000002256,
+   "Gyr from today until E = 100 Es": 99.22494842345924,
+   "e-folds from today until E = 10 Es": 9.119991393587554,
+   "Gyr from today until E = 10 Es": 421.6170325265471,
+   "e-folds from today until E = Es": 13.270611064652357,
+   "Gyr from today until E = Es": 1374.6130466032632
+  },
+  "chidot < 0 along the cycle": {
+   "fraction of samples": 0.10985542659336184,
+   "first: e-folds after today (expansion side)": 2.3700000000012125,
+   "first: Gyr after today": 40.30042839788379,
+   "last on the expansion side: e-folds before the turnaround": 3.1238122608887267,
+   "also on the contraction side": true,
+   "sign changes of chidot per cycle": 4
+  },
+  "G_eff along the cycle": {
+   "G_F = F/E at today": 1.0,
+   "G_R at today": 1.0,
+   "max G_R over the cycle": 1.163661329902991,
+   "min G_R (bounce)": -0.9999999999819997,
+   "G_F one e-fold before the turnaround": 0.3800955945611495,
+   "G_R one e-fold before the turnaround": 0.4281637768771186
+  },
+  "ghost check (long waves, field-dominated part of the cycle)": {
+   "min of [6H^2 + (1-F') phidot^2]/phidot^2": -0.14522568808717504,
+   "A_IR > 0 everywhere there": false,
+   "samples": 3343
+  },
+  "turnaround state": {
+   "|phidot|": 6.176778991409468e-58,
+   "H_today/|phidot_turn|": 6.955548493325596,
+   "rho_m/K at the turnaround": 1.997660670954621e-19,
+   "window: e-folds covered": [
+    -0.1756914598737893,
+    -3.2406649044205125
+   ],
+   "samples in the window": 1661
+  },
+  "c_s^2 around the turnaround": {
+   "q=0.01": {
+    "c_s^2 at H = 0 (numeric, general formula)": -0.5283738227384931,
+    "closed form": -0.5555295832501923,
+    "min c_s^2 in the window": -12.025957437853453,
+    "time with c_s^2 < 0 in units 1/|phidot_turn|": 6.08628280104617,
+    "WKB growth factor through the window": 1.0710697012074266
+   },
+   "q=0.3": {
+    "c_s^2 at H = 0 (numeric, general formula)": -0.4765842021406204,
+    "closed form": -0.505278136098355,
+    "min c_s^2 in the window": -12.034525700399996,
+    "time with c_s^2 < 0 in units 1/|phidot_turn|": 2.267131215251534,
+    "WKB growth factor through the window": 2.260472784969418
+   },
+   "q=1": {
+    "c_s^2 at H = 0 (numeric, general formula)": -0.1620223620035599,
+    "closed form": -0.2000599014200521,
+    "min c_s^2 in the window": -12.122375532333626,
+    "time with c_s^2 < 0 in units 1/|phidot_turn|": 1.1362761234728485,
+    "WKB growth factor through the window": 2.6772659084195194
+   },
+   "q=1.5": {
+    "c_s^2 at H = 0 (numeric, general formula)": 0.02118766456497126,
+    "closed form": -0.022295435068952565,
+    "min c_s^2 in the window": -12.246415012608697,
+    "time with c_s^2 < 0 in units 1/|phidot_turn|": 0.7418672497297467,
+    "WKB growth factor through the window": 2.508959431032141
+   },
+   "q=2": {
+    "c_s^2 at H = 0 (numeric, general formula)": 0.1377817902040978,
+    "closed form": 0.0908274071544744,
+    "min c_s^2 in the window": -12.426784668837161,
+    "time with c_s^2 < 0 in units 1/|phidot_turn|": 0.5636751052378959,
+    "WKB growth factor through the window": 2.379360208928483
+   },
+   "q=3": {
+    "c_s^2 at H = 0 (numeric, general formula)": 0.2567764375314293,
+    "closed form": 0.20625887881103255,
+    "min c_s^2 in the window": -12.987814376385822,
+    "time with c_s^2 < 0 in units 1/|phidot_turn|": 0.35903847388554344,
+    "WKB growth factor through the window": 2.1318869044715054
+   },
+   "q=10": {
+    "c_s^2 at H = 0 (numeric, general formula)": 0.37470163358258807,
+    "closed form": 0.320098192237845,
+    "min c_s^2 in the window": -196.55748024612123,
+    "time with c_s^2 < 0 in units 1/|phidot_turn|": 0.0187164727739853,
+    "WKB growth factor through the window": 2.357128752718987
+   },
+   "q=100": {
+    "c_s^2 at H = 0 (numeric, general formula)": 0.4474742737379446,
+    "closed form": 0.3331001942789863,
+    "min c_s^2 in the window": 0.37716732771082173,
+    "time with c_s^2 < 0 in units 1/|phidot_turn|": 0.0,
+    "WKB growth factor through the window": 1.0
+   }
+  }
+ },
+ "B: monotone deviation, turnaround at E = 0, g = 1/3": {
+  "law": "screen B: E(1-E) - (1-g) Es (1-exp(-E/Es)), Es=5.53743e-116, g=0.333333",
+  "E at the turnaround": 0.0,
+  "G_R at the turnaround = F'": 0.33333333399999987,
+  "chidot mu^2/(E+P) at the turnaround = 1 - G_R": 0.6666666660000001,
+  "chidot < 0 window": null,
+  "min (1 - F') on E in (E_t, 0.9 rho_c)": 2.9380467582888815e-113,
+  "deviation from GR": {
+   "BBN (T = 1 MeV, g = 10.75)": {
+    "1 - G_F (double precision)": 0.0,
+    "LQC part E/rho_c": 3.372772449229896e-78,
+    "1 - G_R = 1 - F'": 6.745544898459792e-78,
+    "log10 of the screening part of 1 - G_F (mpmath)": -37.96077015571024
+   },
+   "CMB (z = 1100)": {
+    "1 - G_F (double precision)": 1.197930643570544e-12,
+    "LQC part E/rho_c": 3.0816230536864125e-104,
+    "1 - G_R = 1 - F'": 6.163246107372825e-104,
+    "log10 of the screening part of 1 - G_F (mpmath)": -11.921562628492316
+   },
+   "today": {
+    "1 - G_F (double precision)": 0.0006666666666667043,
+    "LQC part E/rho_c": 5.537428670674155e-113,
+    "1 - G_R = 1 - F'": 1.107485734134831e-112,
+    "log10 of the screening part of 1 - G_F (mpmath)": -3.1760912590556813
+   }
+  },
+  "cycle": {
+   "Delta_N": 76.22850568471074,
+   "N_kin": 6.060824337088974,
+   "N_rad": 49.334353269308565,
+   "N_mat": 8.370019488427943,
+   "N_DE": 15.702754504010102,
+   "N_contraction": -3.2394459141248433,
+   "z_eq": 5678.032929677309,
+   "u_turn": 33.681749154670825,
+   "E_turn": 2.2897620454941645e-127,
+   "G_R_turn": 0.33333333333608994,
+   "turn_err": 2.1990550718469407e-13,
+   "bounce_err_next": 1.6542323066914832e-13,
+   "N_today_to_turn": 15.42823775407814,
+   "Delta_N_all": [
+    75.69228833350368,
+    76.22850568468095,
+    76.22850568471074
+   ]
+  },
+  "timing": {
+   "e-folds from today to the turnaround": 15.429159381043178,
+   "time from today to the turnaround (Gyr)": 4597.731828198709,
+   "H0^-1 of the model (Gyr)": 11.543206027998707,
+   "e-folds from today until E = 100 Es": 4.403888188275118,
+   "Gyr from today until E = 100 Es": 99.18954881693183,
+   "e-folds from today until E = 10 Es": 9.012784684914138,
+   "Gyr from today until E = 10 Es": 418.444310848523,
+   "e-folds from today until E = Es": 12.766902326124068,
+   "Gyr from today until E = Es": 1322.907687043009
+  },
+  "chidot < 0 along the cycle": null,
+  "G_eff along the cycle": {
+   "G_F = F/E at today": 0.9993339813777795,
+   "G_R at today": 1.0,
+   "max G_R over the cycle": 1.0,
+   "min G_R (bounce)": -0.9999999999819995,
+   "G_F one e-fold before the turnaround": 0.394361744257948,
+   "G_R one e-fold before the turnaround": 0.4515469393372209
+  },
+  "ghost check (long waves, field-dominated part of the cycle)": {
+   "min of [6H^2 + (1-F') phidot^2]/phidot^2": 0.02566211088633297,
+   "A_IR > 0 everywhere there": true,
+   "samples": 3318
+  },
+  "turnaround state": {
+   "|phidot|": 5.891383764140124e-58,
+   "H_today/|phidot_turn|": 7.2924948581369415,
+   "rho_m/K at the turnaround": 7.960289492082048e-19,
+   "window: e-folds covered": [
+    -0.1885008480789736,
+    -3.2394435054116
+   ],
+   "samples in the window": 1660
+  },
+  "c_s^2 around the turnaround": {
+   "q=0.01": {
+    "c_s^2 at H = 0 (numeric, general formula)": -0.5554950446412839,
+    "closed form": -0.5554963002467845,
+    "min c_s^2 in the window": -2.816073366778544,
+    "time with c_s^2 < 0 in units 1/|phidot_turn|": 6.150046780921921,
+    "WKB growth factor through the window": 1.0690194582386028
+   },
+   "q=0.3": {
+    "c_s^2 at H = 0 (numeric, general formula)": -0.5052397635578145,
+    "closed form": -0.5052410901469001,
+    "min c_s^2 in the window": -2.702021220510493,
+    "time with c_s^2 < 0 in units 1/|phidot_turn|": 2.347515766806573,
+    "WKB growth factor through the window": 2.2215947411597265
+   },
+   "q=1": {
+    "c_s^2 at H = 0 (numeric, general formula)": -0.19999824226965096,
+    "closed form": -0.20000000000024185,
+    "min c_s^2 in the window": -2.6619824986334004,
+    "time with c_s^2 < 0 in units 1/|phidot_turn|": 1.049229726164216,
+    "WKB growth factor through the window": 2.638929014173727
+   },
+   "q=1.5": {
+    "c_s^2 at H = 0 (numeric, general formula)": -0.02222021338752532,
+    "closed form": -0.022222222222517816,
+    "min c_s^2 in the window": -2.6275754519048045,
+    "time with c_s^2 < 0 in units 1/|phidot_turn|": 0.7687022799686313,
+    "WKB growth factor through the window": 2.521450832614547
+   },
+   "q=2": {
+    "c_s^2 at H = 0 (numeric, general formula)": 0.09091125953747733,
+    "closed form": 0.0909090909087611,
+    "min c_s^2 in the window": -2.581117714909744,
+    "time with c_s^2 < 0 in units 1/|phidot_turn|": 0.57297981510574,
+    "WKB growth factor through the window": 2.388243849498254
+   },
+   "q=3": {
+    "c_s^2 at H = 0 (numeric, general formula)": 0.2063515380324268,
+    "closed form": 0.20634920634884163,
+    "min c_s^2 in the window": -2.4581739932170503,
+    "time with c_s^2 < 0 in units 1/|phidot_turn|": 0.38741474004688475,
+    "WKB growth factor through the window": 2.1408739458648
+   },
+   "q=10": {
+    "c_s^2 at H = 0 (numeric, general formula)": 0.3201995368253253,
+    "closed form": 0.3201970443345763,
+    "min c_s^2 in the window": -1.289606477478409,
+    "time with c_s^2 < 0 in units 1/|phidot_turn|": 0.04393912356224538,
+    "WKB growth factor through the window": 1.2068325753105076
+   },
+   "q=100": {
+    "c_s^2 at H = 0 (numeric, general formula)": 0.33320253100638786,
+    "closed form": 0.33320001999659743,
+    "min c_s^2 in the window": 0.33320253100638786,
+    "time with c_s^2 < 0 in units 1/|phidot_turn|": 0.0,
+    "WKB growth factor through the window": 1.0
+   }
+  }
+ },
+ "C: screening produces the turnaround at Et = Es/3 > 0": {
+  "law": "screen C: E(1-E)(1-exp(-(E-Et)/Es)), Es=5.53743e-116, Et=g Es",
+  "E at the turnaround": 1.845809556891385e-116,
+  "G_R at the turnaround = F'": 0.3333333333333333,
+  "chidot mu^2/(E+P) at the turnaround = 1 - G_R": 0.6666666666666667,
+  "chidot < 0 window": {
+   "E/Es from": 1.000214549675383,
+   "E/Es to": 264.96319404840403,
+   "E/E_today from": 0.001000214549675383,
+   "E/E_today to": 0.26496319404840407,
+   "most negative (1 - F')": -0.1888755624066072,
+   "at E/Es": 2.000654453512658
+  },
+  "deviation from GR": {
+   "BBN (T = 1 MeV, g = 10.75)": {
+    "1 - G_F (double precision)": 0.0,
+    "LQC part E/rho_c": 3.372772449229896e-78,
+    "1 - G_R = 1 - F'": 6.745544898459792e-78,
+    "log10 of the screening part of 1 - G_F (mpmath)": -2.645228589892662e+37
+   },
+   "CMB (z = 1100)": {
+    "1 - G_F (double precision)": 0.0,
+    "LQC part E/rho_c": 3.0816230536864125e-104,
+    "1 - G_R = 1 - F'": 6.163246107372825e-104,
+    "log10 of the screening part of 1 - G_F (mpmath)": -241688329929.877
+   },
+   "today": {
+    "1 - G_F (double precision)": 0.0,
+    "LQC part E/rho_c": 5.537428670674155e-113,
+    "1 - G_R = 1 - F'": 1.107485734134831e-112,
+    "log10 of the screening part of 1 - G_F (mpmath)": -434.14971707595066
+   }
+  },
+  "cycle": {
+   "Delta_N": 74.44797125846307,
+   "N_kin": 6.06082433711515,
+   "N_rad": 49.33435326929191,
+   "N_mat": 8.370016134550895,
+   "N_DE": 14.393715443692116,
+   "N_contraction": -3.7109379261870004,
+   "z_eq": 5677.975516920487,
+   "u_turn": 31.573921257285065,
+   "E_turn": 1.845809556890504e-116,
+   "G_R_turn": 0.3333333333330681,
+   "turn_err": 1.5911518610251007e-13,
+   "bounce_err_next": 2.191580250610059e-13,
+   "N_today_to_turn": 14.119205449535201,
+   "Delta_N_all": [
+    73.91142151091702,
+    74.44797125842109,
+    74.44797125846307
+   ]
+  },
+  "timing": {
+   "e-folds from today to the turnaround": 14.120517340605304,
+   "time from today to the turnaround (Gyr)": 2399.75838069113,
+   "H0^-1 of the model (Gyr)": 11.543206027998707,
+   "e-folds from today until E = 100 Es": 4.420000000002261,
+   "Gyr from today until E = 100 Es": 99.50879296974692,
+   "e-folds from today until E = 10 Es": 9.11999409900605,
+   "Gyr from today until E = 10 Es": 421.27748716662114,
+   "e-folds from today until E = Es": 13.298389564676427,
+   "Gyr from today until E = Es": 1382.2727516476436
+  },
+  "chidot < 0 along the cycle": {
+   "fraction of samples": 0.12305312016503352,
+   "first: e-folds after today (expansion side)": 2.3800000000012176,
+   "first: Gyr after today": 40.489295037656454,
+   "last on the expansion side: e-folds before the turnaround": 0.8291091982141978,
+   "also on the contraction side": true,
+   "sign changes of chidot per cycle": 4
+  },
+  "G_eff along the cycle": {
+   "G_F = F/E at today": 1.0,
+   "G_R at today": 1.0,
+   "max G_R over the cycle": 1.188873836762597,
+   "min G_R (bounce)": -0.9999999999819997,
+   "G_F one e-fold before the turnaround": 0.55605702588051,
+   "G_R one e-fold before the turnaround": 1.064545976556056
+  },
+  "ghost check (long waves, field-dominated part of the cycle)": {
+   "min of [6H^2 + (1-F') phidot^2]/phidot^2": 0.06000072993238829,
+   "A_IR > 0 everywhere there": true,
+   "samples": 3215
+  },
+  "turnaround state": {
+   "|phidot|": 1.470757550518184e-58,
+   "H_today/|phidot_turn|": 29.211399113447648,
+   "rho_m/K at the turnaround": 6.483586292172477e-16,
+   "window: e-folds covered": [
+    -5.40051789332378,
+    -3.7109376833987966
+   ],
+   "samples in the window": 2392
+  },
+  "c_s^2 around the turnaround": {
+   "q=0.01": {
+    "c_s^2 at H = 0 (numeric, general formula)": -0.5565393376269957,
+    "closed form": -0.5555005910761482,
+    "min c_s^2 in the window": -0.6197210545918094,
+    "time with c_s^2 < 0 in units 1/|phidot_turn|": 3.0847217761379606,
+    "WKB growth factor through the window": 1.0221156782763396
+   },
+   "q=0.3": {
+    "c_s^2 at H = 0 (numeric, general formula)": -0.5063428862845265,
+    "closed form": -0.5052458660937809,
+    "min c_s^2 in the window": -0.560762976281831,
+    "time with c_s^2 < 0 in units 1/|phidot_turn|": 2.9547867867517823,
+    "WKB growth factor through the window": 1.8177402953609056
+   },
+   "q=1": {
+    "c_s^2 at H = 0 (numeric, general formula)": -0.2014578849495096,
+    "closed form": -0.20000772246350323,
+    "min c_s^2 in the window": -0.23183940955952892,
+    "time with c_s^2 < 0 in units 1/|phidot_turn|": 2.2245031944539257,
+    "WKB growth factor through the window": 2.5110879391701935
+   },
+   "q=1.5": {
+    "c_s^2 at H = 0 (numeric, general formula)": -0.023884961811748096,
+    "closed form": -0.02223166078872619,
+    "min c_s^2 in the window": -0.050272141872327175,
+    "time with c_s^2 < 0 in units 1/|phidot_turn|": 0.7411515297476697,
+    "WKB growth factor through the window": 1.210335496343399
+   },
+   "q=2": {
+    "c_s^2 at H = 0 (numeric, general formula)": 0.08911995224870728,
+    "closed form": 0.09089856027704103,
+    "min c_s^2 in the window": 0.06626147441557509,
+    "time with c_s^2 < 0 in units 1/|phidot_turn|": 0.0,
+    "WKB growth factor through the window": 1.0
+   },
+   "q=3": {
+    "c_s^2 at H = 0 (numeric, general formula)": 0.204445057567125,
+    "closed form": 0.2063375613645586,
+    "min c_s^2 in the window": 0.18917068507257148,
+    "time with c_s^2 < 0 in units 1/|phidot_turn|": 0.0,
+    "WKB growth factor through the window": 1.0
+   },
+   "q=10": {
+    "c_s^2 at H = 0 (numeric, general formula)": 0.31855829604628344,
+    "closed form": 0.3201843003681104,
+    "min c_s^2 in the window": 0.31855829604628344,
+    "time with c_s^2 < 0 in units 1/|phidot_turn|": 0.0,
+    "WKB growth factor through the window": 1.0
+   },
+   "q=100": {
+    "c_s^2 at H = 0 (numeric, general formula)": 0.37245055325913445,
+    "closed form": 0.33318715051137926,
+    "min c_s^2 in the window": 0.37245055325913445,
+    "time with c_s^2 < 0 in units 1/|phidot_turn|": 0.0,
+    "WKB growth factor through the window": 1.0
+   }
+  }
+ },
+ "A, delta0 = 0.25": {
+  "G_R at the turnaround": 0.6666666666666666,
+  "UV c_s^2 = 1 - 2g": -0.33333333333333326,
+  "IR c_s^2 = -(1+2g)/3": -0.7777777777777777,
+  "unstable band edge q": "all q"
+ },
+ "A, delta0 = 0.5": {
+  "G_R at the turnaround": 0.5,
+  "UV c_s^2 = 1 - 2g": 0.0,
+  "IR c_s^2 = -(1+2g)/3": -0.6666666666666666,
+  "unstable band edge q": "all q"
+ },
+ "A, delta0 = 2": {
+  "G_R at the turnaround": 0.2,
+  "UV c_s^2 = 1 - 2g": 0.6,
+  "IR c_s^2 = -(1+2g)/3": -0.4666666666666666,
+  "unstable band edge q": 1.0801234497346435
+ },
+ "theorem (verify_G, restated)": {
+  "statement": "mu^2 chidot = (1 - F'(E)) (E+P). With d(E) = E - F(E): chidot > 0 everywhere iff d is increasing. A turnaround at E_t >= 0 with G_R < 1 has d'(E_t) > 0 and d(E_t) = E_t. If the deviation is switched off exponentially (d -> E^2/rho_c only) then d must decrease somewhere above E_t: chidot < 0 there. If chidot > 0 is kept, then d(E) >= d(E_s) for E > E_s, i.e. 1 - G_F(E) >= d(E_s)/E: a deviation of order x_s today, equivalent to a negative constant in the Friedmann equation.",
+  "law B: 1 - G_F today": 0.0006666666666666668,
+  "law B: equivalent shift of the dark-energy density, in units of E_today": -0.0006666666666666668,
+  "exp(-1/x_s) for x_s = 1e-3": "10^-434.3",
+  "x_s below which exp(-1/x_s) < 1e-300": 0.0014476482730108391,
+  "free inputs added": "one function of E (its shape) and two numbers (x_s, delta0); nothing fixes them: any x_s < 1.4e-3 gives < 1e-300 today, any delta0 > 1/2 gives G < 1/2"
+ }
+}

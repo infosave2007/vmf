@@ -1,0 +1,249 @@
+{
+ "units_of_c": {
+  "M for c = 1 (GeV)": 1.3560206631553917e+17,
+  "effective scale for the fitted c_r (GeV)": 1.734417069971272e+19,
+  "in reduced Planck masses": 7.1228627103543,
+  "effective scale for the fitted c_m (GeV)": 1.8693916154367596e+27,
+  "c_m/c_r": 7.986559768162915e-25
+ },
+ "my_cycle_first_attempt_no_tuning": {
+  "Delta_N": 80.49101905754378,
+  "N_kin": 6.060824337029089,
+  "N_rad": 49.33435326935836,
+  "N_mat": 8.370016134636046,
+  "N_DE": 19.994101118593164,
+  "N_contraction": -3.2682758020728784,
+  "z_eq": 5677.975517634871,
+  "T_reh_GeV(E_b=3.2e16)": 1480774179810.558,
+  "u_b_next": 2.1728133862602874,
+  "bounce_err_next": 5.81756864903582e-14,
+  "turn_err": 1.1677839214396917e-10,
+  "max Omega_m": 0.9966669813231562,
+  "max Omega_r": 0.9999999999999902,
+  "Delta_N rtol 1e-10 minus rtol 1e-12": -2.5011104298755527e-11
+ },
+ "my_cycle_fitted_to_quoted_eras": {
+  "Delta_N": 80.20732679642438,
+  "N_kin": 6.4300000000026785,
+  "N_rad": 49.19000260927672,
+  "N_mat": 7.999999999644899,
+  "N_DE": 19.850000319921662,
+  "N_contraction": -3.262676132421575,
+  "z_eq": 3915.4104403598685,
+  "T_reh_GeV(E_b=3.2e16)": 851123869815.7474,
+  "u_b_next": 2.172813657408966,
+  "T_today_GeV(g=3.363)": 2.2364960060365303e-13,
+  "bounce_err_next": 2.0161650127192843e-13,
+  "turn_err": 6.486887599934972e-10,
+  "N_today_to_turn": 19.5770695102849,
+  "max Omega_m": 0.9956066368284157,
+  "c_r": 4.779014021101993e-07,
+  "c_m": 3.816788111241952e-31,
+  "lam": 0.7072387787793969
+ },
+ "quoted": {
+  "Delta_N": 82.5921,
+  "N_kin": 6.43,
+  "N_rad": 48.82,
+  "N_mat": 8.0,
+  "N_DE": 19.85,
+  "z_eq": 5729,
+  "T_reh": 1010000000000.0,
+  "max Omega_m": 0.9953,
+  "phi_b mod P": 1.30902,
+  "bounce error": 3.81e-10,
+  "turnaround error": 1.02e-06
+ },
+ "attractor": {
+  "starts": 17,
+  "converged to the same Delta_N within 1e-6": 17,
+  "spread of Delta_N (last cycle)": 2.913793650805019e-10,
+  "spread of u_b": 1.3087628758512437e-09,
+  "first-cycle Delta_N by start": {
+   "u0=0.3": 81.456183265951,
+   "u0=1.1": 80.45225868409169,
+   "u0=1.5": 79.95446930932665,
+   "u0=1.7728": 79.6164111822275,
+   "u0=2.1728": 79.12267579680223,
+   "u0=2.5728": 78.6310958858037,
+   "u0=4": 76.89231048569076,
+   "u0=8": 72.10768727850798,
+   "u0=15": 63.33650528534345,
+   "u0=25": 36.647455641444466,
+   "u0=30": 24.647661074464917,
+   "u0=40": 5.685341476743158,
+   "u0=55": 0.8066334080063885,
+   "u0=1.5, rho_r0=0.0001": 85.7891187865952,
+   "u0=1.5, rho_r0=0.01": 95.8195514723759,
+   "u0=1.5, rho_r0=0.5": 39.28484197016328,
+   "u0=1.5, rho_m0=1e-3": 117.2202350051844
+  }
+ },
+ "thresholds": {
+  "c_out=20": {
+   "c_r": 0.00020964640847654403,
+   "T_reh": 81036005587649.81
+  },
+  "c_out=40": {
+   "c_r": 0.02197758561089361,
+   "T_reh": 2619539195977674.5
+  },
+  "c_out=80": {
+   "c_r": 0.02197758561089361,
+   "T_reh": 2684277099648244.5
+  },
+  "lower threshold, c_out=40": {
+   "c_r": 1.6326407233118115e-11,
+   "T_reh": 380327038.33512723
+  }
+ },
+ "hierarchy identity": {
+  "N_rad = [ln(rho_c/V_DE) - 6 N_kin - 3 N_mat - ln(2 V_mde/V_DE ...)]/4 with the quoted eras": 48.827382603833286,
+  "quoted N_rad": 48.82
+ },
+ "P6_count": {
+  "free functions": 4,
+  "free numbers": 15,
+  "inputs": {
+   "functions": [
+    "cuscuton function U(chi) (LQC form chosen)",
+    "infrared screening function",
+    "potential V(phi, second field): well, plateau, turn",
+    "reheating law f(phidot) = phidot^4 (power chosen)"
+   ],
+   "numbers": [
+    "rho_c (E_b)",
+    "period P",
+    "well depth V0",
+    "slope c_ek",
+    "turn amplitude A_turn",
+    "tilt parameter (b/c)",
+    "plateau height 1e-112",
+    "dark-energy slope c_de",
+    "c_Gamma,r",
+    "c_Gamma,m",
+    "x_s",
+    "delta_0",
+    "M_*",
+    "c4",
+    "c6"
+   ]
+  },
+  "observables": {
+   "A_s": "fit (E_b inside the band 7e15..2e17 GeV, group I)",
+   "n_s": "fit of one parameter (group H: window 0.38 percent)",
+   "f_NL": "selected point (c_ek, A_turn scanned: sweet spot); not checked here",
+   "r": "prediction, generic to every ekpyrotic scenario (no inflationary tensor modes)",
+   "z_eq": "fit by c_Gamma,m; quoted value 5729 is not the measured 3400",
+   "Omega_Lambda": "input: plateau height put in by hand; 1e-112 rho_c is 4.2 times the measured density",
+   "T_reh": "free (c_Gamma,r); window from external bounds",
+   "w0, wa": "one-parameter family (c_de); the relation wa = -1.3..-1.5 (1 + w0) and w >= -1 are generic to thawing quintessence",
+   "GW at GHz": "generic to any kination (stiff) era; frequency follows from E_b and T_reh; not observable with present detectors",
+   "Delta_N, era lengths, gamma": "not observable"
+  },
+  "fitted or put in": [
+   "A_s",
+   "n_s",
+   "z_eq",
+   "Omega_Lambda",
+   "T_reh"
+  ],
+  "predictions that could fail": [
+   "r about 0",
+   "w >= -1 and the thawing relation",
+   "f_NL of order 1 (after the choice of the point)",
+   "GHz gravitational waves"
+  ],
+  "specific to this model (not shared with any thawing quintessence / any ekpyrotic model / any kination era)": [],
+  "my reconstruction needed": "10 potential numbers (V_DE, V0, c_in, c_out, b, P, lam, u_ref, r, u_c) + 2 couplings + rho_c + law"
+ },
+ "verdicts": {
+  "P1": "PARTLY_TRUE",
+  "P2": "PARTLY_TRUE",
+  "P3": "PARTLY_TRUE",
+  "P4": "PARTLY_TRUE",
+  "P5": "PARTLY_TRUE",
+  "P6": "PARTLY_TRUE",
+  "P7": "PARTLY_TRUE"
+ },
+ "literature_found": {
+  "all:cuscuton AND all:cyclic": [
+   [
+    "2603.06117v1",
+    "Cyclic cosmology from Cuscuton-Gallileons subjected to Lie point transformations"
+   ]
+  ],
+  "all:cuscuton AND all:bounce": [
+   [
+    "2010.06645v2",
+    "Spectrum of Cuscuton Bounce"
+   ],
+   [
+    "1802.06818v2",
+    "Cuscuton Bounce"
+   ],
+   [
+    "2609.35222v1",
+    "A Cuscuton Representation of the Loop Quantum Cosmology Bounce"
+   ],
+   [
+    "2503.01992v2",
+    "Cuscuton Bounce Beyond the Linear Regime: Bispectrum and Strong Coupling Constra"
+   ],
+   [
+    "2207.06720v2",
+    "Multi-field Cuscuton Cosmology"
+   ],
+   [
+    "1911.06040v3",
+    "Cuscuton gravity as a classically stable limiting curvature theory"
+   ],
+   [
+    "2405.08071v2",
+    "Covariant single-field formulation of effective cosmological bounces"
+   ],
+   [
+    "2609.17604v1",
+    "Gravitating sources with zero energy density in cosmology"
+   ]
+  ],
+  "abs:\"loop quantum cosmology\" AND abs:cyclic AND abs:ekpyrotic": [
+   [
+    "0907.5591v3",
+    "Non-singular Ekpyrotic/Cyclic model in Loop Quantum Cosmology"
+   ],
+   [
+    "2404.18503v1",
+    "Did the Big Bang and cosmic inflation really happen? (A tale of alternative cosm"
+   ],
+   [
+    "1104.3688v2",
+    "Pre-Big-Bang Cosmology and Circles in the Cosmic Microwave Background"
+   ]
+  ],
+  "abs:\"loop quantum cosmology\" AND abs:cyclic AND abs:\"dark energy\"": [
+   [
+    "0708.1408v3",
+    "Can black holes be torn up by phantom dark energy in cyclic cosmology?"
+   ],
+   [
+    "1412.0775v2",
+    "Creation of particles in a cyclic universe driven by loop quantum cosmology"
+   ]
+  ],
+  "abs:\"hysteresis\" AND abs:\"cyclic universe\"": [
+   [
+    "1603.02805v1",
+    "Cosmological hysteresis in cyclic universe from membrane paradigm"
+   ],
+   [
+    "2602.15924v1",
+    "Cosmic Hysteresis in Reconstructed $f(T)$ Bounce Models A Torsion-Based Thermody"
+   ],
+   [
+    "1506.01247v3",
+    "Arrow of time in dissipationless cosmology"
+   ]
+  ]
+ }
+}
