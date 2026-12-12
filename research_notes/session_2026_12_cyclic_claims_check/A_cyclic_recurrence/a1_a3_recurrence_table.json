@@ -1,0 +1,110 @@
+{
+ "A1": {
+  "closed_form": "S_0*gamma**n + u*(1 - gamma**n)/(1 - gamma)",
+  "recurrence_residual": "0",
+  "initial_residual": "0",
+  "fixed_point": "-u/(gamma - 1)",
+  "gamma_to_1_limit": "S_0 + n*u",
+  "numeric_iteration": [
+   {
+    "gamma": "0.5",
+    "S0": 0,
+    "S_400": "2.0",
+    "u/(1-gamma)": "2.0",
+    "abs_diff": "7.7452e-121"
+   },
+   {
+    "gamma": "0.9",
+    "S0": 1000,
+    "S_400": "10.0",
+    "u/(1-gamma)": "10.0",
+    "abs_diff": "4.9276e-16"
+   },
+   {
+    "gamma": "0.0497870683679",
+    "S0": 0,
+    "S_400": "1.05239569649126",
+    "u/(1-gamma)": "1.05239569649126",
+    "abs_diff": "0.0"
+   },
+   {
+    "gamma": "0.0497870683679",
+    "S0": 1000000.0,
+    "S_400": "1.05239569649126",
+    "u/(1-gamma)": "1.05239569649126",
+    "abs_diff": "0.0"
+   }
+  ],
+  "note": "fixed point attracts iff |gamma| < 1; for gamma = 1 S_n = S0 + n u grows linearly"
+ },
+ "A3_table": [
+  {
+   "dN": 0,
+   "gamma": "1.0",
+   "Sstar_over_dS": "inf (no fixed point)",
+   "Sstar_over_dS_minus_1": null,
+   "regions_exp3dN": "1.0",
+   "quoted": {
+    "gamma": "1",
+    "Sstar_over_dS": "inf",
+    "regions": "1"
+   }
+  },
+  {
+   "dN": 1,
+   "gamma": "0.049787068",
+   "Sstar_over_dS": "1.05239569649",
+   "Sstar_over_dS_minus_1": "0.0523957",
+   "regions_exp3dN": "20.085537",
+   "quoted": {
+    "gamma": "0.0498",
+    "Sstar_over_dS": "1.0524",
+    "regions": "20"
+   }
+  },
+  {
+   "dN": 5,
+   "gamma": "3.0590232e-7",
+   "Sstar_over_dS": "1.0000003059",
+   "Sstar_over_dS_minus_1": "3.05902e-7",
+   "regions_exp3dN": "3269017.4",
+   "quoted": {
+    "gamma": "3.06e-7",
+    "Sstar_over_dS": "1.0000003",
+    "regions": "3.27e6"
+   }
+  },
+  {
+   "dN": 60,
+   "gamma": "6.7141843e-79",
+   "Sstar_over_dS": "1.0",
+   "Sstar_over_dS_minus_1": "6.71418e-79",
+   "regions_exp3dN": "1.4893842e+78",
+   "quoted": {
+    "gamma": "6.71e-79",
+    "Sstar_over_dS": "1.0000000",
+    "regions": "1.49e78"
+   }
+  }
+ ],
+ "alt_bookkeeping": [
+  {
+   "dN": 1,
+   "fixed_physical_volume_gamma_exp(-3dN)": "0.0497871",
+   "comoving_volume_gamma": "1 (no dilution: entropy per comoving volume only grows)",
+   "area_like_gamma_exp(-2dN)": "0.135335"
+  },
+  {
+   "dN": 5,
+   "fixed_physical_volume_gamma_exp(-3dN)": "3.05902e-7",
+   "comoving_volume_gamma": "1 (no dilution: entropy per comoving volume only grows)",
+   "area_like_gamma_exp(-2dN)": "4.53999e-5"
+  },
+  {
+   "dN": 60,
+   "fixed_physical_volume_gamma_exp(-3dN)": "6.71418e-79",
+   "comoving_volume_gamma": "1 (no dilution: entropy per comoving volume only grows)",
+   "area_like_gamma_exp(-2dN)": "7.66765e-53"
+  }
+ ]
+}

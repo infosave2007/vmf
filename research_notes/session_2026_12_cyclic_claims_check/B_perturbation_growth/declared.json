@@ -1,0 +1,55 @@
+{
+  "written_before": "any calculation, repo lookup or literature fetch for this group",
+  "group": "B_perturbation_growth",
+  "verdict_scale": {
+    "TRUE": "number reproduced by own independent calculation (within the stated rounding), or statement read in a primary source / repo file at file:line",
+    "PARTLY_TRUE": "core holds but the wording is wider than the evidence, or a number is off, or holds only in a different model than the one it is applied to",
+    "FALSE": "own calculation or primary source contradicts the statement",
+    "NOT_CHECKABLE": "cannot be decided with the tools available"
+  },
+  "claims": [
+    {
+      "id": "B1",
+      "claim": "Contracting FLRW, p = w rho: curvature-perturbation mode R ~ |H|^((1-w)/(1+w)); shear fraction Omega_sigma ~ |H|^(2(1-w)/(1+w)); critical threshold w = 1.",
+      "method": "sympy. (a) sigma^2 ~ a^-6, rho ~ a^(-3(1+w)), H^2 ~ rho, express ratio as power of |H|. (b) superhorizon solution of the Mukhanov-Sasaki equation for constant w: zeta = C1 + C2 * integral dt/(a^3 eps) (eps const), express the non-constant mode as power of |H|.",
+      "rule": "TRUE if both exponents come out exactly as quoted and w = 1 is the sign change. PARTLY_TRUE if exponents are right but the statement hides a qualifier that matters (e.g. it is only the second mode of the comoving curvature perturbation while the constant mode does not grow, or the exponent is for a variable other than the one named). FALSE if an exponent differs."
+    },
+    {
+      "id": "B2",
+      "claim": "Table at H_b/H_0 = 10^22.79 (H_b = c/l, l = 2.2 km): w=0: R x10^+22.8, Omega_sigma x10^+45.6, N_a = 35.0; w=1/3: +11.4, +22.8, 26.2; w=1: 0, 0, 17.5; w=10: -18.7, -37.3, 3.18; w=50: -21.9, -43.8, 0.69.",
+      "method": "recompute log10(H_b/H_0) for l = 2.2017 km and l = 2.2 km, H_0 = 67.4 and 70 km/s/Mpc; then exponents*(log10 ratio) and N_a = ln(H_b/H_0) * 2/(3(1+w)).",
+      "rule": "TRUE if all 15 numbers plus 22.79 reproduce to the quoted digits (tolerance: 0.1 in log10, 0.1 in N_a, 0.02 for the last two N_a) for a standard H_0. PARTLY_TRUE if 1 to 3 cells are off beyond tolerance or the 22.79 needs a non-standard H_0. FALSE if more."
+    },
+    {
+      "id": "B3",
+      "claim": "The row w = 1/3 (growth 10^+11.4) explains in one line why task K gave a threshold 1e-11 against observed 1e-5; the problem was that ordinary radiation (w = 1/3 < 1) was contracting.",
+      "method": "read task K builder and verifier files; establish phase of growth, growth law, cause. Compare with GR contracting-phase mode |H|^(1/2). Check how x_b is defined and whether x_b^(1/4) equals (H_b/H_0)^(1/2) numerically and why.",
+      "rule": "TRUE only if task K growth occurs in the contraction phase AND is the GR second mode of zeta / |H|^(1/2) law. PARTLY_TRUE if the number coincides for an identifiable reason (same scaling in the same variable) but phase or mechanism differs in a way that does not affect the remedy. FALSE if the growth in task K occurs in a different phase (post-bounce expansion with saturated H) by a different mechanism, so that the 'one-line explanation' attributes it to the wrong cause, even if the magnitude is numerically close."
+    },
+    {
+      "id": "B4",
+      "claim": "With contraction driven by a scalar field with w > 1 (steep negative exponential potential), the sign of (1-w) flips: all perturbations and chaos are smoothed to zero (by 18 to 44 orders).",
+      "method": "(a) math: sign of exponents from B1. (b) literature: fetch arXiv abstracts hep-th/0312009, 0806.1245, and related; record what is shown for anisotropy/BKL chaos and for the adiabatic curvature perturbation in single-field ekpyrosis. (c) repo model: re-derive the task K linear system for p = w rho; growth exponent of dangerous mode as function of (x, w); numerical integration through the bounce for x_b = 1e4, 1e8 and w = 1/3, 1, 10.",
+      "rule": "Three sub-verdicts. (a) math TRUE if exponents negative for w>1. (b) literature: 'all perturbations smoothed to zero' is TRUE only if sources state that both anisotropy AND scalar curvature perturbations decay with no surviving/growing mode; PARTLY_TRUE if anisotropy/curvature/BKL chaos suppression is established but scalar perturbations are not 'smoothed to zero' (e.g. blue spectrum, growing Newtonian potential mode, need of entropic mechanism). (c) repo model PASS/FAIL rule for 'w > 1 fixes task K in this model', declared now: PASS if, for the same universe (same present-day content, bounce on the same tower with the same l), the total amplification of the dangerous tilt mode |q-1| from bounce to the end of the saturated phase x = 1, for w = 10, is <= 1 (no net growth) both in the analytic exponent (d ln|q-1|/d ln a <= 0 for x > 1) and in the direct numerical integration for x_b = 1e4 and 1e8 (amplification <= 1 within 10 percent). FAIL if the exponent stays positive in the saturated phase for w > 1 or the integrated amplification is > 1. If amplification per e-fold is unchanged but number of saturated e-folds shrinks, report the net factor; PASS still requires net amplification <= 1; a reduction that still leaves the required amplitude below 1e-5 is recorded as 'reduced, not fixed'. Overall B4 verdict = worst-case combination: TRUE only if (a),(b),(c) all hold; PARTLY_TRUE if (a) holds and (b) holds for anisotropy only; FALSE only if (a) fails."
+    },
+    {
+      "id": "B5",
+      "claim": "At w = 10-50 the universe hardly contracts in size (N_a = 0.7-3.2) though the energy density rises to the bounce, hence Delta N_cycle = N_exp - N_a >> 0 automatically and gamma << 1 follows by itself.",
+      "method": "arithmetic N_a = 2 ln(H_b/H_0)/(3(1+w)); check what N_exp is in the source text (RING_OF_UNIVERSES_RU.md) and what gamma means there; fetch arXiv 1904.08022 abstract for the actual numbers; list hidden assumptions (contraction starts at H_0, w constant from H_0 to H_b, conversion to radiation, entropy/energy bookkeeping).",
+      "rule": "TRUE if arithmetic holds AND the inference needs no further assumption. PARTLY_TRUE if arithmetic holds but 'automatically'/'by itself' hides assumptions that are not derived (start of ekpyrosis, existence of the field, conversion, definition of gamma). FALSE if arithmetic is wrong."
+    },
+    {
+      "id": "B_repo_field",
+      "claim": "(auxiliary, asked by the task) Does NVG contain a field with a steep negative exponential potential V = -V0 exp(-phi/M)?",
+      "method": "grep the repo for the W-field potential and for exponential potentials; cite file:line.",
+      "rule": "TRUE (= yes it does) if a canonical/derived potential of this form with negative sign and steepness giving w > 1 is found at file:line; FALSE if the repo potential has a different form; NOT_CHECKABLE if no potential is defined."
+    }
+  ],
+  "numeric_inputs_fixed_in_advance": {
+    "l_km": [2.2017, 2.2],
+    "H0_km_s_Mpc": [67.4, 70.0],
+    "w_list": [0, "1/3", 1, 10, 50],
+    "numerical_runs": {"x_b": [1e4, 1e8], "w": ["1/3", 1, 10]},
+    "no_fitting": true
+  }
+}

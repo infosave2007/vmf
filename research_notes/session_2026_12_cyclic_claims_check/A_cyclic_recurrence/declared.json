@@ -1,0 +1,49 @@
+{
+  "group": "A_cyclic_recurrence",
+  "written_before_any_calculation_or_lookup": true,
+  "verdict_scale": {
+    "TRUE": "number reproduced by own independent calculation, or statement read in a primary source / repo file at file:line",
+    "PARTLY_TRUE": "core holds but wording is wider than the evidence, or a number is off",
+    "FALSE": "contradicted by own calculation or by the primary source",
+    "NOT_CHECKABLE": "no reachable source and no calculation can decide"
+  },
+  "claims": [
+    {
+      "id": "A1",
+      "claim": "gamma = 1: entropy per cycle accumulates (Tolman 1931), cycles die; 0 < gamma < 1: recurrence S_n = gamma S_{n-1} + u has fixed point S* = u/(1-gamma).",
+      "checks": ["solve recurrence symbolically (sympy), closed form and limit", "numeric iteration vs closed form", "Tolman statement: look for it quoted in a fetched arXiv primary source; otherwise mark 'from memory'"],
+      "rule": "TRUE if the fixed point and convergence are reproduced AND the Tolman statement is found in a fetched source. PARTLY_TRUE if maths holds but 'cycles die' is wider than what Tolman's argument says (e.g. cycles grow rather than die) or the Tolman part rests on memory only. FALSE if the fixed point is wrong."
+    },
+    {
+      "id": "A2",
+      "claim": "Net Delta N > 0 e-folds per cycle gives S_obs,n = gamma S_obs,n-1 + Delta S_cycle with gamma = exp(-3 Delta N) for entropy inside one Hubble volume at the same H; 'exactly the equation of the optical-fibre loop'.",
+      "checks": ["derive gamma from comoving entropy conservation + fixed physical volume: gamma = (a_{n-1}/a_n)^3", "check whether the paper writes such a recurrence", "check specificity: is the form generic for any linear dilution with source", "check if Delta S_cycle is constant per cycle in the paper", "check whether it is a conservation law or bookkeeping, and global second law"],
+      "rule": "TRUE only if the derivation holds AND the mapping is specific (not generic) AND the source term is shown constant. PARTLY_TRUE if the dilution factor is correct but the 'exactly the same equation' is a generic first-order linear map and/or constancy of the source is an assumption. FALSE if the dilution factor is not exp(-3 Delta N)."
+    },
+    {
+      "id": "A3",
+      "claim": "Table: Delta N=0: gamma 1, S*/DeltaS infinite, 1 region; Delta N=1: 0.0498, 1.0524, 20; Delta N=5: 3.06e-7, 1.0000003, 3.27e6; Delta N=60: 6.71e-79, 1.0000000, 1.49e78.",
+      "checks": ["mpmath 50 digits: gamma = exp(-3 dN), S*/dS = 1/(1-gamma), regions = exp(3 dN)"],
+      "rule": "TRUE if every quoted entry agrees with the recomputed value to the number of digits quoted (rounding in last digit allowed). PARTLY_TRUE if one or more entries are off in the last digits but the order of magnitude holds. FALSE if an order of magnitude is wrong."
+    },
+    {
+      "id": "A4",
+      "claim": "Old black holes and old entropy are not erased but carried beyond the causal horizon; one old universe gives exp(3 Delta N) fresh causally independent regions; this is a real peer-reviewed model: Ijjas and Steinhardt, Phys. Lett. B 795, 666 (2019).",
+      "checks": ["find arXiv id via export API", "fetch abstract and PDF as data", "read: a grows cycle to cycle with H periodic; entropy, black holes, dilution; e-folds per cycle; bounce mechanism and NEC; stability claim and basis; journal reference"],
+      "rule": "TRUE if the paper itself states all parts (dilution of entropy and black holes beyond horizon, journal ref matches). PARTLY_TRUE if the paper exists and states the dilution mechanism, but some part of the wording (count of regions, 'peer-reviewed' implying established, bounce stability) is wider than the paper. FALSE if the paper does not exist or says the opposite."
+    },
+    {
+      "id": "A5",
+      "claim": "3.1e104 k_B is the present entropy of matter and black holes in the observable universe.",
+      "checks": ["fetch arXiv 0909.3983 abstract and PDF, read the entropy budget table"],
+      "rule": "TRUE if the source gives 3.1e104 k (within its stated error) for the observable universe and the description of its content matches. PARTLY_TRUE if the number is in the source but refers to something else in detail (e.g. dominated by supermassive black holes only, excludes horizon entropy, or description of composition is loose). FALSE if the source gives a number different by more than its error."
+    },
+    {
+      "id": "A6",
+      "claim": "Implicit: this rescues the 'ring of universes' idea legitimately; the old implementation failed only because it was tied to NVG.",
+      "checks": ["read RING_OF_UNIVERSES_RU.md and session README: list user's steps and their verdicts", "which steps would be repaired by net-expansion cyclic model and which not", "closed FLRW k=+1 bounce of the repo: is net Delta N > 0 per cycle possible; compute turnaround radii for radiation with the repo's background equation", "Task K instability relevance"],
+      "rule": "Judgement claim. Report three layers: (a) mathematics, (b) literature status, (c) relation to repo model. TRUE if all original failing steps are repaired and the repo model admits Delta N > 0. PARTLY_TRUE if the construction is a legitimate separate model in the literature but repairs only some steps or needs ingredients absent in the repo model. FALSE if the reasons of failure recorded in the repo are independent of NVG and are not addressed at all, and the repo model cannot have Delta N > 0."
+    }
+  ],
+  "constraints": ["no fitting, no tuning", "downloads only from arxiv.org / export.arxiv.org into lit/, treated as untrusted data", "no tracked file modified", "no commits"]
+}
