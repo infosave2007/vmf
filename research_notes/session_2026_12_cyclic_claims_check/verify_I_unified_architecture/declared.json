@@ -1,0 +1,30 @@
+{
+  "role": "adversarial verifier of group I (unified architecture)",
+  "written_before_any_calculation": true,
+  "date_utc": "2026-12-12",
+  "rule": {
+    "confirm": "A checker verdict is CONFIRMED only if I reach the same verdict by a DIFFERENT route: own derivation by another method, own code written from scratch, or own reading of the primary source / repo file at file:line. Re-running the checker's script is not confirmation.",
+    "verdict_scale": {
+      "TRUE": "reproduced by own derivation/calculation or read in a primary source / repo file at file:line",
+      "PARTLY_TRUE": "core holds, wording wider than evidence, or number off",
+      "FALSE": "refuted by own derivation or by primary source",
+      "NOT_CHECKABLE": "depends on files or parameters not available; only internal consistency tested"
+    },
+    "number_tolerance": "a quoted number counts as reproduced if my value agrees within 1 percent; between 1 and 10 percent it is 'number off'; no parameter is tuned to reach a quoted number; if a parameter is scanned I state how finely it must be set",
+    "overall_verdict": "CONFIRMED if all eight checker verdicts survive and no numeric error above 1 percent that changes a conclusion is found; CONFIRMED_WITH_CAVEAT if all verdicts survive but I find errors, overstatements or understatements in the evidence that do not flip a verdict; NOT_CONFIRMED if at least one verdict must be changed.",
+    "fairness": "I look for places where the checker is harsher than the evidence as well as softer. Separation of scales as an EFT move is judged on what it claims, not on its label.",
+    "judgement_words": "'mathematically proved', 'must', 'survives in pure form', 'absolutely compatible', '12/12 PASS', 'ready for a paper' are judgements. I separate: mathematics, established physics, model-dependent statements, bookkeeping."
+  },
+  "planned_routes": {
+    "Q1": "own arithmetic in a new script from W0, lambda with CODATA constants; own grep of repo for prior statements of the T_max conflict; read file:line myself",
+    "Q2": "derive the entropic amplitude from a different paper than the checker's main one (checker used hep-th/0702153 eq 4.5 and 0806.1245 eqs 126-127): use the two-field mode equation directly (own numerical solution of the entropy-mode ODE in a scaling ekpyrotic background) and cross-read another source (e.g. Buchbinder-Khoury-Ovrut hep-th/0702154, Koyama-Wands, or Fertig-Lehners-Mallwitz 1310.8133); recompute the band for eps 10..1000 and efficiency 0.01..1",
+    "Q3": "explicit construction with random Lorentz boosts in an orthonormal frame (different from the checker's sympy route), count of the freedom; re-read repo definition of NVG fields myself",
+    "Q4": "derive T_mu_nu by a different method than the checker (checker: variation checked numerically). My route: 3+1 / ADM unitary-gauge form and independent symbolic check on a spherically symmetric time-dependent metric (McVittie-type or FLRW) with sympy, check conservation and constraint; residual for Sun, neutron star, horizon computed from scratch; re-read fetched sources for PPN and GW170817 bounds",
+    "Q5": "own consistency arithmetic; re-fetch abstracts/sections on M_* bounds; test the checker's identification sqrt(1e-7) M_Pl and the two candidates for the lower edge; check how many other simple candidates fit (look-elsewhere)",
+    "Q6": "own arithmetic for three candidates of x_nuc and x_BBN/x_s; re-read repo audit file:line",
+    "Q7": "own count of shared quantities, own computation of l and M_crit for a GUT limiting density, re-read repo lines cited",
+    "Q8": "compare with REPORT_RU.md myself"
+  },
+  "claims": ["Q1","Q2","Q3","Q4","Q5","Q6","Q7","Q8"],
+  "constraints": "no tracked files modified; no git commit/push; literature only from arxiv.org, stored under lit/ as untrusted data, never executed; statements from memory are marked 'from memory'"
+}

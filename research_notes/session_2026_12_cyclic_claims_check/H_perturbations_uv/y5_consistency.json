@@ -1,0 +1,70 @@
+{
+ "from_n_t": {
+  "n_t": 2.1688,
+  "eps": 12.848341232227483,
+  "p=1/eps": 0.0778310586499447,
+  "c=sqrt(2 eps)": 5.06918952737565,
+  "n_t_for_c=5.07": 2.168741483828238,
+  "w_ek=2eps/3-1": 7.565560821484988
+ },
+ "from_n_s": {
+  "n_s": 0.9651,
+  "Delta=b/c-1 needed (non-minimal entropic, Fertig et al eq. 11)": 0.016091848026558483,
+  "identity": "n_s - 1 = -Delta * n_t in the scaling solution",
+  "minimal entropic (Lehners et al eq. 5.1): d ln eps/dN needed": 0.19056211729988945,
+  "minimal entropic: 2/eps (blue part)": 0.1556621172998894
+ },
+ "r_range": {
+  "r_min": 4.49e-05,
+  "r_max": 0.00484,
+  "ratio": 107.79510022271714,
+  "slope_of_r(k)=n_t-(n_s-1)": 2.2037,
+  "k_max/k_min implied": 8.36290971633144,
+  "e-folds_of_k implied": 2.1238064187332526,
+  "r_at_k_smaller_by_N_efolds_than_r_min_point": {
+   "5": 7.361606377396042e-10,
+   "10": 1.2069765803055248e-14,
+   "30": 8.721754297402288e-34,
+   "60": 1.6941870384021216e-62
+  },
+  "comment": "a k-independent r is impossible with n_t = 2.17 and n_s = 0.965: r changes by a factor e^2.2 = 9.1 per e-fold of k"
+ },
+ "gamma": {
+  "dN": 73.4161,
+  "exp(-3 dN)": 2.225249240236319e-96,
+  "log10": -95.65262133857198,
+  "exp(dN)": 7.659618031613569e+31,
+  "exp(73.4)": 7.537285599851372e+31,
+  "quoted": {
+   "gamma": 2.23e-96,
+   "growth": 7e+31
+  }
+ },
+ "HL_coefficient": {
+  "derived": "omega^2 -> 16 (1 + r) Y c6 kappa^4/M^4 at H = 0 (y2_action_hl.json), Y = phidot^2/2, r = Hdot/Y, kappa = k/a",
+  "at r=-1/3": "32 Y c6 kappa^4/(3 M^4): equals the quoted limit if K = kappa^2 = k^2/a^2",
+  "at r=-1 (GR turnaround)": 0.0,
+  "wording": "'z = 3 scaling proportional to K^3' is omega^2 ~ K^3 = kappa^6, i.e. omega ~ k^3: consistent only with K = k^2/a^2; at H = 0 the scaling is z = 2 (omega ~ k^2), not z = 3"
+ },
+ "lattice": {
+  "ratio_amp_1e-5": 2428.571428571429,
+  "ratio_amp_1e-3": 2282.4074074074074,
+  "initial_scaling_amp^2": 10000.0,
+  "final_scaling": 10640.394088669951,
+  "per_cycle_factor_if_8_cycles": 2.649530115175581,
+  "net_efolds_per_cycle_if_rho_grad~a^-2 (frozen long wave)": 0.48719115462393997,
+  "net_efolds_per_cycle_if_rho_grad~a^-4 (free short wave)": 0.24359557731196999,
+  "expected_log10_drop_per_cycle_for_dN=73.4_and_a^-2": 63.76841422571465,
+  "comment": "a drop by 2400 in 8 cycles corresponds to about 0.5 net e-folds per cycle for a comoving wave, not 73.4: the lattice run cannot have used the 73-e-fold cycle, or rho_grad is defined differently"
+ },
+ "cs2_at_reported_turnaround": {
+  "r": -0.3333333333333333,
+  "cs2_IR(H=0) = -1/3 + 2r/3": -0.5555555555555556,
+  "cs2_UV(H=0) = 1 + 2r": 0.33333333333333337,
+  "band_edge kappa/sqrt(Y) = sqrt((1-2r)/(1+2r))": 2.2360679774997894
+ },
+ "GR_deviation_bound": {
+  "statement": "with cuscuton velocity > 0, dU/dt = 3 mu^2 H chidot: -U grows with density on both branches, so |U| >= rho_t above the turnaround density and 1 - G_cosmo/G_N >= rho_t/rho",
+  "consequence_for_quoted_12_digits_at_1e-4": "rho_turnaround <= 1e-16 in the same units (if 1e-4 is a density), or the argument 1e-4 is not a density"
+ }
+}

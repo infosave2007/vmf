@@ -1,0 +1,289 @@
+{
+ "A_symbolic": {
+  "Raychaudhuri identity 2 Hdot + S - mu^2 chidot": "0",
+  "G_R = -2 Hdot/(rho+p) as a function of r = 2U''/(3 mu^4)": "r/(r - 1)",
+  "G_R at r = -1/3": "1/4",
+  "mu^2 chidot/(rho+p) at r = -1/3": "3/4",
+  "r needed for |1 - G_R| = 1e-12": "[-999999999999]",
+  "LQC: chidot/(rho+p)": "1 - cos(theta) = 2 rho/rho_c",
+  "LQC: U''(theta)": "3*cos(theta)/(2*(cos(theta) - 1))",
+  "LQC: r(theta) = 2U''/3": "cos(theta)/(cos(theta) - 1) ; tends to -infinity at theta = 2 pi n (rho = 0)",
+  "LQC: G_R = cos(theta) = 1 - 2 rho/rho_c": "cos(theta)",
+  "LQC: G_F = 3H^2/rho": "sin(theta)**2/(2*(1 - cos(theta))) = 1 - rho/rho_c",
+  "LQC near the turnaround: chi - chi_n": "H_m*epsilon**3/3 - H_m*epsilon**5/60 + O(epsilon**6)",
+  "LQC near the turnaround: U": "-3*H_m**2*epsilon**4/4 + O(epsilon**6)",
+  "LQC: U as a function of chi near the turnaround": "U ~ -(3/4) H_m^2 eps^4, chi - chi_n ~ H_m eps^3/3, so U ~ -c |chi - chi_n|^(4/3): U'' diverges to -infinity, chidot = 0, X = 0: the non-analytic point of sqrt(X)",
+  "dichotomy": "At any turnaround (H = 0, Hdot < 0) with matter rho + p > 0: 2 Hdot = -(rho + p) + mu^2 chidot. Either chidot = 0 there (GR turnaround, U'' = -infinity, X = 0) or chidot > 0 and the Raychaudhuri coupling is G_R = 1 - mu^2 chidot/(rho+p) < 1 (screened). \"min Psidot > 0\" and \"Einstein at the lowest density\" cannot both hold at the turnaround."
+ },
+ "B_tuned_cycle": {
+  "cycles": 4,
+  "Delta_N": [
+   73.4160973323157,
+   73.4160982653442,
+   73.41609900933435,
+   73.41610043013418
+  ],
+  "max_abs_residual": 1.9814905272141914e-10,
+  "min phidot on solver steps": 0.001556676702083581,
+  "min chidot on solver steps (what a printed \"min Psidot\" would show)": 3.7357315858647587e-10,
+  "chidot at the 4 turnaround events (exact formula 2 x phidot^2)": [
+   2.0050347675286985e-31,
+   2.2220233304964967e-31,
+   4.354159942626638e-31,
+   1.582608954771379e-29
+  ],
+  "chidot near turnaround: dt, chidot, chidot/dt^2": [
+   [
+    -1.0,
+    1.5236360180388772e-06,
+    1.5236360180388772e-06
+   ],
+   [
+    -0.1,
+    1.0217667036598742e-07,
+    1.021766703659874e-05
+   ],
+   [
+    -0.01,
+    1.2936399801924887e-09,
+    1.2936399801924886e-05
+   ],
+   [
+    -0.001,
+    1.3253091386815212e-11,
+    1.3253091386815213e-05
+   ],
+   [
+    0.001,
+    1.3324714626802308e-11,
+    1.3324714626802309e-05
+   ],
+   [
+    0.01,
+    1.3652772206514272e-09,
+    1.365277220651427e-05
+   ],
+   [
+    0.1,
+    1.752283034832869e-07,
+    1.7522830348328686e-05
+   ],
+   [
+    1.0,
+    0.0005196878610202031,
+    0.0005196878610202031
+   ]
+  ],
+  "plateau: rho/rho_c at start, middle, end": [
+   0.0005129892564224914,
+   0.0002248172981646407,
+   0.00014968807532797184
+  ],
+  "plateau: 1 - G_F = rho/rho_c (same three points)": [
+   0.0005129892564224914,
+   0.0002248172981646407,
+   0.00014968807532797184
+  ],
+  "plateau: 1 - G_R = 2 rho/rho_c": [
+   0.0010259785128449827,
+   0.0004496345963292814,
+   0.0002993761506559437
+  ],
+  "where rho/rho_c crosses 1e-4 on the expanding side: N since bounce, G_F, G_R": [
+   [
+    73.98057073558945,
+    0.9998999363957639,
+    0.9997998727915277
+   ]
+  ],
+  "U'' on the plateau (middle)": -3334.5422268340208,
+  "digits of agreement with GR on the plateau": 3.648170275805711,
+  "energy_conditions": {
+   "matter NEC (rho+p = phidot^2 >= 0)": "holds everywhere, min phidot^2 = 2.423e-06",
+   "effective NEC (-2 Hdot >= 0)": "violated only where cos(theta) < 0, i.e. rho > rho_c/2: fraction of cycle time 1.40e-04, e-folds 0.232",
+   "effective SEC (addot <= 0)": "violated on the plateau (dark energy) and near the bounce: fraction of cycle time 0.9919",
+   "at the turnaround": "Hdot = -phidot^2/2 < 0, addot < 0: neither NEC nor SEC is violated; what is needed is rho_total = 0, i.e. negative potential energy (matter WEC violated: V = -0.0237 at the turnaround)",
+   "at the bounce": "Hdot = +phidot^2/2 > 0: effective NEC violated (flat space); matter NEC holds; the violation is carried by the cuscuton: rho_chi + p_chi = -chidot = -2 (rho+p) at rho = rho_c"
+  },
+  "plateau value": "V_DE is an input (third free number of V); rho_DE/rho_c = 1/4000 was set by hand; the model does not select it"
+ },
+ "C_screened_variant": {
+  "definition": "q(theta) = 1 + 3 cos^(2m)(theta/2): G_R = 1/4 at the turnaround (same as r = -1/3), q -> 1 at density x >> 1/m",
+  "m=3e5 (screening only below x ~ 1e-5)": {
+   "mexp": 300000.0,
+   "amp": 3.0,
+   "bounces": 4,
+   "turnarounds": 4,
+   "phidot sign changes": 0,
+   "Delta_N per cycle": [
+    69.91957823063723,
+    69.04882761072565,
+    69.04882831112138
+   ],
+   "max_abs_residual": 7.919043198967302e-11,
+   "min chidot on solver steps": 1.0119753504941499e-09,
+   "chidot/(rho+p) at turnarounds": [
+    0.75,
+    0.75,
+    0.75,
+    0.75
+   ],
+   "G_R at turnarounds": [
+    0.25,
+    0.25,
+    0.25,
+    0.25
+   ],
+   "rho_total at turnarounds": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "V at turnarounds": [
+    -0.03642321738888132,
+    -0.036423217718090206,
+    -0.03642321778645234,
+    -0.03642321806434463
+   ],
+   "coupling at rho/rho_c = 1e-4": {
+    "rho/rho_c": 9.827174935352364e-05,
+    "1 - G_F": 0.10183759463122477,
+    "1 - G_R": 0.0001765435748305455
+   },
+   "coupling at rho/rho_c = 2.5e-4": {
+    "rho/rho_c": 0.0002499439675802057,
+    "1 - G_F": 0.04023917795553422,
+    "1 - G_R": 0.00047988800182685587
+   },
+   "coupling at rho/rho_c = 1e-5": {
+    "rho/rho_c": 1.046375180255251e-05,
+    "1 - G_F": 0.6435414330799498,
+    "1 - G_R": 0.4949134028888622
+   },
+   "coupling at rho/rho_c = 1e-6": {
+    "rho/rho_c": 8.752944874860461e-07,
+    "1 - G_F": 0.7436729317946874,
+    "1 - G_R": 0.737168697739373
+   }
+  },
+  "m=2e3 (screening below x ~ 1e-3: reaches the plateau)": {
+   "mexp": 2000.0,
+   "amp": 3.0,
+   "bounces": 4,
+   "turnarounds": 4,
+   "phidot sign changes": 0,
+   "Delta_N per cycle": [
+    12.931483345265404,
+    11.318173572555002,
+    11.318173722148043
+   ],
+   "max_abs_residual": 5.750617759758825e-10,
+   "min chidot on solver steps": 6.788948606878984e-06,
+   "chidot/(rho+p) at turnarounds": [
+    0.75,
+    0.75,
+    0.75,
+    0.75
+   ],
+   "G_R at turnarounds": [
+    0.25,
+    0.25,
+    0.25,
+    0.25
+   ],
+   "rho_total at turnarounds": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "V at turnarounds": [
+    -0.06501406889445305,
+    -0.0650140703904162,
+    -0.06501407103271145,
+    -0.06501407422677544
+   ],
+   "coupling at rho/rho_c = 1e-4": {
+    "rho/rho_c": 9.9754312219502e-05,
+    "1 - G_F": 0.7452313663971644,
+    "1 - G_R": 0.7403619166493045
+   },
+   "coupling at rho/rho_c = 2.5e-4": {
+    "rho/rho_c": 0.00025029700534315096,
+    "1 - G_F": 0.7376416467077742,
+    "1 - G_R": 0.724610060484564
+   },
+   "coupling at rho/rho_c = 1e-5": {
+    "rho/rho_c": 1.0794165174683737e-05,
+    "1 - G_F": 0.7494935602087943,
+    "1 - G_R": 0.7489859801026981
+   },
+   "coupling at rho/rho_c = 1e-6": {
+    "rho/rho_c": 5.251224769599537e-07,
+    "1 - G_F": 0.7499754148836377,
+    "1 - G_R": 0.7499508273444377
+   }
+  },
+  "reference m irrelevant, amp=0 (LQC)": {
+   "mexp": 10,
+   "amp": 0.0,
+   "bounces": 5,
+   "turnarounds": 4,
+   "phidot sign changes": 0,
+   "Delta_N per cycle": [
+    73.41705415326369,
+    73.4160979765034,
+    73.41609872468632,
+    73.4160993291037
+   ],
+   "max_abs_residual": 8.825296049508324e-11,
+   "min chidot on solver steps": 1.0120617132291335e-09,
+   "chidot/(rho+p) at turnarounds": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "G_R at turnarounds": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rho_total at turnarounds": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "V at turnarounds": [
+    -0.02368621938350559,
+    -0.02368621956099969,
+    -0.023686219800531313,
+    -0.023686219995355955
+   ],
+   "coupling at rho/rho_c = 1e-4": {
+    "rho/rho_c": 0.00010009266055932553,
+    "1 - G_F": 0.00010009266008292883,
+    "1 - G_R": 0.00020018532111876208
+   },
+   "coupling at rho/rho_c = 2.5e-4": {
+    "rho/rho_c": 0.0002500983439926996,
+    "1 - G_F": 0.0002500983445095084,
+    "1 - G_R": 0.0005001966879851771
+   },
+   "coupling at rho/rho_c = 1e-5": {
+    "rho/rho_c": 1.2907833210507036e-05,
+    "1 - G_F": 1.2907830035269185e-05,
+    "1 - G_R": 2.5815666421125094e-05
+   },
+   "coupling at rho/rho_c = 1e-6": {
+    "rho/rho_c": 9.936028916301964e-07,
+    "1 - G_F": 9.936608476035502e-07,
+    "1 - G_R": 1.9872057831493706e-06
+   }
+  },
+  "statement": "A turnaround with chidot > 0 exists by construction and still needs rho_total = 0 (V < 0) unless a constant is added to E. It costs one more free function q(theta) with at least two numbers (amplitude, window). To keep 12 digits of GR at x = 1e-4 the window exponent must be m >= 2.9e5, so gravity is switched from G to G/4 inside a density window more than four orders below rho_c. GR then fails at the lowest densities of the cycle by a factor 4."
+ }
+}

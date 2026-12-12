@@ -1,0 +1,109 @@
+{
+ "f_NL": {
+  "quoted": -4.3,
+  "Planck": [
+   -0.9,
+   5.1
+  ],
+  "pull_sigma": -0.6666666666666667,
+  "literature_entropic (1404.1265 abstract)": "f_NL ~ 5 from conversion; O(1) for efficient conversion"
+ },
+ "n_s": {
+  "quoted": 0.9651,
+  "Planck": [
+   0.9649,
+   0.0042
+  ],
+  "pull_sigma": 0.04761904761904238,
+  "digits_quoted_vs_error": "five digits quoted, the measurement error is 0.0042"
+ },
+ "n_t(eps)": {
+  "10": 2.2222222222222223,
+  "12.85": 2.168776371308017,
+  "30": 2.0689655172413794,
+  "100": 2.0202020202020203,
+  "1000": 2.002002002002002
+ },
+ "eps_if_n_t=2.1688 (value quoted in the earlier summary of the same model)": 12.848341232227483,
+ "kappa_needed_if_V_end=E_b^4_and_this_eps": 0.4651188697109486,
+ "r_at_last_mode (k = k_end)": 0.22401027765029446,
+ "r_at_CMB_scales": {
+  "N=40": 4.724469506828705e-39,
+  "N=50": 1.800422064874897e-48,
+  "N=60": 6.861129290818858e-58
+ },
+ "r_bound_quoted": 0.0049,
+ "r_data (1807.06211 abstract)": "r_0.002 < 0.056 (Planck 2018 + BK15)",
+ "r_note": "with n_t about +2 the primary tensor amplitude at CMB scales is tens of orders below any bound; \"r < 0.0049\" is true and carries no information; the origin of 0.0049 is unknown",
+ "window": {
+  "quoted": [
+   122000000000000.0,
+   770000000000000.0
+  ],
+  "width_factor": 6.311475409836065,
+  "candidate_upper: sqrt(1e-7)*M_Pl_reduced (BPS 1007.3503 eq 5.16-5.17, alpha at PPN limit 1e-7)": 770014610251000.4,
+  "rel_dev_upper": 1.897435194853081e-05,
+  "candidate_lower_A: H_max = sqrt(rho_c/12)/M_Pl for rho_c = (3.2e16 GeV)^4": 121397674671494.2,
+  "rel_dev_lower_A": -0.00493709285660493,
+  "candidate_lower_B: 1e-5 * M_Pl(non-reduced 1.2209e19)": 122090000000000.02,
+  "rel_dev_lower_B": 0.0007377049180328221,
+  "sqrt(rho_c/3)/M_Pl": 242795349342988.4,
+  "status": "conjectural identifications after the fact; two candidates fit the lower edge, so its origin is not determined"
+ },
+ "literature_windows": {
+  "Blas-Pujolas-Sibiryakov 1007.3503 (5.17),(5.21)": "M_* <~ 1e15..1e16 GeV (from M_* <~ sqrt(alpha) M_P and PPN); M_*^(mat) >~ 1e10..1e11 GeV if the matter scale is the same",
+  "Sotiriou 1010.3218 eq (34)": "1e15 GeV >~ M_* >~ 1e11 GeV",
+  "Liberati 1304.5795": "O(1) meV < M_* < 1e16 GeV; if the scale is universal for matter, Crab synchrotron excludes M_LIV <~ 2e16 GeV: window closed without a suppression mechanism",
+  "Gumrukcuoglu-Saravani-Sotiriou 1711.08845": "|beta| <~ 1e-15 from GW170817; M_* > meV (direct); universal scale would need M_* > 2e16 GeV; M_* < M_SC"
+ },
+ "bounce_vs_M*": {
+  "E_b/M_*": [
+   41.55844155844156,
+   262.2950819672131
+  ],
+  "rho_b/M_*^4": [
+   2982888.4505326296,
+   4733262500.992173
+  ],
+  "H_max/M_*": [
+   0.15765931775518727,
+   0.9950629071433951
+  ],
+  "(H_max/M_*)^2": [
+   0.02485646047503111,
+   0.9901501891726648
+  ],
+  "(H_max/M_*)^4": [
+   0.0006178436273467837,
+   0.980397397118664
+  ],
+  "T_thermal(g=106.75)/M_*": [
+   17.071538410745315,
+   107.74659488749091
+  ],
+  "universal_matter_bound_2e16/M_*": [
+   25.974025974025974,
+   163.9344262295082
+  ]
+ },
+ "lattice_16^3": {
+  "points": 4096,
+  "k_max/k_min along an axis (Nyquist)": 8,
+  "diagonal": 13.856406460551018,
+  "decades_of_scale": 0.9030899869919435,
+  "independent real Fourier amplitudes": 4096,
+  "e-folds of expansion before the box mode leaves the resolved band": 2.0794415416798357,
+  "needed_for_one_cycle_of_73.4_efolds": "a comoving mode is stretched by e^73.4 = 7.7e31; a 16^3 box resolves a factor 8"
+ },
+ "Bianchi_IX_number": {
+  "quoted": 6.5e-14,
+  "e-folds N if exp(-6N)": 5.060731520835842,
+  "e-folds N if a^(2 eps - 6) with eps=12.85": 1.5415991591381557,
+  "status": "definition not given; not checkable"
+ },
+ "cycles": {
+  "85/79/59": "numbers of completed cycles in three runs; no physical content without the entropy bookkeeping",
+  "79/85": 0.9294117647058824,
+  "59/85": 0.6941176470588235
+ }
+}

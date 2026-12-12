@@ -1,0 +1,42 @@
+{
+ "task": "adversarial verification of builder H (Y1..Y6): perturbations, spectrum, UV terms of the reported 'V2-Complete' cyclic cuscuton model",
+ "written_before_any_calculation": true,
+ "units": "M_Pl = (8 pi G)^(-1/2) = 1, c = 1, signature (-,+,+,+)",
+ "status_of_reported_model": "files and parameters of the reported model are not available. Its numbers are tested only for internal consistency and reproducibility in principle.",
+ "claim_verdicts": {
+  "TRUE": "reproduced by my own independent derivation or calculation, or read in a primary source / repo file at file:line",
+  "PARTLY_TRUE": "core holds, wording wider than evidence or a number is off",
+  "FALSE": "my derivation contradicts it",
+  "NOT_CHECKABLE": "depends on parameters not given"
+ },
+ "verifier_rule": {
+  "CONFIRMED_per_claim": "I reach the builder's verdict by a different route: (a) equations derived independently (covariant linearised Einstein equations in Newtonian gauge from the 4D metric, instead of the builder's ADM action in the gauge delta phi = 0), (b) my own integrator variables (Newtonian potential Psi and delta phi, not zeta and its momentum), (c) different background functions and parameters for each qualitative statement, (d) my own reading of each decisive literature statement (re-fetched).",
+  "CONFIRMED_WITH_CAVEAT_per_claim": "verdict holds but a number, a file reference, a wording or the scope is wrong or narrower than stated; the caveat is listed",
+  "NOT_CONFIRMED_per_claim": "my route gives a different verdict, or the statement holds only for the builder's parameter choice, or a decisive number was not computed, or memory is presented as fact",
+  "overall": "CONFIRMED if all six are confirmed without material caveat; CONFIRMED_WITH_CAVEAT if no verdict changes but caveats exist; NOT_CONFIRMED if at least one verdict must change",
+  "fairness_rule": "if a reasonable construction makes a reported claim work, I show it and say so. Quoting many digits of an output is not by itself evidence of tuning; tuning is measured by the width of the parameter interval that gives the observational window."
+ },
+ "questions_and_tests": {
+  "V1_action": "Derive the linearised Einstein + scalar + cuscuton equations in Newtonian gauge with sympy from the 4D metric. Reduce to a second order ODE for zeta = -Psi - H delta phi/phidot and compare its coefficients with the builder's (A zetadot)' + B zeta = 0 at random rational background points. Pass: exact equality of Adot/A and B/A.",
+  "V1_turnaround": "Integrate my Newtonian-gauge system through a turnaround on my own background (declared below) for long and horizon-size modes. Measures: zeta_out/zeta_in for the frozen mode; maximum of |zeta|, |Psi|, |delta phi| normalised to initial zeta; largest singular value of the 2x2 transfer matrix in the builder's normalisation is NOT used; instead I use max growth of the frozen mode and the growth of the second mode relative to the same run with the GR law. Decision: builder's 'band exists, growth below 10' is confirmed if in ALL my backgrounds the frozen-mode change is below a factor 10 per turnaround. It is refuted if any background that satisfies the reported constraints (phidot > 0, cuscuton velocity > 0, GR to high accuracy at moderate density) gives growth above 10.",
+  "V1_stress": "Stress backgrounds, chosen to break the builder's side condition on purpose: (S1) screening scale rho_w much larger than rho_t (wide screened region: rho_w/rho_t = 10, 100, 1000), (S2) small f'(rho_t) = s = 0.01, 0.1, 1/3, 0.9, (S3) a turnaround reached slowly (field almost stalled on the plateau: lower V' at the turnaround), (S4) negative-potential turnaround of Ijjas-Steinhardt type with rho_t = 0 and screening at |rho| below rho_w. For each: growth factor of the worst k over the window where 3H^2 < 30 (1 - f') P.",
+  "V2_HL": "By hand and with a short sympy check: R3 of h_ij = a^2 e^(2 zeta) delta_ij to first order, hence the quadratic HL term. Check the builder's B_HL = 16 a^3 (c4 kappa^4/M^2 + c6 kappa^6/M^4) and the limit 16 (1 + r) P c6 kappa^4/M^4 at H = 0 using my own A at H = 0. Extra test not done by the builder: the same terms built on the cuscuton foliation chi = const (the natural khronon foliation, Afshordi 0907.5201) instead of phi = const: does the kinetic coefficient stay unchanged? Decision: 'kinetic coefficient unchanged' is foliation-independent only if both variants give the same A.",
+  "V2_kstar": "Recompute k_* where alpha k^4 = |c_s^2| k^2 and the ratio to the band edge sqrt(5 P_T) for P_T^(1/2) = H0; M* values are from memory and marked so.",
+  "V3_formula": "Derive analytically the index of a test entropy field with kinetic function exp(-b phi) on the exact scaling solution (z = a Omega) and the tensor index; compare with the formula read by me in the fetched source of 1310.8133. Numerical check with my own code at c different from the builder's (c = 4.0 and 6.5), entropy field as test field from Bunch-Davies in conformal time.",
+  "V3_conversion_and_fNL": "Different route from the builder's linear two-field mode equations: separate-universe (delta N) calculation. Background runs of the two-field system with shifted initial chi; R = delta N to a final constant-H surface after the turn. Gives the conversion factor dN/dchi and the local f_NL = (5/6) N_chichi/N_chi^2 for my bending potential. Decision on 'fit or prediction': measured d n_s/d Delta and window width; decision on f_NL: number from my own delta N plus numbers read in fetched papers.",
+  "V3_literature": "Re-fetch abstracts (export.arxiv.org API) of hep-th/0702153, hep-th/0702154, 0806.1245, 0804.1293, 1404.1265, 1310.8133, 2010.06645, 1807.06211, 1905.05697, 0907.5201, 1612.01824, 0909.3525, 0905.2579, 0906.3046, 0911.1299, 0912.0550, 1010.5249, 1607.05663, 2609.35222 and the source of 1310.8133 for its equation (11). Check every paper-to-statement assignment made by the builder.",
+  "V4_bounce": "Follow a long mode through the bounce in my Newtonian-gauge variables on my own background; check zeta_after/zeta_before and the k^2 scaling of the correction.",
+  "V5_arithmetic": "Recompute each number of the builder's Y5 with mpmath.",
+  "V_i_cycles": "My own multi-cycle background with scalar + radiation fluid (no coupling) in my law: 4 cycles; net e-folds per cycle as a function of plateau width L; radiation fraction at successive bounces; test of the builder's d ln(Delta N)/dL = 5.0 with a different potential shape."
+ },
+ "my_background": {
+  "law": "3H^2 = f(rho_m), f(rho) = (rho - rho_t)(1 - rho/rho_c) - (1 - s) rho_w ln(1 + ... ) is NOT used; I use a rational screening different from the builder's exponential: f(rho) = rho - rho^2/rho_c - C - (1 - s - 2 rho_t/rho_c) rho_w [1 - 1/(1 + (rho - rho_t)/rho_w)], C fixed by f(rho_t) = 0. Then f'(rho_t) = s and f' = 1 - 2 rho/rho_c - (1 - s - 2 rho_t/rho_c)/(1 + (rho - rho_t)/rho_w)^2 < 1. Power-law (not exponential) recovery of GR: a harder test for the builder's side condition.",
+  "rho_c": 1.0, "rho_t": 3e-7, "rho_w": "3e-7 times {1, 10, 100, 1000}", "s": [0.01, 0.1, 0.3333333333, 0.9],
+  "scalar_potential": "V(phi) = V_DE - (V_DE + V_ek) exp(-(x/w)^2 ... ) is NOT used; I use a different shape from the builder's 1/cosh: V = V_DE [1 - exp(-x^2/(2 sig^2))] - V_ek exp(-c |x|_smooth) with x periodic of period L; exact form written in vlib.py header before the first run. Parameters: V_DE = 3e-6, V_ek = 3e-2, c = 4.0 (eps = 8, different from the builder's 5.07), L scanned.",
+  "reason": "different law shape, different potential shape, different c, different contrast (1e4), so a statement that survives is not tied to the builder's choice",
+  "integrator": "LSODA and Radau cross-checked against DOP853; state (phi, phidot, H, N, rho_rad); constraint monitored"
+ },
+ "tuning_disclosure_rule": "every parameter I scan or set to hit a target is listed with the fineness required",
+ "memory_rule": "anything not fetched in this session is marked 'from memory'",
+ "limits_declared_in_advance": "linear theory only; flat FRW; no numerical relativity; the reported model itself cannot be rerun"
+}

@@ -1,0 +1,43 @@
+{
+ "A_variation_vs_formula_worst_residual": 6.459058930432814e-16,
+ "A_formula": "T_mn = -U g_mn - mu^2 sqrt(2X) (g_mn + u_m u_n);  rho = T_mn u^m u^n = U;  p = -U - mu^2 sqrt(2X);  rho + p = -mu^2 sqrt(2X)",
+ "B_T^t_t": "-U(Psi(t))",
+ "B_T^r_r": "-mu2*Derivative(Psi(t), t)/N(t, r) - U(Psi(t))",
+ "B_T^th_th": "-mu2*Derivative(Psi(t), t)/N(t, r) - U(Psi(t))",
+ "B_field_equation (=0)": "3*mu2*Derivative(a(t), t)/(N(t, r)*a(t)) - Derivative(U(Psi(t)), Psi(t))",
+ "B_K_of_slices": "3*Derivative(a(t), t)/(N(t, r)*a(t))",
+ "B_constraint": "0  (=0 means: mu^2 K = U'(Psi))",
+ "B_reading": "with Psi = Psi(t) the equation mu^2 * 3 adot/(a N) = U'(Psi(t)) forces N to be uniform on the slice when H != 0: slices are constant-mean-curvature, K = 3H(t). Energy density of the field is U(Psi(t)) at every point of the slice, inside a star as well. It is the cosmological value, not zero. The pressure differs from the cosmological one only through 1/N.",
+ "C_residuals": {
+  "NVG (0.615 GeV)^4": {
+   "x_today = rho_crit/rho_c": 2.573322518755459e-46,
+   "|T_Psi| ~ x*rho_crit [GeV^4]": 9.46434153337072e-93,
+   "|T_Psi| [kg/m3]": 2.1958364072638569e-72,
+   "G_cosmo/G - 1 = -2x": -5.146645037510918e-46,
+   "ratio to Sun mean density": 1.559542902886262e-75,
+   "ratio to neutron star (5e17 kg/m3)": 4.391672814527714e-90,
+   "ratio to black hole 10 Msun: M_Pl^2/r_s^2 (curvature scale as density)": 3.5746281595478336e-89,
+   "pressure term near limiting slice, x*rho_crit/1.8e-44, ratio to hole curvature scale": 1.98590453308213e-45
+  },
+  "GUT (3.2e16 GeV)^4": {
+   "x_today = rho_crit/rho_c": 3.5074886168710074e-113,
+   "|T_Psi| ~ x*rho_crit [GeV^4]": 1.2900081490963665e-159,
+   "|T_Psi| [kg/m3]": 2.9929677088100788e-139,
+   "G_cosmo/G - 1 = -2x": -7.014977233742015e-113,
+   "ratio to Sun mean density": 2.1256872931889765e-142,
+   "ratio to neutron star (5e17 kg/m3)": 5.985935417620157e-157,
+   "ratio to black hole 10 Msun: M_Pl^2/r_s^2 (curvature scale as density)": 4.872287670036924e-156,
+   "pressure term near limiting slice, x*rho_crit/1.8e-44, ratio to hole curvature scale": 2.7068264833538473e-112
+  }
+ },
+ "C_khronon_alpha": {
+  "alpha_if_M*_upper = sqrt(alpha) M_Pl = 7.70e14 GeV": 9.999620523761537e-08,
+  "sqrt(1e-7)*2.435e18 GeV": 770014610251000.4,
+  "reading": "the a_i a^i term of khronometric theory is alpha times the Newtonian field energy density: nonzero around every static body, PPN alpha_1, alpha_2 of order alpha"
+ },
+ "C_bodies_kgm3": {
+  "Sun mean density": 1408.0,
+  "neutron star (5e17 kg/m3)": 5e+17,
+  "black hole 10 Msun: M_Pl^2/r_s^2 (curvature scale as density)": 6.142838665327404e+16
+ }
+}

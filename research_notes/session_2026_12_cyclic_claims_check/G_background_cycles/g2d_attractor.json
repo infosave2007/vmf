@@ -1,0 +1,338 @@
+{
+ "tuned_model": {
+  "V_DE": 0.003,
+  "P": 12.0,
+  "r": 0.9,
+  "sigma": 0.1971359343738837,
+  "V0": 0.6,
+  "kappa": 20.0
+ },
+ "circle_map_tuned": {
+  "n_initial_phi_b": 120,
+  "n_failed_or_reversed": 2,
+  "failed_at": [
+   10.4,
+   10.5
+  ],
+  "fixed point phi_b*": 1.675046268432979,
+  "Delta_N*": 73.41610162381573,
+  "period*": 2434.7180973445356,
+  "image after ONE cycle: min, max, spread": [
+   1.675046265596734,
+   5.753603505683323,
+   4.078557240086589
+  ],
+  "first-cycle Delta_N over all starts: min, max": [
+   -1.255424175105608,
+   159.56344317304365
+  ],
+  "statement": "after ONE cycle the images still spread over 4.08 in phi (starts late on the plateau skip the dark-energy phase once); the iterated map is studied in g2e_circle_map.py: all 120 starts are within 2.4e-9 of the fixed point after 3 cycles. Near the fixed point the slope is exp(-3 Delta N)."
+ },
+ "perturbation_tests_tuned": {
+  "phi_b + 1e-06": {
+   "cycles": 21,
+   "Delta_N cycle1 - Delta_N*": -2.497943007995218e-05,
+   "max |Delta_N - Delta_N*| cycles 2..21": 1.888743952349614e-05,
+   "max |phi_b - phi_b*| cycles 1..21": 1.2395119597385929e-08,
+   "max |period - period*| cycles 2..21": 0.00033455029188189656
+  },
+  "phi_b + 0.001": {
+   "cycles": 21,
+   "Delta_N cycle1 - Delta_N*": -0.02068296432889838,
+   "max |Delta_N - Delta_N*| cycles 2..21": 1.960653742116847e-05,
+   "max |phi_b - phi_b*| cycles 1..21": 1.2843045738009096e-08,
+   "max |period - period*| cycles 2..21": 0.0003473835458862595
+  },
+  "phi_b + 0.1": {
+   "cycles": 21,
+   "Delta_N cycle1 - Delta_N*": -2.0629798563861215,
+   "max |Delta_N - Delta_N*| cycles 2..21": 1.832183204442117e-05,
+   "max |phi_b - phi_b*| cycles 1..21": 1.1993606108262611e-08,
+   "max |period - period*| cycles 2..21": 0.0003246327833039686
+  },
+  "phidot*(1+1e-06) at K=V on the plateau": {
+   "bounces": 20,
+   "max |Delta_N - Delta_N*| over later full cycles": 1.7211424506058393e-05,
+   "max |phi_b - phi_b*|": 1.1295171020719863e-08,
+   "e-folds of the perturbed first plateau minus unperturbed": -1.1654989251042025e-05
+  },
+  "phidot*(1+0.001) at K=V on the plateau": {
+   "bounces": 20,
+   "max |Delta_N - Delta_N*| over later full cycles": 1.8821700336957292e-05,
+   "max |phi_b - phi_b*|": 1.2332080245869292e-08,
+   "e-folds of the perturbed first plateau minus unperturbed": -0.011697268571339237
+  },
+  "phidot*(1+0.1) at K=V on the plateau": {
+   "bounces": 20,
+   "max |Delta_N - Delta_N*| over later full cycles": 1.931645022068551e-05,
+   "max |phi_b - phi_b*|": 1.2641507396438101e-08,
+   "e-folds of the perturbed first plateau minus unperturbed": -1.139760204879991
+  },
+  "phidot*(1+-0.1) at K=V on the plateau": {
+   "bounces": 20,
+   "max |Delta_N - Delta_N*| over later full cycles": 1.693208662345569e-05,
+   "max |phi_b - phi_b*|": 1.1084395623583987e-08,
+   "e-folds of the perturbed first plateau minus unperturbed": 1.2014623085598117
+  },
+  "phidot*(1+1) at K=V on the plateau": {
+   "bounces": 20,
+   "max |Delta_N - Delta_N*| over later full cycles": 1.858375969732151e-05,
+   "max |phi_b - phi_b*|": 1.2135430438320327e-08,
+   "e-folds of the perturbed first plateau minus unperturbed": -9.2043600370448
+  },
+  "phidot*(1+10) at K=V on the plateau": {
+   "bounces": 20,
+   "max |Delta_N - Delta_N*| over later full cycles": 1.626502341878222e-05,
+   "max |phi_b - phi_b*|": 1.068998756181827e-08,
+   "e-folds of the perturbed first plateau minus unperturbed": -35.282642536389616
+  }
+ },
+ "low_Delta_N_family_sigma0.30": {
+  "P=4.0": {
+   "cycles": 80,
+   "phidot sign changes": 0,
+   "Delta_N first 6": [
+    -0.09088207398998176,
+    0.9127058722895868,
+    2.316658142942029,
+    2.3921956654255996,
+    2.392261391677139,
+    2.3922614592253293
+   ],
+   "Delta_N last 6": [
+    2.39226247045292,
+    2.392262477616299,
+    2.3922624855817958,
+    2.392262492899448,
+    2.3922624967659374,
+    2.3922625047169106
+   ],
+   "mean Delta_N last 40": 2.392262196345089,
+   "std Delta_N last 40": 2.3403544124905172e-07,
+   "phi_b last 6": [
+    2.54266799987829,
+    2.542668000104186,
+    2.542668000342701,
+    2.5426680005646176,
+    2.542668000693766,
+    2.5426680009261418
+   ],
+   "std phi_b last 40": 7.086397277364374e-09,
+   "mean Delta_phi/P last 40 (rotation number)": 2.000000000133636,
+   "return-map slope at last point": 0.0007641138388692069,
+   "total net e-folds over all cycles": 187.34258483074638,
+   "max_abs_residual": 1.2201017973723083e-09
+  },
+  "P=5.0": {
+   "cycles": 80,
+   "phidot sign changes": 0,
+   "Delta_N first 6": [
+    0.503835312652788,
+    -0.5327860337034341,
+    4.224875253715547,
+    -0.32193159528571647,
+    6.915380645571648,
+    -0.3219313757482283
+   ],
+   "Delta_N last 6": [
+    6.915397116027123,
+    -0.321931591862608,
+    6.9153972031216995,
+    -0.32193159479106725,
+    6.915397196230202,
+    -0.3219315952343038
+   ],
+   "mean Delta_N last 40": 3.2967310153171754,
+   "std Delta_N last 40": 3.6186625493788425,
+   "phi_b last 6": [
+    2.3736436978065285,
+    3.585553309582451,
+    2.3736436995411623,
+    3.585553315414927,
+    2.3736436998013914,
+    3.585553316305095
+   ],
+   "std phi_b last 40": 0.6059547653880769,
+   "mean Delta_phi/P last 40 (rotation number)": 1.5000000015743755,
+   "return-map slope at last point": -1.5756285165480222e-07,
+   "total net e-folds over all cycles": 254.4254035847927,
+   "max_abs_residual": 5.845427253348134e-09
+  },
+  "P=5.5": {
+   "cycles": 80,
+   "phidot sign changes": 22,
+   "Delta_N first 6": [
+    0.7371550160977757,
+    0.11586670274331823,
+    -0.1615196850709434,
+    -0.03776794581915488,
+    0.19496509785403793,
+    -0.08728391917508149
+   ],
+   "Delta_N last 6": [
+    0.2288318162566867,
+    -0.06161531660582398,
+    -0.47514389810690716,
+    11.416502445001868,
+    0.14170025814632936,
+    -0.13449108114254216
+   ],
+   "mean Delta_N last 40": 1.6375542368258116,
+   "std Delta_N last 40": 4.113422005017076,
+   "phi_b last 6": [
+    2.849641091049911,
+    2.448326914203122,
+    1.5801628066758795,
+    2.3023000777547225,
+    2.7419491368797466,
+    3.1767301961245593
+   ],
+   "std phi_b last 40": 0.5530687075356095,
+   "mean Delta_phi/P last 40 (rotation number)": -0.12351323139794579,
+   "return-map slope at last point": -1.7828552262733053,
+   "total net e-folds over all cycles": 122.6613850193454,
+   "max_abs_residual": 5.37681899004383e-10
+  },
+  "P=6.0": {
+   "cycles": 80,
+   "phidot sign changes": 0,
+   "Delta_N first 6": [
+    1.0143498769923034,
+    0.40774975843207195,
+    0.33007568490219685,
+    0.3037244110493451,
+    0.2934300280143951,
+    0.2892076672868682
+   ],
+   "Delta_N last 6": [
+    0.28615280557625766,
+    0.28615280556130074,
+    0.2861528055492144,
+    0.28615280553819034,
+    0.2861528055267506,
+    0.2861528055167568
+   ],
+   "mean Delta_N last 40": 0.28615280577253993,
+   "std Delta_N last 40": 1.539237558002157e-10,
+   "phi_b last 6": [
+    2.5316567788431144,
+    2.5316567788771636,
+    2.531656778909394,
+    2.53165677894134,
+    2.53165677897033,
+    2.5316567790013096
+   ],
+   "std phi_b last 40": 4.4015595315241603e-10,
+   "mean Delta_phi/P last 40 (rotation number)": 1.0000000000062719,
+   "return-map slope at last point": 0.42381492111331903,
+   "total net e-folds over all cycles": 23.816081132492535,
+   "max_abs_residual": 3.299582829185965e-10
+  },
+  "P=6.5": {
+   "cycles": 80,
+   "phidot sign changes": 0,
+   "Delta_N first 6": [
+    1.5030208853225333,
+    0.6459482860768149,
+    0.6132469936280116,
+    0.6083445679480222,
+    0.6075610193327439,
+    0.6074345785684923
+   ],
+   "Delta_N last 6": [
+    0.607410207954004,
+    0.6074102080205108,
+    0.6074102080672503,
+    0.6074102081239374,
+    0.6074102081778605,
+    0.6074102082522614
+   ],
+   "mean Delta_N last 40": 0.6074102070953442,
+   "std Delta_N last 40": 6.880266157895759e-10,
+   "phi_b last 6": [
+    2.27053535065329,
+    2.2705353507298582,
+    2.270535350795001,
+    2.270535350862872,
+    2.2705353509304587,
+    2.270535351010267
+   ],
+   "std phi_b last 40": 8.474568083245979e-10,
+   "mean Delta_phi/P last 40 (rotation number)": 1.000000000011304,
+   "return-map slope at last point": 0.16166473839618334,
+   "total net e-folds over all cycles": 49.533916268685594,
+   "max_abs_residual": 8.689049479926325e-10
+  },
+  "P=7.0": {
+   "cycles": 80,
+   "phidot sign changes": 0,
+   "Delta_N first 6": [
+    3.0336758898746967,
+    0.8948939261398396,
+    0.8808275940305554,
+    0.8798584578256214,
+    0.8797894261728123,
+    0.8797844987393812
+   ],
+   "Delta_N last 6": [
+    0.8797842555720621,
+    0.8797842668993212,
+    0.879784268310928,
+    0.8797842692540883,
+    0.8797842694218616,
+    0.879784273303315
+   ],
+   "mean Delta_N last 40": 0.8797842238072221,
+   "std Delta_N last 40": 2.833623731446928e-08,
+   "phi_b last 6": [
+    2.1490953084789908,
+    2.149095311468386,
+    2.149095312461668,
+    2.1490953129149375,
+    2.1490953130565913,
+    2.1490953141064892
+   ],
+   "std phi_b last 40": 9.354340066403164e-09,
+   "mean Delta_phi/P last 40 (rotation number)": 1.0000000001176061,
+   "return-map slope at last point": 0.07140751039358406,
+   "total net e-folds over all cycles": 72.55285986451013,
+   "max_abs_residual": 4.878836890043203e-09
+  },
+  "P=8.0": {
+   "cycles": 80,
+   "phidot sign changes": 0,
+   "Delta_N first 6": [
+    9.71123085900064,
+    2.278810131567891,
+    2.2785138434744407,
+    2.278513525234816,
+    2.278513525072931,
+    2.278513526100145
+   ],
+   "Delta_N last 6": [
+    2.2785136101804824,
+    2.2785136112345583,
+    2.2785136126010457,
+    2.2785136144890714,
+    2.278513615566851,
+    2.2785136161851653
+   ],
+   "mean Delta_N last 40": 2.2785135952903914,
+   "std Delta_N last 40": 1.2625649595250009e-08,
+   "phi_b last 6": [
+    2.017384713122169,
+    2.017384713142633,
+    2.0173847131717366,
+    2.0173847132142555,
+    2.017384713239153,
+    2.0173847132527953
+   ],
+   "std phi_b last 40": 2.7723088845909716e-10,
+   "mean Delta_phi/P last 40 (rotation number)": 1.0000000000030689,
+   "return-map slope at last point": 0.0010748944845317965,
+   "total net e-folds over all cycles": 189.71409989489186,
+   "max_abs_residual": 1.5155698918078997e-10
+  }
+ },
+ "wall_s": 43.97784352302551
+}

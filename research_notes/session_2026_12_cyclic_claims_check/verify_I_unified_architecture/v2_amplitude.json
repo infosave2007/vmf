@@ -1,0 +1,262 @@
+{
+ "entropy_mode_exact_background": {
+  "10": {
+   "P_s*t^2*(4 pi^2) at k=1": 0.07575135917003986,
+   "at k=0.5": 0.07575135916984996,
+   "ok": true
+  },
+  "30": {
+   "P_s*t^2*(4 pi^2) at k=1": 0.47983475714646734,
+   "at k=0.5": 0.4798347571470145,
+   "ok": true
+  },
+  "100": {
+   "P_s*t^2*(4 pi^2) at k=1": 0.8111169653934718,
+   "at k=0.5": 0.8111169653945267,
+   "ok": true
+  },
+  "300": {
+   "P_s*t^2*(4 pi^2) at k=1": 0.9335150422219461,
+   "at k=0.5": 0.9335150422229941,
+   "ok": true
+  },
+  "1000": {
+   "P_s*t^2*(4 pi^2) at k=1": 0.9796697575820531,
+   "at k=0.5": 0.979669757583283,
+   "ok": true
+  },
+  "10000.0": {
+   "P_s*t^2*(4 pi^2) at k=1": 0.9979495306528818,
+   "at k=0.5": 0.9979495306542475,
+   "ok": true
+  }
+ },
+ "tilt_check_pure_exponential": {
+  "10": {
+   "n_s-1 numeric (from two end points)": 0.258009460789911,
+   "n_s-1 analytic 3-2nu (own)": 0.25800829349931886,
+   "2/eps (hep-th/0702154 eq. 3.16)": 0.2,
+   "F after 60 e-folds outside the horizon": 1.891931076394535e-07
+  },
+  "30": {
+   "n_s-1 numeric (from two end points)": 0.07221368799718755,
+   "n_s-1 analytic 3-2nu (own)": 0.07221275212036415,
+   "2/eps (hep-th/0702154 eq. 3.16)": 0.06666666666666667,
+   "F after 60 e-folds outside the horizon": 0.013131187838767688
+  },
+  "100": {
+   "n_s-1 numeric (from two end points)": 0.020476845104963694,
+   "n_s-1 analytic 3-2nu (own)": 0.020475958491498858,
+   "2/eps (hep-th/0702154 eq. 3.16)": 0.02,
+   "F after 60 e-folds outside the horizon": 0.29271451119470976
+  },
+  "300": {
+   "n_s-1 numeric (from two end points)": 0.006719732531195688,
+   "n_s-1 analytic 3-2nu (own)": 0.006718858167632291,
+   "2/eps (hep-th/0702154 eq. 3.16)": 0.006666666666666667,
+   "F after 60 e-folds outside the horizon": 0.6682242287040829
+  },
+  "1000": {
+   "n_s-1 numeric (from two end points)": 0.002005546037969042,
+   "n_s-1 analytic 3-2nu (own)": 0.002004675795517219,
+   "2/eps (hep-th/0702154 eq. 3.16)": 0.002,
+   "F after 60 e-folds outside the horizon": 0.8866716481012022
+  }
+ },
+ "tilt_lever_arm": {
+  "reading": "A_s at the CMB pivot = (end-of-ekpyrosis value) * (k_pivot/k_end)^(n_s-1), cf. the factor k^(n_s-1) in 1001.3125 eq. (64). With the observed n_s - 1 = -0.035 and 50..60 e-folds of k the factor is 5.8..8.2 in amplitude, 1.55..1.69 in V_end^(1/4). The band below uses the factor 1 (as the checker did).",
+  "factor_N50": 5.754602676005732,
+  "factor_N60": 8.166169912567652
+ },
+ "entropy_mode_reading": "P_s = F/(4 pi^2 t^2); F tends to 1 for eps >> 1 (the checker's formula). In terms of the potential: 1/t^2 = |V_end|/(p(1-3p)) = eps^2 |V_end|/(eps-3), so P_s = F * eps^2/(eps-3) * |V_end|/(4 pi^2). F depends on k at finite eps (blue tilt of about 2/eps of pure exponentials), so the finite-eps prefactor is defined only up to that tilt.",
+ "conversion_kinetic_phase_kappa": {
+  "dtheta=0.100, N_Hubble=0.001": 0.08124171607167854,
+  "dtheta=0.100, N_Hubble=0.1": 0.08121064470194432,
+  "dtheta=0.100, N_Hubble=1.0": 0.08094805196371557,
+  "dtheta=0.500, N_Hubble=0.001": 0.3590606906939522,
+  "dtheta=0.500, N_Hubble=0.1": 0.355362192760715,
+  "dtheta=0.500, N_Hubble=1.0": 0.3243504825839855,
+  "dtheta=0.785, N_Hubble=0.001": 0.4608732835993475,
+  "dtheta=0.785, N_Hubble=0.1": 0.447584190622562,
+  "dtheta=0.785, N_Hubble=1.0": 0.3375553441753344,
+  "dtheta=1.000, N_Hubble=0.001": 0.46503909750278694,
+  "dtheta=1.000, N_Hubble=0.1": 0.4397278824798645,
+  "dtheta=1.000, N_Hubble=1.0": 0.23308247277823022,
+  "dtheta=1.571, N_Hubble=0.001": 0.19189920402851182,
+  "dtheta=1.571, N_Hubble=0.1": 0.12077172881520681,
+  "dtheta=1.571, N_Hubble=1.0": 0.4240726480886525
+ },
+ "conversion_analytic_fast_turn": {
+  "dtheta=0.100": 0.08124202173751777,
+  "dtheta=0.500": 0.35909709899733105,
+  "dtheta=0.785": 0.46100424173779797,
+  "dtheta=1.000": 0.46528882258965754,
+  "dtheta=1.571": 0.1926046833391224
+ },
+ "conversion_reading": "own integration reproduces kappa = (sqrt2/3) sin(sqrt3 dtheta) for a fast turn (max 0.47); a turn lasting one Hubble time gives 0.1..0.4. Literature value 1/5 (1001.3125 eq. 63, 1304.3122 eq. 8).",
+ "band_table": {
+  "eps=10, kappa=0.01": {
+   "V_end^(1/4)_GeV (large-eps formula)": 2.1252901695694835e+17,
+   "rho_end^(1/4)_GeV": 1.719586540232883e+17
+  },
+  "eps=10, kappa=0.03": {
+   "V_end^(1/4)_GeV (large-eps formula)": 1.2270368515070069e+17,
+   "rho_end^(1/4)_GeV": 9.928037518983122e+16
+  },
+  "eps=10, kappa=0.1": {
+   "V_end^(1/4)_GeV (large-eps formula)": 6.720757624605045e+16,
+   "rho_end^(1/4)_GeV": 5.437810100904679e+16
+  },
+  "eps=10, kappa=0.2": {
+   "V_end^(1/4)_GeV (large-eps formula)": 4.75229329106942e+16,
+   "rho_end^(1/4)_GeV": 3.8451123971544024e+16
+  },
+  "eps=10, kappa=0.47": {
+   "V_end^(1/4)_GeV (large-eps formula)": 3.100054325148116e+16,
+   "rho_end^(1/4)_GeV": 2.508274760709634e+16
+  },
+  "eps=10, kappa=1.0": {
+   "V_end^(1/4)_GeV (large-eps formula)": 2.1252901695694836e+16,
+   "rho_end^(1/4)_GeV": 1.7195865402328826e+16
+  },
+  "eps=30, kappa=0.01": {
+   "V_end^(1/4)_GeV (large-eps formula)": 1.719586540232883e+17,
+   "rho_end^(1/4)_GeV": 9.928037518983122e+16
+  },
+  "eps=30, kappa=0.03": {
+   "V_end^(1/4)_GeV (large-eps formula)": 9.928037518983122e+16,
+   "rho_end^(1/4)_GeV": 5.73195513410961e+16
+  },
+  "eps=30, kappa=0.1": {
+   "V_end^(1/4)_GeV (large-eps formula)": 5.437810100904679e+16,
+   "rho_end^(1/4)_GeV": 3.139521125559382e+16
+  },
+  "eps=30, kappa=0.2": {
+   "V_end^(1/4)_GeV (large-eps formula)": 3.8451123971544024e+16,
+   "rho_end^(1/4)_GeV": 2.2199766775614612e+16
+  },
+  "eps=30, kappa=0.47": {
+   "V_end^(1/4)_GeV (large-eps formula)": 2.508274760709634e+16,
+   "rho_end^(1/4)_GeV": 1.4481531082972512e+16
+  },
+  "eps=30, kappa=1.0": {
+   "V_end^(1/4)_GeV (large-eps formula)": 1.7195865402328826e+16,
+   "rho_end^(1/4)_GeV": 9928037518983122.0
+  },
+  "eps=100, kappa=0.01": {
+   "V_end^(1/4)_GeV (large-eps formula)": 1.2966914790649851e+17,
+   "rho_end^(1/4)_GeV": 5.437810100904679e+16
+  },
+  "eps=100, kappa=0.03": {
+   "V_end^(1/4)_GeV (large-eps formula)": 7.48645174494063e+16,
+   "rho_end^(1/4)_GeV": 3.1395211255593828e+16
+  },
+  "eps=100, kappa=0.1": {
+   "V_end^(1/4)_GeV (large-eps formula)": 4.100498496377896e+16,
+   "rho_end^(1/4)_GeV": 1.7195865402328826e+16
+  },
+  "eps=100, kappa=0.2": {
+   "V_end^(1/4)_GeV (large-eps formula)": 2.899490293034052e+16,
+   "rho_end^(1/4)_GeV": 1.2159313034357852e+16
+  },
+  "eps=100, kappa=0.47": {
+   "V_end^(1/4)_GeV (large-eps formula)": 1.8914189156920636e+16,
+   "rho_end^(1/4)_GeV": 7931861241356262.0
+  },
+  "eps=100, kappa=1.0": {
+   "V_end^(1/4)_GeV (large-eps formula)": 1.2966914790649852e+16,
+   "rho_end^(1/4)_GeV": 5437810100904679.0
+  },
+  "eps=300, kappa=0.01": {
+   "V_end^(1/4)_GeV (large-eps formula)": 9.903123803133442e+16,
+   "rho_end^(1/4)_GeV": 3.1395211255593828e+16
+  },
+  "eps=300, kappa=0.03": {
+   "V_end^(1/4)_GeV (large-eps formula)": 5.717571193557284e+16,
+   "rho_end^(1/4)_GeV": 1.8126033669682264e+16
+  },
+  "eps=300, kappa=0.1": {
+   "V_end^(1/4)_GeV (large-eps formula)": 3.1316427168530604e+16,
+   "rho_end^(1/4)_GeV": 9928037518983120.0
+  },
+  "eps=300, kappa=0.2": {
+   "V_end^(1/4)_GeV (large-eps formula)": 2.214405801340262e+16,
+   "rho_end^(1/4)_GeV": 7020182653547431.0
+  },
+  "eps=300, kappa=0.47": {
+   "V_end^(1/4)_GeV (large-eps formula)": 1.4445190693466568e+16,
+   "rho_end^(1/4)_GeV": 4579462222871797.0
+  },
+  "eps=300, kappa=1.0": {
+   "V_end^(1/4)_GeV (large-eps formula)": 9903123803133444.0,
+   "rho_end^(1/4)_GeV": 3139521125559382.5
+  },
+  "eps=1000, kappa=0.01": {
+   "V_end^(1/4)_GeV (large-eps formula)": 7.342052962382408e+16,
+   "rho_end^(1/4)_GeV": 1.7195865402328826e+16
+  },
+  "eps=1000, kappa=0.03": {
+   "V_end^(1/4)_GeV (large-eps formula)": 4.2389362542359736e+16,
+   "rho_end^(1/4)_GeV": 9928037518983122.0
+  },
+  "eps=1000, kappa=0.1": {
+   "V_end^(1/4)_GeV (large-eps formula)": 2.3217610062714964e+16,
+   "rho_end^(1/4)_GeV": 5437810100904678.0
+  },
+  "eps=1000, kappa=0.2": {
+   "V_end^(1/4)_GeV (large-eps formula)": 1.6417329518290772e+16,
+   "rho_end^(1/4)_GeV": 3845112397154403.0
+  },
+  "eps=1000, kappa=0.47": {
+   "V_end^(1/4)_GeV (large-eps formula)": 1.0709484929350016e+16,
+   "rho_end^(1/4)_GeV": 2508274760709633.5
+  },
+  "eps=1000, kappa=1.0": {
+   "V_end^(1/4)_GeV (large-eps formula)": 7342052962382409.0,
+   "rho_end^(1/4)_GeV": 1719586540232882.8
+  }
+ },
+ "band_V_end_GeV_large_eps": [
+  7342052962382409.0,
+  2.1252901695694835e+17
+ ],
+ "band_rho_end_GeV": [
+  1719586540232882.8,
+  1.719586540232883e+17
+ ],
+ "checker_formula_band_GeV": [
+  7347569850153658.0,
+  2.3235055993667638e+17
+ ],
+ "literature_points": {
+  "1001.3125 eq.64: P = eps V/(100 pi^2); V_end^(1/4) for eps=10,100,1000 [GeV]": [
+   5.195516466285476e+16,
+   2.9216536146992544e+16,
+   1.6429665654371522e+16
+  ],
+  "1001.3125 text: |V_end| ~ (1e-2 M_Pl)^4 [GeV]": 2.435e+16,
+  "hep-th/0702154 eq.5.5 (conversion at the end of ekpyrosis): P = dtheta^2 |V_end|/(2 pi^2); V_end^(1/4) for dtheta = pi/4, 0.1 [GeV]": [
+   3.9204984258391096e+16,
+   1.0987179620365058e+17
+  ],
+  "1310.8133 eq.26: P = (eps-1)^2 V/(eps_c (eps-3) 4 pi^2), eps_c=3; V_end^(1/4) for eps=10,100 [GeV]": [
+   2.9483381523650076e+16,
+   1.7151392015329432e+16
+  ]
+ },
+ "E_3.20e16": {
+  "(E/MPl)^4": 2.982662067770262e-08,
+  "kappa^2*eps needed if |V_end| = E^4": 2.7795531335914085,
+  "eps needed at kappa = 0.2": 69.48882833978521,
+  "dtheta needed in the 0702154 reading": 1.1788878516617705,
+  "x/A_s": 14.203152703667914,
+  "128/9": 14.222222222222221,
+  "3 pi^2/2 (inflation formula at r=1)": 14.804406601634037
+ },
+ "NVG_scale": {
+  "A_s if |V_end| = rho_c^NVG, kappa^2 eps = 2.78": 2.862800998824035e-76,
+  "kappa^2*eps needed": 2.0392615492303172e+67,
+  "eps needed at kappa=1": 2.0392615492303172e+67,
+  "note": "A_s is linear in |V_end| at fixed eps and kappa; eps of 1e67 is not a fast-roll parameter of any model"
+ }
+}

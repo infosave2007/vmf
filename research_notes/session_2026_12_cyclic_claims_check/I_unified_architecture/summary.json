@@ -1,0 +1,153 @@
+{
+ "Q1": {
+  "verdict": "PARTLY_TRUE",
+  "numbers": {
+   "E_NVG_GeV": 0.614858938218232,
+   "ratio": 7.336652516497951e+66,
+   "quoted_ratio": 7.35e+66,
+   "T_max_GeV": {
+    "10.75": 0.44836195280985425,
+    "17.25": 0.3983672184699799,
+    "47.5": 0.3092484031004368,
+    "61.75": 0.2896153842064479,
+    "106.75": 0.2525741482923945
+   },
+   "T_EW_GeV_from_memory": 160.0
+  },
+  "why": "arithmetic reproduced; the conflict of an NVG-scale bounce with early-universe physics is already in the repo; \"proved\" is a model-dependent estimate"
+ },
+ "Q2": {
+  "verdict": "PARTLY_TRUE",
+  "numbers": {
+   "band_V_end_GeV": [
+    7347569850153658.0,
+    2.3235055993667638e+17
+   ],
+   "band_rho_end_GeV": [
+    1719586540232882.8,
+    1.719586540232883e+17
+   ],
+   "kappa2_eps_at_3.2e16": 2.7795531335914085
+  },
+  "why": "GUT-scale end of ekpyrosis is the literature estimate; \"MUST be 3.20e16 GeV by Planck\" is one point of a band; A_s is fitted"
+ },
+ "Q3": {
+  "verdict": "FALSE",
+  "numbers": {
+   "metrics": 20,
+   "directions_each": 1000,
+   "worst_relative_residual": 2.3832785723368405e-15
+  },
+  "why": "the decomposition is an identity for every unit timelike vector (algebra TRUE); it is not a property of NVG or of the cuscuton; the repo postulates no null vector field"
+ },
+ "Q4": {
+  "verdict": "PARTLY_TRUE",
+  "numbers": {
+   "NVG (0.615 GeV)^4": {
+    "x_today = rho_crit/rho_c": 2.573322518755459e-46,
+    "|T_Psi| ~ x*rho_crit [GeV^4]": 9.46434153337072e-93,
+    "|T_Psi| [kg/m3]": 2.1958364072638569e-72,
+    "G_cosmo/G - 1 = -2x": -5.146645037510918e-46,
+    "ratio to Sun mean density": 1.559542902886262e-75,
+    "ratio to neutron star (5e17 kg/m3)": 4.391672814527714e-90,
+    "ratio to black hole 10 Msun: M_Pl^2/r_s^2 (curvature scale as density)": 3.5746281595478336e-89,
+    "pressure term near limiting slice, x*rho_crit/1.8e-44, ratio to hole curvature scale": 1.98590453308213e-45
+   },
+   "GUT (3.2e16 GeV)^4": {
+    "x_today = rho_crit/rho_c": 3.5074886168710074e-113,
+    "|T_Psi| ~ x*rho_crit [GeV^4]": 1.2900081490963665e-159,
+    "|T_Psi| [kg/m3]": 2.9929677088100788e-139,
+    "G_cosmo/G - 1 = -2x": -7.014977233742015e-113,
+    "ratio to Sun mean density": 2.1256872931889765e-142,
+    "ratio to neutron star (5e17 kg/m3)": 5.985935417620157e-157,
+    "ratio to black hole 10 Msun: M_Pl^2/r_s^2 (curvature scale as density)": 4.872287670036924e-156,
+    "pressure term near limiting slice, x*rho_crit/1.8e-44, ratio to hole curvature scale": 2.7068264833538473e-112
+   }
+  },
+  "why": "T is not zero but the cosmological value on each slice; residual 1e-75 (NVG scale) or 1e-142 (GUT scale) of the solar density; exact zero only in the static K = 0 limit; khronon terms with alpha != 0 are not zero"
+ },
+ "Q5": {
+  "verdict": "NOT_CHECKABLE",
+  "numbers": {
+   "f_NL_pull": -0.6666666666666667,
+   "r_at_CMB": {
+    "N=40": 4.724469506828705e-39,
+    "N=50": 1.800422064874897e-48,
+    "N=60": 6.861129290818858e-58
+   },
+   "window": {
+    "quoted": [
+     122000000000000.0,
+     770000000000000.0
+    ],
+    "width_factor": 6.311475409836065,
+    "candidate_upper: sqrt(1e-7)*M_Pl_reduced (BPS 1007.3503 eq 5.16-5.17, alpha at PPN limit 1e-7)": 770014610251000.4,
+    "rel_dev_upper": 1.897435194853081e-05,
+    "candidate_lower_A: H_max = sqrt(rho_c/12)/M_Pl for rho_c = (3.2e16 GeV)^4": 121397674671494.2,
+    "rel_dev_lower_A": -0.00493709285660493,
+    "candidate_lower_B: 1e-5 * M_Pl(non-reduced 1.2209e19)": 122090000000000.02,
+    "rel_dev_lower_B": 0.0007377049180328221,
+    "sqrt(rho_c/3)/M_Pl": 242795349342988.4,
+    "status": "conjectural identifications after the fact; two candidates fit the lower edge, so its origin is not determined"
+   },
+   "bounce_vs_M*": {
+    "E_b/M_*": [
+     41.55844155844156,
+     262.2950819672131
+    ],
+    "rho_b/M_*^4": [
+     2982888.4505326296,
+     4733262500.992173
+    ],
+    "H_max/M_*": [
+     0.15765931775518727,
+     0.9950629071433951
+    ],
+    "(H_max/M_*)^2": [
+     0.02485646047503111,
+     0.9901501891726648
+    ],
+    "(H_max/M_*)^4": [
+     0.0006178436273467837,
+     0.980397397118664
+    ],
+    "T_thermal(g=106.75)/M_*": [
+     17.071538410745315,
+     107.74659488749091
+    ],
+    "universal_matter_bound_2e16/M_*": [
+     25.974025974025974,
+     163.9344262295082
+    ]
+   }
+  },
+  "why": "author files not available; internal consistency: f_NL fits, r bound is empty, the window is a construction, M_* lies 42 to 262 times below the bounce energy scale"
+ },
+ "Q6": {
+  "verdict": "PARTLY_TRUE",
+  "numbers": {
+   "(m_omega/E_GUT)^4": 3.577333759182143e-67,
+   "eps_sat/E_GUT^4": 1.082134344574875e-69,
+   "rho_c_NVG/E_GUT^4": 1.3630194393850559e-67
+  },
+  "why": "the number is (m_omega/E_GUT)^4, not a nuclear density; compatibility by 67 orders of separation is a triviality; nothing in the RMF block is NVG-specific by the repo audit"
+ },
+ "Q7": {
+  "verdict": "PARTLY_TRUE",
+  "numbers": {
+   "l_NVG_km (from rho_c = lambda W0^4/4)": 2.201672755768569,
+   "M_crit_NVG_Msun": 1.9368290846221095,
+   "l_if_limiting_density_is_GUT_m": 8.128376156697047e-31,
+   "M_crit_if_GUT_kg": 0.0014218748292751555,
+   "ratio_l_NVG/l_GUT": 2.7086255770220354e+33,
+   "check sqrt(7.34e66)": 2.708625577022035e+33,
+   "Planck_length_m": 1.616255e-35,
+   "l_GUT/l_Planck": 50291.42156836048
+  },
+  "why": "no contradiction only because the blocks share nothing but G, hbar, c; three models, not one theory; 14 or more parameters against 2 equalities; 12/12 is the author's own script"
+ },
+ "Q8": {
+  "verdict": "NOT_CHECKABLE",
+  "why": "gain is the honest separation of sectors; every numerical claim of Blocks 1 and 2 needs the author files"
+ }
+}

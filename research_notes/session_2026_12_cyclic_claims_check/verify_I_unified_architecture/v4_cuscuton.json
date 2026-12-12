@@ -1,0 +1,58 @@
+{
+ "A_kinetic_part_independent_of_N": "0",
+ "A_energy_density": "U(Psi(t))",
+ "A_pressure_three_axes": [
+  "-mu**2*Derivative(Psi(t), t)/N(t, x, y, z) - U(Psi(t))",
+  "-mu**2*Derivative(Psi(t), t)/N(t, x, y, z) - U(Psi(t))",
+  "-mu**2*Derivative(Psi(t), t)/N(t, x, y, z) - U(Psi(t))"
+ ],
+ "A_field_equation_over_N_sqrt_h_plus_(mu^2 K - U')": "0",
+ "A_reading": "rho = U(Psi); p = -U - mu^2 Psi_dot/N; constraint mu^2 K = U'(Psi), K = d_t ln sqrt(h)/N. Agrees with the checker's covariant formula.",
+ "B_identity_div_T_minus_E_dPsi_worst_relative_residual": 7.331916582746197e-16,
+ "B_reading": "nabla^m T_mn = (mu^2 K - U') d_n Psi for arbitrary metric functions and arbitrary Psi(t,r): the tensor is conserved exactly when the constraint holds. This fixes the tensor up to identically conserved terms.",
+ "C1_quadratic_potential_on_shell": {
+  "rho": "K**2*mu**4/(2*m**2)",
+  "p": "mu**4*(-K**2/2 - dK)/m**2",
+  "reading": "T is built from K^2 and n.dK only (the lambda-term of the khronon, cf. 1612.01824 eq. 43). It vanishes if and only if K = 0 and n.dK = 0. Then Psi = const and X = 0: the field is switched off and the vector u = dPsi/sqrt(2X) is not defined (0/0)."
+ },
+ "C1_G_cosmo_over_G_N": "2*M_p**2*m**2/(2*M_p**2*m**2 - 3*mu**4)",
+ "C2_Schwarzschild_limiting_slice_r_over_M": [
+  "3/2"
+ ],
+ "C2_Schwarzschild_C2_over_M4": "27/16",
+ "C2_Hayward_l=2.2017km": {
+  "1.95": {
+   "r_lim/r_s (outermost extremum of r^4 f)": 0.6695933705711921
+  },
+  "3.0": {
+   "r_lim/r_s (outermost extremum of r^4 f)": 0.736564245523006
+  },
+  "10.0": {
+   "r_lim/r_s (outermost extremum of r^4 f)": 0.7498730831461881
+  },
+  "1000000.0": {
+   "r_lim/r_s (outermost extremum of r^4 f)": 0.7499999999929696
+  }
+ },
+ "C2_reading": "own values to compare with the repo (0.67 r_s at 1.95 Msun, 0.75 r_s for large masses) and with r = 1.5 M of 1612.01824",
+ "D_residuals": {
+  "NVG": {
+   "x = rho_crit/rho_c": 2.573255045914585e-46,
+   "|rho_Psi| = x*rho_crit [kg/m3]": 2.1957212606150522e-72,
+   "Sun (mean 1408 kg/m3): |rho_Psi|/rho_body": 1.5594611225959177e-75,
+   "Sun (mean 1408 kg/m3): lapse correction of the pressure term 1/N - 1 ~ GM/(Rc^2)": 2.1e-06,
+   "neutron star (5e17 kg/m3): |rho_Psi|/rho_body": 4.391442521230104e-90,
+   "neutron star (5e17 kg/m3): lapse correction of the pressure term 1/N - 1 ~ GM/(Rc^2)": 0.2
+  },
+  "GUT": {
+   "x = rho_crit/rho_c": 3.5073966500772643e-113,
+   "|rho_Psi| = x*rho_crit [kg/m3]": 2.992810761689377e-139,
+   "Sun (mean 1408 kg/m3): |rho_Psi|/rho_body": 2.125575825063478e-142,
+   "Sun (mean 1408 kg/m3): lapse correction of the pressure term 1/N - 1 ~ GM/(Rc^2)": 2.1e-06,
+   "neutron star (5e17 kg/m3): |rho_Psi|/rho_body": 5.985621523378754e-157,
+   "neutron star (5e17 kg/m3): lapse correction of the pressure term 1/N - 1 ~ GM/(Rc^2)": 0.2
+  }
+ },
+ "D_time_shift_of_slices_Sun_seconds": 2.4701950488798428e-23,
+ "D_relative_extra_correction_xi*H0": 5.395610587870721e-41
+}

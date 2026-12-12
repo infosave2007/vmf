@@ -1,0 +1,113 @@
+{
+ "core_scale": {
+  "l_NVG_km (from rho_c = lambda W0^4/4)": 2.201672755768569,
+  "M_crit_NVG_Msun": 1.9368290846221095,
+  "l_if_limiting_density_is_GUT_m": 8.128376156697047e-31,
+  "M_crit_if_GUT_kg": 0.0014218748292751555,
+  "ratio_l_NVG/l_GUT": 2.7086255770220354e+33,
+  "check sqrt(7.34e66)": 2.708625577022035e+33,
+  "Planck_length_m": 1.616255e-35,
+  "l_GUT/l_Planck": 50291.42156836048
+ },
+ "x_at_epochs": {
+  "BBN T=1 MeV g=10.75": {
+   "NVG": 2.4744859477217472e-11,
+   "GUT": 3.372772449229896e-78
+  },
+  "QCD T=150 MeV g=61.75": {
+   "NVG": 0.07195790749428632,
+   "GUT": 9.808002673218388e-69
+  },
+  "EW T=160 GeV g=106.75": {
+   "NVG": 161036507039.17224,
+   "GUT": 2.194958895450602e-56
+  },
+  "T=1e15 GeV g=106.75": {
+   "NVG": 2.4572220922725253e+62,
+   "GUT": 3.3492414786538725e-05
+  }
+ },
+ "shared_quantities": {
+  "Block1/2 (GUT cuscuton cosmology)": [
+   "rho_c^GUT",
+   "mu",
+   "U(Psi)",
+   "V(phi)",
+   "eps",
+   "second field and its kinetic coupling",
+   "conversion",
+   "reheating",
+   "M_*",
+   "c4",
+   "c6",
+   "cycle asymmetry (73.4 e-folds)"
+  ],
+  "Block3 (RMF)": [
+   "W0 = 859 MeV",
+   "lambda_W = 1.05",
+   "g_s",
+   "g_omega",
+   "m_omega = 782.6 MeV",
+   "b3",
+   "b4",
+   "b6",
+   "zeta",
+   "isovector couplings"
+  ],
+  "Track2 (regular black holes)": [
+   "l = 2.201673 km = sqrt(3 c^2/(8 pi G rho_c)), rho_c = lambda_W W0^4/4",
+   "M_crit = (3 sqrt3/4) l c^2/G = 1.9369 Msun"
+  ],
+  "shared Block1/2 with Block3": [
+   "G, hbar, c",
+   "Standard Model as a label"
+  ],
+  "shared Block1/2 with Track2": [
+   "G, c"
+  ],
+  "shared Block3 with Track2": [
+   "W0, lambda_W (l is computed from them)"
+  ],
+  "shared by all three": [
+   "G, hbar, c only"
+  ]
+ },
+ "parameter_count_Block1_2": {
+  "free functions (at least)": [
+   "U(Psi) cuscuton potential",
+   "V(phi) ekpyrotic potential incl. its end and the dark-energy branch",
+   "kinetic coupling of the second field",
+   "conversion (bending) profile",
+   "reheating/entropy source"
+  ],
+  "numbers (at least)": [
+   "rho_c",
+   "plateau height",
+   "contrast",
+   "V0",
+   "eps (or c)",
+   "end-of-ekpyrosis scale",
+   "kinetic coupling b",
+   "conversion strength",
+   "conversion duration",
+   "reheating efficiency",
+   "entropy per cycle",
+   "M_*",
+   "c4",
+   "c6"
+  ],
+  "count_numbers_min": 14,
+  "observables_matched": {
+   "equalities": [
+    "A_s",
+    "n_s"
+   ],
+   "inequalities": [
+    "f_NL within Planck",
+    "r below bound"
+   ]
+  },
+  "equalities": 2,
+  "degrees_of_freedom_left": 12
+ }
+}

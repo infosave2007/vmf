@@ -1,0 +1,85 @@
+{
+ "cs2_at_H0(kappa, P, r=Hdot/P)": "(2*P*r - P + 2*kappa**2*r + kappa**2)/(3*P + kappa**2)",
+ "band_edge_kappa^2_at_H0": [
+  "P*(1 - 2*r)/(2*r + 1)"
+ ],
+ "band_edge_kappa^2/P_at_r=-1/3": [
+  "5"
+ ],
+ "band_edge_kappa/sqrtP_at_r=-1/3": [
+  2.23606797749979
+ ],
+ "cs2_IR_H0_r=-1/3": -0.5555555555555556,
+ "cs2_UV_H0_r=-1/3": 0.3333333333333333,
+ "rows": [
+  {
+   "M_star": "M_Pl (2.4e18 GeV)",
+   "M_star_eV": 2.435e+27,
+   "k_star_naive_eV (HL term = |cs2_IR|)": 9.625182628137505e+26,
+   "band_edge_eV (cuscuton alone)": 3.219937887599698e-33,
+   "log10(k_star/band_edge)": 59.47556148429545,
+   "relative_HL_c4_term_at_band_edge": 4.196703616408553e-120,
+   "relative_HL_c6_term_at_band_edge": 7.338467184990262e-240,
+   "for_r=-0.9: kappa above which c6 term makes omega^2(H=0) positive, eV": 2.9115244476950055e+87,
+   "that kappa over M_star": 1.1956979251314191e+60
+  },
+  {
+   "M_star": "1e15 GeV (upper bound for healthy extension, from memory)",
+   "M_star_eV": 1e+24,
+   "k_star_naive_eV (HL term = |cs2_IR|)": 3.9528470752104745e+23,
+   "band_edge_eV (cuscuton alone)": 3.219937887599698e-33,
+   "log10(k_star/band_edge)": 56.0890625187448,
+   "relative_HL_c4_term_at_band_edge": 2.4883200000000004e-113,
+   "relative_HL_c6_term_at_band_edge": 2.579890176000001e-226,
+   "for_r=-0.9: kappa above which c6 term makes omega^2(H=0) positive, eV": 4.910463758239914e+80,
+   "that kappa over M_star": 4.910463758239914e+56
+  },
+  {
+   "M_star": "1e10 GeV (matter Lorentz-violation lower bound, from memory)",
+   "M_star_eV": 1e+19,
+   "k_star_naive_eV (HL term = |cs2_IR|)": 3.9528470752104745e+18,
+   "band_edge_eV (cuscuton alone)": 3.219937887599698e-33,
+   "log10(k_star/band_edge)": 51.0890625187448,
+   "relative_HL_c4_term_at_band_edge": 2.4883200000000003e-103,
+   "relative_HL_c6_term_at_band_edge": 2.579890176000001e-206,
+   "for_r=-0.9: kappa above which c6 term makes omega^2(H=0) positive, eV": 4.910463758239914e+70,
+   "that kappa over M_star": 4.910463758239914e+51
+  },
+  {
+   "M_star": "1e-2 eV (gravity-only lower bound, from memory)",
+   "M_star_eV": 0.01,
+   "k_star_naive_eV (HL term = |cs2_IR|)": 0.003952847075210475,
+   "band_edge_eV (cuscuton alone)": 3.219937887599698e-33,
+   "log10(k_star/band_edge)": 30.089062518744797,
+   "relative_HL_c4_term_at_band_edge": 2.4883200000000004e-61,
+   "relative_HL_c6_term_at_band_edge": 2.579890176000001e-122,
+   "for_r=-0.9: kappa above which c6 term makes omega^2(H=0) positive, eV": 4.910463758239914e+28,
+   "that kappa over M_star": 4.9104637582399144e+30
+  }
+ ],
+ "growth_if_window_lasted_longer": {
+  "formula": "E = sqrt(|cs2_IR|) kappa Dt = 0.745 kappa Dt for r = -1/3; only for kappa < 2.15 sqrt(P_T)",
+  "examples": [
+   {
+    "kappa*Dt": 0.1,
+    "exp(E)": 1.0773836968911394
+   },
+   {
+    "kappa*Dt": 1,
+    "exp(E)": 2.1071914458243186
+   },
+   {
+    "kappa*Dt": 3,
+    "exp(E)": 9.356469016601148
+   },
+   {
+    "kappa*Dt": 10,
+    "exp(E)": 1725.9966400955977
+   },
+   {
+    "kappa*Dt": 30,
+    "exp(E)": 5141855147.826761
+   }
+  ]
+ }
+}

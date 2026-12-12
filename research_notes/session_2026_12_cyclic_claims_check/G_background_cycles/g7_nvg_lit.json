@@ -1,0 +1,79 @@
+{
+ "NVG_scales": {
+  "rho_c = lambda W0^4/4 [GeV^4]": 0.14292294716726248,
+  "rho_c from l = 2.2017 km via H_max = c/(2l) [GeV^4]": 0.14291940994683172,
+  "rho_c^(1/4) [MeV]": 614.858938218232,
+  "H_max = c/(2 l) [1/s]": 68082.04069582596,
+  "bounce time scale l/c [microseconds]": 7.3440806839777135,
+  "NEC-violating window 0.667 l/c [microseconds] (D report)": 4.898501816213135,
+  "maximal reheating temperature if all of rho_c becomes radiation [MeV]": {
+   "g*=61.75 (above the QCD transition)": 289.6153842064479,
+   "g*=17.25 (pions, muons, e, nu, gamma)": 398.3672184699799,
+   "g*=10.75": 448.36195280985424
+  },
+  "comparison": {
+   "BBN needs T above about 1 to 4 MeV": "satisfied by a factor of order 100",
+   "QCD transition about 155 MeV": "reheating at most just above it",
+   "electroweak scale about 1e5 MeV (sphaleron baryogenesis)": "not reached by a factor of order 300",
+   "Ijjas and Steinhardt reheating about 1e15 GeV (A report)": "NVG value lower by 18 to 19 orders"
+  },
+  "rho_DE today [GeV^4]": 2.5192371791980613e-47,
+  "contrast rho_c/rho_DE": 5.6732628570033477e+45,
+  "ln(contrast)": 105.35209359674718,
+  "e-folds from reheating at T_max to today (a ~ g*s^(-1/3)/T)": 28.760414467225555,
+  "e-folds of future dark-energy expansion needed to reach 73.4 before the turnaround": 44.63958553277445,
+  "time for that at H0*sqrt(0.685) [Gyr]": 782.4051083719496,
+  "Ijjas-Steinhardt split": "60 e-folds to today plus 10 of dark energy, needs T_reheat/T0 about e^60, i.e. T about 3e13 GeV",
+  "reported contrast 4000 versus needed": "NVG: 5.7e+45; Ijjas-Steinhardt reheating scale: about 1e108 to 1e112",
+  "NVG quantities in my reconstruction of the V2 equations": "none: rho_c (or H_m), V_DE, P, sigma, r, V0, kappa are free numbers in Planck units; W0, lambda, l, m_A do not enter"
+ },
+ "literature": {
+  "2609.35222": {
+   "sha256 of main.tex": "dbeaff6c643fd3248ed636265054c12c570ad46a96966142aad95bb9cedfe6b3",
+   "chars": 45335,
+   "title": "A Cuscuton Representation of the Loop Quantum Cosmology Bounce (Afshordi, Giesel), 8 pages, 2 figures, v1 28 Sep 2026",
+   "content_read_in_full_source": {
+    "background": "L = -sqrt(rho_c/3)(1-cos theta) X_theta + (rho_c/4)(1-cos theta)^2; H = (1/2)sqrt(rho_c/3) sin theta; rho = rho_c sin^2(theta/2); 3H^2 = rho(1-rho/rho_c); |thetadot| = sqrt(3/rho_c)(rho+p); canonical field chi with dchi/dtheta = sqrt(rho_c/3)(1-cos theta)",
+    "cycle": "one sentence: the full homogeneous LQC cycle is covered by 0 <= theta <= 2 pi. No turnaround dynamics, no multi-cycle solution, no dark energy, no ekpyrosis, no net expansion per cycle.",
+    "theta = 2 pi n": "stated: both A and W_theta vanish and the cuscuton equation becomes degenerate; the LQC branch reaches its zero-density endpoints by continuity, but the action also admits separate degenerate GR sectors with theta fixed",
+    "NEC": "regular solution requires rho + p > 0; NEC-violating LQC trajectories are not reproduced",
+    "perturbations": "not computed: \"we defer the explicit perturbation calculation\"; \"Stability results for other cuscuton potentials cannot substitute for that test\"; quotes existing cuscuton-bounce results: strongly blue single-field scalar spectrum, spectator entropy modes can be scale invariant, tensors typically blue",
+    "anisotropy": "\"Agreement with effective anisotropic LQC is likewise not established by the flat-FLRW reconstruction\"",
+    "other": "Legendre equivalence with limiting-curvature mimetic gravity (homogeneous only); branched f(K) form; link to Horava-Lifshitz language via the preferred CMC foliation"
+   },
+   "counts": {
+    "turnaround": 0,
+    "ekpyro": 0,
+    "dark energy": 1,
+    "spectral": 0,
+    "n_s": 0,
+    "lattice": 2,
+    "bianchi": 0,
+    "entropy": 2,
+    "reheat": 0,
+    "cyclic": 0
+   }
+  },
+  "1904.08022": {
+   "occurrences of \"73\"": 2,
+   "contexts": [
+    "ofman, A. D. Linde, and A. A. Starobinsky, Phys. Rev. Lett. 73, 3195 tions must satisfy. Non-singula",
+    " A. Boyle, P. J. Steinhardt, and N. Turok, Phys.Rev. D69, 127302                                    "
+   ],
+   "conclusion": "73 appears only inside reference lists (journal volume or page numbers), never as a number of e-folds"
+  },
+  "2108.07101": {
+   "occurrences of \"73\"": 1,
+   "contexts": [
+    "    [17] G. W. Gibbons and S. W. Hawking, Phys. Rev. D 15, 2738 (1977).                             "
+   ],
+   "conclusion": "73 appears only inside reference lists (journal volume or page numbers), never as a number of e-folds"
+  },
+  "e-folds in Ijjas-Steinhardt (from the A report of this session, read there in full text)": "expansion e^70 (60 to today plus 10 of dark energy), contraction by a factor O(10): net 67.6 (2019) or 70 (2021)"
+ },
+ "novelty_relative_to_2609.35222": {
+  "same as the paper": "the bounce law from an angular cuscuton, theta parametrisation, rho_c as an input",
+  "not in the paper (would be new if correct)": "periodic V(phi) with plateau and ekpyrotic well, multi-cycle solution with net expansion, two-field conversion and spectrum, Horava-Lifshitz terms, lattice",
+  "what the paper warns about and V2 must face": "degenerate point theta = 2 pi n (turnaround), perturbations not determined by the background, anisotropic sector not established"
+ }
+}
