@@ -1,0 +1,141 @@
+{
+ "c42_calls_in_source": [
+  "mc_cell_yig = _mc_tolerance_sweep(1, 0.0, 15.0, 2.0e-4, n_mc=250)",
+  "mc_cell_lizn = _mc_tolerance_sweep(1, 0.0, 13.0, 3.0e-4, n_mc=250)"
+ ],
+ "c42_arch3_PolyYIG": {
+  "N_slabs": 1,
+  "gap_mm": 0.0,
+  "baseline": {
+   "S21_power": 0.23435891700797246,
+   "S11_power": 0.7654891213675772,
+   "absorption_loss": 0.00015196162445030303,
+   "coherent_stack_form_factor": 0.8155120774830995
+  },
+  "mc_rows": [
+   {
+    "sigma_d_mm": 0.0,
+    "mean_C": 0.8155120774830995,
+    "p10_C": 0.8155120774830995,
+    "mean_retention": 1.0,
+    "p10_retention": 1.0
+   },
+   {
+    "sigma_d_mm": 0.02,
+    "mean_C": 0.8158329379898144,
+    "p10_C": 0.8041527967780902,
+    "mean_retention": 1.0003934466644628,
+    "p10_retention": 0.9860709840863825
+   },
+   {
+    "sigma_d_mm": 0.05,
+    "mean_C": 0.8139165794059808,
+    "p10_C": 0.7817982536874395,
+    "mean_retention": 0.9980435629082983,
+    "p10_retention": 0.9586593200437811
+   },
+   {
+    "sigma_d_mm": 0.1,
+    "mean_C": 0.8162594395901049,
+    "p10_C": 0.7475722081497568,
+    "mean_retention": 1.0009164329108553,
+    "p10_retention": 0.9166905417967268
+   },
+   {
+    "sigma_d_mm": 0.2,
+    "mean_C": 0.797256903838149,
+    "p10_C": 0.6570867021577925,
+    "mean_retention": 0.9776150787352026,
+    "p10_retention": 0.8057350961444343
+   },
+   {
+    "sigma_d_mm": 0.35,
+    "mean_C": 0.7773876403945778,
+    "p10_C": 0.516874244412548,
+    "mean_retention": 0.953250922774578,
+    "p10_retention": 0.6338032981777142
+   }
+  ]
+ },
+ "c42_single_slab_sinc2_for_comparison": 0.8128758029685325,
+ "c42_layer_matrix_signature": "(eps_r: 'float', tan_delta: 'float', thickness_mm: 'float', freq_hz: 'float') -> 'np.ndarray'",
+ "c42_stack_response_signature": "(d_slabs_mm: 'np.ndarray', d_gap_mm: 'float', eps_slab: 'float', tan_d_slab: 'float', eps_gap: 'float' = 1.0, tan_d_gap: 'float' = 0.0, freq_hz: 'float' = 12815300000.0) -> 'dict[str, float]'",
+ "c43_sidereal": {
+  "script_isotropic_sphere_w(1/3,1/3,1/3)": {
+   "orientation": "horizontal_slab_y_East",
+   "v_eff_kms": 232.0,
+   "P_min_rel": 0.3333333333333332,
+   "P_max_rel": 0.33333333333333337,
+   "P_mean_rel": 0.33333333333333326,
+   "sidereal_contrast_frac": 2.4980018054066027e-16,
+   "peak_to_trough_ratio": 1.0000000000000004
+  },
+  "magnetised_sphere_w(1/2,1/2,0)_horizontal": {
+   "orientation": "horizontal_slab_y_East",
+   "v_eff_kms": 232.0,
+   "P_min_rel": 0.0013695261579316637,
+   "P_max_rel": 0.4986304738420684,
+   "P_mean_rel": 0.30596697104577164,
+   "sidereal_contrast_frac": 0.9945218953682734,
+   "peak_to_trough_ratio": 364.0897772957681
+  },
+  "magnetised_sphere_w(1/2,1/2,0)_vertical": {
+   "orientation": "vertical_slab_y_North",
+   "v_eff_kms": 232.0,
+   "P_min_rel": 0.0013695261579316667,
+   "P_max_rel": 0.49863047384206827,
+   "P_mean_rel": 0.30596697104577164,
+   "sidereal_contrast_frac": 0.9945218953682733,
+   "peak_to_trough_ratio": 364.08977729576725
+  },
+  "YIG_slab_horizontal": {
+   "orientation": "horizontal_slab_y_East",
+   "v_eff_kms": 232.0,
+   "P_min_rel": 0.0010161884091852945,
+   "P_max_rel": 0.42689780224120055,
+   "P_mean_rel": 0.28478540663519897,
+   "sidereal_contrast_frac": 0.9952505015896266,
+   "peak_to_trough_ratio": 420.0970985129185
+  },
+  "LiZn_slab_horizontal": {
+   "orientation": "horizontal_slab_y_East",
+   "v_eff_kms": 232.0,
+   "P_min_rel": 0.0007641955961258684,
+   "P_max_rel": 0.4183251153625316,
+   "P_mean_rel": 0.2696791746524649,
+   "sidereal_contrast_frac": 0.9963530656776819,
+   "peak_to_trough_ratio": 547.4058179388285
+  },
+  "LiZn_slab_vertical": {
+   "orientation": "vertical_slab_y_North",
+   "v_eff_kms": 232.0,
+   "P_min_rel": 0.0019748567197374633,
+   "P_max_rel": 0.7190251432802625,
+   "P_mean_rel": 0.3422547674390784,
+   "sidereal_contrast_frac": 0.9945218953682732,
+   "peak_to_trough_ratio": 364.08977729576725
+  }
+ },
+ "c43_own_closed_form_sphere_horizontal_contrast": 0.9945218953682732,
+ "c43_stack_length_mm": {
+  "arch1_gap_mm": 13.594999999999999,
+  "arch1_67slabs_66gaps": 997.77,
+  "arch1_67slabs_67gaps": 1011.3649999999999,
+  "arch2_gap_mm": 13.2,
+  "arch2_14modules_of_5_no_intermodule_gap": 844.1999999999999,
+  "paper26_lambda0_half_spacers_67slabs_66gaps": 872.4796738273783,
+  "zero_gap_67slabs": 100.5,
+  "magnet_L_mm": 300.0,
+  "paper28_stated_target_zone_mm": 100.0,
+  "bore_diameter_mm": 160.0,
+  "WR75_narrow_wall_mm_times_67": 638.1750000000001
+ },
+ "c45_time_domain_LLG_YIG_tangential": {
+  "chi_xx_imag": 90.80142828004978,
+  "chi_yy_imag": 154.19819736862001,
+  "sum": 244.9996256486698,
+  "2mu0Ms_over_dH": 245.0,
+  "rel_dev": -1.5279646130572644e-06,
+  "w_y": 0.6293813590953837
+ }
+}

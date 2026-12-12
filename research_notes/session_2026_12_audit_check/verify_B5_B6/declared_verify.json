@@ -1,0 +1,13 @@
+{
+  "role": "adversarial verifier for blocks B5 (Z=120, HADES/STAR, pairing, kilonova) and B6 (math foundations, products)",
+  "written_before_any_check": true,
+  "rule": {
+    "TRUE": "reproduced from repo code/results or by own independent recomputation, or read at a stated file:line",
+    "PARTLY_TRUE": "number is right but conclusion is wider than evidence, or only part reproduces",
+    "FALSE": "contradicted by code or recomputation",
+    "NOT_CHECKABLE": "needed file, data or tool absent here (state which)",
+    "NOT_RECHECKED": "minor claim not re-examined by the verifier (stated explicitly)"
+  },
+  "method": "for each decisive claim use a route different from the checker: own code written from the source lines, not the checker's scripts; read source lines directly; never run repo scripts in place (copies or imports of pure functions only)",
+  "hygiene": "write only into this directory; git status --short before and after; do not fix files that belong to other processes, only report"
+}

@@ -1,0 +1,15 @@
+{
+  "block": "B6_math_and_products",
+  "date": "2026-12-12",
+  "verdicts": {
+    "6.1": {"verdict": "TRUE", "basis": "Paper38 tex: 1 theorem env (line 57), 1 proposition (line 70), 0 proof envs; theorem = known de Sitter core of Hayward metric (m4_paper38_theorem1.json reproduces formulas); other 'theorems' are numerical runs. Literature novelty not searched."},
+    "6.2": {"verdict": "TRUE", "basis": "f126 py:63-94,182-184 generator built from p_eq=|psi|^2; same generator relaxes to any positive target (m3_f126_circularity.json, m3b_f126_long.json)"},
+    "6.3": {"verdict": "TRUE", "basis": "f119 py:66-82 Hessian at one point only; potential non-convex (min Hessian eigenvalue -7.75e5 MeV^2 at W=0; indefinite at W=W0 for |A|>789 MeV); exp(-V) not normalisable (m1_f119_checks.json)"},
+    "6.4": {"verdict": "PARTLY_TRUE", "basis": "0+1D rotor called 1+1D: true (tex:101, py:85-99). Continuum scan: 0.163/0.111/0.077 GeV vs input 0.7826; limit is 0.050 GeV = massless-rotor value, not exactly zero; mass-induced excess -> 0 (m1b json)"},
+    "6.5": {"verdict": "PARTLY_TRUE", "basis": "single hard-coded seed: true (py:120). 200 other seeds: gate G3 passes 200/200. Quoted 0.00097% is beaten by 0.5% of seeds; 0.0175% is the position of a 3.2% jump in the forward map (m2*.json)"},
+    "6.6": {"verdict": "FALSE", "basis": "v0.3.1 (git tag; PyPI has 0.3.0 only): tests 32 pass/1 skip; magnetic Johnson prefactor 6-12x above own Biot-Savart; no demagnetisation factor for chi=-1 preset (x2.25); CSL quadrature up to 0.95% off with integration warnings; doc errors (q1,q2,q3 json)"},
+    "6.7": {"verdict": "TRUE", "basis": "PyPI JSON lists 0.2.0 uploaded 2026-12-12T06:25:59; sdist sha256 matches; echoes.py:150 uses 2G/(5 pi^2 c^3 D^2); README table labels 0.303.. as eta-matched Kerr spin and 0.1939.. as a_max(KH) (r1 json)"},
+    "6.8a": {"verdict": "PARTLY_TRUE", "basis": "this checkout: 43 tex in preprints/ (42 without the GRF essay), 625 py in verification/ (621 on Dec 9; no commit with 623 in last 80)"},
+    "6.8b": {"verdict": "PARTLY_TRUE", "basis": "LLG trace identity holds to O(alpha^2) (p1 json; paper says 'identically, 1e-12'); haloscope papers not recomputed in this block"}
+  }
+}

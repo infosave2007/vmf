@@ -1,0 +1,166 @@
+{
+  "params": {
+    "W0": 859.0,
+    "lam_W": 1.05,
+    "q_phi": 0.911059371362049,
+    "q_phi*W0": 782.6
+  },
+  "hessian_WW": "2*W**2*lw + lw*(W**2 - w0**2) + q**2*(A1**2 + A2**2 + A3**2)",
+  "min_hessian_eigenvalue_MeV2": {
+    "vacuum W=W0,A=0": 612462.7600000001,
+    "W=0,A=0": -774775.05,
+    "W=0.5*W0,A=0": -193693.76249999995,
+    "W=W0,A1=2*W0": -672256.7639112485,
+    "W=W0,A1=5*W0": -1437479.1397660528
+  },
+  "det_WA1_block": "-W**2*q**2*(3*A1**2*q**2 - 3*W**2*lw + lw*w0**2)",
+  "A_threshold_at_vacuum_W_MeV": 788.8519512381679,
+  "int_d3A_exp(-V_A)": "(2*pi)**(3/2)/(q*W)**3",
+  "int_eps^1_W^-3_dW": "-1/2 + 1/(2*eps**2)",
+  "gibbs_measure_exp(-V)_normalisable": false,
+  "script_result": {
+    "hessian_diagonal_at_vacuum": [
+      "2*lw*w0**2",
+      "q**2*w0**2",
+      "q**2*w0**2",
+      "q**2*w0**2"
+    ],
+    "off_diagonal_zero": true,
+    "m_W_MeV": 1244.8092624976728,
+    "m_omega_MeV": 782.6000000000001,
+    "bakry_emery_strict_mass_gap_MeV": 782.6000000000001
+  },
+  "gap_equals_input_q_phi_times_W0": true,
+  "gap_beta20_am0_0p5": [
+    {
+      "N": 16,
+      "lam0": 0.5367749894879853,
+      "lam1": 0.4840811064603835,
+      "a_m_gap": 0.10332652470029373
+    },
+    {
+      "N": 32,
+      "lam0": 0.5339515633505165,
+      "lam1": 0.48009832915265727,
+      "a_m_gap": 0.10631419418618791
+    },
+    {
+      "N": 64,
+      "lam0": 0.5339515629437361,
+      "lam1": 0.48009832819862996,
+      "a_m_gap": 0.10631419541150756
+    },
+    {
+      "N": 128,
+      "lam0": 0.5339515629437359,
+      "lam1": 0.48009832819863013,
+      "a_m_gap": 0.10631419541150681
+    }
+  ],
+  "gap_beta4_am0_0p5_as_in_paper_text": {
+    "N": 128,
+    "lam0": 1.1485947955790707,
+    "lam1": 0.9067908888185668,
+    "a_m_gap": 0.23638268635707424
+  },
+  "harmonic_estimate_am0/sqrt(beta)_beta20": 0.11180339887498948,
+  "massless_gap_beta20": {
+    "script": 0.025655805724927927,
+    "bessel_-ln(I1/I0)": 0.025655805724929863,
+    "1/(2beta)": 0.025
+  },
+  "massless_gap_beta100": {
+    "script": 0.005025232351135313,
+    "bessel_-ln(I1/I0)": 0.00502523235113509,
+    "1/(2beta)": 0.005
+  },
+  "continuum_scan_script_convention": [
+    {
+      "a_GeV_inv": 0.5,
+      "beta": 20.0,
+      "N": 128,
+      "a_m_gap_own": 0.08160918410837993,
+      "a_m_gap_script": 0.08160918410837993,
+      "m_from_gap_GeV": 0.16321836821675986,
+      "ratio_to_input_0p7826": 0.20855912115609485,
+      "sqrt(0.1*a)_prediction_of_ratio": 0.22360679774997896
+    },
+    {
+      "a_GeV_inv": 0.25,
+      "beta": 40.0,
+      "N": 128,
+      "a_m_gap_own": 0.027716160770930077,
+      "a_m_gap_script": 0.027716160770930077,
+      "m_from_gap_GeV": 0.11086464308372031,
+      "ratio_to_input_0p7826": 0.14166195129532363,
+      "sqrt(0.1*a)_prediction_of_ratio": 0.15811388300841897
+    },
+    {
+      "a_GeV_inv": 0.125,
+      "beta": 80.0,
+      "N": 128,
+      "a_m_gap_own": 0.009672230622064999,
+      "a_m_gap_script": 0.009672230622064999,
+      "m_from_gap_GeV": 0.07737784497651999,
+      "ratio_to_input_0p7826": 0.09887278938987985,
+      "sqrt(0.1*a)_prediction_of_ratio": 0.11180339887498948
+    },
+    {
+      "a_GeV_inv": 0.0625,
+      "beta": 160.0,
+      "N": 512,
+      "a_m_gap_own": 0.003740625338567991,
+      "a_m_gap_script": 0.003740625338567991,
+      "m_from_gap_GeV": 0.059850005417087855,
+      "ratio_to_input_0p7826": 0.07647585665357506,
+      "sqrt(0.1*a)_prediction_of_ratio": 0.07905694150420949
+    },
+    {
+      "a_GeV_inv": 0.03125,
+      "beta": 320.0,
+      "N": 512,
+      "a_m_gap_own": 0.0016537810618738474,
+      "a_m_gap_script": 0.0016537810618738474,
+      "m_from_gap_GeV": 0.05292099397996312,
+      "ratio_to_input_0p7826": 0.06762202144130221,
+      "sqrt(0.1*a)_prediction_of_ratio": 0.05590169943749474
+    },
+    {
+      "a_GeV_inv": 0.015625,
+      "beta": 640.0,
+      "N": 512,
+      "a_m_gap_own": 0.0007935564622517729,
+      "a_m_gap_script": 0.0007935564622517729,
+      "m_from_gap_GeV": 0.05078761358411347,
+      "ratio_to_input_0p7826": 0.06489600509086821,
+      "sqrt(0.1*a)_prediction_of_ratio": 0.03952847075210474
+    }
+  ],
+  "continuum_scan_in_script_gates": false,
+  "stored_continuum_scaling_check": [
+    {
+      "a_GeV_inv": 0.5,
+      "a_m_gap": 0.08160918410837656,
+      "beta": 20.0,
+      "m_phys_GeV_from_gap": 0.16321836821675312
+    },
+    {
+      "a_GeV_inv": 0.25,
+      "a_m_gap": 0.02771616077093076,
+      "beta": 40.0,
+      "m_phys_GeV_from_gap": 0.11086464308372304
+    },
+    {
+      "a_GeV_inv": 0.125,
+      "a_m_gap": 0.009672230622065783,
+      "beta": 80.0,
+      "m_phys_GeV_from_gap": 0.07737784497652626
+    }
+  ],
+  "stored_gates": {
+    "G1_symbolic_bakry_emery_hessian_strictly_positive_diagonal": true,
+    "G2_negative_control_massless_photon_gap_collapses_with_beta": true,
+    "G3_stueckelberg_lattice_transfer_gap_strictly_positive_and_converged": true,
+    "all_gates_passed": true
+  }
+}

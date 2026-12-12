@@ -1,0 +1,427 @@
+{
+ "5.5_kilonova_function_args": [
+  "t_days",
+  "M_blue_Msun",
+  "v_blue_c",
+  "kappa_blue",
+  "M_red_Msun",
+  "v_red_c",
+  "kappa_red"
+ ],
+ "5.5_lines_with_12.96_or_577.6": {
+  "13": "Part B: Feeds NVG-Bridge8 GW170817 binary neutron star parameters (R_1.4 = 12.96 km,",
+  "14": "Lambda_1.4 = 577.6) into NR-calibrated ejecta fits + Arnett-Metzger two-component",
+  "251": "# Part B: GW170817 (AT2017gfo) Kilonova from NVG-Bridge8 (R_1.4 = 12.96 km, Lambda_1.4 = 577.6)",
+  "252": "# Villar et al. (2017) / Radice et al. (2018) ejecta components anchored to R_1.4 = 12.96 km, Lambda_1.4 = 577.6:",
+  "325": "\"bridge8_R1p4_km\": 12.96,",
+  "326": "\"bridge8_Lambda1p4\": 577.6,"
+ },
+ "5.5_lines_with_hand_set_ejecta": {
+  "255": "M_dyn_Msun = 0.032",
+  "256": "v_dyn_c = 0.14",
+  "257": "M_wind_Msun = 0.020",
+  "258": "v_wind_c = 0.27",
+  "265": "epochs, M_wind_Msun, v_wind_c, 0.5, M_dyn_Msun, v_dyn_c, 10.0"
+ },
+ "5.5_functions_defined": [
+  "_sha256",
+  "_canonical_json",
+  "_finite_tree",
+  "_vacuum_scattering_from_G_a",
+  "_fit_separable_to_nn",
+  "_solve_bcs_gap_pnm",
+  "_kilonova_two_comp_luminosity",
+  "build_payload",
+  "main"
+ ],
+ "5.5_rerun_copy_matches_stored_lightcurve": false,
+ "5.5_lightcurve_identical_after_changing_R_and_Lambda": true,
+ "5.5_lightcurve_model_over_obs": [
+  [
+   0.5,
+   0.328
+  ],
+  [
+   1.0,
+   0.769
+  ],
+  [
+   1.5,
+   1.104
+  ],
+  [
+   5.0,
+   0.822
+  ],
+  [
+   10.0,
+   2.35
+  ]
+ ],
+ "5.5_own_lightcurve_ratio_code_ejecta": [
+  0.327,
+  0.768,
+  1.102,
+  0.819,
+  2.326
+ ],
+ "5.5_own_ratio_red_mass_halved_0p016": [
+  0.327,
+  0.767,
+  1.099,
+  0.732,
+  1.513
+ ],
+ "5.5_own_ratio_red_mass_doubled_0p064": [
+  0.328,
+  0.768,
+  1.104,
+  0.886,
+  3.089
+ ],
+ "5.5_own_ratio_blue_only": [
+  0.318,
+  0.74,
+  1.043,
+  0.364,
+  0.472
+ ],
+ "5.6_proxy_at_n0": 0.6887755102040817,
+ "5.6_code_comment_formula_at_n0": 0.696,
+ "5.6_lines_proxy": {
+  "222": "# Free mass m*/m=1 and NVG-Bridge8 density-dependent m*/m ~ 1 - 0.38*(n/n0)/(1+0.25*n/n0)",
+  "224": "m_star_ratio = 1.0 / (1.0 + 0.61 * (n_fm3 / 0.16) / (1.0 + 0.35 * (n_fm3 / 0.16)))"
+ },
+ "5.6_bridge8_winner_M_eff_over_M_N": 0.62,
+ "5.6_Mstar_table": [
+  {
+   "n_over_n0": 0.05,
+   "proxy": 0.9709,
+   "own_T0_PNM": 0.9761,
+   "own_T0_SNM": 0.9761,
+   "conv": [
+    1,
+    1,
+    "7.2e-15"
+   ],
+   "proxy_minus_PNM": -0.0052
+  },
+  {
+   "n_over_n0": 0.1,
+   "proxy": 0.9443,
+   "own_T0_PNM": 0.9532,
+   "own_T0_SNM": 0.9531,
+   "conv": [
+    1,
+    1,
+    "1.8e-14"
+   ],
+   "proxy_minus_PNM": -0.0089
+  },
+  {
+   "n_over_n0": 0.154,
+   "proxy": 0.9182,
+   "own_T0_PNM": 0.9294,
+   "own_T0_SNM": 0.9291,
+   "conv": [
+    1,
+    1,
+    "6.8e-14"
+   ],
+   "proxy_minus_PNM": -0.0113
+  },
+  {
+   "n_over_n0": 0.211,
+   "proxy": 0.893,
+   "own_T0_PNM": 0.9052,
+   "own_T0_SNM": 0.9047,
+   "conv": [
+    1,
+    1,
+    "8.0e-14"
+   ],
+   "proxy_minus_PNM": -0.0122
+  },
+  {
+   "n_over_n0": 0.3,
+   "proxy": 0.8579,
+   "own_T0_PNM": 0.869,
+   "own_T0_SNM": 0.868,
+   "conv": [
+    1,
+    1,
+    "5.0e-14"
+   ],
+   "proxy_minus_PNM": -0.0111
+  },
+  {
+   "n_over_n0": 0.4905,
+   "proxy": 0.7966,
+   "own_T0_PNM": 0.7966,
+   "own_T0_SNM": 0.7943,
+   "conv": [
+    1,
+    1,
+    "3.2e-14"
+   ],
+   "proxy_minus_PNM": -0.0
+  },
+  {
+   "n_over_n0": 0.6,
+   "proxy": 0.7678,
+   "own_T0_PNM": 0.7577,
+   "own_T0_SNM": 0.7543,
+   "conv": [
+    1,
+    1,
+    "1.8e-14"
+   ],
+   "proxy_minus_PNM": 0.0101
+  },
+  {
+   "n_over_n0": 0.7968,
+   "proxy": 0.7246,
+   "own_T0_PNM": 0.6918,
+   "own_T0_SNM": 0.6859,
+   "conv": [
+    1,
+    1,
+    "1.3e-14"
+   ],
+   "proxy_minus_PNM": 0.0328
+  },
+  {
+   "n_over_n0": 1.0,
+   "proxy": 0.6888,
+   "own_T0_PNM": 0.6294,
+   "own_T0_SNM": 0.62,
+   "conv": [
+    1,
+    1,
+    "1.1e-14"
+   ],
+   "proxy_minus_PNM": 0.0594
+  },
+  {
+   "n_over_n0": 1.5,
+   "proxy": 0.625,
+   "own_T0_PNM": 0.5007,
+   "own_T0_SNM": 0.4807,
+   "conv": [
+    1,
+    1,
+    "1.9e-14"
+   ],
+   "proxy_minus_PNM": 0.1243
+  }
+ ],
+ "5.6_bridge9A_beta_eq_Mstar": [
+  {
+   "n_over_n0": 0.49,
+   "x_p": 0.0263,
+   "M_eff_over_M_N": 0.7964,
+   "proxy": 0.7966,
+   "own_T0_same_xp": 0.7964
+  },
+  {
+   "n_over_n0": 0.593,
+   "x_p": 0.0316,
+   "M_eff_over_M_N": 0.7598,
+   "proxy": 0.7696,
+   "own_T0_same_xp": 0.7598
+  },
+  {
+   "n_over_n0": 0.695,
+   "x_p": 0.0363,
+   "M_eff_over_M_N": 0.7247,
+   "proxy": 0.7458,
+   "own_T0_same_xp": 0.7247
+  },
+  {
+   "n_over_n0": 0.797,
+   "x_p": 0.0405,
+   "M_eff_over_M_N": 0.6908,
+   "proxy": 0.7246,
+   "own_T0_same_xp": 0.6908
+  },
+  {
+   "n_over_n0": 0.899,
+   "x_p": 0.0458,
+   "M_eff_over_M_N": 0.6583,
+   "proxy": 0.7057,
+   "own_T0_same_xp": 0.6583
+  },
+  {
+   "n_over_n0": 1.001,
+   "x_p": 0.0514,
+   "M_eff_over_M_N": 0.6271,
+   "proxy": 0.6886,
+   "own_T0_same_xp": 0.6271
+  }
+ ],
+ "5.6_G_a": [
+  989.9980011814135,
+  0.8425463665496166
+ ],
+ "5.6_gap_table": [
+  {
+   "kF": 0.2,
+   "n_over_n0": 0.0017,
+   "proxy_M": 0.999,
+   "bridge8_PNM_M": 0.9992,
+   "gap_free_own": 0.407,
+   "gap_proxy_own": 0.406,
+   "gap_bridge8_PNM_M_own": 0.406,
+   "gap_proxy_stored": 0.406,
+   "gap_free_stored": 0.407
+  },
+  {
+   "kF": 0.4,
+   "n_over_n0": 0.0135,
+   "proxy_M": 0.9919,
+   "bridge8_PNM_M": 0.9934,
+   "gap_free_own": 1.371,
+   "gap_proxy_own": 1.351,
+   "gap_bridge8_PNM_M_own": 1.355,
+   "gap_proxy_stored": 1.351,
+   "gap_free_stored": 1.371
+  },
+  {
+   "kF": 0.6,
+   "n_over_n0": 0.0456,
+   "proxy_M": 0.9734,
+   "bridge8_PNM_M": 0.9782,
+   "gap_free_own": 2.117,
+   "gap_proxy_own": 2.035,
+   "gap_bridge8_PNM_M_own": 2.05,
+   "gap_proxy_stored": 2.035,
+   "gap_free_stored": 2.117
+  },
+  {
+   "kF": 0.8,
+   "n_over_n0": 0.1081,
+   "proxy_M": 0.9403,
+   "bridge8_PNM_M": 0.9496,
+   "gap_free_own": 2.159,
+   "gap_proxy_own": 1.949,
+   "gap_bridge8_PNM_M_own": 1.982,
+   "gap_proxy_stored": 1.949,
+   "gap_free_stored": 2.159
+  },
+  {
+   "kF": 0.85,
+   "n_over_n0": 0.1296,
+   "proxy_M": 0.9297,
+   "bridge8_PNM_M": 0.94,
+   "gap_free_own": 2.037,
+   "gap_proxy_own": 1.785,
+   "gap_bridge8_PNM_M_own": 1.823,
+   "gap_proxy_stored": 1.785,
+   "gap_free_stored": 2.037
+  },
+  {
+   "kF": 0.9,
+   "n_over_n0": 0.1539,
+   "proxy_M": 0.9182,
+   "bridge8_PNM_M": 0.9295,
+   "gap_free_own": 1.864,
+   "gap_proxy_own": 1.571,
+   "gap_bridge8_PNM_M_own": 1.612,
+   "gap_proxy_stored": 1.571,
+   "gap_free_stored": 1.864
+  },
+  {
+   "kF": 1.0,
+   "n_over_n0": 0.2111,
+   "proxy_M": 0.8929,
+   "bridge8_PNM_M": 0.9052,
+   "gap_free_own": 1.397,
+   "gap_proxy_own": 1.043,
+   "gap_bridge8_PNM_M_own": 1.083,
+   "gap_proxy_stored": 1.043,
+   "gap_free_stored": 1.397
+  },
+  {
+   "kF": 1.2,
+   "n_over_n0": 0.3648,
+   "proxy_M": 0.8352,
+   "bridge8_PNM_M": 0.8437,
+   "gap_free_own": 0.384,
+   "gap_proxy_own": 0.161,
+   "gap_bridge8_PNM_M_own": 0.17,
+   "gap_proxy_stored": 0.171,
+   "gap_free_stored": 0.384
+  },
+  {
+   "kF": 1.4,
+   "n_over_n0": 0.5792,
+   "proxy_M": 0.7729,
+   "bridge8_PNM_M": 0.7649,
+   "gap_free_own": 0.015,
+   "gap_proxy_own": 0.004,
+   "gap_bridge8_PNM_M_own": 0.004,
+   "gap_proxy_stored": 0.0,
+   "gap_free_stored": 0.0
+  },
+  {
+   "kF": 1.55,
+   "n_over_n0": 0.7861,
+   "proxy_M": 0.7267,
+   "bridge8_PNM_M": 0.6953,
+   "gap_free_own": 0.002,
+   "gap_proxy_own": 0.001,
+   "gap_bridge8_PNM_M_own": 0.001,
+   "gap_proxy_stored": 0.0,
+   "gap_free_stored": 0.0
+  }
+ ],
+ "5.6_f77_lines": {
+  "114": "# Thermodynamic spinodal crust-core point for Bridge8-Soft (J=32, L=52 MeV; Douchin-Haensel / Xu et al.):",
+  "115": "n_cc = 0.0785",
+  "117": "P_cc_mev_fm3 = 0.305",
+  "130": "R_km = 12.96",
+  "146": "u_to_n = lambda u: 0.020 + 0.085 * u",
+  "223": "R_cm = 12.96e5",
+  "268": "R_km = 12.96",
+  "277": "delta_R_cm = 1.25e5  # Bridge8-Soft crust thickness ~ 1.25 km"
+ },
+ "5.6_crust_compare": {
+  "f77_n_cc_fm3": 0.0785,
+  "f77_P_cc_MeV_fm3": 0.305,
+  "f77_I_crust_over_I": 0.05567621276926456,
+  "f77_delta_R_km": 1.25,
+  "f77_R_km": 12.96,
+  "b9A_winner_dynamical": {
+   "n_t_fm3": 0.07847775274497483,
+   "P_t_MeV_fm3": 0.4551276249550956
+  },
+  "b9A_winner_thermodynamical": {
+   "n_t_fm3": 0.08901577385975583,
+   "P_t_MeV_fm3": 0.6115748769598486
+  },
+  "b9A_winner_I_crust_over_I": 0.04929074138188953,
+  "b9A_winner_delta_R_km": 1.2650596485616532,
+  "b9A_winner_R_km": 12.95770390284362,
+  "b9A_all_survivors_P_t_dyn_range": [
+   0.37114452701690487,
+   0.4920885253947346
+  ],
+  "b9A_all_survivors_I_crust_range": [
+   0.038421581041560224,
+   0.051576993502388806
+  ],
+  "own_LP_formula_P0p305": 0.03822762680127176,
+  "own_LP_formula_P0p455_b9A_dyn": 0.04930034792623633,
+  "own_LP_formula_P0p612_b9A_thermo": 0.061559725339823616,
+  "ratio_P_f77_over_b9A_dyn": 0.670141699331242,
+  "pasta_density_map_max_n_fm3": 0.10500000000000001,
+  "pasta_phases_above_own_n_cc": [
+   "anti-rods/tubes (2D)",
+   "bubbles (3D)"
+  ]
+ },
+ "5.6_bridge8_soft_definitions": {
+  "f77_comment": "J=32, L=52 MeV (f77 line ~114)",
+  "f40_code": "J=31.5, L=48 MeV (nvg_frontier40 line 663)"
+ }
+}

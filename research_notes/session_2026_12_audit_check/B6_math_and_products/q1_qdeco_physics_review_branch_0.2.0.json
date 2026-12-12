@@ -1,0 +1,270 @@
+{
+  "label": "review_branch_0.2.0",
+  "package_version": "0.2.0",
+  "DP": {
+    "rows": [
+      {
+        "u": 0.001,
+        "pkg_J": 3.002308711912543e-40,
+        "own_J": 3.002308710600003e-40,
+        "rel_diff": 4.3717673925414147e-10
+      },
+      {
+        "u": 0.1,
+        "pkg_J": 2.8908437304375004e-36,
+        "own_J": 2.8908437304373938e-36,
+        "rel_diff": 3.68594044175552e-14
+      },
+      {
+        "u": 0.5,
+        "pkg_J": 6.11245951171875e-35,
+        "own_J": 6.112459511718719e-35,
+        "rel_diff": 5.10702591327572e-15
+      },
+      {
+        "u": 1.0,
+        "pkg_J": 1.9146898124999997e-34,
+        "own_J": 1.9146898125000003e-34,
+        "rel_diff": -3.3306690738754696e-16
+      },
+      {
+        "u": 1.9,
+        "pkg_J": 4.046790400633125e-34,
+        "own_J": 4.046790400633125e-34,
+        "rel_diff": 0.0
+      },
+      {
+        "u": 2.0,
+        "pkg_J": 4.204808999999999e-34,
+        "own_J": 4.204809000000001e-34,
+        "rel_diff": -4.440892098500626e-16
+      },
+      {
+        "u": 2.5,
+        "pkg_J": 4.805495999999999e-34,
+        "own_J": 4.805495999999998e-34,
+        "rel_diff": 4.440892098500626e-16
+      },
+      {
+        "u": 10.0,
+        "pkg_J": 6.607556999999998e-34,
+        "own_J": 6.607556999999996e-34,
+        "rel_diff": 4.440892098500626e-16
+      },
+      {
+        "u": 1000.0,
+        "pkg_J": 7.20223713e-34,
+        "own_J": 7.202237130000842e-34,
+        "rel_diff": -1.170175067954915e-13
+      }
+    ],
+    "max_abs_rel_diff": 4.3717673925414147e-10,
+    "limit_u_to_inf_over_(6/5 G m^2/R)": 0.9999999991666668
+  },
+  "CSL_n_integration_warnings": 13,
+  "CSL_warning_examples": [
+    "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance fr"
+  ],
+  "CSL": {
+    "n_grid": 63,
+    "max_abs_rel_diff": 4.846280361459065e-07,
+    "n_points_rel_diff_gt_1e-3": 0,
+    "worst": []
+  },
+  "CSL_monte_carlo": {
+    "R/rc": 3,
+    "dx/rc": 2,
+    "F_MC": 0.049543617261953804,
+    "MC_stderr": 0.00015485798856175833,
+    "F_own": 0.04960599598509233,
+    "F_pkg": 0.04960599598509233
+  },
+  "CSL_limits": {
+    "point(R=1e-3rc,dx=rc)": [
+      0.22119911162882092,
+      0.22119921692859512
+    ],
+    "big(R=30rc,dx=300rc)_vs_6sqrt(pi)(rc/R)^3": [
+      0.00037167287221768656,
+      0.00039387863353455914
+    ],
+    "small_dx(R=5rc,dx=1e-5rc)_vs_f(R/rc)*dx^2/4rc^2": [
+      2.2080000000359978e-13,
+      2.208000000035998e-13
+    ]
+  },
+  "gas": {
+    "small_dx_pkg/own": 0.9999997801083598,
+    "saturation_pkg/own": 0.9999999999999999,
+    "thermal_wavelength_He_4K_m": 4.3645544267286516e-10,
+    "note": "saturation uses geometric pi a^2; quantum total cross-section for dx >> a is 2 pi a^2 (factor 2 not included)"
+  },
+  "blackbody": {
+    "pkg_tuple": [
+      2.390702378995174e-14,
+      0.7691131959218643
+    ],
+    "own_scatter": 2.390702378995175e-14,
+    "own_emit_Tint": 0.7691131927715769,
+    "own_absorb_Tenv": 3.150287637592376e-09,
+    "scatter_pkg/own": 0.9999999999999996,
+    "emit(+absorb)_pkg/own": 0.9999999999999997,
+    "hbar_c/kT_4K_mm": 0.5724711298019195,
+    "hbar_c/kT_300K_um": 7.632948397358928
+  },
+  "optical": {
+    "pkg/own_rayleigh_small_sphere": 1.0000000000000002,
+    "kR_for_R=200nm": 1.1810498697705987,
+    "exact_small_dx_coefficient": {
+      "dx_parallel_polarisation": 0.1,
+      "dx_perp_both": 0.2,
+      "dx_parallel_beam": 0.7000000000000001,
+      "package_uses": 0.5
+    }
+  },
+  "magnetic": {
+    "t_wall=inf": {
+      "own_one_sided_S_dBz/dx": 4.163939285362672e-22,
+      "analytic_mu0^2 sigma kT geom/(32pi)": 4.1639392853626504e-22,
+      "own_one_sided_S_dBz/dz": 8.3278785707254145e-22,
+      "analytic_mu0^2 sigma kT geom/(16pi)": 8.327878570725301e-22,
+      "pkg_rate_Hz": 4.5866355794862136e-07,
+      "own_rate_dx_parallel_wall_Hz": 4.5866355794862374e-07,
+      "own_rate_dx_normal_to_wall_Hz": 9.173271158972553e-07,
+      "pkg/own_parallel": 0.9999999999999948,
+      "pkg/own_normal": 0.4999999999999931
+    },
+    "t_wall=0.001": {
+      "own_one_sided_S_dBz/dx": 1.7542521989259292e-22,
+      "analytic_mu0^2 sigma kT geom/(32pi)": 1.7542521989259308e-22,
+      "own_one_sided_S_dBz/dz": 3.5085043978518654e-22,
+      "analytic_mu0^2 sigma kT geom/(16pi)": 3.5085043978518616e-22,
+      "pkg_rate_Hz": 1.932332582098358e-07,
+      "own_rate_dx_parallel_wall_Hz": 1.932332582098356e-07,
+      "own_rate_dx_normal_to_wall_Hz": 3.86466516419672e-07,
+      "pkg/own_parallel": 1.0000000000000009,
+      "pkg/own_normal": 0.49999999999999944
+    },
+    "meissner_chi=-1: rate/(rate at chi=-1e-6 scaled by chi^2)": 2.2499985000002507,
+    "expected_with_demagnetisation_(3/2)^2": 2.25
+  },
+  "seismic": {
+    "pkg/own_(m w^2 dx/hbar)^2 Sx/4": 1.0,
+    "simulated_coherence_at_t=2": 0.3626335219023917,
+    "exp(-S t/4)": 0.36787944117144233
+  },
+  "presets": [
+    {
+      "name": "Vienna_Optical_SiO2_200nm_Trap",
+      "Gamma_DP_Hz": 0.001750128284821249,
+      "Gamma_CSL_GRW_Hz": 9042.244677772835,
+      "channels_5source": {
+        "gas_Hz": 3315.9268191826595,
+        "blackbody_Hz": 0.7691131959218882,
+        "optical_recoil_Hz": 40222476794351.13,
+        "magnetic_johnson_Hz": 0.0,
+        "seismic_trap_Hz": 190418752.10808933
+      },
+      "Gamma_env_total_Hz": 40222667216419.94,
+      "dominant_bottleneck_channel": "optical_recoil_Hz",
+      "SNR_DP": 4.351099531526843e-17
+    },
+    {
+      "name": "Ground_Laserless_Diamond_1um_FreeFall_NbShield",
+      "Gamma_DP_Hz": 43.732835203651646,
+      "Gamma_CSL_GRW_Hz": 43411158.753353864,
+      "channels_5source": {
+        "gas_Hz": 8.279879702605676,
+        "blackbody_Hz": 1.284551217393329e-06,
+        "optical_recoil_Hz": 0.0,
+        "magnetic_johnson_Hz": 4.586635579486214e-13,
+        "seismic_trap_Hz": 0.0
+      },
+      "Gamma_env_total_Hz": 8.279880987157352,
+      "dominant_bottleneck_channel": "gas_Hz",
+      "SNR_DP": 5.281819300480791
+    },
+    {
+      "name": "Ground_Meissner_Nb_1um_FreeFall_NbShield",
+      "Gamma_DP_Hz": 259.96723720115773,
+      "Gamma_CSL_GRW_Hz": 258055050.6788989,
+      "channels_5source": {
+        "gas_Hz": 8.279879702605676,
+        "blackbody_Hz": 4.311407027942066e-07,
+        "optical_recoil_Hz": 0.0,
+        "magnetic_johnson_Hz": 0.0023400874320473716,
+        "seismic_trap_Hz": 0.0
+      },
+      "Gamma_env_total_Hz": 8.282220221178427,
+      "dominant_bottleneck_channel": "gas_Hz",
+      "SNR_DP": 31.388592703246008
+    },
+    {
+      "name": "Space_MAQRO_Diamond_500nm_1e16mbar",
+      "Gamma_DP_Hz": 0.17129846062553855,
+      "Gamma_CSL_GRW_Hz": 564594.3448912943,
+      "channels_5source": {
+        "gas_Hz": 0.020705908700547927,
+        "blackbody_Hz": 9.562717127013887e-23,
+        "optical_recoil_Hz": 0.0,
+        "magnetic_johnson_Hz": 0.0,
+        "seismic_trap_Hz": 0.0
+      },
+      "Gamma_env_total_Hz": 0.020705908700547927,
+      "dominant_bottleneck_channel": "gas_Hz",
+      "SNR_DP": 8.272926491799202
+    },
+    {
+      "name": "Space_MAQRO_Diamond_1um_1e16mbar",
+      "Gamma_DP_Hz": 43.732835203651646,
+      "Gamma_CSL_GRW_Hz": 43411158.753353864,
+      "channels_5source": {
+        "gas_Hz": 0.08279879702605678,
+        "blackbody_Hz": 3.4000772343021233e-20,
+        "optical_recoil_Hz": 0.0,
+        "magnetic_johnson_Hz": 0.0,
+        "seismic_trap_Hz": 0.0
+      },
+      "Gamma_env_total_Hz": 0.08279879702605678,
+      "dominant_bottleneck_channel": "gas_Hz",
+      "SNR_DP": 528.1820119909341
+    }
+  ],
+  "hardware": [
+    {
+      "platform": "Superconducting_Transmon_Qubit",
+      "Gamma_DP_Hz": 3.1632730128153176e-15,
+      "T2_DP_limit_s": 316128262071821.1,
+      "lab_T2_s": 0.0005,
+      "DP_dominant_over_lab": false
+    },
+    {
+      "platform": "Trapped_171Yb_Ion",
+      "Gamma_DP_Hz": 6.125583797739369e-12,
+      "T2_DP_limit_s": 163249746149.75433,
+      "lab_T2_s": 10.0,
+      "DP_dominant_over_lab": false
+    },
+    {
+      "platform": "Optical_SiO2_100nm_Sphere",
+      "Gamma_DP_Hz": 0.0007499516297048928,
+      "T2_DP_limit_s": 1333.419330515358,
+      "lab_T2_s": 0.01,
+      "DP_dominant_over_lab": false
+    },
+    {
+      "platform": "Cryo_Meissner_Nb_1um_Sphere",
+      "Gamma_DP_Hz": 259.96723720115773,
+      "T2_DP_limit_s": 0.0038466385640211227,
+      "lab_T2_s": 0.1,
+      "DP_dominant_over_lab": true
+    },
+    {
+      "platform": "Cryo_10um_Nb_Membrane",
+      "Gamma_DP_Hz": 231.54187769136703,
+      "T2_DP_limit_s": 0.00431887315577939,
+      "lab_T2_s": 0.001,
+      "DP_dominant_over_lab": false
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+ "blocks": "B5_z120_hades_pairing + B6_math_and_products",
+ "overall": "CONFIRMED_WITH_CAVEAT",
+ "per_claim": {
+  "5.1": {"checker": "PARTLY_TRUE", "verifier": "PARTLY_TRUE", "evidence": "v51_z120.json (own model, no repo imports): RMS 1.688/1.145/1.110/1.192; LD restored 0.930; Slater 0.5789 -> 0.688; scan min all c172=1.1, min train 1.7"},
+  "5.2": {"checker": "TRUE", "verifier": "TRUE", "evidence": "v52_rho_pole.json (algebraic field solve): 1907 MeV at 2.8 n0, 2333 MeV at 4 n0, 11/16 steps above 950 MeV"},
+  "5.3": {"checker": "TRUE", "verifier": "TRUE", "evidence": "v53_nnls_zero.json, v53b_star_and_vacpole.json (own subset solver): A_Dalitz=0, chi2 6.931 with and without Dalitz; STAR 19.6 A_hadronic=0, chi2 2.6768 = fit without hadronic model"},
+  "5.4": {"checker": "TRUE", "verifier": "TRUE", "evidence": "v54_spin.json: mean 0.351168 at c_flu=3.20e-5, exact 3.2058e-5; f115 imports read"},
+  "5.5": {"checker": "TRUE", "verifier": "TRUE", "evidence": "read f72:169-176, 255-265, 325-326; arXiv:1710.11576 abstract fetched"},
+  "5.6": {"checker": "PARTLY_TRUE", "verifier": "PARTLY_TRUE", "evidence": "v56_mstar.json: SNM 0.6200, PNM 0.6294, proxy 0.6888 at n0; |diff| <= 0.012 below 0.5 n0; Lattimer-Prakash 5.57% truncated, 3.82% full, 4.93% at P=0.455"},
+  "6.1": {"checker": "TRUE", "verifier": "TRUE", "evidence": "grep Paper38: 1 theorem, 1 proposition, 0 proofs; SEC formula rederived by hand"},
+  "6.2": {"checker": "TRUE", "verifier": "TRUE", "evidence": "v62_born.json (own generator, eigen-propagation): corr 0.98822 at T=15 for Born; non-Born targets attract the same way"},
+  "6.3": {"checker": "TRUE", "verifier": "TRUE", "evidence": "v63_64_f119.json: min Hessian eigenvalue +6.12e5 (vacuum), -7.75e5 (W=0), -1.94e5 (W=0.5W0); 88% of a random box non-convex"},
+  "6.4": {"checker": "PARTLY_TRUE", "verifier": "PARTLY_TRUE", "evidence": "v63_64_f119.json (Bessel basis): 0.106314 at beta=20, 0.2364 at beta=4; continuum 0.1632 -> 0.0501 GeV, excess over massless -> 5e-5"},
+  "6.5": {"checker": "PARTLY_TRUE", "verifier": "PARTLY_TRUE", "evidence": "v65_f122_seeds.json: 300 new seeds, gate 300/300; none beats 0.00097%; jump 61.4 Hz at -0.018%"},
+  "6.6": {"checker": "FALSE", "verifier": "FALSE", "evidence": "tests 32 passed 1 skipped on v0.3.1; analytic gradient-noise coefficients 1/(64 pi) and 1/(32 pi) vs package 3/(16 pi): factors 12 and 6; no demagnetisation factor (2.25); MODELS.md says v0.2.0; PyPI has only 0.3.0"},
+  "6.7": {"checker": "TRUE", "verifier": "TRUE", "evidence": "PyPI JSON: 0.2.0 uploaded 2026-12-12T06:25:59Z; sdist sha256 e5d439ad...9284; echoes.py:150 correct prefactor; v67_regbh.json reproduces both spin columns"},
+  "6.8a": {"checker": "PARTLY_TRUE", "verifier": "PARTLY_TRUE", "evidence": "43 tex, 625 py in verification/"},
+  "6.8b": {"checker": "PARTLY_TRUE", "verifier": "PARTLY_TRUE", "evidence": "LLG trace identity rederived analytically: exact up to relative alpha^2 omega^2/(omega_x+omega_y)^2; haloscope half not rechecked here"}
+ },
+ "checker_errors_found": [
+  "5.1: checker wrote '7 held-out'; the N>=175 set has 8 nuclei (10 train + 8 test)",
+  "5.1: checker wrote 'best of {3.6,1.5,0.5,0.0}'; f97 selects among 6 configurations (two more with beta4)",
+  "5.3: checker did not say that Paper36 table (tex:88, :125) does print the unweighted row 26.70 vs 22.28 and the STAR 19.6 controls 2.64 and 1.54; the facts are in the table, the wording hides them",
+  "6.4: verdict PARTLY_TRUE is a technicality; the mass-induced part of the gap does go to zero"
+ ],
+ "hygiene": "git status --short: no tracked file modified; all untracked files are under research_notes/session_2026_12_audit_check/; /home/user/qdeco-bench clean"
+}

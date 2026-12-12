@@ -1,0 +1,149 @@
+{
+  "evidence_weight": 0.0,
+  "f27e_reference_sha256": "f9c38f953a7a32a3abafd714e78b5efeff92e2856ec8bdefaa87b901a0c7647d",
+  "frontier_id": "FRONTIER33_COSMIC_BIREFRINGENCE_AND_C6_ONELOOP",
+  "gates": {
+    "G1_zero_CS_and_uncoupled_xi0_negative_controls_pass": true,
+    "G2_natural_O0p1_CS_coupling_reproduces_0p30deg_birefringence": true,
+    "G3_sharp_tomographic_null_reio_signal_below_2pct": true,
+    "G4_qcd_theta_axion_washout_null_verified": true,
+    "G5_honest_weak_1loop_null_and_2pi_within_15pct_of_fit": true,
+    "all_gates_passed": true
+  },
+  "honest_caveats": [
+    "Strict SPEC-v2 zero-evidence audit (evidence_weight = 0.0, observed_likelihood = None).",
+    "Ricci-triggered scalar excursion Delta_phi(z_* -> 0) ~ 0.065 M_Pl explains Planck PR4 + ACT beta_CB = 0.30 deg via natural Chern-Simons coupling c_{phi gamma} ~ 0.16, and sharply predicts near-zero reionization birefringence (|beta_reio / beta_rec| < 0.01) for LiteBIRD & Simons Observatory.",
+    "Frontier 14's 52.95 ueV QCD-like theta-axion is strictly an HONEST NULL for cosmic birefringence because m_theta / H(z_*) ~ 10^24 washes out isotropic EB rotation.",
+    "Part B proves weak-coupling 1-loop 1/(16 pi^2) = 0.00633 is ~900x too small to generate V_0; c_6 = 2*pi = 6.283 lies within ~9.3% of the unconstrained 27D fit (5.75), consistent with non-perturbative O(3) NDA scaling, though a rigorous lattice/non-perturbative derivation of c_6 remains open."
+  ],
+  "observed_likelihood": null,
+  "part_a_cosmic_birefringence": {
+    "negative_control_xi_0": {
+      "Delta_phi_rec_MPl": 2.451616864040249,
+      "Delta_phi_reio_MPl": 0.0006616670040140438,
+      "abs_beta_reio_over_beta_rec": 0.0002698900524462948,
+      "c_phi_gamma_1sigma_band": [
+        0.002705255969992205,
+        0.005837657619456864
+      ],
+      "f_at_z100": 0.9999862767360412,
+      "f_peak": 1.30717977465998,
+      "label": "NegCtrl_xi_0_uncoupled",
+      "phi_z0_MPl": -1.8687735393056262,
+      "phi_z1090_MPl": 0.5828433247346231,
+      "phi_z8_MPl": -1.8681118723016121,
+      "predicted_beta_reio_deg": 8.096701573388845e-05,
+      "required_c_phi_gamma_for_0p30deg": 0.004271456794724534,
+      "v0_fac": 0.3131300136257056,
+      "xi": 0.0,
+      "zero_CS_coupling_control_deg": 0.0
+    },
+    "nvg_27d_free_v0": {
+      "Delta_phi_rec_MPl": 0.06478800906006932,
+      "Delta_phi_reio_MPl": -0.00029378548759069484,
+      "abs_beta_reio_over_beta_rec": 0.004534565760746044,
+      "c_phi_gamma_1sigma_band": [
+        0.1023684977173669,
+        0.2209004424427391
+      ],
+      "f_at_z100": 0.0005612601163695172,
+      "f_peak": 0.07794318320830555,
+      "label": "NVG_27D_free_v0",
+      "phi_z0_MPl": 0.0002679668267625124,
+      "phi_z1090_MPl": 0.06505597588683183,
+      "phi_z8_MPl": -2.581866082818242e-05,
+      "predicted_beta_reio_deg": -0.0013603697282238132,
+      "required_c_phi_gamma_for_0p30deg": 0.161634470080053,
+      "v0_fac": 0.2894976284330355,
+      "xi": 0.7,
+      "zero_CS_coupling_control_deg": 0.0
+    },
+    "nvg_27e_c6_2pi": {
+      "Delta_phi_rec_MPl": 0.0717127288207728,
+      "Delta_phi_reio_MPl": -0.0013717532344526859,
+      "abs_beta_reio_over_beta_rec": 0.019128448422051043,
+      "c_phi_gamma_1sigma_band": [
+        0.09248359763514269,
+        0.19956986858109738
+      ],
+      "f_at_z100": 0.0006854112360308278,
+      "f_peak": 0.081160826495887,
+      "label": "NVG_27E_c6_2pi",
+      "phi_z0_MPl": -0.00011162745149238804,
+      "phi_z1090_MPl": 0.07160110136928041,
+      "phi_z8_MPl": -0.0014833806859450738,
+      "predicted_beta_reio_deg": -0.005738534526615313,
+      "required_c_phi_gamma_for_0p30deg": 0.14602673310812003,
+      "v0_fac": 0.3131300136257056,
+      "xi": 0.7,
+      "zero_CS_coupling_control_deg": 0.0
+    },
+    "observed_beta_CB_deg": [
+      0.3,
+      0.11
+    ],
+    "qcd_theta_washout_negative_control": {
+      "H_at_z1090_eV": 3.462672641766976e-29,
+      "explains_cosmic_birefringence": false,
+      "m_theta_eV": 5.295e-05,
+      "m_theta_over_H_recomb": 1.5291656323879353e+24,
+      "reason": "m_theta / H(z_*) >> 10^20 implies ultra-rapid oscillations during recombination, washing out net rotation beta."
+    }
+  },
+  "part_b_c6_one_loop_topological_audit": {
+    "M_Pl_red_GeV": 2.43536e+18,
+    "V0_27D_fit_eV4": 0.38530517159334193,
+    "V_dim6_base_eV4": 0.06773804305399714,
+    "W0_GeV": 0.8590000000000001,
+    "c6_2pi": 6.283185307179586,
+    "c6_fit_27D": 5.688165087470822,
+    "candidates": [
+      {
+        "c6": 0.006332573977646111,
+        "name": "Weak 1-loop 1/(16 pi^2)",
+        "ratio_to_fit": 0.0011132894141196274,
+        "viable": false
+      },
+      {
+        "c6": 1.0,
+        "name": "Bare dim-6 (c6 = 1)",
+        "ratio_to_fit": 0.17580361762050029,
+        "viable": false
+      },
+      {
+        "c6": 3.0,
+        "name": "O(3) triplet dof (c6 = 3)",
+        "ratio_to_fit": 0.5274108528615009,
+        "viable": false
+      },
+      {
+        "c6": 5.688165087470822,
+        "name": "Empirical 27D best fit",
+        "ratio_to_fit": 1.0,
+        "viable": true
+      },
+      {
+        "c6": 6.283185307179586,
+        "name": "S^1 / 1-loop wind (c6 = 2*pi)",
+        "ratio_to_fit": 1.1046067071821457,
+        "viable": true
+      },
+      {
+        "c6": 12.566370614359172,
+        "name": "4*pi strong coupling",
+        "ratio_to_fit": 2.2092134143642914,
+        "viable": false
+      }
+    ],
+    "delta_chi2_27E_2pi_vs_27D_free": 0.7506696347824686,
+    "first_principles_nonperturbative_derivation_closed": false,
+    "rel_diff_2pi_vs_27D_fit": 0.10460670718214561,
+    "strong_O3_NDA_g_eff": 7.255197456936871,
+    "strong_O3_NDA_loop_factor": 0.33333333333333337,
+    "weak_1loop_1_over_16pi2": 0.006332573977646111,
+    "weak_1loop_deficit_factor": 898.2390269027978
+  },
+  "schema_version": "nvg_frontier33_cosmic_birefringence_and_c6_oneloop_audit.v1",
+  "source_sha256": "0751180558e41bee2d9d5deed09bbcf5df464fa36c89f1bc9b0d5e2142dee01e",
+  "status": "PASS_BIREFRINGENCE_TOMOGRAPHY_AND_HONEST_C6_AUDIT_ZERO_EVIDENCE"
+}

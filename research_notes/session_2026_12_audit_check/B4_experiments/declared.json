@@ -1,0 +1,25 @@
+{
+  "block": "B4_experiments",
+  "written_before_any_check": true,
+  "rule": {
+    "TRUE": "reproduced from repo code/results or by own independent recomputation, or read at a stated file:line",
+    "PARTLY_TRUE": "number is right but conclusion is wider than the evidence, or only part reproduces",
+    "FALSE": "contradicted by code or by recomputation",
+    "NOT_CHECKABLE": "needed file, data or tool is absent in this checkout (stated which)"
+  },
+  "numeric_claims": "for each number: value obtained and how (ran repo script copy / own code / read stored JSON / read in tex at file:line)",
+  "preference": "own short independent computation for decisive numbers over stored JSON",
+  "judgements": "words like fatal/strong/survives/forbidden are not facts by themselves; reported separately as (a) correctness established, (b) novelty known or not checked, (c) weaknesses recorded elsewhere in repo",
+  "hygiene": "repo scripts are run only as copies inside this output dir; tracked files are not changed; git status checked at the end",
+  "claims": [
+    "4.1 FMR transfer matrix uses mu_r=1; Polder mu_eff=1.08-154.2i; delta_FMR=0.11 mm vs 444.6 m; >118 dB per 1.5 mm slab; fatal or partial",
+    "4.2 67-cell combiner simulated with N_slabs=1, no waveguides, no phase errors",
+    "4.3 sphere control wrong (sphere also 99.5% sidereal modulation); stack 1.01 m vs 0.30 m magnet",
+    "4.4 frequency 12.82 GHz comes from theta-seesaw",
+    "4.5 LLG trace identity chi''_xx+chi''_yy = 2 mu0 M_s/DeltaH_T; in-plane enhancement 63-72%",
+    "4.6 theta-seesaw forbidden in QFT (B-L); f_a=1.07e11 GeV inverted from m3",
+    "4.7 fringe spacing 1.85 fm after 0.1 s; 1 micron needs 1.7 yr; no protocol faster than 3.85 ms",
+    "4.8 required seismic 9.3e-14 m s^-2 Hz^-1/2 is 1e4-1e5 quieter than Earth",
+    "4.9 stale text numbers vs JSON (x3-1900); GRW vs Adler 1e8; niobium given eps_r=2.1 of fused silica"
+  ]
+}

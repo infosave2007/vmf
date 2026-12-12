@@ -1,0 +1,32 @@
+{
+ "scope": "adversarial re-check of checker outputs for B3_cosmology_data and B4_experiments",
+ "overturned_checker_verdicts": 0,
+ "label_changes": {"3.1a": "checker TRUE -> verifier PARTLY_TRUE (Pantheon+ is a 40-bin compression, ACT upstream not verifiable here); substance agreed"},
+ "verdicts": {
+  "3.1a": "PARTLY_TRUE", "3.1b": "PARTLY_TRUE", "3.2a": "TRUE", "3.2b": "PARTLY_TRUE", "3.2c": "PARTLY_TRUE",
+  "3.3": "PARTLY_TRUE", "3.4": "PARTLY_TRUE", "3.5a": "TRUE", "3.5b": "TRUE", "3.5c": "TRUE", "3.5d": "PARTLY_TRUE",
+  "3.6": "TRUE", "3.7a": "TRUE", "3.7b": "PARTLY_TRUE",
+  "4.1": "PARTLY_TRUE", "4.2": "TRUE", "4.3a": "TRUE", "4.3b": "PARTLY_TRUE", "4.4": "TRUE", "4.5": "PARTLY_TRUE",
+  "4.6": "TRUE", "4.7": "TRUE", "4.8": "TRUE", "4.9": "TRUE"
+ },
+ "own_numbers": {
+  "3.1a": "DESI DR2 mean+cov re-downloaded: sha256 match 2/2, 13 values identical",
+  "3.2a": "E_inj/E_bind = 4.78e-12 (t_dyn), 6.8e-11 (Hubble time); A_grav = 2.18e-14",
+  "3.2b": "Omega h2 = 11846 (eta used as n_B/s, c_B=1) vs 1683 (n_B/s = eta/7.04); x1.4e4 (c_B=1) .. x1.4e5 (c_B=0.1)",
+  "3.2c": "f_Edd = 2.124 / 2.412 (z_start=30), 1.64 / 1.90 (early start), 2.03 / 2.30 (Planck cosmology)",
+  "3.3": "ratio 1.88% (c6=2pi), 0.449% (free V0) at z=8; 0.5-3.9% and 0.45-6.1% over z_reio 5-30; envelope 2.74%; quintessence m<=5H0: 99.3-99.8%",
+  "3.4": "thermal baseline chi2 4.84 (20 bins, total err, free T=75 MeV), 13.93 stat-only; stored NVG 10.14 / 44.13",
+  "3.5": "index 0.8229; ratio 0.9291 / 0.9029 / 0.8667 for a_ini 0.005 / 1e-3 / 1e-4; A*a: 0.989; printed 2/a: 0.943",
+  "3.6": "hbar c/(k_B T) = 7.387 um (310 K), 7.633 um (300 K); Wien 9.348 um; ratio 1.2655",
+  "3.7a": "stored f80 JSON: -10.887 (hard-wired) vs +10.430 (raw) with SH0ES; +10.272 / +31.589 without",
+  "3.7b": "DESI DR2 13x13: LCDM 10.283, f19 pair 7.946, free CPL 5.62; f109 hand-typed r_d: 18.344 / 13.905; CAMB r_drag(LCDM)=147.389 -> 14.2-14.8; model at stored r_d 139.406 -> 14.85; f19 pair at model point 21.74",
+  "4.1": "mu_eff = 1.096 - 154.20i (YIG), 1.123 - 162.17i (LiZn); depth 0.1099 / 0.1151 mm; 118.6 / 113.2 dB; eddy 444.6 m; closed-form 1D emission: 1.00 / 0.61 / 0.25 / 0.084 of matched maximum at 0.05 / 0.2 / 0.5 / 1.5 mm; |h_rad| -> 0.81 a",
+  "4.3a": "magnetised sphere contrast 0.99452; slab 0.99525 / 0.99635; daily mean 0.3060 / 0.2848 / 0.2697",
+  "4.4": "f_a = 1.0703e11 GeV, m_theta = 53.17 ueV, 12.857 GHz (script inputs); 12.802 GHz for Paper9 m3",
+  "4.5": "sum = 245.00027-245.00029 (rel 1.1e-6..1.2e-6), 225.0009-225.0011 (3.9e-6..4.8e-6); share 0.6294 / 0.7207; gain +25.9% / +44.1%",
+  "4.7": "m = 3.590e-14 kg; fringe 1.846 fm; 1 um after 5.418e7 s = 1.717 yr; Gamma_DP = 259.97 Hz, tau = 3.847 ms",
+  "4.8": "limit 9.290e-14 m s^-2 Hz^-1/2; reference displacement 2.94 fm",
+  "4.9": "stored JSON vs tex: Johnson Cu 5258 vs 9.98e6 (x1898); shielded 5.26e-5 vs 0.100 (x1902); CSL 2.58e8 vs 8.46e7; SNR 31.40 vs 31.02"
+ },
+ "hygiene": "git status --short: 0 tracked files modified; untracked files only under research_notes/session_2026_12_audit_check/"
+}

@@ -1,0 +1,367 @@
+{
+  "best_viable_model": "Bridge8Soft_Delta1232_pure_vis",
+  "dataset_2024_2025": [
+    {
+      "M_Msun": 1.34,
+      "name": "PSR_J0030+0451",
+      "qty": "R_km",
+      "sig_hi": 1.14,
+      "sig_lo": 1.19,
+      "val": 12.71
+    },
+    {
+      "M_Msun": 2.07,
+      "name": "PSR_J0740+6620",
+      "qty": "R_km",
+      "sig_hi": 1.28,
+      "sig_lo": 0.88,
+      "val": 12.49
+    },
+    {
+      "M_Msun": 1.418,
+      "name": "PSR_J0437-4715_2024",
+      "qty": "R_km",
+      "sig_hi": 0.95,
+      "sig_lo": 0.63,
+      "val": 11.36
+    },
+    {
+      "M_Msun": 1.44,
+      "name": "PSR_J0614-3329_2025",
+      "qty": "R_km",
+      "sig_hi": 1.01,
+      "sig_lo": 0.86,
+      "val": 10.29
+    },
+    {
+      "M_Msun": 1.4,
+      "name": "GW170817_Tidal",
+      "qty": "Lambda_1.4",
+      "sig_hi": 390.0,
+      "sig_lo": 120.0,
+      "val": 190.0
+    }
+  ],
+  "evidence_weight": 0.0,
+  "frontier_id": "FRONTIER103_NICER_2024_2025_DARK_CORE_BAYES",
+  "gates": {
+    "G1_negative_controls_zero_dm_matches_single_fluid_and_inf_err_chi2_zero": true,
+    "G2_j0437_and_j0614_pressure_pure_b5_while_bridge8_delta_improves_chi2": true,
+    "G3_frozen_dark_halo_GD3000_vs_compact_core_tradeoff_verified": true,
+    "G4_winning_viable_branch_achieves_delta_lnB_gt_2_over_b5": true,
+    "all_gates_passed": true
+  },
+  "honest_verdict": [
+    "Honest 2024-2025 NICER crash-test: pure baryonic NVG b5 (R_1.4=12.95 km, Lambda_1.4=575.3) suffers chi2 = 10.73 across the 5-target set, pushed mainly by compact PSR J0614-3329 (10.29 km -> z=+2.62 sigma) and PSR J0437-4715 (z=+1.67 sigma).",
+    "Softening visible EOS with Bridge8-Soft + Delta(1232) drops chi2 to 6.40 (R_1.4=12.24 km, Lambda_1.4=428.0), and best viable branch 'Bridge8Soft_Delta1232_pure_vis' achieves chi2 = 6.40 (Delta ln B = +2.17 over b5, M_max = 2.08 M_sun). While zero-repulsion dark cores (G_D=0, f=10%) shrink R_1.4 even further to 11.38 km, they reduce M_max to 1.78 M_sun."
+  ],
+  "models": {
+    "Bridge8Soft_Delta1232_pure_vis": {
+      "G_D_GeV_inv2": 3000.0,
+      "M_max_Msun": 2.0844248721488037,
+      "R_dark_1p4_km": 0.0,
+      "R_vis_1p4_km": 12.24273539144751,
+      "chi2_total": 6.396802832170345,
+      "delta_lnB_vs_b5": 2.1660890110983027,
+      "f_DM": 0.0,
+      "halo_at_1p4": false,
+      "per_observable": {
+        "GW170817_Tidal": {
+          "obs": 190.0,
+          "pred": 427.9558279081323,
+          "z_asym": 0.6101431484823905
+        },
+        "PSR_J0030+0451": {
+          "obs": 12.71,
+          "pred": 12.23840570718114,
+          "z_asym": -0.39629772505786587
+        },
+        "PSR_J0437-4715_2024": {
+          "obs": 11.36,
+          "pred": 12.244034296727422,
+          "z_asym": 0.9305624176078136
+        },
+        "PSR_J0614-3329_2025": {
+          "obs": 10.29,
+          "pred": 12.244465714947129,
+          "z_asym": 1.935114569254584
+        },
+        "PSR_J0740+6620": {
+          "obs": 12.49,
+          "pred": 11.503433466103049,
+          "z_asym": -1.1210983339738083
+        }
+      },
+      "supports_2Msun_J0740": true
+    },
+    "Compact_DarkCore_GD0_f10pct": {
+      "G_D_GeV_inv2": 0.0,
+      "M_max_Msun": 1.7758057734974813,
+      "R_dark_1p4_km": 6.236923618893987,
+      "R_vis_1p4_km": 11.377928888174806,
+      "chi2_total": 31.012497396791836,
+      "delta_lnB_vs_b5": -10.141758271212442,
+      "f_DM": 0.1,
+      "halo_at_1p4": false,
+      "per_observable": {
+        "GW170817_Tidal": {
+          "obs": 190.0,
+          "pred": 213.96583224259643,
+          "z_asym": 0.06145085190409342
+        },
+        "PSR_J0030+0451": {
+          "obs": 12.71,
+          "pred": 11.403624333468798,
+          "z_asym": -1.0977946777573133
+        },
+        "PSR_J0437-4715_2024": {
+          "obs": 11.36,
+          "pred": 11.370220254586608,
+          "z_asym": 0.010758162722745405
+        },
+        "PSR_J0614-3329_2025": {
+          "obs": 10.29,
+          "pred": 11.360595644790028,
+          "z_asym": 1.0599956879109191
+        },
+        "PSR_J0740+6620": {
+          "obs": 12.49,
+          "pred": 10.594804553793866,
+          "z_asym": -2.1536311888706074
+        }
+      },
+      "supports_2Msun_J0740": false
+    },
+    "Compact_DarkCore_GD0_f5pct": {
+      "G_D_GeV_inv2": 0.0,
+      "M_max_Msun": 1.9295825010670506,
+      "R_dark_1p4_km": 6.006775727765835,
+      "R_vis_1p4_km": 11.811147765106364,
+      "chi2_total": 12.427202282572711,
+      "delta_lnB_vs_b5": -0.8491107141028804,
+      "f_DM": 0.05,
+      "halo_at_1p4": false,
+      "per_observable": {
+        "GW170817_Tidal": {
+          "obs": 190.0,
+          "pred": 304.60096178979524,
+          "z_asym": 0.29384861997383394
+        },
+        "PSR_J0030+0451": {
+          "obs": 12.71,
+          "pred": 11.813685449019014,
+          "z_asym": -0.7532055050260398
+        },
+        "PSR_J0437-4715_2024": {
+          "obs": 11.36,
+          "pred": 11.810778396354316,
+          "z_asym": 0.4745035751098065
+        },
+        "PSR_J0614-3329_2025": {
+          "obs": 10.29,
+          "pred": 11.810326945657366,
+          "z_asym": 1.5052742036211548
+        },
+        "PSR_J0740+6620": {
+          "obs": 12.49,
+          "pred": 10.773307948337155,
+          "z_asym": -1.9507864223441418
+        }
+      },
+      "supports_2Msun_J0740": false
+    },
+    "Compact_DarkCore_GD500_f6pct": {
+      "G_D_GeV_inv2": 500.0,
+      "M_max_Msun": 1.9678913477288429,
+      "R_dark_1p4_km": 10.99668384975325,
+      "R_vis_1p4_km": 11.822757887988748,
+      "chi2_total": 10.109961032886465,
+      "delta_lnB_vs_b5": 0.3095099107402426,
+      "f_DM": 0.06,
+      "halo_at_1p4": false,
+      "per_observable": {
+        "GW170817_Tidal": {
+          "obs": 190.0,
+          "pred": 333.22887741174037,
+          "z_asym": 0.36725353182497533
+        },
+        "PSR_J0030+0451": {
+          "obs": 12.71,
+          "pred": 11.824086632963853,
+          "z_asym": -0.7444650143160905
+        },
+        "PSR_J0437-4715_2024": {
+          "obs": 11.36,
+          "pred": 11.822561828820902,
+          "z_asym": 0.48690718823252904
+        },
+        "PSR_J0614-3329_2025": {
+          "obs": 10.29,
+          "pred": 11.82232220094909,
+          "z_asym": 1.517150694009001
+        },
+        "PSR_J0740+6620": {
+          "obs": 12.49,
+          "pred": 10.733110768503755,
+          "z_asym": -1.996465035791188
+        }
+      },
+      "supports_2Msun_J0740": false
+    },
+    "Frozen_DarkHalo_GD3000_f2pct": {
+      "G_D_GeV_inv2": 3000.0,
+      "M_max_Msun": 2.053282239676234,
+      "R_dark_1p4_km": 13.239521242661562,
+      "R_vis_1p4_km": 12.115528782114128,
+      "chi2_total": 6.563223360600787,
+      "delta_lnB_vs_b5": 2.0828787468830816,
+      "f_DM": 0.02,
+      "halo_at_1p4": true,
+      "per_observable": {
+        "GW170817_Tidal": {
+          "obs": 190.0,
+          "pred": 398.98053240226625,
+          "z_asym": 0.5358475189801699
+        },
+        "PSR_J0030+0451": {
+          "obs": 12.71,
+          "pred": 12.117859771193405,
+          "z_asym": -0.49759683092991225
+        },
+        "PSR_J0437-4715_2024": {
+          "obs": 11.36,
+          "pred": 12.114983746955787,
+          "z_asym": 0.7947197336376708
+        },
+        "PSR_J0614-3329_2025": {
+          "obs": 10.29,
+          "pred": 12.114871337892707,
+          "z_asym": 1.8068033048442649
+        },
+        "PSR_J0740+6620": {
+          "obs": 12.49,
+          "pred": 11.204967799403214,
+          "z_asym": -1.46026386431453
+        }
+      },
+      "supports_2Msun_J0740": true
+    },
+    "Frozen_DarkHalo_GD3000_f5pct": {
+      "G_D_GeV_inv2": 3000.0,
+      "M_max_Msun": 2.049635429302088,
+      "R_dark_1p4_km": 19.22017936816509,
+      "R_vis_1p4_km": 12.043554606008863,
+      "chi2_total": 7.034362858523744,
+      "delta_lnB_vs_b5": 1.847308997921603,
+      "f_DM": 0.05,
+      "halo_at_1p4": true,
+      "per_observable": {
+        "GW170817_Tidal": {
+          "obs": 190.0,
+          "pred": 493.3995699283401,
+          "z_asym": 0.7779476152008721
+        },
+        "PSR_J0030+0451": {
+          "obs": 12.71,
+          "pred": 12.044181092594716,
+          "z_asym": -0.5595116868951975
+        },
+        "PSR_J0437-4715_2024": {
+          "obs": 11.36,
+          "pred": 12.043366660033108,
+          "z_asym": 0.7193333263506406
+        },
+        "PSR_J0614-3329_2025": {
+          "obs": 10.29,
+          "pred": 12.04175175247528,
+          "z_asym": 1.7344076757180997
+        },
+        "PSR_J0740+6620": {
+          "obs": 12.49,
+          "pred": 11.073638258927994,
+          "z_asym": -1.6095019784909157
+        }
+      },
+      "supports_2Msun_J0740": true
+    },
+    "Frozen_DarkHalo_GD3000_f8pct": {
+      "G_D_GeV_inv2": 3000.0,
+      "M_max_Msun": 2.0728240966239166,
+      "R_dark_1p4_km": 24.416781718185195,
+      "R_vis_1p4_km": 11.996238026608863,
+      "chi2_total": 10.720459824253783,
+      "delta_lnB_vs_b5": 0.004260515056583536,
+      "f_DM": 0.08,
+      "halo_at_1p4": true,
+      "per_observable": {
+        "GW170817_Tidal": {
+          "obs": 190.0,
+          "pred": 1004.0290104648341,
+          "z_asym": 2.087253872986754
+        },
+        "PSR_J0030+0451": {
+          "obs": 12.71,
+          "pred": 11.995954605273178,
+          "z_asym": -0.6000381468292625
+        },
+        "PSR_J0437-4715_2024": {
+          "obs": 11.36,
+          "pred": 11.996323053009569,
+          "z_asym": 0.6698137400100728
+        },
+        "PSR_J0614-3329_2025": {
+          "obs": 10.29,
+          "pred": 11.996426974165985,
+          "z_asym": 1.6895316575900847
+        },
+        "PSR_J0740+6620": {
+          "obs": 12.49,
+          "pred": 11.04384706665888,
+          "z_asym": -1.643355606069454
+        }
+      },
+      "supports_2Msun_J0740": true
+    },
+    "NVG_b5_pure_baryonic_baseline": {
+      "M_max_Msun": 2.0933,
+      "chi2_total": 10.72898085436695,
+      "delta_lnB_vs_b5": 0.0,
+      "per_observable": {
+        "GW170817_Tidal": {
+          "obs": 190.0,
+          "pred": 575.29,
+          "z_asym": 0.9879230769230768
+        },
+        "PSR_J0030+0451": {
+          "obs": 12.71,
+          "pred": 12.97,
+          "z_asym": 0.2280701754385963
+        },
+        "PSR_J0437-4715_2024": {
+          "obs": 11.36,
+          "pred": 12.95,
+          "z_asym": 1.6736842105263157
+        },
+        "PSR_J0614-3329_2025": {
+          "obs": 10.29,
+          "pred": 12.94,
+          "z_asym": 2.623762376237624
+        },
+        "PSR_J0740+6620": {
+          "obs": 12.49,
+          "pred": 12.38,
+          "z_asym": -0.12499999999999935
+        }
+      },
+      "supports_2Msun_J0740": true
+    }
+  },
+  "negative_controls": {
+    "inflated_err_1e6_chi2": 1.0728980854366952e-11
+  },
+  "observed_likelihood": null,
+  "schema_version": "nvg_frontier103_nicer_2024_2025_j0437_j0614_dark_core_bayes_audit.v1",
+  "source_path": "repo_reruns/f103_copy.py",
+  "source_sha256": "bbd0d39b389d98b235eba9e40b31f6bac07751bd70e5a5fd252c9284f510834b",
+  "status": "PASS_NICER_2024_2025_DARK_CORE_BAYES_ZERO_EVIDENCE"
+}

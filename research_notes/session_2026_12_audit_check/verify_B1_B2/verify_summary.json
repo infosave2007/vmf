@@ -1,0 +1,26 @@
+{
+ "scope": "adversarial verification of checker outputs for blocks B1 and B2; own code only in this directory (v_rmf.py, v_tov.py and scripts v1..v15)",
+ "B1": {
+  "W_over_W0_SNM": {"n0": 0.999336, "2n0": 0.999281, "3n0": 0.999661, "4n0": 1.000218, "5n0": 1.000832, "6n0": 1.001458, "8n0": 1.002696, "10n0": 1.003890, "change_n0_to_10n0": 0.004554, "source": "v1_bulk.json (stationary point of the energy functional, complex-step gradient)"},
+  "winner_saturation_own": {"n0": 0.1600, "EA": -16.000, "K": 240.00, "J": 31.000, "L": 60.00, "Mstar": 0.6200},
+  "pinned_W_recalibrated_own": {"coupling_shift_max_pct": 0.44, "M_max": [2.0967, 2.0981], "Lambda_1.4": [577.48, 577.84], "EA_shift_without_recal_MeV": 0.205, "source": "v5_ns.json"},
+  "vacuum": {"IU_FSU_second_minimum_s_MeV": -3285.59, "IU_FSU_U_zero_crossing_Phi_MeV": -2268.6, "paper_value_not_reproduced": -2291, "NVG_metastable_minimum_s_MeV": -130.78, "NVG_U_there_MeV4": 7.63e7, "b6_used_over_threshold": 1.062, "source": "v2_vacuum.json"},
+  "five_sets_saturation_own": "v1_bulk.json (agree with checker and with published values to 0.3 %)",
+  "ns_own": {"NVG": {"M_max": 2.0967, "Lambda_1.4": 577.48, "Ibar_1.4": 13.656}, "NL3": {"M_max": 2.7738, "Lambda_1.4": 1273.6}, "FSUGarnet": {"M_max": 2.0661, "Lambda_1.4": 623.1}, "source": "v5_ns.json"},
+  "nuclear_solver_rerun": {"Zr90_Ediff_per_A_MeV": 2.095e-5, "Zr90_Ediff_total_MeV": 1.886e-3, "Sn132_Z_rel_err": 7.38e-8, "NL3_Pb208": {"BA": -7.8789, "Rch": 5.5244, "skin": 0.2798}, "source": "v9_nuclei.json"},
+  "ward": {"repo_kernel_with_arbitrary_M_nu": "1e-15..2e-13", "own_bruteforce_vv_vs_repo_rel": 6e-13, "source": "v8_ward.json"},
+  "spinodal_own": {"n_t_dyn": 0.078478, "k_opt_MeV": 61.65, "P_t": 0.45514, "n_t_thermo": 0.089016, "source": "v11_spinodal.json (Hessian of the energy functional, third independent route)"},
+  "cowling_own": {"f_mode_1.4_Hz_barotropic": 2127.35, "kelvin_dev_over_C": {"1e-2": 0.5763, "1e-3": 0.5719, "1e-4": 0.5715, "1e-5": 0.5714}, "source": "v10_fmode.json, v12_kelvin_scan.json"},
+  "stage_c_as_shipped": {"runs": false, "error": "EOM convergence failed: rel=5.336e-01 at n_B=1.0423", "numpy": "2.2.6", "scipy": "1.13.1", "source": "v15_stage_c_as_shipped.json"},
+  "joint_test": {"p_value_for_chi2_25.165_dof8": 0.001458, "S2_0.10_own": 22.813, "E_PNM_0.10_own": 9.565, "chi2_itself": "not recomputed by verifier"}
+ },
+ "B2": {
+  "yukawa_own": {"sigma_zero_energy_cm2": 9.5257e-27, "a_fm": 0.2753, "born_cm2": 4.1629e-26, "g8_10_13": [2.334e-26, 3.238e-26, 4.538e-26], "born_control_rel_diff_alpha1e-3": 0.0010918, "ratio_to_beta": [0.9991, 0.99991, 0.999991], "source": "v7_yukawa.json, v7b_born_control.json"},
+  "two_fluid_own_GD3000": {"Lambda_1.36": {"0": 490.65, "1%": 471.05, "1.5%": 466.65, "2%": 465.48, "3%": 474.66, "5%": 569.37, "7%": 869.20, "10%": 2166.7}, "f_at_720_root": 0.062376, "f_at_720_linear_5_7": 0.060048, "vacuum_extension_20km": [569.366277, 569.366279], "equilibrium_f_DM_1.36": 0.01308, "equilibrium_R_dark_R_vis": [11.73, 12.17], "equilibrium_Lambda": 467.97, "source": "v6_two_fluid_GD3000.json"},
+  "other_GD": {"GD1000": {"Lambda_at_5pct": 421.49, "Lambda_at_14.07pct": 720.09, "equilibrium_f": 0.0367}, "GD10000": {"Lambda_at_0.5pct": 483.00, "Lambda_at_2.58pct": 719.90, "equilibrium_f": 0.00406}},
+  "hess": {"GD3000_R_vis_0.77": {"f0": 12.266, "f5": 12.122, "R_dark_f5": 21.44}, "GD0_f20": {"R_vis_0.77": 10.666, "R_dark": 7.38, "M_max": 1.4650}, "source": "v13_hess.log, v13b_hess.json"},
+  "visible_eos": {"M_max": 2.0862, "Lambda_1.4": 413.5, "R_1.4": 12.262, "note": "f103 and Paper 21 quote Lambda_1.4 = 428.0"},
+  "literature_abstracts_fetched": ["arXiv:2506.14883", "arXiv:2407.06789", "arXiv:2406.14466", "arXiv:1805.11581", "arXiv:1803.03266", "arXiv:2109.03801"]
+ },
+ "hygiene": "git status --short shows no modified tracked file at the end of verification"
+}

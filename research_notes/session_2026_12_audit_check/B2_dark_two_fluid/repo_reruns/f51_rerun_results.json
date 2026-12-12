@@ -1,0 +1,273 @@
+{
+  "evidence_weight": 0.0,
+  "frontier_id": "FRONTIER51_TWO_FLUID_DARK_CORE_HALO_HESS_J1731_GW170817",
+  "gates": {
+    "G1_pure_visible_matches_f43": true,
+    "G2_frozen_GD3000_forms_extended_halo_and_boosts_Mmax": true,
+    "G3_honest_hess_j1731_nogo_for_GD3000_vs_GD0_hit": true,
+    "G4_gw170817_tidal_u_curve_and_halo_bound": true,
+    "all_gates_passed": true
+  },
+  "honest_conclusions": {
+    "GW170817_halo_limit_and_mass_gap": "Tidal deformability Lambda(1.36) shows a non-monotonic core-to-halo dip (490.8 -> 465.7 at f_DM=2%) before growing as the outer halo dominates, capping dark admixture in typical BNS neutron stars at f_DM <= 6.00% (while 20-25% halos reach M_max = 2.29-2.42 M_sun into the lower mass gap).",
+    "HESS_J1731_347_resolved_by_frozen_GD3000": false,
+    "why": "Because G_D = 3000 GeV^-2 self-repulsion from dark vector W_D creates a diffuse halo (R_dark = 21-38 km > R_vis) instead of a dense core, R_vis(0.77 M_sun) only shifts from 12.22 to 12.05 km, leaving HESS J1731-347 (10.4 +0.86/-0.78 km) unresolved unless dark self-repulsion is suppressed (G_D ~ 0 gives R=10.63 km at 20%, but drops M_max to 1.47 M_sun)."
+  },
+  "observed_likelihood": null,
+  "part_a_frozen_GD3000_sequences": [
+    {
+      "G_D_GeV_inv2": 3000.0,
+      "M_max_Msun": 2.08616969805302,
+      "R_dark_0p77_km": 0.001,
+      "R_dark_1p44_km": 0.001,
+      "R_dark_at_Mmax_km": 0.001,
+      "R_vis_0p77_km": 12.210375224575985,
+      "R_vis_1p44_km": 12.236351221712157,
+      "R_vis_at_Mmax_km": 11.234024019399259,
+      "f_DM": 0.0,
+      "halo_formed_at_Mmax": false,
+      "hess_j1731_1sigma_hit": false
+    },
+    {
+      "G_D_GeV_inv2": 3000.0,
+      "M_max_Msun": 2.050635297814126,
+      "R_dark_0p77_km": 21.435699187797233,
+      "R_dark_1p44_km": 19.057338788439722,
+      "R_dark_at_Mmax_km": 14.585204104270332,
+      "R_vis_0p77_km": 12.064061736936468,
+      "R_vis_1p44_km": 12.036838677256094,
+      "R_vis_at_Mmax_km": 10.98872271859214,
+      "f_DM": 0.05,
+      "halo_formed_at_Mmax": true,
+      "hess_j1731_1sigma_hit": false
+    },
+    {
+      "G_D_GeV_inv2": 3000.0,
+      "M_max_Msun": 2.097582748735741,
+      "R_dark_0p77_km": 30.48402688738341,
+      "R_dark_1p44_km": 27.401229588373834,
+      "R_dark_at_Mmax_km": 21.16389149200628,
+      "R_vis_0p77_km": 12.053480463852347,
+      "R_vis_1p44_km": 11.985035318564664,
+      "R_vis_at_Mmax_km": 10.864039965457923,
+      "f_DM": 0.1,
+      "halo_formed_at_Mmax": true,
+      "hess_j1731_1sigma_hit": false
+    },
+    {
+      "G_D_GeV_inv2": 3000.0,
+      "M_max_Msun": 2.180392352733779,
+      "R_dark_0p77_km": 37.93783376679024,
+      "R_dark_1p44_km": 34.62636647792643,
+      "R_dark_at_Mmax_km": 27.346110397370655,
+      "R_vis_0p77_km": 12.075454799476825,
+      "R_vis_1p44_km": 11.94929803030915,
+      "R_vis_at_Mmax_km": 10.795347383338713,
+      "f_DM": 0.15,
+      "halo_formed_at_Mmax": true,
+      "hess_j1731_1sigma_hit": false
+    },
+    {
+      "G_D_GeV_inv2": 3000.0,
+      "M_max_Msun": 2.2867201752292634,
+      "R_dark_0p77_km": 44.52138620886023,
+      "R_dark_1p44_km": 41.147948712576586,
+      "R_dark_at_Mmax_km": 33.042264530210545,
+      "R_vis_0p77_km": 12.08853640345907,
+      "R_vis_1p44_km": 11.931532743035119,
+      "R_vis_at_Mmax_km": 10.743964165878912,
+      "f_DM": 0.2,
+      "halo_formed_at_Mmax": true,
+      "hess_j1731_1sigma_hit": false
+    },
+    {
+      "G_D_GeV_inv2": 3000.0,
+      "M_max_Msun": 2.4144677755516177,
+      "R_dark_0p77_km": 50.0,
+      "R_dark_1p44_km": 47.20148709953566,
+      "R_dark_at_Mmax_km": 38.33854543482731,
+      "R_vis_0p77_km": 12.144473030469422,
+      "R_vis_1p44_km": 11.916910691858476,
+      "R_vis_at_Mmax_km": 10.704318045586106,
+      "f_DM": 0.25,
+      "halo_formed_at_Mmax": true,
+      "hess_j1731_1sigma_hit": false
+    }
+  ],
+  "part_b_compact_core_controls": {
+    "GD_0_free_fermion": [
+      {
+        "G_D_GeV_inv2": 0.0,
+        "M_max_Msun": 2.08616969805302,
+        "R_dark_0p77_km": 0.001,
+        "R_dark_1p44_km": 0.001,
+        "R_dark_at_Mmax_km": 0.001,
+        "R_vis_0p77_km": 12.210375224575985,
+        "R_vis_1p44_km": 12.236351221712157,
+        "R_vis_at_Mmax_km": 11.234024019399259,
+        "f_DM": 0.0,
+        "halo_formed_at_Mmax": false,
+        "hess_j1731_1sigma_hit": false
+      },
+      {
+        "G_D_GeV_inv2": 0.0,
+        "M_max_Msun": 1.7760364933694257,
+        "R_dark_0p77_km": 6.99987680666222,
+        "R_dark_1p44_km": 6.162783670575681,
+        "R_dark_at_Mmax_km": 4.577103410173723,
+        "R_vis_0p77_km": 11.393391760425615,
+        "R_vis_1p44_km": 11.36560026630586,
+        "R_vis_at_Mmax_km": 10.507267155755807,
+        "f_DM": 0.1,
+        "halo_formed_at_Mmax": false,
+        "hess_j1731_1sigma_hit": false
+      },
+      {
+        "G_D_GeV_inv2": 0.0,
+        "M_max_Msun": 1.6195836329280375,
+        "R_dark_0p77_km": 7.254527397014739,
+        "R_dark_1p44_km": 5.9752664852145525,
+        "R_dark_at_Mmax_km": 4.702682825081409,
+        "R_vis_0p77_km": 11.019485173618657,
+        "R_vis_1p44_km": 10.869054021232987,
+        "R_vis_at_Mmax_km": 10.285152543042061,
+        "f_DM": 0.15,
+        "halo_formed_at_Mmax": false,
+        "hess_j1731_1sigma_hit": true
+      },
+      {
+        "G_D_GeV_inv2": 0.0,
+        "M_max_Msun": 1.464893318290332,
+        "R_dark_0p77_km": 7.379339672965897,
+        "R_dark_1p44_km": 5.2682489374139605,
+        "R_dark_at_Mmax_km": 4.751969496845798,
+        "R_vis_0p77_km": 10.623100712753326,
+        "R_vis_1p44_km": 10.22090350662086,
+        "R_vis_at_Mmax_km": 10.006752464302565,
+        "f_DM": 0.2,
+        "halo_formed_at_Mmax": false,
+        "hess_j1731_1sigma_hit": true
+      },
+      {
+        "G_D_GeV_inv2": 0.0,
+        "M_max_Msun": 1.3199840933617486,
+        "R_dark_0p77_km": 7.427049581484264,
+        "R_dark_1p44_km": null,
+        "R_dark_at_Mmax_km": 4.765257257066087,
+        "R_vis_0p77_km": 10.249207454881875,
+        "R_vis_1p44_km": null,
+        "R_vis_at_Mmax_km": 9.682475894149094,
+        "f_DM": 0.25,
+        "halo_formed_at_Mmax": false,
+        "hess_j1731_1sigma_hit": true
+      }
+    ],
+    "GD_500_GeV_inv2": [
+      {
+        "G_D_GeV_inv2": 500.0,
+        "M_max_Msun": 2.08616969805302,
+        "R_dark_0p77_km": 0.001,
+        "R_dark_1p44_km": 0.001,
+        "R_dark_at_Mmax_km": 0.001,
+        "R_vis_0p77_km": 12.210375224575985,
+        "R_vis_1p44_km": 12.236351221712157,
+        "R_vis_at_Mmax_km": 11.234024019399259,
+        "f_DM": 0.0,
+        "halo_formed_at_Mmax": false,
+        "hess_j1731_1sigma_hit": false
+      },
+      {
+        "G_D_GeV_inv2": 500.0,
+        "M_max_Msun": 1.9267535897198291,
+        "R_dark_0p77_km": 14.034790767184022,
+        "R_dark_1p44_km": 12.521275006560655,
+        "R_dark_at_Mmax_km": 10.13296995958631,
+        "R_vis_0p77_km": 11.683794071483904,
+        "R_vis_1p44_km": 11.605664782163005,
+        "R_vis_at_Mmax_km": 10.631926348773993,
+        "f_DM": 0.1,
+        "halo_formed_at_Mmax": false,
+        "hess_j1731_1sigma_hit": false
+      },
+      {
+        "G_D_GeV_inv2": 500.0,
+        "M_max_Msun": 1.894250569196911,
+        "R_dark_0p77_km": 19.217469995695357,
+        "R_dark_1p44_km": 16.487005415621706,
+        "R_dark_at_Mmax_km": 12.563553650793958,
+        "R_vis_0p77_km": 11.499338362714061,
+        "R_vis_1p44_km": 11.262321780888621,
+        "R_vis_at_Mmax_km": 10.132873618165751,
+        "f_DM": 0.2,
+        "halo_formed_at_Mmax": true,
+        "hess_j1731_1sigma_hit": false
+      }
+    ]
+  },
+  "part_c_gw170817_tidal_u_curve_GD3000": {
+    "Lambda_GW170817_upper_bound": 720.0,
+    "M_target_Msun": 1.36,
+    "f_DM_max_GW170817": 0.060001702054770324,
+    "rows": [
+      {
+        "Lambda_1p36": 490.84408628768983,
+        "M_Msun": 1.359930557600587,
+        "R_dark_km": 0.001,
+        "R_out_km": 12.230662187618433,
+        "R_vis_km": 12.230662187618433,
+        "f_DM": 0.0
+      },
+      {
+        "Lambda_1p36": 471.3716248267625,
+        "M_Msun": 1.3598711547437268,
+        "R_dark_km": 10.983454640005853,
+        "R_out_km": 12.162856665849228,
+        "R_vis_km": 12.162856665849228,
+        "f_DM": 0.010000139065775536
+      },
+      {
+        "Lambda_1p36": 465.7435128498201,
+        "M_Msun": 1.3599080263843277,
+        "R_dark_km": 13.318037371051423,
+        "R_out_km": 13.318037371051423,
+        "R_vis_km": 12.113805682200525,
+        "f_DM": 0.019999695486741475
+      },
+      {
+        "Lambda_1p36": 474.82146996051677,
+        "M_Msun": 1.3599805121644537,
+        "R_dark_km": 15.463548595602791,
+        "R_out_km": 15.463548595602791,
+        "R_vis_km": 12.09035364548376,
+        "f_DM": 0.030006391049692282
+      },
+      {
+        "Lambda_1p36": 569.738290629232,
+        "M_Msun": 1.3600106044932654,
+        "R_dark_km": 19.38279562413907,
+        "R_out_km": 19.38279562413907,
+        "R_vis_km": 12.036681803558148,
+        "f_DM": 0.05000724647897966
+      },
+      {
+        "Lambda_1p36": 870.8033381179887,
+        "M_Msun": 1.3600138638803294,
+        "R_dark_km": 22.949659329870087,
+        "R_out_km": 22.949659329870087,
+        "R_vis_km": 12.019658432930422,
+        "f_DM": 0.07003218333847644
+      },
+      {
+        "Lambda_1p36": 2169.4188862121355,
+        "M_Msun": 1.3600201744050224,
+        "R_dark_km": 27.81220583092437,
+        "R_out_km": 27.81220583092437,
+        "R_vis_km": 11.990591418207131,
+        "f_DM": 0.09999307006461493
+      }
+    ]
+  },
+  "schema_version": "nvg_frontier51_dark_core_halo_hess_j1731_gw170817_audit.v1",
+  "source_sha256": "c660fc32404632561f66b20b933ff85fd04bba34851d73f8c1bd87197801a90c",
+  "status": "PASS_TWO_FLUID_DARK_HALO_HESS_NOGO_AND_GW170817_BOUND_ZERO_EVIDENCE"
+}

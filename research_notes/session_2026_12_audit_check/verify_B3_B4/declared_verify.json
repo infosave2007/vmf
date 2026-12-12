@@ -1,0 +1,13 @@
+{
+ "role": "adversarial verifier for blocks B3_cosmology_data and B4_experiments",
+ "written_before_any_check": true,
+ "rule": {
+  "TRUE": "reproduced from repo code/results or by own independent recomputation, or read at a stated file:line",
+  "PARTLY_TRUE": "number right but conclusion wider than evidence, or only part reproduces",
+  "FALSE": "contradicted by code or recomputation",
+  "NOT_CHECKABLE": "needed file, data or tool absent here (named)",
+  "NOT_RECHECKED": "minor claim, not recomputed by the verifier (stated)"
+ },
+ "method": "pick decisive claims (every checker TRUE with a broken/fatal or strong-asset conclusion, every FALSE); recompute by an independent route (own code, different method, or reading the source lines); compare with checker; report disagreements in both directions",
+ "hygiene": "write only into this dir; run copies of repo scripts; git status --short at the end; do not touch files of other processes"
+}

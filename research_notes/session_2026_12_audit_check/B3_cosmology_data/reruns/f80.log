@@ -1,0 +1,119 @@
+[redirect] DEFAULT_OUTPUT_PATH -> /home/user/vmf/research_notes/session_2026_12_audit_check/B3_cosmology_data/reruns/nvg_frontier80_pbh_s8_first_principles_and_planck_closure_audit_results.json
+[camb] 1.6.0
+{
+  "gates": {
+    "G1_plik_bit_exact_against_cobaya": true,
+    "G2_negative_controls_fPBH_zero": true,
+    "G3_honest_nogo_ungrown_pbh_and_firas_safe": true,
+    "G4_naive_f19_drag_caught_by_rsd": true,
+    "G5_nvg_bhl_full_plik_audit_and_shoes_gain": true,
+    "all_gates_passed": true
+  },
+  "ungrown_1e14_BHL_ratio": 4.770345492139662e-12,
+  "grown_F30_smbh_agn": {
+    "M_BH_1.94e+00_Msun": {
+      "M_BH_Msun": 1.9369,
+      "E_AGN_J": 1.7307632000040088e+45,
+      "E_bind_gas_1e14_J": 9.500174749265428e+54,
+      "E_AGN_over_E_bind": 1.8218224881998457e-10
+    },
+    "M_BH_1.00e+06_Msun": {
+      "M_BH_Msun": 1000000.0,
+      "E_AGN_J": 8.935738551313999e+50,
+      "E_bind_gas_1e14_J": 9.500174749265428e+54,
+      "E_AGN_over_E_bind": 9.405867562599233e-05
+    },
+    "M_BH_1.00e+08_Msun": {
+      "M_BH_Msun": 100000000.0,
+      "E_AGN_J": 8.935738551314e+52,
+      "E_bind_gas_1e14_J": 9.500174749265428e+54,
+      "E_AGN_over_E_bind": 0.009405867562599235
+    },
+    "M_BH_1.00e+09_Msun": {
+      "M_BH_Msun": 1000000000.0,
+      "E_AGN_J": 8.935738551314e+53,
+      "E_bind_gas_1e14_J": 9.500174749265428e+54,
+      "E_AGN_over_E_bind": 0.09405867562599234
+    }
+  },
+  "models_comparison": {
+    "lcdm_ref": {
+      "label": "Flat LCDM (Planck Best-Fit)",
+      "S8_linear": 0.8131718165925453,
+      "S8_WL": 0.8131718165925453,
+      "chi2_plik_615": 590.201460216408,
+      "chi2_tau": 0.15564646275098526,
+      "chi2_lensing_9": 10.061725688491219,
+      "chi2_desi_13": 14.26489009117366,
+      "chi2_rsd_8": 7.078823750346552,
+      "chi2_wl_s8": 4.049241072061281,
+      "chi2_shoes_h0": 21.894210765625058,
+      "total_no_shoes": 625.8117872812318,
+      "total_with_shoes": 647.7059980468568
+    },
+    "nvg_c6_2pi_raw": {
+      "label": "NVG c6=2pi (Raw CAMB, S8=0.849)",
+      "S8_linear": 0.849343201741694,
+      "S8_WL": 0.849343201741694,
+      "chi2_plik_615": 602.0412892776793,
+      "chi2_tau": 0.7541731823280483,
+      "chi2_lensing_9": 10.493208239682106,
+      "chi2_desi_13": 14.835607499331616,
+      "chi2_rsd_8": 8.15363768042795,
+      "chi2_wl_s8": 21.12269188965473,
+      "chi2_shoes_h0": 0.7350682735871361,
+      "total_no_shoes": 657.4006077691038,
+      "total_with_shoes": 658.1356760426909
+    },
+    "nvg_f19_abrupt_linear_drag": {
+      "label": "NVG + F19 Abrupt Linear Drag (A*a^3 -> 0.785, A=1.892)",
+      "S8_linear": 0.7849999999999997,
+      "S8_WL": 0.7849999999999997,
+      "chi2_plik_615": 602.0412892776793,
+      "chi2_tau": 0.7541731823280483,
+      "chi2_lensing_9": 11.158067940336219,
+      "chi2_desi_13": 14.835607499331616,
+      "chi2_rsd_8": 15.687690863468134,
+      "chi2_wl_s8": 5.659875754933917e-28,
+      "chi2_shoes_h0": 0.7350682735871361,
+      "total_no_shoes": 644.4768287631432,
+      "total_with_shoes": 645.2118970367303
+    },
+    "nvg_pure_bhl_feedback_only": {
+      "label": "NVG + Pure PBH-BHL Halo Suppression (k_*=0.50 h/Mpc, A_halo=0.220)",
+      "S8_linear": 0.849343201741694,
+      "S8_WL": 0.785,
+      "chi2_plik_615": 602.0412892776793,
+      "chi2_tau": 0.7541731823280483,
+      "chi2_lensing_9": 10.298983493161321,
+      "chi2_desi_13": 14.835607499331616,
+      "chi2_rsd_8": 8.15363768042795,
+      "chi2_wl_s8": 0.0,
+      "chi2_shoes_h0": 0.7350682735871361,
+      "total_no_shoes": 636.0836911329283,
+      "total_with_shoes": 636.8187594065154
+    },
+    "nvg_covariant_plus_bhl_joint": {
+      "label": "NVG + Mild Covariant Drag (b=0.812->0.805) + PBH-BHL (k_*=0.50, A_halo=0.074)",
+      "S8_linear": 0.8050000000000002,
+      "S8_WL": 0.7850000000000001,
+      "chi2_plik_615": 602.0412892776793,
+      "chi2_tau": 0.7541731823280483,
+      "chi2_lensing_9": 11.006788620100325,
+      "chi2_desi_13": 14.835607499331616,
+      "chi2_rsd_8": 9.060322546833637,
+      "chi2_wl_s8": 6.288750838815465e-29,
+      "chi2_shoes_h0": 0.7350682735871361,
+      "total_no_shoes": 637.698181126273,
+      "total_with_shoes": 638.4332493998601
+    }
+  },
+  "delta_chi2_vs_lcdm_with_shoes": {
+    "lcdm_ref": 0.0,
+    "nvg_c6_2pi_raw": 10.429677995834027,
+    "nvg_f19_abrupt_linear_drag": -2.494101010126542,
+    "nvg_pure_bhl_feedback_only": -10.88723864034148,
+    "nvg_covariant_plus_bhl_joint": -9.272748646996774
+  }
+}
+[done] rc=0 wall=14.8s

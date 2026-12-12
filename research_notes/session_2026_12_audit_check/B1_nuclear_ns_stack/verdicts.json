@@ -1,0 +1,21 @@
+{
+ "block": "B1_nuclear_ns_stack",
+ "environment": {"numpy": "2.2.6", "scipy": "1.13.1", "python": "3.11", "note": "repo handoff names numpy 1.26.4; Stage C of Bridge 8 crashes as shipped in this venv (EOM convergence error in build_law2_beta_eos); a retry wrapper was applied in-process only"},
+ "verdicts": {
+  "1.1a_W_over_W0_change_below_0.1pct_n0_to_10n0": {"verdict": "FALSE", "obtained": "W/W0 = 0.99934 (n0), 0.99928 (2 n0, minimum), 1.00022 (4 n0), 1.00146 (6 n0), 1.00389 (10 n0); change n0->10 n0 = 0.46 %; |W/W0-1| < 0.1 % only up to about 5 n0", "how": "repo solver and own solver (agree to 2e-16)", "file": "c11_w_field.json"},
+  "1.1b_model_is_effectively_FSU_type_RMF_plus_sextic": {"verdict": "TRUE", "obtained": "W pinned to W0 and recalibrated: couplings shift <= 0.44 %; M_max 2.0967 -> 2.0981; R_1.4 12.9565 -> 12.9577 km; Lambda_1.4 577.42 -> 577.78; B/A of O16/Ca48/Pb208 shifts 0.0036/0.0021/0.0007 MeV; W share of nucleon mass shift at n0 = 0.17 %", "how": "repo calibration with lam_W=1e6 in-process, own TOV, repo Dirac-Hartree", "file": "c11b_frozenW_recal.json"},
+  "1.2_spectral_solver_accuracy": {"verdict": "TRUE", "obtained": "max two-formula energy difference 2.095e-5 MeV per nucleon (1.9e-3 MeV total); particle number 7.38e-8; own shooting eigenvalues agree to 1e-8..6e-6 MeV; free box 6e-12 MeV, Dirac oscillator 6e-12 MeV, Dirac-Coulomb 4.4e-5 relative", "how": "re-ran repo solver; own RK shooting in converged potentials", "file": "c12_solver.json"},
+  "1.3a_five_sets_recomputed_lambda_negative_unbounded": {"verdict": "TRUE", "obtained": "own saturation properties within 0.3 % of published values; lambda < 0 for NL3, FSUGold2, FSUGarnet", "file": "c13_rmf_sets.json"},
+  "1.3b_IUFSU_false_vacuum_at_minus_2291_MeV": {"verdict": "FALSE", "obtained": "second (deeper) minimum at s = -3285.6 MeV (Phi = -32762 MeV); -2291 appears only in tex lines 78 and 110; repo JSON gives -3285.59", "file": "c13_rmf_sets.json"},
+  "1.3c_b6_stabilisation": {"verdict": "PARTLY_TRUE", "obtained": "NVG potential bounded and positive, but it has its own metastable minimum at s = -130.8 MeV (Phi = -1263.8 MeV, U = 7.6e7 MeV^4); all turnover points of the published sets lie outside 0 <= Phi <= M_N", "file": "c13b_nvg_potential.json"},
+  "1.4a_ward_identity_4.44e-15": {"verdict": "PARTLY_TRUE", "obtained": "3.55e-15 on rerun (stored 4.44e-15); the identity tested is that of the bare one-loop kernel, not of the meson-dressed RPA; the Schur-vs-direct check (2.45e-16) is a linear-algebra identity", "file": "c14_repo_reruns.json"},
+  "1.4b_dynamical_spinodal_0.0785": {"verdict": "TRUE", "obtained": "own 0.078478 fm^-3, k_opt 62 MeV, P_t 0.45513 MeV/fm^3; thermodynamical 0.089016", "file": "c14_spinodal_own.json"},
+  "1.4c_I_Love_Q_0.21pct": {"verdict": "TRUE", "obtained": "repo rerun max deviation 0.207 %; own Ibar(1.4) 13.656 and Lambda 577.4 (repo 13.658, 579.3); Qbar not recomputed independently", "file": "c14_repo_reruns.json, c14_ns_own.json"},
+  "1.4d_cowling_modes_and_kelvin_5.7e-5": {"verdict": "TRUE", "obtained": "own f = 2127.9 Hz, g1 = 200.33 Hz, g2 = 127.01 Hz at 1.4 Msun (repo 2128, 199.92, 126.60); Kelvin control 5.7148e-5 = (4/7) x compactness, a physical relativistic correction", "file": "c14_cowling_own.json, c14_repo_reruns.json"},
+  "1.5a_parameter_sets_entered_correctly": {"verdict": "TRUE", "file": "c13_rmf_sets.json"},
+  "1.5b_lambda_negative_instability_known": {"verdict": "TRUE", "note": "mathematically correct; known textbook property; literature not searched systematically"},
+  "1.5c_repo_records_failures": {"verdict": "TRUE", "obtained": "joint held-out test on Bridge8 rerun: chi2 = 25.165 on 8 terms, p = 0.00146; z(J0614) = -2.80; S2(0.10) = 22.81 MeV", "file": "c15_joint_test_rerun.json"},
+  "1.5d_zero_refit_accuracy": {"verdict": "PARTLY_TRUE", "obtained": "no coupling is fitted to finite nuclei; zeta, n0, M*, L are selected on a 54-point grid by neutron-star gates after the zeta = 0.020 scan failed; 8 of 54 pass, winner 4.7 units below the Lambda gate", "file": "c15_scan54_rerun.json"},
+  "1.5_publishable_judgement": {"verdict": "NOT_CHECKABLE", "note": "judgement, not a fact; see report"}
+ }
+}

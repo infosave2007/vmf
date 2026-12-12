@@ -1,0 +1,15 @@
+{
+  "block": "B3_cosmology_data",
+  "written_before_any_check": true,
+  "rule": {
+    "TRUE": "reproduced from repo code/results or by own independent recomputation, or read at a stated file:line",
+    "PARTLY_TRUE": "number is right but conclusion is wider than the evidence, or only part reproduces",
+    "FALSE": "contradicted by code or by recomputation",
+    "NOT_CHECKABLE": "needed file, data or tool is absent in this checkout (stated which)"
+  },
+  "numeric_claims": "for each number: value obtained and how (ran repo script copy / own code / read stored JSON / read in tex at file:line)",
+  "preference": "own short independent computation for decisive numbers over stored JSON",
+  "judgements": "words like strong/publishable/professional are not facts; reported separately as (a) correctness established, (b) novelty known or not checked, (c) weaknesses recorded elsewhere in repo",
+  "hygiene": "repo scripts are run only as copies inside this output dir; tracked files are not changed; git status checked at the end",
+  "claims": ["3.1 CAMB stack and data products", "3.2 exclusions PBH 1e10 / axiogenesis 1e5 / PBH seeds GN-z11 UHZ1", "3.3 birefringence ratio beta_reio/beta_rec < 2%", "3.4 f91 HADES/STAR HEPData + 3D MC acceptance", "3.5 S8 tension preprint broken", "3.6 homochirality preprint Wien law", "3.7 Paper34 S8_WL hard-wired and w0wa fit-then-test"]
+}

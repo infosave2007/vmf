@@ -1,0 +1,173 @@
+{
+  "channel1_pure_misalignment_eta_B": 1.1480142715197586e-42,
+  "channel2_kinetic_axiogenesis_audit": [
+    {
+      "Omega_theta_kin_h2_at_NVG_fa": 118486.95347283188,
+      "Y_theta_req": 4077526579.874534,
+      "c_B": 0.1,
+      "max_fa_allowed_for_EW_axiogenesis_GeV": 108184195.7232625,
+      "min_T_sph_needed_at_NVG_fa_GeV": 130867.08188149615,
+      "overproduces_DM_at_TEW_131GeV": true,
+      "theta_dot_req_at_TEW_GeV": 3.7586034620704736e-05
+    },
+    {
+      "Omega_theta_kin_h2_at_NVG_fa": 47394.78138913274,
+      "Y_theta_req": 1631010631.9498134,
+      "c_B": 0.25,
+      "max_fa_allowed_for_EW_axiogenesis_GeV": 171054232.65947828,
+      "min_T_sph_needed_at_NVG_fa_GeV": 82767.60989705629,
+      "overproduces_DM_at_TEW_131GeV": true,
+      "theta_dot_req_at_TEW_GeV": 1.5034413848281892e-05
+    },
+    {
+      "Omega_theta_kin_h2_at_NVG_fa": 11848.695347283185,
+      "Y_theta_req": 407752657.98745334,
+      "c_B": 1.0,
+      "max_fa_allowed_for_EW_axiogenesis_GeV": 342108465.31895655,
+      "min_T_sph_needed_at_NVG_fa_GeV": 41383.804948528144,
+      "overproduces_DM_at_TEW_131GeV": true,
+      "theta_dot_req_at_TEW_GeV": 3.758603462070473e-06
+    }
+  ],
+  "channel3_o3_theta_mesogenesis_bridge": {
+    "T_star_F35_316p7MeV": {
+      "F29_target_Br_eps_CP": 4.5899e-07,
+      "T_GeV": 0.31671,
+      "alpha_s": 0.55,
+      "eps_CP_1loop_alpha_over_pi_times_theta": 0.0008199509162844722,
+      "m_over_H": 23764.650673932385,
+      "natural_weak_strong_factor_in_window": true,
+      "suppression_Br_times_kappa_needed": 0.0005597774097013862,
+      "theta_amp": 0.006623538065613819,
+      "theta_rms": 0.004683548681642759,
+      "theta_rms_from_ODE": 0.004683548681642759
+    },
+    "T_star_F8_210p7MeV": {
+      "F29_target_Br_eps_CP": 4.5899e-07,
+      "T_GeV": 0.21065,
+      "alpha_s": 0.55,
+      "eps_CP_1loop_alpha_over_pi_times_theta": 0.00017210014667379232,
+      "m_over_H": 318986.8973482796,
+      "natural_weak_strong_factor_in_window": true,
+      "suppression_Br_times_kappa_needed": 0.0026669936596276926,
+      "theta_amp": 0.0013902196460209896,
+      "theta_rms": 0.0009830337390402033,
+      "theta_rms_from_ODE": 0.0009830337390402033
+    }
+  },
+  "evidence_weight": 0.0,
+  "f14_matched_axion_trajectory_24pct_DM": {
+    "T_osc_GeV": 1.377458219932854,
+    "T_wkb_handoff_GeV": 0.65,
+    "at_T_0_today": {
+      "omega_theta_mis_h2": 0.028799999999707105,
+      "passes_nEDM_bound": true,
+      "theta_amp_today": 3.793732441535631e-22
+    },
+    "at_T_EW": {
+      "T_GeV": 131.7,
+      "dtheta_du": -3.44445031322531e-25,
+      "theta_amp": 1.5453824703249364,
+      "theta_dot_GeV": -8.376121457541752e-39,
+      "theta_inst": 1.5453824703249364,
+      "theta_rms": 1.5453824703249364
+    },
+    "at_T_star_F35_316p7MeV": {
+      "T_GeV": 0.31671,
+      "m_over_H": 23764.650673932385,
+      "theta_amp": 0.0106861404411401,
+      "theta_rms": 0.007556242370641969
+    },
+    "at_T_star_F8_210p7MeV": {
+      "T_GeV": 0.21065,
+      "m_over_H": 318986.8973482796,
+      "theta_amp": 0.0022429224734946285,
+      "theta_rms": 0.001585985690683756
+    },
+    "theta_amp_at_handoff": 0.13931234138870005,
+    "theta_i": 1.5453824703249364,
+    "y_i": 0.0
+  },
+  "frontier_id": "FRONTIER83_THETA_CP_BOUNCE_BARYOGENESIS",
+  "gates": {
+    "G1_negative_controls_exact": true,
+    "G2_ch1_pure_misalignment_nogo_at_TEW": true,
+    "G3_ch2_ew_axiogenesis_overproduces_DM_at_NVG_fa": true,
+    "G4_ch3_ode_theta_at_T316_natural_for_F29_mesogenesis": true,
+    "all_gates_passed": true
+  },
+  "honest_verdict": [
+    "Channel 1 (Zero-velocity misalignment at T_EW = 131.7 GeV): honest No-Go (eta_B < 1e-25 vs 6.12e-10).",
+    "Channel 2 (Bounce-kicked SM Electroweak Axiogenesis at frozen f_a = 1.075e11 GeV): honest DM overproduction No-Go at T_sph = 131.7 GeV \u2014 hitting eta_B = 6.12e-10 requires f_a <= ~2e9 GeV (for c_B=1) or an elevated sphaleron scale T_sph > 5 TeV.",
+    "Channel 3 (O(3) Glueball/Dark-QCD Mesogenesis at T_* = 316.71 MeV, bridging F29/F45): exact Klein-Gordon ODE yields T_osc ~ 0.9 GeV and coherent damped axion amplitude theta_rms(316.7 MeV) ~ O(1e-2..1e-1), placing the 1-loop QCD+dark CP factor squarely in the natural F29/F45 window (Br*eps_CP = 4.6e-7 -> eta_B = 6.12e-10) while relaxing below 1e-18 today (nEDM safe!)."
+  ],
+  "negative_control_zero_theta": {
+    "T_osc_GeV": 1.377458219932854,
+    "T_wkb_handoff_GeV": 0.65,
+    "at_T_0_today": {
+      "omega_theta_mis_h2": 0.0,
+      "passes_nEDM_bound": true,
+      "theta_amp_today": 0.0
+    },
+    "at_T_EW": {
+      "T_GeV": 131.7,
+      "dtheta_du": 0.0,
+      "theta_amp": 0.0,
+      "theta_dot_GeV": 0.0,
+      "theta_inst": 0.0,
+      "theta_rms": 0.0
+    },
+    "at_T_star_F35_316p7MeV": {
+      "T_GeV": 0.31671,
+      "m_over_H": 23764.650673932385,
+      "theta_amp": 0.0,
+      "theta_rms": 0.0
+    },
+    "at_T_star_F8_210p7MeV": {
+      "T_GeV": 0.21065,
+      "m_over_H": 318986.8973482796,
+      "theta_amp": 0.0,
+      "theta_rms": 0.0
+    },
+    "theta_amp_at_handoff": 0.0,
+    "theta_i": 0.0,
+    "y_i": 0.0
+  },
+  "observed_likelihood": null,
+  "schema_version": "nvg_frontier83_first_principles_theta_cp_bounce_baryogenesis_audit.v1",
+  "source_path": "verification/nvg_frontier83_first_principles_theta_cp_bounce_baryogenesis_audit.py",
+  "source_sha256": "ed235fe7cf0a1b9ec1415546e48fa6acf6228b98f563f7ff50dced5b0e69664f",
+  "standard_misalignment_theta1": {
+    "T_osc_GeV": 1.377458219932854,
+    "T_wkb_handoff_GeV": 0.65,
+    "at_T_0_today": {
+      "omega_theta_mis_h2": 0.011064474845632092,
+      "passes_nEDM_bound": true,
+      "theta_amp_today": 2.351450589262929e-22
+    },
+    "at_T_EW": {
+      "T_GeV": 131.7,
+      "dtheta_du": -2.899341237009931e-25,
+      "theta_amp": 1.0,
+      "theta_dot_GeV": -7.050539894510585e-39,
+      "theta_inst": 1.0,
+      "theta_rms": 1.0
+    },
+    "at_T_star_F35_316p7MeV": {
+      "T_GeV": 0.31671,
+      "m_over_H": 23764.650673932385,
+      "theta_amp": 0.006623538065613819,
+      "theta_rms": 0.004683548681642759
+    },
+    "at_T_star_F8_210p7MeV": {
+      "T_GeV": 0.21065,
+      "m_over_H": 318986.8973482796,
+      "theta_amp": 0.0013902196460209896,
+      "theta_rms": 0.0009830337390402033
+    },
+    "theta_amp_at_handoff": 0.08634928590732571,
+    "theta_i": 1.0,
+    "y_i": 0.0
+  },
+  "status": "PASS_THETA_CP_BOUNCE_BARYOGENESIS_ZERO_EVIDENCE"
+}

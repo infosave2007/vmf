@@ -1,0 +1,146 @@
+{
+ "a_pbh_braking": {
+  "inputs": {
+   "H0": 72.14834432390533,
+   "Omega_m": 0.3022355360046773,
+   "f_b": 0.14505444488471123,
+   "M_halo_Msun": 100000000000000.0,
+   "z": 0.5,
+   "f_PBH": 0.05,
+   "eps_fb": 0.1,
+   "lambda_Bondi": 0.1
+  },
+  "v_vir_km_s": 740.9052850079826,
+  "E_bind_gas_J": 9.500068140221622e+54,
+  "L_BHL_one_W": 894108975741565.8,
+  "L_Edd_one_W": 2.4348831816030536e+31,
+  "E_inj_over_E_bind_tdyn": 4.7703141103342384e-12,
+  "E_inj_over_E_bind_Hubble_time": 6.746242911614425e-11,
+  "E_inj_over_E_bind_all_at_Eddington_Hubble_time": 1837171.2900963721,
+  "deficit_vs_unity_tdyn": 209629801491.1923,
+  "deficit_vs_1pct_window": 2096298014.911923,
+  "deficit_vs_30pct_window": 62888940447.35769,
+  "A_grav_drag": 2.173775041679776e-14,
+  "A_target_F19": 0.0647,
+  "A_target_over_A_grav": 2976388943632.517
+ },
+ "b_kinetic_axiogenesis": {
+  "Y_B_used": 8.693181818181817e-11,
+  "note": "repo f83 line 233 uses eta_B=6.12e-10 as n_B/s; standard n_B/s = eta/7.04 = 8.7e-11",
+  "rows": {
+   "c_B=1.0": {
+    "Y_theta_req": 57919411.64594509,
+    "Omega_kin_h2": 1682.9000173692168,
+    "overproduction_x": 14024.166811410141,
+    "fa_max_GeV": 907757675.6354386,
+    "repo_convention_Y_theta": 407752657.9874534,
+    "repo_convention_Omega_kin_h2": 11847.616122279285,
+    "repo_convention_overproduction_x": 98730.13435232738
+   },
+   "c_B=0.25": {
+    "Y_theta_req": 231677646.58378035,
+    "Omega_kin_h2": 6731.600069476867,
+    "overproduction_x": 56096.667245640565,
+    "fa_max_GeV": 453878837.8177193,
+    "repo_convention_Y_theta": 1631010631.9498136,
+    "repo_convention_Omega_kin_h2": 47390.46448911714,
+    "repo_convention_overproduction_x": 394920.53740930953
+   },
+   "c_B=0.1": {
+    "Y_theta_req": 579194116.4594508,
+    "Omega_kin_h2": 16829.000173692166,
+    "overproduction_x": 140241.6681141014,
+    "fa_max_GeV": 287058181.85083216,
+    "repo_convention_Y_theta": 4077526579.874534,
+    "repo_convention_Omega_kin_h2": 118476.16122279287,
+    "repo_convention_overproduction_x": 987301.343523274
+   }
+  }
+ },
+ "c_bh_seed_growth": {
+  "t_Edd_Myr": 450.49041105051094,
+  "t_Salpeter_eps0.1_Myr": 50.05449011672344,
+  "cases": {
+   "Planck_67.4_0.315|GN-z11|z_start=30|seed=1.9369": {
+    "dt_Myr": 336.22896261813537,
+    "required_f_Edd": 2.028271635908154,
+    "M_reached_fEdd1_Msun": 1600.9420639728378
+   },
+   "Planck_67.4_0.315|GN-z11|z_start=30|seed=1.3": {
+    "dt_Myr": 336.22896261813537,
+    "required_f_Edd": 2.087629851240503,
+    "M_reached_fEdd1_Msun": 1074.5132341187925
+   },
+   "Planck_67.4_0.315|GN-z11|z_start=1e+06|seed=1.9369": {
+    "dt_Myr": 436.06612907117824,
+    "required_f_Edd": 1.5638996532516087,
+    "M_reached_fEdd1_Msun": 11765.386677066908
+   },
+   "Planck_67.4_0.315|GN-z11|z_start=1e+06|seed=1.3": {
+    "dt_Myr": 436.06612907117824,
+    "required_f_Edd": 1.6096678288413298,
+    "M_reached_fEdd1_Msun": 7896.640342912377
+   },
+   "Planck_67.4_0.315|UHZ1|z_start=30|seed=1.9369": {
+    "dt_Myr": 366.0069735246023,
+    "required_f_Edd": 2.3034611829748153,
+    "M_reached_fEdd1_Msun": 2902.3017461152526
+   },
+   "Planck_67.4_0.315|UHZ1|z_start=30|seed=1.3": {
+    "dt_Myr": 366.0069735246023,
+    "required_f_Edd": 2.357990065230437,
+    "M_reached_fEdd1_Msun": 1947.9540864008613
+   },
+   "Planck_67.4_0.315|UHZ1|z_start=1e+06|seed=1.9369": {
+    "dt_Myr": 465.84413997764517,
+    "required_f_Edd": 1.8097959893892193,
+    "M_reached_fEdd1_Msun": 21329.13055693923
+   },
+   "Planck_67.4_0.315|UHZ1|z_start=1e+06|seed=1.3": {
+    "dt_Myr": 465.84413997764517,
+    "required_f_Edd": 1.8526385400436447,
+    "M_reached_fEdd1_Msun": 14315.591782756468
+   },
+   "NVG_72.15_0.302|GN-z11|z_start=30|seed=1.9369": {
+    "dt_Myr": 320.6791960090382,
+    "required_f_Edd": 2.1266227324268523,
+    "M_reached_fEdd1_Msun": 1173.4351447362794
+   },
+   "NVG_72.15_0.302|GN-z11|z_start=30|seed=1.3": {
+    "dt_Myr": 320.6791960090382,
+    "required_f_Edd": 2.1888592336169608,
+    "M_reached_fEdd1_Msun": 787.5810254309274
+   },
+   "NVG_72.15_0.302|GN-z11|z_start=1e+06|seed=1.9369": {
+    "dt_Myr": 415.90081618703454,
+    "required_f_Edd": 1.639726688448001,
+    "M_reached_fEdd1_Msun": 7863.994443839694
+   },
+   "NVG_72.15_0.302|GN-z11|z_start=1e+06|seed=1.3": {
+    "dt_Myr": 415.90081618703454,
+    "required_f_Edd": 1.687713973847038,
+    "M_reached_fEdd1_Msun": 5278.121109500544
+   },
+   "NVG_72.15_0.302|UHZ1|z_start=30|seed=1.9369": {
+    "dt_Myr": 349.07926198036836,
+    "required_f_Edd": 2.415161678264995,
+    "M_reached_fEdd1_Msun": 2069.5236341951327
+   },
+   "NVG_72.15_0.302|UHZ1|z_start=30|seed=1.3": {
+    "dt_Myr": 349.07926198036836,
+    "required_f_Edd": 2.472334800067865,
+    "M_reached_fEdd1_Msun": 1389.0137459103064
+   },
+   "NVG_72.15_0.302|UHZ1|z_start=1e+06|seed=1.9369": {
+    "dt_Myr": 444.3008821583647,
+    "required_f_Edd": 1.8975493636573684,
+    "M_reached_fEdd1_Msun": 13869.298557921657
+   },
+   "NVG_72.15_0.302|UHZ1|z_start=1e+06|seed=1.3": {
+    "dt_Myr": 444.3008821583647,
+    "required_f_Edd": 1.9424692635844312,
+    "M_reached_fEdd1_Msun": 9308.734640558703
+   }
+  }
+ }
+}

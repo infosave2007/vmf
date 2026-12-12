@@ -1,0 +1,13 @@
+{
+  "role": "adversarial verifier for blocks B1 (nuclear / neutron-star stack) and B2 (dark two-fluid)",
+  "written_before_any_check": true,
+  "rule": {
+    "TRUE": "reproduced from repo code/results or by own independent recomputation, or read at a stated file:line",
+    "PARTLY_TRUE": "number right but conclusion wider than evidence, or only part reproduces",
+    "FALSE": "contradicted by code or recomputation",
+    "NOT_CHECKABLE": "needed file, data or tool absent here (say which)",
+    "NOT_RECHECKED": "verifier did not recompute this item; checker verdict is passed through unverified"
+  },
+  "method": "pick decisive claims (every TRUE carrying fatal/broken or strong-asset conclusion, every FALSE); recompute by an independent route (own code, different method, or reading source lines); do not import checker code for decisive numbers",
+  "hygiene": "write only into this directory; never run repo scripts with --write; git status --short at the end; report but do not fix changes that belong to other processes"
+}

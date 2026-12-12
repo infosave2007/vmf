@@ -1,0 +1,13 @@
+{'GD3000_f0_M0.77': {'R_vis': np.float64(12.265868996303404)}}
+{'GD3000_f0_M0.77': {'R_vis': np.float64(12.265868996303404)}, 'GD3000_f5_M0.77': {'R_vis': np.float64(12.12198429588709), 'R_dark': np.float64(21.436768954430242), 'ok': True}}
+Traceback (most recent call last):
+  File "/home/user/vmf/research_notes/session_2026_12_audit_check/verify_B1_B2/v13_hess.py", line 10, in <module>
+    s = solve_star(d0, 0.77, 0.20, guess=[s0["u"][0] + 0.8, None]); out["GD0_f20_M0.77"] = dict(R_vis=s["radii"][0], R_dark=s["radii"][1], ok=s["ok"], M=s["M"], f=s["masses"][1]/s["M"]); print(out, flush=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/vmf/research_notes/session_2026_12_audit_check/verify_B1_B2/v6_two_fluid.py", line 20, in solve_star
+    lpd0 = brentq(lambda lpd: math.log(fr(lpv0, lpd)["masses"][1]/fr(lpv0, lpd)["M"]/f), math.log(1e-4), math.log(20.0), xtol=1e-3)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/vmf/.venv-research/lib/python3.11/site-packages/scipy/optimize/_zeros_py.py", line 806, in brentq
+    r = _zeros._brentq(f, a, b, xtol, rtol, maxiter, args, full_output, disp)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: f(a) and f(b) must have different signs
