@@ -68,11 +68,16 @@ fH = 1 - 2 * M * r**2 / (r**3 + 2 * M * ell**2)
 aH = (r - r * fH - M / 2) / (2 * r**2); bH = (r - r * fH + M / 2) / (2 * r**2)
 # ---------- (2) mutation tests ----------
 mut = {}
-o = substitute(fH, aH, 2 * aH / fH, bH, bH / fH, {kap: 1}); mut['a1 doubled'] = {n: ('0' if v == 0 else 'nonzero') for n, v in o.items()}
-o = substitute(fH, aH * (1 + 1 / r), aH / fH, bH, bH / fH, {kap: 1}); mut['a0 times (1+1/r)'] = {n: ('0' if v == 0 else 'nonzero') for n, v in o.items()}
-o = substitute(fH, aH, aH / fH, bH, bH / fH, {kap: 1}, hh=fH * (1 + M / r)); mut['g_tt times (1+M/r)'] = {n: ('0' if v == 0 else 'nonzero') for n, v in o.items()}
-o = substitute(fH, aH, -aH / fH, bH, -bH / fH, {kap: 1}); mut['outgoing: a1 = -a/f, b1 = -b/f'] = {n: ('0' if v == 0 else 'nonzero') for n, v in o.items()}
-o = substitute(fH, aH, aH / fH, bH, -bH / fH, {kap: 1}); mut['mixed: a1 = +a/f, b1 = -b/f'] = {n: ('0' if v == 0 else 'nonzero') for n, v in o.items()}
+PT = {M: R(7, 5), ell: R(6, 5), r: R(23, 10)}
+def flag(o):
+    return {n: ('0' if abs(sp.N(v.subs(PT), 30)) < sp.Float(10)**-25 else 'nonzero') for n, v in o.items()}
+mut['unmutated Hayward (control)'] = flag(substitute(fH, aH, aH / fH, bH, bH / fH, {kap: 1}, numeric=True))
+mut['a1 doubled'] = flag(substitute(fH, aH, 2 * aH / fH, bH, bH / fH, {kap: 1}, numeric=True))
+mut['a0 times (1+1/r)'] = flag(substitute(fH, aH * (1 + 1 / r), aH / fH, bH, bH / fH, {kap: 1}, numeric=True))
+mut['g_tt times (1+M/r)'] = flag(substitute(fH, aH, aH / fH, bH, bH / fH, {kap: 1}, hh=fH * (1 + M / r), numeric=True))
+mut['outgoing: a1 = -a/f, b1 = -b/f'] = flag(substitute(fH, aH, -aH / fH, bH, -bH / fH, {kap: 1}, numeric=True))
+mut['mixed: a1 = +a/f, b1 = -b/f'] = flag(substitute(fH, aH, aH / fH, bH, -bH / fH, {kap: 1}, numeric=True))
+mut['time reversed: a0 -> -a, a1 = +a/f, same for B'] = flag(substitute(fH, -aH, aH / fH, -bH, bH / fH, {kap: 1}, numeric=True))
 out['mutation_tests'] = mut
 print('mutations', json.dumps(mut, indent=1)); sys.stdout.flush()
 
@@ -131,7 +136,7 @@ out['A_upper_components_(t,r)'] = [str(sp.simplify(x)) for x in Wu[:2]]
 big = sp.simplify(terms['2 W^r div W'])
 ratio = sp.simplify((mA**2 * Wu[1] / 8) / big)        # mass residual (N_A = ell^2, i.e. term  -ell^2 m^2 W^2/2 next to ell^2 L[W]) over one term
 out['ratio_mass_residual_over_term_(N_A=ell^2)'] = str(sp.factor(ratio))
-out['ratio_large_r_limit'] = str(sp.limit(ratio / r**3, r, sp.oo)) + ' * r^3'
+out['ratio_large_r_limit'] = str(sp.limit(ratio / r**6, r, sp.oo)) + ' * r^6'
 print(out['vector_eq_radial_terms_on_Hayward'], out['vector_eq_radial_sum'], out['A_norm_on_Hayward'], out['A_upper_components_(t,r)'])
 print('ratio:', out['ratio_mass_residual_over_term_(N_A=ell^2)'], '| large r:', out['ratio_large_r_limit'])
 # numbers: m_A = 782.6 MeV -> inverse Compton length, M = 3,10,30 Msun, r = r_plus and r = 10 r_plus

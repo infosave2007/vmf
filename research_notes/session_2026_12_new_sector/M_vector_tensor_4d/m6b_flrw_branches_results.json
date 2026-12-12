@@ -1,0 +1,33 @@
+{
+ "A=B=0 (GR)": {
+  "friedmann_lhs (= 8 pi rho/3)": "H**2",
+  "Hdot": "-(3*H**2 + 8*pi*p)/2",
+  "Hdot_in_terms_of_P=rho+p": "-4*pi*P"
+ },
+ "A on, B off": {
+  "friedmann_lhs (= 8 pi rho/3)": "-H**2*(H*ell - 1)*(H*ell + 1)",
+  "Hdot": "(-3*H**4*ell**2 + 3*H**2 + 8*pi*p)/(2*(2*H**2*ell**2 - 1))",
+  "Hdot_in_terms_of_P=rho+p": "4*pi*P/(2*H**2*ell**2 - 1)"
+ },
+ "A off, B on": {
+  "friedmann_lhs (= 8 pi rho/3)": "H**2*(H**2*ell**2 + 1)",
+  "Hdot": "-(3*H**4*ell**2 + 3*H**2 + 8*pi*p)/(2*(2*H**2*ell**2 + 1))",
+  "Hdot_in_terms_of_P=rho+p": "-4*pi*P/(2*H**2*ell**2 + 1)"
+ },
+ "A on, B on": {
+  "friedmann_lhs (= 8 pi rho/3)": "H**2",
+  "Hdot": "-(3*H**2 + 8*pi*p)/2",
+  "Hdot_in_terms_of_P=rho+p": "-4*pi*P"
+ },
+ "A_on_B_off_bound": {
+  "max of ell^2 * 8 pi rho/3 = x - x^2": "1/4 at x = 1/2",
+  "rho_max": "3/(32 pi G ell^2) = rho_c/4 if 1/ell^2 = 8 pi G rho_c/3",
+  "Hdot at the maximum": "diverges: denominator (1 - 2 ell^2 H^2) -> 0 while rho + p > 0",
+  "Ricci scalar 6 (Hdot + 2 H^2)": "unbounded",
+  "tensor G_T (from m6_flrw)": "1 - 2 ell^2 H^2 -> 0 at the same point"
+ },
+ "ell_from_rho_c_km": 2.201695456105883,
+ "rho_max_A_branch_MeV4": 35730000000.0,
+ "closed_universe_k>0": "vector equation 24 ell^2 a W0 [ (W0 + H)^2 a^2 + k ] = 0 has only the real root W0 = 0 for k > 0: closed FLRW is exactly GR (no bounce, singular).",
+ "bounce_or_limiting_curvature": "none on any branch"
+}
