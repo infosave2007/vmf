@@ -1,0 +1,39 @@
+{
+  "group": "L (literature and concepts)",
+  "declared_before_any_lookup_or_calculation": true,
+  "verdict_rule": {
+    "TRUE": "reproduced by own calculation, or read in a primary source (fetched arXiv abstract/text), and the wording is not wider than the evidence",
+    "PARTLY_TRUE": "core statement holds, but the wording is wider than the evidence (judgement words such as 'literally', 'exactly', 'concrete wall', 'three hard prohibitions'), or a number is off",
+    "FALSE": "contradicted by a primary source or by own calculation",
+    "NOT_CHECKABLE": "needed sources or repositories are not reachable here"
+  },
+  "separation_rule": "for each claim separate (a) mathematics, (b) established physics, (c) contested arguments; references not on arXiv are marked 'from memory' and supported by a fetched arXiv text where possible",
+  "claims": {
+    "L1": "Tunnelling of the universe from nothing: Vilenkin 1982; Hartle-Hawking 1983.",
+    "L2": "In mathematics this is literally Takens' theorem (1981): a 1D signal in time passed through nested delay loops really unfolds a multidimensional space.",
+    "L3": "In CDT (Ambjorn, Jurkiewicz, Loll 2005) the dimension of spacetime really grows from about 2 at the Planck scale to 4 at large scales.",
+    "L4": "Stable atoms and orbits only in exactly 3 spatial dimensions (Ehrenfest 1917; Tegmark 1997); colliders and BBN confirm exactly 3D down to 1e-20 m and t ~ 1 s; if dimension growth happened it ended at 1e-43 s.",
+    "L5": "The speed of light forbids a single super-cycle over the whole universe; about 95 % of galaxies are already beyond the event horizon.",
+    "L6": "The matryoshka construction really exists in classical GR: the friedmon of M. A. Markov (1966).",
+    "L7": "Quantum physics puts three hard prohibitions on a universe inside an elementary particle: Bekenstein bound; remnant pair-production catastrophe; identity of particles (VIP-2, better than 1e-29).",
+    "L8": "For the whole universe the scheme does not pass as literal physics, but it is literally the ideal architecture for fibre-optic and recurrent AI systems.",
+    "L9": "Completeness: what important items the external analysis omitted (problem of time, CCC, cosmological natural selection, holography, Poincare recurrence)."
+  },
+  "planned_own_calculations": [
+    "Takens: delay embedding of a scalar observable of a known low-dimensional system; check that the estimated dimension saturates at the true one and does not grow with the number of delays",
+    "Ehrenfest: stability of circular orbits in a 1/r^(n-1) force for n spatial dimensions (symbolic)",
+    "Extra-dimension bound: convert collider energy scale to length (hbar c / E)",
+    "Friedmon/remnant: order of magnitude of the number of internal states exp(S) for the observable universe, pair-production rate formula scaling"
+  ],
+  "expected_before_check": {
+    "L1": "TRUE for references; 'nothing' is not absolute nothing",
+    "L2": "PARTLY_TRUE: theorem exists; it reconstructs, it does not create dimensions",
+    "L3": "PARTLY_TRUE: spectral dimension runs with scale, not with cosmic time",
+    "L4": "PARTLY_TRUE: numbers and the 1e-43 s statement to be checked",
+    "L5": "PARTLY_TRUE: conditional on LCDM",
+    "L6": "TRUE or PARTLY_TRUE: check dates and stability",
+    "L7": "PARTLY_TRUE: contested arguments presented as theorems",
+    "L8": "NOT_CHECKABLE for the AI part",
+    "L9": "list"
+  }
+}

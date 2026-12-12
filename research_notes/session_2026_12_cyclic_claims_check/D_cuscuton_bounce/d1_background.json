@@ -1,0 +1,51 @@
+{
+ "lapse_eq_(=0)": "3*H**2 - U - V - phidot**2/2 - 3*Derivative(beta(t), t)**2",
+ "friedmann_residual_flat: lapse_eq - (3H^2 - phidot^2/2 - V - U)": "0",
+ "chi_eq_(=0)": "-3*H*e*mu**2*s - Up",
+ "U'(chi) =": "-3*H*e*mu**2*s",
+ "quoted U' = 3 mu^2 H holds iff s*e = -1; residual at s*e=-1": "0",
+ "Hdot =": "-chidot*e*mu**2*s/2 - phidot**2/2 - rho_sigma",
+ "Hdot(s=-1,e=+1) with shear": "Upp*(-phidot**2 - 2*rho_sigma)/(2*Upp - 3*mu**4)",
+ "chidot(s=-1,e=+1) with shear": "3*mu**2*(-phidot**2 - 2*rho_sigma)/(2*Upp - 3*mu**4)",
+ "residual Hdot quoted (flat)": "0",
+ "residual chidot quoted (flat)": "0",
+ "residual Hdot with shear vs Upp (phidot^2 + 2 rho_sigma)/(3mu^4-2Upp)": "0",
+ "residual chidot with shear vs 3mu^2 (phidot^2 + 2 rho_sigma)/(3mu^4-2Upp)": "0",
+ "Hdot general (s,e)": "Upp*(phidot**2 + 2*rho_sigma)/(-2*Upp + 3*e**2*mu**4*s**2)",
+ "chidot general (s,e)": "3*e*mu**2*s*(phidot**2 + 2*rho_sigma)/(2*Upp - 3*e**2*mu**4*s**2)",
+ "case s=-1, e=+1": {
+  "U'": "3*H*mu**2",
+  "Hdot": "-Upp*phidot**2/(2*Upp - 3*mu**4)",
+  "chidot": "-3*mu**2*phidot**2/(2*Upp - 3*mu**4)",
+  "consistent (sign of chidot equals e for phidot^2>0, positive denominator)": "yes if 3mu^4 - 2Upp > 0"
+ },
+ "case s=-1, e=-1": {
+  "U'": "-3*H*mu**2",
+  "Hdot": "-Upp*phidot**2/(2*Upp - 3*mu**4)",
+  "chidot": "3*mu**2*phidot**2/(2*Upp - 3*mu**4)",
+  "consistent (sign of chidot equals e for phidot^2>0, positive denominator)": "yes if 3mu^4 - 2Upp > 0"
+ },
+ "case s=+1, e=+1": {
+  "U'": "-3*H*mu**2",
+  "Hdot": "-Upp*phidot**2/(2*Upp - 3*mu**4)",
+  "chidot": "3*mu**2*phidot**2/(2*Upp - 3*mu**4)",
+  "consistent (sign of chidot equals e for phidot^2>0, positive denominator)": "only if 2Upp > 3mu^4; then Hdot < 0 always: no bounce on the s=+1 branch"
+ },
+ "case s=+1, e=-1": {
+  "U'": "3*H*mu**2",
+  "Hdot": "-Upp*phidot**2/(2*Upp - 3*mu**4)",
+  "chidot": "-3*mu**2*phidot**2/(2*Upp - 3*mu**4)",
+  "consistent (sign of chidot equals e for phidot^2>0, positive denominator)": "only if 2Upp > 3mu^4; then Hdot < 0 always: no bounce on the s=+1 branch"
+ },
+ "beta_eq: d/dt(6 a^3 betadot) = 0 ->": "6*(-3*H*Derivative(beta(t), t) - Derivative(beta(t), (t, 2)))*a(t)**3",
+ "phi_eq_(=0)": "-3*H*phidot - Vp",
+ "mu_redundant": "chi = psi/mu^2: s mu^2 sqrt(X_chi) = s sqrt(X_psi), U(chi) = Utilde(psi); only the function Utilde is physical",
+ "bounce_conditions": {
+  "H=0": "U'(chi_b) = 0",
+  "Hdot_b": "Upp_b phidot_b^2 / (3 mu^4 - 2 Upp_b) > 0  <=>  0 < Upp_b < 3 mu^4/2 (minimum of U, bounded curvature)",
+  "energy": "phidot_b^2/2 + V(phi_b) = -U(chi_b) > 0 for flat space, so U must be negative at its minimum",
+  "denominator_zero": "if Upp -> 3 mu^4/2 from below with phidot != 0: chidot and Hdot diverge (pressure-type singularity, the map chi -> rho_m = 3H^2 - U has d rho_m/d chi = U'(2Upp/(3mu^4) - 1) = 0 there: turning point, evolution cannot be continued with monotonic chi)",
+  "Upp > 3mu^4/2": "Hdot < 0 and chidot < 0: contradicts the branch e = +1; no solution on this branch"
+ },
+ "d rho_m/d chi =": "(-3*mu**4 + 2*Derivative(U(chi_s), (chi_s, 2)))*Derivative(U(chi_s), chi_s)/(3*mu**4)"
+}

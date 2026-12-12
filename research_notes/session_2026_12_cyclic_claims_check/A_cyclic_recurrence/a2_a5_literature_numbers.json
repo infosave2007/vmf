@@ -1,0 +1,131 @@
+{
+ "A5_census_Table1_k": {
+  "SMBH": "3.1e+104",
+  "stellar_BH_2.5-15": "5.9e+97",
+  "photons": "5.4e+89",
+  "relic_neutrinos": "5.16e+89",
+  "WIMP_dark_matter": "2.0e+88",
+  "relic_gravitons": "6.2e+87",
+  "ISM_IGM": "7.1e+81",
+  "stars": "9.5e+80"
+ },
+ "A5_total_recomputed_k": "3.1e+104",
+ "A5_SMBH_fraction_of_total": "0.999999809677",
+ "A5_non_BH_part_k": "1.082e+90",
+ "A5_quoted_total": "3.1 (+3.0, -1.7) e104 k ; cosmic event horizon 2.6e122 k is NOT included (scheme 1)",
+ "A5_Hubble_volume_vs_observable_universe": {
+  "0.705": {
+   "Hubble_radius_m": "1.3121e+26",
+   "R_particle_horizon_m": "4.4334e+26",
+   "V_obs_over_V_Hubble": "38.571",
+   "entropy_in_one_Hubble_volume_k": "8.04e+102"
+  },
+  "0.674": {
+   "Hubble_radius_m": "1.3725e+26",
+   "R_particle_horizon_m": "4.4334e+26",
+   "V_obs_over_V_Hubble": "33.703",
+   "entropy_in_one_Hubble_volume_k": "9.2e+102"
+  }
+ },
+ "A5_inside_event_horizon_Table2_k": "1.2 (+1.1, -0.7) e103 (SMBH inside the cosmic event horizon)",
+ "A2_published_e_folds": {
+  "IS19: 70 - 120/50": {
+   "dN": "67.6",
+   "gamma": "8.415e-89",
+   "regions": "1.188e+88",
+   "old_entropy_left_in_one_volume_if_dS=3.1e104_k": "2.61e+16",
+   "expected_number_of_old_SMBH_in_the_volume (N ~ 1e11)": "8.42e-78",
+   "memory_time_in_cycles = 1/(3 dN)": "0.004931"
+  },
+  "IS21: 60 + N_DE with N_DE = 10, contraction neglected": {
+   "dN": "70.0",
+   "gamma": "6.283e-92",
+   "regions": "1.592e+91",
+   "old_entropy_left_in_one_volume_if_dS=3.1e104_k": "1.95e+13",
+   "expected_number_of_old_SMBH_in_the_volume (N ~ 1e11)": "6.28e-81",
+   "memory_time_in_cycles = 1/(3 dN)": "0.004762"
+  },
+  "IS21 Eq.(5) inverted: ln(1e28 cm / 0.004 cm)": {
+   "dN": "69.9938",
+   "gamma": "6.4e-92",
+   "regions": "1.562e+91",
+   "old_entropy_left_in_one_volume_if_dS=3.1e104_k": "1.98e+13",
+   "expected_number_of_old_SMBH_in_the_volume (N ~ 1e11)": "6.4e-81",
+   "memory_time_in_cycles = 1/(3 dN)": "0.004762"
+  },
+  "IS21 with contraction by factor 2": {
+   "dN": "69.3069",
+   "gamma": "5.026e-91",
+   "regions": "1.99e+90",
+   "old_entropy_left_in_one_volume_if_dS=3.1e104_k": "1.56e+14",
+   "expected_number_of_old_SMBH_in_the_volume (N ~ 1e11)": "5.03e-80",
+   "memory_time_in_cycles = 1/(3 dN)": "0.00481"
+  },
+  "external text table row": {
+   "dN": "60.0",
+   "gamma": "6.714e-79",
+   "regions": "1.489e+78",
+   "old_entropy_left_in_one_volume_if_dS=3.1e104_k": "2.08e+26",
+   "expected_number_of_old_SMBH_in_the_volume (N ~ 1e11)": "6.71e-68",
+   "memory_time_in_cycles = 1/(3 dN)": "0.005556"
+  }
+ },
+ "A2_IS19_baseball_check_cm": {
+  "1e-25 cm * exp(60)": "11.42",
+  "volume_ratio (1e28/0.004)^3": "1.563e+91",
+  "exp(210)": "1.592e+91"
+ },
+ "A2_memory_comparison": {
+  "fibre gamma_min 0.8825": {
+   "gamma": "0.8825",
+   "memory_horizon_steps = -1/ln(gamma)": "8.0002",
+   "fraction_of_state_from_previous_steps = gamma": "0.8825"
+  },
+  "fibre gamma_max 0.9995": {
+   "gamma": "0.9995",
+   "memory_horizon_steps = -1/ln(gamma)": "1999.5",
+   "fraction_of_state_from_previous_steps = gamma": "0.9995"
+  },
+  "cyclic dN = 1": {
+   "gamma": "0.049787",
+   "memory_horizon_steps = -1/ln(gamma)": "0.33333",
+   "fraction_of_state_from_previous_steps = gamma": "0.049787"
+  },
+  "cyclic dN = 60": {
+   "gamma": "6.7142e-79",
+   "memory_horizon_steps = -1/ln(gamma)": "0.0055556",
+   "fraction_of_state_from_previous_steps = gamma": "6.7142e-79"
+  },
+  "cyclic dN = 70": {
+   "gamma": "6.2829e-92",
+   "memory_horizon_steps = -1/ln(gamma)": "0.0047619",
+   "fraction_of_state_from_previous_steps = gamma": "6.2829e-92"
+  }
+ },
+ "A2_comoving_bookkeeping": {
+  "1": {
+   "S_com(n)/dS for n=0..3": [
+    "1.0",
+    "21.0855",
+    "424.514",
+    "8527.6"
+   ]
+  },
+  "5": {
+   "S_com(n)/dS for n=0..3": [
+    "1.0",
+    "3.26902e+6",
+    "1.06865e+13",
+    "3.49343e+19"
+   ]
+  },
+  "60": {
+   "S_com(n)/dS for n=0..3": [
+    "1.0",
+    "1.48938e+78",
+    "2.21827e+156",
+    "3.30385e+234"
+   ]
+  }
+ }
+}

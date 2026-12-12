@@ -1,0 +1,28 @@
+{
+ "group": "A_cyclic_recurrence",
+ "protocol": {
+  "declared_json_written": "2026-12-12 10:56:25 UTC, before the first calculation (10:57) and before the first download (10:57)",
+  "commit_note": "commit 7043369 (11:00:14 UTC) that contains declared.json and the first script was made by a separate process, not by this checker; the checker ran no git commit/push",
+  "tracked_files_modified": "none",
+  "downloads": "arxiv.org and export.arxiv.org only; stored under lit/ (gitignored); PDFs deleted after text extraction because they carry addresses; hashes in lit/pdf_sha256.txt"
+ },
+ "verdicts": {
+  "A1": "PARTLY_TRUE",
+  "A2": "PARTLY_TRUE",
+  "A3": "TRUE",
+  "A4": "PARTLY_TRUE",
+  "A5": "TRUE",
+  "A6": "PARTLY_TRUE"
+ },
+ "one_line": {
+  "A1": "fixed point u/(1-gamma) exact; 'cycles die' is loose: with entropy growth Tolman cycles grow forward and are limited in the past",
+  "A2": "gamma = exp(-3 dN) is correct bookkeeping for an open region of fixed physical size; the form is the generic affine first-order map; the recurrence is not written in the paper; with gamma ~ 1e-79 ... 1e-92 nothing is carried from cycle to cycle",
+  "A3": "all table entries reproduced",
+  "A4": "paper exists, journal reference matches, dilution statement is in Sec. 3.2; 'causally independent' and black-hole survival are wider than the paper; bounce is assumed, not derived",
+  "A5": "3.1 (+3.0, -1.7) e104 k, 99.99998 per cent supermassive black holes, particle-horizon sphere, event horizon excluded; one Hubble volume holds 34 to 39 times less",
+  "A6": "legitimate different model, not a repair of the repo ring: in the repo closed bounce dN = 0 exactly (numerically |dN| < 1e-12 per cycle), bounce radius pinned at ell, no source and no sink; Task K instability untouched"
+ },
+ "files": ["declared.json", "a1_a3_recurrence_table.py/.json", "a2_a5_literature_numbers.py/.json",
+           "a6_closed_bounce_net_efolds.py/.json", "a6b_closed_bounce_ode.py/.json", "a6c_flat_branch_estimate.py/.json",
+           "lit_notes.json", "summary.json", "lit/ (gitignored)"]
+}

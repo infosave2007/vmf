@@ -1,0 +1,82 @@
+{
+ "inputs": {
+  "ell_m": 2201.7,
+  "H0_km_s_Mpc": 67.4,
+  "T0_K": 2.7255,
+  "g_s0": 3.909,
+  "g_star": 106.75
+ },
+ "rho_c_J_m3": 2.980177957918955e+36,
+ "H_b_over_H_0": 6.23380494591374e+22,
+ "log10": 22.794753209195456,
+ "(H_b/H_0)^(1/2)": 249675888822.1636,
+ "log10 (H_b/H_0)^(1/2)": 11.397376604597728,
+ "Omega_r_eff = g* (g_s0/g*)^(4/3) a T0^4 / rho_crit0": 3.53320032554474e-05,
+ "rows": [
+  {
+   "Omega_K": -0.0005,
+   "a0/a_b": 2.787842323507505e+24,
+   "x_b (mine)": 5.492052390958482e+47,
+   "x_b (repo, task H/K)": 5.49e+47,
+   "mine/repo": 1.0003738417046415,
+   "x_b via identity": 5.492052390958481e+47,
+   "x_b^(1/2)": 7.410838273069033e+23,
+   "x_b^(1/2) / (H_b/H_0)": 11.888145903453136,
+   "x_b^(1/4)": 860862258033.7131,
+   "log10 x_b^(1/4)": 11.934933667874775,
+   "x_b^(1/4) / (H_b/H_0)^(1/2)": 3.4479190685764562,
+   "prefactor Omega_r_eff^(1/4)/|Omega_K|^(1/2)": 3.447919068576456,
+   "efolds saturated phase after bounce = ln x_b^(1/4)": 27.481200349521206,
+   "threshold amplitude 1.2/(c x_b^(1/4)) for P1,P2,P3": {
+    "P1": 3.5245290164254268e-12,
+    "P2": 1.2270697411938874e-11,
+    "P3": 1.9121415994461678e-11
+   }
+  },
+  {
+   "Omega_K": -0.002,
+   "a0/a_b": 1.3939211617537526e+24,
+   "x_b (mine)": 3.432532744349051e+46,
+   "x_b (repo, task H/K)": 3.43e+46,
+   "mine/repo": 1.0007384094312104,
+   "x_b via identity": 3.4325327443490507e+46,
+   "x_b^(1/2)": 1.8527095682672583e+23,
+   "x_b^(1/2) / (H_b/H_0)": 2.972036475863284,
+   "x_b^(1/4)": 430431129016.85657,
+   "log10 x_b^(1/4)": 11.633903672210794,
+   "x_b^(1/4) / (H_b/H_0)^(1/2)": 1.7239595342882281,
+   "prefactor Omega_r_eff^(1/4)/|Omega_K|^(1/2)": 1.723959534288228,
+   "efolds saturated phase after bounce = ln x_b^(1/4)": 26.788053168961262,
+   "threshold amplitude 1.2/(c x_b^(1/4)) for P1,P2,P3": {
+    "P1": 7.0490580328508535e-12,
+    "P2": 2.454139482387775e-11,
+    "P3": 3.8242831988923355e-11
+   }
+  },
+  {
+   "Omega_K": -0.01,
+   "a0/a_b": 6.23380494591374e+23,
+   "x_b (mine)": 1.3730130977396198e+45,
+   "x_b (repo, task H/K)": 1.37e+45,
+   "mine/repo": 1.0021993414157808,
+   "x_b via identity": 1.3730130977396202e+45,
+   "x_b^(1/2)": 3.705419136534516e+22,
+   "x_b^(1/2) / (H_b/H_0)": 0.5944072951726567,
+   "x_b^(1/4)": 192494652822.73468,
+   "log10 x_b^(1/4)": 11.284418670042784,
+   "x_b^(1/4) / (H_b/H_0)^(1/2)": 0.7709781418254714,
+   "prefactor Omega_r_eff^(1/4)/|Omega_K|^(1/2)": 0.7709781418254714,
+   "efolds saturated phase after bounce = ln x_b^(1/4)": 25.98333421274421,
+   "threshold amplitude 1.2/(c x_b^(1/4)) for P1,P2,P3": {
+    "P1": 1.5762172938795455e-11,
+    "P2": 5.487622708885213e-11,
+    "P3": 8.551357197933611e-11
+   }
+  }
+ ],
+ "external_number": {
+  "10^11.4": 251188643150.95822,
+  "meaning in the external text": "GR growing mode of zeta in radiation contraction from H_0 to H_b = c/l"
+ },
+ "reading": "x_b^(1/2) is NOT H_b/H_0: it is (sqrt(Omega_r_eff)/|Omega_K|) * H_b/H_0. The two numbers share the factor (c/(H_0 l))^(1/2) because both use the radiation scaling a ~ H^(-1/2) between H = c/l and H_0: the external text for the length of a GR contraction, task H for the size of the closed universe (curvature radius over l) at x = 1. They differ by Omega_r_eff^(1/4)/|Omega_K|^(1/2)."
+}

@@ -1,0 +1,153 @@
+{
+ "A3_table": [
+  {
+   "dN": 0,
+   "gamma": "1",
+   "Sstar_over_dS": "no fixed point (1/(1-gamma) diverges)",
+   "regions": "1",
+   "quoted": {
+    "gamma": "1",
+    "Sstar_over_dS": "inf",
+    "regions": "1"
+   },
+   "all_match": true
+  },
+  {
+   "dN": 1,
+   "gamma": "4.9787068368E-2",
+   "Sstar_over_dS_minus_1": "5.2395696491E-2",
+   "series_vs_division_abs_diff": "0.000E-148",
+   "Sstar_over_dS": "1.052395696491",
+   "regions_exp(3dN)": "2.0085536923E+1",
+   "gamma_matches_quoted": true,
+   "Sstar_matches_quoted_to_digits": true,
+   "regions_match_quoted": true,
+   "quoted": {
+    "gamma": "0.0498",
+    "Sstar_over_dS": "1.0524",
+    "regions": "20"
+   },
+   "all_match": true
+  },
+  {
+   "dN": 5,
+   "gamma": "3.0590232050E-7",
+   "Sstar_over_dS_minus_1": "3.0590241408E-7",
+   "series_vs_division_abs_diff": "1.000E-156",
+   "Sstar_over_dS": "1.000000305902",
+   "regions_exp(3dN)": "3.2690173725E+6",
+   "gamma_matches_quoted": true,
+   "Sstar_matches_quoted_to_digits": true,
+   "regions_match_quoted": true,
+   "quoted": {
+    "gamma": "3.06e-7",
+    "Sstar_over_dS": "1.0000003",
+    "regions": "3.27e6"
+   },
+   "all_match": true
+  },
+  {
+   "dN": 60,
+   "gamma": "6.7141842882E-79",
+   "Sstar_over_dS_minus_1": "6.7141842882E-79",
+   "series_vs_division_abs_diff": "0.000E-225",
+   "Sstar_over_dS": "1.000000000000",
+   "regions_exp(3dN)": "1.4893842008E+78",
+   "gamma_matches_quoted": true,
+   "Sstar_matches_quoted_to_digits": true,
+   "regions_match_quoted": true,
+   "quoted": {
+    "gamma": "6.71e-79",
+    "Sstar_over_dS": "1.0000000",
+    "regions": "1.49e78"
+   },
+   "all_match": true
+  }
+ ],
+ "A3_extra_paper_efolds": {
+  "67.6": {
+   "gamma": "8.4155E-89",
+   "regions": "1.1883E+88"
+  },
+  "70": {
+   "gamma": "6.2829E-92",
+   "regions": "1.5916E+91"
+  },
+  "69.3069": {
+   "gamma": "5.0256E-91",
+   "regions": "1.9898E+90"
+  }
+ },
+ "A2_e210": "1.59163E+91",
+ "A2_volume_ratio_(1e28/0.004)^3": "1.56250E+91",
+ "A2_ln(1e28/0.004)": "69.993844",
+ "A1": {
+  "gamma=1/2, u=3, S0=100": {
+   "S_star": "6",
+   "S_n - S* == gamma^n (S_0 - S*) exactly for n<=60": true,
+   "|S_60 - S*|": 8.153200337090993e-17
+  },
+  "gamma=9/10, u=1, S0=0": {
+   "S_star": "10",
+   "S_n - S* == gamma^n (S_0 - S*) exactly for n<=60": true,
+   "|S_60 - S*|": 0.01797010299914431
+  },
+  "gamma=-3/4, u=2, S0=5": {
+   "S_star": "8/7",
+   "S_n - S* == gamma^n (S_0 - S*) exactly for n<=60": true,
+   "|S_60 - S*|": 1.2301031415660918e-07
+  },
+  "gamma=1/20, u=7, S0=1/3": {
+   "S_star": "140/19",
+   "S_n - S* == gamma^n (S_0 - S*) exactly for n<=60": true,
+   "|S_60 - S*|": 6.1019659111114e-78
+  },
+  "matrix_form": {
+   "gamma=0.049787068367863944": {
+    "eigenvalues": [
+     0.049787068367863944,
+     1.0
+    ],
+    "fixed_point_from_eigenvector": 1.052395696491256,
+    "u/(1-gamma)": 1.052395696491256,
+    "attracting": true
+   },
+   "gamma=0.9": {
+    "eigenvalues": [
+     0.9,
+     1.0
+    ],
+    "fixed_point_from_eigenvector": 25.000000000000007,
+    "u/(1-gamma)": 25.000000000000007,
+    "attracting": true
+   },
+   "gamma=1.0": {
+    "eigenvalues": [
+     1.0,
+     1.0
+    ],
+    "note": "defective matrix (Jordan block): S_n = S_0 + n u, no fixed point",
+    "S_1000 with S_0 = 0, u = 1": 1000.0
+   },
+   "gamma=1.2": {
+    "eigenvalues": [
+     1.2,
+     1.0
+    ],
+    "fixed_point_from_eigenvector": -5.000000000000001,
+    "u/(1-gamma)": -5.000000000000001,
+    "attracting": false
+   }
+  },
+  "gamma=1 exact": {
+   "S_n": "S_0 + n u (Fraction check)",
+   "check": true
+  }
+ },
+ "A2_comoving_growth_dN=1": [
+  "1.0000",
+  "21.0855",
+  "424.5143",
+  "8527.5983"
+ ]
+}

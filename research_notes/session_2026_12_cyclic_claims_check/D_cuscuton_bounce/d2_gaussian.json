@@ -1,0 +1,91 @@
+{
+ "3H^2/|U| as function of x=chi/chi0": "U0*x**2*exp(-x**2/2)/(3*chi0**2*mu**4)",
+ "argmax x": [
+  "sqrt(2)"
+ ],
+ "max 3H^2/|U|": "2*U0*exp(-1)/(3*chi0**2*mu**4)",
+ "max in terms of r = 2U0/(3 mu^4 chi0^2)": "exp(-1) * r",
+ "denominator min = 3mu^4 - 2U''(0) = 3 mu^4 (1 - r)": "0",
+ "ceiling": "max_chi 3H^2/|U| = r/e, and r < 1 is required for a positive denominator, hence < 1/e = 0.367879",
+ "quoted_run_inferred": {
+  "r = 0.1962*e": 0.5333268947436647,
+  "mu^4 = 0.0875/(3(1-r))": 0.062499137700780784,
+  "mu": 0.4999982753926388,
+  "U0/chi0^2 = U''(0) = r*3mu^4/2": 0.049998706551171175,
+  "reading": "both numbers are reproduced by mu = 0.5, U0/chi0^2 = 0.05: r = 8/15 = 0.5333, r/e = 0.1962, 3mu^4 - 2*0.05 = 0.0875",
+  "Hdot_b = U'' phidot_b^2/den -> phidot_b^2 from quoted Hdot_b=0.05714": 0.09999499999999999,
+  "IR sound speed at bounce (literature formula, V=0): -1/3 + (2/3) r/(1-r)": 0.42857142857142844,
+  "UV sound speed at bounce point: 1 + 2 r/(1-r)": 3.2857142857142856
+ },
+ "rho/U0 (x, r)": "r*x**2*exp(-x**2)/2 + exp(-x**2/2)",
+ "d(rho/U0)/dx": "-x*(r*x**2*exp(x**2/2) - r*exp(x**2/2) + exp(x**2))*exp(-3*x**2/2)",
+ "monotonic": "d rho/dx = -x e^{-x^2/2} (1 - r (1-x^2) e^{-x^2/2}) : negative for x>0 when r<1, so rho falls monotonically with |chi|; rho_max = U0 at the bounce",
+ "rho >= |U| always, and 3H^2 <= (r/e)|U| : 3H^2/rho <= (r/e)/(1 + r/e)": {
+  "bound for r->1": 0.2689414213699951
+ },
+ "effective_friedmann": {
+  "parametric": "rho(x) = U0 [ (r/2) x^2 e^{-x^2} + e^{-x^2/2} ],  H(x) = h0 x e^{-x^2/2}, h0 = U0/(3 mu^2 chi0), 3 h0^2 = r U0/2",
+  "closed form": "rho(H) = 3H^2 + U0 exp( W_b( -(H/h0)^2 ) / 2 ), branch b = 0 for |chi| < chi0 (bounce phase), b = -1 for |chi| > chi0",
+  "H2_of_rho": "H^2 is a single valued function of rho (rho <-> |chi| is one to one); H itself has two signs; rho(H^2) is double valued (two Lambert branches)",
+  "low density limit": "3H^2 ~ r (rho^2/U0) ln(U0/rho): H^2 is quadratic in rho, not linear. GR (3H^2 = rho) is never reached",
+  "high density end": "rho -> U0: 3H^2 ~ r U0 x^2/2 with x^2 ~ 2 (1 - rho/U0)/(1-r):  3H^2 ~ r (U0 - rho)/(1 - r)"
+ },
+ "numeric_check_own_parameters": {
+  "r": 0.39999999999999997,
+  "h0": 0.19999999999999998,
+  "H_max": 0.12130613194252668,
+  "rows": [
+   {
+    "x": 0.2,
+    "H": 0.03920794693227021,
+    "rho": 0.5927309932919843,
+    "rho_closed_form": 0.5927309932919843,
+    "3H^2/rho": 0.0077805772941239556,
+    "lowdens_approx r rho^2 ln(U0/rho)/U0 over 3H^2": 0.6190453899809947
+   },
+   {
+    "x": 0.7,
+    "H": 0.10957863535386153,
+    "rho": 0.5056451549231645,
+    "rho_closed_form": 0.5056451549231645,
+    "3H^2/rho": 0.07124053622844949,
+    "lowdens_approx r rho^2 ln(U0/rho)/U0 over 3H^2": 0.8095869100524399
+   },
+   {
+    "x": 1.0,
+    "H": 0.12130613194252668,
+    "rho": 0.4080639287681531,
+    "rho_closed_form": NaN,
+    "3H^2/rho": 0.10818288466181715,
+    "lowdens_approx r rho^2 ln(U0/rho)/U0 over 3H^2": 0.9694140548142943
+   },
+   {
+    "x": 1.5,
+    "H": 0.09739574020750492,
+    "rho": 0.22324927104671322,
+    "rho_closed_form": 0.22324927104671324,
+    "3H^2/rho": 0.12747092296551685,
+    "lowdens_approx r rho^2 ln(U0/rho)/U0 over 3H^2": 1.1543198015317182
+   },
+   {
+    "x": 3.0,
+    "H": 0.006665397922945383,
+    "rho": 0.006798680511358997,
+    "rho_closed_form": 0.006798680511358997,
+    "3H^2/rho": 0.019604184693034186,
+    "lowdens_approx r rho^2 ln(U0/rho)/U0 over 3H^2": 1.0358147647821385
+   },
+   {
+    "x": 5.0,
+    "H": 3.7266531720786705e-06,
+    "rho": 2.2360335670787975e-06,
+    "rho_closed_form": 2.2360335670787975e-06,
+    "3H^2/rho": 1.863291866826605e-05,
+    "lowdens_approx r rho^2 ln(U0/rho)/U0 over 3H^2": 1.0000357761759866
+   }
+  ],
+  "max 3H^2/|U| numeric": 0.14715177644150998,
+  "r/e": 0.1471517764685769
+ },
+ "GR_recovery_condition": "GR needs |U| << 3H^2 = U'^2/(3 mu^4), i.e. (d sqrt|U|/d chi)^2 >> 3 mu^4/4. For a potential that tends to 0- only asymptotically this is impossible (sqrt|U| would reach zero at finite chi). So U must reach zero at a finite chi (e.g. U ~ -(chi_c - chi)^p with p < 2, or a sign change), or U must approach m^2 chi^2/2 (rescaled Planck mass). The repo potential U = -rho^2/rho_c reaches zero as |chi - chi_c|^(4/3)."
+}

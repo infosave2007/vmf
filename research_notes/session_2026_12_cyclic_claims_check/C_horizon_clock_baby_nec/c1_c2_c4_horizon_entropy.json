@@ -1,0 +1,120 @@
+{
+  "constants": {
+    "c": 299792458.0,
+    "G": 6.6743e-11,
+    "hbar": 1.0545718176461565e-34,
+    "l_P_m": 1.6162550244237053e-35,
+    "t_P_s": 5.391246448313604e-44,
+    "Mpc_m": 3.085677581491367e+22
+  },
+  "symbolic": {
+    "S": "pi*c**5/(G*hbar*H(t)**2)",
+    "dS_dt_general": "-2*pi*c**5*Derivative(H(t), t)/(G*hbar*H(t)**3)",
+    "dS_dt_flat_fluid": "3*pi*c**5*(w + 1)/(G*hbar*H(t))",
+    "equals_3pi_c5_(1+w)_over_G_hbar_H": true,
+    "limit_w_to_minus1": "0",
+    "flat_LCDM_1_plus_weff(a)": "Omega_m/(Omega_m + a**3*(1 - Omega_m))",
+    "flat_LCDM_1_plus_weff_today": "Omega_m",
+    "note_curvature": "with k != 0: Hdot = -(3/2)(1+w)(H^2 + k c^2/a^2) + k c^2/a^2, so the quoted rate formula is for k = 0 only"
+  },
+  "H0_67.4": {
+    "H0_km_s_Mpc": 67.4,
+    "H0_per_s": 2.1842852410855023e-18,
+    "R_H_m": 1.3724968349418282e+26,
+    "R_H_over_l_P": 8.491833369125692e+60,
+    "S_Hubble_kB": 2.265441228782945e+122,
+    "S_Hubble_kB_via_area": 2.265441228782945e+122,
+    "S_Hubble_bits": 3.2683408261905545e+122,
+    "fraction_real_entropy_3.1e104": 1.3683868557761714e-18,
+    "dS_dt_kB_per_s": 4.676209499345446e+104,
+    "dS_dt_kB_per_Planck_time": 2.521059785491647e+61,
+    "dS_dt_bits_per_Planck_time": 3.637120450313393e+61,
+    "check_identity_3pi(1+w)R_H/l_P_nats": 2.521059785491647e+61,
+    "repo_channels_pi_RH_over_lP_over_ln2": 3.848804709326343e+61,
+    "ratio_external_rate_to_repo_channels": 0.9449999999999998,
+    "event_horizon_radius_m": 1.5779071183332406e+26,
+    "event_horizon_radius_Gly": 16.67849140091613,
+    "S_event_horizon_now_kB": 2.9942838473741986e+122,
+    "S_de_Sitter_asymptotic_kB": 3.3072134726758316e+122,
+    "ratio_S_Hubble_to_S_event_now": 0.7565886683620848,
+    "Hubble_rate_1plusw_matter_only(=1)_bits_per_tP": 1.1546414127979025e+62,
+    "dS_dt_de_Sitter_w=-1": 0.0
+  },
+  "H0_70": {
+    "H0_km_s_Mpc": 70.0,
+    "H0_per_s": 2.2685455026110557e-18,
+    "R_H_m": 1.3215183810725604e+26,
+    "R_H_over_l_P": 8.17642241541531e+60,
+    "S_Hubble_kB": 2.1002766931563286e+122,
+    "S_Hubble_kB_via_area": 2.100276693156329e+122,
+    "S_Hubble_bits": 3.0300587697113065e+122,
+    "fraction_real_entropy_3.1e104": 1.4759960009560797e-18,
+    "dS_dt_kB_per_s": 4.5025217179411864e+104,
+    "dS_dt_kB_per_Planck_time": 2.4274204220305287e+61,
+    "dS_dt_bits_per_Planck_time": 3.5020274050160387e+61,
+    "check_identity_3pi(1+w)R_H/l_P_nats": 2.4274204220305293e+61,
+    "repo_channels_pi_RH_over_lP_over_ln2": 3.7058491058370784e+61,
+    "ratio_external_rate_to_repo_channels": 0.945,
+    "event_horizon_radius_m": 1.5192991396522919e+26,
+    "event_horizon_radius_Gly": 16.059004577453532,
+    "S_event_horizon_now_kB": 2.7759822225505347e+122,
+    "S_de_Sitter_asymptotic_kB": 3.066097362272013e+122,
+    "ratio_S_Hubble_to_S_event_now": 0.7565886683620845,
+    "Hubble_rate_1plusw_matter_only(=1)_bits_per_tP": 1.1117547317511235e+62,
+    "dS_dt_de_Sitter_w=-1": 0.0
+  },
+  "comparison_H0_67.4": {
+    "S_max_kB": {
+      "quoted": 2.27e+122,
+      "mine": 2.265441228782945e+122,
+      "rel_diff": -0.0020082692586145257
+    },
+    "S_max_bits": {
+      "quoted": 3.27e+122,
+      "mine": 3.2683408261905545e+122,
+      "rel_diff": -0.0005073926022769459
+    },
+    "fraction": {
+      "quoted": 1.37e-18,
+      "mine": 1.3683868557761714e-18,
+      "rel_diff": -0.001177477535641347
+    },
+    "rate_bits_per_tP": {
+      "quoted": 3.64e+61,
+      "mine": 3.637120450313393e+61,
+      "rel_diff": -0.0007910850787382628
+    },
+    "R_H_over_l_P": {
+      "quoted": 8.5e+60,
+      "mine": 8.491833369125692e+60,
+      "rel_diff": -0.0009607801028598262
+    }
+  },
+  "LCDM_future_rate": [
+    {
+      "a": 1.0,
+      "1+w_eff": 0.315,
+      "rate_bits_per_tP": 3.6371204503133936e+61
+    },
+    {
+      "a": 2.0,
+      "1+w_eff": 0.054357204486626405,
+      "rate_bits_per_tP": 7.374329126156717e+60
+    },
+    {
+      "a": 5.0,
+      "1+w_eff": 0.0036653479171515004,
+      "rate_bits_per_tP": 5.104105779319089e+59
+    },
+    {
+      "a": 10.0,
+      "1+w_eff": 0.0004596426460824584,
+      "rate_bits_per_tP": 6.410949078273657e+58
+    },
+    {
+      "a": 100.0,
+      "1+w_eff": 4.5985380313292256e-07,
+      "rate_bits_per_tP": 6.415367312428089e+55
+    }
+  ]
+}

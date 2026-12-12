@@ -1,0 +1,302 @@
+{
+ "R1_lambda": "3*(2*w*x + w - 1)/(2*(x + 1))",
+ "R2_lambda": "3*(2*w*x + w - 1)/(2*(x + 1))",
+ "R1_minus_R2": "0",
+ "lambda_closed_form": "lambda(x,w) = d ln|q-1| / d ln a = 3 w - (3/2)(1+w)/(1+x)",
+ "closed_form_minus_R1": "0",
+ "R3_scalar_field_lambda": "3*(2*rho*w + w - 1)/(2*(rho + 1))",
+ "R3_minus_closed_form": "0",
+ "GR_limit_x_to_0": "3*(w - 1)/2",
+ "saturated_limit_x_to_inf": "3*w",
+ "GR_limit_as_power_of_|H|": "(1 - w)/(w + 1)   (equals the exponent (1-w)/(1+w) of the external text)",
+ "zero_of_lambda": "lambda = 0 at x = (1-w)/(2w); for w >= 1 lambda > 0 for all x > 0",
+ "lambda_table": [
+  {
+   "w": "0",
+   "lambda(x->0) GR": -1.5,
+   "lambda(x=1)": -0.75,
+   "lambda(x=100)": -0.01485148514851485,
+   "lambda(x->inf) saturated": 0.0,
+   "formula": "-3/(2*(x + 1))",
+   "expansion, x >> 1": "neutral",
+   "contraction, x >> 1": "neutral",
+   "expansion, x << 1": "decays",
+   "contraction, x << 1": "grows"
+  },
+  {
+   "w": "1/3",
+   "lambda(x->0) GR": -1.0,
+   "lambda(x=1)": 0.0,
+   "lambda(x=100)": 0.9801980198019802,
+   "lambda(x->inf) saturated": 1.0,
+   "formula": "(x - 1)/(x + 1)",
+   "expansion, x >> 1": "grows",
+   "contraction, x >> 1": "decays",
+   "expansion, x << 1": "decays",
+   "contraction, x << 1": "grows"
+  },
+  {
+   "w": "1",
+   "lambda(x->0) GR": 0.0,
+   "lambda(x=1)": 1.5,
+   "lambda(x=100)": 2.9702970297029703,
+   "lambda(x->inf) saturated": 3.0,
+   "formula": "3*x/(x + 1)",
+   "expansion, x >> 1": "grows",
+   "contraction, x >> 1": "decays",
+   "expansion, x << 1": "neutral",
+   "contraction, x << 1": "neutral"
+  },
+  {
+   "w": "10",
+   "lambda(x->0) GR": 13.5,
+   "lambda(x=1)": 21.75,
+   "lambda(x=100)": 29.836633663366335,
+   "lambda(x->inf) saturated": 30.0,
+   "formula": "3*(20*x + 9)/(2*(x + 1))",
+   "expansion, x >> 1": "grows",
+   "contraction, x >> 1": "decays",
+   "expansion, x << 1": "grows",
+   "contraction, x << 1": "decays"
+  },
+  {
+   "w": "50",
+   "lambda(x->0) GR": 73.5,
+   "lambda(x=1)": 111.75,
+   "lambda(x=100)": 149.24257425742573,
+   "lambda(x->inf) saturated": 150.0,
+   "formula": "3*(100*x + 49)/(2*(x + 1))",
+   "expansion, x >> 1": "grows",
+   "contraction, x >> 1": "decays",
+   "expansion, x << 1": "grows",
+   "contraction, x << 1": "decays"
+  }
+ ],
+ "G_post(x_b,w) local law, bounce -> x=1 (curvature at the bounce neglected)": "sqrt(2)*x_b**(w/(w + 1))*sqrt(x_b + 1)/(2*sqrt(x_b))",
+ "check_radiation_integral_minus_formula": "0",
+ "curvature_mode": {
+  "saturated (H = 1): q-1 = c a^-2, c =": "K*(w + 1)/(2*(3*w + 2))",
+  "GR (H^2 ~ a^(-3(1+w))): q-1 = c a^(1+3w), c =": "-K*(w + 1)/(3*w + 5)",
+  "reading": "the curvature mode grows in a saturated CONTRACTION as a^-2 for every w; in a GR contraction it decays as a^(1+3w)"
+ },
+ "numbers": {
+  "G_post local law for the numerical test": {
+   "w=1/3,x_b=10000": 7.071421356417675,
+   "w=1/3,x_b=1e+08": 70.71067847220814,
+   "w=1,x_b=10000": 70.71421356417676,
+   "w=1,x_b=1e+08": 7071.067847220815,
+   "w=10,x_b=10000": 3061.049496988466,
+   "w=10,x_b=1e+08": 13249890.130350223
+  },
+  "rho_Planck/rho_c": 1.5545873412035874e+77,
+  "same_universe": [
+   {
+    "Omega_K": -0.0005,
+    "x_b radiation": 5.492052390958482e+47,
+    "N_sat after bounce (radiation, fixed by geometry)": 27.481200349521206,
+    "S1: conversion to radiation AT the bounce": [
+     {
+      "w (contraction)": "1/3",
+      "x_b": 5.492052390958482e+47,
+      "e-folds of saturated contraction (x from 1 to x_b)": 27.481200349521206,
+      "log10 tilt factor in saturated contraction (local law)": -11.784418670042784,
+      "log10 curvature-mode factor in saturated contraction a^-2": 23.869867335749547,
+      "log10 tilt growth AFTER the bounce (radiation, x_b^(1/4)/sqrt2)": 11.784418670042784,
+      "post-bounce growth changed by w?": "no"
+     },
+     {
+      "w (contraction)": "1",
+      "x_b": 5.492052390958482e+47,
+      "e-folds of saturated contraction (x from 1 to x_b)": 18.320800233014136,
+      "log10 tilt factor in saturated contraction (local law)": -23.71935233791756,
+      "log10 curvature-mode factor in saturated contraction a^-2": 15.913244890499698,
+      "log10 tilt growth AFTER the bounce (radiation, x_b^(1/4)/sqrt2)": 11.784418670042784,
+      "post-bounce growth changed by w?": "no"
+     },
+     {
+      "w (contraction)": "10",
+      "x_b": 5.492052390958482e+47,
+      "e-folds of saturated contraction (x from 1 to x_b)": 3.331054587820752,
+      "log10 tilt factor in saturated contraction (local law)": -43.24924379443992,
+      "log10 curvature-mode factor in saturated contraction a^-2": 2.893317252818127,
+      "log10 tilt growth AFTER the bounce (radiation, x_b^(1/4)/sqrt2)": 11.784418670042784,
+      "post-bounce growth changed by w?": "no"
+     },
+     {
+      "w (contraction)": "50",
+      "x_b": 5.492052390958482e+47,
+      "e-folds of saturated contraction (x from 1 to x_b)": 0.7184627542358485,
+      "log10 tilt factor in saturated contraction (local law)": -46.65314644481418,
+      "log10 curvature-mode factor in saturated contraction a^-2": 0.6240488192352823,
+      "log10 tilt growth AFTER the bounce (radiation, x_b^(1/4)/sqrt2)": 11.784418670042784,
+      "post-bounce growth changed by w?": "no"
+     }
+    ],
+    "S2: single fluid w up to x = 1 after the bounce": [
+     {
+      "w": "1/3",
+      "log10 x_b = 3(1+w) N_sat / ln10": 47.73973467149909,
+      "above Planck density?": false,
+      "log10 tilt growth after the bounce = 3 w N_sat/ln10 - log10 sqrt2": 11.784418670042783
+     },
+     {
+      "w": "1",
+      "log10 x_b = 3(1+w) N_sat / ln10": 71.60960200724865,
+      "above Planck density?": false,
+      "log10 tilt growth after the bounce = 3 w N_sat/ln10 - log10 sqrt2": 35.654286005792336
+     },
+     {
+      "w": "10",
+      "log10 x_b = 3(1+w) N_sat / ln10": 393.85281103986756,
+      "above Planck density?": true,
+      "log10 tilt growth after the bounce = 3 w N_sat/ln10 - log10 sqrt2": 357.89749503841125
+     },
+     {
+      "w": "50",
+      "log10 x_b = 3(1+w) N_sat / ln10": 1826.0448511848406,
+      "above Planck density?": true,
+      "log10 tilt growth after the bounce = 3 w N_sat/ln10 - log10 sqrt2": 1790.089535183384
+     }
+    ]
+   },
+   {
+    "Omega_K": -0.002,
+    "x_b radiation": 3.432532744349051e+46,
+    "N_sat after bounce (radiation, fixed by geometry)": 26.788053168961262,
+    "S1: conversion to radiation AT the bounce": [
+     {
+      "w (contraction)": "1/3",
+      "x_b": 3.432532744349051e+46,
+      "e-folds of saturated contraction (x from 1 to x_b)": 26.788053168961262,
+      "log10 tilt factor in saturated contraction (local law)": -11.483388674378803,
+      "log10 curvature-mode factor in saturated contraction a^-2": 23.267807344421588,
+      "log10 tilt growth AFTER the bounce (radiation, x_b^(1/4)/sqrt2)": 11.483388674378803,
+      "post-bounce growth changed by w?": "no"
+     },
+     {
+      "w (contraction)": "1",
+      "x_b": 3.432532744349051e+46,
+      "e-folds of saturated contraction (x from 1 to x_b)": 17.85870211264084,
+      "log10 tilt factor in saturated contraction (local law)": -23.117292346589597,
+      "log10 curvature-mode factor in saturated contraction a^-2": 15.511871562947725,
+      "log10 tilt growth AFTER the bounce (radiation, x_b^(1/4)/sqrt2)": 11.483388674378803,
+      "post-bounce growth changed by w?": "no"
+     },
+     {
+      "w (contraction)": "10",
+      "x_b": 3.432532744349051e+46,
+      "e-folds of saturated contraction (x from 1 to x_b)": 3.24703674775288,
+      "log10 tilt factor in saturated contraction (local law)": -42.154589264752715,
+      "log10 curvature-mode factor in saturated contraction a^-2": 2.8203402841723135,
+      "log10 tilt growth AFTER the bounce (radiation, x_b^(1/4)/sqrt2)": 11.483388674378803,
+      "post-bounce growth changed by w?": "no"
+     },
+     {
+      "w (contraction)": "50",
+      "x_b": 3.432532744349051e+46,
+      "e-folds of saturated contraction (x from 1 to x_b)": 0.7003412593192487,
+      "log10 tilt factor in saturated contraction (local law)": -45.47263665789661,
+      "log10 curvature-mode factor in saturated contraction a^-2": 0.6083086887430481,
+      "log10 tilt growth AFTER the bounce (radiation, x_b^(1/4)/sqrt2)": 11.483388674378803,
+      "post-bounce growth changed by w?": "no"
+     }
+    ],
+    "S2: single fluid w up to x = 1 after the bounce": [
+     {
+      "w": "1/3",
+      "log10 x_b = 3(1+w) N_sat / ln10": 46.535614688843175,
+      "above Planck density?": false,
+      "log10 tilt growth after the bounce = 3 w N_sat/ln10 - log10 sqrt2": 11.483388674378803
+     },
+     {
+      "w": "1",
+      "log10 x_b = 3(1+w) N_sat / ln10": 69.80342203326477,
+      "above Planck density?": false,
+      "log10 tilt growth after the bounce = 3 w N_sat/ln10 - log10 sqrt2": 34.75119601880039
+     },
+     {
+      "w": "10",
+      "log10 x_b = 3(1+w) N_sat / ln10": 383.9188211829562,
+      "above Planck density?": true,
+      "log10 tilt growth after the bounce = 3 w N_sat/ln10 - log10 sqrt2": 348.8665951684918
+     },
+     {
+      "w": "50",
+      "log10 x_b = 3(1+w) N_sat / ln10": 1779.9872618482516,
+      "above Planck density?": true,
+      "log10 tilt growth after the bounce = 3 w N_sat/ln10 - log10 sqrt2": 1744.935035833787
+     }
+    ]
+   },
+   {
+    "Omega_K": -0.01,
+    "x_b radiation": 1.3730130977396198e+45,
+    "N_sat after bounce (radiation, fixed by geometry)": 25.98333421274421,
+    "S1: conversion to radiation AT the bounce": [
+     {
+      "w (contraction)": "1/3",
+      "x_b": 1.3730130977396198e+45,
+      "e-folds of saturated contraction (x from 1 to x_b)": 25.98333421274421,
+      "log10 tilt factor in saturated contraction (local law)": -11.133903672210794,
+      "log10 curvature-mode factor in saturated contraction a^-2": 22.56883734008557,
+      "log10 tilt growth AFTER the bounce (radiation, x_b^(1/4)/sqrt2)": 11.133903672210794,
+      "post-bounce growth changed by w?": "no"
+     },
+     {
+      "w (contraction)": "1",
+      "x_b": 1.3730130977396198e+45,
+      "e-folds of saturated contraction (x from 1 to x_b)": 17.32222280849614,
+      "log10 tilt factor in saturated contraction (local law)": -22.41832234225358,
+      "log10 curvature-mode factor in saturated contraction a^-2": 15.045891560057044,
+      "log10 tilt growth AFTER the bounce (radiation, x_b^(1/4)/sqrt2)": 11.133903672210794,
+      "post-bounce growth changed by w?": "no"
+     },
+     {
+      "w (contraction)": "10",
+      "x_b": 1.3730130977396198e+45,
+      "e-folds of saturated contraction (x from 1 to x_b)": 3.1494950560902075,
+      "log10 tilt factor in saturated contraction (local law)": -40.8837347114145,
+      "log10 curvature-mode factor in saturated contraction a^-2": 2.7356166472830994,
+      "log10 tilt growth AFTER the bounce (radiation, x_b^(1/4)/sqrt2)": 11.133903672210794,
+      "post-bounce growth changed by w?": "no"
+     },
+     {
+      "w (contraction)": "50",
+      "x_b": 1.3730130977396198e+45,
+      "e-folds of saturated contraction (x from 1 to x_b)": 0.6793028552351428,
+      "log10 tilt factor in saturated contraction (local law)": -44.10210723762991,
+      "log10 curvature-mode factor in saturated contraction a^-2": 0.590034963139492,
+      "log10 tilt growth AFTER the bounce (radiation, x_b^(1/4)/sqrt2)": 11.133903672210794,
+      "post-bounce growth changed by w?": "no"
+     }
+    ],
+    "S2: single fluid w up to x = 1 after the bounce": [
+     {
+      "w": "1/3",
+      "log10 x_b = 3(1+w) N_sat / ln10": 45.13767468017114,
+      "above Planck density?": false,
+      "log10 tilt growth after the bounce = 3 w N_sat/ln10 - log10 sqrt2": 11.133903672210794
+     },
+     {
+      "w": "1",
+      "log10 x_b = 3(1+w) N_sat / ln10": 67.7065120202567,
+      "above Planck density?": false,
+      "log10 tilt growth after the bounce = 3 w N_sat/ln10 - log10 sqrt2": 33.70274101229636
+     },
+     {
+      "w": "10",
+      "log10 x_b = 3(1+w) N_sat / ln10": 372.3858161114119,
+      "above Planck density?": true,
+      "log10 tilt growth after the bounce = 3 w N_sat/ln10 - log10 sqrt2": 338.3820451034515
+     },
+     {
+      "w": "50",
+      "log10 x_b = 3(1+w) N_sat / ln10": 1726.5160565165459,
+      "above Planck density?": true,
+      "log10 tilt growth after the bounce = 3 w N_sat/ln10 - log10 sqrt2": 1692.5122855085856
+     }
+    ]
+   }
+  ]
+ }
+}

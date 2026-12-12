@@ -1,0 +1,151 @@
+{
+ "A2a_discrete_objects_MC": [
+  {
+   "dN": 0.25,
+   "objects_before": 2915227,
+   "objects_still_inside": 1377525,
+   "fraction": 0.4725275253007742,
+   "exp(-3dN)": 0.4723665527410147,
+   "rel_diff": 0.0003407789116849358,
+   "one_sigma_stat": 0.0008520209141324469
+  },
+  {
+   "dN": 0.5,
+   "objects_before": 2916728,
+   "objects_still_inside": 651253,
+   "fraction": 0.22328204755465714,
+   "exp(-3dN)": 0.22313016014842982,
+   "rel_diff": 0.0006807121284109208,
+   "one_sigma_stat": 0.0012391535675243576
+  },
+  {
+   "dN": 1.0,
+   "objects_before": 2916790,
+   "objects_still_inside": 146093,
+   "fraction": 0.05008691061063704,
+   "exp(-3dN)": 0.049787068367863944,
+   "rel_diff": 0.006022492438350291,
+   "one_sigma_stat": 0.0026162864762811835
+  }
+ ],
+ "A2b_identity_rows": [
+  {
+   "dN": 1,
+   "gamma": 0.049787068367863944,
+   "new_entropy_share_1-gamma": 0.950212931632136,
+   "old_entropy_k_if_X=3.1e104": 1.5433991194037825e+103,
+   "old_diffuse_entropy_k (photons+neutrinos 1.06e90)": 5.257514419646433e+88,
+   "expected_old_SMBH_count_if_1e11_per_volume (1e11 is from memory)": 4978706836.786394
+  },
+  {
+   "dN": 5,
+   "gamma": 3.059023205018258e-07,
+   "new_entropy_share_1-gamma": 0.9999996940976795,
+   "old_entropy_k_if_X=3.1e104": 9.4829719355566e+97,
+   "old_diffuse_entropy_k (photons+neutrinos 1.06e90)": 3.230328504499281e+83,
+   "expected_old_SMBH_count_if_1e11_per_volume (1e11 is from memory)": 30590.232050182578
+  },
+  {
+   "dN": 60,
+   "gamma": 6.714184288211594e-79,
+   "new_entropy_share_1-gamma": 1.0,
+   "old_entropy_k_if_X=3.1e104": 2.081397129345594e+26,
+   "old_diffuse_entropy_k (photons+neutrinos 1.06e90)": 709017860835.1443,
+   "expected_old_SMBH_count_if_1e11_per_volume (1e11 is from memory)": 6.714184288211593e-68
+  },
+  {
+   "dN": 67.6,
+   "gamma": 8.415483445768407e-89,
+   "new_entropy_share_1-gamma": 1.0,
+   "old_entropy_k_if_X=3.1e104": 2.6087998681882064e+16,
+   "old_diffuse_entropy_k (photons+neutrinos 1.06e90)": 88.86750518731439,
+   "expected_old_SMBH_count_if_1e11_per_volume (1e11 is from memory)": 8.415483445768407e-78
+  },
+  {
+   "dN": 70,
+   "gamma": 6.282880511239462e-92,
+   "new_entropy_share_1-gamma": 1.0,
+   "old_entropy_k_if_X=3.1e104": 19476929584842.336,
+   "old_diffuse_entropy_k (photons+neutrinos 1.06e90)": 0.06634721819868873,
+   "expected_old_SMBH_count_if_1e11_per_volume (1e11 is from memory)": 6.282880511239463e-81
+  }
+ ],
+ "A2b_note": "With periodic local state S_obs is constant from the first cycle: the recurrence does not describe an approach to S*, it splits a constant into an old and a new part. dS_cycle = (1-gamma) S* is then a definition, not a prediction.",
+ "A2b_Tolman_closed_same_bookkeeping": [
+  {
+   "delta": 0.006,
+   "gamma_eff = 1/(1+delta)": 0.9940357852882704,
+   "effective_dN_at_fixed_H = ln(1+delta)/3": 0.0019940238925158214
+  },
+  {
+   "delta": 1.0,
+   "gamma_eff = 1/(1+delta)": 0.5,
+   "effective_dN_at_fixed_H = ln(1+delta)/3": 0.23104906018664842
+  },
+  {
+   "delta": 780000000000000.0,
+   "gamma_eff = 1/(1+delta)": 1.2820512820512805e-15,
+   "effective_dN_at_fixed_H = ln(1+delta)/3": 11.43010501187073
+  }
+ ],
+ "A2c_memory_horizons": {
+  "fibre gamma=0.8825": {
+   "1/(1-gamma)": 8.510638297872337,
+   "-1/ln(gamma)": 8.000224635127584
+  },
+  "fibre gamma=0.9995": {
+   "1/(1-gamma)": 2000.0000000002203,
+   "-1/ln(gamma)": 1999.4999583231336
+  },
+  "cyclic dN=1": {
+   "gamma": 0.049787068367863944,
+   "-1/ln(gamma) = 1/(3 dN) cycles": 0.3333333333333333,
+   "1/(1-gamma)": 1.052395696491256
+  },
+  "cyclic dN=5": {
+   "gamma": 3.059023205018258e-07,
+   "-1/ln(gamma) = 1/(3 dN) cycles": 0.06666666666666667,
+   "1/(1-gamma)": 1.000000305902414
+  },
+  "cyclic dN=60": {
+   "gamma": 6.714184288211594e-79,
+   "-1/ln(gamma) = 1/(3 dN) cycles": 0.005555555555555556,
+   "1/(1-gamma)": 1.0
+  },
+  "cyclic dN=67.6": {
+   "gamma": 8.415483445768407e-89,
+   "-1/ln(gamma) = 1/(3 dN) cycles": 0.004930966469428008,
+   "1/(1-gamma)": 1.0
+  },
+  "cyclic dN=70": {
+   "gamma": 6.282880511239462e-92,
+   "-1/ln(gamma) = 1/(3 dN) cycles": 0.004761904761904762,
+   "1/(1-gamma)": 1.0
+  }
+ },
+ "A5": {
+  "Omega_m": 0.27362808711835424,
+  "Omega_r": 8.397078810925004e-05,
+  "Omega_L": 0.7262879420935364,
+  "integral": 3.3644632471366354,
+  "Hubble_radius_m": 1.3121459102848118e+26,
+  "R_particle_horizon_m": 4.414666690033894e+26,
+  "R_particle_horizon_Glyr": 46.66306373306515,
+  "V_obs_m3": 3.6039799672106416e+80,
+  "paper_Eq5_V_obs_m3": 3.65e+80,
+  "rel_diff_to_paper": -0.012608228161468005,
+  "V_obs_over_V_Hubble": 38.08442171292776,
+  "paper_V_obs_over_my_V_Hubble": 38.57073028066077,
+  "S_in_one_Hubble_volume_k (s_SMBH = 8.4e23 k/m^3, h=0.705)": 7.949032796864834e+102,
+  "S_in_one_Hubble_volume_k (h=0.674)": 9.097078665312266e+102,
+  "ratio_3.1e104_over_Hubble_volume_entropy": [
+   38.998455273988384,
+   34.07687362120431
+  ],
+  "Table1_sum_k": 3.100000590000011e+104,
+  "black_hole_fraction": 0.9999999999999966,
+  "one_minus_SMBH_fraction": 1.9032254783279967e-07,
+  "non_black_hole_part_k": 1.08220000805e+90,
+  "density_check_s*V (8.4e23 * 3.65e80)": 3.0660000000000003e+104
+ }
+}

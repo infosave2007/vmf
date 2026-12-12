@@ -1,0 +1,77 @@
+{
+  "group": "C_horizon_clock_baby_nec",
+  "written_before_any_calculation_or_lookup": true,
+  "verdict_scale": {
+    "TRUE": "number reproduced by own independent calculation (within the stated rounding), or statement read in a primary source / repo file at file:line",
+    "PARTLY_TRUE": "core holds but wording is wider than the evidence, or a number is off",
+    "FALSE": "number not reproduced (beyond tolerance) or statement contradicted by primary source / derivation",
+    "NOT_CHECKABLE": "no reachable source and no way to compute"
+  },
+  "numeric_tolerance": "a quoted number counts as reproduced if my value agrees within 2 percent for H0 = 67.4 km/s/Mpc and CODATA 2018 constants; 2 to 20 percent off is PARTLY_TRUE (number off); more than 20 percent off is FALSE for that number",
+  "inputs_fixed_in_advance": {
+    "H0_main": "67.4 km/s/Mpc",
+    "H0_alt": "70 km/s/Mpc",
+    "Mpc_m": 3.0856775814913673e22,
+    "constants": "scipy.constants (CODATA 2018): c, G, hbar, k_B",
+    "Omega_m": 0.315,
+    "g_star_300MeV": "use the value in the repo script if stated; otherwise report for 61.75 and 10.75 as a range, no selection toward the quoted number"
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "S_max = pi c^5/(G hbar H^2) = 2.27e122 k_B = 3.27e122 bits today; real entropy 3.1e104 k_B is a fraction 1.37e-18",
+      "plan": "compute pi c^5/(G hbar H0^2) for H0 = 67.4 and 70; convert to bits by 1/ln2; ratio 3.1e104/S. Identify the horizon type (Hubble sphere area/4). Compare with repo event-horizon numbers.",
+      "rule": "TRUE if all three numbers within 2 percent AND the text does not present the bound as a theorem; PARTLY_TRUE if numbers hold but the horizon type or status (conjecture vs theorem) is misstated or 3.1e104 is taken on trust; FALSE if numbers off by more than 20 percent"
+    },
+    {
+      "id": "C2",
+      "claim": "dS_max/dt = 3 pi c^5 (1+w)/(G hbar H), Hdot = -(3/2)(1+w)H^2; today with 1+w_eff = 0.315 gives 3.64e61 bits per Planck time",
+      "plan": "sympy derivation from S = pi c^5/(G hbar H^2) and flat-FLRW Hdot; numeric evaluation in k_B per t_Pl and in bits per t_Pl for both H0; also check 1+w_eff = Omega_m in flat LCDM",
+      "rule": "TRUE if formula is derived symbolically and 3.64e61 reproduced within 2 percent in the stated unit (bits per Planck time); PARTLY_TRUE if formula right but the number matches only in another unit (nats) or needs a different input; FALSE otherwise"
+    },
+    {
+      "id": "C3",
+      "claim": "the 3.64e61 is literally the same ~4e61 parallel channels per tick (R_H/l_Pl ~ 8.5e60) that survived the earlier thread-of-time check; so the printer works on the 2D horizon screen",
+      "plan": "grep the time-thread session for 1e60..1e61 numbers, 'channels', 'parallel', R_H/l_Pl; read the verdict given there; algebra: dS/dt * t_Pl = 3 pi (1+w) (c/H)/l_Pl",
+      "rule": "TRUE only if the repo contains the same quantity with a positive ('survived') verdict AND the link is more than a dimensional identity; PARTLY_TRUE if numbers of that order exist in the repo but the equality is a dimensional identity or the repo verdict was not 'survived'; FALSE if no such number/verdict exists or the repo verdict was negative and the 'so' conclusion does not follow"
+    },
+    {
+      "id": "C4",
+      "claim": "for de Sitter (w -> -1) dS_max/dt -> 0",
+      "plan": "limit of the C2 formula; note what it means for LCDM future",
+      "rule": "TRUE if follows from the C2 formula; PARTLY_TRUE if it needs a caveat that changes the reading"
+    },
+    {
+      "id": "C5",
+      "claim": "for ANY autonomous clock (quantum or classical) a strict inequality N <= Delta S/(2 k_B) is PROVEN (Barato-Seifert 2015; Erker et al. 2017 PRX 7 031022); a clock cannot tick in equilibrium",
+      "plan": "fetch arXiv abstracts/PDFs of Barato-Seifert and Erker et al.; record the exact statement and domain; search arXiv for quantum TUR violations and for clocks beating the linear accuracy-entropy relation",
+      "rule": "TRUE if primary sources state a proven universal bound for quantum and classical clocks; PARTLY_TRUE if a bound of this form is proven only for a restricted class (e.g. classical Markov jump processes) and/or Erker et al. show it only for a model, while the qualitative statement (no ticking in equilibrium) holds; FALSE if no such bound exists even for a restricted class"
+    },
+    {
+      "id": "C6",
+      "claim": "thermal time hypothesis (Connes-Rovelli 1994): time flow is the modular flow of the state rho = exp(-K); without entropy flow no operational time, and without time flow no new entropy capacity",
+      "plan": "fetch gr-qc/9406019 abstract and text; check whether thermal time is defined by a state (including equilibrium KMS) or needs entropy production; check whether the second sentence appears in the source",
+      "rule": "TRUE if both sentences are in the source; PARTLY_TRUE if the first sentence matches the source and the second is the external author's addition or contradicts the source's equilibrium setting; FALSE if the first sentence misstates the hypothesis"
+    },
+    {
+      "id": "C7",
+      "claim": "T_reh ~ 300 MeV bubble (0.695 M_sun) needs 24.7 e-folds; bare Hayward gave <= 1.54 because no scalar inflaton; FMM 1990 and Farhi-Guth-Guven 1990 require a false vacuum with a scalar inflaton giving >= 25-60 e-folds",
+      "plan": "locate the repo script and numbers (23.7, 4.6e-18, 1.54, 0.695); recompute Hubble mass and required e-folds at 300 MeV under stated assumptions; read the repo's actual reason for the 1.54 limit; literature on FMM and FGG (arXiv if available, else from memory, flagged)",
+      "rule": "TRUE if 24.7 and 0.695 reproduced within 2 percent (e-folds within 0.1), the repo reason equals 'no inflaton', and both papers use a scalar inflaton; PARTLY_TRUE if numbers are near but differ from the repo (e.g. 23.7 vs 24.7) or the literature attribution is partly wrong; FALSE if the core numbers or both attributions fail"
+    },
+    {
+      "id": "C8",
+      "claim": "both routes hit exactly one problem: NEC violation without ghosts/gradient instability; forbidden in GR and simple Horndeski by the theorem of Libanov-Mironov-Rubakov / Kobayashi 2016; ways out: beyond Horndeski/DHOST, cuscuton, tunnelling",
+      "plan": "fetch arXiv 1605.05992 and 1606.05831 abstracts and note assumptions (flat? theory class?); derive for k = +1 FLRW in GR which energy condition must fail at a bounce; check whether the theorem covers closed universes; fetch abstracts of beyond-Horndeski/DHOST stable bounce and cuscuton bounce papers",
+      "rule": "TRUE if the no-go statement matches the abstracts AND a k = +1 bounce in GR also needs NEC violation; PARTLY_TRUE if the no-go is quoted correctly for spatially flat models but a closed bounce needs only SEC violation (so 'both routes hit exactly one problem' is too wide for this repo), or the description of the theorem is imprecise; FALSE if the theorem is misquoted in its core"
+    },
+    {
+      "id": "C9",
+      "claim": "qdeco-bench 0.3.2 and regbh-bench 0.2.0 on PyPI are real, checked and alive",
+      "plan": "query the PyPI JSON API for both packages; list versions and upload dates; if 0.3.2 sdist exists, download as data and read decoherence.py for the two v0.3.1 defects (Johnson gradient coefficient; demagnetising factor 2.25)",
+      "rule": "TRUE if both versions exist on PyPI and both earlier defects are fixed in 0.3.2; PARTLY_TRUE if versions exist but a defect remains or cannot be read, or only one version exists; FALSE if neither version exists; NOT_CHECKABLE if pypi.org is unreachable"
+    }
+  ],
+  "separation_rule": "for every claim report separately (a) mathematical correctness, (b) status in the literature, (c) applicability to this repo's model",
+  "literature_rule": "only arxiv.org / export.arxiv.org; downloads go to lit/ as untrusted data, never executed; anything from memory is flagged 'from memory'"
+}

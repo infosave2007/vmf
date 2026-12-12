@@ -1,0 +1,62 @@
+{
+  "role": "adversarial verifier of the group B checker (perturbation growth in contraction, task K)",
+  "written_before_any_calculation_or_lookup": true,
+  "general_rule": "A checker verdict is CONFIRMED only if I reach the same result by a DIFFERENT route: own derivation, own code written without importing the checker's code, or my own reading of the primary source / repo file at file:line. Every decisive number is recomputed. If the checker used a closed formula I integrate numerically; if the checker integrated I derive analytically. Decisive literature statements are re-fetched from arxiv.org (stored under lit/, untrusted data, never executed). Anything from memory is labelled 'from memory'.",
+  "verdict_scale_per_claim": {
+    "TRUE": "number reproduced by my own independent calculation, or statement read in a primary source / repo file at file:line",
+    "PARTLY_TRUE": "core holds but wording wider than evidence, or a number is off",
+    "FALSE": "contradicted by my calculation or by the primary source / repo file",
+    "NOT_CHECKABLE": "cannot be decided with available tools"
+  },
+  "overall_verdict_rule": {
+    "CONFIRMED": "all checker verdicts coincide with mine and all decisive numbers reproduce within tolerance",
+    "CONFIRMED_WITH_CAVEAT": "all checker verdicts coincide with mine (or differ by at most one step on a non-key claim), but I find wrong numbers, wrong file:line references, over/under-statements or uncomputed numbers that do not flip a verdict",
+    "NOT_CONFIRMED": "the verdict on the key claim B3 or on the repo-model part of B4 (w > 1 fixes task K) changes, or two or more verdicts change"
+  },
+  "claims": [
+    {
+      "id": "B1",
+      "what_i_check": "Exponents of shear fraction and of the non-constant superhorizon zeta mode versus |H| for p = w rho in contraction; gauge/variable; behaviour of the constant mode; w = 1 case.",
+      "method_different_from_checker": "Checker: sympy closed formulas (k=0 limit of Mukhanov-Sasaki). Me: (i) numerical integration of the full Mukhanov-Sasaki equation at small but finite k for a fluid with c_s^2 = w, measuring the logarithmic slope of the second mode against |H|; (ii) numerical integration of a Bianchi I background with fluid, measuring d ln Omega_sigma / d ln |H|.",
+      "rule": "TRUE if measured slopes equal (1-w)/(1+w) and 2(1-w)/(1+w) within 1e-3 for w = 0, 1/3, 10, 50 and the sign flips at w = 1. PARTLY_TRUE if the exponents hold but the claim hides that it is only the non-constant mode / a specific variable. Tolerance for slopes: 1e-3 absolute (or 1e-2 where the small-k correction is not yet negligible, to be stated)."
+    },
+    {
+      "id": "B2",
+      "what_i_check": "All 15 table cells; log10(H_b/H_0) for l = 2.2 km and 2.2017 km and H_0 = 67.4 and 70 km/s/Mpc.",
+      "method_different_from_checker": "Direct numerical integration of the GR Friedmann contraction from H_0 to H_b (ODE in ln a) carrying sigma^2 and the zeta second mode, instead of the closed formula; plus mpmath evaluation.",
+      "rule": "TRUE if every cell reproduces: log10 factors within 0.06, N_a within 0.06 (0.01 for the two small values). PARTLY_TRUE if cells reproduce but a stated input (22.79) is inconsistent or needs a specific H_0. FALSE if any cell is off by more than 0.2 dex."
+    },
+    {
+      "id": "B3",
+      "what_i_check": "(i) phase of growth in task K, (ii) growth law and its cause, (iii) whether GR |H|^(1/2) radiation growth is the same mechanism, (iv) numerical relation between x_b^(1/4) and (H_b/H_0)^(1/2); definition of x_b; the checker's file:line references.",
+      "method_different_from_checker": "Own reading of K_bounce_stability/REPORT_RU.md, k_lib.py, k4_linear.py, verify/REPORT_RU.md at file:line. Own computation of x_b from cosmological parameters by numerically solving the bounce condition of the background l^2H^2 = x/(1+x) - k l^2/a^2 (root finding), not via the closed identity. Own numerical integration of the homogeneous tilt-mode (separate-universe) ODE through the bounce for radiation, written from scratch, to see in which phase |q-1| grows.",
+      "rule": "Checker's FALSE is confirmed if: repo files show data set near x = 1 on the contracting side and growth after the bounce; my own integration shows decay or O(1) change before the bounce and growth ~ x_b^(1/4) after; and x_b^(1/4)/(H_b/H_0)^(1/2) is an O(1) number depending on Omega_K (not identically 1). If the GR contraction growth from H_0 is in fact part of task K, or growth occurs in contraction, the checker's verdict is overturned. I will also judge whether FALSE is too harsh (PARTLY_TRUE would be right if the same mode with the same per-e-fold rate is involved and the external text only claims order-of-magnitude explanation)."
+    },
+    {
+      "id": "B4",
+      "what_i_check": "(a) math sign flip; (b) literature: what is shown for ekpyrotic smoothing, single-field spectrum, entropic mechanism; (c) repo model: growth exponent lambda(x,w) of the dangerous mode for p = w rho; whether w > 1 fixes task K.",
+      "method_different_from_checker": "Checker: analytic law lambda = 3w - (3/2)(1+w)/(1+x) by three routes plus runs with a copy of k_lib. Me: from-scratch numerical separate-universe calculation: integrate two neighbouring closed-FLRW backgrounds of the tower law (different curvature / different density at fixed a) and extract q-1 or the equivalent tilt variable, measuring d ln|q-1|/d ln a numerically at x << 1 and x >> 1 for w = 0, 1/3, 1, 10, 50, with no use of the checker's formula. Then, if feasible, a run of an unmodified copy of the task K library with w as parameter (only if the library exposes w), x_b = 1e4 (or the minimal valid), 1e8, w = 1/3, 1, 10. Literature: my own fetch of hep-th/0312009, 0806.1245, 0808.0542, 1904.08022 abstracts (and PDF passages where decisive).",
+      "pass_fail_rule_for_w_gt_1_fixes_task_K (declared before running)": "PASS only if, in the repo's Hayward-tower model, for w = 10 the dangerous mode's net post-bounce amplification G_post in the saturated phase (x > 1, expansion) is <= 10 for x_b = 1e8 and does not grow with x_b (log-slope d ln G / d ln x_b <= 0.02), for BOTH single-fluid and two-stage (w fluid in contraction, radiation after bounce) setups, where available. FAIL if the local rate d ln|q-1|/d ln a is positive in the saturated expanding phase for w > 1 or G_post grows as a positive power of x_b. If only the analytic/separate-universe rate is available, FAIL requires lambda_sat(w) > 0 measured numerically for w = 1, 10, 50.",
+      "rule": "Checker's PARTLY_TRUE is confirmed if (a) holds, (b) fetched sources say anisotropy/curvature are suppressed for w > 1 but single-field adiabatic spectrum is blue/not scale invariant and entropy modes grow, and (c) my rule gives FAIL. If my numerics give a law different from 3w - (3/2)(1+w)/(1+x) by more than 2 percent at the sampled points, the checker's repo-model part is NOT confirmed."
+    },
+    {
+      "id": "B5",
+      "what_i_check": "N_a arithmetic; the paper's numbers in 1904.08022; what else must hold; the checker's statement that the closed Hayward bounce needs 54.8-56.3 e-folds and that w = 10 would overshoot Planck density; whether gamma has a formula in the ring note.",
+      "method_different_from_checker": "N_a from numerical integration (shared with B2). Needed contraction e-folds to the closed bounce from my own root finding of the bounce radius with given Omega_K (not ln(R_K0/l) closed form); density reached under w = 10 computed by integrating d ln rho = -3(1+w) d ln a. Own reading of H_closed_bounce/REPORT_RU.md and RING_OF_UNIVERSES_RU.md at file:line. Own fetch of 1904.08022.",
+      "rule": "Checker's PARTLY_TRUE confirmed if N_a reproduces (3.18, 0.69 within 0.01), the paper's numbers are found in the fetched text, and the closed-bounce e-fold requirement reproduces within 0.2 e-folds. I will flag if 'automatically' deserves FALSE rather than PARTLY_TRUE in this repo's model, separately from the general statement."
+    },
+    {
+      "id": "B_repo_field",
+      "what_i_check": "Whether NVG contains a field with a steep negative exponential potential; the checker's file:line references.",
+      "method_different_from_checker": "Own grep over the repo (exp potential, ekpyro, negative potential, U_W definitions) and reading of the cited lines.",
+      "rule": "Checker's FALSE (no such field) confirmed if the W potential is a non-negative quartic at the cited or a nearby line and no exponential negative potential appears anywhere in tracked .md/.py. If I find one, the verdict is overturned. Wrong line numbers are reported as errors but do not flip the verdict if the statement is found nearby."
+    }
+  ],
+  "things_i_look_for": [
+    "checker harsher or softer than the evidence",
+    "numbers quoted but not actually computed in the checker's json files",
+    "wrong file:line references",
+    "from-memory statements presented as fact",
+    "whether the repo-model conclusion (closed bounce, task K mechanism) really follows"
+  ]
+}

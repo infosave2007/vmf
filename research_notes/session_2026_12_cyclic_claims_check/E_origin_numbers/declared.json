@@ -1,0 +1,33 @@
+{
+  "group": "N (numbers and formulas)",
+  "written_before_any_calculation": true,
+  "verdict_rule": {
+    "TRUE": "reproduced by own calculation within 5 % (or within the stated rounding), or read in a primary source",
+    "PARTLY_TRUE": "core holds, but wording wider than evidence, or a number is off by more than 5 % but less than a factor 3, or formula holds only in a sub-case",
+    "FALSE": "number off by more than a factor 3 with the stated inputs, or formula wrong, or the physical statement contradicts established physics",
+    "NOT_CHECKABLE": "no way to recompute and no primary source reachable"
+  },
+  "separation_rule": "each claim is split into (a) mathematics/arithmetics, (b) established physics, (c) contested or model-dependent statements; judgement words are graded separately",
+  "inputs_declared": {
+    "constants": "CODATA 2018/2022 via scipy.constants",
+    "H0_main": "67.4 km/s/Mpc (Planck 2018), Omega_m = 0.315, flat LCDM, Omega_r from T_CMB = 2.7255 K with N_eff = 3.046",
+    "H0_alt": "70 km/s/Mpc as sensitivity check",
+    "age": "13.8 Gyr as stated in the claims"
+  },
+  "claims": {
+    "N1": "Vilenkin tunnelling P ~ exp(-24 pi^2 M_Pl^4 / V); 'works only at Planck energy 2.4e18 GeV where it is ~1e-103; at 0.3 GeV ~10^(-4.5e77)'. Check formula, which Planck mass, equivalence to exp(-3/(8 G^2 V)), the two numbers, sign versus Hartle-Hawking, fairness of 'works only at Planck energy'.",
+    "N2": "Dark energy inside 'our horizon' 5.69e69 J; 8e9 brains over 13.8 Gyr 6.97e28 J (fraction 1.2e-41); 2e22 stars over the history 3.33e66 J (<0.06 %). Plus: is 'not enough energy' the right criterion for stopping expansion.",
+    "N3": "Round-trip light table: brain 15 cm 1 ns 4.4e26; Earth 12740 km 0.085 s 5.1e18; Milky Way 1e5 ly 2e5 yr 69000; Laniakea 1 Gyr 13.8; event horizon 16.7 Gly 33.4 Gyr 0.41; observable universe 93 Gly 186 Gyr 0.074. Plus proper LCDM round-trip distance and fraction of comoving volume beyond event horizon (~95 %).",
+    "N4": "Friedmon: M_ext = (c^2 a_max / 2G) sin^3(delta); delta = 2.6e-27 rad makes a 9.2e52 kg universe look like one proton mass; throat 36 cm (848 km for a Planck mass); collapses in ns to ms. Derive junction, check numbers, causal structure, charged case.",
+    "N5": "Bekenstein bound: proton at most 36 bits (25.1 k_B); Planck cell 4.5 bits (pi k_B); our universe 3.1e104 k_B; deficit 1e103.",
+    "N6": "Mass 9.2e52 kg, R_H and any other identifiable number."
+  },
+  "expectations_before_calculation": {
+    "N1": "formula with reduced Planck mass expected to be standard; numbers to be recomputed; HH sign opposite",
+    "N2": "arithmetic expected to reproduce for some horizon choice; physics criterion expected to be wrong framing",
+    "N3": "arithmetic expected fine; last two rows expected not meaningful",
+    "N4": "sin^3 expected to hold for both chi_0 and pi - chi_0 since sin is symmetric; to be derived",
+    "N5": "to be recomputed; depends on R and E choice",
+    "N6": "9.2e52 kg expected to be c^3/(2 G H0) for some H0"
+  }
+}

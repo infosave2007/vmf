@@ -1,0 +1,61 @@
+{
+  "task": "D: independent check of the reported cuscuton bounce (external summary, files not available)",
+  "written_before_any_calculation": true,
+  "date": "2026-12-12",
+  "prior_knowledge_disclosure": "Before writing this file I did only paper reasoning from memory (no code run): I expect the three background relations to follow for the sign choice L = -mu^2 sqrt(X) with chidot > 0, the Gaussian ceiling to be (2U0/(3 mu^4 chi0^2))/e, a single bounce with no turnaround because H = U'/(3 mu^2) has the sign of chi and chi is monotonic, and the repo F(K) to map onto a cuscuton potential U = -rho^2/rho_c. These are expectations to be tested, not results.",
+  "units_conventions": "Reduced Planck mass M_Pl = 1, c = 1, metric signature (-,+,+,+), X = -g^{ab} d_a chi d_b chi, flat FLRW ds^2 = -N^2 dt^2 + a^2 dx^2. Cuscuton L_chi = s mu^2 sqrt(X) - U(chi), s = -1 is the quoted sign.",
+  "verdict_scale": {
+    "TRUE": "reproduced by own derivation or calculation, or read in a primary source or repo file at file:line",
+    "PARTLY_TRUE": "core holds, but wording is wider than the evidence or a number is off",
+    "FALSE": "own derivation or calculation contradicts the statement",
+    "NOT_CHECKABLE": "depends on parameters not given; only internal consistency is checked"
+  },
+  "numerical_tolerances": {
+    "symbolic": "sympy simplify gives exactly 0",
+    "ode": "solve_ivp DOP853 or Radau, rtol = 1e-11, atol = 1e-13; Friedmann residual must stay below 1e-8 relative to U0",
+    "internal_consistency_of_quoted_numbers": "agreement within the rounding of the quoted digits (last digit +-1) counts as consistent"
+  },
+  "own_parameters": {
+    "reason": "Chosen as round numbers before any run. Not tuned to the quoted numbers. The quoted run parameters are unknown.",
+    "mu": 1.0,
+    "chi0": 1.0,
+    "U0": 0.6,
+    "r_def": "r = 2 U''(0) / (3 mu^4) = 2 U0 / (3 mu^4 chi0^2) = 0.4 (must be < 1)",
+    "U_gauss": "U(chi) = -U0 exp(-chi^2 / (2 chi0^2))",
+    "V_phi": "V(phi) = -V0 / cosh(c phi), bounded ekpyrotic well; V0 = 0.5, c = 2.0",
+    "why_not_pure_exponential": "paper expectation: with V = -V0 exp(-c phi) unbounded below and rho_phi bounded by the constraint, phidot diverges in finite time; a bounded well avoids that. This expectation will be tested as a side run (V0 = 0.5, c = 2.0, same anchor).",
+    "anchor_initial_data": "at t = 0: chi = -2 chi0, phi = 0 (bottom of the well), phidot > 0 from the Friedmann constraint, a = 1. Integrate backward to t = -T and forward to t = +T, T = 80 first; extend T if the bounce is not reached. This puts the w > 1 phase in the contraction while |H| grows (|H| peaks at chi = -chi0).",
+    "fallback_rule": "If the declared set gives no bounce inside |t| < 2000 or the integration breaks, record the failure in the json and change ONLY the anchor chi (to -1.5 then -2.5), recording every attempt. No other parameter changes.",
+    "shear_scan": "Bianchi I shear energy rho_sigma = Sigma^2 / a^6 added to the constraint. Scan f = rho_sigma / (rho_sigma + phidot^2/2) at the anchor over 1e-12, 1e-8, 1e-4, 1e-2, 0.1, 0.5, 0.9, 0.99, 0.999, and also the limit f = 1 minus 1e-9.",
+    "perturbation_k": "comoving k (a = 1 at the anchor) in units mu = chi0 = 1: 1e-3, 1e-2, 0.1, 0.3, 1, 3, 10, 30, 100",
+    "times_for_cs2_table": "chi/chi0 = -2, -1, -0.5, 0, 0.5, 1, 2",
+    "repo_function_run": "units l = 1 (so H_max = 1/(2 l) = 0.5, rho_c = 12 H_max^2 = 3 in M_Pl = 1); same V(phi) shape with V0 = 0.5 rho_c / 3 * 0.1 ... fixed as V0 = 0.05, c = 2.0; anchor at rho/rho_c = 0.05 on the contracting branch with phi = 0. Parameters of the cuscuton function are fully fixed by l; only V is free.",
+    "cosmology_numbers_for_consistency": "H0 = 67.4 km/s/Mpc, Omega_m = 0.315 (Planck 2018, from memory), l = 2.2017 km (repo), CODATA constants from scipy.constants"
+  },
+  "definitions": {
+    "bounce": "H = 0 with Hdot > 0",
+    "bounce_window": "interval where Hdot > 0 (NEC violated); for the Gaussian this is |chi| < chi0",
+    "w_phi": "(phidot^2/2 - V) / (phidot^2/2 + V)",
+    "w_eff": "-1 - 2 Hdot / (3 H^2); diverges at H = 0, so its maximum is reported only outside the bounce window (contraction side) and this may differ from the definition used in the reported run",
+    "N_tach": "for the mode equation (A zeta')' + B zeta = 0 in cosmic time, canonical v = sqrt(A) zeta obeys v'' + omega2 v = 0 with omega2 = B/A - (sqrt(A))''/sqrt(A); N_tach(k) = integral over the bounce window of sqrt(max(0, -omega2)) dt. The reported definition is unknown and may differ.",
+    "amplification": "ratio of |zeta_k| at the end of the bounce window to its value at the start, maximised over the two independent real solutions (largest singular value of the 2x2 transfer matrix in (zeta, A zetadot / scale)); also reported for the whole run"
+  },
+  "claims": {
+    "D1": {"question": "three background relations U' = 3 mu^2 H, Hdot = U'' phidot^2/(3 mu^4 - 2U''), chidot = 3 mu^2 phidot^2/(3 mu^4 - 2U'') from the action; bounce conditions",
+           "rule": "TRUE if sympy Euler-Lagrange equations of the minisuperspace Lagrangian with lapse give all three exactly for a stated sign convention; PARTLY_TRUE if they hold only with an unstated sign or branch choice that the summary got wrong; FALSE if any relation cannot be obtained"},
+    "D2": {"question": "Gaussian ceiling 3H^2/|U| <= 1/e; implications; effective Friedmann equation H^2 = F(rho)",
+           "rule": "TRUE if max over chi of 3H^2/|U| equals r/e with r < 1 required by the positive denominator; additional derived statements are reported as own results. The quoted 0.1962 and 0.0875 are checked for mutual consistency (they must give one value of mu)."},
+    "D3": {"question": "independent bounce ODE; internal consistency of quoted numbers; A/B against task K",
+           "rule": "Reproduction of the mechanism: TRUE if own run gives a regular bounce with residual < 1e-8, positive denominator and chidot. Quoted numbers: NOT_CHECKABLE individually; consistency checks: 0.0537 = exp(6*0.429)/15.6^2, 290.3 = 15.60/0.0537, 1e60 from (c/(H0 l))^(exponent difference), exp(0.2782) = 1.321, 1/(1-exp(-3)) = 1.0524, 2.265e122, 1.368e-18, 3.637e61. The A/B claim is FALSE if the task K reports contain no shear computation and no GR w = 1/3 contraction-shear result."},
+    "D4": {"question": "shear with back-reaction in Bianchi I",
+           "rule": "Report for each declared f whether H crosses zero with all variables finite, residual < 1e-8, denominator > 0. 'Fail' = no bounce or loss of regularity. Report rho_sigma/rho_total at the bounce and the change of rho_sigma/rho_phi between equal |H| before and after."},
+    "D5": {"question": "perturbations: no ghost, no gradient instability, c_s^2(UV) = 1, IR amplification bounded",
+           "rule": "TRUE if (i) primary sources state it for cuscuton + canonical scalar and (ii) own quadratic action, derived by sympy from the ADM action, has A(k,t) > 0 for all declared k and all t of the run, and c_s^2 tends to 1 at large k. PARTLY_TRUE if A > 0 but the effective c_s^2 or omega2 is negative for some finite k near the bounce (a bounded tachyonic or gradient window), or if the statement holds only away from points where the variable zeta is singular. 'Strictly bounded' is PARTLY_TRUE if the amplification is finite but its k -> 0 limit or window dependence is not bounded uniformly. FALSE if A < 0 anywhere or UV c_s^2 is not 1."},
+    "D6": {"question": "is it a cycle",
+           "rule": "FALSE (not a cycle) if in own model H never returns to zero after the bounce for t up to 1e4 and an analytic argument shows it cannot; recurrence 'derived from ODE' is FALSE if gamma and Delta S do not appear in any ODE quantity."},
+    "D7": {"question": "relation to the repo cuscuton sector",
+           "rule": "Read repo files and quote file:line. 'Not the old NVG' is TRUE if the Gaussian U is not the repo function and no NVG constant enters. 'New information' is FALSE if the cuscuton identification is already written in the repo before this report. The repo F(K) run: report bounce yes/no and the same stability coefficients."},
+    "D8": {"question": "classification (a) known literature model, (b) new, (c) about NVG",
+           "rule": "(a) if every structural element (action, constraint, bounce condition, stability statements) is found in the fetched primary sources; (b) only if some quantitative statement is absent from them and survives my checks; (c) only if an NVG constant or NVG equation enters the calculation rather than only the final extrapolation. 'Working ring of universes' requires: turnaround, repeated bounce, entropy bookkeeping derived from the same equations, perturbations through many cycles."}
+  }
+}
