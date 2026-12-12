@@ -1,0 +1,198 @@
+{
+ "well": {
+  "label": "Gaussian + two-exponential well",
+  "solver_ok": true,
+  "t_range": [
+   -55034.5202104887,
+   55036.04956845375
+  ],
+  "max |Friedmann residual|": 5.840824351954765e-12,
+  "max |residual|/U0": 2.336329740781906e-11,
+  "min denominator": 0.22029999999999983,
+  "min denominator analytic 3mu^4(1-r)": 0.22029999999999986,
+  "min chidot": 3.802571969614512e-06,
+  "chidot > 0 everywhere": true,
+  "bounce: H, Hdot, phidot, V": [
+   0.0,
+   0.6270396296802461,
+   0.7433352686871735,
+   -0.026273660837116186
+  ],
+  "Hdot_b analytic Upp(0) p_b^2/den(0)": 0.6270396296802461,
+  "NEC window duration t(chi0) - t(-chi0)": 1.1204580532518924,
+  "e-folds across NEC window ln a(chi0) - ln a(-chi0)": 0.008981024297239078,
+  "w_phi max (whole run)": 2.4956452142295547,
+  "w_phi min (whole run)": 1.0,
+  "w_eff max on contraction side outside NEC window": 2.8398633238175788,
+  "w_eff at chi/chi0 = -5,-4,-3,-2,-1.5": [
+   2.8398633238175788,
+   2.743908376969733,
+   2.46525747463733,
+   2.388756694821914,
+   2.715411750888095
+  ],
+  "N at ends, min N": [
+   1.970148367491659,
+   2.0792250406885455,
+   0.0
+  ],
+  "H sign: negative for chi<0, positive for chi>0": true,
+  "|H| grows 15.6 times between chi/chi0": [
+   -2.941492098727087,
+   -1.0
+  ],
+  "e-folds of contraction in that interval": 0.5612491151117132,
+  "test-shear Omega_sigma factor exp(6 dN)/15.6^2": 0.11918872260551916,
+  "rho_sigma/rho_phi factor": 0.5429101847654538
+ },
+ "free": {
+  "label": "Gaussian + free scalar",
+  "solver_ok": true,
+  "t_range": [
+   -55036.106192241095,
+   55036.10417740143
+  ],
+  "max |Friedmann residual|": 4.3748208181093595e-14,
+  "max |residual|/U0": 1.7499283272437438e-13,
+  "min denominator": 0.22029999999999983,
+  "min denominator analytic 3mu^4(1-r)": 0.22029999999999986,
+  "min chidot": 3.8025940271325533e-06,
+  "chidot > 0 everywhere": true,
+  "bounce: H, Hdot, phidot, V": [
+   0.0,
+   0.5674080798910582,
+   0.7071067811865476,
+   0.0
+  ],
+  "Hdot_b analytic Upp(0) p_b^2/den(0)": 0.5674080798910582,
+  "NEC window duration t(chi0) - t(-chi0)": 1.2831988776995669,
+  "e-folds across NEC window ln a(chi0) - ln a(-chi0)": 0.0,
+  "w_phi max (whole run)": 1.0,
+  "w_phi min (whole run)": 1.0,
+  "w_eff max on contraction side outside NEC window": 2.8398855976509787,
+  "w_eff at chi/chi0 = -5,-4,-3,-2,-1.5": [
+   2.8398855976509787,
+   2.7439086177841645,
+   2.465167962429102,
+   1.7801339956885678,
+   1.17338097450717
+  ],
+  "N at ends, min N": [
+   2.083327951605191,
+   2.0833279391028245,
+   0.0
+  ],
+  "H sign: negative for chi<0, positive for chi>0": true,
+  "|H| grows 15.6 times between chi/chi0": [
+   -2.941492098727087,
+   -1.0
+  ],
+  "e-folds of contraction in that interval": 0.6630510112363317,
+  "test-shear Omega_sigma factor exp(6 dN)/15.6^2": 0.2195367222110339,
+  "rho_sigma/rho_phi factor": 0.9999999999991426,
+  "max |N + ln(E/E0)/6| (analytic law)": 7.509155519613842e-09
+ },
+ "rk4_cross_check (phi, phidot, ln a, t)": {
+  "-3.0": {
+   "rk4_20000": [
+    -4.935522547260248,
+    0.07581157068932234,
+    0.6311347146685647,
+    -33.86581430093916
+   ],
+   "rk4_40000": [
+    -4.935522547270798,
+    0.07581157068865428,
+    0.6311347146715262,
+    -33.8658143011539
+   ],
+   "lsoda": [
+    -4.935522548845862,
+    0.07581157061620977,
+    0.6311347149739083,
+    -33.86581433150655
+   ],
+   "max |rk4_40000 - lsoda|": 3.0352651947396225e-08,
+   "max |rk4_20000 - rk4_40000|": 2.1474022560141748e-10
+  },
+  "3.0": {
+   "rk4_20000": [
+    6.286614985528891,
+    0.07581059148652984,
+    0.7402116696202764,
+    35.55430446213775
+   ],
+   "rk4_40000": [
+    6.28661498553942,
+    0.0758105914858608,
+    0.7402116696232051,
+    35.554304462352675
+   ],
+   "lsoda": [
+    6.286614985531442,
+    0.0758105914862871,
+    0.7402116696214254,
+    35.55430446223325
+   ],
+   "max |rk4_40000 - lsoda|": 1.1942802302655764e-10,
+   "max |rk4_20000 - rk4_40000|": 2.149249667127151e-10
+  }
+ },
+ "radau_vs_lsoda max diff at chi=+-5": 0.15700912624743069,
+ "inferred_set": {
+  "label": "inferred reported set, free scalar",
+  "solver_ok": true,
+  "t_range": [
+   -140391.99817186623,
+   140391.99817186623
+  ],
+  "max |Friedmann residual|": 4.7982451345518484e-15,
+  "max |residual|/U0": 9.596490269103697e-14,
+  "min denominator": 0.0875,
+  "min denominator analytic 3mu^4(1-r)": 0.0875,
+  "min chidot": 1.4906272252527942e-06,
+  "chidot > 0 everywhere": true,
+  "bounce: H, Hdot, phidot, V": [
+   0.0,
+   0.057142857142857155,
+   0.31622776601683794,
+   0.0
+  ],
+  "Hdot_b analytic Upp(0) p_b^2/den(0)": 0.057142857142857155,
+  "NEC window duration t(chi0) - t(-chi0)": 3.868291487633175,
+  "e-folds across NEC window ln a(chi0) - ln a(-chi0)": 0.0,
+  "w_phi max (whole run)": 1.0,
+  "w_phi min (whole run)": 1.0,
+  "w_eff max on contraction side outside NEC window": 2.839912302449362,
+  "w_eff at chi/chi0 = -5,-4,-3,-2,-1.5": [
+   2.839912302449362,
+   2.7453160941542976,
+   2.4851613077821444,
+   1.822005783212409,
+   1.1826831899757488
+  ],
+  "N at ends, min N": [
+   2.0833291896902946,
+   2.0833291896902946,
+   0.0
+  ],
+  "H sign: negative for chi<0, positive for chi>0": true,
+  "|H| grows 15.6 times between chi/chi0": [
+   -2.941492098727087,
+   -1.0
+  ],
+  "e-folds of contraction in that interval": 0.657677724226533,
+  "test-shear Omega_sigma factor exp(6 dN)/15.6^2": 0.21257179621246527,
+  "rho_sigma/rho_phi factor": 1.000000000000077,
+  "ceiling r/e": 0.19620236862476925,
+  "quoted": {
+   "Hdot_b": 0.05714,
+   "min denominator": 0.0875,
+   "ceiling": 0.1962,
+   "bounce duration": 3.8,
+   "e-folds for |H| x15.6": 0.429,
+   "Omega factor": 0.0537
+  },
+  "NEC window analytic (free scalar)": 3.868291487632762
+ }
+}
