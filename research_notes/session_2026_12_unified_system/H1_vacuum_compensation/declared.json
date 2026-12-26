@@ -1,0 +1,39 @@
+{
+ "written": "before any r=1 fit. Done earlier: reading of BRIEF.md and of the V8/V9 code, notes and recorded posteriors; one timing run of the exact likelihood at two recorded V9 points (LCDM and delta0=1, planck_desi). The hypothesis itself was suggested by the V9 chains (see BRIEF.md), so the test is not blind.",
+ "definitions": {
+  "V_freeze": "V_DE exp(A g(phi_f)), phi_f=23.64604833, taken from the settled V4 cycle",
+  "r": "2 delta0 x_s / V_freeze",
+  "parameters": "7 standard (100 theta, omega_b, omega_c, n_s, 1e9 A_s exp(-2tau), tau, calibration), c_de, r. x_s follows from r by shooting to 3H^2(today)=x_0",
+  "extra parameters for AIC": "delta0 is fixed in each fit. LCDM 0; r=1 with free c_de: 1; free r and c_de: 2; r=1, c_de=0, delta0 free: 1"
+ },
+ "questions": {
+  "D1": "Sympy: U limit, rho_de=V exp(-3H^2/x_s) for r=1 and frozen field, closed w(x), condition for w=-1. Is there a symmetry or boundary condition that enforces r=1? Sensitivity of V_freeze to the reheating coupling c_r and to a constant shift of V.",
+  "D2": "Exact CLASS minima: LCDM, free x_s, r=1; delta0 in {0.3,0.5,1,2}; five data combinations.",
+  "D3": "Rule of BRIEF.md applied literally. H1b: delta0=1/2, r=1. Profile likelihood of r.",
+  "D4": "c_de=0, r=1, delta0 free: fit and literature.",
+  "D5": "rho_de sign, sigma8, PPF difference, quadrupole, d(3H^2)/drho, age, closed cycle for delta0 0.3, 0.5, 1, 2.",
+  "D6": "Bottom line and falsifiable numbers."
+ },
+ "method": {
+  "residuals": "mcmc_v9.exact of the repository, unchanged; only the search of h is replaced by one that keeps r fixed",
+  "surrogate": "Chebyshev grid of exact residual vectors in (c_de, r) at a fixed centre of the 7 standard parameters plus numerical Jacobians in those 7; minimise; then exact CLASS at the minimum and Gauss-Newton steps from exact residuals until the predicted gain is below 0.05. Quoted chi2 are exact CLASS values, never surrogate values",
+  "delta0": [0.3, 0.5, 1.0, 2.0],
+  "delta0_reason": "fixed by the task text",
+  "r_range": [0.0, 1.6],
+  "r_range_reason": "V9 medians 0.53-0.86; upper edge well above 1 so that the profile can be read on both sides",
+  "control": "own minima must agree within 0.3 in chi2 with the V9 record for LCDM and for free x_s at delta0=1 and 0.3; if mine is lower by more than 0.3 that is a finding about V9, not a failure of the fit",
+  "control_added": "delta0 to 0 with free c_de (thawing scalar without screening) shows whether r=1 screening does anything beyond ordinary quintessence"
+ },
+ "rules": {
+  "H1": "SUPPORTED: one delta0 of the list has chi2(r=1)-chi2(r free) <= 4 for all five combinations. TENSION: not so, but AIC(r=1) < AIC(LCDM) in at least three combinations for one delta0. REJECTED: otherwise. (literal BRIEF.md)",
+  "H1b": "same threshold 4 at delta0=1/2, and AIC against LCDM with one extra parameter reported per combination",
+  "errors_of_r": "profile likelihood, Delta chi2=1 and 4",
+  "common_r": "a common r is acceptable for a delta0 if Delta chi2 <= 1 (good) or <= 4 (acceptable) in every combination; combinations share Planck and DESI and must not be summed",
+  "D4": "TRUE that the c_de=0 law is viable if chi2 - chi2(LCDM) <= 0 at some delta0>0 in at least three combinations; FALSE if the best delta0 is 0 in at least three",
+  "D5_cycle": "phase return below 1e-6 for each delta0",
+  "D5_rho_de": "report min rho_de/rho_crit0 exactly; negative values are reported, not hidden",
+  "claims": "TRUE, PARTLY_TRUE, FALSE, NOT_CHECKABLE"
+ },
+ "post_hoc_label": "any relation other than r=1 is searched only after the rule is applied and is labelled post hoc",
+ "fits": "c_de, r, delta0, V_DE and the seven standard parameters are fitted. delta0 is not predicted by anything."
+}

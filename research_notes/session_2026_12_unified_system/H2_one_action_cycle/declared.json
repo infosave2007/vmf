@@ -1,0 +1,46 @@
+{
+ "written_before_calculation": true,
+ "date": "2026-12-26",
+ "units": "M_Pl=1 (reduced), densities in rho_c=E_b^4, time in M_Pl/E_b^2; effective hbar=(E_b/M_Pl)^4",
+ "action": "R/2 - (d phi)^2/2 - V(phi) - F(phi)(d chi)^2/2 - W(phi,chi) - mu^2 sqrt(2X) - U(Psi)",
+ "matter_exchange": "ordinary friction -F Gamma chidot in the chi equation; radiation gets (1-B) F Gamma chidot^2, dust gets B F Gamma chidot^2",
+ "functions": {
+  "V": "V4 potential unchanged (period P, well, plateau with c_de, V_DE)",
+  "F": "V7 factor exp(2b) times C in contraction, 1 after the bounce; C is the ratio of F at the bounce to F in the hot era (C=1 is V7); C goes to 1 for phi mod P in (0,4) by a quintic step",
+  "W": "F m(phi)^2 (chi-A(phi))^2/2 (variant A and C) or F m^2 f^2 (1-cos((chi-A)/f)) (variant B)",
+  "m_of_phi": "0 for phi mod P<2, quintic step to constant m on (2,6), constant to 31.5, quintic step to 0 on (31.5,33)",
+  "A_of_phi": "0 up to 26, quintic step to chi_0 on (26,31), chi_0 afterwards",
+  "Gamma": "alpha m(phi), one constant alpha"
+ },
+ "variants": {
+  "A": "declared main construction: chi itself ends kination. quadratic W",
+  "B": "axion-like W, start near the top: chi may dominate before rolling, so phi freezes against a flat potential",
+  "C": "phi is frozen first by radiation made gravitationally at the bounce (minimally coupled scalars, same mode equation as gravitons, number of real scalars n=4, no phidot^4 source and no gate); chi dominates and decays later. The period P is the fitted number that puts the plateau at the new freeze point"
+ },
+ "parameters_in_advance": {
+  "chi_0": {"value": 0.5, "reason": "half of the limit of BRIEF (c); scan 0.1 to 7.4"},
+  "alpha": {"value": 1e-6, "reason": "chi has to dominate well before the decay (Gamma << H at domination) and T_reh >> MeV"},
+  "m": "fitted: phi_freeze=23.64604833 as in V8 (variant A)",
+  "B": "fitted: Omega_m/Omega_r^(3/4) of the data fit",
+  "V_DE": "fitted: H0 of the data fit (V8 method)",
+  "C_or_E_b": "fitted: A_s=2.1e-9",
+  "delta": "fitted: n_s=0.965; delta=0 reported separately",
+  "switch_to_fluid_m_over_H": {"value": 100, "convergence": [30, 100, 300]},
+  "fluid_matching": "rho_chi = chidot^2/2+W+(3H+Gamma) chi chidot/2, second order in H/m"
+ },
+ "late_parameter_sets": ["weak V4 benchmark (omega_m 0.31, h 0.677, c_de 1.3, x_s/x0 1e-3, delta0 1)", "planck_desi_dovekie delta0=1 (V8 best fit)", "planck_desi delta0=1 (V8 best fit)", "planck_desi_dovekie delta0=0.3 (V8 best fit; delta0=0.5 has no published fit, reported only if cheap)"],
+ "deltaN": "N from the bounce to a slice of fixed H (equal to fixed rho) as a function of chi_0 with all other numbers fixed. R = N'(today)/N'(radiation)",
+ "low_multipoles": "V7 low_multipoles generalised: transfer = adiabatic + r (V7 modulated - adiabatic), r = (d phi_freeze/d zeta) / (same for V7)",
+ "claim_rules": {
+  "F1": "TRUE if sympy residuals vanish",
+  "F2": "TRUE if 5 cycles close for all sets, phase return < 1e-5, z_eq, Omega_m, H0 within 1e-3 of the fit, results converge with the switch",
+  "F3": "TRUE if a window chi_0<=1 with A_s and n_s exists and is quantified; fitted numbers are named",
+  "F4": "claim: the one-chi mechanism gives R=1. TRUE if |R-1|<0.05 for variant A; PARTLY_TRUE if only for another variant; FALSE otherwise. f_NL must be inside -0.9 +- 10.2",
+  "F5": "claim: penalty at l=2..10 below 2 at strong screening. TRUE for all strong sets in variant A, PARTLY_TRUE if only in some set or some variant",
+  "F6": "TRUE if Delta N_eff<0.17",
+  "F7": "TRUE if old modes are erased and new noise in chi_0 is below 1 percent of chi_0; PARTLY_TRUE if with an additional price",
+  "F8": "count; claim: fewer hand-put functions and numbers than V4+V7+V8"
+ },
+ "H_rule": "BRIEF.md literally: PASS (a)-(f) all; PARTIAL (a),(b) and at least two others; FAIL otherwise. Applied to variant A first, then separately to B and C. The final word names the variant.",
+ "second_attempt": "bend of the trajectory before the bounce only if A, B and C all fail"
+}

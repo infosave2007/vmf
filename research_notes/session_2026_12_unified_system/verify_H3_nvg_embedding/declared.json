@@ -1,0 +1,25 @@
+{
+ "task": "Adversarial check of H3 (what of NVG enters the unified system), claims N1..N7",
+ "written_before_calculation": true,
+ "prior_knowledge_note": "The builder's scripts and JSON, BRIEF.md and the kernels of V6/V7 were read before this file. The check is therefore not blind. Analytic estimates of N3, N4 (core scale) and of the clock advance 2 pi/sqrt3 were made mentally while reading.",
+ "independence": "No import of the builder's code and none of the author's cycle code. Only published constants are taken as inputs: potential of V4, c_r, f_mat, x_s, delta. Own background integrator in other variables, own mode equation (amplitude-phase / complex mode instead of Riccati).",
+ "constants": {"M_Pl_GeV": 2.435e18, "E_b_GeV": 2.2e16, "W0_GeV": 0.859, "lambda": 1.05},
+ "questions": {
+  "N1": ["own spectrum of chi at the pivot on own background", "f_min, embedding bound, radial-mode bound", "LOOPHOLE a: no E_b works was shown at fixed c_r; free c_r with T_eq > 5 MeV", "LOOPHOLE b: W may be large at the bounce and relax to W0 later, so f at mode exit is not W0", "LOOPHOLE c: large coupling kappa"],
+  "N2": ["own one-loop potential with direct quadrature, T0 and Tc", "ratios rho_c/rho_rad", "bag, sum rule, quenched beta function 11/32 instead of 9/32 for the pure-glue condensate", "integral of the lattice trace anomaly (own route) for the allowed bag", "defects: strings of a broken U(1), domain walls of a phase with a potential", "vector field energy at finite baryon density", "dilution of old gravitons by entropy release"],
+  "N3": ["own solution of the law", "general statement for any monotone U"],
+  "N4": ["core numbers", "analytic r_lim at K_max", "reading of the sources quoted"],
+  "N5": ["own beta(M), including stiff-era relation between density contrast and curvature 2(1+w)/(5+3w)", "thermal production", "previous cycle"],
+  "N6": ["clock advance by own quadrature for several delta0 and x_s", "entropy recurrence", "file:line references"],
+  "N7": ["count of functions and numbers", "file:line references", "consistency of the words COMPATIBLE / EXCLUDED between elements"]
+ },
+ "parameters_chosen_in_advance": {
+  "tolerance_same_number": "10 percent for exact quantities, factor 2 for estimates",
+  "Neff_min_reheating_temperature_MeV": "5, usual nucleosynthesis bound of 4 to 5 MeV, from memory",
+  "sigma_model_thermal_content": "nucleons 8, vector 3, two scalars; variant quarks 36 with mass W/3"
+ },
+ "claim_verdict_rule": "TRUE / PARTLY_TRUE / FALSE / NOT_CHECKABLE for the claim sentence as the builder wrote it. The word changes only if a decisive number moves across the builder's declared criterion or a loophole reverses the conclusion.",
+ "overall_rule": "CONFIRMED if all words and all decisive numbers stand; CONFIRMED_WITH_CAVEAT if words stand but some number, wording or reference must be corrected; NOT_CONFIRMED if any word changes in a way that reverses a conclusion.",
+ "H_rule": "BRIEF.md: per element ENTERS (term in the action and a number), COMPATIBLE (stands beside, does not interfere), EXCLUDED (a number that excludes). Elements: W0, lambda, theta, vector field, ell, M_crit, nuclear block, regular cores. No overall word is defined; I give the element list.",
+ "fits": "Anything adjusted to a target is labelled fit with its window."
+}

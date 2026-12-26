@@ -1,0 +1,60 @@
+{
+ "divT_plus_EOM_dPsi_t": 2.1423834928313568e-16,
+ "divT_plus_EOM_dPsi_x": 7.32920668600201e-17,
+ "vary_N": 1.6792123247455493e-15,
+ "vary_A": 9.992007221626409e-16,
+ "vary_B": 3.969047313034935e-15,
+ "vary_Psi_minus_EOM": 3.9898639947466563e-17,
+ "FLRW": {
+  "rho_cuscuton": "U(psi(t))",
+  "p_cuscuton": "sigma*w - U(psi(t))",
+  "G00": "3",
+  "eom": "-3*sigma*Derivative(a(t), t)/a(t)"
+ },
+ "dPsi_from_constraint_equals_Raychaudhuri": "0",
+ "Psidot": "2*w*(delta_0 + x*exp(x/x_s))/(2*delta_0 + exp(x/x_s))",
+ "Psidot_closed_residual": "0",
+ "period_of_U_in_Psi": [
+  {
+   "delta0": 1.0,
+   "x_s": 0.002,
+   "period_closed": 3.8107487109683875,
+   "period_quadrature": 3.8107487109683875,
+   "relative_size_of_the_screened_part_of_the_period": 0.048061416900252604
+  },
+  {
+   "delta0": 0.3,
+   "x_s": 0.002,
+   "period_closed": 3.682543723218421,
+   "period_quadrature": 3.682543723218421,
+   "relative_size_of_the_screened_part_of_the_period": 0.01492039168565946
+  },
+  {
+   "delta0": 1.0,
+   "x_s": 1e-05,
+   "period_closed": 3.640542933579603,
+   "period_quadrature": null,
+   "relative_size_of_the_screened_part_of_the_period": 0.003555569965065552
+  },
+  {
+   "delta0": 1.0,
+   "x_s": 1.58e-115,
+   "period_closed": 3.6275987284684357,
+   "period_quadrature": null,
+   "relative_size_of_the_screened_part_of_the_period": 4.4852184792733976e-58
+  }
+ ],
+ "many_cycles": {
+  "cycles": 8,
+  "Psi_end": 32.28884604058115,
+  "min_Psidot": 0.024792380427243188,
+  "max_difference_of_U_between_cycles": 1.4410694859634532e-13,
+  "max_error_U_Psi_minus_3H": 4.135912445857315e-10
+ },
+ "U_second_derivative": {
+  "formula": "3(2x-1)/(4(x+delta0 exp(-x/x_s)))",
+  "at_bounce": 0.75,
+  "at_turnaround": "-3/(4 delta0)",
+  "delta0=0": "diverges as -3/(4x): U ~ -|Psi-Psi_t|^(4/3), so the square-root action is singular at the turnaround without screening"
+ }
+}

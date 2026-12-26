@@ -1,0 +1,21 @@
+{
+ "H4": "PASS",
+ "builder_H4": "PARTIAL",
+ "overall": "NOT_CONFIRMED by the rule of declared.json: two alleged errors of the author are wrong as stated (V7:25, README:75). All numbers of the builder are reproduced.",
+ "claims": {
+  "A1": "TRUE",
+  "A2": "TRUE",
+  "A3": "TRUE",
+  "A4": "TRUE",
+  "A5": "TRUE",
+  "A6": "TRUE",
+  "A7": "PARTLY_TRUE"
+ },
+ "deviations_from_declared": [
+  "A3 turnaround: canonical data of u with unit mass differ from the author's zeta data for k<2 H_in, so 1.551 itself was not reproduced by this route (1.715 for my data at the same k); agreement for k>=2",
+  "A5: minimisation was done from displaced starts for planck_desi and planck_desi_dovekie, one displaced start per case, not two",
+  "A6 refit: a second likelihood form for l=2-10 was added after seeing that the two-bin block doubles the cost; a third start at weak screening (c_de=1.0, x_s=0.5) ran to the LCDM corner and was stopped at 613.99",
+  "the wronskian column of the chi rows in v46_modes.json is meaningless: it is a difference of huge squeezed terms and loses all digits"
+ ],
+ "run": "SCRATCH = folder with data/ and work_verify_audit/classy_own (patched CLASS with one more line: initial field value V_U_INI*curvature_ini). LOWL=W selects the second low-l likelihood in v5_fit.py."
+}

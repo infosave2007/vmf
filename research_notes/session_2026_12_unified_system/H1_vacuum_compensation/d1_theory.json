@@ -1,0 +1,59 @@
+{
+ "U_low_density_limit": "-2*delta_0*x_s",
+ "rho_de_general": "V - 2*delta_0*x_s + 2*delta_0*x_s*exp(-x/x_s)",
+ "rho_de_minus_Vexp_at_r1": "0",
+ "rho_de_any_r_early": "2*delta_0*x_s*(1 - r)/r",
+ "w_with_radiation": "(-x_s*(2*delta_0 + exp(x/x_s)) + (-3*rho_m - 4*rho_r)*exp(x/x_s)/3)/(x_s*(2*delta_0 + exp(x/x_s)))",
+ "w_matter_only_minus_closed_form": "0",
+ "w_closed_form": "w = -(1+y)/(1+2 delta0 exp(-y)), y=3H^2/x_s",
+ "w_plus_1_numerator": "-(-2*delta_0 + y*exp(y))*exp(-y)",
+ "de_Sitter_future": "y=W(2 delta0), 3H^2=x_s W(2 delta0), reached when rho_m=0; w<-1 for every rho_m>0",
+ "drho_de_dN_thawing": "(6*delta_0*rho_m + 8*delta_0*rho_r - 3*phidot2*exp(y))/(2*delta_0 + exp(y))",
+ "crossing_condition": "phidot^2 = 2 delta0 exp(-3H^2/x_s) (rho_m + 4 rho_r/3); any r, any delta0",
+ "thawing_formula_reduces_to_closed_form": "0",
+ "shift": "L contains -a^3 N (V+U): V->V+C, U->U-C is an identity, so r alone is not observable; V_freeze+U(infinity) is",
+ "r_after_vacuum_shift": "2*delta_0*x_s/(C + 2*delta_0*x_s)",
+ "rho_de_early_after_shift": "C",
+ "constraint_residual": "0",
+ "Psi_at_infinite_theta": "0",
+ "U_plus_V_at_Psi_0_for_r1": "0",
+ "thawing_sign": "the first term is exponentially small early, the second is a power of a: rho_de is slightly negative early for any thawing field at r=1, and w has a pole where it changes sign",
+ "frozen_law_Om0.3": [
+  {
+   "delta0": 0.05,
+   "V_freeze": 0.7939587183393566,
+   "x_s": 7.939587183393566,
+   "w0": -1.0347238813188482
+  },
+  {
+   "delta0": 0.1,
+   "V_freeze": 0.8788759316181933,
+   "x_s": 4.394379658090966,
+   "w0": -1.058888426095901
+  },
+  {
+   "delta0": 0.3,
+   "V_freeze": 1.1693365443642139,
+   "x_s": 1.948894240607023,
+   "w0": -1.1132548047411859
+  },
+  {
+   "delta0": 0.5,
+   "V_freeze": 1.4174149532892255,
+   "x_s": 1.4174149532892255,
+   "w0": -1.1416821957991625
+  },
+  {
+   "delta0": 1.0,
+   "V_freeze": 1.9510947250388286,
+   "x_s": 0.9755473625194143,
+   "w0": -1.1790459683269765
+  },
+  {
+   "delta0": 2.0,
+   "V_freeze": 2.849424798061221,
+   "x_s": 0.7123561995153053,
+   "w0": -1.2124110051720456
+  }
+ ]
+}

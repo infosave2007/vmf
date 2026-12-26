@@ -1,0 +1,36 @@
+{
+ "task": "H3: what of NVG enters the unified system (N1..N7)",
+ "written_before_calculation": true,
+ "prior_knowledge_note": "Repo reports, V4/V6/V7/V9 notes and their JSON were read before writing this file. Back-of-envelope estimates for N2 (bag-type Tc near 0.41 GeV), N3, N4 (about 3 g) were made mentally, so those parts are not blind.",
+ "constants": {"M_Pl_reduced_GeV": 2.435e18, "E_b_GeV": 2.2e16, "W0_GeV": 0.859, "lambda": 1.05, "g_s": 1.093131548, "q_phi": 0.911059371, "hbar_c_GeV_fm": 0.1973269804},
+ "questions": {
+  "N1": {"compute": ["W/f = exp(b(phi)) range along the V7 cycle", "max of (dW/dphi)^2: bound on f from the embedding of the target space as a surface of revolution", "radial mass over H for a quartic lock with lambda_L = 1.05 and f in {W0, 1e15 GeV, 0.1 M_Pl}", "delta theta at the pivot and integrated from k0 to the end of the thermal spectrum", "smallest f(E_b)", "f/T_peak"],
+         "criterion": "ENTERS only if f = W0 gives rms phase < pi, light phase (not eaten by A_mu) and unmelted condensate at reheating. All three needed. Derivation only if W(phi) follows from the NVG potential without a new function; otherwise relabelling."},
+  "N2": {"thermal_treatments_fixed_in_advance": {
+           "A": "one loop, NVG content: nucleons n=8 mass g_s W, vector n=3 mass q W, two scalar components with masses lambda(3W^2-W0^2), lambda(W^2-W0^2); no daisies; real part for negative m^2; other light species do not feel W",
+           "A2": "same with a daisy term for scalars and longitudinal vector (sensitivity)",
+           "B": "constituent quarks u,d,s n=36 mass W/3 (repo value g_Q=1/3), vector and scalars as in A",
+           "C": "two phases: free quarks (u,d,s) and gluons g=47.5 plus vacuum energy rho_c against massless pions g=3",
+           "D": "repo anchoring T_c = 157.3 MeV by hand (verification/nvg_recondensation_dynamics.py)"},
+         "criterion_QCD": "Compatible if 0.143 GeV^4 lies within a factor 3 of lattice or sum-rule estimates of the QCD vacuum energy change, and if the predicted (e-3p)/T^4 does not exceed the lattice value by more than a factor 2 anywhere in 130..400 MeV.",
+         "criterion_neutral": "Neutral for the cycle if the change of dN is below 1, N_eff change below 0.05, and z_eq can be restored by rescaling f_mat. A rescaling of f_mat is called a fit.",
+         "order": "first order if a barrier exists at Tc; nucleation S3/T = 4 ln(T/H)"},
+  "N3": {"compute": ["x for rho = V + Lambda with the law at delta0 in {0.3,0.5,1,2}", "fraction of Lambda removed", "H1 with x_s retuned to Lambda/(2 delta0)", "BBN consequence of G_cos/G = 1/(1+2 delta0)"],
+         "criterion": "HELPS if the residual late-time vacuum energy drops below 1e-3 Lambda without a second tuning"},
+  "N4": {"compute": ["l_b", "M_crit", "ratios with NVG", "limiting radius of constant mean curvature slices at K = K_max", "deviation (l/r_s)^2 for 10 M_sun"], "criterion": "one sector can carry one limiting density; ratio of densities is the number"},
+  "N5": {"compute": ["remnant number density", "beta(M) for M = 1e1..1e9 g with PBH domination flagged", "sigma needed", "sigma available", "previous-cycle holes in the present Hubble volume"], "criterion": "SUPPORTED only if the cycle produces the needed beta without a new spectral feature; EXCLUDED if short by more than 10 orders in beta"},
+  "N6": {"compute": ["total advance of Psi per cycle and where it happens", "entropy recurrence with V4 numbers"], "criterion": "ENTERS = has a term in the action; COMPATIBLE = stands beside it; EXCLUDED = a number forbids the stated role"},
+  "N7": {"compute": ["list of sectors, count of free functions and numbers"]}
+ },
+ "verdict_words_claims": ["TRUE", "PARTLY_TRUE", "FALSE", "NOT_CHECKABLE"],
+ "claims_tested": {
+  "N1": "chi can be the phase of the NVG condensate Phi = W exp(i theta) with f = W0",
+  "N2": "the NVG condensate is a neutral passenger of the cycle and its vacuum energy 0.143 GeV^4 agrees with QCD",
+  "N3": "the cuscuton (H1) removes the vacuum-energy bookkeeping problem of the NVG condensate",
+  "N4": "the same limiting density can serve the bounce and the 2.2 km regular core",
+  "N5": "Planck-scale-like remnants of a few grams from the cycle can be the dark matter",
+  "N6": "the other research lines enter the unified action",
+  "N7": "the whole research can truthfully be called one system"},
+ "H3_rule": "No single overall word is fixed in BRIEF.md for H3: each element gets ENTERS / COMPATIBLE / EXCLUDED. Overall sentence is a count of these words.",
+ "fits": "Any quantity adjusted to a target is labelled fit with its window."
+}

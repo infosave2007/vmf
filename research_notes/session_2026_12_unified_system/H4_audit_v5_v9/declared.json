@@ -1,0 +1,53 @@
+{
+ "written": "2026-12-26, after reading BRIEF.md, the V5-V9 notes, SCIENTIFIC_STATUS.md, the CLASS patch and the author's scripts, before any own calculation",
+ "not_blind": "The author's numbers were read before the calculation. All comparisons below are therefore reproductions, not blind predictions.",
+ "verdict_words_claims": ["TRUE", "PARTLY_TRUE", "FALSE", "NOT_CHECKABLE"],
+ "H4_rule": {
+  "remark": "BRIEF.md gives no decision words for H4. The words PASS / PARTIAL / FAIL of H2 are used, with this rule.",
+  "PASS": "A1, A2, A4 and A5 are TRUE and none of A3, A6 is FALSE",
+  "PARTIAL": "no claim among A1, A2, A3, A5 is FALSE, but PASS is not reached",
+  "FAIL": "at least one of A1, A2, A3, A5 is FALSE"
+ },
+ "claim_rule": {
+  "TRUE": "every tested statement holds within the tolerance below",
+  "PARTLY_TRUE": "the central number or equation holds, but a stated conclusion, scope or label is wrong, unproved or overstated",
+  "FALSE": "the central number or equation fails"
+ },
+ "tests": {
+  "A1": {
+   "method": "stress tensor of P(X,Psi) and the Bianchi identity in an inhomogeneous plane-symmetric metric with shift-free general N(t,x),A(t,x),B(t,x), Psi(t,x); reduced action varied without homogeneity; reversed-sign control; Psi integrated over many periods",
+   "tolerance": "symbolic residual zero; numerical residual of U_Psi=3H below 1e-6",
+   "extra": "is U one function over many cycles; what happens when delta0=0; is U periodic only if the turnaround density is exactly zero"
+  },
+  "A2": {
+   "method": "read patch; check units, order of species, gauge, h' closure, denominators; own integrator in constant-Psi gauge or synchronous gauge for one wavenumber k=10 k0 plus rerun of CLASS at k=3 k0 and 10 k0; effect of the omitted delta p; effect of hmcode with w0",
+   "tolerance": "growth and potential ratio within 0.2 percent of the recorded values"
+  },
+  "A3": {
+   "method": "own background integrator (e-folds in expansion, time at turnaround) and own linear equations derived for scalar plus radiation with exchange on delta Psi=0 slices, k/k0 = 1e-3 and 1; matter omitted; then zeta at every phase",
+   "tolerance": "zeta of the long mode constant to 1e-4; k=k0 value today and at next bounce within 5 percent of 0.990 and 0.81 (one-fluid model has another late history, so only the order is required if matter is absent)",
+   "exchange": "covariant check: Q_nu = -J d_nu phi with J=c (u.d phi)^3 S(theta), linearised symbolically"
+  },
+  "A4": {
+   "method": "own tensor mode equation in the phase-amplitude or Riccati form on the own background; 30 or more k per 2.7 decades",
+   "tolerance": "Delta N_eff within 10 percent of 0.0077",
+   "rescaling": "Delta N_eff ~ E_b^(8/3) T_reh^(-4/3) at fixed shape, and the exact E_b^4 / (a^4 rho_r) version; consistent if the rescaled K bound agrees with V8 within a factor 2"
+  },
+  "A5": {
+   "method": "exact() of mcmc_v9.py at the recorded best points for LCDM and delta0=1 (and 0.3 where cheap); chi2 by block; age, S8, H0 tension with 73.04+-1.04 (from memory, SH0ES 2022), S8 tension with 0.832+-0.013 (Planck) and lensing surveys 0.79-0.815; sign of the inferred density; fixed-phase check of local gravity",
+   "tolerance": "chi2 totals within 0.1 of the recorded values",
+   "fair_significance_rule": "the statement is called fair only if the text itself names post hoc choice and overlap and if a simple trial factor lowers sigma by no more than 0.5"
+  },
+  "A6": {
+   "method": "own chi mode equation (Riccati) on own background; n_s versus the exponent p of |V|^p for p = 0.9..1.1; delta-N by direct background runs with c_r rescaled; reset gain",
+   "tolerance": "n_s within 0.003, P_chi within 5 percent, 1/4 within 1 percent, 0.755 within 2 percent",
+   "label_rule": "'without tuning' is accepted only if changing the exponent by 1 percent of its value moves n_s by less than 0.0042 (Planck 1 sigma) and by 5 percent by less than 0.0126"
+  }
+ },
+ "parameters_chosen": {
+  "background": "V4 benchmark: delta0=1, x_s=1e-3 x0, c_r=3e-8, f_mat and V_DE of the author's file, H_sw=0.01; same as the claims under test",
+  "k_values": "1e-3 k0 (superhorizon) and k0 (horizon today), 10 k0 where used against CLASS",
+  "likelihood_points": "all five data sets for LCDM and delta0=1"
+ },
+ "fits": "no parameter is fitted in A1-A6 except a possible local minimisation in A5, which would be named a fit"
+}

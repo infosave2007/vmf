@@ -1,0 +1,32 @@
+{
+ "written": "2026-12-26, after reading BRIEF.md, the V5-V9 notes, the CLASS patch and the builder's files, before any own calculation",
+ "not_blind": "the author's and the builder's numbers were read first; agreement is a reproduction, not a prediction",
+ "verdict_words_claims": ["TRUE", "PARTLY_TRUE", "FALSE", "NOT_CHECKABLE"],
+ "H4_rule": {
+  "remark": "BRIEF.md fixes no words for H4. Own rule, stated here.",
+  "PASS": "all central numbers and equations of A1-A6 are confirmed and no conclusion of the author is overturned",
+  "PARTIAL": "the central numbers and equations hold, but at least one conclusion or label is overstated or unproved",
+  "FAIL": "a central equation or number of V5-V9 is wrong"
+ },
+ "overall_verdict_rule": {
+  "CONFIRMED": "every claim verdict of the builder and every alleged error of the author survives",
+  "CONFIRMED_WITH_CAVEAT": "the claim verdicts survive up to scope, but at least one supporting statement or alleged error has to be corrected",
+  "NOT_CONFIRMED": "at least one claim verdict changes between TRUE and FALSE, or two or more alleged errors of the author are wrong"
+ },
+ "tests": {
+  "A1": "ADM form in unitary gauge Psi=Psi(t) with general lapse and spatial metric (other route than T_mu_nu), Bianchi I with shear; own check that U' = K. Test the builder's sentence 'delta0>0 is necessary': change the field variable to q, where mu^2(q) is smooth, and carry linear modes through the turnaround at delta0=0. Necessary is accepted only if a mode or a coefficient diverges in physical variables.",
+  "A2": "own Newtonian-gauge equations (builder used synchronous) for k/k0 = 1, 10; CLASS rerun at the same k. tolerance 0.2 percent in growth, 0.3 percent in the potential",
+  "A3": "own background with one clock ds=sqrt(rho)dt; own linear system in a gauge derived from ADM; k/k0 = 1e-3 and 1; tolerance 1e-4 on constancy, 1 percent on 0.990 and 0.811. Separate-universe check for the long mode and for the modulated mode",
+  "A4": "own Bogoliubov equations for alpha and beta; Delta N_eff tolerance 5 percent; own derivation of T_min ~ E_b^4",
+  "A5": "own chi2 code for DESI and supernovae; CLASS vector at recorded points; independent least-squares minimisation from displaced starts (two starts per case) for LCDM and delta0=1, at least planck_desi and planck_desi_dovekie; local minimum if chi2 improves by more than 0.3",
+  "A6": "own chi spectrum; sensitivity of n_s to p AND to the trough steepness alpha at p=1; analytic test whether p=1 is a structural value: for a scaling contraction with V proportional to rho, is a^2 V proportional to 1/tau^2 exactly. If yes, the label 'without tuning' is fair for delta=0 and the builder is too harsh.",
+  "A6_refit": "the builder's statement that the V7 source removes the whole Planck+DESI gain was made without refit; here all parameters are refitted with the modulated source in an own build. Statement 'the gain disappears' accepted only if the refitted delta chi2 is above -2",
+  "A7": "open every quoted file:line; judge in context whether it is an error, an ambiguity or correct"
+ },
+ "parameters_chosen": {
+  "background": "V4 benchmark: delta0=1, x_s=1e-3 x0, c_r=3e-8, f_mat and V_DE as recorded, H_sw=0.01, since these are the claims under test",
+  "alpha_scan": "700, 900, 1100, 1300, 1500 (about +-35 percent around 1100) at p=1",
+  "likelihood_starts": "recorded best point displaced by 2 sigma in random directions, seed 1 and 2"
+ },
+ "fits": "the minimisations of A5 and A6_refit are fits of 7 (LCDM) or 9 parameters; nothing else is adjusted"
+}

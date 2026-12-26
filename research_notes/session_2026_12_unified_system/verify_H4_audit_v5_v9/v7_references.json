@@ -1,0 +1,41 @@
+{
+ "alleged_errors_of_the_author": [
+  {
+   "ref": "research_notes/LQC_CUSCUTON_V8_DATA_COMPARISON_RU.md:15, docs/SCIENTIFIC_STATUS.md:90, verification/research_lqc_cuscuton_v8_data_comparison.py:199",
+   "builder": "contradicts V9 (cuscuton rho+p<0)",
+   "own": "lines exist and say 'every component'. In V8 the listed components are the scalar, radiation and matter; the cuscuton is written as a change of the Friedmann law. V9:17 itself says that the cuscuton violates the null condition. So: an outdated wording, not a physics error. Fix: 'every component except the cuscuton'.",
+   "status": "WORDING"
+  },
+  {
+   "ref": "research_notes/LQC_CUSCUTON_V7_ORIGIN_STRUCTURE_RU.md:25",
+   "builder": "'without tuning' is wrong in essence, p=1 is a fit",
+   "own": "not an error. For any scaling contraction a^2 V ~ 1/tau^2 exactly when V ~ rho, so p=1 is the scale-invariant point of the class, not a number picked near it. n_s(p=1) moves only 0.98791 to 0.98593 for alpha 700 to 1500 and 0.98646 to 0.98652 for V_ek 0.15 to 0.35. The 0.4 percent window belongs to delta=0.0107, which lines 5, 26 and 77 call fitted.",
+   "status": "WITHDRAW"
+  },
+  {
+   "ref": "README.md:75",
+   "builder": "'less well' is too soft, the whole Planck+DESI gain is eaten (+0.5)",
+   "own": "wrong as stated: +0.5 was obtained without refit. After refit the gain over LCDM is -1.6 with the two Gaussian low-l bins of the fit and -5.9 with the full-sky gamma likelihood for l=2-10 (without the source -10.2 and -11.0). The two-bin block uses a fixed error and overstates the cost of a quadrupole three times larger. Pantheon+ keeps -1.1 of -4.6, DES-Dovekie -4.8 of -8.7 (two-bin). The author's 'less well' and his cost 3.4-5.4 without refit are correct; DES 5-year keeps -11.7 of -16.4.",
+   "status": "WITHDRAW"
+  },
+  {
+   "ref": "verification/cuscuton_common.py:16",
+   "builder": "label 'pulsar' still there",
+   "own": "true; docs/SCIENTIFIC_STATUS.md:101 already says 'not derived from pulsar data here'; the same word is in keys of V3 and V4 JSON",
+   "status": "TRUE_MINOR"
+  },
+  {
+   "ref": "README.md:10",
+   "builder": "ten instead of eleven",
+   "own": "true; README.md:28, README_RU.md:10 and the registry say eleven",
+   "status": "TRUE_MINOR"
+  }
+ ],
+ "found_here_not_by_the_builder": [
+  {
+   "ref": "research_notes/LQC_CUSCUTON_V7_ORIGIN_STRUCTURE_RU.md:34 against :58",
+   "own": "response today is 0.755 in one place and 0.750 in the other. The linear value is 0.7502 (separate universe, step 0.02) and 0.7501 (linear system). 0.755 comes from the finite step 0.1 of efold_response plus integration error.",
+   "status": "TRUE_MINOR"
+  }
+ ]
+}

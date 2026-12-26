@@ -1,0 +1,32 @@
+{
+ "written_before_calculation": true,
+ "date": "2026-12-26",
+ "what_was_read_before": "BRIEF.md, all scripts and JSON results of the builder, V6/V7 code of the project, the low-l result of H4 (CLASS with a frozen-field shift). No own number existed when this file was written.",
+ "routes": {
+  "F1": "Hamiltonian derivation (canonical momenta, Hamilton equations, lapse as multiplier) instead of the Lagrangian one of the builder; numerical energy balance through a decay with chi fully resolved, no averaging, at large Gamma/m",
+  "F2": "own integrator: q with x=cos(q)^2 near the bounce, N in the expansion, signed c=cos(q) near the turnaround, phi as the clock in the contraction; LSODA or Radau; own averaging by the adiabatic invariant; six cycles; joint parameter points (same E_b in the background and in the amplitude), which the builder did not run",
+  "F3": "own mode equation for chi in the contraction in conformal variables; own N'(chi_0); amplitude at the joint point",
+  "F4": "own delta N; analytic shift -sqrt6 n/(6-n); R and f_NL for A and B; extra: size of f_NL and R when chi_0 moves inside the claimed window",
+  "F5": "CLASS with the cuscuton patch and an initial shift of the frozen field (the copy built in the audit H4), real recombination, instead of the V7 fluid system; shift taken from own delta N; all ten strong fits. Two costs: Gaussian l=2-10 with f_sky 0.86 (the quantity of the BRIEF) and the two-bin low-l TT block of the project likelihood (l=2-29), reported separately",
+  "F6": "own mode equation for tensors through the bounce; own radiation charge",
+  "F7": "analytic estimates; own check of a danger the builder did not list: energy of short chi quanta made in contraction, compared with the chi condensate and with the radiation of variant C",
+  "F8": "own recount from the code, functions counted by the same standard before and after (decay rate as a function of phi and the form of W included)"
+ },
+ "parameters": {
+  "A": {"chi_0": 0.5, "alpha": 1e-6, "E_b_GeV": [2.2e16, "own root of A_s"], "reason": "declared by the builder before the calculation"},
+  "B": {"f": 0.2, "chi_0": 0.6, "alpha": 1e-6, "E_b_GeV": [2.2e16, "own root of A_s"], "reason": "the point named by the builder"},
+  "C": "background, R and charge only, at the point of the builder",
+  "sets": ["pd_dovekie_d1", "pd_d1", "pd_union3_d1", "pd_dovekie_d03"],
+  "robustness": "switch positions moved by +-0.5 in phi and the quintic step replaced by a cubic and a septic one, one at a time, m refitted and also not refitted; alpha times 10 and 0.1; m times 0.5 and 2 without refit",
+  "hidden_tuning": "chi_0 multiplied by 0.9, 1.1, 1.2 in the first cycle; A(phi) end value multiplied by 0.9 and 1.1"
+ },
+ "tolerances": {"numbers": "agreement within 1 percent for R, N', phi shift; 5 percent for power, 10 percent for penalties and charges", "a_b": "at least 5 cycles, phase return below 1e-5"},
+ "claim_rules": {
+  "TRUE": "the statement and its decisive numbers are reproduced by the own route and no omission changes the meaning",
+  "PARTLY_TRUE": "numbers right but the statement holds only with a named restriction, or one part fails",
+  "FALSE": "a decisive number or the statement fails",
+  "NOT_CHECKABLE": "no own route"
+ },
+ "H_rule": "BRIEF.md literally, all six criteria at ONE joint parameter point. Criterion (d) is -0.9 +- 10.2. Criterion (e) is the l=2-10 cost against the adiabatic mode on every one of the ten strong fits of V8, below 2; it is computed with CLASS here. If CLASS and the fluid system give different sides of the limit for some fit, this is said and the CLASS value decides. The leading word is the verdict of the construction fixed before the calculation (A, chi_0=0.5). The verdict of B is given second and called post-hoc, with the width of its window; it is PASS only if the joint point satisfies (a)-(f) and the cycle survives the declared robustness changes with m refitted.",
+ "final_verdict_rule": "CONFIRMED if every claim verdict and the H word agree; CONFIRMED_WITH_CAVEAT if the H word agrees but some claim or number has to be corrected; NOT_CONFIRMED if the H word differs"
+}

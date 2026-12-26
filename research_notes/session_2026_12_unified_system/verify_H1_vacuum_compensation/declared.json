@@ -1,0 +1,34 @@
+{
+ "written": "before any calculation of the verifier; the builder's numbers and code were read first",
+ "question": "Is H1 (r = 2 delta0 x_s / V_freeze = 1) supported by the data under the rule of BRIEF.md, and are the claims D1-D6 of the builder correct?",
+ "independence": {
+  "not_imported": "no file of H1_vacuum_compensation is imported",
+  "used_from_author": "only the data loaders and binning of likelihood/fit_v8.py, the analytic potential of V4, and CLASS with the author's patch. Background, CLASS call, residual vector, h search, optimiser are own code",
+  "background": "variables (phi, dphi/dt) in ln a, screening law inverted in closed form by the Lambert W function; builder used (phi, dphi/dN) and Newton steps",
+  "optimiser": "Levenberg-Marquardt with own Jacobians at a generic centre, started from an exact scan over c_de at r=1 (looks for local minima); builder used a Chebyshev surrogate",
+  "second Boltzmann code": "CAMB PPF, where rho_de>0 or with rho_de cut off at a small positive floor, for chi2 differences only"
+ },
+ "parameters": {
+  "delta0": [0.3, 0.5, 1.0, 2.0],
+  "c_de_scan": "0 to the largest c_de with h>0.55, about 12 points, because the whole allowed range must be scanned",
+  "post_hoc_delta0": "0.04, the common value quoted by the builder",
+  "cycle": "own integrator, delta0 = 0.3, 0.5, 2 at builder-independent potentials"
+ },
+ "decision_rules": {
+  "chi2": "a minimum of the builder is confirmed if mine agrees within 0.5; if mine is lower by more than 0.5 the builder's fit was stuck",
+  "H1": "literal BRIEF.md: SUPPORTED if one delta0 has chi2(r=1)-chi2(free)<=4 in all five sets; else TENSION if for one delta0 AIC(r=1)<AIC(LCDM) in at least three sets; else REJECTED. AIC penalty 2 (c_de), delta0 fixed by the list. Also report the result with penalty 4 (delta0 picked from a list)",
+  "H1b": "same rule at delta0=1/2 only",
+  "D1": "TRUE if own derivation by a different route gives zero residuals and numerical w0 agree to 0.001",
+  "D4": "own fit at 2 values of delta0 at least; literature by own arXiv search",
+  "D5": "phase return below 1e-6 with own integrator; energy balance of the fluids checked independently; rho_de sign recomputed",
+  "D6": "follows from D1-D5",
+  "words": "TRUE, PARTLY_TRUE, FALSE, NOT_CHECKABLE"
+ },
+ "refutation_attempts": [
+  "local minima in c_de at r=1 and beyond the builder's lower bound 0.3 of the c_de grid",
+  "sensitivity of the word TENSION to numerical noise and to counting delta0 as a parameter",
+  "is the post hoc delta0=0.04 minimum real, and is it significant after the choice of delta0",
+  "is the negative rho_de handled properly by CLASS",
+  "does the hard wired delta0=1 of the V6/V7 code leak into the cycle check"
+ ]
+}

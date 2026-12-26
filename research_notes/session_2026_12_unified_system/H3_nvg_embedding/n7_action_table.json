@@ -1,0 +1,135 @@
+{
+ "sectors[name,term,status,scale,free_numbers_approx]": [
+  [
+   "gravity",
+   "R/2",
+   "GR, established",
+   "M_Pl = 2.435e18 GeV",
+   0
+  ],
+  [
+   "cuscuton",
+   "-mu^2 sqrt(2 X_Psi) - U(Psi)",
+   "form assumed; U derived from the chosen law rho(x) (V9)",
+   "rho_c = (2.2e16 GeV)^4 chosen; delta0 free; x_s fitted",
+   3
+  ],
+  [
+   "phi",
+   "-(d phi)^2/2 - V(phi)",
+   "assumed shape; V_DE fitted",
+   "well 0.25 rho_c, plateau 1.16e-111 rho_c",
+   8
+  ],
+  [
+   "chi",
+   "-F(phi)(d chi)^2/2",
+   "assumed; delta fitted to n_s",
+   "chi rms 5.1e-4 M_Pl at the pivot",
+   3
+  ],
+  [
+   "reheating",
+   "Q = c phidot^4 S(theta), c_r(chi), c_m ~ c_r^(3/4)",
+   "assumed; f_mat and g fitted (H2 may replace it)",
+   "c_r = 3e-8, f_mat = 2.5e-24, g = 0.36",
+   4
+  ],
+  [
+   "damping of chi",
+   "mass and friction 30 H0 for 24<phi<33",
+   "assumed",
+   "30 H0",
+   2
+  ],
+  [
+   "standard matter",
+   "L_SM + dark matter + baryon asymmetry",
+   "established / inserted by hand",
+   "measured",
+   null
+  ],
+  [
+   "nuclear effective model (replaces QCD below 1 GeV, not added to it)",
+   "-F^2/4 + (dW)^2/2 + W^2(d theta - q A)^2/2 - lambda(W^2-W0^2)^2/4 + Nbar(i D - g_s W)N - g_w A J  (signature +---)",
+   "postulated; masses 939 and 782.6 MeV put in by g_s and q",
+   "W0 = 859 MeV",
+   5
+  ]
+ ],
+ "NVG_elements": [
+  [
+   "W0 = 859 MeV",
+   "COMPATIBLE",
+   "as scale of f it is short by 9.8e+15"
+  ],
+  [
+   "lambda = 1.05",
+   "COMPATIBLE",
+   "same number as a lock of the radial mode works only for f > 8.4e15 GeV"
+  ],
+  [
+   "rho_c^NVG as vacuum energy of QCD",
+   "EXCLUDED",
+   "49 times the bag for Tc=156.5 MeV, 42 times sum rules, 6.6 times the largest lattice value"
+  ],
+  [
+   "theta as chi with f=W0",
+   "EXCLUDED",
+   "rms phase 1.5e+15 rad"
+  ],
+  [
+   "form W exp(i theta) with new f",
+   "RELABELLING",
+   "window f = 8.4e15..4.6e17 GeV; W(phi) by hand over 56.5 decades"
+  ],
+  [
+   "vector A_mu, 782.6 MeV",
+   "COMPATIBLE",
+   "mass set by definition of q; eats theta"
+  ],
+  [
+   "l = 2.2017 km",
+   "EXCLUDED in the same sector",
+   "needs a density 1.64e+66 times lower"
+  ],
+  [
+   "M_crit = 1.9369 M_sun",
+   "EXCLUDED in the same sector",
+   "bounce density gives 3.01 g if Hayward applied"
+  ],
+  [
+   "regular core as an object",
+   "NOT DERIVED",
+   "stress of the cuscuton inside bodies equals the cosmic value"
+  ],
+  [
+   "nuclear RMF block",
+   "COMPATIBLE",
+   "fails saturation by 140 MeV per baryon on its own"
+  ],
+  [
+   "cuscuton clock Psi",
+   "ENTERS",
+   "advance 3.6276 M_Pl per cycle"
+  ],
+  [
+   "linear recurrence of the fibre loop",
+   "ENTERS as bookkeeping, EXCLUDED as memory",
+   "gamma = 2.04e-95 against 0.88..0.9995"
+  ],
+  [
+   "qdeco-bench",
+   "COMPATIBLE",
+   "no term in the action"
+  ]
+ ],
+ "free_functions_before_matter": [
+  "V(phi)",
+  "U(Psi)",
+  "F(phi)",
+  "c_r(chi)",
+  "S(theta)"
+ ],
+ "NVG_numbers_that_set_a_cosmological_quantity": 0
+}

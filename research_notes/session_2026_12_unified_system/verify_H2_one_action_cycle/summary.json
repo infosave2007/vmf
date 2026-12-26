@@ -1,0 +1,40 @@
+{
+ "H2": "PARTIAL",
+ "A": "PARTIAL (a,b,c,d,f hold, e fails: 2.39 Planck+DESI, 2.03 Union3)",
+ "B": "PASS by the letter for the noise-free equations at a joint point E_b=2.47e15 GeV; post-hoc; with the declared late decay into the relic radiation (e) fails, see v7_release.json",
+ "claims": {
+  "F1": "TRUE",
+  "F2": "TRUE",
+  "F3": "TRUE",
+  "F4": "PARTLY_TRUE",
+  "F5": "PARTLY_TRUE",
+  "F6": "TRUE",
+  "F7": "FALSE",
+  "F8": "PARTLY_TRUE"
+ },
+ "final": "CONFIRMED_WITH_CAVEAT",
+ "deviations_from_declared": [
+  "thermal and vacuum noise at the switch-off of the mass (v7_release.py) was added after the declaration",
+  "variant C and the V7 source were recomputed with chi quanta (v8_extra.py, v6_quanta.py)"
+ ],
+ "counts": {
+  "functions_before": [
+   "U",
+   "V",
+   "source rate",
+   "gate S",
+   "F",
+   "modulation",
+   "damping window and mass"
+  ],
+  "functions_after_same_standard": [
+   "U",
+   "V",
+   "F",
+   "m(phi)",
+   "A(phi)",
+   "decay rate Gamma(phi)",
+   "form of W (only for B)"
+  ]
+ }
+}
