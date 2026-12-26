@@ -1,0 +1,23 @@
+{
+ "written_before_calculation": true, "date": "2026-12-26",
+ "seen_before": "BRIEF_C.md, REPORT_RU.md, the builder's claims N1-N9, his scripts and the first rows of n0_langevin.json and n1_grid_C.json. The check is therefore not blind. No own number existed when this file was written.",
+ "questions": {
+  "V1": "N1: is P=(1+2n)P_quench the solution of the Langevin equation at the REAL alpha (1e-6 to 1e-24) and real mass, not only at m0*window<=1e5",
+  "V2": "N2: size and cause of the earlier underestimate",
+  "V3": "N3: penalty at l=2-10 at the points that decide the claim, CLASS run directly at the own k/T and own shift for each of ten fits, no interpolation",
+  "V4": "N4: rms chi_0 on the whole grid with an own mode chain",
+  "V5": "N5: the alternatives, windows in alpha, constant friction",
+  "V6": "N6: pinned phase", "V7": "N7: A and B with the background solved again", "V8": "N8: cosine", "V9": "N9: other sources",
+  "V10": "are all quoted numbers in the files; are choices presented as tests"},
+ "method": {
+  "background": "vbg.tune with an own loop for P (C) and own refit of m, E_b, delta (A, B); release state compared with h2core at C (1e-14,1e-20). From release to the next bounce an own integrator with phi as clock and H from its own equation (vbg uses signed cos q)",
+  "quench": "near the end of the window m=c s^p (p=3,c=10 m0/w^3 quintic; p=4 septic). For k below the scale c^(1/(p+1)) exact Hankel solution; for finite k numerical solution of the scale-free equation u''+(s^(2p)+kappa^2)u=0",
+  "thermal": "exact Green function of the scale-free Langevin equation with Bessel functions, noise 2 Gamma T (and Gamma w coth(w/2T)), alpha down to 1e-24; long waves against the closed form n=T/(c0 m0) (A/(p+1))^(p/(p+1)) Gamma(1/(p+1)), A=c0 alpha m0 w",
+  "penalty": "patched CLASS, own table and own cost; ten fits with own backgrounds at m=1e-11 alpha=1e-10 (his worst passing point) and at m=1e-17 alpha=1e-10",
+  "pinned": "own adiabatic invariant and direct integration at moderate m/H0"},
+ "parameters_chosen_in_advance": {"grid": "the builder's own (m, alpha) grid, for a like-for-like comparison", "k_range": "1e-3 H0 to k(l=2) at release, as his; also 1e-4 to test the lower end",
+  "reason": "a disagreement must come from the method, not from the points"},
+ "verdict_rule": {"number": "a number is confirmed if the own value agrees within 10 percent (rms, penalties within 0.1) or, for order-of-magnitude statements, within a factor 3",
+  "block": "CONFIRMED if N3 and N4 hold with own numbers and no other claim is wrong; CONFIRMED_WITH_CAVEAT if N3 and N4 hold but another claim or its explanation needs correction; NOT_CONFIRMED if N3 or N4 changes its pass/fail"},
+ "nothing_is_tuned": "P (or m), VDE, B, C or E_b and delta are fitted to phi_freeze, H0, Omega_m, A_s, n_s as in the builder's work; these are fits, not predictions"
+}

@@ -1,0 +1,24 @@
+{
+ "written_before_calculation": true,
+ "date": "2026-12-26",
+ "role": "independent adversarial check of C4_joint_point",
+ "not_blind": "The code and all result files of C4_joint_point were read before this file was written. The method is my own; the target numbers were known.",
+ "questions": {
+  "K1": "With one set of functions written by me from the action, does the centre and do both ends of the claimed sliver pass items 1-7 for all ten fits",
+  "K2": "Is the spread of chi_0 below 5 percent there with a margin larger than the disagreement of the engines",
+  "K3": "Do the conditional regions (friction law; switch-off; both) pass at their centre and at two edges",
+  "K4": "Does the sliver exist only thanks to the shape of F or to the window of the mass switch-off; can another smooth F or another window of the same kind open one decade by one decade",
+  "K5": "Does the lower edge in alpha depend on the definition of the decay temperature by more than the width of the sliver",
+  "K6": "A and B: penalty and spread at slow decay, if time allows"
+ },
+ "own_code": "own.py: bounce, expansion, decay, late era, release, turnaround and contraction, quanta of chi and of gravitons, spectrum at the pivot, joint fit of P, B, V_DE, C, delta, occupation n(k), quench of the mass, transfer to the next bounce. No import from vbg, h2core, cbg, cfit, vn, nmodes, bq. Only the patched CLASS module and its table writer are shared.",
+ "functions": "as in C4: edge of F quintic over the last 2 units before phi=P, C to 1 by a quintic step in F on phi in (0,4), mass quintic on (2,6)P/40 and off (31.5,33)P/40, A quintic (26,31)P/40, F falls by quintic (24,31)P/40, Gamma=alpha m, bath = relic photons, chi_0=0.5, E_b=2.2e16 GeV",
+ "points": {
+  "main": {"centre": [7e-14, 9.3e-25], "low m end": [4.3e-14, 1.31e-24], "high m end": [9.8e-14, 5.8e-25]},
+  "friction": {"centre": [1.73e-14, 3.45e-21], "edge 1": [1.4e-13, 2.9e-23], "edge 2": [2e-15, 4.1e-19]},
+  "septic": {"centre": [1.3e-13, 4.5e-24], "edge 1": [4.15e-14, 1.4e-24], "edge 2": [4.1e-13, 1.4e-23]},
+  "both": {"edge": [4.1e-13, 4.1e-19]}
+ },
+ "shape_tests": "edge of F 1 and 1.5; C step 3, 5, 8; window of the switch-off (31.2,34), (31.5,32.25), (32.5,34): largest alpha allowed by item 3 against the 5 MeV edge at m = 4e-14 to 4e-13, tight fits",
+ "verdict_rule": "BRIEF_C.md literally. Item 4 with Gamma=H and g*=10.75. Item 2 with sky fraction 0.86, sky fraction 1 reported. A margin in item 3 smaller than 2 percent of the limit is called undecided. NOT_CONFIRMED if the word PARTIAL changes; CONFIRMED_WITH_CAVEAT if the word holds and a claimed number, a region or a word needs correction."
+}

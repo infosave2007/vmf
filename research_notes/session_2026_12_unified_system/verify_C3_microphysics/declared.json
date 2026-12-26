@@ -1,0 +1,19 @@
+{"written_before_calculation": true, "date": "2026-12-26",
+ "blind": "not blind: the builder's scripts, claims and summary.json were read first, no number of mine was computed before this file",
+ "units": "M_Pl=1 reduced; one mass unit E_b^2/M_Pl at E_b=2.2e16 GeV; tables in GeV",
+ "tests": {
+  "T1": "width of chi F Ftilde/(4 Lambda) by the E.B matrix element, not the epsilon tensor; reheating limit in both conventions from a quadrature of the decay, not from Gamma=H",
+  "T2": "background: solve variant C at own points (m,alpha) not on the builder's grid, one point with h2core.py; own search of the mass where the penalty limit is reached at the low AND at the high edge of alpha; origin of the number 0.415",
+  "T3": "growth of gauge modes: own equation in cosmic time with ln-amplitude and phase, background of variant C, threshold 1 percent of the chi energy",
+  "T4": "thermal rates of a condensate at rest: one-loop susceptibility times damping for the Higgs portal; singlet fermion with one colour, not three",
+  "T5": "one-loop potential of chi from the decay coupling itself against W at chi_0: the builder prints it and does not use it. Limit: 10 percent of W with the logarithm renormalised at the physical mass m, and without the logarithm",
+  "T6": "neutral fermion: does it decay before chi does, inside laboratory limits on heavy neutral leptons (paper to fetch)",
+  "T7": "moving minimum, F(phi), law Gamma(m) at release: recomputed",
+  "T8": "loop vacuum energy and slopes: recomputed",
+  "T9": "B with entropy conservation (g* changes; vbg has none), dark matter mass bound by own momentum integral",
+  "T10": "M2 with an own integrator: chi resolved, not averaged, at least two masses; return and R",
+  "T11": "recount of functions and numbers with the inputs the builder's own channel needs"
+ },
+ "parameters_in_advance": {"chi_0": 0.5, "C": 249, "data": "pd_dovekie_d1", "own_masses_GeV": [0.5, 5, 60, 700, 5000, 11800], "reason": "between the builder's masses, one at its cap", "reheating_limit": "5.96 MeV of arXiv:2501.01369 if its text confirms it", "evaporation_threshold": 0.1, "log_choice": "ln(M^2/m^2) with M the fermion mass at chi_0"},
+ "verdict_rule": {"claim": "agrees if the number is within 30 percent (rates: within a factor 3) and the logic holds; CAVEAT if the statement survives only with an added condition; WRONG otherwise",
+  "block": "CONFIRMED if every decisive claim agrees; CONFIRMED_WITH_CAVEAT if a region one decade by one decade survives my own limits but edges or side claims change; NOT_CONFIRMED if no such region survives"}}

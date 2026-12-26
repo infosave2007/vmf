@@ -1,0 +1,129 @@
+{
+ "standard": "One standard for all: a function is any chosen (not derived) function of a field, rate or law; a number is any constant in them, window edges included.\nThe Standard Model, the baryon source and the dark matter mass are left out on every side: no version has them.",
+ "common": [
+  [
+   "U(Psi)",
+   "V(phi)",
+   "F(phi)"
+  ],
+  [
+   "E_b",
+   "delta0",
+   "x_s",
+   "P",
+   "V_ek",
+   "alpha_well",
+   "c_de",
+   "V_DE",
+   "g2",
+   "g3",
+   "g4",
+   "delta (tilt)",
+   "floor 130",
+   "F reset 24[edge]",
+   "F reset 31[edge]"
+  ]
+ ],
+ "V4+V7+V8": [
+  [
+   "source rate c phidot^2",
+   "gate S(theta)",
+   "modulation 1+g chi",
+   "damping rate window of chi",
+   "mass window of chi"
+  ],
+  [
+   "c_r",
+   "f_mat",
+   "H_sw",
+   "power 3/4",
+   "g",
+   "damping 30 H0",
+   "mass 30 H0",
+   "window 24[edge]",
+   "window 33[edge]"
+  ]
+ ],
+ "C": [
+  [
+   "m(phi)",
+   "A(phi)",
+   "form of W in chi",
+   "law Gamma(phi)"
+  ],
+  [
+   "alpha",
+   "B",
+   "m",
+   "chi_0",
+   "C contraction factor",
+   "C edge 4[edge]",
+   "m on 2[edge]",
+   "m on 6[edge]",
+   "m off 31.5[edge]",
+   "m off 33[edge]",
+   "A 26[edge]",
+   "A 31[edge]"
+  ]
+ ],
+ "C with M2": [
+  [
+   "m(phi)",
+   "form of W in chi",
+   "law Gamma(phi)"
+  ],
+  [
+   "alpha",
+   "B",
+   "m",
+   "C contraction factor",
+   "C edge 4[edge]",
+   "m on 2[edge]",
+   "m on 6[edge]",
+   "m off 31.5[edge]",
+   "m off 33[edge]",
+   "eps (step per cycle)"
+  ]
+ ],
+ "count": {
+  "V4+V7+V8": {
+   "functions": 8,
+   "numbers": 24,
+   "numbers_without_edges": 20
+  },
+  "variant C": {
+   "functions": 7,
+   "numbers": 27,
+   "numbers_without_edges": 18
+  },
+  "variant C with symmetry M2": {
+   "functions": 6,
+   "numbers": 25,
+   "numbers_without_edges": 18
+  }
+ },
+ "fitted": {
+  "V4+V7+V8": [
+   "V_DE:H0",
+   "c_de:DE",
+   "x_s:DE",
+   "f_mat:z_eq",
+   "g:A_s",
+   "delta:n_s",
+   "c_r:freeze point"
+  ],
+  "variant C": [
+   "V_DE:H0",
+   "c_de:DE",
+   "x_s:DE",
+   "B:z_eq",
+   "C:A_s",
+   "delta:n_s",
+   "P:freeze point"
+  ]
+ },
+ "fitted_count": {
+  "V4+V7+V8": 7,
+  "variant C": 7
+ }
+}

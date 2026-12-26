@@ -1,0 +1,39 @@
+{
+ "written_before_calculation": true,
+ "date": "2026-12-26",
+ "not_blind": "The results of C1, C2, C3 and their verifiers were read before this file was written. Known in advance: C2 found that the literal pair (Gamma=alpha m, quintic switch-off of the mass) fails item 3 everywhere, but with the V7 edge of F, C=249 and the old charge 1.97; C1 found the upper edge of m near 4.2e-13 from the shift with the smooth F. No calculation with one common set of functions existed.",
+ "questions": {
+  "J1": "Items (1)-(7) of BRIEF_C on one grid of (m, alpha) with the same smooth F, C, delta, chi_0, P and charge in background, noise and penalty",
+  "J2": "Edges of the allowed region and the item that sets each edge; ten fits at the centre and the corners",
+  "J3": "Change of the numbers when one function is replaced: edge of F, step of C, switch-off of the mass, friction law",
+  "J4": "Same rule for A and B with slow decay (items 1-6) with the smooth F and C=1",
+  "J5": "Disagreements of builders and verifiers: graviton charge, upper edge of m, m^3 friction with the quintic step, penalties of A and B at alpha=1e-6, source terms of the decay operator, loop potential of the singlet fermion",
+  "J6": "What is fitted, what is put in by hand, what could be observed"
+ },
+ "main_functions": {
+  "F": "contraction C exp(2b), b switched off by a quintic step over the last 2 units before phi=P; C to 1 by a quintic step in F on phi mod P in (0,4) (shape S1 of C1)",
+  "mass": "m(phi) with quintic on (2,6)P/40 and quintic off (31.5,33)P/40", "A": "quintic (26,31)P/40", "F_fall": "quintic (24,31)P/40",
+  "friction": "Gamma=alpha m(phi), coupled to sqrt(F)chi, bath = relic photons",
+  "chi_0": 0.5, "E_b_GeV": 2.2e16, "charge": "chi quanta of the same F and C plus two graviton polarisations"
+ },
+ "chosen_in_advance": {
+  "grid": "m from 1e-17 to 1e-11, alpha from 1e-6 to 1e-24; skipped only when T_dec<3 MeV. Reason: the strip 5 MeV<T_dec<m closes near m=2e-17 and the shift penalty closes near 4e-13, so both edges are inside",
+  "noise": "engine of verify_C2_noise (vn.py) fed with the joint background and with C and delta of the joint solution, without renormalising A_s; engine of C2_noise (nmodes.py) at several points as a cross-check",
+  "penalty": "on the grid: larger of two quadratic forms with r_shift of each fit and the CLASS table of the thermal factor; at centre and corners: CLASS run directly with own shift and own n(k). Sky fraction 0.86 as in all earlier work decides; sky fraction 1 reported",
+  "ten_fits": "centre and four corners of the largest rectangle (log area) of each non-empty region",
+  "item4": "literal 5 MeV with Gamma=H decides; the published limit (10.3 MeV with Gamma=H) is reported as a stricter variant",
+  "replacements": "edge 0 (V7) and 1; steps of C: width 3, 6, 8, ln F 8; switch-off septic, cubic, infinitely smooth; friction: m^3 (two photons), closed channel (decay into a fermion of mass m/3, stops when m(phi)<2m/3), fermion statistics, constant",
+  "A_B": "alpha from 1e-6 to 1e-26; E_b, m, delta fitted at each alpha; ten fits at one slow point",
+  "five_cycles": "start 0.05 away from the return phase"
+ },
+ "verdict_rule": {
+  "source": "BRIEF_C.md, applied literally",
+  "point_passes": "all seven items with the main functions; items 2 and 7 for all ten fits; item 3 for the main fit on the grid and for all ten fits at centre and corners",
+  "PASS": "with the main functions a rectangle of at least one decade in m and one decade in alpha passes everything",
+  "PARTIAL": "a passing region exists but is smaller, or exactly one of items 3-7 is violated while the others hold in a region",
+  "FAIL": "item 2 violated everywhere (BRIEF_C); if item 1 or two of items 3-7 are violated everywhere, also FAIL (the brief is silent on this case, this is my reading)",
+  "replaced_functions": "a region that opens only after a function is replaced does not change the verdict word; it is reported as CONDITIONAL with the replaced function named and called a choice made after the failure was known"
+ },
+ "fits_named": "P (freeze point), B (Omega_m), V_DE (H_0), C (A_s), delta (n_s); for A and B: m (freeze point), E_b (A_s), B, V_DE, delta. Window widths will be given.",
+ "not_planned": "perturbations of the two fields through a full cycle, nonlinear growth of chi during its long domination, loops"
+}

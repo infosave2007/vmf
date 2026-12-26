@@ -1,0 +1,36 @@
+{
+ "written_before_calculation": true,
+ "date": "2026-12-26",
+ "not_blind": "BRIEF_C.md already shows the scouting table for variant C (delta0=1, Planck+DESI+Dovekie, C=249, V7 shape of F). Before writing this file only a timing test of the old code at m=1e-17, alpha=1e-6 was run; it reproduced R=1.0057 and S_mr/zeta=0.0134.",
+ "units": "M_Pl=1 reduced, densities in E_b^4, mass unit E_b^2/M_Pl, effective hbar (E_b/M_Pl)^4, E_b=2.2e16 GeV for C",
+ "questions": {
+  "Q1": "Is the freezing of phi by the chi quanta a robust consequence of the large C, or an artefact of the shape of F?",
+  "Q2": "Map over (m, alpha) with P refitted at each point: P, N0, e-folds of a cycle, T_dec, R today, r_shift, f_NL, S_mr/zeta, k(l=2 next)/T; do the chi quanta stay harmless when they become nonrelativistic; residual Delta N_eff",
+  "Q3": "Five cycles and phase return at 3 or more points and for all ten strong-screening fits at two points",
+  "Q4": "Penalty at l=2..10 from the freeze-point shift for all ten fits over the map",
+  "Q5": "Joint solution for C, delta, P with the quanta of that C; chi_0=0.1, 0.3, 1.0",
+  "Q6": "Slow decay for A and B: k(l=2)/T and T_dec against alpha with E_b and m refitted"
+ },
+ "chosen_in_advance": {
+  "main_shape": "S1: b multiplied by a quintic step that reaches 0 at phi=P with zero second derivative over 2 units before P; F goes from C to 1 by a quintic step in F on phi mod P in (0,4). Reason: 2 units is the smoothing that check_V7_chi_quanta found harmless for the spectrum; 4 units is the declared width of H2",
+  "shapes": "edge smoothing 0 (V7), 1, 2 units; step width 2, 3, 4, 6, 8 units; step kinds cubic, quintic, septic in F and quintic in ln F; one step that starts after the bounce (2 to 6); width 12 as a stress case outside the requested range",
+  "C_grid": [1, 10, 60, 125, 249, 500, 1000, 3000, 7000, 20000],
+  "k_range": "k/a at the bounce from 1e-3 to 10^1.5, step 0.05 dex; both ends checked by the logarithmic energy density at the edge",
+  "start_depth": "k/(aH) and k/(z'/z) at least 100 at the start, checked against 300; step halving; first-order (canonical) vacuum",
+  "radiation_at_bounce": "R0=(q_chi+2 q_1) hbar: chi quanta plus two graviton polarisations; no other light fields",
+  "main_fit": "pd_dovekie_d1 (Planck+DESI+DES-Dovekie, delta0=1), as in the earlier work; all ten fits for the penalty and closing",
+  "map": "m=1e-18..1e-10 per decade, alpha=1e-6..1e-24 in steps of 100; points with T_dec<5 MeV are skipped and marked",
+  "T_dec": "T=(Gamma M_Pl)^(1/2) (pi^2 g/90)^(-1/4), Gamma=alpha m, g=106.75 above 100 GeV, 61.75 for 0.2-100 GeV (coarse), 10.75 below 0.2 GeV",
+  "A_s_n_s": "2.1e-9 and 0.965 as in H2, for all fits",
+  "chi0": "0.5 main; 0.1, 0.3, 1.0 at three (m, alpha) points",
+  "five_cycle_points": "(1e-15,1e-19), (1e-13,1e-20), (1e-11,1e-20); all ten fits at the first and the last of them",
+  "A_and_B": "A: chi0=0.5; B: f=0.2, chi0=0.6; F as V7 with C=1; E_b fitted to A_s, m fitted to the freeze point; alpha=1e-6..1e-24",
+  "penalty": "two transfer calculations: tracked V7-type pieces (f5_low_multipoles.json) and a CLASS run (method of v5_class.py); the larger number decides"
+ },
+ "verdict_rule": {
+  "point_passes": "1: five cycles without trap, |change of the bounce phase between consecutive cycles|<1e-5, z_eq and Omega_m equal to the fit within 1e-3 (they are fitted); 2-shift: penalty at l=2..10 from the shift alone below 2 for all ten fits; 4: 5 MeV<T_dec<m; 5: f_NL within 2 sigma of -0.9+-5.1 and |S_mr/zeta|<0.01; 6: Delta N_eff<0.17 with gravitons and chi remnants; 7: a P exists with the smooth F",
+  "word": "PASS_SHIFT_ONLY if a region at least one decade wide in both m and alpha passes with the main smooth shape; PARTIAL if the region is narrower or one of items 4-7 fails; FAIL if item 2-shift or 1 fails everywhere. Items 3 and the noise part of 2 are not decided here.",
+  "Q1": "ROBUST if every smooth shape with width 2 to 8 has a closing cycle for the C that A_s demands; ARTEFACT if smoothing removes the freezing for the main shape; otherwise SHAPE-DEPENDENT"
+ },
+ "fits_named": "P (freeze point), B (Omega_m), V_DE (H0), C (A_s), delta (n_s); for A and B: m (freeze point), E_b (A_s)"
+}

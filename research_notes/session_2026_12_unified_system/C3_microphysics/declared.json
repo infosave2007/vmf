@@ -1,0 +1,44 @@
+{
+ "written_before_calculation": true,
+ "date": "2026-12-26",
+ "blind": "not blind: the scouting table of BRIEF_C.md (R, k/T for 10 points) was read before this file",
+ "units": "M_Pl=1 reduced, one mass unit E_b^2/M_Pl at E_b=2.2e16 GeV; tables in GeV",
+ "questions": {
+  "Q1": "which coupling gives Gamma=alpha m, and is the coupling allowed (BBN, T_dec<m, laboratory, supernova, EFT)",
+  "Q2": "does the same coupling thermalise, displace or explosively destroy the condensate before the slow decay",
+  "Q3": "does the coupling plus the clock functions change constants today or spoil the next cycle",
+  "Q4": "loop vacuum energy and the allowed slope of m(phi)",
+  "Q5": "branching B, dark matter coldness, baryogenesis, isocurvature",
+  "Q6": "count of functions and numbers; one mechanism that fixes chi_0"
+ },
+ "parameters_in_advance": {
+  "m_GeV": {"range": [0.002, 2000], "reason": "task text; extended upward only to locate where the anomalous coupling becomes consistent"},
+  "alpha": {"range": [1e-28, 1e-6], "reason": "from T_dec=5 MeV at 2 TeV to the old value"},
+  "chi_0": {"value": 0.5, "reason": "declared value of H2"},
+  "C": {"value": 249, "reason": "fit of A_s made by the earlier work"},
+  "R0_quanta": {"value_over_hbar": 1.9742296, "reason": "v6_quanta.json, kinked F; F dependence belongs to another task"},
+  "T_min_MeV": {"value": 5, "reason": "BRIEF_C.md; checked against literature"},
+  "explosive_threshold": {"value": 0.01, "reason": "gauge energy above 1 percent of chi energy in linear theory counts as failure of the slow decay; sensitivity 1e-4 and 1"},
+  "slope_bound": "loop force |dV/dphi| < V_DE and loop curvature |V''| < V_DE (M_Pl=1), that is order-one quintessence slow roll",
+  "DM_velocity": "comparison with the thermal warm dark matter mass limit of a cited paper",
+  "count_standard": "function = every function of a field, of a rate or of a law that is chosen and not derived; number = every constant inside them, window edges included; second line without edges; SM and the unknown baryon source are counted on both sides or on none"
+ },
+ "couplings": {
+  "P": "chi F Ftilde/(4 Lambda), pseudoscalar, shift symmetric",
+  "S": "chi F F/(4 Lambda), scalar",
+  "Y": "y chi psibar psi",
+  "H": "mu chi |H|^2 (Higgs portal)",
+  "G": "gravitational: Gamma=c m^3/M_Pl^2, c=1/(64 pi) and 1"
+ },
+ "mechanisms_for_chi0": {
+  "M1": "half period shift: chi starts at pi f, exact hilltop",
+  "M2": "combined symmetry phi->phi+P, chi->chi+c with W=F m(phi)^2 (chi-c phi/P)^2/2, no function A(phi)"
+ },
+ "mechanism_rule": "PASS if chi displacement at the start of oscillation returns within 1e-5 for at least 5 cycles from two very different initial values without assignment, |R-1|<0.05 or not worse than the original by more than 0.05, |f_NL|<11.1 in absolute value and amplitude of zeta can be 4.6e-5",
+ "verdict_rule": {
+  "PASS": "a region of at least one decade in m and one in alpha where some renormalisable or EFT-consistent coupling passes all of Q1, Q2, Q3, Q5",
+  "PARTIAL": "such a region exists but needs an extra assumed structure that is named",
+  "FAIL": "no region"
+ },
+ "costs_reported_not_in_verdict": ["loop vacuum energy", "chi_0", "count", "baryon source"]
+}

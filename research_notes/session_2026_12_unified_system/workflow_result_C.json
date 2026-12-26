@@ -1,0 +1,755 @@
+[
+ {
+  "key": "BG",
+  "dir": "C1_background_quanta",
+  "build": {
+   "verdict": "PASS_SHIFT_ONLY: with the smooth main F and the background re-solved at every alpha, variant C passes items 1, 4, 5, 6, 7 and the shift part of 2 over at least a decade in both m and alpha (map points m = 1e-15 to 1e-13; interpolated upper edge 4.3e-13). Noise and item 3 were not decided here. Freezing by the chi quanta is SHAPE-DEPENDENT.",
+   "claims": [
+    {
+     "id": "Q1a",
+     "claim": "The charge q=1.97 hbar used earlier for the chi quanta follows from the large C",
+     "verdict": "FALSE",
+     "numbers": "C=249: V7 edge 1.73 (P=43.6; 2.01 at P=40 for k/a<8, old value 1.974); edge smoothed over 2 units 0.0945; over 1 unit 2.11. Step width 2/3/4/6/8 units: 115/2.04/0.0945/0.0265/0.0286. At C=1, smooth edge: 0.036",
+     "evidence": "c2_quanta_shapes.json, c1_quanta_test.json; second code agrees to 0.05% or better at k/a up to 2 (c13_old_code.json); step halving and start depth 300 change the V7-edge charges by less than 0.1%, and the main shape by 0.01%"
+    },
+    {
+     "id": "Q1b",
+     "claim": "Freezing of phi works for every smooth F with step width 2 to 8",
+     "verdict": "PARTLY_TRUE",
+     "numbers": "Needed total charge up to 0.055 hbar (worst of ten fits). Gravitons give 0.032. At m=1e-15 all smooth shapes close for all ten fits except the ln F step of width 8 (total 0.052; phi trapped in 2 fits). chi quanta alone, without gravitons, would fail in 3 to 8 of 10 fits for steps of 6 units and wider and for the step from 2 to 6. At m=1e-13 all shapes close five cycles in the two fits tested",
+     "evidence": "c5_threshold.json, c15_shapes_closing.json, c8_shapes_chi0.json"
+    },
+    {
+     "id": "Q2a",
+     "claim": "Slow decay moves the next quadrupole far below the thermal wavelength when the background is re-solved",
+     "verdict": "TRUE",
+     "numbers": "k(l=2)/T = 1.4 at alpha=1e-6, 30 at 1e-14, 140 at 1e-18, 310 at 1e-20, 670 at 1e-22 (main fit); it scales as alpha^(-1/6) and hardly depends on m. Among the ten fits the smallest value is 0.35 to 0.44 of the main-fit value",
+     "evidence": "c6_map.json, c7_chain.json, c17_pass_chain.json"
+    },
+    {
+     "id": "Q2b",
+     "claim": "The chi quanta stay harmless after they become nonrelativistic",
+     "verdict": "TRUE",
+     "numbers": "Energy share at decay 1.6e-9 to 5.4e-9 at four passing points; bound on their S/zeta 1.6e-8. Graviton Delta N_eff below 3e-11 at all passing points. At alpha=1e-6, m=1e-17 the share is 2e-3 and total S/zeta=0.0134, which fails item 5",
+     "evidence": "c12_quanta_fate.json, c6_map.json. Free streaming and linear theory only"
+    },
+    {
+     "id": "Q3",
+     "claim": "Five cycles close and the bounce phase returns",
+     "verdict": "TRUE",
+     "numbers": "Largest phase change between cycles 5.5e-11. All ten fits at (1e-15,1e-19), (1e-11,1e-20), and, added after the map, (1e-13,1e-20) and (1e-15,1e-20); main fit at all 9 passing points. Omega_m and z_eq ratios equal to 1 within 7e-8 (fitted)",
+     "evidence": "c7_chain.json, c17_pass_chain.json. chi_0 is reset by A(phi), so its return is not a test"
+    },
+    {
+     "id": "Q4",
+     "claim": "The penalty from the freeze-point shift is below 2 for all ten fits",
+     "verdict": "PARTLY_TRUE",
+     "numbers": "True for m up to 4.3e-13 (86 GeV, interpolated) with the main shape. Worst fit is Planck+DESI, delta0=1: 0.20 at m=1e-15, 0.61 at 1e-14, 1.5 at 1e-13, 2.2 at 1e-12, 2.5 at 1e-10",
+     "evidence": "c11_penalty.json; r_shift is the same for all ten fits at fixed (m, alpha)"
+    },
+    {
+     "id": "Q5",
+     "claim": "C, delta, P and the quanta have a joint solution over the map",
+     "verdict": "TRUE",
+     "numbers": "chi0=0.5: C from 246 (alpha=1e-6) to 156 (1e-24), delta 0.0105 to 0.0092, P 49.7 to 39.6. chi0=0.1: C=4000 to 4300; 0.3: 450 to 490; 1.0: 62 to 71. Direct spectrum check: A_s within 0.03%, n_s within 3e-5 of target",
+     "evidence": "c6_map.json, c8_shapes_chi0.json, c3_test.json. C, delta and P are fits"
+    },
+    {
+     "id": "Q6",
+     "claim": "The earlier statement that B is destroyed by thermal noise holds also for slow decay",
+     "verdict": "FALSE",
+     "numbers": "B with its own background: k/T=0.19 at alpha=1e-6, 4.3 at 1e-14, 20 at 1e-18, 44 at 1e-20, 211 at 1e-24; T_dec<m from alpha=1e-18 down; r_shift=0.181, worst penalty 0.88. A: k/T=0.30, 6.8, 32, 70, 331, but the shift penalty stays at 2.55 for every alpha",
+     "evidence": "c9_AB.json. Only the thermal factor at l=2 is addressed; vacuum noise and the spread of chi_0 were not computed here"
+    },
+    {
+     "id": "X1",
+     "claim": "The background map is confirmed by a second solver",
+     "verdict": "TRUE",
+     "numbers": "Four points: phi_freeze agrees within 3e-7, length of a cycle within 1.4e-5 e-folds, ln R within 6e-5, r_shift within 0.06%",
+     "evidence": "c10_cross.json (h2core.py)"
+    }
+   ],
+   "key_findings": "1. Variant C has a passing region at the level of background, freeze-point shift, f_NL, isocurvature and Delta N_eff. The nine passing map points (m, alpha) are (1e-15; 1e-20, 1e-22), (1e-14; 1e-18, 1e-20, 1e-22), (1e-13; 1e-18, 1e-20, 1e-22, 1e-24). The alpha strip set by 5 MeV < T_dec < m is 1.2 decades wide at m=1e-16, 3.2 at 1e-15 and 7.6 at 1e-13.\n2. The old chi charge was mostly an artefact of the V7 edge: smoothing over 2 units lowers it about 20 times. Freezing then relies partly on gravitons, and the main shape has only about a factor 1.9 of spare charge. P moves from about 44 to about 48 to 50.\n3. A smaller charge makes the freeze-point shift larger. At m=1e-13 r_shift is 0.29 for the main smooth shape against 0.054 for the V7 shape, so the upper limit on m drops to about 4e-13.\n4. With a consistent background, thermal enhancement at l=2 is exponentially small at slow decay (k/T of 105 or more at the two passing points checked for all ten fits). This also removes the thermal argument against B at alpha of 1e-18 or less. A still fails on the shift penalty alone.\n5. At passing points chi dominates for 25 to 35 e-folds. Linear growth would make its small-scale perturbations nonlinear after roughly 10 e-folds. This was not computed and is a real gap.\n6. alpha=1e-6 fails for C in any case: T_dec is far above m, and for m of 1e-15 or less S/zeta exceeds 0.01.",
+   "not_checked": "- Noise (item 3 and the noise part of item 2): not computed here. PASS_SHIFT_ONLY is not a PASS of BRIEF_C.\n- Growth of chi perturbations, clumps and secondary gravitational waves during 25 to 35 e-folds of chi domination.\n- Full linear two-field perturbations through a cycle; the shift comes from delta N.\n- Return of chi_0: it is assigned through A(phi).\n- Thermal corrections while the early bath is hotter than m; only an estimate that Gamma T/(m H) stays below 1 when T_dec<m. T_dec uses a coarse three-step g*, so the T_dec=m edge is accurate to tens of percent.\n- The map uses one main fit. r_shift was checked to be independent of the fit at four points, then applied to all ten. Five cycles for all ten fits were run at four points, two of them in the passing region.\n- Shapes other than the main one: joint solution and five cycles only at (1e-13, 1e-20) for two fits; at m=1e-15 only the release of phi from the freeze point was tested. The limit of m for other shapes was not mapped.\n- chi_0 = 0.1, 0.3, 1.0 only at three points and one fit. A and B slow decay only for one fit; B at alpha=1e-26 did not run because decay falls below 5 MeV.\n- E_b other than 2.2e16 GeV for C, fits with delta0=0.5, a refit of cosmology with P near 49, A_s and n_s of each individual fit (2.1e-9 and 0.965 used throughout).\n- Baryons, laboratory limits, origin of alpha, loop vacuum energy. No literature was downloaded.\n- Departures from declared.json: P=52 reference track replaced by 50; the closing threshold is tested by release of phi instead of whole cycles; a false root of P found for wide steps was discarded and those cases rerun (the map was then checked and is on the true root); the c17 runs were added after the map.\n- An empty shell variable made me create a stray folder /work_c_background in the filesystem root (one log file inside). Its removal was refused by the permission check, so it is still there and has to be deleted by hand.",
+   "report_ru": "# C1. Фон и кванты chi в варианте C\n\n**Итог: PASS_SHIFT_ONLY.** С гладкой F и фоном, решённым для каждого alpha, вариант C проходит пункты 1, 4, 5, 6, 7 и сдвиговую часть пункта 2. Область шире декады и по m, и по alpha. Шум и пункт 3 здесь не считались, поэтому это не полный PASS по BRIEF_C.\n\n**Заморозка phi квантами chi зависит от формы F (SHAPE-DEPENDENT).** Прежний заряд 1.97 в основном создан изломом F из V7. С гладким краем он примерно в 20 раз меньше.\n\nПроверка не слепая: разведка по C была видна до счёта. Правила записаны в `declared.json` до расчётов.\n\n## 1. Кванты chi с гладкой F\n\nЗаряд q = a^4 rho на отскоке, в единицах эффективной hbar. C = 249, P = 43.6.\n\n| Край ямы | Ступень C в 1 | q |\n|---|---|---:|\n| V7, излом | 4 единицы | 1.73 |\n| сглажен за 1 | 4 | 2.11 |\n| **сглажен за 2 (основная форма)** | **4** | **0.0945** |\n| сглажен за 2 | 2 | 115 |\n| сглажен за 2 | 3 | 2.04 |\n| сглажен за 2 | 6 | 0.0265 |\n| сглажен за 2 | 8 | 0.0286 |\n| сглажен за 2 | 4, кубическая | 0.22 |\n| сглажен за 2 | 4, септическая | 0.116 |\n| сглажен за 2 | 4, по ln F | 0.55 |\n| сглажен за 2 | 8, по ln F | 0.0201 |\n| сглажен за 2 | от 2 до 6 | 0.0377 |\n\n- При ширине 6-8 заряд почти не зависит от C. При C = 1 с гладким краем он равен 0.036.\n- Старое число 1.97 получено при P = 40. Мой код даёт там 2.01 на той же области волн.\n- Второй код (DOP853, другие переменные) совпал до 0.05 % или лучше при k/a до 2.\n- Уменьшение шага вдвое и старт глубже в 3 раза меняют q меньше чем на 0.1 %.\n\n**Сколько заряда нужно.** Если заряда мало, phi застревает в последнем минимуме плато. Порог для худшей из десяти подгонок равен 0.055. Два состояния гравитонов дают 0.032.\n\n| Случай, m = 1e-15 | Полный заряд | Результат |\n|---|---:|---|\n| Основная форма | 0.107 | замыкается во всех 10, запас 1.9 раза |\n| Ширина 6 | 0.058 | замыкается во всех 10, запас около 5 % |\n| Ширина 8 | 0.060 | замыкается во всех 10 |\n| Ширина 8 по ln F | 0.052 | застревает в 2 из 10 |\n\nБез гравитонов широкие ступени (от 6 единиц) и ступень от 2 до 6 не работали бы в 3-8 подгонках из 10. Значит, большое C само по себе заморозку не гарантирует.\n\n## 2. Карта по m и alpha\n\nОсновная форма, набор Planck+DESI+Dovekie, delta0 = 1, chi_0 = 0.5. P, B, V_DE, C и delta подогнаны в каждой точке. Единица m равна 1.99e14 ГэВ.\n\n**Точки, которые проходят 1, 4, 5, 6, 7 и сдвиговую часть 2:**\n\n| m | m, ГэВ | alpha | T распада, ГэВ | P | C | N0 | k(l=2)/T | R сегодня | r_shift | Худший штраф |\n|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|\n| 1e-15 | 0.20 | 1e-20 | 0.067 | 49.52 | 187 | 68.3 | 303 | 1.11 | 0.042 | 0.20 |\n| 1e-15 | 0.20 | 1e-22 | 0.0067 | 49.56 | 180 | 69.1 | 656 | 1.11 | 0.043 | 0.20 |\n| 1e-14 | 2.0 | 1e-18 | 1.36 | 49.09 | 193 | 67.7 | 142 | 1.32 | 0.125 | 0.60 |\n| 1e-14 | 2.0 | 1e-20 | 0.21 | 49.13 | 186 | 68.4 | 308 | 1.33 | 0.127 | 0.61 |\n| 1e-14 | 2.0 | 1e-22 | 0.021 | 49.16 | 178 | 69.2 | 666 | 1.33 | 0.129 | 0.62 |\n| 1e-13 | 20 | 1e-18 | 4.3 | 47.92 | 188 | 67.9 | 145 | 1.75 | 0.291 | 1.46 |\n| 1e-13 | 20 | 1e-20 | 0.43 | 47.94 | 181 | 68.7 | 314 | 1.76 | 0.294 | 1.48 |\n| 1e-13 | 20 | 1e-22 | 0.067 | 47.96 | 174 | 69.5 | 678 | 1.77 | 0.297 | 1.49 |\n| 1e-13 | 20 | 1e-24 | 0.0067 | 47.98 | 167 | 70.2 | 1464 | 1.77 | 0.299 | 1.50 |\n\nВо всех девяти точках f_NL от -1.04 до -1.01, |S_mr/zeta| меньше 1e-9, Delta N_eff от гравитонов меньше 3e-11.\n\n**Границы области:**\n\n| m | alpha от (T = 5 МэВ) | alpha до (T = m) | Ширина, декады |\n|---|---|---|---:|\n| 3e-17 | 1.9e-21 | 2.7e-21 | 0.15 |\n| 1e-16 | 5.6e-22 | 8.9e-21 | 1.2 |\n| 1e-15 | 5.6e-23 | 8.9e-20 | 3.2 |\n| 1e-14 | 5.6e-24 | 2.1e-18 | 5.6 |\n| 1e-13 | 5.6e-25 | 2.1e-17 | 7.6 |\n\n- Верхняя граница по m равна 4.3e-13 (86 ГэВ). Её ставит штраф у Planck+DESI. Число получено интерполяцией.\n- Граница T = m известна с точностью в десятки процентов, потому что g* взята грубо.\n- При m = 1e-16 ни один узел сетки не прошёл. Полоса там лежит между узлами.\n\n**k(l=2)/T почти зависит только от alpha:** 1.4 при 1e-6, 30 при 1e-14, 140 при 1e-18, 310 при 1e-20, 670 при 1e-22. Закон: alpha в степени -1/6. Среди десяти подгонок наименьшее число составляет 0.35-0.44 от числа основного набора. В двух проходящих точках, где проверены все десять, k/T не ниже 105.\n\n**alpha = 1e-6 не проходит.** T распада намного выше m. При m до 1e-15 ещё и S_mr/zeta выше 0.01.\n\n**Судьба квантов chi.**\n\n- Они становятся нерелятивистскими и распадаются вместе с chi.\n- Их доля в энергии при распаде от 1.6e-9 до 5.4e-9. Вклад в S_mr/zeta не больше 1.6e-8.\n- Нераспавшаяся доля падает ниже 1e-15 при энергиях от 1 ГэВ до 1 МэВ, смотря по alpha.\n- Остаётся только вклад гравитонов.\n\nВторой решатель фона (`h2core.py`) сверен в четырёх точках. Точка заморозки совпала до 3e-7, длина цикла до 1.4e-5 e-фолда, сдвиг до 0.06 %.\n\n## 3. Пять циклов\n\n| Где | Подгонок | Циклов | Наибольшее изменение фазы |\n|---|---:|---:|---:|\n| (1e-15, 1e-19), объявлена заранее | 10 | 5 | 1.2e-11 |\n| (1e-11, 1e-20), объявлена заранее | 10 | 5 | 1.6e-11 |\n| (1e-13, 1e-20) | 10 | 5 | 2.3e-11 или меньше |\n| (1e-15, 1e-20), добавлена после карты | 10 | 5 | 1.4e-11 |\n| остальные 7 проходящих точек | 1 | 5 | 1.3e-11 |\n\n- Наибольшее изменение фазы во всех прогонах 5.5e-11. Старт был сдвинут на 0.05.\n- Omega_m и z_eq совпадают с подгонкой до 7e-8. Это подгонка, а не предсказание.\n- Две объявленные точки сами не проходят: у первой T/m = 1.06, у второй штраф выше 2. Поэтому после карты добавлены прогоны внутри области.\n- chi_0 возвращается присваиванием через A(phi). Это не проверка.\n\n## 4. Штраф при l = 2-10 от сдвига\n\nВзято большее из двух: CLASS и расчёт по схеме V7. При данных m и alpha сдвиг одинаков для всех десяти подгонок. Это проверено в четырёх точках.\n\n| m | r_shift | Planck+DESI, delta0 = 1 (худший) |\n|---|---:|---:|\n| 1e-15 | 0.042 | 0.20 |\n| 1e-14 | 0.127 | 0.61 |\n| 1e-13 | 0.294 | 1.48 |\n| 1e-12 | 0.429 | 2.21, нет |\n| 1e-11 | 0.476 | 2.47, нет |\n| 1e-10 | 0.488 | 2.53, нет |\n\n- Предел r_shift: 0.391 для Planck+DESI, 0.458 для Union3, от 0.54 до 0.90 для остальных восьми.\n- Гладкая F делает штраф хуже. При m = 1e-13 сдвиг равен 0.29, а с формой V7 был бы 0.054.\n- При m = 1e-13 и alpha = 1e-20 все проверенные формы дают штраф ниже 2. Наибольший 1.87.\n\n## 5. Амплитуда и наклон\n\nСовместное решение нашлось во всех точках карты с T распада выше 5 МэВ.\n\n| chi_0 | C | Полный заряд | f_NL |\n|---:|---:|---:|---:|\n| 0.1 | 4030-4310 | 1.8-1.9 | -1.24 |\n| 0.3 | 447-494 | 0.19-0.21 | от -1.17 до -1.16 |\n| 0.5 | 156-246 | 0.10-0.12 | от -1.05 до -1.00 |\n| 1.0 | 62-71 | 0.067-0.070 | от -0.41 до -0.37 |\n\n- При chi_0 = 0.5 C падает от 246 до 156, когда alpha уменьшается от 1e-6 до 1e-24. delta меняется от 0.0105 до 0.0092.\n- Прямой счёт спектра в двух точках: A_s в пределах 0.03 %, n_s в пределах 3e-5 от цели.\n- При chi_0 = 0.1 и m = 1e-12 сдвиг всего 0.020. Малое chi_0 расширяет область к большим m. Проверено в одной точке и на одном наборе.\n\n**Что подогнано:**\n\n| Число | К чему | Окно |\n|---|---|---|\n| C | A_s | 1.5 % на 1.5 % в A_s |\n| delta | n_s | около 0.002 на 0.004 в n_s |\n| P | точка заморозки | около 2 единиц, если менять c_de в пределах его ошибки (оценка) |\n| B, V_DE | Omega_m, H0 | как в V8 |\n\n## 6. Варианты A и B с медленным распадом\n\nE_b, delta и m подогнаны заново при каждом alpha. Один набор данных.\n\n| alpha | A: T, ГэВ | A: k/T | B: T, ГэВ | B: k/T | B: T/m |\n|---|---:|---:|---:|---:|---:|\n| 1e-6 | 2.7e7 | 0.30 | 7.0e6 | 0.19 | 1e5 |\n| 1e-10 | 2.7e5 | 1.4 | 7.1e4 | 0.91 | 1e3 |\n| 1e-14 | 2800 | 6.8 | 730 | 4.3 | 9.8 |\n| 1e-16 | 281 | 15 | 84 | 9.4 | 1.1 |\n| 1e-18 | 33 | 32 | 8.5 | 20 | 0.11 |\n| 1e-20 | 3.3 | 70 | 0.86 | 44 | 0.011 |\n| 1e-22 | 0.33 | 152 | 0.13 | 97 | 0.0017 |\n| 1e-24 | 0.052 | 331 | 0.014 | 211 | 1.7e-4 |\n\n- **Прежний вывод о B верен только для быстрого распада.** При alpha от 1e-18 и ниже тепловая добавка на квадруполе экспоненциально мала. Сдвиг у B 0.181, худший штраф 0.88, f_NL = 3.4. Вакуумный шум и разброс chi_0 для B здесь не считались.\n- **A не проходит и без шума.** Сдвиг 0.491 не зависит от alpha. Штраф 2.55 для Planck+DESI и 2.15 для Union3.\n- E_b растёт медленно: A от 5.8e15 до 6.4e15 ГэВ, B от 2.5e15 до 2.7e15 ГэВ.\n\n## Что может всё испортить\n\n1. **Рост неоднородностей chi.** В проходящих точках chi преобладает 25-35 e-фолдов. В линейной теории мелкие возмущения становятся большими примерно через 10. Сгустки и гравитационные волны от них не считались.\n2. **Малый запас заряда.** Для основной формы он равен 1.9 раза. Если снизить E_b или расширить ступень, phi застрянет.\n3. **alpha порядка 1e-20 поставлено руками.** Происхождение не разбиралось.\n\n## Что не проверено\n\n- Шум: пункт 3 и шумовая часть пункта 2.\n- Линейные возмущения двух полей через цикл.\n- Тепловые поправки, пока ранняя среда горячее m. Есть только оценка, что они малы при T распада ниже m.\n- Другие формы F: совместное решение и пять циклов только в точке (1e-13, 1e-20) для двух наборов. При m = 1e-15 проверен только уход phi с точки заморозки.\n- chi_0, отличное от 0.5: три точки, один набор.\n- C при другом E_b, наборы с delta0 = 0.5, новая подгонка космологии при P около 49.\n- A_s и n_s взяты одинаковыми для всех наборов: 2.1e-9 и 0.965.\n- Барионы, лабораторные пределы, петлевая энергия вакуума.\n- Литература не скачивалась.\n\n## Отступления от объявленного\n\n- Опорный фон при P = 52 не замкнулся. Взято P = 50.\n- Порог заряда найден по уходу phi с точки заморозки, а не по полным циклам. Для трёх наборов числа сверены с полными циклами и совпали до 2 %.\n- Для широких ступеней программа сначала нашла ложный корень P. Эти строки выброшены и пересчитаны. Карта проверена отдельно (`c14_root_check.json`): она на верном корне.\n- Прогоны `c17_pass_chain.py` добавлены после карты.\n\nСлужебное: из-за пустой переменной я создал лишнюю папку `/work_c_background` в корне файловой системы, внутри один журнал. Удалить её мне не разрешила проверка прав. Её надо убрать вручную.\n\nФайлы: `research_notes/session_2026_12_unified_system/C1_background_quanta`. Краткий свод в `summary.json`, карта в `c6_map.json`, штрафы в `c11_penalty.json`."
+  },
+  "verify": {
+   "verdict": "CONFIRMED_WITH_CAVEAT",
+   "summary": "I could not refute the builder's main result. With my own bounce track, mode solver, root finding for P, and spectrum, variant C has a passing region at the level of background, freeze-point shift, f_NL, isocurvature and graviton Delta N_eff. I solved four corners that are not map points (m = 1e-15 and 4e-13, alpha = 6e-23 and 8e-20). Five cycles close there for the main fit and for the two extreme fits, and the largest shift penalty is 1.99 against the limit of 2. PASS_SHIFT_ONLY stands; it is not a PASS of BRIEF_C, because noise and item 3 are not covered.\n\nCaveats:\n1. The upper edge in m (about 4.2e-13) is set by a sky fraction of 0.86 in the low-l likelihood. With sky fraction 1 it falls to about 1.9e-13. More than two decades in m remain for the main shape.\n2. Freezing depends on the shape of F. The 6-unit step has about 3 percent spare charge at m = 1e-15 and fails at 1e-16. The ln F step of 8 units fails for two fits at 1e-15 and closes from 3e-15 up.\n3. The threshold of 0.055 hbar holds only for light chi. At m = 1e-13 the cycle closes with 0.012 hbar, so there the charge matters through the penalty, not through closing.\n4. The bounce phase returns because contraction is an attractor, so that criterion tests nothing.\n5. The builder's graviton charge is 2.4 percent too high, which has no effect on the conclusions.\n\nThe vbg.py background solver is shared with the builder. I cross-checked it with h2core.py at two corners. My patched CLASS copy and the tracked transfer pieces are also shared.",
+   "per_claim": [
+    {
+     "id": "Q1a",
+     "builder_verdict": "FALSE (old charge does not follow from large C)",
+     "verifier_verdict": "CONFIRMED",
+     "note": "Own track and own Bogoliubov solver at C=249: V7 edge 1.732 (P=43.6), 2.323 at P=40 and 2.004 for k/a<8; main shape 0.0945; edge 1 unit 2.109; widths 2/3/6/8: 114.8/2.041/0.0265/0.0287; C=1 smooth 0.0361. All agree within 0.3 percent. 'Artefact of the V7 edge' is only part of the story: narrower or ln F steps with the same smooth edge also give 0.55 to 115."
+    },
+    {
+     "id": "Q1b",
+     "builder_verdict": "PARTLY_TRUE",
+     "verifier_verdict": "CONFIRMED_WITH_CAVEAT",
+     "note": "Whole cycles at m=1e-15: threshold for pantheonplus_d03 lies between 0.054 and 0.0565, for dovekie_d1 between 0.0309 and 0.034, for dovekie_d03 between 0.050 and 0.0565. Failed runs are real trapping: phidot reverses at phi/P=0.870 to 0.874. The threshold depends on m: at 1e-14 the worst fit closes at 0.045, at 1e-13 already at 0.012. The 6-unit step (0.057 in total) passes at 1e-15 with about 3 percent margin and fails at 1e-16. ln F 8 units fails at 1e-15 and closes from 3e-15. The counts for chi quanta alone (3 to 8 of 10) match the builder's files; I did not rerun them."
+    },
+    {
+     "id": "Q2a",
+     "builder_verdict": "TRUE",
+     "verifier_verdict": "CONFIRMED",
+     "note": "Own joint points: k/T=1.364 at (1e-15,1e-6), 31.1 at (1e-13,1e-14), 142.3 at (1e-14,1e-18), 303.5 at (1e-15,1e-20), 314.0 at (1e-13,1e-20), 1466 at (1e-13,1e-24). Fitted slope is -0.167. The law follows from a_0 proportional to (rho_chi a^3)^(1/3) T_dec^(-1/3) with T_dec proportional to alpha^(1/2). At the corners the lowest fit (pd_d1) has k/T of 74.7 or more."
+    },
+    {
+     "id": "Q2b",
+     "builder_verdict": "TRUE",
+     "verifier_verdict": "CONFIRMED",
+     "note": "Own quadrature: share at decay 1.37e-9 at (1e-15,1e-20), 4.45e-9 at (1e-13,1e-20), 4.60e-9 at (4e-13,6e-23), about 15 percent below the builder at the first point, which is the only one in both lists. At (1e-15,1e-6) the share is 2.0e-3 and S/zeta=0.01257, which fails item 5. Free streaming only, as the builder says."
+    },
+    {
+     "id": "Q3",
+     "builder_verdict": "TRUE",
+     "verifier_verdict": "CONFIRMED_WITH_CAVEAT",
+     "note": "Five cycles close at four corners for dovekie_d1, pd_d1 and pantheonplus_d03, started 0.1 off in phase; largest phase change 1.5e-11. The builder's files give 5.5e-11 and 6.5e-8 as claimed. Phase return is not a test: the bounce phase stays 1.30907369341827 to about 3e-15 when the starting speed changes 33 times. The real test is only that phi leaves the plateau."
+    },
+    {
+     "id": "Q4",
+     "builder_verdict": "PARTLY_TRUE",
+     "verifier_verdict": "CONFIRMED_WITH_CAVEAT",
+     "note": "Direct CLASS runs without the quadratic form for pd_d1: 0.19, 0.56, 1.39, 1.87 at r=0.0426, 0.1255, 0.2948, 0.3898; tracked pieces give 0.20, 0.60, 1.48, 1.99. With sky fraction 1 the tracked values are 0.23, 0.70, 1.72, 2.32 and r_max drops from 0.391 to 0.339, so the edge in m is about 1.9e-13. At 4.3e-13 my r is 0.3916 and the penalty 2.003, so the edge is nearer 4.2e-13. For 6-unit and ln F 8-unit steps at m=1e-13 the penalty is 1.82 and 1.88 (2.12 and 2.18 with sky fraction 1)."
+    },
+    {
+     "id": "Q5",
+     "builder_verdict": "TRUE",
+     "verifier_verdict": "CONFIRMED",
+     "note": "Own iteration at six map points: P within 0.011, C within 0.17 percent, delta within 6e-6, r_shift within 0.45 percent. chi0=0.1: C=4223, P=43.74; chi0=1.0: C=66.3, P=46.71, both at (1e-13,1e-20). The A_s accuracy of 0.03 percent was shown at two points; at the all-fit points of c17 the file value is 2.0965e-9, that is 0.16 percent off."
+    },
+    {
+     "id": "Q6",
+     "builder_verdict": "FALSE (earlier statement about B does not hold at slow decay)",
+     "verifier_verdict": "CONFIRMED_WITH_CAVEAT",
+     "note": "B at alpha=1e-20: k/T=44.2, T_dec/m=0.011, r=0.1805 with a small derivative step, penalty 0.88. A: k/T=69.9, r=0.491, penalty 2.55. At 1e-6: B 0.19, A 0.30. Replacing the V7 quanta by the smooth-F charge changes nothing. Only the thermal factor at l=2 is settled; longer waves and the spread of chi_0 are not."
+    },
+    {
+     "id": "X1",
+     "builder_verdict": "TRUE",
+     "verifier_verdict": "CONFIRMED",
+     "note": "h2core.py at two other points, the corners (4e-13,6e-23) and (1e-15,8e-20): phi_freeze within 1.6e-6, cycle length within 1.4e-5, r_shift within 0.03 percent."
+    },
+    {
+     "id": "VERDICT",
+     "builder_verdict": "PASS_SHIFT_ONLY, SHAPE-DEPENDENT",
+     "verifier_verdict": "CONFIRMED_WITH_CAVEAT",
+     "note": "The rectangle m=1e-15 to 4e-13, alpha=6e-23 to 8e-20 is 2.6 by 3.1 decades and passes at all four corners. T_dec at the corners is 5.17 MeV, 0.189 GeV (m=0.199 GeV), 0.103 GeV and 2.44 GeV."
+    }
+   ],
+   "errors_found": "No error overturns the verdict. Small errors and imprecise statements:\n1. Graviton charge per polarisation is 0.01582 in the builder's file; mine is 0.01545, stable for start depths of 300 and 1000. The older code gave 0.01544, and the builder's script printed that number next to its own without comment. Effect: total charge 0.7 percent high, P off by 0.01, r_shift by up to 0.45 percent.\n2. The claim 'needed total charge up to 0.055 hbar' is given without saying it holds only at light chi (m = 1e-15). At m = 1e-13 the worst fit closes with 0.012.\n3. The builder's claims do not say that the upper edge 4.3e-13 depends on the sky fraction 0.86. With 1 it is about 1.9e-13.\n4. Phase return is presented as a test, but it is guaranteed by the attractor. The builder says this only about chi_0.\n5. The protocol asks for the window width of every fit. The builder gives none for P. My estimate: moving P by 0.3 changes distances at z above 0.1 by at most 0.1 percent, so P is not finely tuned.\n6. 'A_s within 0.03 percent' was checked at two points only; at the c17 all-fit points the file value is 0.16 percent low.\n7. quanta_share_at_decay in summary.json (5.7e-10 to 1.9e-9) uses one momentum and is about 3 times below the full-spectrum numbers quoted in the claims. The two are not labelled as different.\n8. The cubic step has a logarithmic high-k tail, so its charge depends on the cut-off (0.18 up to k/a = 8, 0.22 up to 32).",
+   "not_rechecked": "- Noise of chi and item 3 of BRIEF_C (another block).\n- Growth of chi perturbations, clumps and secondary gravitational waves during 25 to 35 e-folds of chi domination. The builder also leaves this open. It is a real gap.\n- Quanta of phi itself made at the bounce. Neither block counts them; they would add to the radiation at the freeze point.\n- Full linear two-field perturbations through a cycle.\n- All 81 map points: I solved 11 (m, alpha) points for the main fit, six of them map points. Five cycles for seven of the ten fits at my corners were not run; the builder ran all ten at four points.\n- Closing with chi quanta alone, without gravitons, for all shapes: only compared with the builder's files.\n- chi0 = 0.3 and other (m, alpha) points for chi0 = 0.1 and 1.0. A and B between alpha = 1e-6 and 1e-20 and below 1e-20.\n- Independence limits: the background solver vbg.py, the patched CLASS copy and the tracked transfer pieces are shared with the builder. The late-time likelihood was not refitted at P near 49; I only checked that distances change by less than 0.03 percent.\n- The coarse g* in T_dec, thermal corrections above T = m, E_b other than 2.2e16 GeV for C.\n- Departures from my declared.json: scans v8 (weak shapes over m, chi0), v9 (window of P) and v10 (nature of trapping) were added after the first results.\n- The stray folder /work_c_background in the filesystem root still exists with one log file. I did not touch it.",
+   "report_ru": "# Перепроверка блока C1: фон и кванты варианта C (26.12.2026)\n\n## Результат\n\n**CONFIRMED_WITH_CAVEAT.** Опровергнуть главный вывод не удалось. При гладкой F и честном фоне у варианта C есть область, где проходят пункты 1, 4, 5, 6, 7 и часть пункта 2 про сдвиг точки заморозки. Это не PASS по BRIEF_C: шум и пункт 3 здесь не считались.\n\nГлавные оговорки:\n\n1. Верхний предел по m зависит от принятой доли неба в правдоподобии при l = 2-10. При 0.86 он около 4.2e-13, при 1 около 1.9e-13.\n2. Заморозка зависит от формы F. У ступеньки шириной 6 запас заряда около 3 % при m = 1e-15, а при 1e-16 цикл уже не замыкается.\n3. Возврат фазы отскока ничего не проверяет. Сжатие само приводит к одной и той же фазе.\n4. Порог заряда 0.055 относится только к лёгкой chi.\n\n## Как проверялось\n\n- Свой фон через сжатие, отскок и кинетическую эпоху, часы phi.\n- Свой решатель мод через пару коэффициентов Боголюбова. Формы F записаны заново.\n- Свой подбор P, C и delta, свой спектр.\n- Фон расширения взят из `vbg.py` и сверен с `h2core.py` в двух углах области.\n- Скрипты исполнителя не использовались. Правила записаны до счёта в `declared.json`, но файлы исполнителя были прочитаны раньше, то есть проверка не слепая.\n\n## Кванты chi (заряд в единицах эффективной hbar, C = 249)\n\n| Форма F | Мой счёт | Исполнитель |\n|---|---:|---:|\n| V7, излом у края, P = 43.6 | 1.732 | 1.725 |\n| V7, P = 40, k/a < 8 | 2.004 | 2.01 |\n| основная: край сглажен за 2, ступенька 4 | 0.0945 | 0.0945 |\n| край сглажен за 1 | 2.109 | 2.111 |\n| ступенька 2 | 114.8 | 114.8 |\n| ступенька 3 | 2.041 | 2.040 |\n| ступенька 6 | 0.0265 | 0.0265 |\n| ступенька 8 | 0.0287 | 0.0286 |\n| ln F, ступенька 8 | 0.0202 | 0.0201 |\n| основная при C = 1 | 0.0361 | 0.0360 |\n| гравитон, одна поляризация | 0.01545 | 0.01582 |\n\n- Заряды chi подтверждены.\n- Заряд гравитонов у исполнителя завышен на 2.4 %. На выводы это не влияет.\n\n## Совместное решение (chi_0 = 0.5, Planck+DESI+Dovekie, delta0 = 1)\n\nВ каждой ячейке сначала мой счёт, затем исполнитель.\n\n| m | alpha | P | C | r_shift | k(l=2)/T |\n|---|---|---|---|---|---|\n| 1e-15 | 1e-6 | 49.210 / 49.199 | 246.1 / 245.9 | 0.0379 / 0.0377 | 1.364 / 1.362 |\n| 1e-15 | 1e-20 | 49.530 / 49.519 | 187.6 / 187.5 | 0.0426 / 0.0424 | 303.5 / 302.9 |\n| 1e-14 | 1e-18 | 49.101 / 49.090 | 193.2 / 193.4 | 0.1255 / 0.1249 | 142.3 / 142.0 |\n| 1e-13 | 1e-14 | 47.884 / 47.876 | 204.0 / 204.3 | 0.2869 / 0.2859 | 31.12 / 31.07 |\n| 1e-13 | 1e-20 | 47.947 / 47.941 | 180.6 / 180.9 | 0.2948 / 0.2941 | 314.0 / 313.6 |\n| 1e-13 | 1e-24 | 47.987 / 47.981 | 166.4 / 166.6 | 0.3000 / 0.2992 | 1466 / 1464 |\n\nЗакон k/T ~ alpha^(-1/6) подтверждён: наклон −0.167. Он выводится просто: сегодняшний масштаб растёт как T распада в степени −1/3, а T распада растёт как корень из alpha.\n\n## Углы области, которых не было на карте\n\n| m | alpha | T распада, ГэВ | m, ГэВ | r_shift | Худший штраф, доля неба 0.86 | То же, доля неба 1 | k/T у pd_d1 |\n|---|---|---:|---:|---:|---:|---:|---:|\n| 1e-15 | 6e-23 | 0.0052 | 0.199 | 0.0434 | 0.20 | 0.23 | 248 |\n| 1e-15 | 8e-20 | 0.189 | 0.199 | 0.0422 | 0.20 | 0.23 | 75 |\n| 4e-13 | 6e-23 | 0.103 | 79.5 | 0.3898 | 1.99 | 2.32 | 285 |\n| 4e-13 | 8e-20 | 2.44 | 79.5 | 0.3870 | 1.98 | 2.30 | 86 |\n\n- В каждом углу прошло пять циклов для трёх наборов: основного и двух крайних (pd_d1 и pd_pantheonplus_d03).\n- Прямой CLASS без квадратичной формы даёт для pd_d1 1.39 при r = 0.295 и 1.87 при r = 0.390. Это чуть мягче, чем 1.48 и 1.99 у второго способа.\n- При доле неба 1 предел по r падает с 0.391 до 0.339. Тогда m не выше примерно 1.9e-13. Для основной формы остаётся больше двух декад.\n\n## Насколько заморозка зависит от заряда\n\nНаименьший полный заряд, при котором замыкаются целые циклы:\n\n| Набор | m = 1e-15 | m = 1e-14 | m = 1e-13 |\n|---|---|---|---|\n| pd_pantheonplus_d03 | между 0.054 и 0.0565 | между 0.031 и 0.045 | ниже 0.012 |\n| pd_dovekie_d03 | между 0.050 и 0.0565 | не считалось | не считалось |\n| pd_dovekie_d1 | между 0.031 и 0.034 | не считалось | не считалось |\n\n- Ниже порога phi действительно застревает: скорость меняет знак при phi/P = 0.870-0.874.\n- У основной формы полный заряд около 0.106, запас 1.9 раза. Подтверждено.\n- При тяжёлой chi заряд нужен не для замыкания, а для малого штрафа.\n\nСлабые гладкие формы, alpha = 1e-20. Циклы проверены для двух самых требовательных наборов, штраф дан для pd_d1:\n\n| m | ln F, ступенька 8: цикл | штраф | Ступенька 6: цикл | штраф |\n|---|---|---:|---|---:|\n| 1e-16 | нет | 0.11 | нет | 0.10 |\n| 1e-15 | нет | 0.34 | да | 0.31 |\n| 3e-15 | да | 0.58 | да | 0.54 |\n| 1e-14 | да | 0.97 | да | 0.91 |\n| 1e-13 | да | 1.88 | да | 1.82 |\n\nПри доле неба 1 обе формы в точке m = 1e-13 не проходят: 2.18 и 2.12.\n\n## Остальные пункты\n\n- **Остатки квантов chi.** Доля энергии к распаду от 1.4e-9 до 4.6e-9 в трёх точках. При alpha = 1e-6 и m = 1e-15 доля 2.0e-3, S/zeta = 0.0126, точка не проходит. Подтверждено.\n- **Вариант B при alpha = 1e-20.** k/T = 44, T распада 0.011 m, штраф 0.88. Прежний тепловой довод против B для l = 2 снимается. Более длинные волны и разброс chi_0 здесь не проверены.\n- **Вариант A.** k/T = 70, но штраф 2.55. Не проходит и без шума.\n- **chi_0 = 0.1 и 1.0** в точке (1e-13, 1e-20): C = 4223 и 66.3. Подтверждено.\n- **Второй решатель фона** в двух углах: точка заморозки совпала до 1.6e-6, длина цикла до 1.4e-5, r_shift до 0.03 %.\n- **P это подгонка.** Окно исполнитель не назвал. Моя оценка: сдвиг P на 0.3 меняет расстояния при z > 0.1 не больше чем на 0.1 %. Тонкой настройки нет.\n- **Возврат фазы.** Начальная скорость в сжатии менялась в 33 раза, фаза осталась 1.309073693418. Содержательно проверяется только то, что phi уходит с плато.\n\n## Мелкие неточности исполнителя\n\n1. Заряд гравитонов завышен на 2.4 %, хотя старое число 0.01544 стояло рядом в выводе скрипта.\n2. Точность A_s 0.03 % показана в двух точках. В файле c17 отклонение 0.16 %.\n3. Доля квантов в `summary.json` посчитана по одному импульсу и примерно втрое ниже чисел из отчёта. Это не подписано.\n4. У кубической ступеньки заряд зависит от обрезания: 0.18 до k/a = 8 и 0.22 до 32.\n\n## Что не проверено\n\n- Шум chi и пункт 3 постановки.\n- Рост неоднородностей chi за 25-35 e-фолдов её господства. Это настоящий пробел, исполнитель его назвал.\n- Кванты самого поля phi от отскока. Их не учёл ни один блок.\n- Полные линейные возмущения двух полей через цикл.\n- Вся карта из 81 точки: для основного набора решено 11 точек, из них 6 с карты. Остальные семь наборов в углах не запускались.\n- Замыкание на одних квантах chi без гравитонов: только сверено с файлами.\n- Общие с исполнителем части: `vbg.py`, правленая копия CLASS и куски передаточных функций. Ошибка в них была бы общей.\n- Подгонка космологии при P около 49. Проверено только, что расстояния меняются меньше чем на 0.03 %.\n- Счёт v8, v9 и v10 добавлен после первых результатов, в `declared.json` его нет.\n- Папка `/work_c_background` в корне файловой системы осталась на месте, я её не трогал.\n\nФайлы лежат в `research_notes/session_2026_12_unified_system/verify_C1_background_quanta`: `bq.py`, `joint.py`, скрипты `v1`-`v10` с результатами, `summary.json`."
+  }
+ },
+ {
+  "key": "NOISE",
+  "dir": "C2_noise",
+  "build": {
+   "verdict": "PARTIAL: at every alpha of 1e-10 and below variant C passes item 2 (low multipoles), but with the declared friction Gamma = alpha m and the declared quintic mass switch-off it fails item 3 (spread of chi_0) at all 38 grid points; it passes both items only if the switch-off of the mass is made smoother by hand.",
+   "claims": [
+    {
+     "id": "N1",
+     "claim": "The thermal and vacuum noise can be written mode by mode as P(k) = P_quench(k)(1+2n(k)), with n from a Boltzmann quadrature; this agrees with a Langevin equation that satisfies fluctuation-dissipation.",
+     "verdict": "TRUE",
+     "numbers": "Langevin over product: 0.911, 0.980, 0.993 at k = 0.3 (inverse window length) for alpha = 1e-2, 1e-3, 1e-4; 0.95-1.005 elsewhere for alpha <= 0.02; 0.85 at alpha = 0.1. Explicit bath of 1500-4000 oscillators over Langevin: 1.001-1.065 at alpha = 0.05-0.1.",
+     "evidence": "n0_langevin.py, n0_langevin.json. The tests use m0 times window = 300 to 1e5, not the real 1e39 to 1e46. The difference falls as alpha falls."
+    },
+    {
+     "id": "N2",
+     "claim": "The earlier noise script underestimated the spread of chi_0, because it did not multiply the thermal state by the vacuum amplification of the mass switch-off.",
+     "verdict": "TRUE",
+     "numbers": "A at alpha = 1e-6: rms chi_0 / chi_0 = 3.7e6 now against 362/0.5 = 724 before. Quadrupole factors of the earlier work are reproduced: 6.66 (A) and 10.4 (B).",
+     "evidence": "n6_AB.json against v7_release.json; the product rule is tested in n0_langevin.json"
+    },
+    {
+     "id": "N3",
+     "claim": "Item 2 of BRIEF_C: total penalty at l = 2-10 below 2 for all ten strong fits in variant C.",
+     "verdict": "PARTLY_TRUE",
+     "numbers": "Fails at alpha = 1e-6 (7.1 to 8.8). Passes at alpha <= 1e-10 for all six masses: worst 1.86 (m = 1e-11, alpha = 1e-10). At alpha <= 1e-14 only the shift remains: 0.00, 0.02, 0.06, 0.21, 0.63, 1.45 for m = 1e-17, 1e-15, 1e-14, 1e-13, 1e-12, 1e-11.",
+     "evidence": "n1_grid_C.json, n2_class.json (390 CLASS runs plus 10 controls), n8_summary.json. Worst set is Planck+DESI with delta0 = 1. The shift in the other sets is equal to 4 digits (n7_sets.json)."
+    },
+    {
+     "id": "N4",
+     "claim": "Item 3 of BRIEF_C: rms of chi_0 from waves longer than l = 2 below 5 percent, with the declared choices.",
+     "verdict": "FALSE",
+     "numbers": "0 of 38 points pass. Total rms/chi_0: 3.5e5 at alpha = 1e-6, 1.1e4 at 1e-10, 380 at 1e-14, 12-14 at 1e-18, 2.2-2.5 at 1e-20, 0.41-0.45 at 1e-22, 0.10-0.17 at 1e-24. Without any bath the vacuum part alone gives 0.023-0.026 (m = 1e-17), 0.040-0.047 (1e-15), 0.054-0.062 (1e-14), 0.16 (1e-11).",
+     "evidence": "n1_grid_C.json, n8_summary.json. Power peaks near k = 0.1 H0 at release, not near l = 2."
+    },
+    {
+     "id": "N5",
+     "claim": "The failure of item 3 depends on two functions put in by hand: how the mass is switched off and how the friction falls with the mass.",
+     "verdict": "TRUE",
+     "numbers": "At m = 1e-13, alpha = 1e-20, rms/chi_0: declared 2.3; septic step 0.81; Gamma ~ m^3 with quintic step 0.083; Gamma ~ m^3 with septic step 0.0077; fermion law with infinitely smooth step 0.017; constant friction about 5e7 or more. Literal Gamma = alpha m with septic step passes for alpha below about 1e-23: width 1.2, 2.2, 3.1 decades above the 5 MeV limit for m = 1e-13, 1e-12, 1e-11.",
+     "evidence": "n1_grid_C.json, n3_choices.json, n9_window.json. These choices were listed before the calculation as alternatives, so a pass here is conditional."
+    },
+    {
+     "id": "N6",
+     "claim": "The pinned phase chi = A(phi) fails catastrophically at weak damping.",
+     "verdict": "FALSE",
+     "numbers": "The free wave made by the steps of A falls as (H0/m)^3. At m/H0 = 100-800 the direct solution agrees with the amplitude law to 0.7-0.007 percent. At the real mass the free wave is exp(-167) to exp(-208) M_Pl even with zero friction. The only need is that the old condensate decays: Gamma above about 2-3.4 H0, alpha above 2e-39 (m = 1e-17) to 1.5e-45 (m = 1e-11).",
+     "evidence": "n4_pinned.py, n4_pinned.json, n3_choices.json. The nucleosynthesis limit T_dec > 5 MeV is stronger by about 18 orders."
+    },
+    {
+     "id": "N7",
+     "claim": "The earlier statement 'noise destroys B' is wrong for slow decay.",
+     "verdict": "PARTLY_TRUE",
+     "numbers": "Quadrupole part is wrong for slow decay: penalty 31 (1e-6), 10.3 (1e-10), 1.37 (1e-14), 0.83 (1e-18). Spread part stays right: rms/chi_0 = 93 at 1e-18, 2.8 at 1e-22, and 0.70 with no bath at all. A fails item 2 at every alpha: 2.39 from the shift alone, 2.60 at 1e-14, 7.5 at 1e-10.",
+     "evidence": "n6_AB.json, n8_summary.json, with m, E_b and delta refitted for each alpha"
+    },
+    {
+     "id": "N8",
+     "claim": "Variant B has a further problem not reported before: the cosine potential becomes strongly coupled while F falls.",
+     "verdict": "TRUE",
+     "numbers": "Quantum fluctuation of chi reaches f at phi mod P = 26.7 (scale P = 40), when A(phi) is only 2.4 percent of chi_0. On the plateau the ratio is exp(182).",
+     "evidence": "n6_AB.json, field cosine_strength. Leading-order estimate hbar m^2/(16 pi^2 F f^2). A and C are not affected because W is quadratic there."
+    },
+    {
+     "id": "N9",
+     "claim": "Other noise sources can be neglected.",
+     "verdict": "TRUE",
+     "numbers": "Bath of the hot era: kick to chi_0 below 1e-48 chi_0. Relic gravitational waves: P_h = 1e-62 at l = 2. Shot noise of chi quanta: about 1e-79. Push of thermal quanta on phi: 3e-9 of its kinetic energy.",
+     "evidence": "n5_other.py, n5_other.json. Order-of-magnitude estimates."
+    }
+   ],
+   "key_findings": "1. Slow decay removes the quadrupole problem. With the background solved for each alpha, the penalty at l = 2-10 is below 2 for all ten fits at every alpha <= 1e-10 and every mass. The earlier rough penalties (33 for A, 59 for B) were too high; CLASS gives 33 above the shift part for A and 31 total for B only at alpha = 1e-6.\n2. The real obstacle is the random value of chi_0. The declared pair (Gamma = alpha m, quintic switch-off) fails at all 38 points. Two effects multiply: thermal quanta frozen when Gamma drops below the rate of change, and the sudden end of the mass.\n3. Lowering alpha cannot rescue the declared pair: for m = 1e-15 it needs alpha below 1e-25, but T_dec > 5 MeV needs alpha above 5.6e-23. For m >= 1e-14 it fails even with no bath.\n4. A smoother switch-off (septic step instead of quintic) is enough for the literal friction in a band at m >= 1e-13 and alpha below about 1e-23. If the friction falls as m^3, as for decay into two photons, thermal quanta are not made at all, and with the septic step the whole region 5 MeV < T_dec < m passes for m from 1e-16 to 1e-11. This is a change of a function by hand, not a prediction.\n5. Friction that stays constant while the mass falls is fatal: spread of 4e7 chi_0 or more.\n6. The pinned phase is stable. The earlier numerical growth was an artefact of the small test mass.\n7. B: the statement about the quadrupole is wrong for slow decay, the statement that noise destroys chi_0 is right. B also becomes strongly coupled during the fall of F, so its pinned phase cannot be computed as written.\n8. By the BRIEF rule the items checked here give PARTIAL: item 2 holds, item 3 fails for the declared choices.",
+   "not_checked": "- Item 1 (five cycles in a row), item 6 and item 7 of BRIEF_C were not checked here. The charge of chi quanta (1.974 hbar at C = 249, F with the kink) was taken from the earlier work.\n- C was refitted to A_s for each point (160 to 240 instead of 249), but the charge of the quanta and P were not recomputed for the new C.\n- Noise (item 3) was computed on one data set for the grid; three other sets were checked only at m = 1e-15 and 1e-13, alpha = 1e-20. The conclusion is the same for the declared choices; the declared-shape vacuum part is lower there (0.011-0.034 at m = 1e-15).\n- Langevin and explicit-bath tests were run at m0 times window up to 1e5, not at the real mass. The real mass relies on scaling.\n- The limits on alpha in n9 use the background of alpha = 1e-20.\n- The spread of A_s was found only from linear response. For a spread larger than chi_0 the number means only that prediction is lost.\n- For Gamma = alpha m with decay into bosons at T >> m the Boltzmann equation is outside its range; the result there is only an order of magnitude.\n- Strong coupling of B is a leading-order estimate, no resummation.\n- The septic and infinitely smooth steps were applied only to the end of the mass window, not to F or A in the background.\n- One window (31.5 to 34.5) failed because the fall of the mass does not finish before the turnaround; it was not computed.\n- Bath: the relic photons and neutrinos are treated as thermal although they stream freely. Scattering processes, the closing of the electron channel at m = 1 MeV and thermal corrections at T > m were not computed. T_max reaches 19 to 470 m at alpha = 1e-20.\n- Full two-field perturbations through the cycle were not solved. No literature was downloaded.",
+   "report_ru": "# Шум поля chi в варианте C (и заново в A и B)\n\n**Итог: PARTIAL.** Медленный распад снимает проблему квадруполя: пункт (2) выполнен при всех alpha от 1e-10 и ниже. Но пункт (3) с объявленными функциями не выполнен ни в одной из 38 точек. Случайный разброс chi_0 слишком велик. Он становится малым, только если руками сделать выключение массы более плавным.\n\nПравила записаны в `declared.json` до счёта. Файлы: `research_notes/session_2026_12_unified_system/C2_noise`.\n\n## Коротко\n\n| Вопрос | Ответ |\n|---|---|\n| Квадруполь в C при медленном распаде | в порядке, штраф от 0.00 до 1.86 при пределе 2 |\n| Разброс chi_0 в C, объявленные функции | не проходит нигде: от 0.10 до 3.8e5 от chi_0 при пределе 0.05 |\n| Можно ли спасти уменьшением alpha | нет, мешает предел T распада > 5 МэВ |\n| Что спасает | ступень массы седьмой степени вместо пятой; ещё лучше вместе с трением, которое падает как m^3 |\n| Закреплённая фаза при слабом трении | устойчива, прежний вывод неверен |\n| «Шум разрушает B» | про квадруполь неверно при медленном распаде, про chi_0 верно |\n\n## Как считалось\n\n1. Пока масса велика, меняется только число квантов n. Уравнение: dn/dt = -Gamma (n - n_eq).\n2. Когда масса падает быстро, решается точное линейное уравнение с настоящей массой (m/H0 от 1e39 до 1e45).\n3. Мощность равна P(k) = P_вакуум с настоящей массой, умноженная на (1 + 2n). F с множителем C учтена.\n4. Штраф при l = 2-10 посчитан через CLASS для десяти подгонок и 13 значений k/T.\n\nПроверка способа:\n\n| Проверка | Результат |\n|---|---|\n| Ланжевен против произведения, самые длинные волны, alpha = 1e-2, 1e-3, 1e-4 | 0.911, 0.980, 0.993 |\n| Явная ванна из 1500-4000 осцилляторов против Ланжевена, alpha = 0.05-0.1 | расхождение от 0.1 до 6.5 % |\n| Фон вторым решателем (h2core), три точки | P совпадает до 1.3e-6, число e-фолдов до 1.3e-5 |\n| Прежние множители квадруполя A и B при alpha = 1e-6 | воспроизведены: 6.66 и 10.4 |\n\n**Ошибка прежнего скрипта.** Он считал тепловые кванты и резкое выключение массы отдельно. На деле они перемножаются. Для A при alpha = 1e-6 разброс равен 3.7e6 chi_0, а не 724 chi_0.\n\n## Вариант C: каждая точка\n\nm = 1e-14 соответствует 2 ГэВ. «Разброс» есть rms chi_0, делённый на chi_0. Штраф дан для худшей из десяти подгонок (Planck+DESI, delta0 = 1). Множители мощности и k/T даны для набора DES-Dovekie. Столбец (4) означает 5 МэВ < T распада < m.\n\n| m | alpha | T расп., ГэВ | (4) | k(l=2)/T | множитель l=2 | штраф | (2) | разброс, вакуум | разброс, всего | (3) |\n|---|---|---|---|---|---|---|---|---|---|---|\n| 1e-17 | 1e-6 | 3.8e4 | нет | 0.99 | 2.18 | 7.11 | нет | 0.023 | 3.5e5 | нет |\n| 1e-17 | 1e-10 | 376 | нет | 4.6 | 1.02 | 0.40 | да | 0.023 | 1.1e4 | нет |\n| 1e-17 | 1e-14 | 4.3 | нет | 21 | 1.00 | 0.01 | да | 0.024 | 380 | нет |\n| 1e-17 | 1e-18 | 0.067 | нет | 99 | 1.00 | 0.00 | да | 0.025 | 12 | нет |\n| 1e-17 | 1e-20 | 0.0067 | нет | 213 | 1.00 | 0.00 | да | 0.026 | 2.2 | нет |\n| 1e-15 | 1e-6 | 3.8e5 | нет | 0.99 | 2.19 | 7.19 | нет | 0.040 | 3.5e5 | нет |\n| 1e-15 | 1e-10 | 3.8e3 | нет | 4.6 | 1.02 | 0.42 | да | 0.042 | 1.1e4 | нет |\n| 1e-15 | 1e-14 | 43 | нет | 21 | 1.00 | 0.02 | да | 0.043 | 380 | нет |\n| 1e-15 | 1e-18 | 0.43 | нет | 99 | 1.00 | 0.02 | да | 0.045 | 12 | нет |\n| 1e-15 | 1e-20 | 0.067 | да | 213 | 1.00 | 0.02 | да | 0.046 | 2.2 | нет |\n| 1e-15 | 1e-22 | 0.0067 | да | 458 | 1.00 | 0.02 | да | 0.047 | 0.41 | нет |\n| 1e-14 | 1e-6 | 1.2e6 | нет | 0.98 | 2.19 | 7.36 | нет | 0.054 | 3.5e5 | нет |\n| 1e-14 | 1e-10 | 1.2e4 | нет | 4.6 | 1.02 | 0.48 | да | 0.056 | 1.1e4 | нет |\n| 1e-14 | 1e-14 | 119 | нет | 21 | 1.00 | 0.07 | да | 0.058 | 380 | нет |\n| 1e-14 | 1e-18 | 1.4 | да | 98 | 1.00 | 0.06 | да | 0.060 | 12 | нет |\n| 1e-14 | 1e-20 | 0.14 | да | 212 | 1.00 | 0.06 | да | 0.061 | 2.3 | нет |\n| 1e-14 | 1e-22 | 0.021 | да | 456 | 1.00 | 0.06 | да | 0.062 | 0.41 | нет |\n| 1e-13 | 1e-6 | 3.8e6 | нет | 0.98 | 2.19 | 7.69 | нет | 0.072 | 3.6e5 | нет |\n| 1e-13 | 1e-10 | 3.8e4 | нет | 4.6 | 1.02 | 0.64 | да | 0.075 | 1.2e4 | нет |\n| 1e-13 | 1e-14 | 376 | нет | 21 | 1.00 | 0.21 | да | 0.078 | 380 | нет |\n| 1e-13 | 1e-18 | 4.3 | да | 98 | 1.00 | 0.21 | да | 0.081 | 13 | нет |\n| 1e-13 | 1e-20 | 0.43 | да | 212 | 1.00 | 0.21 | да | 0.083 | 2.3 | нет |\n| 1e-13 | 1e-22 | 0.067 | да | 456 | 1.00 | 0.21 | да | 0.084 | 0.41 | нет |\n| 1e-13 | 1e-24 | 0.0067 | да | 983 | 1.00 | 0.21 | да | 0.086 | 0.10 | нет |\n| 1e-12 | 1e-6 | 1.2e7 | нет | 1.03 | 2.12 | 8.04 | нет | 0.10 | 3.7e5 | нет |\n| 1e-12 | 1e-10 | 1.2e5 | нет | 4.8 | 1.02 | 1.05 | да | 0.10 | 1.2e4 | нет |\n| 1e-12 | 1e-14 | 1.2e3 | нет | 22 | 1.00 | 0.63 | да | 0.11 | 400 | нет |\n| 1e-12 | 1e-18 | 14 | да | 103 | 1.00 | 0.63 | да | 0.11 | 13 | нет |\n| 1e-12 | 1e-20 | 1.4 | да | 221 | 1.00 | 0.63 | да | 0.12 | 2.4 | нет |\n| 1e-12 | 1e-22 | 0.14 | да | 476 | 1.00 | 0.63 | да | 0.12 | 0.43 | нет |\n| 1e-12 | 1e-24 | 0.021 | да | 1030 | 1.00 | 0.63 | да | 0.12 | 0.13 | нет |\n| 1e-11 | 1e-6 | 3.8e7 | нет | 1.09 | 2.01 | 8.84 | нет | 0.14 | 3.8e5 | нет |\n| 1e-11 | 1e-10 | 3.8e5 | нет | 5.1 | 1.01 | 1.86 | да | 0.14 | 1.3e4 | нет |\n| 1e-11 | 1e-14 | 3.8e3 | нет | 24 | 1.00 | 1.46 | да | 0.15 | 410 | нет |\n| 1e-11 | 1e-18 | 43 | да | 109 | 1.00 | 1.45 | да | 0.16 | 14 | нет |\n| 1e-11 | 1e-20 | 4.3 | да | 235 | 1.00 | 1.45 | да | 0.16 | 2.5 | нет |\n| 1e-11 | 1e-22 | 0.43 | да | 507 | 1.00 | 1.45 | да | 0.16 | 0.45 | нет |\n| 1e-11 | 1e-24 | 0.067 | да | 1090 | 1.00 | 1.45 | да | 0.16 | 0.17 | нет |\n\n- Точки с T ниже 5 МэВ отброшены. alpha = 1e-22 и 1e-24 добавлены до счёта сетки: иначе для малых m нет точек с T < m.\n- При alpha = 1e-6 множитель при l = 3 равен 1.5-1.6, при l = 10 около 1.01, при l = 100 единица. При alpha от 1e-10 все множители не больше 1.02.\n- f_NL от -1.04 до -0.99. Энтропия S/zeta выше 0.01 только при alpha = 1e-6 и m до 1e-13.\n- A_s следующего цикла: d ln A_s / d ln chi_0 = -1.7. При разбросе 0.05 амплитуда гуляет на 9 %. При разбросе больше 1 амплитуда не предсказывается.\n\n## Где сидит шум\n\nТочка m = 1e-13, alpha = 1e-20. k в единицах H0, горизонт при освобождении 0.019, l = 2 отвечает 5.5e29.\n\n| k/H0 | вакуум без массы | вакуум с настоящей массой | n | всего |\n|---|---|---|---|---|\n| 0.016 | 8.7e-16 | 1.4e-5 | 379 | 0.010 |\n| 0.12 | 1.5e-14 | 1.6e-3 | 379 | 1.2 |\n| 1.9 | 1.4e-15 | 8.5e-6 | 379 | 6.5e-3 |\n| 1e7 | 2.8e-10 | 2.3e-7 | 379 | 1.7e-4 |\n| 3e13 | 2.8e-9 | 2.8e-9 | 379 | 2.1e-6 |\n| 3e26 | 1.6e-9 | 1.6e-9 | 7.2 | 2.5e-8 |\n| 6e29 | 1.3e-9 | 1.3e-9 | 0 | 1.3e-9 |\n\n- Наблюдаемые волны чистые. Опасны волны размером с Вселенную у разворота.\n- Число n для длинных волн растёт как alpha^(3/4). Их рождает реликтовое излучение, пока масса падает ниже температуры.\n- Вакуумная часть растёт как m^(1/8). Она велика потому, что ступень пятой степени кончается слишком резко.\n\n## Зависимость от выбора руками\n\nРазброс chi_0 при m = 1e-13, alpha = 1e-20 (предел 0.05):\n\n| Трение | Ступень массы | Разброс |\n|---|---|---|\n| alpha m (объявлено) | пятая степень (объявлено) | 2.3 |\n| alpha m | седьмая степень | 0.81 |\n| alpha m | бесконечно гладкая | 1.4 |\n| ванны нет | пятая | 0.083 |\n| как m^3 (два фотона) | пятая | 0.083 |\n| как m^3 | седьмая | **0.0077** |\n| как m^3 | бесконечно гладкая | **0.00065** |\n| распад в фермионы, alpha m th(m/4T) | седьмая | 0.064 |\n| распад в фермионы | бесконечно гладкая | **0.017** |\n\n- Трение, постоянное до конца окна, даёт разброс от 4e7 chi_0. Если оно остаётся и дальше, ещё хуже. Оценка сделана в пяти точках.\n- При трении как m^3 связь с излучением рвётся, когда масса ещё намного выше температуры. Тепловых квантов нет.\n- Место окна (m = 1e-14, alpha = 1e-20, трение alpha m): от 0.54 (окна 31.5-34, 32.5-34, 33-34) до 2.6 (31.5-32.25). Не проходит ни одно.\n- Те же окна без тепловых квантов: разброс от 0.011 до 0.096 при пятой степени.\n- Нейтрино вместо фотонов снижают разброс на 16 %. Ванна в 10 раз холоднее снижает его втрое.\n- Порядок ступени A(phi) на шум не влияет.\n\nДопустимая ширина по alpha. Снизу предел 5 МэВ, сверху меньшее из двух: T = m или разброс 0.05. Прочерк значит, что окна нет.\n\n| m | alpha m + седьмая | фермионы + седьмая | m^3 + пятая | m^3 + седьмая |\n|---|---|---|---|---|\n| 1e-16 | - | 1.2 декады | 1.2 | 1.2 |\n| 1e-15 | - | 2.2 | 3.6 | 3.6 |\n| 1e-14 | 0.2 | 3.0 | - | 5.6 |\n| 1e-13 | 1.2 | 3.8 | - | 7.6 |\n| 1e-12 | 2.2 | 4.5 | - | 9.7 |\n| 1e-11 | 3.1 | 5.2 | - | 11.7 |\n\nПри m = 1e-17 окна нет ни в одном случае: распад не успевает быть одновременно выше 5 МэВ и ниже m. Объявленная пара (alpha m, пятая степень) окна не имеет нигде. Для m = 1e-15 ей нужно alpha < 1e-25, а предел 5 МэВ требует alpha > 5.6e-23.\n\nПроход с другой ступенью условный. Это замена функции руками, а не предсказание.\n\n## Закреплённая фаза при слабом трении\n\nПрежний отчёт говорил: chi = A(phi) разваливается, потому что F падает. Это верно только для малой пробной массы.\n\n- Свободную волну рождают изломы A(phi). Её размер падает как (H0/m)^3.\n- Прямой счёт при m = 100-800 H0 совпал с законом амплитуды до 0.7-0.007 %.\n- При настоящей массе и совсем без трения волна равна от e^-167 до e^-208 M_Pl. Это ничто.\n- Нужно одно: чтобы старое поле chi успело распасться. Для этого хватает Gamma около 2-3.4 H0.\n\n| m | наименьшее alpha из закрепления | наименьшее alpha из T > 5 МэВ |\n|---|---|---|\n| 1e-17 | 2.4e-39 | 5.6e-21 |\n| 1e-14 | 2.0e-42 | 5.6e-24 |\n| 1e-11 | 1.5e-45 | 5.6e-27 |\n\n## Варианты A и B с честным фоном\n\nm, E_b и delta подогнаны заново для каждого alpha.\n\n| Вариант | alpha | T расп., ГэВ | k(l=2)/T | штраф | (2) | разброс без ванны | разброс всего | (3) |\n|---|---|---|---|---|---|---|---|---|\n| B | 1e-6 | 7.0e6 | 0.19 | 31.4 | нет | 0.70 | 3e6 | нет |\n| B | 1e-10 | 7.1e4 | 0.91 | 10.3 | нет | 0.70 | 9e4 | нет |\n| B | 1e-14 | 726 | 4.3 | 1.37 | да | 0.70 | 2.9e3 | нет |\n| B | 1e-18 | 8.5 | 20 | 0.83 | да | 0.71 | 93 | нет |\n| B | 1e-20 | 0.86 | 44 | 0.82 | да | 0.71 | 16 | нет |\n| B | 1e-22 | 0.13 | 97 | 0.82 | да | 0.71 | 2.8 | нет |\n| A | 1e-6 | 2.7e7 | 0.30 | 35.2 | нет | 1.2 | 3.7e6 | нет |\n| A | 1e-10 | 2.7e5 | 1.4 | 7.5 | нет | 1.2 | 1.2e5 | нет |\n| A | 1e-14 | 2.8e3 | 6.8 | 2.60 | нет | 1.2 | 3.7e3 | нет |\n| A | 1e-18 | 33 | 32 | 2.39 | нет | 1.2 | 120 | нет |\n| A | 1e-20 | 3.3 | 70 | 2.39 | нет | 1.2 | 21 | нет |\n| A | 1e-22 | 0.33 | 152 | 2.39 | нет | 1.2 | 3.6 | нет |\n\n**Прямо о прежнем выводе «шум разрушает B».**\n\n- Часть про квадруполь неверна для медленного распада. При alpha = 1e-14 и ниже штраф меньше 2. Прежняя ошибка в том, что фон не пересчитали.\n- Часть про chi_0 верна. Разброс больше самого chi_0. Даже без ванны он равен 70 %.\n- С трением как m^3 и седьмой степенью B даёт 0.064 и чуть не проходит. С бесконечно гладкой ступенью проходит.\n- A не проходит пункт (2) при любом alpha из-за сдвига точки заморозки.\n\n**Новая проблема B.** Когда F падает, косинусный потенциал становится сильно связанным. Квантовый разброс chi достигает f уже при phi = 26.7 (в шкале P = 40). A(phi) в этот момент равна 2.4 % от chi_0. На плато отношение доходит до e^182. Закреплять chi так нельзя, расчёт за этой точкой не обоснован. Это оценка первого порядка. A и C не задеты: там W квадратичный.\n\n## Прочие источники шума\n\n| Источник | Размер |\n|---|---|\n| Ванна горячей эры, толчок chi_0 до начала колебаний | меньше 1e-48 chi_0 |\n| Реликтовые гравитационные волны, мощность при l = 2 | 1e-62 |\n| Дробовой шум квантов chi | около 1e-79 |\n| Толчок phi тепловыми квантами chi | 3e-9 его кинетической энергии |\n| Второй порядок, средний сдвиг N | -0.3, умноженное на квадрат разброса |\n\nНаибольшая температура при alpha = 1e-20 равна от 19 m до 470 m. Условие T распада < m этого не запрещает. На шум chi_0 это не влияет.\n\n## Подгонки\n\n- P: одна точка на каждое (m, alpha), подогнана к точке заморозки.\n- C от 160 до 240 вместо 249: подгонка к A_s. delta: подгонка к n_s.\n- Для A и B подогнаны m, E_b и delta.\n- alpha и m к шуму не подгонялись. Ширина окон дана в таблице выше.\n\n## Что не проверено\n\n- Пункты (1), (6), (7) из BRIEF_C. Заряд квантов chi взят готовым, для F с изломом.\n- После подгонки C заряд квантов и P не пересчитаны.\n- Шум на сетке посчитан для одного набора данных. Ещё три набора проверены при m = 1e-15 и 1e-13, alpha = 1e-20: с объявленными функциями разброс от 0.39 до 2.8, вывод тот же.\n- Проверки Ланжевена и ванны сделаны при малой массе. Для настоящей массы вывод опирается на масштабный закон.\n- Пределы по alpha в таблице окон взяты на фоне alpha = 1e-20.\n- Окно массы 31.5-34.5 не посчитано: масса не успевает упасть до разворота.\n- Излучение считается тепловой ванной, хотя оно летит свободно. Рассеяние, закрытие электронного канала при m около 1 МэВ и поправки при T > m не считались.\n- Полная линейная система двух полей через цикл не решалась. Литература не загружалась.\n\n## Что делать дальше\n\n1. Заменить в действии ступень массы на более плавную и записать трение как m^3. Затем заново проверить весь цикл по всем пунктам.\n2. Найти причину, почему масса должна выключаться плавно. Без неё это ещё одна функция, поставленная руками.\n3. Вариант B в нынешнем виде оставить: закреплённая фаза в нём не определена."
+  },
+  "verify": {
+   "verdict": "CONFIRMED_WITH_CAVEAT",
+   "summary": "The block stands. With an own mode chain, item 2 of BRIEF_C passes at every point tested with alpha <= 1e-10 (worst 1.84, limit 2) and fails at 1e-6. Item 3 fails at all 38 grid points for the declared pair (Gamma = alpha m, quintic step). The spread agrees with the builder within 1.4 percent, and within 0.1 percent once a simplification in my own chain is removed. The Langevin equation was also solved with exact Bessel functions at the real mass and real alpha, which the builder could not do; his product rule is good to 2 percent for the quintic step and 4 percent for the septic step at alpha <= 1e-6. Three corrections are needed. (1) His verdict line 'passes both items only if the switch-off is made smoother by hand' is false. Friction falling as m^3 with the DECLARED quintic step passes items 2, 3 and 4 at m = 1e-16 to about 2e-15, for all ten data sets at m = 1e-15, alpha = 1e-20. His own n9_window.json shows this too. (2) His penalties for A and B at alpha = 1e-6 are cut off by the edge of his CLASS table at k/T = 0.2. The direct values are 53 (A) and 78 (B), not 35 and 31. (3) Any pass needs the bath to couple to sqrt(F) chi. If it couples to chi itself, friction at release is larger by exp(254) and the spread is estimated at about 5e7 chi_0.",
+   "per_claim": [
+    {
+     "id": "N1",
+     "builder_verdict": "TRUE",
+     "verifier_verdict": "TRUE, and now shown at the real mass",
+     "note": "Langevin equation solved with exact Bessel Green functions at m0/H0 = 1.4e39 to 1.4e45 and alpha from 1e-2 to 1e-24, long waves. Langevin over product for quintic: 0.80-0.92 at alpha = 1e-2 to 1e-3, 0.980-0.986 at 1e-6, 0.998 at 1e-10, 0.9998 at 1e-14. Septic: 0.957-0.965 at 1e-6. The product slightly overestimates the noise. n of long waves equals the closed form with the Gamma function (674.3 against 674.8 at m = 1e-14, alpha = 1e-20). Files w2_langevin.py, w2_langevin.json."
+    },
+    {
+     "id": "N2",
+     "builder_verdict": "TRUE",
+     "verifier_verdict": "TRUE, cause slightly incomplete",
+     "note": "A at alpha = 1e-6: 3.70e6 chi_0 (his 3.71e6). The earlier recipe repeated here gives 740 (his 724). The earlier script also started at k = 1e12 H0; that alone costs a factor 1.6 (740 to 1152). The missing amplification by the switch-off costs a factor 3200. File w5_ab.json."
+    },
+    {
+     "id": "N3",
+     "builder_verdict": "PARTLY_TRUE",
+     "verifier_verdict": "CONFIRMED as stated",
+     "note": "CLASS run directly at own shift and own n(k), no interpolation. m = 1e-11, alpha = 1e-10, all ten sets with own backgrounds: worst 1.84 (pd_d1; his 1.86). The margin to the limit 2 is only 8 percent. m = 1e-17, 1e-14, 1e-12 at 1e-10: 0.42, 0.50, 1.06. m = 1e-11 at 1e-14: 1.456. At alpha = 1e-6: 7.45 (m = 1e-17) and 8.50 (m = 1e-11) against his 7.11 and 8.84. The difference is above my declared tolerance of 0.1 but does not touch pass or fail. Files w4_class_c1.json, w4_class_c2.json."
+    },
+    {
+     "id": "N4",
+     "builder_verdict": "FALSE (item 3 fails)",
+     "verifier_verdict": "CONFIRMED: 0 of 38 points pass",
+     "note": "Own chain at all 38 points: ratio to his numbers 0.986-1.000 over 12 choices. The deficit comes from my start of free modes with 3 < k/H0 < 300 at the turnaround; fixed at one point it gives 2.2513 against 2.2501. Smallest spread 0.10 (m = 1e-13, alpha = 1e-24). Vacuum ranges confirmed. Peak at k = 0.11 H0. Extending the lower limit from 1e-3 to 1e-4 H0 changes nothing visible. Files w3_grid.json, w10_window_check.json."
+    },
+    {
+     "id": "N5",
+     "builder_verdict": "TRUE",
+     "verifier_verdict": "TRUE in numbers, incomplete in conclusion",
+     "note": "All quoted spreads at m = 1e-13, alpha = 1e-20 reproduced within 1 percent. Septic windows: 1.19, 2.15, 3.11 decades (his 1.2, 2.2, 3.1). Constant friction at m = 1e-13, alpha = 1e-20: 4.7e7 as a lower estimate. Not said by him: m^3 friction with the declared quintic step passes item 3 for m up to about 2e-15 (0.034 at 1e-16, 0.045 at 1e-15, 0.0495 at 2e-15, 0.052 at 3e-15); all ten sets at m = 1e-15 give 0.007-0.047. File w6_choices.json."
+    },
+    {
+     "id": "N6",
+     "builder_verdict": "FALSE (no catastrophic failure)",
+     "verifier_verdict": "CONFIRMED: the pinned phase is stable",
+     "note": "Own direct integration at m/H0 = 150 and 500 with Gamma = 0 and Gamma = H0 agrees with the amplitude law to 0.02-0.3 percent. Real mass: exp(-166.6) to exp(-208.1), as his, but in units of chi_0, not of M_Pl. Smallest Gamma 3.1-4.3 H0 here against his 2.1-3.4; alpha 3.1e-39 to 2.2e-45. Both are estimates. File w7_pinned.json."
+    },
+    {
+     "id": "N7",
+     "builder_verdict": "PARTLY_TRUE",
+     "verifier_verdict": "Conclusion TRUE, two penalties WRONG",
+     "note": "Own refit of m, E_b, delta. Worst-set penalty of B: 78.3 (1e-6), 9.37 (1e-10), 1.31 (1e-14), 0.83 (1e-18); his 31.4, 10.3, 1.37, 0.83. A: 52.7, 7.01, 2.57, 2.39; his 35.2, 7.52, 2.60, 2.39. The values at 1e-6 are wrong because n8_summary.py replaces k/T = 0.09 and 0.13 by the table edge 0.2. Spreads confirmed within 0.3 percent: B 92.6 at 1e-18, 2.93 at 1e-22, 0.71 without a bath. Files w4_class_ab.json, w5_ab.json."
+    },
+    {
+     "id": "N8",
+     "builder_verdict": "TRUE",
+     "verifier_verdict": "TRUE as a leading-order estimate",
+     "note": "Own solution: ln F = -78.07 at phi = 26.73, A/chi_0 = 0.0247, excess exp(181.9). The criterion is the usual one: mass above 4 pi times the canonical scale f sqrt(F). No exact statement about the pinned phase follows. File w5_ab.json."
+    },
+    {
+     "id": "N9",
+     "builder_verdict": "TRUE",
+     "verifier_verdict": "TRUE",
+     "note": "Kick of the hot bath: own deliberately high upper bound 1.3e-46 chi_0 (his estimate below 1e-48). Tensor power at l = 2: 1.01e-62. k^3 at l = 2: 9.1e-80. Thermal scalar over kinetic energy of phi: 3.2e-9. Files w8_hot.json, w7_pinned.json."
+    }
+   ],
+   "errors_found": "1. False verdict line. The builder writes that variant C passes items 2 and 3 'only if the switch-off of the mass is made smoother by hand'. His own n9_window.json has 1.2 decades in alpha at m = 1e-16 and 3.6 at m = 1e-15 for friction m^3 with the declared quintic step. My runs confirm it: spread 0.034 (m = 1e-16, alpha = 3e-21), 0.045 (1e-15, 1e-20), 0.0495 (2e-15), 0.052 (3e-15); at m = 1e-15, alpha = 1e-20 all ten sets pass, worst 0.047. The correct sentence is: it passes if the friction law is changed (m <= about 2e-15) or if friction and step are both changed, or, in a narrow band of alpha, if only the step is changed. This remains conditional, because the declared pair fails.\n\n2. Penalties cut off by a table edge. n8_summary.py limits k/T to at least 0.2, but the worst set pd_d1 has 0.142 (A) and 0.090 (B) at alpha = 1e-6. Direct CLASS runs: A 52.7 instead of 35.2, B 78.3 instead of 31.4. Pass or fail does not change.\n\n3. Key finding 1 is wrong and contradicts itself. It says the earlier rough penalties 33 (A) and 59 (B) 'were too high' and then quotes 33 for A. On the same data set (pd_dovekie_d1) CLASS gives 18.0 and 32.0, so there the rough values were too high by about 1.8. On the worst set they were too low.\n\n4. Hidden assumption. The bath must couple to sqrt(F) chi. At release F = exp(-254). With a coupling to chi itself Gamma grows as 1/F: ln(Gamma/m) at the end of adiabaticity is +51 to +66 for the m^3 law and +202 to +211 for the literal law. Friction then stays strong until m = 0 and the spread is estimated at about 5e7 chi_0, as for constant friction. This applies to every passing case. The builder's report calls the m^3 law 'as for decay into two photons' without this condition.\n\n5. 'For m >= 1e-14 it fails even with no bath' holds for pd_dovekie_d1. In the two delta0 = 0.3 sets he ran, his own n7_sets.json gives a vacuum part of only 0.020-0.021 at m = 1e-13.\n\n6. Small: the free wave exp(-167) to exp(-208) is in units of chi_0, not M_Pl.\n\nErrors of my own, found and fixed: the first CLASS run ignored the shift of the field because of a number format; it was rerun. My grid starts free modes with 3 < k/H0 < 300 at the turnaround; this lowers the spread by about 1 percent, and by 14 percent for the window (31.5, 34). After the fix that window gives 0.538 against his 0.539.",
+   "not_rechecked": "- Items 1, 5, 6 and 7 of BRIEF_C (five cycles in a row, S_mr, Delta N_eff, chi quanta with a smooth F). f_NL was only read off: -1.00 to -1.04 for C.\n- The charge of chi quanta 1.974 hbar was taken as given. It belongs to C = 249, while the fit to A_s gives C = 160-238.\n- The background up to the release comes from vbg.py, as in the builder's work. It was compared with h2core.py at two points of C (P to 1.3e-5, n at release to 3.3e-5). Backgrounds of A and B were not compared with h2core.\n- Penalties: CLASS was run at 6 (m, alpha) points of C (ten sets at one of them, only pd_d1 at the rest) and at 8 (variant, alpha) points of A and B on two sets. Other grid points rest on the agreement of the shift and k/T.\n- The CLASS patch and the Planck data vector are the project's. The sign of the field shift was derived by hand, not tested by a separate run.\n- The exact Langevin test covers long waves (k = 0) and the literal friction. For finite k and other laws only the occupation integral was repeated.\n- The builder's explicit bath of oscillators was not repeated.\n- Constant friction kept through the whole contraction (his 2e13 to 1e16 chi_0) was not recomputed. My number is a lower estimate for friction that ends together with the mass.\n- The limit with coupling to chi itself is an estimate, not a solution.\n- The correction of about 1 percent was applied at one point of the grid and at two windows, not to the whole w3_grid.json and w6_choices.json. w6 stopped at its last planned point (m = 1e-11, window 31.5-34), where the window does not finish before the turnaround.\n- Upper limits in alpha for the m^3 law were not searched for; single points were checked. Decay laws for bosons were not repeated.\n- The spread of A_s was not checked. Full two-field perturbations through the cycle were not solved. No literature was downloaded.\n- The check was not blind: his numbers were seen before mine were computed.",
+   "report_ru": "# Проверка блока C2 (шум варианта C)\n\n**Вердикт: подтверждён с оговорками.**\n\nГлавный вывод исполнителя верен. При объявленных трении и выключении массы вариант C проходит пункт 2 при медленном распаде. Пункт 3 он не проходит нигде. Но одна фраза его вердикта неверна, и два штрафа для A и B посчитаны неправильно.\n\n## Что проверено своим методом\n\n- После освобождения chi всё написано заново: фон до отскока, моды, выключение массы, тепловая часть, интегралы.\n- Фон до освобождения взят из `vbg.py`. Он сверен с `h2core.py` в двух точках. Период P совпал до 1.3e-5.\n- Уравнение Ланжевена решено точно, через функции Бесселя, при настоящей массе и настоящем alpha. У исполнителя проверка шла только при малой массе.\n- CLASS запущен прямо в нужных точках, без интерполяции.\n- Проверка не слепая: числа исполнителя я видел заранее.\n\n## Пункт 2: штраф при l = 2-10, предел 2\n\n| Вариант C | alpha | Мой штраф | У исполнителя |\n|---|---|---:|---:|\n| m = 1e-17 | 1e-6 | 7.45 | 7.11 |\n| m = 1e-11 | 1e-6 | 8.50 | 8.84 |\n| m = 1e-17 | 1e-10 | 0.42 | 0.40 |\n| m = 1e-14 | 1e-10 | 0.50 | 0.48 |\n| m = 1e-12 | 1e-10 | 1.06 | 1.05 |\n| m = 1e-11 | 1e-10 | 1.84 | 1.86 |\n| m = 1e-11 | 1e-14 | 1.456 | 1.456 |\n\n- Это худший набор данных, Planck+DESI с delta0 = 1.\n- В точке m = 1e-11, alpha = 1e-10 проверены все десять наборов со своим фоном. Все ниже 2.\n- Запас там мал: 1.84 при пределе 2.\n\n## Пункт 3: разброс chi_0, предел 0.05\n\n| alpha | Мой разброс, в долях chi_0 | Проходит |\n|---|---:|---|\n| 1e-6 | 3.5e5 - 3.8e5 | нет |\n| 1e-10 | 1.1e4 - 1.2e4 | нет |\n| 1e-14 | 372 - 407 | нет |\n| 1e-18 | 12 - 13 | нет |\n| 1e-20 | 2.2 - 2.4 | нет |\n| 1e-22 | 0.40 - 0.44 | нет |\n| 1e-24 | 0.10 - 0.17 | нет |\n\n- Проходит 0 точек из 38.\n- Расхождение с исполнителем не больше 1.4 %. Оно идёт от упрощения в моём счёте. После исправления в одной точке: 2.2513 против 2.2501.\n\n## Ошибка 1: неверная фраза в вердикте\n\nИсполнитель пишет, что оба пункта проходят, только если выключить массу плавнее. Это не так.\n\nЕсли трение падает как m^3, объявленная ступень пятой степени тоже проходит. Набор Planck+DESI+Dovekie, delta0 = 1:\n\n| m | alpha | Разброс chi_0 | Пункт 3 |\n|---|---|---:|---|\n| 1e-16 | 3e-21 | 0.034 | да |\n| 1e-15 | 1e-20 | 0.045 | да |\n| 2e-15 | 1e-20 | 0.0495 | да, на краю |\n| 3e-15 | 1e-20 | 0.052 | нет |\n| 1e-13 | 1e-20 | 0.082 | нет |\n\n- При m = 1e-15, alpha = 1e-20 проходят все десять наборов: от 0.007 до 0.047.\n- Пункты 2 и 4 там тоже выполнены.\n- То же видно в файле самого исполнителя `n9_window.json`: 1.2 порядка по alpha при m = 1e-16 и 3.6 порядка при m = 1e-15.\n- Это условный проход. Закон трения заменён руками. Объявленная пара всё равно не проходит.\n\n## Ошибка 2: штрафы A и B при быстром распаде\n\nТаблица исполнителя кончается на k/T = 0.2. Для худшего набора нужно 0.14 (A) и 0.09 (B). Скрипт молча подставил край таблицы.\n\n| alpha | A, мой | A, его | B, мой | B, его |\n|---|---:|---:|---:|---:|\n| 1e-6 | **52.7** | 35.2 | **78.3** | 31.4 |\n| 1e-10 | 7.01 | 7.52 | 9.37 | 10.3 |\n| 1e-14 | 2.57 | 2.60 | 1.31 | 1.37 |\n| 1e-18 | 2.39 | 2.39 | 0.83 | 0.83 |\n\n- Выводы «проходит» и «не проходит» не меняются.\n- Фраза «прежние грубые оценки 33 и 59 завышены» верна только для набора Planck+DESI+Dovekie, delta0 = 1. Там CLASS даёт 18 и 32. Для худшего набора прежние оценки были занижены.\n\n## Скрытое условие\n\nВсе проходы держатся на том, что тепловая среда связана с sqrt(F)·chi, а не с самой chi.\n\n- В момент освобождения F около exp(-254).\n- Если связь идёт с самой chi, трение растёт как 1/F. Тогда оно остаётся сильным до полного исчезновения массы.\n- Оценка разброса в этом случае: около 5e7 chi_0. Это полный провал. Это оценка, а не решение.\n- В отчёте исполнителя про «распад в два фотона» этого условия нет.\n\n## Утверждения по порядку\n\n| № | Итог проверки |\n|---|---|\n| N1 | Верно, теперь и при настоящей массе. Точность 2 % для пятой степени и 4 % для седьмой при alpha не больше 1e-6 |\n| N2 | Верно. Ещё множитель 1.6 дал слишком высокий нижний предел по k |\n| N3 | Подтверждено |\n| N4 | Подтверждено: 0 из 38 |\n| N5 | Числа верны, вывод неполон (ошибка 1) |\n| N6 | Подтверждено: фаза устойчива. Величина exp(-167) дана в единицах chi_0, а не M_Pl |\n| N7 | Вывод верен, два штрафа неверны (ошибка 2) |\n| N8 | Подтверждено как оценка первого порядка |\n| N9 | Подтверждено |\n\n## О варианте B\n\n- При медленном распаде квадруполь B не портится: штраф 1.31 при alpha = 1e-14 и 0.83 при 1e-18.\n- Но chi_0 шум разрушает при любом alpha. Разброс 93 chi_0 при 1e-18 и 0.71 chi_0 совсем без среды.\n\n## Что не проверено\n\n- Пункты 1, 5, 6 и 7 постановки. В том числе кванты chi с гладкой F.\n- Заряд квантов взят при C = 249, хотя подгонка к A_s даёт C от 160 до 238.\n- CLASS запущен не во всех точках сетки. Для C это шесть точек, для A и B по четыре значения alpha на двух наборах.\n- Точное решение Ланжевена сделано для длинных волн и объявленного трения.\n- Постоянное трение, которое держится всё сжатие, не пересчитано.\n- Верхние пределы по alpha для трения m^3 не искались. Проверены отдельные точки.\n- Полные возмущения двух полей через цикл не решались. Литература не скачивалась.\n\nФайлы лежат в `verify_C2_noise/`: `declared.json`, `vn.py`, скрипты и результаты от `w1` до `w10`."
+  }
+ },
+ {
+  "key": "MICRO",
+  "dir": "C3_microphysics",
+  "build": {
+   "verdict": "PARTIAL: a decay that makes physical sense exists for m of about 2 GeV to 12 TeV with alpha from 4.8e-23 GeV/m upwards (3 to 11 decades), through a singlet fermion or the Higgs portal, but only if the decay operator couples to sqrt(F)(chi-A(phi)) instead of chi; the 2 MeV point and every alpha = 1e-6 result fail.",
+   "claims": [
+    {
+     "id": "Q1a",
+     "claim": "Gamma = m^3/(64 pi Lambda^2) for chi F Ftilde/(4 Lambda)",
+     "verdict": "TRUE",
+     "numbers": "symbolic residual 0",
+     "evidence": "c3_couplings.py width_check"
+    },
+    {
+     "id": "Q1b",
+     "claim": "The limit T_decay > 5 MeV of BRIEF_C is strict enough",
+     "verdict": "FALSE",
+     "numbers": "Published limit: T_RH > 5.96 MeV in the convention Gamma = 3H, i.e. Gamma > 4.8e-23 GeV, i.e. T = 10.3 MeV with Gamma = H. The project's 5 MeV with Gamma = H is only about 2.9 MeV in the published convention",
+     "evidence": "arXiv:2501.01369 (abstract and eq. 3); common.py; c1_background.json"
+    },
+    {
+     "id": "Q1c",
+     "claim": "The point m = 2 MeV and the old alpha = 1e-6 are allowed",
+     "verdict": "FALSE",
+     "numbers": "m = 2 MeV cannot have T_dec < m and T_dec above the nucleosynthesis limit. alpha = 1e-6 gives T_dec = 1.9e5 GeV at m = 0.05 GeV and 1.2e7 GeV at m = 200 GeV, far above m. alpha must be below 2.6e-17 at 20 GeV and 1.7e-14 at 12 TeV just to have T_dec < m",
+     "evidence": "c1_background.json, summary.json"
+    },
+    {
+     "id": "Q1d",
+     "claim": "The chi F Ftilde coupling can give the slow decay",
+     "verdict": "PARTLY_TRUE",
+     "numbers": "Vacuum growth of gauge fields: chi_0/Lambda must be below 21 to 31, which needs m > 31 TeV, above the 12 TeV cap. If a charged plasma quenches the growth: m > 190 GeV (120 to 290 for sigma = 200T to 20T), one decade in alpha from 475 GeV (290 to 740)",
+     "evidence": "c2_preheating.json, c2b_late_test.json, c7_region.json; compare arXiv:1502.06506 (complete transfer at phi_0/Lambda about 10 for a heavier field)"
+    },
+    {
+     "id": "Q1e",
+     "claim": "Planck-suppressed decay is enough",
+     "verdict": "FALSE",
+     "numbers": "needs m > 66 TeV (c = 1) or 385 TeV (c = 1/64 pi); the cap from the large-scale shift is 11.8 TeV",
+     "evidence": "c7_region.json"
+    },
+    {
+     "id": "Q1f",
+     "claim": "Scalar photon coupling or a direct Yukawa to quarks (dimension 5) works",
+     "verdict": "FALSE",
+     "numbers": "needs Lambda above chi_0 = 0.5 M_Pl; short by 4 to 20 decades (photon, up to the 12 TeV cap) and 6 to 12 decades (quarks)",
+     "evidence": "c7_region.json"
+    },
+    {
+     "id": "Q2a",
+     "claim": "In the allowed corridor the condensate survives scattering and no thermal chi population is left",
+     "verdict": "PARTLY_TRUE",
+     "numbers": "Singlet fermion: integrated evaporation below 0.1 over the whole corridor. Higgs portal: fails at m = 0.05 and 0.2 GeV (integral 1.8 to 1800), opens at 2 GeV for alpha up to 1.7e-20. Delta N_eff from chi is zero because T_dec > 10 MeV; gravitons at most 4e-11",
+     "evidence": "c3_couplings.json, c7_region.json; scattering rates are order-of-magnitude"
+    },
+    {
+     "id": "Q2b",
+     "claim": "Thermal mass or tadpole displaces chi",
+     "verdict": "FALSE",
+     "numbers": "tadpole/amplitude below 7e-3 (portal, 0.05 GeV) and below 1e-6 for m of 20 GeV and more; thermal mass^2/m^2 below 1e-8; logarithmic term below 1.4e-3",
+     "evidence": "c3_couplings.json"
+    },
+    {
+     "id": "Q3a",
+     "claim": "The decay coupling can be a plain coupling to chi",
+     "verdict": "FALSE",
+     "numbers": "When the minimum moves to 0.5 M_Pl the portal adds -4e64 to -8e78 dark-energy densities and a Yukawa adds 2e66 to 8e89 (cost at 2 GeV to 12 TeV and below). Also F falls to e^-254, so an undressed chi F Ftilde coupling reaches Gamma = m at phi/q = 26.2. The operator must contain sqrt(F)(chi - A)",
+     "evidence": "c4_clock_loops_matter.json"
+    },
+    {
+     "id": "Q3b",
+     "claim": "Constants change today or there is a fifth force from phi",
+     "verdict": "FALSE",
+     "numbers": "chi sits in its minimum 0; the loop coupling of phi to photons is at most 5e-14 for m up to 12 TeV. In variant M2 with an undressed axial coupling the CMB polarisation would rotate by 0.4 to 8e7 rad against 0.342 deg measured, so dressing is mandatory there",
+     "evidence": "c4_clock_loops_matter.json; arXiv:2205.13962"
+    },
+    {
+     "id": "Q3c",
+     "claim": "The thermal noise found with Gamma = alpha m survives a real decay law",
+     "verdict": "FALSE",
+     "numbers": "At the moment m(phi) = T_relic: rate/H = 3.8e8 for Gamma = alpha m (alpha = 2.7e-21), 1.9e-27 for two photons with Gamma proportional to m^3, zero below a fermion or Higgs threshold. Vacuum noise is not affected",
+     "evidence": "c7_region.json, one background (m = 2 TeV)"
+    },
+    {
+     "id": "Q4",
+     "claim": "Loop vacuum energy is tolerable without exact compensation",
+     "verdict": "FALSE",
+     "numbers": "hbar m^4/(64 pi^2) over dark energy: 1e33 at 2 MeV, 1e45 at 2 GeV, 1e57 at 2 TeV. Allowed d ln m/d phi at the plateau: 2.5e-34, 2.5e-46, 2.5e-58. Electron in ordinary quintessence: 1.5e-32; top: 3.7e-55",
+     "evidence": "c4_clock_loops_matter.json; arXiv:astro-ph/0203018, hep-ph/9811375"
+    },
+    {
+     "id": "Q5a",
+     "claim": "Dark matter can come directly from the decay",
+     "verdict": "TRUE",
+     "numbers": "B = 6.1e-8 (T_dec = 10 MeV) to 5e-13 (667 GeV), a fit to Omega_m. Mass from 8 keV to 7 GeV (free streaming) up to m/2. Branching of decays B m/(2 m_X), at most about 6.6e-5",
+     "evidence": "c1_background.json, c4_clock_loops_matter.json; formula 3.26 of arXiv:2011.13458 rescaled to 5.3 keV of arXiv:1702.01764"
+    },
+    {
+     "id": "Q5b",
+     "claim": "A known baryogenesis works at these temperatures",
+     "verdict": "PARTLY_TRUE",
+     "numbers": "B-meson mechanism: m 11 to 100 GeV, Gamma 3e-23 to 5e-21 GeV, overlaps the corridor above 4.8e-23. Moduli with coloured triplets: T 10 MeV to 1 GeV, needs TeV states. Sphalerons need T > 131.7 GeV, so only m above about 0.4 TeV near the upper edge",
+     "evidence": "arXiv:1810.00880, 1005.2804, 1404.3565"
+    },
+    {
+     "id": "Q5c",
+     "claim": "Matter isocurvature is dangerous",
+     "verdict": "FALSE",
+     "numbers": "S_mr/zeta at most 3e-9 in slow decay, 0.013 and 0.008 at alpha = 1e-6; matter not produced from chi must stay below 0.33 percent",
+     "evidence": "c1_background.json"
+    },
+    {
+     "id": "Q6a",
+     "claim": "Variant C needs fewer inputs than V4+V7+V8",
+     "verdict": "PARTLY_TRUE",
+     "numbers": "functions 8 and 7; numbers 24 and 27; without window edges 20 and 18; fitted 7 and 7. With M2: 6 functions, 25 numbers",
+     "evidence": "c6_count.json"
+    },
+    {
+     "id": "Q6b",
+     "claim": "M1: a half-period shift of a periodic W fixes chi_0",
+     "verdict": "FALSE",
+     "numbers": "N' times distance from the top tends to 0.159, so chi must start 3500 noise widths off the top; an exact top gives zeta of order 0.1 instead of 4.6e-5",
+     "evidence": "c5_chi0.json"
+    },
+    {
+     "id": "Q6c",
+     "claim": "M2: symmetry phi+P, chi+c returns chi_0 without A(phi)",
+     "verdict": "TRUE",
+     "numbers": "6 cycles, return better than 1e-10 from the third cycle, from first displacements -0.41, -0.50, -0.59, -2.50. R changes by at most 0.02 (1.045 to 1.783 for 2 GeV to 2 TeV), f_NL -0.90 to -1.26. One number eps = 0.0152 to 0.0157 remains, set by the choice chi_0 = 0.5. Works only with friction while F falls",
+     "evidence": "c5_chi0.json, c5b_tracking.json"
+    }
+   ],
+   "key_findings": "1. Region for item (4): Gamma > 4.8e-23 GeV and T_dec < m/3 with evaporation < 0.1. alpha ranges: m = 2 GeV 2.4e-23 to 2.5e-19 (singlet fermion) or 1.7e-20 (Higgs portal); 20 GeV 2.4e-24 to 2.8e-18 or 2.0e-18; 200 GeV 2.4e-25 to 3.0e-17 or 1.9e-17; 2 TeV 2.4e-26 to 3.1e-16 or 1.1e-16; 12 TeV 4e-27 to 1.9e-15 or 4.3e-16. Upper mass 11.8 TeV comes from the adiabatic large-scale shift alone; noise will lower it.\n2. The nucleosynthesis limit in BRIEF_C is too soft by a convention: use T > 10.3 MeV with Gamma = H.\n3. All alpha = 1e-6 numbers, including the A and B noise, sit at T_dec far above m where simple friction is not valid.\n4. The photon coupling with Lambda far below chi_0 = 0.5 M_Pl makes gauge fields explosively. It survives only above about 200 GeV and only if a charged plasma quenches the growth, which I estimated and did not simulate.\n5. The decay operator must be sqrt(F)(chi - A(phi)) times O. A plain chi coupling puts at least 1e64 dark-energy densities into the end of the plateau.\n6. For the noise task: Gamma = alpha m is not the law of any real channel tested when m falls to zero. Two photons give m^3 and massive final states close. Then relic radiation does not refill chi. The thermal noise problem looks like an artefact of the assumed law; the vacuum noise stays.\n7. A symmetry phi to phi + P with chi to chi + c returns chi_0 dynamically and removes the function A(phi), leaving one number.\n8. Loop vacuum energy needs d ln m/d phi below 2.5e-46 at 2 GeV and 2.5e-58 at 2 TeV. It is the usual quintessence problem, not a new one.",
+   "not_checked": "- Noise in chi_0 and the full penalty at l = 2 to 10: other tasks. The mass cap uses only the adiabatic shift.\n- Nonlinear gauge-field production with Schwinger pairs and plasma: only an estimate; sigma = 60 T is from memory (20 to 200 T varied).\n- Scattering rates for the Higgs portal, singlet fermion and gluon channels are order-of-magnitude from memory, not from a collision integral. A factor 10 in the evaporation threshold moves the portal limit by 0.1 to 1.1 decades, most at 12 TeV, and the fermion limit by 0.4 to 2.1 decades. g*(T) is a table from memory.\n- Higgs portal between 0.2 and 2 GeV: not solved. Hadronic width below 2 GeV is rough.\n- Laboratory and supernova limits: taken from abstracts and texts, not from digitised contours. No limits were checked for the singlet fermion itself.\n- Only chi_0 = 0.5, C = 249, one data set (Planck+DESI+Dovekie, delta0 = 1) and the kinked F for the chi quanta.\n- n_s, delta and A_s were not refitted after the pivot moved with slow decay, nor for M2.\n- M2: chi was integrated through the switch-off only for m0 up to 400 H0 with Gamma = 0.1 m; the real mass is about 1e45 H0. Quantum noise in M2 was not computed.\n- Baryogenesis: temperature and mass windows compared, no yields computed.\n- The 13 orders of the loop estimate use a constant logarithm; loops from F(phi) were not calculated.\n- Added after the declaration: the plasma-quench estimate, the stricter cut T_dec < m/3, the Gamma(m) law test. The first M2 run had an error in matching the oscillation average; it was found from erratic R values and corrected.",
+   "report_ru": "# C3. Имеет ли физический смысл медленный распад в варианте C\n\n**Итог: PARTIAL.** Рабочая область есть: m от 2 ГэВ до 12 ТэВ, alpha от 4.8e-23 ГэВ/m и выше. Каналы: нейтральный фермион или связь с полем Хиггса. Условие одно и жёсткое: распад должен зависеть от sqrt(F)(chi − A(phi)), а не от самой chi. Точка m = 2 МэВ и все результаты при alpha = 1e-6 не проходят.\n\nПроверка не слепая: таблица разведки из BRIEF_C была известна до счёта. Правила записаны в `declared.json` до счёта.\n\n## Область для пункта (4) BRIEF_C\n\nУсловия: ширина распада Gamma > 4.8e-23 ГэВ, T распада < m/3, потери конденсата на рассеяние < 0.1.\n\n| m, ГэВ | alpha от | до, нейтральный фермион | до, связь с Хиггсом | до, связь chi F F~ |\n|---|---|---|---|---|\n| 0.05 | 9.5e-22 | 2.6e-21 | нет | нет |\n| 0.2 | 2.4e-22 | 1.2e-20 | нет | нет |\n| 2 | 2.4e-23 | 2.5e-19 | 1.7e-20 | нет |\n| 20 | 2.4e-24 | 2.8e-18 | 2.0e-18 | нет |\n| 200 | 2.4e-25 | 3.0e-17 | 1.9e-17 | 2.7e-25, на грани |\n| 2000 | 2.4e-26 | 3.1e-16 | 1.1e-16 | 8.7e-24 |\n| 12000 | 4.0e-27 | 1.9e-15 | 4.3e-16 | 1.2e-22 |\n\n- Верхняя масса 11.8 ТэВ следует из сдвига точки заморозки (предел 0.415). Шум её может только понизить.\n- Последний столбец верен, только если плазма гасит взрывное рождение полей. Это оценка, а не расчёт.\n- Барионы сужают область снизу: прямой распад в них требует m больше примерно 2 ГэВ.\n\n**Поправка к правилу.** Предел 5 МэВ в BRIEF_C слишком мягкий. В статье 2501.01369 предел 5.96 МэВ записан при Gamma = 3H. В нашей записи Gamma = H это 10.3 МэВ. Наши 5 МэВ соответствуют у них только 2.9 МэВ.\n\n## 1. Чем создать распад\n\nФормула Gamma = m³/(64 pi Lambda²) проверена символьно, она верна.\n\n| Канал | Итог | Почему |\n|---|---|---|\n| chi F F~/(4 Lambda) | частично | нужна Lambda намного меньше chi_0, поля рождаются взрывом |\n| chi F F/(4 Lambda) | нет | Lambda должна быть больше chi_0, не хватает от 4 до 20 порядков |\n| Юкава к кваркам | нет | та же причина, не хватает от 6 до 12 порядков |\n| Юкава к нейтральному фермиону | да | перенормируемая связь, y от 1e-13 до 1e-7 |\n| Связь с Хиггсом | да, от 2 ГэВ | перенормируемая связь |\n| Гравитационная | нет | нужна m > 66 ТэВ (или 385 ТэВ), а предел 12 ТэВ |\n\nЗначения связей (для Юкавы взяты три цвета):\n\n| m, ГэВ | T распада, ГэВ | Lambda, ГэВ | y | связь с Хиггсом |\n|---|---|---|---|---|\n| 0.05 | 0.010 | 1.1e8 | 8.9e-11 | sin θ = 7.5e-5 |\n| 2 | 0.010 | 2.9e10 | 1.4e-11 | sin θ = 3.6e-8 |\n| 2 | 0.093 | 2.9e9 | 1.4e-10 | sin θ = 3.6e-7 |\n| 20 | 0.23 | 2.8e10 | 1.5e-10 | sin θ = 1.1e-8 |\n| 200 | 0.69 | 2.7e11 | 1.5e-10 | mu = 6.1e-8 ГэВ |\n| 2000 | 2.1 | 2.7e12 | 1.5e-10 | mu = 5.2e-7 ГэВ |\n| 12000 | 5.1 | 1.6e13 | 1.5e-10 | mu = 3.1e-6 ГэВ |\n\n**Взрывное рождение полей.** При chi_0/Lambda больше 21–31 поле chi отдаёт больше 1 % энергии за первые колебания. Чтобы этого избежать без плазмы, нужна m > 31 ТэВ. Это выше предела 12 ТэВ. С плазмой порог около 190 ГэВ (120–290 при разной проводимости). Декада по alpha открывается с 475 ГэВ (290–740).\n\n**Лабораторные и звёздные пределы:**\n- Сверхновые малой энергии исключают связь с фотонами от 1e-10 до 1e-8 на ГэВ при m = 1–500 МэВ (2201.09890).\n- SN1987A исключает sin θ от 3.9e-7 до 7e-6 до 147 МэВ (2005.00490).\n- Окно для скаляра легче 5 ГэВ: sin θ около 1e-3–1e-5 ниже порога двух мюонов и 1e-4–1e-8 выше него (1809.01876).\n- Точки от 2 ГэВ эти пределы не задевают.\n\n## 2. Доживает ли chi до распада\n\n- Точка alpha = 1e-6 не годится. T распада там 1.9e5 ГэВ при m = 0.05 ГэВ и 1.2e7 ГэВ при m = 200 ГэВ. Простое трение при T намного больше m неприменимо.\n- Нейтральный фермион: конденсат цел во всей области.\n- Связь с Хиггсом: при 0.05 и 0.2 ГэВ конденсат разрушается рассеянием. При 2 ГэВ он цел до alpha = 1.7e-20.\n- Тепловой сдвиг chi меньше 0.7 % амплитуды в худшей точке и меньше 1e-6 при m от 20 ГэВ.\n- Лишнего излучения от chi нет: она распадается при T > 10 МэВ. Гравитоны дают Delta N_eff не больше 4e-11.\n- Кванты chi от отскока несут к моменту распада меньше 3e-7 энергии конденсата.\n\n## 3. Функции часов\n\n**Связь с самой chi невозможна.** В конце плато минимум уходит к 0.5 M_Pl. Тогда:\n- связь с Хиггсом добавляет энергию от −4e64 до −8e78 плотностей тёмной энергии;\n- Юкава добавляет от 2e66 до 4e89 при m до 12 ТэВ;\n- F падает до e^−254, поэтому связь chi F F~ без множителя sqrt(F) становится сильной уже при phi/q = 26.2.\n\nЗначит, оператор распада должен содержать sqrt(F)(chi − A(phi)). Код именно это и предполагает, но в действии это не записано.\n\n**Сегодня всё спокойно.** Поле chi стоит в минимуме, постоянные не меняются. Петлевая связь phi с фотонами не больше 5e-14.\n\n**Важно для задачи о шуме.** Закон Gamma = alpha m при m, идущей к нулю, не выполняется ни в одном из рассмотренных реальных каналов. Отношение скорости к H в момент, когда m равна температуре реликтового излучения (m = 2 ТэВ, alpha = 2.7e-21):\n\n| Закон | Скорость / H |\n|---|---|\n| Gamma = alpha m | 3.8e8 |\n| два фотона, Gamma растёт как m³ | 1.9e-27 |\n| массивные продукты ниже порога | 0 |\n\nПохоже, тепловой шум был следствием принятого закона. Вакуумный шум этим не снимается. Проверена одна точка.\n\n## 4. Петлевая энергия вакуума\n\n| m | Энергия петли / тёмная энергия | Допустимый наклон d ln m/d phi |\n|---|---|---|\n| 2 МэВ | 1.0e33 | 2.5e-34 |\n| 2 ГэВ | 1.0e45 | 2.5e-46 |\n| 200 ГэВ | 1.0e53 | 2.5e-54 |\n| 2 ТэВ | 1.0e57 | 2.5e-58 |\n| электрон, обычная квинтэссенция | 1.7e31 | 1.5e-32 |\n| топ-кварк, обычная квинтэссенция | 6.7e53 | 3.7e-55 |\n\n- Предел задаёт сила. Кривизна V'' даёт более слабый предел, например 7.9e-24 при 2 ГэВ, но производная наклона ограничена так же, как сам наклон.\n- В коде m строго постоянна на плато. Природа должна повторить это с указанной точностью.\n- Это та же болезнь, что у обычной квинтэссенции (hep-ph/9811375, astro-ph/0203018), не новая.\n- Включение и выключение m требует такой же точной компенсации в V(phi).\n\n## 5. Тёмная материя и барионы\n\n- B подогнано к Omega_m: от 6.1e-8 при T распада 10 МэВ до 5e-13 при 667 ГэВ.\n- Тёмная материя прямо из распада возможна. Масса частицы от 8 кэВ до 7 ГэВ снизу (по условию холодности, зависит от точки) и до m/2 сверху. Доля распадов не больше 6.6e-5.\n- Примесь изокривизны S/zeta не больше 3e-9. При alpha = 1e-6 было 0.013 и 0.008. Вещество не из chi должно составлять меньше 0.33 %.\n\n| Источник барионов | Условие | Совместимость |\n|---|---|---|\n| B-мезоны (1810.00880) | m 11–100 ГэВ, Gamma 3e-23–5e-21 ГэВ | да, при Gamma > 4.8e-23 ГэВ |\n| распад с цветными частицами (1005.2804) | T 10 МэВ–1 ГэВ | возможно, нужны новые частицы |\n| сфалероны (1404.3565) | T > 131.7 ГэВ | только m от 0.4 ТэВ у верхнего края |\n\nВыход барионов не считался. Это добавочное предположение.\n\n## 6. Счёт и происхождение chi_0\n\n| | V4+V7+V8 | вариант C | C с симметрией M2 |\n|---|---:|---:|---:|\n| Функции | 8 | 7 | 6 |\n| Числа | 24 | 27 | 25 |\n| Числа без границ окон | 20 | 18 | 18 |\n| Подогнано к данным | 7 | 7 | не пересчитано |\n\nВ прежнем отчёте функций было 7. Здесь окно затухания и окно массы chi считаются отдельно.\n\n**M1. Сдвиг минимума на полпериода: не работает.** Поле стартует с вершины. Чтобы получить нужную амплитуду, chi должна стоять в 3500 раз дальше от вершины, чем её разброс. Точная вершина даёт возмущения порядка 0.1 вместо 4.6e-5.\n\n**M2. Симметрия «phi сдвигается на P, chi на постоянную c»: работает.** Берём W = F m² (chi − eps phi)²/2. Функция A(phi) не нужна.\n\n| m, ГэВ | R сегодня, было | R с M2 | f_NL с M2 | сдвиг, предел 0.415 |\n|---|---|---|---|---|\n| 2 | 1.039 | 1.045 | −0.90 | 0.017 |\n| 20 | 1.123 | 1.127 | −0.99 | 0.049 |\n| 200 | 1.362 | 1.358 | −1.09 | 0.138 |\n| 2000 | 1.801 | 1.783 | −1.26 | 0.302 |\n\n- Четыре разных начала (смещения −0.41, −0.50, −0.59 и −2.50) сходятся к одному значению. С третьего цикла возврат лучше 1e-10.\n- chi_0 задаёт одно число eps = 0.0152–0.0157. Оно выбрано так, чтобы chi_0 = 0.5. Само число механизм не объясняет.\n- Трение обязательно. Без него остаток колебаний растёт, пока F падает, и при малых массах доходит до 1e46.\n- Прямой счёт с трением при массе до 400 H0 сходится к предсказанию, ошибка 0.19 %.\n- Связь с самой chi здесь запрещена и сегодня: поляризация реликтового излучения повернулась бы на 0.4 рад и больше. Измерено 0.342 градуса (2205.13962).\n\n## Что надо принять без вывода\n\n1. Распад идёт через sqrt(F)(chi − A(phi)).\n2. Энергия вакуума от m(phi) скомпенсирована с точностью из таблицы пункта 4.\n3. Есть нейтральный фермион с быстрым распадом в обычные частицы или связь с Хиггсом.\n4. Доля B подогнана.\n5. Источник барионов добавлен отдельно.\n6. chi_0 задана функцией A(phi) или числом eps.\n\n## Не проверено\n\n- Шум chi_0 и полный штраф при l = 2–10. Это другие задачи.\n- Нелинейное рождение полей с плазмой. Проводимость взята по памяти.\n- Скорости рассеяния взяты по порядку величины. Изменение порога в 10 раз сдвигает границу по Хиггсу на 0.1–1.1 декады, а границу по фермиону на 0.4–2.1 декады.\n- Связь с Хиггсом между 0.2 и 2 ГэВ.\n- Лабораторные пределы взяты из текста статей, а не с графиков. Пределы на сам нейтральный фермион не искались.\n- Другие chi_0, другие наборы данных, гладкая F для квантов chi.\n- n_s и A_s заново не подгонялись. Квантовый шум для M2 не считался.\n- После записи правил добавлены: оценка с плазмой, условие T < m/3, проверка закона Gamma(m).\n- В первом счёте M2 была ошибка сшивки колебаний с усреднением. Она найдена по скачкам R и исправлена.\n\nФайлы: `research_notes/session_2026_12_unified_system/C3_microphysics` (`declared.json`, `summary.json`, `c1`–`c7`)."
+  },
+  "verify": {
+   "verdict": "CONFIRMED_WITH_CAVEAT",
+   "summary": "A slow decay that makes physical sense does exist, but only through one of the builder's two channels. That channel is a neutral fermion with a pseudoscalar coupling, for m from about 1 GeV to 11.8 TeV and Gamma > 4.8e-23 GeV.\n\nThe Higgs portal in the builder's form sqrt(F)(chi-A)|H|^2 fails at the end of the plateau. F falls to e^-254, so any constant or ambient source J of chi moves it by e^127 J/m^2. For the Higgs vacuum term this is 1e26 to 1e36 times chi_0. If that term is cancelled, ordinary matter still moves chi once m(phi) switches off. The builder checked tadpoles only up to the decay.\n\nThe upper edge in alpha for the neutral fermion is about 6 to 10 times too high unless an extra quartic term of chi is tuned. The fermion loop at the builder's edge is 7 to 10 times W and negative. The width left is 2.5 decades in alpha at 1 GeV, 3.1 at 2 GeV and 10.7 at 11.8 TeV.\n\nBackgrounds, the mass cap, the nucleosynthesis limit, photon growth, loop vacuum energy, dark matter bounds, the hilltop test and the decay laws at release were reproduced with my own code. h2core.py agrees with vbg.py at two points.",
+   "per_claim": [
+    {
+     "id": "Q1a",
+     "builder_verdict": "TRUE",
+     "verifier_verdict": "AGREE",
+     "note": "Width m^3/(64 pi Lambda^2) obtained from the E.B matrix element, ratio exactly 1. p2_width_bbn.json."
+    },
+    {
+     "id": "Q1b",
+     "builder_verdict": "FALSE",
+     "verifier_verdict": "AGREE",
+     "note": "Paper text checked: T_RH > 5.96 MeV with Gamma = 3H. This gives Gamma > 4.77e-23 GeV, T = 10.33 MeV with Gamma = H, lifetime 0.0138 s. The 5 MeV of BRIEF_C is 2.89 MeV in the paper's convention. The paper assumes purely electromagnetic decay and calls that conservative, so the lower edge can only rise for hadronic decays. I did not compute by how much."
+    },
+    {
+     "id": "Q1c",
+     "builder_verdict": "FALSE",
+     "verifier_verdict": "AGREE",
+     "note": "alpha = 1e-6 gives 1.89e5 and 1.19e7 GeV. The limits for T < m are 2.55e-17 at 20 GeV and 1.68e-14 at 12 TeV."
+    },
+    {
+     "id": "Q1d",
+     "builder_verdict": "PARTLY_TRUE",
+     "verifier_verdict": "AGREE",
+     "note": "Own mode equation in cosmic time: threshold chi_0/Lambda = 22 to 31, vacuum channel opens at 30.4 TeV against 30.9 TeV. The plasma numbers 189 and 475 GeV follow from the same estimate formula, so they are reproduced but not independently tested."
+    },
+    {
+     "id": "Q1e",
+     "builder_verdict": "FALSE",
+     "verifier_verdict": "AGREE",
+     "note": "65.6 and 385 TeV. The cap of 11.8 TeV was confirmed on all ten fits: r_shift = 0.41501 at 11.8 TeV. The limit 0.415 itself comes from the set pd_d1 of the earlier check."
+    },
+    {
+     "id": "Q1f",
+     "builder_verdict": "FALSE",
+     "verifier_verdict": "AGREE",
+     "note": "3.9 to 20.1 decades short (photon) and 6.2 to 11.6 (quarks). This rests on the criterion Lambda > chi_0; a saturating function of chi was not considered."
+    },
+    {
+     "id": "Q2a",
+     "builder_verdict": "PARTLY_TRUE",
+     "verifier_verdict": "CAVEAT",
+     "note": "Survival against scattering holds. The thermal portal coefficient for m/T of 0.003 to 0.03 is 0.3 to 2.8, not 0.03, but above 130 GeV this moves the upper edge by at most 0.24 decade. The 'singlet' fermion was computed with three colours and alpha_s. With one colour its loop potential at the builder's upper edge is 0.18 to 0.29 of W without the logarithm and 7 to 10 times W with it, negative, for m from 2 GeV up. The builder printed this ratio and did not use it. If the fermion is a heavy neutral lepton, the rows at 0.05 and 0.2 GeV are excluded by arXiv:2008.00749."
+    },
+    {
+     "id": "Q2b",
+     "builder_verdict": "FALSE",
+     "verifier_verdict": "WRONG",
+     "note": "True only up to the decay. At phi/q = 31 to 33, F = e^-254 and chi shifts by J/(sqrt(F) m^2). The formula was checked by integration to 6e-6. Higgs vacuum: 1.2e26 to 2.9e36 chi_0. Scalar Yukawa vacuum tadpole: 7e24 to 5e26 chi_0. Ambient matter passes 5 percent of chi_0 when m(phi)/m falls to 1.7e-12 (2 GeV) or 1.1e-17 (11.8 TeV)."
+    },
+    {
+     "id": "Q3a",
+     "builder_verdict": "FALSE",
+     "verifier_verdict": "CAVEAT",
+     "note": "A plain coupling to chi does fail. The proposed cure sqrt(F)(chi-A)O is not enough: O must also have zero vacuum value and no ambient source, or be switched off at least as fast as m(phi)^2. A pseudoscalar fermion coupling satisfies this, the Higgs portal does not. A(phi) also jumps from chi_0 to 0 at phi = P, where this coupling is still on. Two quoted numbers are not in the files at the stated cost: at 12 TeV the files give -7.7e77 and 4.1e89, not -8e78 and 8e89."
+    },
+    {
+     "id": "Q3b",
+     "builder_verdict": "FALSE",
+     "verifier_verdict": "AGREE",
+     "note": "phi today is 24.20 to 24.87 q for all ten fits, below 26, so chi sits at 0. The file gives a largest loop coupling of 4.7e-14 up to 12 TeV; I did not rederive that estimate. The polarisation limit 0.342 deg was seen in the paper text."
+    },
+    {
+     "id": "Q3c",
+     "builder_verdict": "FALSE",
+     "verifier_verdict": "AGREE",
+     "note": "Own points 2, 200 and 5000 GeV: rate/H = 1.4e8 to 1.4e13 for Gamma = alpha m and 5e-21 to 1e-28 for two photons. For a neutral lepton the leftover decay into light neutrinos is harmless while mixing U^2 stays below about 3e-7. For noise this holds only for a pseudoscalar coupling; a scalar one brings the shift of Q2b."
+    },
+    {
+     "id": "Q4",
+     "builder_verdict": "FALSE",
+     "verifier_verdict": "AGREE",
+     "note": "1.0e33, 1.0e45, 1.0e57 and slopes 2.5e-34, 2.5e-46, 2.5e-58 reproduced."
+    },
+    {
+     "id": "Q5a",
+     "builder_verdict": "TRUE",
+     "verifier_verdict": "CAVEAT",
+     "note": "Mass bounds from my own momentum integral: 10 keV to 8.4 GeV, against 8 keV to 7 GeV. B is low by a factor 2 at high T because vbg.py keeps rho_r a^4 constant and ignores the change of g*: 1.1e-12 instead of 5.4e-13 at 667 GeV, 7.1e-8 instead of 6.1e-8 at 10 MeV. The coupling of chi to dark matter must also be pseudoscalar."
+    },
+    {
+     "id": "Q5b",
+     "builder_verdict": "PARTLY_TRUE",
+     "verifier_verdict": "AGREE",
+     "note": "The Gamma window 3e-23 to 5e-21 GeV and T = 131.7 GeV were found in the fetched texts. Windows were compared, no yields computed. arXiv:1005.2804 was not checked."
+    },
+    {
+     "id": "Q5c",
+     "builder_verdict": "FALSE",
+     "verifier_verdict": "AGREE",
+     "note": "|S| below 2e-9 at my points, which is numerical noise. The 0.33 percent limit follows from S = 3 f."
+    },
+    {
+     "id": "Q6a",
+     "builder_verdict": "PARTLY_TRUE",
+     "verifier_verdict": "CAVEAT",
+     "note": "The count 8/24 against 7/27 is reproduced. The builder's own surviving channel also needs a fermion mass, its mixing, a counterterm function for hbar m(phi)^4, and an end for A(phi) at phi = P. With these C has 8 functions and 31 numbers. There is no saving. My additions are a judgement by the same standard."
+    },
+    {
+     "id": "Q6b",
+     "builder_verdict": "FALSE",
+     "verifier_verdict": "AGREE",
+     "note": "Own stencil at 20 GeV: N' times distance = 0.1598, distance 3490 noise widths."
+    },
+    {
+     "id": "Q6c",
+     "builder_verdict": "TRUE",
+     "verifier_verdict": "CAVEAT",
+     "note": "Own integrator with chi resolved to the decay, 2 TeV, alpha = 0.1 and 0.04: r_shift changes by about 2 percent and N' by less than 1 percent between C and M2. The builder's tracking error falls as m0^(-1/4), so it tends to zero at the real mass. The six-cycle chain was not rerun. The mechanism has the same source problem as Q2b."
+    }
+   ],
+   "errors_found": "1. Decisive: the tadpole test stops at the decay. At the end of the plateau the dressed coupling sqrt(F)(chi-A)O turns any constant or ambient source into a shift e^127 J/m^2 of chi. The Higgs portal and any scalar Yukawa then need cancellation to between 1e-26 and 1e-38. Even with that, ambient matter displaces chi when m(phi) goes to zero. Half of the builder's allowed region (all portal limits) is therefore not allowed as written.\n2. The fermion loop potential of chi was printed in c3_couplings.json but not used in c7_region.py. It was also computed with three colours for a singlet. At the builder's upper edges it exceeds W by 7 to 10 times with the logarithm. The upper alpha must drop by a factor 6 to 10, or one more number (a quartic term of chi) must be tuned.\n3. The singlet scattering rate uses alpha_s, which a singlet does not feel. This makes the evaporation limit too strict, so it does not harm the result.\n4. The rows at 0.05 and 0.2 GeV for the neutral fermion are not allowed if it is a heavy neutral lepton: masses below 350 MeV (muon mixing) or 500 MeV (electron mixing) are excluded, arXiv:2008.00749. The lowest chi mass is then about 0.7 to 1 GeV.\n5. B is low by a factor 2 at T_dec of 667 GeV and above, because the change of g* is ignored.\n6. Two numbers in claim Q3a do not match the files: -8e78 should be -7.7e77 and 8e89 should be 4.1e89 at 12 TeV.\n7. A(phi) is discontinuous at phi = P. This is harmless for W because m = 0 there, but not defined for the dressed coupling.\n8. The count omits the inputs of the builder's own channel.",
+   "not_rechecked": "- Noise in chi_0 and the penalty at l = 2 to 10 with noise: other tasks. The cap of 11.8 TeV uses only the adiabatic shift, and the limit 0.415 was taken from the earlier check.\n- Nonlinear gauge-field production, Schwinger pairs and conductivity: the plasma window was only recomputed with the same formula.\n- Portal scattering below 130 GeV and near the electroweak crossover, where the Higgs is light. My rate above 130 GeV uses a thermal mass of 0.5 T and widths of 0.01 to 0.1 T, assumed from memory.\n- The growth of the shift from phi/q = 31.2 to 33 was integrated for m0 of 30, 100 and 300 H0 and extrapolated as m0^1.5. The static shift at full mass needs no extrapolation.\n- The loop of a pseudoscalar coupling beyond one loop, and CP violation that would induce a small scalar part.\n- Hadronic decays of chi near 10 MeV: how much the lower edge moves.\n- Neutral lepton widths are crude, a factor 3 from memory. Channels other than a heavy neutral lepton were not examined.\n- Baryogenesis yields and arXiv:1005.2804; laboratory and supernova limits from contours; the fifth-force estimate for phi; the graviton number 4e-11; the polarisation rotation numbers.\n- The six-cycle chain and the R values of mechanism M2 at real alpha. My M2 test covers alpha of 0.04 and 0.1 at one mass, up to the decay.\n- g*(T) is a table from memory, about 10 percent.\n- The check is not blind: the builder's numbers were read before mine were computed.",
+   "report_ru": "# Проверка блока C3: микрофизика медленного распада\n\n## Коротко\n\n1. **Вывод подтверждён с оговорками.** Медленный распад с физическим смыслом есть. Но из двух каналов исполнителя остаётся один: нейтральный фермион, и связь должна быть псевдоскалярной.\n2. **Портал Хиггса в предложенном виде не проходит.** Он сдвигает chi в конце плато на 1e26-1e36 от chi_0. Исполнитель проверял сдвиг только до распада.\n3. **Верхний край по alpha завышен в 6-10 раз**, если не подгонять ещё одно число.\n4. Остальные главные числа воспроизведены своим кодом: фон, предел нуклеосинтеза, верхняя масса, рост фотонов, петли.\n\n## Что осталось от области\n\nКанал: нейтральный фермион, псевдоскалярная связь. Нижний край: Gamma > 4.8e-23 ГэВ.\n\n| m, ГэВ | alpha от | до, исполнитель | до, с петлёй | ширина, декад |\n|---:|---:|---:|---:|---:|\n| 0.05 | 9.5e-22 | 2.6e-21 | 7.1e-22 | закрыто |\n| 1 | 4.8e-23 | нет точки | 1.5e-20 | 2.5 |\n| 2 | 2.4e-23 | 2.5e-19 | 3.0e-20 | 3.1 |\n| 20 | 2.4e-24 | 2.8e-18 | 3.0e-19 | 5.1 |\n| 200 | 2.4e-25 | 3.0e-17 | 3.1e-18 | 7.1 |\n| 2000 | 2.4e-26 | 3.1e-16 | 3.3e-17 | 9.1 |\n| 11800 | 4.0e-27 | 1.9e-15 (12 ТэВ) | 2.0e-16 | 10.7 |\n\n- Столбец «с петлёй» требует, чтобы поправка к W не превышала 10 %. Логарифм отсчитан от массы chi.\n- Если подогнать ещё и четвёртую степень chi, край почти возвращается к числу исполнителя. Это была бы подгонка.\n- При поправке -10 % f_NL меняется с -1.04 до -0.76, R почти не меняется. На краю исполнителя поправка в 7-10 раз больше W и отрицательна.\n\n## Главное возражение: источник chi в конце плато\n\nИсполнитель предложил связь sqrt(F)(chi - A) O. В конце плато F падает до e^-254. Любой постоянный источник J тогда сдвигает chi на e^127 J/m^2. Формула проверена прямым счётом, расхождение 6e-6.\n\n| m, ГэВ | сдвиг от вакуума Хиггса, в chi_0 | сдвиг от скалярной связи с фермионом, в chi_0 | доля m, при которой обычное вещество сдвигает chi на 5 % |\n|---:|---:|---:|---:|\n| 2 | 2.9e36 | 6.9e24 | 1.7e-12 |\n| 200 | 5.5e28 | 6.9e25 | 2.3e-16 |\n| 11800 | 1.2e26 | 5.3e26 | 1.1e-17 |\n\n- Постоянную часть можно вычесть. Для портала нужна точность от 1e-28 до 1e-38.\n- Вычитание не спасает. Масса m(phi) уходит в ноль, и сдвиг от обычного вещества растёт дальше. К концу он больше chi_0.\n- Чтобы портал работал, связь должна гаснуть не медленнее m(phi)^2. Это ещё одна функция, заданная руками.\n- У псевдоскалярной связи с фермионом среднее значение источника равно нулю. Поэтому она проходит.\n- То же требование относится к связи chi с тёмной материей.\n\n## Что проверено своим кодом\n\n| Пункт | Исполнитель | Проверка |\n|---|---:|---:|\n| Gamma при T_RH = 5.96 МэВ, ГэВ | 4.8e-23 | 4.77e-23 |\n| то же, T при Gamma = H, МэВ | 10.3 | 10.33 |\n| 5 МэВ из BRIEF_C в обозначениях статьи, МэВ | 2.9 | 2.89 |\n| верхняя масса, ТэВ | 11.8 | 11.8 на всех десяти подгонках |\n| распад в фотоны без плазмы, от ТэВ | 31 | 30.4 |\n| гравитационный распад, от ТэВ | 66 и 385 | 65.6 и 385 |\n| петля к тёмной энергии при 2 ТэВ | 1e57 | 1.0e57 |\n| наименьшая масса тёмной материи | от 8 кэВ до 7 ГэВ | от 10 кэВ до 8.4 ГэВ |\n| B при T = 667 ГэВ | 5.4e-13 | 1.1e-12 |\n| N' на расстояние от вершины | 0.159 | 0.1598 |\n\nФон сверен вторым решателем `h2core.py`:\n\n| m, ГэВ | P, vbg и h2core | R сегодня, vbg и h2core | сдвиг r, vbg и h2core |\n|---:|---:|---:|---:|\n| 5000 | 40.840 и 40.840 | 1.962 и 1.962 | 0.3710 и 0.3708 |\n\nТочка 60 ГэВ в h2core тоже решена: P = 43.292, R = 1.209, r = 0.0806.\n\n## Что это значит для шума варианта C\n\n- Все числа при alpha = 1e-6 относятся к температуре распада намного выше m. Там закон Gamma = alpha m не обоснован.\n- Когда m(phi) падает до температуры реликта, отношение скорости к H равно:\n\n| m, ГэВ | alpha | закон alpha m | два фотона |\n|---:|---:|---:|---:|\n| 2 | 1e-20 | 1.4e9 | 5e-21 |\n| 200 | 1e-21 | 1.4e8 | 5e-26 |\n| 5000 | 1e-21 | 1.4e8 | 1e-28 |\n\n- Для псевдоскалярной связи с фермионом распад закрывается. Остаётся слабый распад в нейтрино, он безвреден при смешивании U^2 ниже примерно 3e-7.\n- Значит, тепловой шум в прежней оценке следует из принятого закона трения. Вакуумный шум остаётся.\n- Шум C надо считать с законом настоящего канала. Для скалярной связи вместо шума появляется большой сдвиг chi.\n\n## Ошибки исполнителя\n\n1. Сдвиг chi проверен только до распада. Из-за этого портал ошибочно попал в разрешённую область.\n2. Петля от фермиона посчитана, но в область не включена. Для синглета взяты три цвета и сильная связь.\n3. Строки 0.05 и 0.2 ГэВ закрыты, если фермион является тяжёлым нейтральным лептоном: массы ниже 350-500 МэВ исключены (arXiv:2008.00749).\n4. B занижено вдвое при высокой температуре, потому что не учтено изменение числа степеней свободы.\n5. В тексте пункта Q3a два числа не совпадают с файлами. При 12 ТэВ должно быть -7.7e77 и 4.1e89.\n6. A(phi) скачком возвращается к нулю при phi = P. Для W это не важно, для новой связи важно.\n\n## Счёт функций и чисел\n\n| Вариант | функций | чисел |\n|---|---:|---:|\n| V4+V7+V8 | 8 | 24 |\n| C, как считал исполнитель | 7 | 27 |\n| C с каналом распада | 8 | 31 |\n\nДобавлены масса фермиона, его смешивание, вычитание петлевой энергии и возврат A(phi). Состав добавок выбран мной по той же мерке. Экономии нет.\n\n## Симметрия вместо A(phi)\n\n- Свой расчёт с прямым интегрированием chi до распада: при 2 ТэВ и alpha = 0.1 и 0.04 сдвиг r меняется примерно на 2 %, N' меньше чем на 1 %.\n- Ошибка слежения в таблице исполнителя падает как m^(-1/4). При настоящей массе она уходит к нулю.\n- Цепь из шести циклов заново не считалась.\n\n## Что надо предположить\n\n- Связь псевдоскалярная и содержит sqrt(F)(chi - A(phi)).\n- Нейтральный фермион с массой выше примерно 0.35-0.5 ГэВ, который распадается быстрее chi.\n- Точное вычитание петлевой энергии вакуума.\n- Доля B, источник барионов, chi_0 через A(phi) или одно число симметрии.\n\n## Чего не проверено\n\n- Шум chi_0 и полный штраф. Верхняя масса учитывает только сдвиг без шума.\n- Нелинейный рост фотонов в плазме. Окно от 190 ГэВ повторено той же формулой, это не независимая проверка.\n- Рассеяние для портала ниже 130 ГэВ.\n- Рост сдвига при выключении массы посчитан для m до 300 H0 и продолжен степенью 1.5. Сдвиг при полной массе продолжения не требует.\n- Распад в адроны около 10 МэВ: нижний край может подняться.\n- Выход барионов, лабораторные пределы по графикам, оценка пятой силы.\n- Проверка не слепая: числа исполнителя были прочитаны до счёта.\n\nФайлы: `verify_C3_microphysics/` (`declared.json`, `p0`-`p8`)."
+  }
+ },
+ {
+  "key": "JOINT",
+  "dir": "C4_joint_point",
+  "build": {
+   "verdict": "PARTIAL. With one common set of functions, variant C passes all seven items for all ten fits only in a sliver (m = 4.2e-14 to 1.0e-13, that is 8 to 20 GeV, 0.38 decade; at most 0.13 decade in alpha near 1e-24). A region of one decade by one decade opens only after a function is replaced by hand, so it is conditional.",
+   "claims": [
+    {
+     "id": "J1",
+     "claim": "With the main functions (smooth F, quintic switch-off of the mass, Gamma = alpha m) variant C has a region at least one decade wide in both m and alpha",
+     "verdict": "FALSE",
+     "numbers": "Grid of 130 points, 13 masses from 1e-17 to 1e-11, alpha 1e-6 to 1e-24 (1e-25 for heavy m): no grid point passes all items. Root finding between the grid points gives a sliver: m 4.2e-14 to 1.0e-13, alpha from 9.35e-25 to 1.19e-24 at m = 6e-14, 7.0e-25 to 9.5e-25 at 8e-14, 5.61e-25 to 5.76e-25 at 1e-13. Largest rectangle inside 0.058 by 0.071 decade. Point (7e-14, 9.3e-25): all ten fits pass, worst penalty 1.27, worst spread 0.0485 against the limit 0.05",
+     "evidence": "j2_grid.json, j5_edges.json, j8_main_window.json, j10_summary.json"
+    },
+    {
+     "id": "J2",
+     "claim": "The sliver survives the published nucleosynthesis limit (Gamma > 4.77e-23 GeV, 10.3 MeV with Gamma = H)",
+     "verdict": "FALSE",
+     "numbers": "At m = 1e-13 the limit needs alpha > 2.4e-24, item 3 needs alpha < 5.8e-25. The gap is about 4 times there and larger at smaller m",
+     "evidence": "j5_edges.json (decades_strict negative in all rows), j10_summary.json"
+    },
+    {
+     "id": "J3",
+     "claim": "The earlier result that the declared pair fails item 3 at all 38 points holds with one consistent set of functions",
+     "verdict": "PARTLY_TRUE",
+     "numbers": "It holds almost everywhere, but the old numbers used the V7 edge of F with charge 1.97. The smooth F gives a smaller charge (0.106 hbar in total), so P = 49.1 instead of 43.6 and the mass switches off over 56 instead of 29 Hubble times. At (1e-14, 1e-20) vacuum spread 0.0255 instead of 0.0538, total 0.93 instead of 1.98. Two noise engines agree within 1 percent on the same background",
+     "evidence": "j1_engines.json"
+    },
+    {
+     "id": "J4",
+     "claim": "Replacing only the friction law (m^3 as for two photons, or a channel that closes when m falls) gives a region of at least one decade in both m and alpha with the declared quintic switch-off",
+     "verdict": "TRUE",
+     "numbers": "Region m from 2.5e-17 to about 1.4e-13 to 1.55e-13. Checked rectangle m = 2e-15 to 1.4e-13 (0.4 to 28 GeV), alpha = 2.9e-23 to 4.1e-19: 1.8 by 4.1 decades, ten fits at centre and corners. Worst spread 0.0496, worst penalty 1.53. The first corner choice m = 1.5e-13, alpha = 2.9e-23 failed with 0.0507. Upper edge set by the vacuum part of item 3 for Planck+DESI+Pantheon+, delta0 = 1",
+     "evidence": "j8_friction.json, j8_friction2.json, j5_edges.json, j10_summary.json"
+    },
+    {
+     "id": "J5",
+     "claim": "Replacing only the switch-off of the mass (septic instead of quintic, Gamma = alpha m kept) gives one decade by one decade",
+     "verdict": "PARTLY_TRUE",
+     "numbers": "Just reached with the 5 MeV limit: largest square 1.01 decade. Checked rectangle m = 4.15e-14 to 4.1e-13, alpha = 1.4e-24 to 1.4e-23: ten fits pass, worst spread 0.0489, worst penalty 1.88. With the published limit the square is 0.70 decade",
+     "evidence": "j8_switchoff.json, j12_extra.json, j10_summary.json"
+    },
+    {
+     "id": "J6",
+     "claim": "Replacing both functions opens the largest region, bounded only by the shift penalty and by nucleosynthesis",
+     "verdict": "TRUE",
+     "numbers": "m from about 2.5e-15 to 3.9e-13 by alpha 2.2e-23 to 5.3e-19: 2.2 by 4.4 decades. At m = 4.1e-13 the spread is 0.0061 or less and the penalty 1.87 or less in direct CLASS runs",
+     "evidence": "j8_both.json, j10_summary.json"
+    },
+    {
+     "id": "J7",
+     "claim": "The upper edge in m set by item 2 is 4.3e-13 (builder) or 4.2e-13 (verifier)",
+     "verdict": "PARTLY_TRUE",
+     "numbers": "The larger of two quadratic forms gives 3.9e-13 (78 GeV). Direct CLASS at 4.1e-13 gives 1.88; 2 is reached at a shift of 0.415, that is about 7e-13 by interpolation. With sky fraction 1 the edge is 1.7e-13 (quadratic form), direct CLASS gives 2.19 at 4.1e-13 and 1.80 at 1.5e-13. The tightest fit is Planck+DESI, delta0 = 1",
+     "evidence": "j10_summary.json, j8_switchoff.json, j8_friction.json"
+    },
+    {
+     "id": "J8",
+     "claim": "Variant A passes the rule with slow decay",
+     "verdict": "FALSE",
+     "numbers": "Item 2 fails at every alpha: 2.39 (Planck+DESI, delta0 = 1) and 2.03 (with Union3, delta0 = 1) from the shift alone. Item 3 fails too: spread for the main fit 1.25 to 3.7e6 with the main functions, 0.105 even with both functions replaced. FAIL",
+     "evidence": "j7_ab.json"
+    },
+    {
+     "id": "J9",
+     "claim": "Variant B passes the rule with slow decay",
+     "verdict": "FALSE",
+     "numbers": "Item 2 passes: penalty 0.53 (main fit) and 0.82 (worst fit) for alpha of 1e-18 and below. Item 3 fails: spread 92.6 at 1e-18, 16.4 at 1e-20, 2.9 at 1e-22, 0.80 at 1e-24; no friction law gives less than 0.70 with the quintic switch-off. With both functions replaced it is 0.049 to 0.066 for delta0 = 1, so four of ten fits still fail. PARTIAL by the letter, one item violated. The leading-order criterion also puts strong coupling at phi = 26.7, where A is 2.4 percent of chi_0",
+     "evidence": "j7_ab.json"
+    },
+    {
+     "id": "J10",
+     "claim": "Penalties of A and B at alpha = 1e-6: builder 35.2 and 31.4 or verifier 52.7 and 78.3",
+     "verdict": "TRUE",
+     "numbers": "The verifier is right: own CLASS runs give 52.7 (A) and 78.3 (B) for Planck+DESI, delta0 = 1; 18.0 and 32.0 for the main fit",
+     "evidence": "j7_ab.json"
+    },
+    {
+     "id": "J11",
+     "claim": "Graviton charge per polarisation: builder 0.01582 or verifier 0.01545",
+     "verdict": "TRUE",
+     "numbers": "The verifier is right: 0.01582 at start depth 100, 0.01548 at 300, 0.01544 at 600. The effect on the total charge is below 1 percent. My joint runs still use 0.01582",
+     "evidence": "j3_checks.json"
+    },
+    {
+     "id": "J12",
+     "claim": "The Higgs portal or a scalar Yukawa can serve as the decay channel if the operator couples to sqrt(F)(chi - A)",
+     "verdict": "FALSE",
+     "numbers": "The Higgs vacuum value alone shifts chi by 1e33 to 1e39 chi_0 at the end of the plateau, the scalar Yukawa tadpole by 2e24 to 2e26 chi_0. Such constants must be cancelled. Ordinary matter gives 1e38 chi_0 or more when adiabaticity ends and cannot be cancelled by a constant. These are static estimates, not a full integration. A pseudoscalar fermion coupling avoids both",
+     "evidence": "j3_checks.json"
+    },
+    {
+     "id": "J13",
+     "claim": "The singlet fermion channel leaves the whole friction region open",
+     "verdict": "FALSE",
+     "numbers": "Its loop potential must stay below 10 percent of W: alpha below 2.2e-20 at 2 GeV and 2.3e-19 at 20 GeV with the logarithm, about 6 times more if a quartic term is tuned. With this and the published nucleosynthesis limit there remains m = 1e-14 to 1.4e-13 (2 to 28 GeV), alpha = 2.4e-23 to 2.2e-20: about 1.15 by 3 decades",
+     "evidence": "j3_checks.json combined with j8_friction2.json; the combined rectangle was not run at its own corners"
+    },
+    {
+     "id": "J14",
+     "claim": "The tilt of the low multipoles can separate variant C from ordinary thawing dark energy",
+     "verdict": "FALSE",
+     "numbers": "The quadrupole grows by 8 to 19 percent at m about 1e-14 and by up to 68 percent at the edge, but the expected delta chi^2 for ideal TT+TE+EE data at l = 2-40 is 0.02 to 0.12 at m = 1e-14 and at most 1.1 at the edge",
+     "evidence": "j9_observe.json"
+    },
+    {
+     "id": "J15",
+     "claim": "f_NL near -1 is testable",
+     "verdict": "TRUE",
+     "numbers": "f_NL = -1.03 to -1.05 in the checked rectangles. SPHEREx forecast: sigma = 0.87 (power spectrum), 0.23 (bispectrum), that is 1.2 and 4.5 sigma. It tests the origin of the perturbations, not the cycle: any late-decaying dominant field gives a value of this size (from memory: -5/4 for the ordinary curvaton)",
+     "evidence": "j8_*.json; arXiv:1412.4872; Planck -0.9 +- 5.1 from arXiv:1905.05697"
+    }
+   ],
+   "key_findings": "1. Verdict by the letter of BRIEF_C: PARTIAL. One consistent set of functions gives a passing sliver (8 to 20 GeV, alpha near 1e-24, at most 0.13 decade), limited from above by the spread of chi_0 and from below by 5 MeV. It vanishes with the published nucleosynthesis limit of 10.3 MeV.\n2. The noise block had used the old edge of F and the old charge. With the smooth F the period grows from 43.6 to about 49, the mass switches off more slowly, and the spread halves. This is why a sliver exists at all, and why the conditional regions are larger than reported before.\n3. Conditional passes, each a choice made after the failure was known:\n   - friction law only (m^3 or a closing channel): 1.8 by 4.1 decades;\n   - smoother switch-off only: just 1.0 by 1.0 decade;\n   - both: 2.2 by 4.4 decades.\n4. Edges of the friction-only region: upper m from the vacuum spread of chi_0 (about 1.4e-13, 28 GeV); lower alpha from nucleosynthesis; upper alpha from T_dec < m. When the switch-off is also smoothed, upper m comes from the shift penalty (3.9e-13, 78 GeV).\n5. The most physical surviving case is a pseudoscalar coupling to a neutral fermion with m of 2 to 28 GeV and alpha of 2.4e-23 to 2.2e-20. The Higgs portal and scalar Yukawa are out.\n6. The result depends on the data set. For the five delta0 = 0.3 fits alone, even the main functions give a region of about 1.3 by 1.3 decades (from an interpolated table). The delta0 = 1 fits close it.\n7. A: FAIL. B: PARTIAL by the letter. The old statement that thermal quanta spoil B's quadrupole is wrong for slow decay; the statement that noise destroys chi_0 in B is right.\n8. No observation found here separates variant C as a cycle from thawing dark energy. f_NL near -1 is the best test, but it is not unique to the cycle.",
+   "not_checked": "- Linear perturbations of both fields through a full cycle, and nonlinear growth of chi while it dominates for 25 to 35 e-folds. The second could change the picture on small scales.\n- Whether a real decay law can be derived together with F, m(phi) and A(phi). The friction law was replaced by hand. All noise results assume the bath couples to sqrt(F) chi; if it couples to chi itself, earlier work estimates a fatal spread.\n- The narrow window has a margin of 3 percent in the spread. The two noise engines differ by up to 1 percent, and the interpolation of its edges was not verified at every mass.\n- The combined rectangle for the pseudoscalar channel was not run at its own corners. The fermion's own decay and its laboratory limits were not checked.\n- The delta0 = 0.3 region and the lower mass edge of the septic case come from interpolated tables.\n- The source shifts of chi are static estimates. Loop vacuum energy was not recomputed; exact cancellation is assumed.\n- Fate of the chi quanta after they become nonrelativistic was not recomputed; the C1 result and its verification are used.\n- Item 1: phase return is guaranteed by the attractor, and Omega_m and z_eq are fitted, so neither is an independent test. Only escape from the plateau is.\n- Variant B at alpha = 1e-26 failed with a code error; it lies below the 5 MeV limit.\n- My joint runs keep the graviton charge 0.01582 instead of 0.0154.\n- No yields of baryons or dark matter, no gravitational-wave spectrum, no abundance of small halos.",
+   "report_ru": "# C4. Совместная проверка варианта C в одной точке\n\n## Результат\n\n**Вердикт по правилу BRIEF_C: PARTIAL.**\n\n- С одним набором функций вариант C проходит все семь пунктов для всех десяти подгонок. Но область очень узкая: m от 4.2e-14 до 1.0e-13 (8-20 ГэВ), а по alpha не больше 0.13 декады около 1e-24.\n- Нужна была область шириной в декаду по обеим величинам. Она появляется только после замены одной из функций руками. Это условный результат, на слово вердикта он не влияет.\n- Если взять опубликованный предел нуклеосинтеза (10.3 МэВ вместо 5 МэВ при Gamma = H), узкая область исчезает.\n- Вариант A: FAIL. Вариант B: по букве PARTIAL, но разброс chi_0 в нём слишком велик.\n\n## Что считалось\n\nВо всех трёх частях (фон, шум, штраф) стоят одни и те же F, C, delta, chi_0, P и заряд квантов.\n\n| Функция | Основной выбор |\n|---|---|\n| F у края ямы | сглажена за 2 единицы phi |\n| Ступень C | пятая степень по F, phi mod P от 0 до 4 |\n| Отключение массы | пятая степень, окно (31.5, 33)P/40 |\n| Трение | Gamma = alpha m(phi), связь с sqrt(F) chi |\n| chi_0, E_b | 0.5 и 2.2e16 ГэВ |\n\nСетка: 130 точек, 13 масс от 1e-17 до 1e-11, alpha от 1e-6 до 1e-24 (для тяжёлых m до 1e-25). Фон решён заново в каждой точке. Для десяти подгонок штраф в центре и углах посчитан прямым запуском CLASS.\n\n## Почему прежний шум изменился\n\nБлок шума брал старый край F и старый заряд 1.97. С гладкой F заряд меньше, период P длиннее, масса отключается медленнее. Точка m = 1e-14, alpha = 1e-20:\n\n| | Старые функции | Единый набор |\n|---|---:|---:|\n| P | 43.6 | 49.1 |\n| Окно отключения массы, 1/H0 | 29 | 56 |\n| Вакуумный разброс chi_0 | 0.054 | 0.025 |\n| Полный разброс chi_0 | 1.98 | 0.93 |\n\nДва независимых счётчика шума на одном фоне сходятся в пределах 1 %.\n\n## Семь пунктов с основными функциями\n\n| Пункт | Где выполнен | Чем ограничен |\n|---|---|---|\n| 1. Пять циклов | везде на сетке | фаза меняется меньше 2e-11; Omega_m и z_eq подогнаны |\n| 2. Штраф ниже 2 | m до 3.9e-13, alpha от 1e-14 и ниже (при m до 1e-13 уже от 1e-10) | худшая подгонка Planck+DESI, delta0 = 1 |\n| 3. Разброс chi_0 ниже 5 % | только узкая полоса | главный барьер |\n| 4. 5 МэВ < T < m | m от 2.5e-17 | края по alpha |\n| 5. f_NL и S | f_NL от -1.05 до -1.00; S нарушен при alpha = 1e-6 и m до 1e-15 | |\n| 6. Delta N_eff | в проверенных точках гравитоны меньше 2e-11 | остатки chi не пересчитаны, взяты из C1 |\n| 7. Кванты замораживают phi | да, все десять подгонок от m = 1e-16 | полный заряд около 0.1 hbar |\n\nНи одна точка самой сетки не проходит всё сразу. Узкая область найдена поиском корней между узлами:\n\n| m | alpha снизу (5 МэВ) | alpha сверху (пункт 3, худшая подгонка) |\n|---|---:|---:|\n| 4e-14 | 1.40e-24 | 1.35e-24, закрыто |\n| 6e-14 | 9.35e-25 | 1.19e-24 |\n| 8e-14 | 7.01e-25 | 9.47e-25 |\n| 1.0e-13 | 5.61e-25 | 5.76e-25 |\n| 1.2e-13 | 4.67e-25 | 2.33e-25, закрыто |\n\nВ точке (7e-14, 9.3e-25) проходят все десять подгонок. Худший штраф 1.27. Худший разброс 0.0485 при пределе 0.05, то есть запас 3 %.\n\nОпубликованный предел требует при m = 1e-13 alpha больше 2.4e-24. Это в 4 раза выше верхнего края.\n\n**Зависимость от данных.** Для пяти подгонок с delta0 = 0.3 те же функции дают область примерно 1.3 на 1.3 декады (по интерполяции таблицы). Область закрывают подгонки с delta0 = 1.\n\n## Если заменить одну функцию\n\nВсе эти замены сделаны после того, как провал стал известен. Это выбор руками.\n\n| Замена | Область (наибольший прямоугольник) | С пределом 10.3 МэВ | Что задаёт верх по m |\n|---|---|---|---|\n| Ничего | 0.06 на 0.07 декады | нет | разброс chi_0 |\n| Только закон трения (m^3 или закрытый канал) | 1.8 на 4.1 декады | 1.8 на 3.6 | вакуумный разброс, m около 1.4e-13 |\n| Только отключение массы (седьмая степень) | 1.0 на 1.0, впритык | 0.7 на 0.7 | штраф |\n| Только окно шире (31.2-34) | около 0.64 на 0.64 | меньше | штраф |\n| Трение и отключение вместе | 2.2 на 4.4 декады | 2.0 на 4.1 | штраф, m = 3.9e-13 |\n\nЦентр и углы, проверенные для десяти подгонок:\n\n| Область | m | alpha | Худший штраф | Худший разброс |\n|---|---|---|---:|---:|\n| Закон трения | 2e-15 до 1.4e-13 | 2.9e-23 до 4.1e-19 | 1.53 | 0.0496 |\n| Отключение массы | 4.15e-14 до 4.1e-13 | 1.4e-24 до 1.4e-23 | 1.88 | 0.0489 |\n| Обе замены, верхний край m | 4.1e-13 | 2.9e-23 и 4.1e-19 | 1.87 | 0.0061 |\n\nПервый выбор угла для закона трения (m = 1.5e-13, alpha = 2.9e-23) не прошёл: разброс 0.0507. Поэтому край сдвинут до 1.4e-13.\n\nВлияние формы F, подгонка Planck+DESI с delta0 = 1, m = 1e-13, alpha = 1e-24:\n\n| Форма | P | Сдвиг r | Штраф | Вакуумный разброс | Предел alpha по пункту 3 |\n|---|---:|---:|---:|---:|---:|\n| Основная | 47.98 | 0.299 | 1.51 | 0.031 | 9.0e-25 |\n| Край как в V7 | 43.84 | 0.055 | 0.26 | 0.060 | нет |\n| Край сглажен за 1 | 43.76 | 0.053 | 0.25 | 0.061 | нет |\n| Ступень C шириной 3 | 44.28 | 0.065 | 0.31 | 0.057 | нет |\n| Ступень C шириной 6 | 48.39 | 0.357 | 1.81 | 0.029 | 1.1e-24 |\n| Ступень C шириной 8 | 48.36 | 0.353 | 1.79 | 0.029 | 1.1e-24 |\n| Ступень ln F шириной 8 | 48.45 | 0.366 | 1.87 | 0.029 | 1.2e-24 |\n\n- Штраф и шум тянут в разные стороны. Малый заряд поднимает штраф, но уменьшает шум.\n- Ступень ln F шириной 8 не даёт замкнутого цикла при m = 1e-15 для Planck+DESI+Pantheon+ с delta0 = 0.3.\n- Кубическое отключение массы даёт вакуумный разброс 1-2.5. Постоянное трение даёт 2e7 и больше. Оба выбора исключены.\n\n## Варианты A и B с медленным распадом\n\nE_b, m и delta подогнаны заново при каждом alpha.\n\n| | A | B |\n|---|---|---|\n| Масса, ГэВ | 1000-1230 | 68-82 |\n| Пункт 1 | да | да |\n| Пункт 2, худшая подгонка | 2.39, не проходит при любом alpha | 0.82, проходит при alpha от 1e-18 и ниже |\n| Пункт 3, основная подгонка, alpha = 1e-20 | 20.6 | 16.4 |\n| То же, alpha = 1e-24 | 1.31 | 0.80 |\n| Без теплового шума | 1.24 | 0.71 |\n| Обе функции заменены | 0.105 | 0.064 |\n| Пункт 4 | alpha от 1e-26 до 1.6e-15 | alpha от 1.4e-25 до 8e-17 |\n| Пункт 5, f_NL | -1.05 | 3.38 |\n| Пункт 6 | да | да |\n| Вердикт | FAIL | PARTIAL по букве |\n\n- Прежний вывод о B неверен в одной части. При медленном распаде тепловые кванты квадруполь не портят.\n- Вторая часть верна: шум разрушает chi_0 в B. Даже с обеими заменами четыре подгонки из десяти не проходят (0.054-0.066).\n- У B есть ещё сильная связь при phi около 26.7, где A(phi) составляет 2.4 % от chi_0. Это оценка ведущего порядка.\n\n## Где исполнители и проверяющие расходились\n\n| Вопрос | Решение по моему счёту |\n|---|---|\n| Заряд гравитонов 0.01582 или 0.01545 | прав проверяющий: 0.01544-0.01548 при большей глубине старта. Влияние меньше 1 % |\n| Верхний край m по штрафу | 3.9e-13 по большей из двух квадратичных форм. Прямой CLASS даёт 1.88 при 4.1e-13, предел достигается около 7e-13. При доле неба 1 край 1.7e-13 |\n| Трение m^3 с объявленной ступенью | проходит, как и говорил проверяющий. С единым набором край не 2e-15, а 1.4e-13 |\n| Штрафы A и B при alpha = 1e-6 | прав проверяющий: 52.7 и 78.3 |\n| Портал Хиггса | прав проверяющий: не годится. Вакуум Хиггса сдвигает chi на 1e33-1e39 chi_0 |\n| Скалярная связь Юкавы | не годится: сдвиг 2e24-2e26 chi_0. Обычное вещество тоже сдвигает chi, и константой это не убрать |\n| Петля синглетного фермиона | alpha ниже 2.2e-20 при 2 ГэВ и 2.3e-19 при 20 ГэВ |\n\nСдвиги chi здесь статические оценки, а не полный счёт.\n\n**Что остаётся с учётом микрофизики.** Псевдоскалярная связь с нейтральным фермионом: m от 2 до 28 ГэВ, alpha от 2.4e-23 до 2.2e-20. Это около 1.15 на 3 декады. Углы именно этого прямоугольника отдельно не считались.\n\n## Что подогнано\n\nТочка m = 1.7e-14, alpha = 1.4e-20.\n\n| Величина | Значение | Цель | Ширина окна |\n|---|---:|---|---|\n| P | 48.95 | точка заморозки phi | сдвиг P на 0.3 меняет 40phi/P на 0.15; по проверке C1 расстояния меняются не больше чем на 0.1 % |\n| C | 185 | A_s | прямо пропорционально A_s, 1 % на 1 % |\n| delta | 0.00948 | n_s = 0.965 | +-0.0020 для +-0.004 по n_s; без подгонки n_s = 0.984 |\n| B | 1.95e-9 | Omega_m | ширина не считалась |\n| V_DE | 1.04e-110 | H0 | ширина не считалась |\n\nДля A и B подогнаны m (точка заморозки), E_b (A_s), B, V_DE и delta.\n\n## Что поставлено руками\n\n- Формы V(phi), F(phi), m(phi), A(phi) и закон расширения.\n- chi_0 = 0.5. Его возвращает функция A(phi).\n- Сглаживание края F, ширина ступени C, окно и гладкость отключения массы.\n- Закон трения и связь именно с sqrt(F) chi. Если среда связана с самой chi, шум по прежней оценке снова губит вариант.\n- Точная компенсация петлевой энергии вакуума.\n- Источник барионов и тёмной материи.\n\n## Чем вариант отличается от обычной меняющейся тёмной энергии\n\n| Наблюдение | Предсказание | Можно ли проверить |\n|---|---|---|\n| Квадруполь | выше на 8-19 % при m = 1e-14, до 68 % на краю | нет. Идеальные данные дают delta chi^2 не больше 1.1 |\n| f_NL | от -1.03 до -1.05 | да. Прогноз SPHEREx: 0.87 по спектру, 0.23 по биспектру, то есть 1.2 и 4.5 сигма |\n| Реликтовые гравитационные волны | r около 5e-54 (из мощности, найденной в проверке C2) | только опровержение: любое открытие первичных B-мод закрывает вариант |\n| Высокочастотный фон | около 7e7 Гц, Omega h^2 около 7e-18 | нет |\n| Флуктуации тёмной энергии | около 3e-5 | практически нет |\n| Ранняя эра вещества | край при k от 6e4 до 4e7 на Мпк, масса от 2e-2 до 1e-10 солнечной | возможно, через мелкие гало. Число гало не считалось |\n\n- Самая сильная проверка: f_NL около -1. Она проверяет происхождение неоднородностей, а не сам цикл. Похожее значение даёт любое поле, которое долго доминирует и распадается (по памяти, -5/4 для обычного курватона).\n- Мелкие гало зависят от того, как рождается тёмная материя. Усиление после ранней эры вещества описано в arXiv:1106.0536.\n- Наблюдения, которое указало бы именно на цикл, не найдено.\n\n## Чего эта работа не показывает\n\n- Не посчитаны возмущения двух полей через целый цикл.\n- Не посчитан нелинейный рост chi. Поле доминирует 25-35 e-фолдов, и мелкие масштабы должны стать нелинейными. Это реальный пробел.\n- Возврат фазы и совпадение Omega_m и z_eq ничего не доказывают: первое гарантирует притяжение к решению, второе подогнано. Настоящая проверка пункта 1 только в том, что phi уходит с плато.\n- Закон трения не выведен из действия.\n- Судьба квантов chi после потери релятивизма взята из C1.\n- Область для delta0 = 0.3 и нижний край m при отключении седьмой степени получены интерполяцией.\n- Проверка не слепая: результаты C1-C3 были прочитаны до записи правил.\n- Расчёт B при alpha = 1e-26 прервался ошибкой. Эта точка ниже предела 5 МэВ.\n\n## Источники\n\narXiv:1905.05697 (Planck, f_NL), arXiv:1412.4872 (прогноз SPHEREx), arXiv:1106.0536 (ранняя эра вещества). Предел нуклеосинтеза arXiv:2501.01369 взят из C3 и его проверки.\n\n## Файлы\n\nПапка `research_notes/session_2026_12_unified_system/C4_joint_point`.\n\n| Файл | Содержание |\n|---|---|\n| `declared.json` | вопросы и правило, записаны до счёта |\n| `jlib.py`, `jclass.py` | общий код |\n| `j0_test.py` | проверка времени и A_s в одной точке |\n| `j1_engines` | два счётчика шума, старые и новые функции |\n| `j2_grid`, `j2_fits` | сетка и десять подгонок |\n| `j3_checks` | гравитоны, источники, петля |\n| `j5_edges`, `j11_wide`, `j12_extra` | края областей |\n| `j6_replace` | замена одной функции |\n| `j7_ab` | варианты A и B |\n| `j8_*` | центр и углы, десять подгонок |\n| `j9_observe` | наблюдения и ширина подгонок |\n| `j10_summary` | сводка по правилу |"
+  },
+  "verify": {
+   "verdict": "CONFIRMED_WITH_CAVEAT",
+   "summary": "PARTIAL holds under the letter of BRIEF_C. My own code (background, joint fit, quanta, noise) gives a passing sliver at m = 4.2e-14 to 9.5e-14 (0.35 decade), at most about 0.12 decade in alpha. The declared centre (7e-14, 9.3e-25) passes all seven items for ten fits: worst spread 0.0489, worst penalty 1.27.\n\nCaveats:\n1. The claimed upper end is not reproduced. At (9.8e-14, 5.8e-25) one fit gives 0.0504 against the limit 0.05.\n2. The sliver exists only for smooth enough F. With an edge of 1.5 or 1 instead of 2, or a C step of 3 instead of 4, it disappears.\n3. Its size and its conflict with the nucleosynthesis limit belong to one chosen window of the mass switch-off. Widening only that window from (31.5,33) to (31.2,34), with quintic and Gamma = alpha m kept, gives a square of about 0.65 decade. A point above the published limit then passes all ten fits. This choice was made after the result was known. The builder had computed the case (j11_wide.json) but left it out of the conclusions.\n4. The friction corner m = 1.4e-13 sits exactly on the limit (0.0500), so it is undecided. 1.3e-13 is safe.\n\nNo tested smooth F or valid window with Gamma = alpha m and the quintic switch-off reaches one decade by one decade, so PASS is not reached.",
+   "per_claim": [
+    {
+     "id": "J1",
+     "builder_verdict": "FALSE",
+     "verifier_verdict": "FALSE (confirmed, upper end corrected)",
+     "note": "Own code, ten fits per point. Centre (7e-14, 9.3e-25): spread 0.0489 or less, penalty 1.27, passes. Low end (4.3e-14, 1.31e-24): 0.0498, passes with a 0.5 percent margin, undecided by my rule. High end (9.8e-14, 5.8e-25): 0.0504 for Planck+DESI+Pantheon+, delta0=1, fails. Sliver m = 4.23e-14 to 9.54e-14, 0.35 decade, not up to 1.0e-13. Alpha width 0.12 decade at 7e-14."
+    },
+    {
+     "id": "J2",
+     "builder_verdict": "FALSE",
+     "verifier_verdict": "FALSE for the declared window only; one sentence is wrong",
+     "note": "With the declared functions it is confirmed. The sliver also fails the weaker nucleosynthesis-only limit of 3.67 MeV (Gamma=3H). The words 'larger at smaller m' are wrong: from the builder's own table the gap is 4.2 at 1e-13, 3.2 at 8e-14, 3.4 at 6e-14. With only the window widened to (31.2,34), the point m=3.6e-13, alpha=1.2e-24 (8.0 MeV with Gamma=3H, 13.9 MeV with Gamma=H) passes all ten fits: spread 0.037, penalty 1.84."
+    },
+    {
+     "id": "J3",
+     "builder_verdict": "PARTLY_TRUE",
+     "verifier_verdict": "PARTLY_TRUE",
+     "note": "Confirmed: charge of chi quanta with smooth F (0.0754 hbar at C=185, 0.0975 at C=249), total 0.100 to 0.109, P = 48 to 49.4. The spread at (1.73e-14, 3.45e-21) is 0.83, so item 3 fails there as claimed. The old set of functions was not recomputed."
+    },
+    {
+     "id": "J4",
+     "builder_verdict": "TRUE",
+     "verifier_verdict": "TRUE with a corrected corner",
+     "note": "Five tight fits at three points. Centre (1.73e-14, 3.45e-21): vacuum spread 0.0297. Corner (2e-15, 4.1e-19): 0.0202. Corner (1.4e-13, 2.9e-23): 0.05013, or 0.0500 with the longer range of exact phase, so it is on the limit. At m = 1.3e-13 it is 0.0490. The region stays far larger than one decade by one decade. The mass edge depends on the shape of F."
+    },
+    {
+     "id": "J5",
+     "builder_verdict": "PARTLY_TRUE",
+     "verifier_verdict": "PARTLY_TRUE",
+     "note": "Corners (4.15e-14, 1.4e-24) and (4.1e-13, 1.4e-23) pass for the five tight fits: spread 0.0145 and 0.0491, penalty 1.06 and 1.87. The checked rectangle is 0.995 decade in m, not a full decade. It is one decade only within the errors, as the words 'just reached' say. The centre was not run."
+    },
+    {
+     "id": "J6",
+     "builder_verdict": "TRUE",
+     "verifier_verdict": "TRUE at the points checked",
+     "note": "Corner (4.1e-13, 4.1e-19): spread 0.0059, penalty 1.85. At (4.1e-13, 1.4e-23) the m^3 plus septic spread is 0.0062 and the penalty 1.87. The low-mass edge was not run with both functions as a separate case, but (2e-15, 4.1e-19) gives 0.0021."
+    },
+    {
+     "id": "J7",
+     "builder_verdict": "PARTLY_TRUE",
+     "verifier_verdict": "PARTLY_TRUE, direct edge confirmed",
+     "note": "Direct CLASS: penalty 2 at a shift of 0.4156. My own shifts are 0.409 at 6e-13 and 0.421 at 8e-13, so the edge is 7.0e-13. With sky fraction 1 the shift is 0.361 and the edge 2.5e-13, not 1.7e-13. The quadratic form is conservative."
+    },
+    {
+     "id": "J8",
+     "builder_verdict": "FALSE",
+     "verifier_verdict": "FALSE (confirmed)",
+     "note": "At alpha = 1e-20: penalty 2.39 and 2.03, spread 20 to 25 with the main functions. With both functions replaced it is 0.080 to 0.108. E_b and m were taken from the builder; my code returns P = 40.000 and A_s within 0.03 percent."
+    },
+    {
+     "id": "J9",
+     "builder_verdict": "FALSE",
+     "verifier_verdict": "FALSE (confirmed)",
+     "note": "At 1e-20: penalty 0.83, 0.70, 0.51; spread 16 to 20. At 1e-24: 0.74 for Planck+DESI. With both functions replaced: 0.0486, 0.0537, 0.0659. A_s agrees within 0.3 percent. The five cycles of B and the strong coupling statement were not recomputed."
+    },
+    {
+     "id": "J10",
+     "builder_verdict": "TRUE",
+     "verifier_verdict": "NOT RECHECKED",
+     "note": "The penalties at alpha = 1e-6 were not recomputed. They do not enter the verdict."
+    },
+    {
+     "id": "J11",
+     "builder_verdict": "TRUE",
+     "verifier_verdict": "TRUE",
+     "note": "Own mode code: 0.0156 at start depth 150, 0.01545 at 400."
+    },
+    {
+     "id": "J12",
+     "builder_verdict": "FALSE",
+     "verifier_verdict": "NOT RECHECKED",
+     "note": "Only a static estimate exists. It does not enter the verdict."
+    },
+    {
+     "id": "J13",
+     "builder_verdict": "FALSE",
+     "verifier_verdict": "FALSE (confirmed), rectangle slightly smaller",
+     "note": "Loop edges reproduced: 2.2e-20 at 2 GeV and 2.3e-19 at 20 GeV with the logarithm. The rectangle's corners, which the builder did not run, were run for the fit with the largest vacuum spread. m = 1e-14: 0.027. m = 1.4e-13: 0.0500 at alpha 2.4e-23 (on the limit) and 0.0488 at 2.2e-20. A safe upper mass is 1.3e-13, which leaves about 1.1 by 3 decades."
+    },
+    {
+     "id": "J14",
+     "builder_verdict": "FALSE",
+     "verifier_verdict": "PARTLY RECHECKED",
+     "note": "Summing the temperature part by hand from the builder's published ratios gives 0.107 at a shift of 0.127, as claimed. The polarisation forecast was not repeated."
+    },
+    {
+     "id": "J15",
+     "builder_verdict": "TRUE",
+     "verifier_verdict": "TRUE",
+     "note": "Own f_NL is -1.03 to -1.05, with numerical noise of about 0.02. The SPHEREx values 0.87 and 0.23 are in the text of arXiv:1412.4872. The Planck value -0.9 +- 5.1 is in the abstract of arXiv:1905.05697."
+    }
+   ],
+   "errors_found": "None of these changes the word PARTIAL.\n1. Upper end of the sliver: 9.5e-14 in my code, not 1.0e-13. The builder's spread there was 0.04994 against 0.05, while his own two engines differ by up to 1 percent.\n2. J2: 'the gap is about 4 times there and larger at smaller m' contradicts his own table (4.2 at 1e-13, 3.2 at 8e-14, 3.4 at 6e-14).\n3. Omitted result: j11_wide.json shows that widening the switch-off window alone, with quintic and Gamma = alpha m kept, opens a much larger region, partly above the published nucleosynthesis limit. This is missing from the claims and from the list of conditional passes. The words 'at most 0.13 decade' and 'vanishes with the published limit' hold only for the window (31.5,33).\n4. The dependence on the shape of F is not stated. With an edge of 1.5 or 1, or a C step of 3, there is no sliver at all.\n5. The friction corner m = 1.4e-13 is reported as passing with 0.0496. I get 0.0500 to 0.0501, so it is undecided.\n6. The checked septic rectangle is 0.995 decade in m, not one full decade.\n7. Two small parameters differ between items. The gravitons use a charge of 0.0158 instead of 0.0154. My charge of chi quanta is 2 to 3 percent above his table. The total charge changes by 1 percent or less and P by 0.01.\n8. The 5 MeV of item 4 uses Gamma = H. In the definition of the published limits (Gamma = 3H) the sliver sits at about 3 MeV, below even the nucleosynthesis-only limit of 3.67 MeV.",
+   "not_rechecked": "- J10 (penalties of A and B at alpha = 1e-6), J12 (source shifts of chi), the polarisation forecast of J14, and the strong coupling statement in J9.\n- The full grid of 130 points and the old set of functions (V7 edge, charge 1.97).\n- Conditional points were run only for the five delta0 = 1 fits. The delta0 = 0.3 fits are looser at every point where both were run. The centre of the septic rectangle was not run, although I had declared it.\n- The region of about 1.3 by 1.3 decades for the delta0 = 0.3 fits alone.\n- Shape tests used the two tightest fits at up to three masses. The full five-cycle chain with ten fits was run for one point of the wider window only. Windows ending at 35 and 36 finish after the turnaround, where my spread formula does not apply, so they are not used.\n- My solver is independent, but the definitions of V, F, m and A were copied from the same model. The patched CLASS and its table writer are shared. For A and B, E_b and m came from the builder's file.\n- Not calculated by either side: two-field perturbations through a full cycle, nonlinear growth of chi, a bath coupled to chi itself, loop vacuum energy, derivation of the friction law, and the fate of the chi quanta after they become nonrelativistic.",
+   "report_ru": "# Проверка совместной точки варианта C (C4)\n\n## Итог\n\n**Вердикт PARTIAL подтверждён, с оговорками.**\n\n1. По букве `BRIEF_C.md` область есть, но уже декады. Мой код даёт m от 4.2e-14 до 9.5e-14 (8.4–19 ГэВ, 0.35 декады). По alpha ширина не больше 0.12 декады.\n2. Верхний край у исполнителя (1.0e-13) не воспроизводится. При m = 9.8e-14 один набор данных даёт разброс 0.0504 при пределе 0.05.\n3. Полоса существует только при достаточно гладкой F. При чуть более резкой F её нет совсем.\n4. Узость полосы и её гибель от предела нуклеосинтеза относятся к одному выбранному окну выключения массы. Если расширить только окно, область растёт до квадрата около 0.65 декады, и часть её проходит опубликованный предел. Исполнитель это посчитал (`j11_wide.json`), но в выводы не внёс.\n5. Декады на декаду с законом Gamma = alpha m и квинтикой я не нашёл ни при одной проверенной форме. PASS не достигнут.\n\nПроверка не слепая: код и числа исполнителя я прочитал до счёта.\n\n## Как проверено\n\n- Свой код: фон, подгонка P, B, V_DE, C и delta, кванты chi и гравитоны, шум, перенос до следующего отскока.\n- Общими остались определения функций модели, исправленный CLASS и запись таблицы для него.\n- Один набор функций идёт через все пункты.\n\n## Главные функции, десять подгонок в каждой точке\n\n| Точка (m, alpha) | P | T распада, МэВ | Худший штраф | Худший разброс chi_0 | Итог |\n|---|---|---|---|---|---|\n| центр (7e-14, 9.3e-25) | 48.24 | 5.39 | 1.27 | 0.0489 | проходит |\n| нижний край (4.3e-14, 1.31e-24) | 48.55 | 5.01 | 1.07 | 0.0498 | проходит, запас 0.5 % |\n| верхний край (9.8e-14, 5.8e-25) | 47.99 | 5.03 | 1.40 | 0.0504 | пункт 3 нарушен |\n\n- Пять циклов подряд есть везде. Фаза возвращается лучше 1e-12.\n- Тепловой множитель при l = 2 равен 1. Отношение k/T не меньше 515.\n- f_NL от −1.03 до −1.05. |S/zeta| меньше 1e-8. ΔN_eff от гравитонов около 1e-15.\n- Полный заряд квантов 0.100–0.101 hbar. Гравитон даёт 0.01545 на поляризацию.\n- У исполнителя в центре разброс 0.0485, у меня 0.0489. При запасе в 2–3 % такая разница важна.\n- По моему правилу запас меньше 2 % не решает вопрос. Поэтому нижний край считаю нерешённым.\n\n## Условные области, пять самых тесных подгонок\n\n| Что заменено | Точка | Разброс | Штраф | Итог |\n|---|---|---|---|---|\n| трение | (1.73e-14, 3.45e-21) | 0.0297 | 0.73 | проходит |\n| трение | (2e-15, 4.1e-19) | 0.0202 | 0.26 | проходит |\n| трение | (1.4e-13, 2.9e-23) | 0.0500–0.0501 | 1.52 | ровно на пределе |\n| выключение массы | (4.15e-14, 1.4e-24) | 0.0145 | 1.06 | проходит |\n| выключение массы | (4.1e-13, 1.4e-23) | 0.0491 | 1.87 | проходит |\n| обе функции | (4.1e-13, 4.1e-19) | 0.0059 | 1.85 | проходит |\n\n- Для трения безопасный верхний край m = 1.3e-13 (разброс 0.0490). Область всё равно много больше декады на декаду.\n- Проверенный прямоугольник для выключения массы имеет ширину 0.995 декады по m. Слово «едва» здесь точное.\n- Штраф 2 достигается при сдвиге 0.4156, то есть при m = 7.0e-13. При полной доле неба край 2.5e-13.\n\n## Зависимость от формы\n\nЗакон Gamma = alpha m и квинтика сохранены. Ширина по alpha считается от края 5 МэВ. Взят худший из двух самых тесных наборов.\n\n| Форма | m = 3e-14 | m = 1e-13 | m = 3.9e-13 |\n|---|---|---|---|\n| край F 1.5 вместо 2 | нет | нет | нет |\n| край F 1 | не считалось | нет | не считалось |\n| ступень C 3 вместо 4 | не считалось | нет | не считалось |\n| ступень C 5 | 0.04 | 0.28 | нет |\n| ступень C 8 | 0.03 | 0.26 | нет |\n| окно массы 31.2–34 вместо 31.5–33 | 0.22 | 0.70 | 1.30 |\n| окно массы 32.5–34 | 0.22 | 0.69 | 1.29 |\n\n- Для окна 31.2–34 наибольший квадрат 0.65 декады. С опубликованным пределом нуклеосинтеза остаётся 0.33 декады.\n- Точка (3.6e-13, 1.2e-24) с этим окном проходит все десять подгонок. Разброс не больше 0.037, штраф не больше 1.84. При полной доле неба штраф 2.14.\n- Это выбор после того, как ответ был известен. Предсказанием его считать нельзя.\n\n## Температура распада\n\n- В правиле 5 МэВ отвечают условию Gamma = H. В публикациях принято Gamma = 3H (arXiv:1511.00672, 2501.01369).\n- В их определении полоса лежит около 3 МэВ. Это ниже предела 5.96 МэВ и ниже слабого предела 3.67 МэВ только по нуклеосинтезу.\n- Значит, с объявленным окном полоса проходит правило, но не проходит данные.\n- Фраза исполнителя, что разрыв растёт к малым m, неверна. По его же таблице разрыв равен 4.2 при 1e-13, 3.2 при 8e-14 и 3.4 при 6e-14.\n\n## Варианты A и B при alpha = 1e-20\n\n| Вариант | Худший штраф | Разброс | Разброс при замене обеих функций | Вердикт |\n|---|---|---|---|---|\n| A | 2.39 | 20–25 | 0.080–0.108 | FAIL |\n| B | 0.83 | 16–20 | 0.049–0.066 | PARTIAL по букве |\n\nЧисла исполнителя подтверждены с точностью до 0.4 %. E_b и m взяты из его файла. Мой код вернул P = 40 и верную A_s (отличие до 0.3 %).\n\n## Что исправить в выводах C4\n\n1. Верхний край полосы: 9.5e-14, а не 1.0e-13.\n2. Угол по трению: 1.3e-13, а не 1.4e-13.\n3. Добавить условный случай «только шире окно выключения массы».\n4. Написать, что полоса исчезает при краю F 1.5 и меньше и при ступени C 3.\n5. Убрать фразу о росте разрыва к малым m.\n6. Указать, что 5 МэВ посчитаны при Gamma = H.\n\n## Что не проверено\n\n- Штрафы A и B при alpha = 1e-6, сдвиги chi от источников, прогноз с поляризацией, сильная связь в B.\n- Вся сетка из 130 точек и старый набор функций.\n- Условные точки для подгонок с delta0 = 0.3. Там, где считались обе группы, эти подгонки мягче.\n- Центр прямоугольника для выключения массы. Он был объявлен, но не посчитан.\n- Возмущения двух полей через целый цикл, нелинейный рост chi, вывод закона трения, петлевая энергия вакуума.\n\nФайлы: `research_notes/session_2026_12_unified_system/verify_C4_joint_point/`. Код `own.py`, `pts.py`, `shapes.py`, `extra.py`, `ab.py`. Результаты `pts_*.json`, `edges.json`, `shapes.json`, `extra.json`, `ab.json`, `pen_edge.json`, `u1_quanta.json`, `summary.json`."
+  }
+ }
+]
