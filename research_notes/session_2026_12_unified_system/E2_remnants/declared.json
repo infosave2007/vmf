@@ -1,0 +1,43 @@
+{
+"written_before_calculation": true,
+"date": "2026-12-27",
+"not_blind": "Read before writing: BRIEF_D, BRIEF_E, REPORT_RU, reports and scripts of D3, D4 and their verifiers, halo tables. Hand estimates before any run: the spectrum is a bump at the oscillation horizon ko with sigma falling as M^-2/3 above it (index n=1), so halos of the first generation should survive well; two-body relaxation makes a halo of 1000 particles collisional after about one e-fold; wave relaxation (arXiv:1804.05857 time) of the first halos (m v R about 1500) becomes shorter than the age about 10 e-folds after the first collapse; the allowed shares are often far below 1e-3, so the answer is probably set by the lifetime of the remnants, not by the share.",
+"questions": {
+"Q1": "spectrum at the onset of nonlinearity with phi quanta at 2 GeV, 60 GeV, 2 TeV; check of the linear code of D3 by an own integration at two points",
+"Q2": "share of the mass above fixed physical densities as function of time from an own TreePM simulation; trend; numerical part",
+"Q3": "continuation to the decay: lower and upper estimate, separately, marked as extrapolation",
+"Q4": "energy released later than 0.1, 0.3, 1, 3, 10 ... s on the grid (m, alpha), fastest and slowest escape law, against limits for the products N really has",
+"Q5": "map VIOLATED, HARMLESS, UNDECIDED"
+},
+"definitions": {
+"a=1": "epoch when the largest top-hat rms of the linear spectrum is 1.686; rho_m its mean chi density",
+"M1": "first halo mass as in D3: largest mass with half of the plateau of sigma at a=1",
+"generation j": "epoch a=e^j; density rho_j = 178 rho_m(a=e^j)",
+"share F_j(a)": "mass share of particles whose local density (32 nearest particles) in physical units is above rho_j; also thresholds 10 and 100 times rho_0"
+},
+"chosen_in_advance": {
+"spectrum": "linear spectrum of the model at a=1 scaled back with the Einstein-de Sitter growth, start at a=1/20, second order Lagrangian start on a grid; the small residual scale dependence between the start and a=1 is quoted",
+"code": "own TreePM: mesh from scipy.fft, short range tree in C++, block time steps; no package with a compiled public release for Einstein-de Sitter without MPI is at hand",
+"runs": "box with about 1000 particles of 128^3 per M1 (main), same phases with 64^3 and as many as time allows above 128^3; at least 3 realisations at 128^3; one larger box; softening 1/30 of the virial radius of M1 at a=1, constant in physical units after a=1; variation of softening and time step by factor 2",
+"tests": "force of a pair and of a random distribution against Ewald or a high accuracy setting; growth of a linear plane wave and of the power spectrum at low k; Layzer-Irvine equation; mass function of a scale free or cut-off run against Press-Schechter and Sheth-Tormen; convergence between resolutions",
+"numerical disruption": "the share is taken as converged at the epoch where the two highest resolutions agree within 25 percent; later epochs are reported but not used for the lower estimate",
+"artificial fragments": "halos below the mass 10.1 rho d k_peak^-2 (Wang and White 2007, from memory until found in the text) are counted separately and their part of the share is quoted",
+"lower estimate": "converged share of the last epoch divided by 10 (BRIEF_E). Separately, as extrapolation: merger tree with tidal loss",
+"upper estimate": "all mass survives at the density of its generation, cusps included",
+"escape laws": "fastest: every outgoing state filled once, 4/(4+X)+11 g^2/R (verify_D3, D4 g1 law); slowest: 1/(1+X). X = optical depth of the actual clump, g = y delta/m, R in 1/m",
+"M_N": "x=M_N/m=1/4 for the coupling y; the products are treated by classes",
+"nucleosynthesis classes": {
+"any": "valid for every product: energy released after neutrino decoupling below 5 percent of the radiation; after 1e4 s the electromagnetic cascade limit of arXiv:1709.01211 (e+e- curve, electromagnetic half of the energy)",
+"pion": "charged pions: own neutron-proton limit of D4 (g1_clumps.json) with the pions per GeV of e, mu or of heavier N; checked against arXiv:2008.00749 if it can be downloaded",
+"nucleon": "only when M_N > 1.88 GeV is allowed: hadronic curve of arXiv:1709.01211"
+},
+"grid": "m from 2 GeV to 6.6 TeV, alpha from 4.77e-23 GeV/m to 1.9e-20 (m/2 GeV)"
+},
+"verdict_rule": {
+"VIOLATED point": "simulated share divided by 10, fastest escape, weakest limit among the N that are allowed at that point: excess above 1. The same with the pion class is reported in a separate column",
+"HARMLESS point": "upper share, slowest escape, strongest allowed limit: excess below 1",
+"UNDECIDED point": "everything else",
+"word": "HARMLESS if all points of the region (1)-(9) are harmless; VIOLATED_BELOW if a connected part of the region is violated, with its edge in m and alpha; UNDECIDED otherwise"
+},
+"fits": "none is planned; any tuning will be named with its window"
+}

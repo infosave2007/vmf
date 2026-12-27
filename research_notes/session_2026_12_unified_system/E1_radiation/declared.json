@@ -1,0 +1,35 @@
+{
+ "written_before_calculation": true,
+ "date": "2026-12-27",
+ "not_blind": "Read before writing: BRIEF_E, REPORT_RU, check_V7_chi_quanta, check_V8_phi_quanta, modules V4-V8 and their notes. By hand, before any run: P_chi scales as E_b^4, so g of V7 (0.357 at 2.2e16) reaches 1 near 1.3e16 GeV; Delta N_eff of phi scales as E_b^4/c; the peak temperature gives c_max ~ E_b^-4. These three powers predict a box with ratios about 1.4 by 3, so the word is expected to be decided by a few percent. No cycle at another E_b was run before this file.",
+ "questions": {
+  "Q1": "does anything remove the phi quanta before today; are they relativistic at BBN and recombination; what do they do to phi freeze, z_eq and the bounce",
+  "Q2": "grid of re-solved V4 cycles in (E_b, c_r) with V_DE and f_mat refitted, quanta of phi, chi and gravitons on the same background",
+  "Q3": "V7 and V6 claims at the new points: delta, g, f_NL, second order, loops, zeta transfer, isocurvature",
+  "Q4": "region, its edges, word by the rule of BRIEF_E, one new benchmark",
+  "Q5": "phi charge against width and depth of the well (no effect on the word)",
+  "Q6": "which numbers of V8 and V9 depend on E_b or c_r; are the strong screening fits still valid at the new point"
+ },
+ "chosen_in_advance": {
+  "grid": "E_b = 5, 7, 10, 13, 15, 17.5, 20, 22, 25 in 1e15 GeV; c_r from 1e-10 to one point above the peak ceiling, at least two points per decade; edges by root finding on re-solved cycles, not by powers",
+  "refit": "calibrate_hbb of V4 with E_b replaced everywhere it enters (rho_DE target, x_s, V_DE, hbar, physical k): density of dark energy 2.25e-12 GeV to the fourth and z_eq = 3413.6; c_de = 1.3, x_s/x_0 = 1e-3, potential shape fixed",
+  "energy of quanta in the background": "added as extra radiation from the bounce on, charge hbar*C/a^4, V_DE and f_mat refitted so that the TOTAL radiation equals matter at z_eq; T_reh is the moment when total radiation is half of the density, T_peak is for the thermal part only",
+  "Delta N_eff": "normalisation of V8 (g = 106.75 at reheating, ratio of quanta to thermal radiation times DNEFF_PER_RATIO). Sum over phi (cuscuton pair, start depth 250), chi and two graviton polarisations. Not thermalised",
+  "F": "V7 with the edge smoothed over 2 units of phi before phi = 40 (width -2 of check_V7_chi_quanta), delta refitted to n_s = 0.965 at every point",
+  "g": "from A_s = 2.1e-9 with zeta = g chi/(4 (1+q)), q = quanta over thermal radiation; condition g <= 1",
+  "second order": "ratio of the second to the first order term of ln(1+g chi)/4 for chi equal to its total rms from the horizon of today to the end of the spectrum; condition below 0.1; exponential form gives none",
+  "V4 criteria": "N_matter > 5, N_DE > 1, z_eq and density by refit to 1e-6, T_peak < 0.2 M_*, H_b < M_*, T_reh above both conditional GW bounds of V4, phase of the next bounce within 1e-6 and return map as check_return_map",
+  "V5-V7 tolerances": "constraints below 1e-6, zeta grows by less than 1 percent, loops below 1e-2, long chi mode through the bounce to 1e-6, reheating response 0.25 to 1e-3, matter entropy of V7 zero, old chi modes fall by more than exp(50)",
+  "size of a region": "s = largest number such that a box with ratio 1.5^s in E_b and 3^s in c_r fits inside; PASS is s >= 1 (a box with both ratios at least 1.5 and 3 exists)",
+  "benchmark": "geometric centre of that largest box, rounded to two digits in E_b and one or two in c_r. Chosen by this rule only"
+ },
+ "numerical margin": "charge of phi: difference between the cuscuton pair and the plain test field (about 3 percent) is taken as its error; s is recomputed with the charge changed by that amount",
+ "extra check, not in the brief": "quanta are not modulated by chi while the thermal radiation is, so dark radiation carries isocurvature with respect to photons. V7 and V8 do not mention it. The literal item 'isocurvature as in V7' means matter entropy. The dark radiation part is reported separately with a fit to Planck and DESI: flagged as a problem if chi2 rises by more than 4 after refitting the usual parameters. It does not change the literal word",
+ "verdict_rule": {
+  "PASS": "s >= 1 at the threshold 0.076 with items (1)-(4) of BRIEF_E satisfied inside the box",
+  "PARTIAL": "a region exists with s < 1, or one item has no reliable answer",
+  "FAIL": "no point passes"
+ },
+ "thresholds shown separately": [0.17, 0.3],
+ "fits": "V_DE, f_mat, delta, g. Any later change of a parameter is listed in the report as made after the result"
+}

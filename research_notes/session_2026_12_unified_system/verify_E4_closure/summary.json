@@ -1,0 +1,742 @@
+{
+"limit": {
+"0.1": [
+100.0,
+0.625
+],
+"0.13": [
+3.1392680406654465,
+0.7
+],
+"0.16": [
+1.1098988597583717,
+0.75
+],
+"0.2": [
+0.6966728353921531,
+0.775
+],
+"0.3": [
+0.4187549693434589,
+0.825
+],
+"0.5": [
+0.28355062002038384,
+0.875
+],
+"1.0": [
+0.22832776608052244,
+0.875
+],
+"3.0": [
+0.22343517288529488,
+0.875
+],
+"10.0": [
+0.2544454354866703,
+0.825
+],
+"30.0": [
+0.37986355706648656,
+0.775
+]
+},
+"edges": {
+"violated: own law, own limit, shares E2": {
+"edges": {
+"2.5e-23": 94.4,
+"1e-22": 97.1,
+"6.5e-22": 87.3,
+"3e-21": 71.8,
+"1.7e-20": 53.6
+},
+"whole_alpha_range_up_to": 22.0
+},
+"violated: own law, own limit, shares verify_E2": {
+"edges": {
+"2.5e-23": 90.9,
+"1e-22": 94.0,
+"6.5e-22": 81.9,
+"3e-21": 66.1,
+"1.7e-20": 49.1
+},
+"whole_alpha_range_up_to": 19.3
+},
+"violated: own limit without the factor 2 in the rate": {
+"edges": {
+"2.5e-23": 131.0,
+"1e-22": 136.0,
+"6.5e-22": 122.0,
+"3e-21": 103.0,
+"1.7e-20": 75.6
+},
+"whole_alpha_range_up_to": 28.4
+},
+"violated: limit of builder": {
+"edges": {
+"2.5e-23": 95.6,
+"1e-22": 100.0,
+"6.5e-22": 89.9,
+"3e-21": 73.4,
+"1.7e-20": 51.7
+},
+"whole_alpha_range_up_to": 22.0
+},
+"violated: limit of E2": {
+"edges": {
+"2.5e-23": 88.5,
+"1e-22": 87.9,
+"6.5e-22": 92.1,
+"3e-21": 85.6,
+"1.7e-20": 65.3
+},
+"whole_alpha_range_up_to": 25.0
+},
+"violated: share/100": {
+"edges": {
+"2.5e-23": 3.71,
+"1e-22": 27.8,
+"6.5e-22": 39.1,
+"3e-21": 35.9,
+"1.7e-20": 32.3
+},
+"whole_alpha_range_up_to": 2.84
+},
+"violated: share not divided": {
+"edges": {
+"2.5e-23": 171.0,
+"1e-22": 156.0,
+"6.5e-22": 119.0,
+"3e-21": 96.9,
+"1.7e-20": 64.5
+},
+"whole_alpha_range_up_to": 25.0
+},
+"violated: EXTRAPOLATION loss 0.27 per e-fold, share not divided by 10": {
+"edges": {
+"2.5e-23": null,
+"1e-22": 18.0,
+"6.5e-22": 40.7,
+"3e-21": 41.8,
+"1.7e-20": 40.0
+},
+"whole_alpha_range_up_to": 1.7
+},
+"violated: EXTRAPOLATION loss 0.35 per e-fold, share not divided by 10": {
+"edges": {
+"2.5e-23": null,
+"1e-22": null,
+"6.5e-22": null,
+"3e-21": 20.7,
+"1.7e-20": 26.1
+},
+"whole_alpha_range_up_to": null
+},
+"violated: EXTRAPOLATION loss 0.35 per e-fold and /10": {
+"edges": {
+"2.5e-23": null,
+"1e-22": null,
+"6.5e-22": null,
+"3e-21": null,
+"1.7e-20": null
+},
+"whole_alpha_range_up_to": null
+},
+"not harmless: slow": {
+"2.5e-23": 537.0,
+"1e-22": 425.0,
+"6.5e-22": 295.0,
+"3e-21": 215.0,
+"1.7e-20": 149.0
+},
+"not harmless: quick law": {
+"2.5e-23": 268.0,
+"1e-22": 216.0,
+"6.5e-22": 157.0,
+"3e-21": 117.0,
+"1.7e-20": 80.9
+},
+"not harmless: stars with share 0.05": {
+"2.5e-23": 294.0,
+"1e-22": 147.0,
+"6.5e-22": 57.1,
+"3e-21": 26.6,
+"1.7e-20": 11.2
+},
+"not harmless: stars with share 1": {
+"2.5e-23": 295.0,
+"1e-22": 147.0,
+"6.5e-22": 57.7,
+"3e-21": 26.9,
+"1.7e-20": 11.3
+},
+"delay 10 percent at alpha M_Pl/m: smallest estimate (quick law)": 0.0159,
+"delay 10 percent at alpha M_Pl/m: uniform, H=Gamma, slow": 0.00552,
+"delay 10 percent at alpha M_Pl/m: largest estimate (profile, slow)": 0.00233
+},
+"map": {
+"points": 3000,
+"violated_by": {
+"late_only": 899,
+"delay_only": 55,
+"both": 24
+},
+"sets": {
+"harmless in all items": {
+"points": 0,
+"share": 0.0,
+"rectangle": null
+},
+"not violated": {
+"points": 2022,
+"share": 0.674,
+"rectangle": {
+"m": [
+76.5,
+6500.0
+],
+"alpha": [
+1.2e-21,
+4.37e-19
+],
+"decades": [
+1.93,
+2.56
+]
+}
+},
+"violated": {
+"points": 978,
+"share": 0.326,
+"rectangle": {
+"m": [
+2.1,
+76.5
+],
+"alpha": [
+2.51e-23,
+1e-21
+],
+"decades": [
+1.56,
+1.6
+]
+}
+},
+"harmless apart from stars": {
+"points": 1149,
+"share": 0.383,
+"rectangle": {
+"m": [
+220.0,
+6500.0
+],
+"alpha": [
+3.02e-21,
+2.09e-19
+],
+"decades": [
+1.47,
+1.84
+]
+}
+},
+"not violated, middle delay": {
+"points": 1871,
+"share": 0.624,
+"rectangle": {
+"m": [
+76.5,
+6500.0
+],
+"alpha": [
+1.2e-21,
+1.45e-19
+],
+"decades": [
+1.93,
+2.08
+]
+}
+},
+"not violated, E2 limit": {
+"points": 1949,
+"share": 0.65,
+"rectangle": {
+"m": [
+94.6,
+6500.0
+],
+"alpha": [
+1.2e-23,
+5.25e-19
+],
+"decades": [
+1.84,
+4.64
+]
+}
+},
+"EXTRAPOLATION: violated if the loss 0.27 per e-fold goes on (share not divided by 10)": {
+"points": 599,
+"share": 0.2,
+"rectangle": {
+"m": [
+1.7,
+32.8
+],
+"alpha": [
+2.75e-22,
+1.1e-20
+],
+"decades": [
+1.29,
+1.6
+]
+}
+},
+"EXTRAPOLATION: not violated in that case": {
+"points": 2401,
+"share": 0.8,
+"rectangle": {
+"m": [
+40.6,
+6500.0
+],
+"alpha": [
+2.29e-24,
+5.75e-22
+],
+"decades": [
+2.2,
+2.4
+]
+}
+},
+"stars central below limit, not violated": {
+"points": 136,
+"share": 0.0453,
+"rectangle": {
+"m": [
+2260.0,
+4260.0
+],
+"alpha": [
+8.32e-18,
+1.45e-17
+],
+"decades": [
+0.276,
+0.24
+]
+}
+},
+"same with friction 1/12": {
+"points": 69,
+"share": 0.023,
+"rectangle": {
+"m": [
+2260.0,
+3450.0
+],
+"alpha": [
+1e-17,
+1.45e-17
+],
+"decades": [
+0.184,
+0.16
+]
+}
+},
+"stars hard below limit, not violated": {
+"points": 569,
+"share": 0.19,
+"rectangle": {
+"m": [
+117.0,
+969.0
+],
+"alpha": [
+8.32e-20,
+7.59e-19
+],
+"decades": [
+0.919,
+0.96
+]
+}
+}
+},
+"stars on the not violated points": {
+"su": {
+"below_limit": 0,
+"of": 2022,
+"median": 2.93e+17,
+"min": 682000.0,
+"max": 5.96e+18
+},
+"sd": {
+"below_limit": 594,
+"of": 2022,
+"median": 127000000000000.0,
+"min": 1.45e-129,
+"max": 1.14e+18
+},
+"scap": {
+"below_limit": 0,
+"of": 2022,
+"median": 9.11e+16,
+"min": 897.0,
+"max": 4.34e+18
+},
+"scapd": {
+"below_limit": 795,
+"of": 2022,
+"median": 303000.0,
+"min": 2.04e-169,
+"max": 874000000.0
+},
+"mc": {
+"below_limit": 136,
+"of": 2022,
+"median": 1390.0,
+"min": 0.0,
+"max": 144000.0
+},
+"mb": {
+"below_limit": 69,
+"of": 2022,
+"median": 2550.0,
+"min": 0.0,
+"max": 267000.0
+},
+"mn": {
+"below_limit": 0,
+"of": 2022,
+"median": 481000.0,
+"min": 3130.0,
+"max": 180000000.0
+},
+"mhard": {
+"below_limit": 569,
+"of": 2022,
+"median": 21.0,
+"min": 0.0,
+"max": 2260.0
+},
+"dir": {
+"below_limit": 2022,
+"of": 2022,
+"median": 3.3e-05,
+"min": 2.67e-07,
+"max": 0.009
+}
+},
+"central_excess": {
+"median": 303000.0,
+"above": 1886,
+"of": 2022,
+"above_1e5": 1053
+},
+"closed by all known physics without loss of halos (energy limit, no decay in star)": 0,
+"whole alpha range violated up to m": 21.5
+},
+"rest": {
+"amplitude on l=2500": {
+"k_horizon_per_Mpc": 69670.00137706219,
+"k_l2500_per_Mpc": 0.17985611510791366,
+"bound_on_noise_over_A_s": 8.192545709494363e-09,
+"limit": 0.01
+},
+"waves": {
+"share_of_matter_in_merging_stars_at_decay_for_Delta_N_0p17": 0.5534883720930233,
+"energy_limited_star_share_first_halo": {
+"2.0": 0.013609640901086089,
+"200.0": 0.016915080903880456,
+"6500.0": 0.022025292186347377
+}
+},
+"shorter era": {
+"rows": [
+{
+"m": 2.0,
+"alpha": 2.385e-23,
+"chi0": 0.00010673302206409205,
+"E_b": 321430498487684.1
+},
+{
+"m": 2.0,
+"alpha": 1.9e-20,
+"chi0": 0.0005670418473006563,
+"E_b": 740875501138373.0
+},
+{
+"m": 60.0,
+"alpha": 7.9499999999999995e-25,
+"chi0": 4.2381820336165756e-05,
+"E_b": 202547777290713.47
+},
+{
+"m": 60.0,
+"alpha": 5.7e-19,
+"chi0": 0.0012332653732427,
+"E_b": 1092611953668334.0
+},
+{
+"m": 200.0,
+"alpha": 2.3849999999999997e-25,
+"chi0": 2.9914956544890068e-05,
+"E_b": 170169556429619.88
+},
+{
+"m": 200.0,
+"alpha": 1.9e-18,
+"chi0": 0.001589295598783591,
+"E_b": 1240337913482659.0
+},
+{
+"m": 2000.0,
+"alpha": 2.3849999999999998e-26,
+"chi0": 1.4893641889034451e-05,
+"E_b": 120071001280847.78
+},
+{
+"m": 2000.0,
+"alpha": 1.8999999999999998e-17,
+"chi0": 0.0025021722978857673,
+"E_b": 1556310632346069.8
+}
+],
+"chi0": [
+1.4893641889034451e-05,
+0.0025021722978857673
+],
+"E_b": [
+120071001280847.78,
+1556310632346069.8
+]
+},
+"first halos H/m, old tables and with phi quanta": [
+[
+[
+1.9876796714579057,
+1.2073471298180288e-09,
+733145523581951.2
+],
+[
+7.15564681724846,
+1.3671874610209036e-09,
+198216348732366.1
+],
+[
+25.839835728952774,
+1.582477686701181e-09,
+54080792093500.79
+]
+],
+[
+[
+1.9876796714579057,
+5.925487340113002e-10,
+1119725807558229.9
+],
+[
+59.630390143737166,
+9.427167385102864e-10,
+24558812316106.594
+],
+[
+1987.6796714579054,
+1.7137049410062498e-09,
+695120986435.2649
+]
+]
+],
+"old background (H x2.04, mass x0.65)": {
+"violated": [
+115.0,
+97.1,
+58.7
+],
+"not_harmless": [
+596.0,
+323.0,
+158.0
+]
+}
+},
+"claims against files": {
+"not violated": {
+"points": 1183,
+"rectangle": {
+"m": [
+68.6,
+6500.0
+],
+"alpha": [
+2.51e-21,
+3.98e-19
+],
+"decades": [
+1.98,
+2.2
+]
+}
+},
+"violated": {
+"points": 613,
+"rectangle": {
+"m": [
+1.7,
+68.6
+],
+"alpha": [
+3.16e-23,
+2e-21
+],
+"decades": [
+1.61,
+1.8
+]
+}
+},
+"harmless apart from stars": {
+"points": 681,
+"rectangle": {
+"m": [
+214.0,
+6500.0
+],
+"alpha": [
+3.98e-21,
+2e-19
+],
+"decades": [
+1.48,
+1.7
+]
+}
+},
+"central stars below limit, not violated": {
+"points": 37,
+"rectangle": {
+"m": [
+3680.0,
+6500.0
+],
+"alpha": [
+1e-17,
+2e-17
+],
+"decades": [
+0.247,
+0.301
+]
+}
+},
+"hard stars below limit, not violated": {
+"points": 264,
+"rectangle": {
+"m": [
+668.0,
+4890.0
+],
+"alpha": [
+3.98e-19,
+3.16e-18
+],
+"decades": [
+0.865,
+0.9
+]
+}
+},
+"delay alone": {
+"points": 43,
+"rectangle": {
+"m": [
+22.0,
+22.0
+],
+"alpha": [
+2e-19,
+2e-19
+],
+"decades": [
+0.0,
+0.0
+]
+}
+},
+"central": {
+"median": 126000.0,
+"q5_q95": [
+743.0,
+429000000.0
+],
+"above": 1146,
+"of": 1796,
+"above_1e5": 608
+},
+"star_upper_min": 1270000000000.0,
+"mass_of_first_fully_violated_rows": [
+1.7,
+2.26,
+3.0,
+3.99,
+5.3,
+7.05,
+9.37,
+12.5,
+16.5,
+22.0
+]
+},
+"star channels of the builder": {
+"points": 198,
+"isolated, b=0.03": {
+"median": 79157.61621246744,
+"above_1": 119,
+"above_1e5": 96
+},
+"isolated, b=0.7": {
+"median": 2.4093415868633636e-06,
+"above_1": 88,
+"above_1e5": 67
+},
+"merged, slow star growth": {
+"median": 2569.0879764380797,
+"above_1": 192,
+"above_1e5": 4
+},
+"merged, seeds at birth": {
+"median": 71.5215994952215,
+"above_1": 166,
+"above_1e5": 0
+},
+"merged, larger of the two": {
+"median": 2569.0879764380797,
+"above_1": 192,
+"above_1e5": 4
+},
+"all channels, as on his map": {
+"median": 106000.0,
+"above_1": 192,
+"above_1e5": 99
+},
+"largest of the columns, check": {
+"median": 106356.49558080631,
+"above_1": 192,
+"above_1e5": 100
+},
+"isolated larger than merged": 110
+},
+"verdict": "CONFIRMED_WITH_CAVEAT",
+"word": "PARTIAL",
+"deviations_from_declared": [
+"halo tables at 200 and 800 GeV added to the three declared masses",
+"extrapolated loss 0.27 (measured by the check of E2) used on the map, 0.27 and 0.35 for the edges",
+"split of the star estimate into channels (v7) and recount from the builder file (v6) added after reading his numbers"
+]
+}

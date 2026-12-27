@@ -1,0 +1,19 @@
+{
+ "written_before_calculation": true,
+ "date": "2026-12-27",
+ "not_blind": "Read before writing: BRIEF_E, REPORT_RU, all scripts and results of E1_radiation, modules V4, V7, V8 and their notes. Nothing of my own was run before this file.",
+ "method": {
+  "quanta": "own background (pure phi, cosmic time, H from the constraint in contraction and from Hdot near the bounce) started far up the slope on the scaling solution; equations of the phi-cuscuton pair derived by hand from the Hamiltonian, momentum and Raychaudhuri constraints on slices of constant cuscuton; occupation from the covariance matrix of the canonical pair (3 real variables), not from mode functions",
+  "cycle": "no call to simulate_hbb_cycles. The early part (bounce to the end of kination, no dark energy, no matter) is a function of c_r and of the charge of quanta only; matching to today is algebraic: rho_phi = target, Omega_phi = 0.69, z_eq = 3413.6 fix a_0, matter and V_DE. The late part (thawing with weak screening, up to the turnaround) is integrated separately",
+  "chi": "own integration of the mode equation with phi as clock from 40 radians inside to freeze-out, F of V7",
+  "region": "edges by root finding on this own cycle; largest box by direct maximisation of s over E1, c1",
+  "isocurvature": "CAMB with a vector of initial conditions instead of CLASS; likelihood tables of V8 (plik-lite, low TT, lensing, DESI DR2)",
+  "strong screening fits": "own late solver for w(a) at the new frozen phi, fit with CAMB; two data sets with delta0=1. Also the fit with c_de held at the published value and all other parameters free, because the claim that the old c_de is wrong was made with all parameters frozen"
+ },
+ "tolerances": {"charge of phi": "5 percent", "charge of gravitons and chi": "10 percent", "edges in E_b": "2 percent", "edges in c_r": "5 percent", "s": "0.03", "g": "2 percent", "delta chi2 of isocurvature": "25 percent or 1 unit", "delta chi2 of the V8 fits": "0.5"},
+ "verdict_rule": {
+  "of BRIEF_E": "PASS: a box with ratios at least 1.5 in E_b and 3 in c_r; PARTIAL: a region exists but smaller, or one item unsolved; FAIL: no region",
+  "of this check": "CONFIRMED if the word and all decisive numbers agree within the tolerances; CONFIRMED_WITH_CAVEAT if the word stands but a claim has to be changed or a finding is wrong or misleading; NOT_CONFIRMED if the word changes"
+ },
+ "attacks_planned": ["factor of the charge and of Delta N_eff", "edge g=1", "peak temperature", "powers used instead of solutions in the well-shape table (recomputed with solved edges)", "old c_de statement", "isocurvature normalisation and sign", "numbers quoted but absent from the files", "sensitivity of s to definitions: factor 1+q in g, quanta in the background, g_star"]
+}

@@ -1,0 +1,26 @@
+{
+ "block": "independent check of E3_stars",
+ "written": "2026-12-27, before any calculation of this check. The files, scripts and results of the builder, BRIEF_D, BRIEF_E and the checks of D3 and D4 were read first, so the check is not blind",
+ "suspicions_from_reading": [
+  "in all isolated 3D runs the absorbed waves carry NEGATIVE energy (remaining energy goes from -9.3 to -4.6, from -16.1 to -10.1), so the absorbing layer eats bound halo and may itself stop the star",
+  "the kinetic model misses the 3D box runs by 2.2-2.7 in star mass, above the gate 1.5 declared by the builder, and is used in the map with a time stretch 20-40 chosen after the comparison",
+  "'halo 230-370 times heavier' is at equal velocity; at equal density the energy grows as M^(5/3)",
+  "decay in the critical star is not applied to the last mergers",
+  "the upper estimate for C10 is made with the model of the builder, not with the published law and coefficient 0.03"
+ ],
+ "questions": {
+  "V1": "limits: recompute the share limit from beta' of arXiv:2002.12778 with own constants",
+  "V2": "first halos: recompute sigma(M), v, mvR, energy limited star, mass of the halo needed at the real density, from the linear tables of block D4 with own code",
+  "V3": "own 3D Schroedinger-Poisson code: box M=20, L=18 at two resolutions (formation time, growth), isolated cloud M=12 with the same grid step in the box of the builder and in a box twice larger, star merger N=8 at finer grid",
+  "V4": "isolated solitary channel (C10) with the published law (3) of arXiv:2611.30321 and b=0.03, no energy limit, no decay inside the star; compare with the limit at the upper edge of alpha",
+  "V5": "merger channel: own estimate with decay at the critical mass, tidal survival left as a free number; what survival is needed to reach the limit",
+  "V6": "decay inside a star: own derivation of the coefficient 0.3 and the effect of Pauli blocking in stars wider than one oscillation",
+  "V7": "text checks: 2305.01005, 2611.30321, 1705.05845, 2207.04057"
+ },
+ "parameters": {
+  "code": "numpy and scipy.fft, complex64 for the field and float32 for the potential, Strang splitting, own initial fields, seeds 11, 12, 13",
+  "tolerances": "formation time and star mass agree if within a factor 1.3; the energy limit is refuted if the star energy exceeds the initial |E| in a run that conserves energy (loss accounted) to 5 percent; the absorber is guilty if the final star mass or the share of retained mass changes by more than 15 percent between the two boxes",
+  "decision_for_shares": "a verdict word is changed only if an own estimate moves a lower estimate above the limit or an upper estimate below it"
+ },
+ "verdict_rule": "as BRIEF_E: VIOLATED if the lower estimate is above the limit, HARMLESS if the upper estimate is below, UNDECIDED otherwise. CONFIRMED if the word and the decisive numbers hold; CONFIRMED_WITH_CAVEAT if the word holds and some claims must be corrected; NOT_CONFIRMED if the word changes"
+}

@@ -1,0 +1,32 @@
+{
+"written_before_calculation": true,
+"date": "2026-12-27",
+"not_blind": "Read before writing: BRIEF_D, BRIEF_E, REPORT_RU, the scripts, json files and claims of E2_remnants, reports of D3, verify_D3, verify_D4. No own number was computed before this file.",
+"questions": {
+"V1": "Is the share of the mass at the density of the first halos about 0.1 two e-folds after the first collapse? Does it fall, and how fast?",
+"V2": "Is the scale of the first halos (mass, radius, velocity, y delta/m) right within a factor 2?",
+"V3": "Is the escape law called 'fastest' in dec.py really an upper bound? Do the edges move with a faster one?",
+"V4": "Are the edges in m and alpha of the violated and the harmless part right by the rule of BRIEF_E?",
+"V5": "Which limits carry the violated word: 5 percent of radiation after 1 s, 100 percent before? What if 10 or 30 percent are allowed?",
+"V6": "Formulas quoted from papers: are they in the text?",
+"V7": "Do the numbers of the claims agree with the files?",
+"V8": "Can dense or massive rare objects, not covered by the upper share, move the harmless edge?"
+},
+"method": {
+"nbody": "own Barnes-Hut octree with quadrupoles in C++, isolated sphere in PHYSICAL coordinates with the Hubble flow in the start velocities, no mesh, no periodic box, constant physical softening. The code of the builder is a TreePM in a periodic comoving box",
+"runs": "A: n=100 per side of the cube before the sphere is cut, 1000 particles per M1, softening R1/30, to ln a=2. B: same phases, n=64, 262 per M1, to ln a=3. C: as B with softening R1/60. D: as B, another seed, to ln a=2. Smaller if the time is not enough, this will be said",
+"units": "a=1 when the largest top-hat rms is 1.686, M1 the largest mass with half of the largest rms, rho_0=178 mean densities at a=1, as in E2 declared.json",
+"density": "distance of the 32nd neighbour, only particles that started inside 0.85 of the sphere radius",
+"tests": "total energy of the isolated system, force against direct sum, growth of the rms displacement scale before collapse, two resolutions, two softenings, a second seed",
+"linear": "own integration with a background of radiation, stiff fluid and chi, Newtonian gauge, field then Schroedinger form",
+"decay": "own rate from counting outgoing states, own time integration, four laws: builder fast, builder fast plus the broad part of D3 times 3 as in verify_D3, own upper bound, slow",
+"map": "own code; shares of my own run; clumps as uniform spheres"
+},
+"verdict_rule": {
+"share": "confirmed if my share at ln a=2 is within a factor 1.5 of 0.095; the word depends on share/10, so a factor 3 is the limit for a refutation",
+"edges": "confirmed if edges in m agree within 25 percent at fixed alpha; not confirmed if the whole-range edge 26 GeV or the harmless edges move by more than a factor 2 under choices that BRIEF_E allows",
+"word": "VIOLATED_BELOW stands if a connected part of the region is violated by the rule of BRIEF_E with the fastest escape I can justify and with a limit for any N not stronger than 30 percent of the radiation after 1 s",
+"overall": "NOT_CONFIRMED if the word falls; CONFIRMED_WITH_CAVEAT if the word stands but numbers, wording or laws need a correction; CONFIRMED otherwise"
+},
+"fits": "none planned"
+}

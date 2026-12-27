@@ -1,0 +1,16 @@
+"""Does a halo of waves expand after its relaxation time? Isolated Plummer halo of random waves, 3D Schroedinger-Poisson (hbar=m=G=1), split step, isolated potential is replaced by a periodic one, absorbing layer near the edge. Output: Lagrangian radii, mass still above the initial density at the half-mass radius (smoothed over 1.5 wave lengths), star mass from the peak. argv: M a L n seed tmax dt"""
+import os, sys, json, math, time
+import numpy as np, scipy.fft as sf
+HERE = os.path.dirname(os.path.abspath(__file__)); WK = os.path.join(os.environ["UNI_SCRATCH"], "work_e_rem"); M, a, L, n, seed, tm, dt = [float(x) for x in sys.argv[1:8]]; n, seed = int(n), int(seed); dx = L/n
+x = (np.arange(n)-n/2)*dx; r = np.sqrt(x[:, None, None]**2+x[None, :, None]**2+x[None, None, :]**2); k = 2*math.pi*sf.fftfreq(n, dx); k2 = k[:, None, None]**2+k[None, :, None]**2+k[None, None, :]**2; kz = 2*math.pi*sf.rfftfreq(n, dx); g = -4*math.pi/np.maximum(k[:, None, None]**2+k[None, :, None]**2+kz**2, 1e-30); g[0, 0, 0] = 0
+s1 = math.sqrt(math.pi*M/32/a); rng = np.random.default_rng(seed); G = sf.ifftn((rng.standard_normal((n,)*3)+1j*rng.standard_normal((n,)*3))*np.exp(-k2/4/s1**2)); G /= math.sqrt(np.mean(abs(G)**2)); psi = np.sqrt(3*M/4/math.pi/a**3)*(1+r**2/a**2)**-1.25*G; psi *= math.sqrt(M/(np.sum(abs(psi)**2)*dx**3)); psi = psi.astype(np.complex64)
+R = 2.5*a; v = math.sqrt(.8*M/R); q = R*v; tr = .047*R/v*q**3/math.log(q); ex = np.exp(-1j*k2*dt).astype(np.complex64)[...]; ex = np.exp(-.5j*k2*dt).astype(np.complex64); w = np.clip((r-.40*L)/(.10*L), 0, 1); mask = np.exp(-dt*1.*w**2).astype(np.float32); g = g.astype(np.float32); sm = np.exp(-k2*(1.5/s1)**2/2/4).astype(np.float32)
+def pot(rho): return sf.irfftn(sf.rfftn(rho)*g, s=(n,)*3).astype(np.float32)
+o = []; t = 0.; tw = time.time(); U = pot(abs(psi)**2); nx = 0.; ref = None; print(dict(M=M, a=a, q=q, t_relax=tr, sigma=s1), flush=True)
+while t < tm:
+    if t >= nx:
+        rho = abs(psi)**2; i = np.unravel_index(np.argmax(rho), rho.shape); s = sf.ifftn(sf.fftn(rho)*sm).real; c = np.unravel_index(np.argmax(s), s.shape); d = [((x-x[j]+L/2) % L)-L/2 for j in c]; rr = np.sqrt(d[0][:, None, None]**2+d[1][None, :, None]**2+d[2][None, None, :]**2); idx = np.argsort(rr, axis=None); cm = np.cumsum(rho.ravel()[idx])*dx**3; rs = rr.ravel()[idx]; rad = [float(np.interp(z*M, cm, rs)) for z in (.05, .1, .2, .3, .5)]; mt = float(cm[-1])
+        if ref is None: rh = np.interp(.5*M, cm, rs); ref = .5*M/(4*math.pi/3*rh**3)/2
+        psk = sf.fftn(psi); K = float(np.sum(k2*abs(psk)**2)/2/n**3*dx**3); Wp = float(np.sum(U*rho)*dx**3/2); ms = 2.0618*(4*math.pi*float(rho.max()))**.25; o.append(dict(t=t, M=mt, K=K, W=Wp, r=rad, star=ms, above=[float(rho[s > ref*z].sum()*dx**3/M) for z in (1, .3, .1, 3)])); nx += tm/60
+        print("t/tr %.2f M %.3f K %.2f W %.2f star %.2f r05..50 %s above ref,.3,.1,3 %s wall %.0f" % (t/tr, mt, K, Wp, ms, [round(z, 1) for z in rad], [round(z, 3) for z in o[-1]["above"]], time.time()-tw), flush=True); json.dump(dict(args=sys.argv[1:], q=q, t_relax=tr, sigma=s1, series=o), open(os.path.join(WK, "z1_%s.json" % "_".join(sys.argv[1:6])), "w"))
+    psi *= np.exp(-.5j*dt*U); psi = sf.ifftn(sf.fftn(psi, overwrite_x=True)*ex, overwrite_x=True); U = pot(psi.real**2+psi.imag**2); psi *= np.exp(-.5j*dt*U)*mask; psi = psi.astype(np.complex64); t += dt

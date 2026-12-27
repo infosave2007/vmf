@@ -1,0 +1,38 @@
+{
+ "block": "independent check of E4_closure",
+ "written": "2026-12-27, before any calculation of this check. Not blind: BRIEF_D, BRIEF_E, REPORT_RU, all scripts and results of the builder, and files of D3, D4, E2, E3 and of their checkers were read first",
+ "suspicions_from_reading": [
+  "the word VIOLATED for late energy uses the share of dense matter simulated at 2 e-folds after the first halos, divided by 10, for a decay that comes 13 to 25 e-folds after them. The same builder uses the loss 0.35 per e-fold in the star channel. With that loss the share at the decay is far below share/10",
+  "the friction time N/(12 ln N) R/v is about 14 times shorter than the textbook formula 1.17 N/ln N R/v for sinking from the edge of the host",
+  "the harmless side of late energy assumes that at most 5 percent of the matter is in stars, which is a choice and not an upper bound",
+  "the rest of item (10), amplitude on l<2500 and gravitational waves, is not on the map and is not named; earlier blocks computed it for 2 to 26 GeV only",
+  "0 harmless points may be only a consequence of an upper estimate of stars that leaves out known physics (energy limit, decay in the star)",
+  "halo scales above 2 TeV are frozen",
+  "the limit at 0.1-0.2 s is a tuned split of the energy"
+ ],
+ "questions": {
+  "V1": "limit on late energy at 0.1-30 s with an own code",
+  "V2": "late energy: violated and harmless edges with an own decay law, own mass function and the shares of both N-body runs",
+  "V3": "delay of the decay time: three estimates",
+  "V4": "stars: isolated channel with the published law, merged channel with both friction times, direct collapse",
+  "V5": "own map, own statuses by the rule of BRIEF_E, own rectangle search. Points: centre, four corners, and points a factor 1.6 beyond each edge printed separately",
+  "V6": "how much of the violated part is left if the loss of dense matter is continued to the decay (an extrapolation, reported as such)",
+  "V7": "items left off the map: amplitude on l<2500, waves, stars with a share above 5 percent",
+  "V8": "text checks: 2112.02534, 2501.01369, 2001.04466; sizes of the proposed change of chi_0 and E_b"
+ },
+ "chosen_in_advance": {
+  "map": "40 masses from 1.7 GeV to 6.5 TeV, alpha by 0.08 decade; region of items (1)-(9) from the analytic edges 4.77e-23 GeV/m and 1.9e-20 m/2 GeV and the scatter edge of p2_region.json (confirmed by the checker of D4)",
+  "halo_scales": "own sigma(M) from the linear tables with phi quanta at 2, 60, 1988 GeV; between masses a quadratic fit in ln m, also used above 2 TeV",
+  "decay_law": "counting of outgoing states: n=(3 beta/(pi g^2 R)) (1.5 min(g,1)+3 v), broad part from E^4/(8 pi^2). Lower estimate of late energy: twice this rate. Upper estimate: slow law 1/(1+gR)",
+  "violated": "share of the run (both runs, the smaller result counts) divided by 10, own limit of V1 with the weakest split",
+  "harmless": "all matter in halos by the mass function, strongest limit, share in stars 5 percent (as builder) and 100 percent (own)",
+  "delay": "threshold 10 percent (convention of D3 and D4, not in BRIEF_D)",
+  "stars": "upper estimate as declared by the builder; lower estimate would need a chain without continued laws, otherwise UNDECIDED"
+ },
+ "verdict_rule": {
+  "word": "BRIEF_E literally: PASS if a rectangle of 1 decade by 1 decade is harmless in all; PARTIAL if it exists only with undecided points or is narrower; FAIL if all points are violated",
+  "edges": "an edge in m is confirmed within 25 percent, an edge in alpha within a factor 1.6, a rectangle side within 0.3 decade",
+  "overall": "NOT_CONFIRMED if the word changes; CONFIRMED_WITH_CAVEAT if the word stands but a claim, an edge or a wording needs correction; CONFIRMED otherwise"
+ },
+ "fits": "none planned"
+}

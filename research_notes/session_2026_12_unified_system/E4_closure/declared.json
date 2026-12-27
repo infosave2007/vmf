@@ -1,0 +1,37 @@
+{
+ "block": "E4: final map of item (10) of variant C inside the region of items (1)-(9)",
+ "written": "2026-12-27, before any calculation of this block. Not blind: BRIEF_D, BRIEF_E, REPORT_RU, the reports and result files of D3, D4, E2, E3 and of their checkers were read first.",
+ "questions": {
+  "Q1": "Region of items (1)-(9) as (m, alpha) edges, with small and with baryon-like helicity asymmetry of the relic neutrinos",
+  "Q2": "Shift of the global decay time: smallest and largest estimate against 10 percent",
+  "Q3": "Late energy of remnants. Checker and builder of E2 disagree on the harmless edges (typical against simulated clump mass) and the violated edges lean on a chosen limit at 0.1-1 s. Both are decided here by an own calculation",
+  "Q4": "Black holes from stars. Builder and checker of E3 disagree on what the isolated channel gives as an upper estimate and on the limit when the hole grows. Own calculation of each channel: isolated star, merged stars with consistent timing, direct collapse of halos including later accretion",
+  "Q5": "Status per point, largest rectangles, item that sets each edge, word PASS, PARTIAL or FAIL",
+  "Q6": "Which single further calculation would decide the rest",
+  "Q7": "Changes of the set-up that remove the problem and what they break (not part of the verdict)"
+ },
+ "chosen_in_advance": {
+  "grid": "m 1.7 GeV to 6.5 TeV, 30 values; alpha from the lower edge 4.77e-23 GeV/m (higher where the scatter of chi_0 asks for it) to the loop edge 1.9e-20 (m/2 GeV), 40 values",
+  "background": "halo scales only from linear tables made with the phi quanta (E2 s1_spectrum at 2, 60, 1988 GeV; D4 tables at 2, 60, 200, 800 GeV). The two sets are compared",
+  "decay_time": "violated: smallest estimate (uniform halos formed at H=0.67 Gamma, 90 percent of the matter in them, fast escape 4/(4+X)) above 10 percent; harmless: largest estimate (NFW with c=10, H=2.7 Gamma, all matter, slow escape 1/(1+X)) below 10 percent. Reason: these bracket the shapes and epochs used by D3, D4 and their checkers",
+  "remnants_violated": "BRIEF_E literally: simulated share (E2 run of 128^3 at 2 e-folds, confirmed by its checker) divided by 10, fastest escape, limit valid for every N. Limit at 0.05-3 s: own calculation of N_eff and of the helium share with energy release into neutrinos and plasma in any proportion, weakest proportion taken; bound on N_eff 2.4-3.6 and Yp 0.245 +- 0.010 (3 sigma, wide on purpose)",
+  "remnants_harmless": "all matter that was ever in a halo of mass M and height nu stays there with share erfc(nu/sqrt2), density of its collapse epoch, inner parts xi=1 to 1e-3 of the radius with r^-1.5 mass, slowest escape, strongest limit allowed by the kinematics of N; largest value over M and nu, times 3 for the sum over classes",
+  "stars_violated": "only a chain computed or simulated without continuation of a law outside its tested range, divided by 10",
+  "stars_harmless": "every channel below the limit with: published growth law with b=0.03, no energy limit, no decay inside the star (this is what declared.json of E3 asked), mergers with 70 percent of the mass kept and no losses, limit taken at the strictest mass between the critical mass and the mass of the host halo",
+  "stars_central": "for information: energy limit on, decay in the star on, and for mergers the timing condition that the small halo sinks only after its star has formed",
+  "neutrino_asymmetry": "main map at an asymmetry below 0.03 baryon densities; second map with 0.3 and 1 (edges of verify_D4, interpolated)"
+ },
+ "point_status": {
+  "VIOLATED": "at least one item is violated by its lower estimate",
+  "HARMLESS": "all items are below their limits with the upper estimates",
+  "UNDECIDED": "otherwise"
+ },
+ "verdict_rule": {
+  "PASS": "a rectangle of at least one decade in m and in alpha where every point is HARMLESS",
+  "PARTIAL": "such a rectangle exists only when UNDECIDED points are included, or the harmless one is narrower",
+  "FAIL": "every point of the region is VIOLATED",
+  "gap": "BRIEF_E does not name the case of a partly violated region with no decade-wide rectangle free of violation; if it occurs it is reported as such and not forced into a word"
+ },
+ "fits": "none planned. A changed set-up in Q7 is a proposal, not a result",
+ "expectation_before_the_calculation": "stars stay undecided everywhere, so PASS is impossible unless a new bound is found; the violated part is at low m and at the upper alpha edge; PARTIAL is expected"
+}

@@ -1,0 +1,29 @@
+{
+ "block": "E3: stars of chi and black holes from them before chi decays",
+ "written": "2026-12-27, before any calculation of this block; reports D3, D4, their checks and the literature below were read first, so the work is not blind",
+ "questions": {
+  "Q1": "Formation time of a star in a halo by gravitational kinetic relaxation (arXiv:1804.05857, constant 0.047, b=0.7; arXiv:2611.30321, same formula with b=0.03 for virial numbers of the whole halo) and direct seeds at violent collapse",
+  "Q2": "Does the growth law (1+x^3/eps^2)^3 (1-x)^-5 = t/t_gr hold in a self-bound halo when the energy released by the star exceeds the energy of the halo (x^3/eps^2 > 1), which is where D4 used it",
+  "Q3": "Does a merger of halos stop the growth of the star or restart it, and do two stars merge",
+  "Q4": "Share of matter in stars that reach 0.633 M_pl^2/m before decay on the grid of (m, alpha)",
+  "Q5": "Allowed share of black holes for their mass, with constant share during the matter era",
+  "Q6": "Decay of chi inside a heavy star, sign and size of the loop self-interaction, whole-halo collapse, accretion"
+ },
+ "grid": {"m_GeV": [2, 7, 26, 60, 200, 800, 2000, 6600], "alpha": "2.5e-23 to 1.7e-20 (m/2 GeV) in factors of about 10 (upper edge grows as m)"},
+ "chosen_in_advance": {
+  "energy_bookkeeping": "star energy -gamma M^3 with gamma=0.0542 G^2 m^2 (arXiv:2305.01005)",
+  "simulation_control": "3D Schroedinger-Poisson, split step, random Gaussian field, periodic box: formation time against tau_gr with b=0.9 (tolerance factor 1.5 in the mean), growth against the published law with tau_i=-0.1, x_e=0 for total mass 20 and 50 in units of 1804.05857 (tolerance 30 percent in star mass)",
+  "simulation_test": "isolated halo with an absorbing layer at the edge of the box (unbound waves leave), same star energy accounting; statement under test: growth stalls near x^3/eps^2 of order 1. Second test: merger of two halos",
+  "kinetic_model": "orbit averaged wave kinetic equation (isotropic, Landau logarithm) for a self-gravitating halo with a star as absorber of the lowest quantum cell; no free constant except the place of the absorbing cell and the logarithm; it must agree with the 3D runs within a factor 1.5 in star mass before it is used at real parameters. If it does not, it is not used for a verdict",
+  "real_parameters": "halo tables of D3, D4 and their checks; rare halos by height nu: R/nu, v nu^0.5 at fixed mass",
+  "lower_estimate": "only channels that are computed or simulated without extrapolation of a law beyond the tested range of the ratio that controls it, share divided by 10",
+  "upper_estimate": "the fastest growth allowed by published numerical fits (M ~ t^1/2 down to t^1/4 after the core-halo point), mergers of stars with 70 percent of the mass kept, no decay inside the star"
+ },
+ "verdict_rule": {
+  "VIOLATED": "lower estimate of the share of matter in black holes above the limit for their mass",
+  "HARMLESS": "upper estimate below the limit",
+  "UNDECIDED": "otherwise; also whenever the answer rests on a law continued by many orders of magnitude. Then the quantity that decides is named",
+  "limit": "beta' of arXiv:2002.12778 read from its formula (28) or by eye from figures 4 and 5, turned into a share at reheating through n/s"
+ },
+ "not_done_by_design": "relativistic simulation of the collapse, cosmological wave simulation of the hierarchy, spin of black holes"
+}

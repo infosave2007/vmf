@@ -1,0 +1,22 @@
+"""V5, V6: statuses by the rule of BRIEF_E, rectangles, points at the centre, the corners and beyond each edge."""
+from v3_map import *
+MS, AG, O = pickle.load(open(os.path.join(SC, "work_verify_e_close", "map.pkl"), "rb")); n = (len(MS), len(AG)); I = np.zeros(n, bool); D = {k: np.full(n, np.nan) for k in O[0] if k not in "ma"}
+for q in O:
+    i, j = int(np.argmin(abs(np.log(MS/q["m"])))), int(np.argmin(abs(np.log(AG/q["a"])))); I[i, j] = True
+    for k in D: D[k][i, j] = q[k]
+np.seterr(invalid="ignore"); G = lambda k, c=1.: I & (D[k] > c); Vd, Vl = G("dl", .1), G("ll"); V = Vd | Vl; Ud, Ul = G("dh", .1), G("lh"); U3 = I & ((D["su"] > 1) | (D["mn"] > 1) | (D["dir"] > 1)); known = I & ((np.fmin(D["scap"], np.inf) > 1) | (D["mn"] > 1)); central = I & ((D["mc"] > 1) | (D["scapd"] > 1)); cb = I & ((D["mb"] > 1) | (D["scapd"] > 1)); hard = I & ((D["mhard"] > 1) | (D["scapd"] > 1)); clean = I & ~V & ~Ud & ~Ul; lm, la = np.log10(MS), np.log10(AG); r = lambda g: r3(rectangles(g, lm, la)) if g.any() else None
+S = {"harmless in all items": clean & ~U3, "not violated": I & ~V, "violated": V, "harmless apart from stars": clean, "not violated, middle delay": I & ~Vl & ~G("dm", .1), "not violated, E2 limit": I & ~Vd & ~G("l0"), "EXTRAPOLATION: violated if the loss 0.27 per e-fold goes on (share not divided by 10)": Vd | G("lt"), "EXTRAPOLATION: not violated in that case": I & ~(Vd | G("lt")), "stars central below limit, not violated": I & ~V & ~central, "same with friction 1/12": I & ~V & ~cb, "stars hard below limit, not violated": I & ~V & ~hard}
+o = dict(points=int(I.sum()), violated_by=dict(late_only=int((Vl & ~Vd).sum()), delay_only=int((Vd & ~Vl).sum()), both=int((Vd & Vl).sum())), sets={k: dict(points=int(g.sum()), share=float(g.sum()/I.sum()), rectangle=r(g)) for k, g in S.items()}); N = I & ~V
+o["stars on the not violated points"] = {k: dict(below_limit=int((N & ~(D[k] > 1)).sum()), of=int(N.sum()), median=float(np.median(D[k][N])), min=float(D[k][N].min()), max=float(D[k][N].max())) for k in ("su", "sd", "scap", "scapd", "mc", "mb", "mn", "mhard", "dir")}
+z = np.fmax(D["mc"], D["scapd"])[N]; o["central_excess"] = dict(median=float(np.median(z)), above=int((z > 1).sum()), of=int(N.sum()), above_1e5=int((z > 1e5).sum())); o["closed by all known physics without loss of halos (energy limit, no decay in star)"] = int((N & ~known).sum())
+o["whole alpha range violated up to m"] = max([float(MS[i]) for i in range(n[0]) if I[i].any() and V[:i+1][I[:i+1]].all()] or [0]); P = {}
+def st(m, al): q = cell((m, al)); v = [k for k, c in (("late", q["ll"] > 1), ("delay", q["dl"] > .1)) if c]; u = [k for k, c in (("late", q["lh"] > 1), ("delay", q["dh"] > .1), ("stars", max(q["su"], q["mn"], q["dir"]) > 1)) if c]; return dict(status="VIOLATED" if v else "UNDECIDED" if u else "HARMLESS", violated_by=v, open=[k for k in u if k not in v], late_low=q["ll"], late_high=q["lh"], delay_low=q["dl"], delay_high=q["dh"], stars_central=q["mc"])
+f = 1.6
+for nm, (m1, m2, a1, a2) in {"not violated rectangle": (68.6, 6500., 2.51e-21, 3.98e-19), "harmless apart from stars": (214., 6500., 3.98e-21, 2e-19), "violated rectangle": (1.7, 68.6, 3.16e-23, 2e-21)}.items():
+    mc, ac = math.sqrt(m1*m2), math.sqrt(a1*a2); P[nm] = {k: dict(m=m, alpha=a, inside_1_9=bool(alo(max(m, 1.7)) <= a <= ahi(max(m, 1.7)) and 1.64 < m < 6556), **st(m, a)) for k, (m, a) in {"centre": (mc, ac), "m low alpha low": (m1, a1), "m low alpha high": (m1, a2), "m high alpha low": (m2, a1), "m high alpha high": (m2, a2), "beyond low m, centre alpha": (m1/f, ac), "beyond low m, low alpha": (m1/f, a1), "beyond high m": (m2*f, ac), "beyond high m, low alpha": (m2*f, a1), "beyond low alpha, low m": (m1, a1/f), "beyond low alpha, centre": (mc, a1/f), "beyond high alpha, low m": (m1, a2*f), "beyond high alpha, centre": (mc, a2*f)}.items()}
+o["checked_points"] = P; json.dump(r3(o), open(os.path.join(HERE, "v4_read.json"), "w"), indent=0)
+for k, v in r3(o).items():
+    if k == "checked_points": [print(a, "|", b, "|", {x: y for x, y in c.items()}) for a, w in v.items() for b, c in w.items()]
+    elif isinstance(v, dict): print(k); [print("   ", a, b) for a, b in v.items()]
+    else: print(k, v)
+print("map: l late, d delay, b both, s only stars open, ? more open"); [print("%6.4g %s" % (m, "".join("." if not I[i, j] else "b" if Vd[i, j] and Vl[i, j] else "d" if Vd[i, j] else "l" if Vl[i, j] else "s" if clean[i, j] else "?" for j in range(n[1])))) for i, m in enumerate(MS)]

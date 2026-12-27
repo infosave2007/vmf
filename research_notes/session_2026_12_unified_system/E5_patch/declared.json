@@ -1,0 +1,31 @@
+{
+ "written_before_calculation": true,
+ "date": "2026-12-27",
+ "block": "E5: patch for cuscuton-cycles against 289a41d. The clone is not modified and nothing is pushed.",
+ "not_blind": "Read before writing: BRIEF_E, REPORT_RU, check_V7_chi_quanta, check_V8_phi_quanta, E1 and its verifier. Expected: phi 0.304-0.306 (pair), gravitons 0.0077, chi with the smoothed edge 0.0075-0.0086, benchmark sum 0.31-0.32.",
+ "questions": {
+  "Q1": "Delta N_eff of the quanta of phi next to gravitons in the V8 script on the same trace, two methods",
+  "Q2": "Delta N_eff of chi in the V7 script with the edge of F smoothed over 2 units before phi=40; delta and g refitted",
+  "Q3": "are the four text corrections right when checked against the calculation",
+  "Q4": "does the patch apply, do the tests and the --check mode pass with the locked dependencies"
+ },
+ "chosen_in_advance": {
+  "phi, main method": "canonical transfer matrix of the gauge-invariant pair (u, z) of cuscuton_common (cuscuton_frame_rates and cuscuton_frame_norm); occupation = (trace T^T T - 2)/4",
+  "phi, control": "the comoving curvature equation with Q_s and c_s^2 of the repository (second order in zeta), if it is regular on the bounce; otherwise a covariance-matrix form of the pair. The plain test field with V'' is given as the size of the cuscuton and metric mixing, it is not a control of the same quantity",
+  "agreement required": "1 percent in the integral between the two methods; 3 percent against the earlier 1.22; start depth changed by a factor at least 2",
+  "grid": "1/16 decade in k/a at the bounce; the grid must contain the spectrum (last point below 5 percent of the peak, the rule of V8); the low-k part of chi is checked by extending the grid until the sum changes by less than 1 percent",
+  "chi": "same two methods as for gravitons, Bogoliubov amplitudes and direct equation, with sqrt(F)",
+  "F": "quintic step from phi=38 to phi=40, value, slope and second derivative go to zero at 40. Width 2 is the choice of check_V7_chi_quanta, made after seeing that the unsmoothed edge gives 0.33. It is therefore a repair chosen after the result and is called so in the notes",
+  "threshold": "0.3 of the repository for the pass column; the ACT DR6 2 sigma value 0.076 of V8 shown separately. The pass column uses gravitons plus phi, which need no added field; chi is listed separately",
+  "benchmark": "not moved. The refitted region of E1 is quoted in one sentence as an external result",
+  "text": "a statement is changed only if the calculation in the repository or a direct check supports it",
+  "references": "written by run_verification.py --only for the changed modules; all other references stay byte for byte"
+ },
+ "fits": "delta (n_s = 0.965) and g (A_s = 2.1e-9) of V7, as before. Nothing else is adjusted.",
+ "verdict_rule": {
+  "PASS": "the patch applies to 289a41d with git apply --check, the whole unit test suite and run_verification.py --check pass on a fresh clone with the patch, Q1 and Q2 agree within the limits above",
+  "PARTIAL": "the patch applies but a part of the suite could not be run here, or one of the four text changes is not confirmed",
+  "FAIL": "the patch does not apply, or a module fails, or the two methods disagree"
+ },
+ "consistency_with_BRIEF_E": "BRIEF_E has no rule for the patch. The rule above concerns the patch only and does not touch the words of E1-E4."
+}

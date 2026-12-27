@@ -1,0 +1,2494 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 7908007..b8e1595 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -12,7 +12,7 @@ All notable changes to **cuscuton-cycles** will be documented in this file.
+ - **V7 (new):** Estimate scalar one-loop terms, add an assumed light-field source of the primordial spectrum and compute spherical collapse on V4. The source is calibrated to $A_s$ and $n_s$ and needs damping between cycles; its dark-energy perturbation raises the CMB quadrupole by 23%, which low-multipole Planck temperature data do not exclude. The suite then had nine modules.
+ - **V8 (new):** Compare the model with Planck 2018, DESI DR2 and four supernova samples. With $x_s$ near the present density the inferred $w$ crosses −1 without a ghost and the cycle still closes. $\Delta\chi^2$ relative to ΛCDM is −10.2 without supernovae and −4.6 to −16.5 with them, for two fitted parameters. $x_s$ is not explained. The fits are made by `verification/likelihood/fit_v8.py` outside CI; the suite checks the recorded points. The suite then had ten modules.
+ - **V9 (new):** Derive the expansion law from a cuscuton action and reconstruct its potential for the whole cycle; the action does not select the law. Solve the model's perturbations in a patched CLASS 3.4.5 instead of PPF; $\Delta\chi^2$ changes by at most 0.2. Add posteriors for five data combinations and two values of $\delta_0$. With Pantheon+ at $\delta_0=1$ strong and weak screening are not distinguished. Record the closest published models. The suite now has eleven modules.
+-- **V4 gravitational waves (correction):** Graviton modes evolved in V8 carry 205 times the energy of the spectrum postulated in V4. Only six of the nine refitted reheating couplings satisfy $\Delta N_{\rm eff}<0.3$; the minimum $T_{\rm reh}$ is $2.7\times10^9$ GeV, not $4.9\times10^7$ GeV. The benchmark still passes. V4 numbers and figures are kept as a conditional estimate.
++- **V4 gravitational waves (correction):** Graviton modes evolved in V8 carry 205 times the energy of the spectrum postulated in V4. With gravitons alone, six of the nine refitted reheating couplings satisfy $\Delta N_{\rm eff}<0.3$ and the minimum $T_{\rm reh}$ is $2.7\times10^9$ GeV, not $4.9\times10^7$ GeV. The entry on $\phi$ quanta below tightens this further. V4 numbers and figures are kept as a conditional estimate.
+ - **V9 action sign (correction):** The action now reads $-\mu^2\sqrt{2X_\Psi}$ with $\dot\Psi>0$ and $U_\Psi=3H$. The first V9 text wrote $+\mu^2\sqrt{2X_\Psi}$ with a decreasing $\Psi$, which on the solution gives $2\dot H=-3(\rho+p)$ at the bounce instead of $+(\rho+p)$. V1–V8 and all V9 numbers already used the correct branch ([Quintin and Yoshida](https://arxiv.org/abs/1911.06040), Eq. 17); the Raychaudhuri equation is now checked on the whole cycle with a wrong-sign control.
+ - **V4 return map (correction):** The phase-contraction bound is about $10^{-7}$ ($2.0\times10^{-7}$ in the recorded run, $5\times10^{-8}$ on Linux CI), taken from every sampled shift with the integrator noise subtracted. Being noise, it is checked against an upper limit, not the reference. The earlier $3.3\times10^{-6}$ lay below the measured error-to-shift ratio $4.2\times10^{-6}$ at $\delta\phi=0.01$.
+ - **V5 (correction):** The curvature ratio is now the maximum along the whole path, 1.551 at $k/H_{\rm in}=0.9$ and $H\simeq0.6H_{\rm in}$, instead of 1.49 sampled at three instants. A mode at $k/H_{\rm in}=0.9$ is added.
+@@ -20,6 +20,9 @@ All notable changes to **cuscuton-cycles** will be documented in this file.
+ - **V7:** Add reset modes at $k/k_0=10^3$ and $10^4$; the assumed damping removes $e^{928}$–$e^{931}$ for all sampled modes. The claim that it erases Planck-scale history of the previous bounce is now stated as an extrapolation that omits the damping noise.
+ - **V8 gravitons (correction):** Both methods now start and end at $k/(a|H|)=3000$ and are compared on the whole grid: 0.14% where the occupation exceeds 0.01, 3.3% in the tail, 0.09% in $\Delta N_{\rm eff}$. The earlier "within 1.3%" covered two points with a shallow start. $\Delta N_{\rm eff}$ stays 0.0077; the ACT 2σ threshold becomes $7.4\times10^9$ GeV.
+ - **V9 statistics:** Add `likelihood/significance_v9.py` and its record `data/v9_significance.json`, read by V9. Four further independent ensembles per case agree with $\hat R\le1.0001$. Because LCDM is a boundary point of the screening model, the likelihood ratio is calibrated with 400 000 simulated data sets: 1.8–3.7σ at $\delta_0=1$ instead of the nominal 1.6–3.7σ, and 2.4–3.9σ after choosing the better $\delta_0$. The post hoc choice of the model region is still not included. `mcmc_v9.chains` takes the starting ranges as an argument.
++- **V8 $\phi$ quanta (correction):** Quanta of $\phi$ made near the bounce were missing from the radiation budget. They give $\Delta N_{\rm eff}=0.305$ at the benchmark, 40 times the gravitons, by two systems of equations that agree within $10^{-5}$. The total of 0.312 is slightly above the threshold 0.3, so the benchmark no longer passes. Two of the nine refitted couplings remain, $7\times10^{-8}$ and $8\times10^{-8}$; none meets the ACT DR6 2σ limit of 0.076. The benchmark is not moved. In the V8 JSON `delta_N_eff` is now the sum; the graviton part has its own keys.
++- **V7 (correction):** The kinetic factor of the added field had a kink at $\phi=40$, whose quanta would give $\Delta N_{\rm eff}\ge0.33$. It now reaches 1 smoothly over $38<\phi<40$, a width chosen after the problem was found, and the quanta give 0.009. The refitted $\delta$ and $g$ are unchanged; the $\chi$ loop estimate falls to $8.2\times10^{-10}$. The mode-function code shared with V8 moved to V7.
++- **Text:** Every component *except the cuscuton* has $\rho+p>0$ (V8, status file). The V7 response today is 0.750, from the linear calculation; 0.755 is a finite difference with step 0.1 at a density 0.2% below today's.
+ - **Lint:** Rename the variable `l` in two likelihood scripts; Ruff passes.
+ - **Citation:** Record the Zenodo DOI of version 0.4.0 in `CITATION.cff`. The main DOI still covers all versions.
+ 
+diff --git a/README.md b/README.md
+index 5250588..b8d46d0 100644
+--- a/README.md
++++ b/README.md
+@@ -7,7 +7,7 @@
+ 
+ **Русская версия:** [README_RU.md](README_RU.md) · **Scientific Status & Audit Trail:** [docs/SCIENTIFIC_STATUS.md](docs/SCIENTIFIC_STATUS.md) · **Verification Registry:** [verification/registry.json](verification/registry.json)
+ 
+-This repository contains ten reproducible calculations in cyclic cosmology. The main numerical result is **five consecutive cycles of a homogeneous model** with radiation and matter. After the first transient, the net change in $\ln a$ and the bounce phase repeat to numerical tolerance. This is not a proof of a global attractor or stability under inhomogeneous perturbations.
++This repository contains eleven reproducible calculations in cyclic cosmology. The main numerical result is **five consecutive cycles of a homogeneous model** with radiation and matter. After the first transient, the net change in $\ln a$ and the bounce phase repeat to numerical tolerance. This is not a proof of a global attractor or stability under inhomogeneous perturbations.
+ 
+ There are **two distinct models**. A periodic scalar drives the Hot Big Bang background in V4. A separate two-field potential is used for conversion estimates in V2, V3 and section 3 of V4. No simulation evolves both together. The EFT scale $\rho_c=E_b^4$ is a free input, independent of legacy NVG/VMF scales.
+ 
+@@ -66,18 +66,18 @@ Both temperatures use the **radiation density** and assume prompt thermalization
+ 
+ - **Turnaround.** The negative comoving $c_s^2$ (down to −20.07) is not a gradient instability: on uniform-expansion slices the same mode obeys equations regular at $H=0$, and short waves cross without amplification. V5 adds radiation and matter perturbations. Through the V4 turnaround the rms comoving curvature $\zeta$ grows by at most 1.55 along the sampled paths (before $H=0$) and falls for short waves. The V4 gain of up to 29.8 is growth of the canonical normalization on the steep edge of $V$, present also without the cuscuton. Nonlinear plane-symmetric runs with density spreads up to 66% of the kinetic energy cross $H=0$ with both constraints below $2\times10^{-9}$. General 3D geometry remains open.
+ - **Complete cycles.** V6 evolves linear perturbations from bounce to bounce with reheating. Growing-mode $\zeta$ is not amplified for the six sampled modes and stays constant in the later cycles tested. The standard radiation- and matter-era potentials are recovered. A tree-level estimate finds no strong coupling at the turnaround as $\delta_0\to0$. However, scales with $k>30k_0$ were above the reduced Planck mass at the previous bounce. The single-scalar model does not explain the origin of observed fluctuations.
+-- **Spectrum source (assumed extension).** V7 adds a light field whose kinetic factor follows the V4 trough. Its tilt is $n_s=0.986$ before tuning; 0.965 needs a 1% change in the exponent, and the observed amplitude needs a modulation $g=0.36$. The extension also needs damping between cycles and perturbs dark energy on superhorizon scales. This raises the CMB quadrupole by 23%, well within cosmic variance, so low-multipole Planck temperature data neither exclude nor favour it. With the calibrated spectrum $\sigma_8=0.83$.
++- **Spectrum source (assumed extension).** V7 adds a light field whose kinetic factor follows the V4 trough. Its tilt is $n_s=0.986$ before tuning; 0.965 needs a 1% change in the exponent, and the observed amplitude needs a modulation $g=0.36$. Its kinetic factor must reach 1 smoothly before the bounce: smoothed over two units of $\phi$ it adds $\Delta N_{\rm eff}=0.009$, with a kink at least 0.33. The extension also needs damping between cycles and perturbs dark energy on superhorizon scales. This raises the CMB quadrupole by 23%, well within cosmic variance, so low-multipole Planck temperature data neither exclude nor favour it. With the calibrated spectrum $\sigma_8=0.83$.
+ - **Non-Gaussianity.** At eight grid points with $A_{\rm turn}\le0.8$, the single-source $\delta N$ estimate of $f_{\rm NL}^{\rm local}$ ranges from −6.807 to +5.672. At $(c_{\rm ek},A_{\rm turn})=(8,1.2)$ it reaches +116.31. The grid cannot establish a continuous allowed region.
+ - **CMB normalization.** V2 uses the actual nearest mode $k=0.00974288$ and $a_b=0.414773$. An analytic thermal history gives a shift of 57.519 e-folds. Continuing constant tilts across this interval gives $r_{\rm CMB}\simeq9.77\times10^{-59}$ or $2.28\times10^{-59}$ depending on the final slice. These are extrapolations, not directly evolved CMB modes.
+-- **Gravitational waves.** V8 computes them directly and **corrects V4**: the energy is 205 times the postulated value. $\Delta N_{\rm eff}<0.3$ requires $T_{\rm reh}>2.7\times10^9$ GeV; the benchmark passes with $\Delta N_{\rm eff}=0.008$. The earlier conditional $T_{\rm reh}$ interval of $4.91\times10^7$–$8.73\times10^{10}$ GeV assumes a spectral shape and peak scaling. It contains examples without a matter era. Requiring the eras, measured peak cap and original calibration as well leaves only the benchmark among 15 sampled couplings. The other parameters were not refitted in that scan.
+-- **Refitted reheating range.** Refitting $V_{\rm DE}$ and $f_{\rm mat}$ at each coupling restores the target density and $z_{\rm eq}$. Then nine of 11 sampled couplings pass the V4 criteria, but only **six**, $10^{-9}$ to $8\times10^{-8}$, with the V8 gravitons. The nine span $c_{\Gamma,r}=3\times10^{-11}$ to $8\times10^{-8}$, with $T_{\rm reh}=2.33\times10^8$–$8.65\times10^{10}$ GeV. At $9\times10^{-8}$ the peak exceeds the cap. At $10^{-11}$ no tested potential amplitude gives a dark-energy era. The weak end has $w_0\simeq-0.85$ and has not been compared with survey data.
++- **Gravitational waves and $\phi$ quanta.** V8 computes both directly and **corrects V4**: the graviton energy is 205 times the postulated value, and quanta of $\phi$ made near the bounce carry 40 times more. At the benchmark they give $\Delta N_{\rm eff}=0.305$ and gravitons 0.008. The sum 0.312 is **slightly above** the threshold 0.3 used here. $\Delta N_{\rm eff}<0.3$ requires $T_{\rm reh}>4.3\times10^{10}$ GeV. The earlier conditional $T_{\rm reh}$ interval of $4.91\times10^7$–$8.73\times10^{10}$ GeV assumes a spectral shape and peak scaling. It contains examples without a matter era. Requiring the eras, measured peak cap and original calibration as well leaves only the benchmark among 15 sampled couplings; that filter does not count the $\phi$ quanta. The other parameters were not refitted in that scan.
++- **Refitted reheating range.** Refitting $V_{\rm DE}$ and $f_{\rm mat}$ at each coupling restores the target density and $z_{\rm eq}$. Then nine of 11 sampled couplings pass the V4 criteria, but only **two**, $7\times10^{-8}$ and $8\times10^{-8}$, also satisfy $\Delta N_{\rm eff}<0.3$ with the V8 gravitons and $\phi$ quanta. None satisfies the ACT DR6 2σ limit of 0.076 at this $E_b$. The nine span $c_{\Gamma,r}=3\times10^{-11}$ to $8\times10^{-8}$, with $T_{\rm reh}=2.33\times10^8$–$8.65\times10^{10}$ GeV. At $9\times10^{-8}$ the peak exceeds the cap. At $10^{-11}$ no tested potential amplitude gives a dark-energy era. The weak end has $w_0\simeq-0.85$ and has not been compared with survey data.
+ - **Dark energy.** Six independently recalibrated slopes $c_{\rm de}=0.5$–$1.4$ give $-0.990\lesssim w_0\lesssim-0.919$ and $w_a<0$. This is a local trajectory fit. Against Planck and DESI DR2 the benchmark is worse than ΛCDM by $\Delta\chi^2=1.8$.
+ - **Strong screening and data.** With $x_s$ 1.3–2.3 times the present $3H^2$, the inferred $w$ crosses −1 at $z\simeq0.3$–0.6 without a ghost, and the cycle still closes. Two fitted parameters give $\Delta\chi^2=-10.2$ for Planck + DESI and −4.6 to −16.5 with different supernova samples, nominally 1.6–3.7σ. Simulated LCDM data give 1.8–3.7σ, so the boundary of the parameter space does not inflate these numbers, but the screening region was chosen after seeing the data. The value of $x_s$ is unexplained, and the V7 spectrum source fits this variant less well.
+ - **Action and parameter errors.** V9 derives the expansion law from a covariant cuscuton action and solves the model's own perturbation equations in a patched CLASS; $\Delta\chi^2$ changes by at most 0.2. The action does not select the law: other potentials $U(\Psi)$ give other laws. Full posteriors at $\delta_0=1$ give $x_s/x_0=2.2\pm0.4$ for Planck + DESI, but with Pantheon+ strong and weak screening are not distinguished. Ghost-free crossing of $w=-1$ with a non-dynamical field, and its fit to DESI, are [already published](https://arxiv.org/abs/2611.17374) for VCDM.
+ 
+ ![Conditional temperature bounds and the two-field grid](docs/figures/observational_windows.png)
+ 
+-The left panel uses the V4 spectrum. The V8 calculation puts the lower bound at $E_b=2.20\times10^{16}$ GeV at $2.7\times10^9$ GeV, which excludes the three lowest passing reheating points shown.
++The left panel uses the V4 spectrum. The V8 calculation, with $\phi$ quanta, puts the lower bound at $E_b=2.20\times10^{16}$ GeV at $4.3\times10^{10}$ GeV. Of the passing reheating points shown only the two highest remain; the benchmark star lies just below the bound.
+ 
+ ## Verification map
+ 
+@@ -92,7 +92,7 @@ The left panel uses the V4 spectrum. The V8 calculation puts the lower bound at
+ | [V5](research_notes/LQC_CUSCUTON_V5_TURNAROUND_RU.md) | Turnaround with radiation and matter, physical curvature, nonlinear plane-symmetric evolution |
+ | [V6](research_notes/LQC_CUSCUTON_V6_FULL_CYCLE_RU.md) | Perturbations through complete V4 cycles with reheating; tree-level quantum estimate |
+ | [V7](research_notes/LQC_CUSCUTON_V7_ORIGIN_STRUCTURE_RU.md) | One-loop size, assumed second-field source of the spectrum, spherical collapse and halos |
+-| [V8](research_notes/LQC_CUSCUTON_V8_DATA_COMPARISON_RU.md) | Strong screening, comparison with Planck, DESI and supernovae, relic gravitons |
++| [V8](research_notes/LQC_CUSCUTON_V8_DATA_COMPARISON_RU.md) | Strong screening, comparison with Planck, DESI and supernovae, relic gravitons and $\phi$ quanta |
+ | [V9](research_notes/LQC_CUSCUTON_V9_ACTION_POSTERIORS_RU.md) | Action for the expansion law, cuscuton equations in CLASS, full parameter errors, literature comparison |
+ 
+ [Scripts and JSON](verification/registry.json) · [Scope and references](docs/SCIENTIFIC_STATUS.md) · [Citation](CITATION.cff) · [MIT](LICENSE)
+diff --git a/README_RU.md b/README_RU.md
+index 8052b34..4efe479 100644
+--- a/README_RU.md
++++ b/README_RU.md
+@@ -66,18 +66,18 @@ $$\rho(x)=x+2\delta_0 x_s(1-e^{-x/x_s}),\qquad 3H^2=x(1-x).$$
+ 
+ - **Разворот.** Отрицательный сопутствующий $c_s^2$ (до −20.07) не означает градиентной неустойчивости: на срезах однородного расширения та же мода описывается уравнениями, регулярными при $H=0$, и короткие волны проходят без усиления. V5 добавляет возмущения излучения и материи. Через разворот V4 среднеквадратичная сопутствующая кривизна $\zeta$ вырастает не более чем в 1.55 раза на рассчитанных путях (ещё до $H=0$), а для коротких волн падает. Усиление до 29.8 в V4 — это рост канонической нормировки на крутом краю $V$; он есть и без кускутона. Нелинейные плоскосимметричные расчёты с разбросом плотности до 66% кинетической энергии проходят $H=0$, обе связи выполнены лучше $2\times10^{-9}$. Общая трёхмерная геометрия остаётся открытой.
+ - **Полные циклы.** V6 проводит линейные возмущения от отскока до отскока вместе с разогревом. Кривизна $\zeta$ растущей моды не усиливается ни для одной из шести мод и постоянна в проверенных следующих циклах. Стандартные потенциалы эпох излучения и материи воспроизводятся. Древесная оценка не даёт сильной связи на развороте при $\delta_0\to0$. Но масштабы с $k>30k_0$ на предыдущем отскоке были выше приведённой массы Планка. Модель с одним скаляром не объясняет происхождение наблюдаемых неоднородностей.
+-- **Источник спектра (предположенное расширение).** V7 добавляет лёгкое поле, кинетическая связь которого повторяет яму V4. Без настройки получается $n_s=0.986$; для 0.965 показатель меняется на 1%, а наблюдаемая амплитуда требует модуляции $g=0.36$. Расширению нужно затухание между циклами. Кроме того, оно возмущает тёмную энергию на масштабах больше горизонта. Квадруполь реликтового излучения от этого растёт на 23%, намного меньше космического разброса, поэтому данные Planck на больших углах вариант не исключают и не подтверждают. С откалиброванным спектром $\sigma_8=0.83$.
++- **Источник спектра (предположенное расширение).** V7 добавляет лёгкое поле, кинетическая связь которого повторяет яму V4. Без настройки получается $n_s=0.986$; для 0.965 показатель меняется на 1%, а наблюдаемая амплитуда требует модуляции $g=0.36$. Кинетический множитель должен плавно выйти на 1 до отскока: при сглаживании на двух единицах $\phi$ кванты поля дают $\Delta N_{\rm eff}=0.009$, при изломе не меньше 0.33. Расширению нужно и затухание между циклами. Кроме того, оно возмущает тёмную энергию на масштабах больше горизонта. Квадруполь реликтового излучения от этого растёт на 23%, намного меньше космического разброса, поэтому данные Planck на больших углах вариант не исключают и не подтверждают. С откалиброванным спектром $\sigma_8=0.83$.
+ - **Негауссовость.** Для восьми точек $A_{\rm turn}\le0.8$ одноисточниковая оценка $\delta N$ даёт $f_{\rm NL}^{\rm local}$ от −6.807 до +5.672. При $(c_{\rm ek},A_{\rm turn})=(8,1.2)$ получается +116.31. Сетка не устанавливает непрерывную допустимую область.
+ - **Нормировка CMB.** В V2 ближайшая к 0.01 мода — $k=0.00974288$ при $a_b=0.414773$. Оценка по тепловой истории даёт перенос на 57.519 е-фолда. Продолжение постоянных наклонов на такой интервал даёт $r_{\rm CMB}\simeq9.77\times10^{-59}$ либо $2.28\times10^{-59}$ в зависимости от конечного среза. Это экстраполяция, не прямой расчёт мод CMB.
+-- **Гравитационные волны.** V8 рассчитывает их прямо и **исправляет V4**: энергия в 205 раз больше принятой там. При $\Delta N_{\rm eff}<0.3$ нужно $T_{\rm reh}>2.7\times10^9$ ГэВ; базовый вариант проходит с $\Delta N_{\rm eff}=0.008$. Прежний условный интервал $4.91\times10^7$–$8.73\times10^{10}$ ГэВ для $T_{\rm reh}$ получен для заданного спектра и масштабирования пика. Он содержит и точки без эпохи материи. Если дополнительно требовать наличия эпох, соблюдения потолка пика и сохранения исходной калибровки, из 15 проверенных значений $c_{\Gamma,r}$ проходит только базовое. Остальные параметры в том скане не подбирались заново.
+-- **Диапазон разогрева с повторной подгонкой.** Если при каждой связи заново подобрать $V_{\rm DE}$ и $f_{\rm mat}$, целевые плотность и $z_{\rm eq}$ восстанавливаются. Тогда по критериям V4 проходят девять из 11 проверенных значений, а с гравитонами V8 — **шесть**, от $10^{-9}$ до $8\times10^{-8}$. Девять значений V4 лежат от $c_{\Gamma,r}=3\times10^{-11}$ до $8\times10^{-8}$, при $T_{\rm reh}=2.33\times10^8$–$8.65\times10^{10}$ ГэВ. При $9\times10^{-8}$ пик выше потолка. При $10^{-11}$ ни одна проверенная амплитуда потенциала не даёт эпохи тёмной энергии. На слабом краю $w_0\simeq-0.85$, с обзорами это не сравнивалось.
++- **Гравитационные волны и кванты $\phi$.** V8 рассчитывает их прямо и **исправляет V4**: энергия гравитонов в 205 раз больше принятой там, а кванты самого $\phi$, рождённые у отскока, несут ещё в 40 раз больше. В базовом варианте они дают $\Delta N_{\rm eff}=0.305$, гравитоны 0.008. Сумма 0.312 **немного выше** принятого здесь порога 0.3. При $\Delta N_{\rm eff}<0.3$ нужно $T_{\rm reh}>4.3\times10^{10}$ ГэВ. Прежний условный интервал $4.91\times10^7$–$8.73\times10^{10}$ ГэВ для $T_{\rm reh}$ получен для заданного спектра и масштабирования пика. Он содержит и точки без эпохи материи. Если дополнительно требовать наличия эпох, соблюдения потолка пика и сохранения исходной калибровки, из 15 проверенных значений $c_{\Gamma,r}$ проходит только базовое; кванты $\phi$ в этом отборе не учтены. Остальные параметры в том скане не подбирались заново.
++- **Диапазон разогрева с повторной подгонкой.** Если при каждой связи заново подобрать $V_{\rm DE}$ и $f_{\rm mat}$, целевые плотность и $z_{\rm eq}$ восстанавливаются. Тогда по критериям V4 проходят девять из 11 проверенных значений, а порог $\Delta N_{\rm eff}<0.3$ с гравитонами и квантами $\phi$ из V8 выполняют только **два** из них, $7\times10^{-8}$ и $8\times10^{-8}$. Предел ACT DR6 на 2σ, 0.076, при этой $E_b$ не выполняет ни одно. Девять значений V4 лежат от $c_{\Gamma,r}=3\times10^{-11}$ до $8\times10^{-8}$, при $T_{\rm reh}=2.33\times10^8$–$8.65\times10^{10}$ ГэВ. При $9\times10^{-8}$ пик выше потолка. При $10^{-11}$ ни одна проверенная амплитуда потенциала не даёт эпохи тёмной энергии. На слабом краю $w_0\simeq-0.85$, с обзорами это не сравнивалось.
+ - **Тёмная энергия.** Для шести независимо откалиброванных наклонов $c_{\rm de}=0.5$–$1.4$ получены $-0.990\lesssim w_0\lesssim-0.919$ и $w_a<0$. Это локальная аппроксимация траектории. По Planck и DESI DR2 базовый вариант хуже ΛCDM на $\Delta\chi^2=1.8$.
+ - **Сильное экранирование и данные.** При $x_s$ в 1.3–2.3 раза больше сегодняшней $3H^2$ эффективное $w$ пересекает −1 при $z\simeq0.3$–0.6 без поля-призрака, цикл сохраняется. Два подобранных параметра дают $\Delta\chi^2=-10.2$ для Planck + DESI и от −4.6 до −16.5 с разными сверхновыми, номинально 1.6–3.7σ. Моделирование на искусственных данных ΛCDM даёт 1.8–3.7σ: граница области параметров эти числа не завышает. Но область сильного экранирования выбрана уже после знакомства с данными. Значение $x_s$ не объяснено, а источник спектра V7 с этим вариантом согласуется хуже.
+ - **Действие и погрешности.** V9 выводит закон расширения из ковариантного действия с кускутоном и решает собственные уравнения возмущений в изменённом CLASS; $\Delta\chi^2$ меняется не более чем на 0.2. Действие не выделяет этот закон: другой потенциал $U(\Psi)$ даёт другой. При $\delta_0=1$ для Planck + DESI $x_s/x_0=2.2\pm0.4$, а с Pantheon+ сильное и слабое экранирование неразличимы. Пересечение $w=-1$ без духа с нединамическим полем и согласие с DESI [уже опубликованы](https://arxiv.org/abs/2611.17374) для VCDM.
+ 
+ ![Условные ограничения и результаты двухполевой сетки](docs/figures/observational_windows.png)
+ 
+-Слева показаны нижние границы для спектра V4. С прямым расчётом V8 граница при $E_b=2.20\times10^{16}$ ГэВ равна $2.7\times10^9$ ГэВ, и три самые низкие отмеченные точки разогрева не проходят.
++Слева показаны нижние границы для спектра V4. С прямым расчётом V8, включая кванты $\phi$, граница при $E_b=2.20\times10^{16}$ ГэВ равна $4.3\times10^{10}$ ГэВ. Из отмеченных проходящих точек разогрева остаются две верхние, а базовый вариант (звёздочка) лежит чуть ниже границы.
+ 
+ ## Карта расчётов
+ 
+@@ -92,7 +92,7 @@ $$\rho(x)=x+2\delta_0 x_s(1-e^{-x/x_s}),\qquad 3H^2=x(1-x).$$
+ | [V5](research_notes/LQC_CUSCUTON_V5_TURNAROUND_RU.md) | Разворот с излучением и материей, физическая кривизна, нелинейная плоскосимметричная эволюция |
+ | [V6](research_notes/LQC_CUSCUTON_V6_FULL_CYCLE_RU.md) | Возмущения через полные циклы V4 с разогревом, древесная квантовая оценка |
+ | [V7](research_notes/LQC_CUSCUTON_V7_ORIGIN_STRUCTURE_RU.md) | Однопетлевые поправки, предположенный источник спектра, сферический коллапс и гало |
+-| [V8](research_notes/LQC_CUSCUTON_V8_DATA_COMPARISON_RU.md) | Сильное экранирование, сверка с Planck, DESI и сверхновыми, реликтовые гравитоны |
++| [V8](research_notes/LQC_CUSCUTON_V8_DATA_COMPARISON_RU.md) | Сильное экранирование, сверка с Planck, DESI и сверхновыми, реликтовые гравитоны и кванты $\phi$ |
+ | [V9](research_notes/LQC_CUSCUTON_V9_ACTION_POSTERIORS_RU.md) | Действие для закона расширения, уравнения кускутона в CLASS, полные погрешности, сравнение с литературой |
+ 
+ [Все скрипты и JSON](verification/registry.json) · [Научные ограничения и источники](docs/SCIENTIFIC_STATUS.md) · [Цитирование](CITATION.cff) · [MIT](LICENSE)
+diff --git a/docs/SCIENTIFIC_STATUS.md b/docs/SCIENTIFIC_STATUS.md
+index a5369a4..00342f0 100644
+--- a/docs/SCIENTIFIC_STATUS.md
++++ b/docs/SCIENTIFIC_STATUS.md
+@@ -37,7 +37,7 @@ reduces to expansion-only heating. The switch is $C^3$ at zero. The code evolves
+ | [V5](../research_notes/LQC_CUSCUTON_V5_TURNAROUND_RU.md) | Scalar, radiation and matter transfer of $\zeta$ through the V4 turnaround; 11 nonlinear plane-symmetric runs with constraint monitoring | Classical, chosen initial data. Nonlinear runs contain the scalar only. |
+ | [V6](../research_notes/LQC_CUSCUTON_V6_FULL_CYCLE_RU.md) | Linear scalar, radiation and matter perturbations through up to three complete V4 cycles with reheating; tree-level vacuum amplitudes | Six wavenumbers up to $1000k_0$, perfect fluids, unit initial $\zeta$. No primordial spectrum, loops or nonlinear structure. |
+ | [V7](../research_notes/LQC_CUSCUTON_V7_ORIGIN_STRUCTURE_RU.md) | One-loop scalar estimates; vacuum spectrum of an added field; spherical collapse and halo abundance; low CMB multipoles | The added field, its damping and modulated couplings are assumed. $A_s$ and $n_s$ are calibrated. External baryon and halo fits. |
+-| [V8](../research_notes/LQC_CUSCUTON_V8_DATA_COMPARISON_RU.md) | Complete cycles at parameters fitted to Planck 2018, DESI DR2 and four supernova samples; matter growth, curvature and low multipoles; graviton mode functions | $c_{\rm de}$ and $x_s$ are fitted and $x_s$ is unexplained. PPF dark-energy perturbations in CAMB. Complete cycles only at $\delta_0=1$. |
++| [V8](../research_notes/LQC_CUSCUTON_V8_DATA_COMPARISON_RU.md) | Complete cycles at parameters fitted to Planck 2018, DESI DR2 and four supernova samples; matter growth, curvature and low multipoles; mode functions of gravitons and $\phi$ | $c_{\rm de}$ and $x_s$ are fitted and $x_s$ is unexplained. PPF dark-energy perturbations in CAMB. Complete cycles only at $\delta_0=1$. |
+ | [V9](../research_notes/LQC_CUSCUTON_V9_ACTION_POSTERIORS_RU.md) | Minisuperspace variation and reconstructed $U(\Psi)$; linear cuscuton constraint; V6 growth against a patched CLASS; $w(z)$ over recorded posteriors | $U$ is reconstructed, not predicted. Posteriors for two fixed $\delta_0$ with stated flat priors; no Bayesian evidence. |
+ 
+ ### Background calibration
+@@ -85,9 +85,9 @@ In the nonlinear problem the lapse obeys $(D^2-M^2)N=3\dot H-\tfrac32\mu^2\dot\P
+ 
+ On constant-$\Psi$ slices the cuscuton enters the action only as functions of time, and $[u,z]=i\hbar\dot\phi/[2a^3(K+3Y)]$. Vacuum modes reach $H=0$ with amplitudes set by $\sqrt\hbar\,\dot\phi$, independent of $\delta_0$ in the short-wave limit. Tensor fluctuations reach unity at $k/a\simeq2.2M_{\rm Pl}$. This tree-level estimate shows no additional low cutoff; it does not address loops. The present Hubble scale had $k/a=0.033M_{\rm Pl}$ at the previous bounce, and modes with $k>30k_0$ exceeded $M_{\rm Pl}$. Observable fluctuations therefore cannot be followed classically through many earlier cycles.
+ 
+-**V7: loops, spectrum source and structure.** In dimensional regularization the scalar one-loop terms stay below $10^{-8}$ of the background energy. Power divergences and graviton or cuscuton loops are excluded. The spectrum requires an extension: a field with kinetic factor $e^{2b}\propto|V_{\rm trough}|^{1+\delta}$, modulated reheating and damping. Its vacuum spectrum has $n_s=0.986$ at $\delta=0$ and 0.965 at $\delta=0.0107$. Direct background runs give $\zeta=g\chi/4$, so $A_s$ fixes $g=0.357$. Equal modulation of both couplings would create a matter entropy mode as large as $\zeta$; $c_m\propto c_r^{3/4}$ avoids it. Without damping, old modes grow by $e^{226}$ or more at the reset; with the assumed damping they fall by $e^{928}$–$e^{931}$ for $k/k_0=0.01$–$10^4$, which reaches about $300M_{\rm Pl}$ at the previous bounce. This is the classical amplitude only; the damping noise and its microphysics are not computed. The shifted freeze-out of $\phi$ also raises superhorizon $\zeta$ threefold by today. Evolving this perturbation directly changes the CMB quadrupole by 23% and the octopole by 8%, with under 1% at $\ell=10$. A simple likelihood for Planck TT at $\ell=2$–10 gives $\Delta\chi^2=0.78$ against the modulation: neither excluded nor favoured. Recombination is instantaneous and polarization is omitted. With calibrated input, $\sigma_8=0.834$ after an external baryon correction, and the spherical threshold is 1.675 today and 1.686 at $z=3$.
++**V7: loops, spectrum source and structure.** In dimensional regularization the scalar one-loop terms stay below $10^{-8}$ of the background energy. Power divergences and graviton or cuscuton loops are excluded. The spectrum requires an extension: a field with kinetic factor $e^{2b}\propto|V_{\rm trough}|^{1+\delta}$, modulated reheating and damping. The factor is brought to 1 smoothly over $38<\phi<40$. With the kink of the first release the quanta of this field would give $\Delta N_{\rm eff}=0.33$ up to $k/a=32E_b^2/M_{\rm Pl}$ at the bounce and more beyond; smoothed they give 0.009, while $\delta$, $g$ and the spectrum do not change. The width was chosen after this problem was found. Its vacuum spectrum has $n_s=0.986$ at $\delta=0$ and 0.965 at $\delta=0.0107$. Direct background runs give $\zeta=g\chi/4$, so $A_s$ fixes $g=0.357$. Equal modulation of both couplings would create a matter entropy mode as large as $\zeta$; $c_m\propto c_r^{3/4}$ avoids it. Without damping, old modes grow by $e^{226}$ or more at the reset; with the assumed damping they fall by $e^{928}$–$e^{931}$ for $k/k_0=0.01$–$10^4$, which reaches about $300M_{\rm Pl}$ at the previous bounce. This is the classical amplitude only; the damping noise and its microphysics are not computed. The shifted freeze-out of $\phi$ also raises superhorizon $\zeta$ threefold by today. Evolving this perturbation directly changes the CMB quadrupole by 23% and the octopole by 8%, with under 1% at $\ell=10$. A simple likelihood for Planck TT at $\ell=2$–10 gives $\Delta\chi^2=0.78$ against the modulation: neither excluded nor favoured. Recombination is instantaneous and polarization is omitted. With calibrated input, $\sigma_8=0.834$ after an external baryon correction, and the spherical threshold is 1.675 today and 1.686 at $z=3$.
+ 
+-**V8: strong screening and gravitons.** A standard Friedmann equation would assign dark energy the density $\dot\phi^2/2+V-2\delta_0x_s(1-e^{-x/x_s})$. For $x_s\sim x_0$ the last term shrinks today, so the inferred $w$ crosses −1 at $z=0.34$–0.55 although every component has $\rho+p>0$. At the five fitted points the complete cycle returns to its bounce phase within $10^{-6}$, with the turnaround 520–611 Gyr ahead instead of 1379. On small scales ($k=300k_0$) matter growth equals that of constant $G$ on the same background within $2\times10^{-5}$; at $3k_0$ it is about 6% larger on the slices used there, but 1.6% smaller for the comoving contrast (V9). The V7 modulated source raises the quadrupole to 2178–2990 μK², worse than the adiabatic mode by $\Delta\chi^2=3.4$–5.4. Graviton modes evolved from the contracting vacuum by two methods, started and read out at $k/(a|H|)=3000$, agree within 0.14% wherever the occupation exceeds 0.01 (3.3% in the tail) and give $\Delta N_{\rm eff}=0.0077\,(3\times10^{-8}/c_{\Gamma,r})$, the two integrals differing by 0.09%. The earlier depth of 100 left 2–3% errors at long waves, and the methods had been compared at two points only.
++**V8: strong screening and gravitons.** A standard Friedmann equation would assign dark energy the density $\dot\phi^2/2+V-2\delta_0x_s(1-e^{-x/x_s})$. For $x_s\sim x_0$ the last term shrinks today, so the inferred $w$ crosses −1 at $z=0.34$–0.55 although every component except the cuscuton has $\rho+p>0$ (the cuscuton has $\rho+p=-\dot\Psi<0$). At the five fitted points the complete cycle returns to its bounce phase within $10^{-6}$, with the turnaround 520–611 Gyr ahead instead of 1379. On small scales ($k=300k_0$) matter growth equals that of constant $G$ on the same background within $2\times10^{-5}$; at $3k_0$ it is about 6% larger on the slices used there, but 1.6% smaller for the comoving contrast (V9). The V7 modulated source raises the quadrupole to 2178–2990 μK², worse than the adiabatic mode by $\Delta\chi^2=3.4$–5.4. Graviton modes evolved from the contracting vacuum by two methods, started and read out at $k/(a|H|)=3000$, agree within 0.14% wherever the occupation exceeds 0.01 (3.3% in the tail) and give $\Delta N_{\rm eff}=0.0077\,(3\times10^{-8}/c_{\Gamma,r})$, the two integrals differing by 0.09%. The earlier depth of 100 left 2–3% errors at long waves, and the methods had been compared at two points only. Quanta of $\phi$ itself are made where the field crosses the trough near the bounce. The gauge-invariant pair with the cuscuton constraint gives $\Delta N_{\rm eff}=0.305\,(3\times10^{-8}/c_{\Gamma,r})$. The comoving $\zeta$ equation with the V1 coefficients agrees within $10^{-5}$, a doubled start depth changes the result by less than 0.1%, and a plain test field gives 0.296. The reheating source removes $1.6\times10^{-7}$ of their energy, and they are taken as unthermalized. The benchmark total is 0.312, slightly above the threshold 0.3; the ACT DR6 2σ limit is 0.076. The backreaction of this 11% addition to the thermal radiation on $z_{\rm eq}$ and $T_{\rm reh}$ is not included.
+ 
+ **V9: action and perturbations.** Varying $R/2-(\partial\phi)^2/2-V-\mu^2\sqrt{2X_\Psi}-U(\Psi)$ with $\dot\Psi>0$ gives $3H^2=\rho+U$, $U_\Psi=3H$ and $2\dot H=-(\rho+p)+\dot\Psi$ (with $\mu^2$ absorbed in $\Psi$). The screened bounce law follows from $U=-x^2-2\delta_0x_s(1-e^{-x/x_s})$ with $\Psi$ increasing through bounce and turnaround. The first V9 release wrote $+\mu^2\sqrt{2X_\Psi}$ with a decreasing $\Psi$; on the solution that action gives $2\dot H=-3(\rho+p)$ at the bounce instead of $+(\rho+p)$. Only the minus branch violates the null energy condition, as in [Quintin and Yoshida](https://arxiv.org/pdf/1911.06040#page=5), Eq. (17); V1–V8 always used it, so no number changes. The Raychaudhuri equation is now checked on the whole cycle. Any monotonic law can be obtained in this way. The linear constraint $\delta\Psi/\dot\Psi=-(\dot h/2)/(k^2/a^2-3\dot H)$ in synchronous gauge agrees with [Afshordi et al.](https://arxiv.org/abs/astro-ph/0702002). Solved in CLASS, comoving matter growth and the potential agree with the independent V6 system within $7\times10^{-4}$ for $k/k_0=1$–30. The PPF potential differs by 6–10% at $k\le3k_0$, and the PPF quadrupole is 15% higher.
+ 
+@@ -98,8 +98,8 @@ The canonical transfer preserves its determinant within tolerance, yet can have
+ - **Scalar amplitude and tilt.** The slope ratio is calibrated with reference to [Planck VI](https://arxiv.org/abs/1807.06209). The V2 box spans only $\ln(0.025/0.003)=2.12$ in log wavenumber. Conversion uses a one-way large-scale curvature source, not all finite-$k$ metric gradients; see [Gordon et al.](https://arxiv.org/pdf/astro-ph/0009131#page=5). For finite $k$ the condition $k\ll a|H|$ cannot hold at $H=0$.
+ - **CMB pivot.** Keep $k/a_b$ invariant when changing comoving coordinates. The scale labelled $H_b$ in the analytic formulas is $E_b^2/(\sqrt{12}M_{\rm Pl})$, not $H$ at the bounce. V2 and V3 use $k=0.0097428772$ with $a_b=0.414773$. At fixed thermal inputs a 57.519 e-fold power-law continuation gives $r_{\rm CMB}=9.77\times10^{-59}$ at $q=0.35\pi$ and $2.28\times10^{-59}$ at $0.45\pi$. The V4 grid uses $k=0.01$, its own $a_b$ per row and a fixed assumed $n_s=0.965$. The inferred energy scales are not iterated into a new thermal history. V1c's pre-conversion $P_t/P_{\delta\sigma}$ is not the tensor-to-curvature ratio constrained by [BICEP/Keck](https://arxiv.org/abs/2110.00483).
+ - **Local non-Gaussianity.** Ten of 12 points satisfy the one-dimensional filter $\lvert f_{\rm NL}+0.9\rvert\le10.2$ based on [Planck IX](https://arxiv.org/abs/1905.05697). The two exceptions are $(6,1.2)$ and $(8,1.2)$. The range at $A_{\rm turn}\le0.8$ is [−6.807, +5.672]. A $\delta N$ estimate is not a full bispectrum.
+-- **GW energy.** *Superseded by V8:* the direct calculation gives 205 times the energy below, so $\Delta N_{\rm eff}<0.3$ requires $T_{\rm reh}>2.7\times10^9$ GeV. [ACT DR6](https://arxiv.org/abs/2503.14454) at 2σ requires $7.4\times10^9$ GeV. V4 remains as a conditional estimate. The [BBN integral](https://arxiv.org/pdf/gr-qc/9909001#page=44) is evaluated for a postulated broken power law, not the V2 tensor spectrum. At fixed normalization, changing the high-frequency exponent from 3 to 1 shifts the lower temperature estimate from $4.91\times10^7$ to $1.12\times10^8$ GeV. The upper estimate $8.73\times10^{10}$ GeV assumes a fixed peak scaling and $T_{\rm peak}<0.2M_*$. A point with $T_{\rm reh}=5.14\times10^7$ GeV has no matter era despite passing the first temperature filter. The adopted $M_*$ ceiling is an external assumption, not derived from pulsar data here.
+-- **Refitted couplings.** The fixed-input scan can retain the calibration only at the benchmark by construction. Refitting $V_{\rm DE}$ and $f_{\rm mat}$ at 11 couplings gives nine passing cycles for $3\times10^{-11}\le c_{\Gamma,r}\le8\times10^{-8}$, or $T_{\rm reh}=2.33\times10^8$–$8.65\times10^{10}$ GeV. They pass the postulated GW estimate for both exponents; with the V8 spectrum the three weakest, up to $3\times10^{-10}$, fail and six remain. The upper edge lies between $8\times10^{-8}$ and $9\times10^{-8}$ from the measured peak. At $10^{-11}$ the field freezes too far past the potential crest ($\phi\bmod P\simeq31.3$): five amplitudes from $10^{-112}$ to $10^{-104}$ give no $\Omega_\phi=0.69$ epoch. $E_b$, $c_{\rm de}$ and the screening ratio stay fixed, and $(w_0,w_a)$, down to $(-0.846,-0.213)$ at the weak end, are not filtered against data.
++- **GW energy.** *Superseded by V8:* the direct calculation gives 205 times the energy below, so gravitons alone require $T_{\rm reh}>2.7\times10^9$ GeV for $\Delta N_{\rm eff}<0.3$. With the quanta of $\phi$ the bound is $4.3\times10^{10}$ GeV, just above the benchmark. [ACT DR6](https://arxiv.org/abs/2503.14454) at 2σ requires $1.2\times10^{11}$ GeV ($7.4\times10^9$ GeV for gravitons alone), beyond the peak-temperature edge of the refitted scan. V4 remains as a conditional estimate. The [BBN integral](https://arxiv.org/pdf/gr-qc/9909001#page=44) is evaluated for a postulated broken power law, not the V2 tensor spectrum. At fixed normalization, changing the high-frequency exponent from 3 to 1 shifts the lower temperature estimate from $4.91\times10^7$ to $1.12\times10^8$ GeV. The upper estimate $8.73\times10^{10}$ GeV assumes a fixed peak scaling and $T_{\rm peak}<0.2M_*$. A point with $T_{\rm reh}=5.14\times10^7$ GeV has no matter era despite passing the first temperature filter. The adopted $M_*$ ceiling is an external assumption, not derived from pulsar data here.
++- **Refitted couplings.** The fixed-input scan can retain the calibration only at the benchmark by construction. Refitting $V_{\rm DE}$ and $f_{\rm mat}$ at 11 couplings gives nine passing cycles for $3\times10^{-11}\le c_{\Gamma,r}\le8\times10^{-8}$, or $T_{\rm reh}=2.33\times10^8$–$8.65\times10^{10}$ GeV. They pass the postulated GW estimate for both exponents; with the V8 gravitons and $\phi$ quanta only $7\times10^{-8}$ and $8\times10^{-8}$ remain ($\Delta N_{\rm eff}=0.134$ and 0.117), and none meets the ACT 2σ limit. A separate calculation outside this repository re-solved the cycle at other $E_b$ and found $\Delta N_{\rm eff}<0.076$ together with the V4 criteria and $g\le1$ for $E_b=1.33$–$1.86\times10^{16}$ GeV and $c_{\Gamma,r}=6.5\times10^{-8}$–$1.6\times10^{-7}$; for example, 0.027 at $1.6\times10^{16}$ GeV and $1.0\times10^{-7}$. The benchmark is not moved here. The upper edge lies between $8\times10^{-8}$ and $9\times10^{-8}$ from the measured peak. At $10^{-11}$ the field freezes too far past the potential crest ($\phi\bmod P\simeq31.3$): five amplitudes from $10^{-112}$ to $10^{-104}$ give no $\Omega_\phi=0.69$ epoch. $E_b$, $c_{\rm de}$ and the screening ratio stay fixed, and $(w_0,w_a)$, down to $(-0.846,-0.213)$ at the weak end, are not filtered against data.
+ - **Joint likelihood (V8).** Planck 2018 plik-lite, low-$\ell$ TT and lensing with a $\tau$ prior, DESI DR2 and four supernova samples, $\sum m_\nu=0.06$ eV. The V4 benchmark has $\Delta\chi^2=+1.8$ relative to ΛCDM for Planck + DESI. Strong screening at $\delta_0=1$ gives −10.2, and −4.6 (Pantheon+), −8.6 (DES-Dovekie), −14.6 (Union3) and −16.5 (DES 5-year) with supernovae, for two extra parameters. Free $w_0,w_a$ give −10.6, −9.8, −13.1, −16.2 and −20.2. For Pantheon+ the gain only balances the AIC penalty. The nominal 1.6–3.7σ use $\chi^2$ with two degrees of freedom, although LCDM is the boundary point $c_{\rm de}=x_s=0$ where Wilks' theorem need not hold ([Algeri et al.](https://arxiv.org/abs/1911.10237)); V9 checks them with toys. Neither accounts for the choice of model region after seeing the data, and the supernova samples overlap.
+ - **Posteriors (V9).** With the cuscuton and scalar perturbations solved in CLASS, $\Delta\chi^2$ at $\delta_0=1$ is −10.1, −4.6 (Pantheon+), −14.5 (Union3), −16.5 (DES 5-year) and −8.7 (DES-Dovekie). Median $x_s/x_0$ is 2.22, 0.41, 1.81, 1.46 and 1.20. About half of the Pantheon+ posterior has $x_s<0.5x_0$ and no meaningful crossing. At $\delta_0=0.3$ the crossing occurs in 88% of the Pantheon+ samples. These fractions depend on flat priors in $c_{\rm de}$ and $x_s$. All chains have $\hat R<1.001$; each posterior is corrected with 600 exact evaluations (400 for ΛCDM). Four further independent ensembles per case, two started at the ends of the $x_s$ range, agree with $\hat R\le1.0001$; only the flat Pantheon+ posterior at $\delta_0=1$ moves its median $x_s/x_0$ between 0.49 and 0.60. With 400 000 simulated LCDM data sets and linearly profiled nuisance parameters the likelihood ratio is slightly narrower than $\chi^2_2$ (99% point 8.3–8.7 instead of 9.2), giving 1.8–3.7σ at $\delta_0=1$ and 2.4–3.9σ when the better of the two $\delta_0$ is chosen. This relies on the emulator, which underestimates $\chi^2$ at the LCDM corner by 0.1–2.4, and does not include the post hoc choice of the model region.
+ - **Related work.** Ghost-free crossing of $w=-1$ with a non-dynamical field and fits to DESI DR2 exist for VCDM: [De Felice et al.](https://arxiv.org/abs/2611.17374), [Ladeira et al.](https://arxiv.org/abs/2601.02077). [Bazeia et al.](https://arxiv.org/abs/2501.14909) fit a cuscuton-like term at background level, and [Smith et al.](https://arxiv.org/abs/2611.01228) solve cuscuton perturbations in CLASS without a fit. We did not find a single law with bounce, turnaround and late crossing tested against the CMB; the search was not exhaustive.
+@@ -109,4 +109,4 @@ The canonical transfer preserves its determinant within tolerance, yet can have
+ 
+ The [runner](../verification/run_verification.py) checks ordered identities, mandatory tests, artifact structure and finite numbers. Integer counts, strings, booleans and types must match exactly. The default floating tolerance is 2% relative; only `zeta1_end` and `frac_time_cs2_negative` have nonzero absolute floors. Named numerical residuals have explicit upper bounds instead of relative comparisons to round-off noise. Runtime is not a performance target. Module-specific invariants can be much tighter. PNG hashes check provenance of the input JSON, not pixel equality across renderers.
+ 
+-A stronger physical claim would require a shared periodic two-field action, a microscopic origin for the V7 field, its damping and couplings, a reason for $x_s$ near the present density, the low-$\ell$ polarization likelihood, graviton and cuscuton loops, and nonlinear evolution beyond spherical or plane symmetry with fluids. Microphysical reheating and thermal history at each fitted scale remain open.
++A stronger physical claim would require a shared periodic two-field action, a microscopic origin for the V7 field, its damping and couplings, a benchmark that satisfies the radiation limits, a reason for $x_s$ near the present density, the low-$\ell$ polarization likelihood, graviton and cuscuton loops, and nonlinear evolution beyond spherical or plane symmetry with fluids. Microphysical reheating and thermal history at each fitted scale remain open.
+diff --git a/research_notes/LQC_CUSCUTON_V4_HOT_BIG_BANG_RU.md b/research_notes/LQC_CUSCUTON_V4_HOT_BIG_BANG_RU.md
+index 5f8d2e7..5e582cf 100644
+--- a/research_notes/LQC_CUSCUTON_V4_HOT_BIG_BANG_RU.md
++++ b/research_notes/LQC_CUSCUTON_V4_HOT_BIG_BANG_RU.md
+@@ -104,7 +104,7 @@ $$B=\frac{4.18\times10^{-5}}{24}\,0.39\,\frac{2}{\pi^2}
+ 
+ $$I=\int h^2\Omega_{\rm GW}\,d\ln f=B\left[\frac{1-e^{-pL}}{p}+\frac{e^{-pL}}2\right].$$
+ 
+-> **Исправлено в [V8](LQC_CUSCUTON_V8_DATA_COMPARISON_RU.md).** Прямой расчёт тензорных мод даёт энергию в 205 раз больше этой оценки. При том же пороге $\Delta N_{\rm eff}<0.3$ нужно $T_{\rm reh}>2.7\times10^9$ ГэВ. Числа $T_{\min}$ в этом разделе сохранены как условная оценка для заданного спектра.
++> **Исправлено в [V8](LQC_CUSCUTON_V8_DATA_COMPARISON_RU.md).** Прямой расчёт тензорных мод даёт энергию в 205 раз больше этой оценки. При том же пороге $\Delta N_{\rm eff}<0.3$ нужно $T_{\rm reh}>2.7\times10^9$ ГэВ, а с квантами самого $\phi$ — $4.3\times10^{10}$ ГэВ, чуть выше базовой точки. Числа $T_{\min}$ в этом разделе сохранены как условная оценка для заданного спектра.
+ 
+ Низкочастотная ветвь продолжена до нуля. Это **заданный спектр**, не перенос тензорных мод V2. На базовой точке при $p=3$ пик $B=6.318\times10^{-10}$, интеграл $I=2.106\times10^{-10}$, частота отсечки около 9.08 ГГц. Для [интегрального ограничения BBN](https://arxiv.org/pdf/gr-qc/9909001#page=44) принято $I<5.6\times10^{-6}\times0.3$. Верхняя граница получена из $\rho_{r,\rm peak}=\alpha_{\rm pk}\rho_{r,\rm reh}^{1/3}$ с фиксированным $\alpha_{\rm pk}=0.40999$ по пятому циклу, а не из повторного расчёта каждой точки.
+ 
+@@ -137,7 +137,7 @@ $$I=\int h^2\Omega_{\rm GW}\,d\ln f=B\left[\frac{1-e^{-pL}}{p}+\frac{e^{-pL}}2\r
+ | 9e-08 | 4.7078e-112 | 1.9188e-24 | 7.86 | 12.14 | 9.449e+10 | 1.581e+14 | -0.9383 | -0.0943 | нет |
+ | 1e-06 | 8.1165e-113 | 1.0510e-24 | 7.86 | 15.03 | 5.751e+11 | 2.887e+14 | -0.9500 | -0.0759 | нет |
+ 
+-По критериям V4 проходят **девять из 11 точек**; с прямым расчётом гравитонов из [V8](LQC_CUSCUTON_V8_DATA_COMPARISON_RU.md) остаются **шесть**, от $c_{\Gamma,r}=10^{-9}$ до $8\times10^{-8}$. У девяти $T_{\rm reh}$ от $2.33\times10^8$ до $8.65\times10^{10}$ ГэВ, около 2.57 декады. Верхний край между $8\times10^{-8}$ и $9\times10^{-8}$ задаёт пиковая температура. При $c_{\Gamma,r}=10^{-11}$ поле застывает около $\phi\bmod P\simeq31.3$, далеко за вершиной потенциала. Для пяти амплитуд от $10^{-112}$ до $10^{-104}$ при $f_{\rm mat}$ соседней точки эпоха $\Omega_\phi=0.69$ не наступает. Значит, нижний край лежит между $10^{-11}$ и $3\times10^{-11}$ в пределах этой пробы. Промежутки между точками не проверялись, $w_0,w_a$ с наблюдениями не сравнивались.
++По критериям V4 проходят **девять из 11 точек**; с прямым расчётом гравитонов и квантов $\phi$ из [V8](LQC_CUSCUTON_V8_DATA_COMPARISON_RU.md) при $\Delta N_{\rm eff}<0.3$ остаются **две**, $c_{\Gamma,r}=7\times10^{-8}$ и $8\times10^{-8}$; базовая точка порог немного превышает. У девяти $T_{\rm reh}$ от $2.33\times10^8$ до $8.65\times10^{10}$ ГэВ, около 2.57 декады. Верхний край между $8\times10^{-8}$ и $9\times10^{-8}$ задаёт пиковая температура. При $c_{\Gamma,r}=10^{-11}$ поле застывает около $\phi\bmod P\simeq31.3$, далеко за вершиной потенциала. Для пяти амплитуд от $10^{-112}$ до $10^{-104}$ при $f_{\rm mat}$ соседней точки эпоха $\Omega_\phi=0.69$ не наступает. Значит, нижний край лежит между $10^{-11}$ и $3\times10^{-11}$ в пределах этой пробы. Промежутки между точками не проверялись, $w_0,w_a$ с наблюдениями не сравнивались.
+ 
+ ## 5. Двухполевая сетка: все 12 точек
+ 
+diff --git a/research_notes/LQC_CUSCUTON_V7_ORIGIN_STRUCTURE_RU.md b/research_notes/LQC_CUSCUTON_V7_ORIGIN_STRUCTURE_RU.md
+index 4097029..a8cb11b 100644
+--- a/research_notes/LQC_CUSCUTON_V7_ORIGIN_STRUCTURE_RU.md
++++ b/research_notes/LQC_CUSCUTON_V7_ORIGIN_STRUCTURE_RU.md
+@@ -13,14 +13,14 @@
+ | Поправка Коулмена — Вайнберга от $V''$ | $6.1\times10^{-9}$ |
+ | Петлевой фактор $\hbar V^{(4)}/16\pi^2$ | $5.7\times10^{-9}$ |
+ | Оценка членов с кривизной | $2.0\times10^{-10}$ |
+-| Петля $\chi$ | $6.3\times10^{-9}$ |
+-| Скорость изменения $b$ к пределу его связи | $3.0\times10^{-4}$ |
++| Петля $\chi$ | $8.2\times10^{-10}$ |
++| Скорость изменения $b$ к пределу его связи | $9.3\times10^{-5}$ |
+ 
+ Степенные расходимости, то есть проблема космологической постоянной, тяжёлые поля, петли гравитонов и кускутона сюда не входят.
+ 
+ ## 2. Источник спектра
+ 
+-**Поле.** Добавлен член $-\tfrac12e^{2b(\phi)}(\partial\chi)^2$. Во время сжатия $e^{2b}\propto|V_{\rm trough}|^{1+\delta}$, после отскока $b=0$. При $\chi=0$ фон V4 не меняется.
++**Поле.** Добавлен член $-\tfrac12e^{2b(\phi)}(\partial\chi)^2$. Во время сжатия $e^{2b}\propto|V_{\rm trough}|^{1+\delta}$, после отскока $b=0$. На последних двух единицах поля, $38<\phi<40$, $b$ плавно сводится к нулю вместе с двумя производными. При $\chi=0$ фон V4 не меняется.
+ 
+ - **Без настройки наклона** ($\delta=0$) получается $n_s=0.986$: небольшой красный наклон даёт сама форма ямы V4.
+ - **Для $n_s=0.965$** нужно $\delta=0.0107$. Бег наклона $-2.6\times10^{-4}$.
+@@ -28,11 +28,12 @@
+ 
+ **Переход в кривизну.** Используется известный механизм [модулированного разогрева](https://arxiv.org/abs/astro-ph/0303591): $c_r=c(1+g\chi)$. Прямой расчёт фона даёт $dN/d\ln c_r=0.2500$, поэтому $\zeta=g\chi/4$. Для $A_s=2.1\times10^{-9}$ требуется $g=0.357$. Локальная негауссовость $f_{\rm NL}=-10/3$ при линейной связи и 0 при экспоненциальной; обе совместимы с $-0.9\pm5.1$ из [Planck IX](https://arxiv.org/abs/1905.05697).
+ 
+-**Три ограничения.**
++**Четыре ограничения.**
+ 
+ 1. **Материя.** Если связь материи меняется так же, как связь излучения, возникает энтропийная мода той же величины, что $\zeta$. Поэтому нужно $c_m\propto c_r^{3/4}$, то есть постоянное отношение материи к энтропии излучения.
+-2. **Тёмная энергия.** Модуляция сдвигает точку заморозки $\phi$. При сегодняшней плотности отклик равен 0.755 вместо 0.250: кривизна на сверхгоризонтных масштабах растёт втрое. Сверка с реликтовым излучением дана в разделе 4.
++2. **Тёмная энергия.** Модуляция сдвигает точку заморозки $\phi$. Сегодня отклик равен 0.750 вместо 0.250 (прямой линейный расчёт, раздел 4; конечная разность фона с шагом 0.1 при плотности на 0.2% ниже сегодняшней даёт 0.755): кривизна на сверхгоризонтных масштабах растёт втрое. Сверка с реликтовым излучением дана в разделе 4.
+ 3. **Сброс.** Перед новым циклом $b$ надо вернуть к малому значению. Без затухания амплитуда старых мод к развороту растёт в $e^{226}$–$e^{235}$ раз. При массе и скорости затухания $30H_0$ в интервале $24<\phi<33$ она падает в $e^{928}$–$e^{931}$ раз для $k/k_0=0.01$–$10^4$; множитель почти не зависит от $k$, потому что трение не зависит от длины волны. По V6 при прошлом отскоке $k/a=M_{\rm Pl}$ соответствует $k\simeq30k_0$, так что рассчитанные волны доходят примерно до $300M_{\rm Pl}$ на том отскоке. Это стирание **классической амплитуды** в уравнении поля, которое на таких масштабах уже не обосновано; более короткие волны не рассчитаны. Кроме того, затухание по теореме о флуктуациях и диссипации должно сопровождаться шумом, который сам создаёт новые возмущения $\chi$; он не рассчитан. Поэтому утверждение, что история прошлого цикла стирается, остаётся условным. Микрофизика затухания не выведена.
++4. **Лишнее излучение.** Сжатие и отскок рождают кванты самого $\chi$. После отскока поле безмассово, затухание включается только при $\phi>24$, то есть позже сегодняшнего дня. Поэтому эти кванты доживают как излучение: $\Delta N_{\rm eff}=0.009$ при $c_{\Gamma,r}=3\times10^{-8}$. Два метода, как для гравитонов в [V8](LQC_CUSCUTON_V8_DATA_COMPARISON_RU.md), дают одно и то же в пределах 0.05%. В первой версии V7 у $e^{2b}$ был излом при $\phi=40$. С ним получается 0.33 для волн до $k/a=32E_b^2/M_{\rm Pl}$, и ответ растёт с верхним пределом. Сглаживание выбрано уже после того, как это обнаружилось. На $\delta$, $g$, $n_s$ и $A_s$ оно не влияет: их подгонка повторена и дала те же числа. Кванты самого $\phi$ дают намного больше, см. V8.
+ 
+ ## 3. Материя и гало
+ 
+diff --git a/research_notes/LQC_CUSCUTON_V8_DATA_COMPARISON_RU.md b/research_notes/LQC_CUSCUTON_V8_DATA_COMPARISON_RU.md
+index 70e27df..cb17983 100644
+--- a/research_notes/LQC_CUSCUTON_V8_DATA_COMPARISON_RU.md
++++ b/research_notes/LQC_CUSCUTON_V8_DATA_COMPARISON_RU.md
+@@ -1,10 +1,10 @@
+-# V8. Сильное экранирование сегодня, сверка с данными и реликтовые гравитоны
++# V8. Сильное экранирование сегодня, сверка с данными, реликтовые гравитоны и кванты $\phi$
+ 
+ [Скрипт](../verification/research_lqc_cuscuton_v8_data_comparison.py) · [JSON](../verification/research_lqc_cuscuton_v8_data_comparison.json) · [Подгонка к данным](../verification/likelihood/README.md) · [Фон V4](LQC_CUSCUTON_V4_HOT_BIG_BANG_RU.md) · [Полный цикл V6](LQC_CUSCUTON_V6_FULL_CYCLE_RU.md)
+ 
+ **Продолжение: [V9](LQC_CUSCUTON_V9_ACTION_POSTERIORS_RU.md)** — уравнения кускутона вместо PPF, полные погрешности и сравнение с литературой.
+ 
+-**Итог.** Если масштаб экранирования $x_s$ близок к сегодняшней плотности, эффективная тёмная энергия пересекает $w=-1$ без поля с отрицательной кинетической энергией. С Planck 2018 и DESI DR2 такой вариант лучше ΛCDM на $\Delta\chi^2=-10.2$ при двух подобранных параметрах. Со сверхновыми выигрыш зависит от выборки: от $-4.6$ до $-16.5$. Это намёк, а не обнаружение: значение $x_s$ модель не объясняет. Второй результат исправляет V4: прямой расчёт даёт в 205 раз больше энергии гравитационных волн, чем принятый там спектр.
++**Итог.** Если масштаб экранирования $x_s$ близок к сегодняшней плотности, эффективная тёмная энергия пересекает $w=-1$ без поля с отрицательной кинетической энергией. С Planck 2018 и DESI DR2 такой вариант лучше ΛCDM на $\Delta\chi^2=-10.2$ при двух подобранных параметрах. Со сверхновыми выигрыш зависит от выборки: от $-4.6$ до $-16.5$. Это намёк, а не обнаружение: значение $x_s$ модель не объясняет. Второй результат исправляет V4: прямой расчёт даёт в 205 раз больше энергии гравитационных волн, чем принятый там спектр. Третий: кванты самого $\phi$, рождённые у отскока, несут ещё в 40 раз больше энергии. Базовая точка V4 с ними **немного превышает** порог $\Delta N_{\rm eff}=0.3$.
+ 
+ ## 1. Откуда берётся $w<-1$
+ 
+@@ -12,7 +12,7 @@
+ 
+ $$\rho_{\rm de}=\tfrac12\dot\phi^2+V-2\delta_0x_s\left(1-e^{-x/x_s}\right).$$
+ 
+-Вычитаемый член уменьшается вместе с $H$. Поэтому $\rho_{\rm de}$ может расти, хотя само поле энергию только теряет, а $\rho+p>0$ для каждой компоненты. При $x_s=10^{-3}x_0$, как в V4, этот эффект ничтожен и $w>-1$. При $x_s\sim x_0$ он заметен как раз сегодня.
++Вычитаемый член уменьшается вместе с $H$. Поэтому $\rho_{\rm de}$ может расти, хотя само поле энергию только теряет, а $\rho+p>0$ для каждой компоненты, кроме кускутона (у него $\rho+p=-\dot\Psi<0$). При $x_s=10^{-3}x_0$, как в V4, этот эффект ничтожен и $w>-1$. При $x_s\sim x_0$ он заметен как раз сегодня.
+ 
+ Параметры наилучшей подгонки подставлены в полный цикл V4–V7. Решение от застывшего поля и полный цикл от отскока дают $w(z)$ с расхождением меньше 0.02.
+ 
+@@ -58,28 +58,42 @@ Planck 2018: plik-lite, TT при $\ell<30$, линзирование; поля
+ 
+ Сама подгонка требует CAMB и внешних таблиц, поэтому в CI не запускается. V8 читает её результат из [JSON](../verification/data/v8_likelihood_fits.json) и заново проверяет фон, цикл и возмущения.
+ 
+-## 4. Гравитационные волны: исправление V4
++## 4. Гравитационные волны и кванты $\phi$: исправление V4
+ 
+ В V4 спектр гравитационных волн был **задан**. Здесь тензорные моды проведены от вакуума через сжатие, отскок и эпоху кинетической энергии. Максимум спектра приходится на $k/a\simeq1.3E_b^2/M_{\rm Pl}$ у отскока. Два метода, разложение Боголюбова и прямое уравнение для $h$, сравниваются во всех 44 точках сетки. Начало и конец расчёта — при $k/(a|H|)=3000$. Там, где число гравитонов больше 0.01, методы расходятся не более чем на 0.14%, в хвосте спектра — до 3.3%; $\Delta N_{\rm eff}$ отличается на 0.09%. Прежде расчёт начинался при $k/(a|H|)=100$: это давало расхождения 2–3% на длинных волнах и до 80% в хвосте, а сравнение было сделано только в двух точках.
+ 
+-$$\Delta N_{\rm eff}=0.0077\;\frac{3\times10^{-8}}{c_{\Gamma,r}}.$$
++$$\Delta N_{\rm eff}^{\rm GW}=0.0077\;\frac{3\times10^{-8}}{c_{\Gamma,r}}.$$
+ 
+-| $c_{\Gamma,r}$ | $T_{\rm reh}$, ГэВ | $\Delta N_{\rm eff}$ | V4, $p=3$ | $\Delta N_{\rm eff}<0.3$ |
+-|---:|---:|---:|---:|:---:|
+-| 3e-11 | 2.33e8 | 7.7 | 0.038 | нет |
+-| 1e-10 | 5.75e8 | 2.3 | 0.011 | нет |
+-| 3e-10 | 1.31e9 | 0.77 | 0.0038 | нет |
+-| 1e-9 | 3.23e9 | 0.23 | 0.0011 | да |
+-| 3e-9 | 7.37e9 | 0.077 | 3.8e-4 | да |
+-| 1e-8 | 1.82e10 | 0.023 | 1.1e-4 | да |
+-| 3e-8 | 4.15e10 | 0.0077 | 3.8e-5 | да |
+-| 8e-8 | 8.65e10 | 0.0029 | 1.4e-5 | да |
++**Кванты $\phi$.** Поле быстро проходит яму потенциала перед отскоком и рождает собственные волны. Они проведены от вакуума через сжатие и отскок на том же фоне. Максимум энергии приходится на $k/a\simeq2.7E_b^2/M_{\rm Pl}$ у отскока.
+ 
+-- По прежнему порогу V4 проходят **шесть вариантов разогрева, а не девять**: нужно $T_{\rm reh}>2.7\times10^9$ ГэВ, а не $4.9\times10^7$.
+-- По [ACT DR6](https://arxiv.org/abs/2503.14454), $N_{\rm eff}=2.86\pm0.13$, граница 2σ выше: $7.4\times10^9$ ГэВ. Вариант $10^{-9}$ отклоняется на 3.2σ, $3\times10^{-9}$ — на 2.0σ. Само стандартное значение 3.044 отличается от ACT на 1.4σ.
+-- Базовый вариант $3\times10^{-8}$ проходит с запасом.
++- **Основной метод.** Калибровочно-инвариантная пара $(u,z)$ с уравнением кускутона, как в V6. Результат 0.305.
++- **Контроль.** Уравнение для сопутствующей кривизны $\zeta$ с коэффициентами $Q_s$ и $c_s^2$ из V1 даёт то же с точностью $10^{-5}$. Начало и конец расчёта у двух методов общие.
++- **Глубина старта.** Удвоение $k/a$ на старте и в конце меняет ответ меньше чем на 0.1%.
++- **Приближение.** Пробное поле без возмущений метрики и кускутона даёт 0.296.
+ 
+-Операторы V2 и обратное влияние гравитонов на фон не учтены. Для вариантов с $\Delta N_{\rm eff}\gtrsim1$ такое влияние уже существенно, так что числа там показывают только непригодность варианта.
++$$\Delta N_{\rm eff}^{\phi}=0.305\;\frac{3\times10^{-8}}{c_{\Gamma,r}}.$$
++
++После отскока поле почти безмассово, источник разогрева забирает у волн $1.6\times10^{-7}$ энергии. Поэтому они доживают как лишнее излучение. Термализация не рассчитана, принято, что её нет.
++
++| $c_{\Gamma,r}$ | $T_{\rm reh}$, ГэВ | Гравитоны | Кванты $\phi$ | Сумма | V4, $p=3$ | Сумма $<0.3$ |
++|---:|---:|---:|---:|---:|---:|:---:|
++| 3e-11 | 2.33e8 | 7.7 | 305 | 312 | 0.038 | нет |
++| 1e-10 | 5.75e8 | 2.3 | 91 | 94 | 0.011 | нет |
++| 3e-10 | 1.31e9 | 0.77 | 30 | 31 | 0.0038 | нет |
++| 1e-9 | 3.23e9 | 0.23 | 9.1 | 9.4 | 0.0011 | нет |
++| 3e-9 | 7.37e9 | 0.077 | 3.0 | 3.1 | 3.8e-4 | нет |
++| 1e-8 | 1.82e10 | 0.023 | 0.91 | 0.94 | 1.1e-4 | нет |
++| **3e-8** | 4.15e10 | 0.0077 | 0.305 | **0.312** | 3.8e-5 | **нет** |
++| 7e-8 | 7.83e10 | 0.0033 | 0.131 | 0.134 | 1.6e-5 | да |
++| 8e-8 | 8.65e10 | 0.0029 | 0.114 | 0.117 | 1.4e-5 | да |
++
++- **Базовый вариант $3\times10^{-8}$ порог 0.3 немного превышает:** 0.312, на 4%. С пробным полем вышло бы 0.303, тоже выше.
++- По прежнему порогу V4 проходят **два варианта разогрева из девяти**, $7\times10^{-8}$ и $8\times10^{-8}$. Нужно $T_{\rm reh}>4.3\times10^{10}$ ГэВ. С одними гравитонами проходили бы шесть, при $T_{\rm reh}>2.7\times10^9$ ГэВ.
++- По [ACT DR6](https://arxiv.org/abs/2503.14454), $N_{\rm eff}=2.86\pm0.13$, то есть $\Delta N_{\rm eff}<0.076$ на уровне 2σ. Для этого нужно $T_{\rm reh}>1.2\times10^{11}$ ГэВ, выше края по пиковой температуре. **Не проходит ни один вариант:** базовый отклоняется на 3.8σ, $8\times10^{-8}$ на 2.3σ. Само стандартное значение 3.044 отличается от ACT на 1.4σ.
++- Поле $\chi$ из [V7](LQC_CUSCUTON_V7_ORIGIN_STRUCTURE_RU.md) добавило бы ещё 0.009 в базовой точке. В таблицу оно не входит: это расширение модели.
++- **Базовая точка здесь не меняется.** Отдельный расчёт вне этого репозитория решил цикл заново при других $E_b$. Он даёт $\Delta N_{\rm eff}<0.076$ вместе с критериями V4 и $g\le1$ при $E_b=1.33$–$1.86\times10^{16}$ ГэВ и $c_{\Gamma,r}=6.5\times10^{-8}$–$1.6\times10^{-7}$, например 0.027 при $1.6\times10^{16}$ ГэВ и $1.0\times10^{-7}$.
++
++Операторы V2 и обратное влияние гравитонов и квантов $\phi$ на фон не учтены. В базовой точке кванты добавляют 11% к тепловому излучению, а $z_{\rm eq}$ и $T_{\rm reh}$ подогнаны без них. Для вариантов с $\Delta N_{\rm eff}\gtrsim1$ такое влияние уже существенно, так что числа там показывают только непригодность варианта. Кванты не следуют за модуляцией разогрева из V7, поэтому с тем источником спектра они несли бы изокривизну; здесь она не рассчитана.
+ 
+ ## 5. Что не доказано
+ 
+diff --git a/verification/cuscuton_common.py b/verification/cuscuton_common.py
+index 4149f2d..e321566 100644
+--- a/verification/cuscuton_common.py
++++ b/verification/cuscuton_common.py
+@@ -13,7 +13,7 @@ import numpy as np
+ ALPHA_SQRT = math.sqrt(3.0 / 4.0)
+ M_PL_GEV = 2.435e18
+ A_S_PLANCK = 2.10e-9
+-M_STAR_MAX_GEV = math.sqrt(1e-7) * M_PL_GEV  # 7.70014e14 GeV from pulsar alpha_H < 1e-7
++M_STAR_MAX_GEV = math.sqrt(1e-7) * M_PL_GEV  # 7.70014e14 GeV from the adopted external limit alpha_H < 1e-7
+ RHO_DE_OBS_GEV4 = (2.25e-12) ** 4  # 2.56289e-47 GeV^4 observed dark-energy density
+ E_B_BENCH_GEV = 2.20e16
+ # Radiation temperature at Omega_r=1/2 in the V4 benchmark; checked by V4.
+diff --git a/verification/registry.json b/verification/registry.json
+index abf0858..1cb99c0 100644
+--- a/verification/registry.json
++++ b/verification/registry.json
+@@ -91,17 +91,17 @@
+       "output_json": "verification/research_lqc_cuscuton_v7_origin_structure.json",
+       "report_ru": "research_notes/LQC_CUSCUTON_V7_ORIGIN_STRUCTURE_RU.md",
+       "status": "numerical_benchmark",
+-      "summary": "Scalar one-loop estimates on V4. An added light field with a kinetic factor following the V4 trough: vacuum spectrum, modulated reheating and the reset between cycles; amplitude and tilt are calibrated. Matter spectrum, spherical collapse, halo abundance and low CMB multipoles against Planck."
++      "summary": "Scalar one-loop estimates on V4. An added light field with a kinetic factor following the V4 trough: vacuum spectrum, modulated reheating, the reset between cycles and the radiation of its own quanta; amplitude and tilt are calibrated. Matter spectrum, spherical collapse, halo abundance and low CMB multipoles against Planck."
+     },
+     {
+       "order": 10,
+       "id": "v8_data_comparison",
+-      "title": "Strong present-day screening, data comparison and relic gravitons",
++      "title": "Strong present-day screening, data comparison, relic gravitons and phi quanta",
+       "script": "verification/research_lqc_cuscuton_v8_data_comparison.py",
+       "output_json": "verification/research_lqc_cuscuton_v8_data_comparison.json",
+       "report_ru": "research_notes/LQC_CUSCUTON_V8_DATA_COMPARISON_RU.md",
+       "status": "numerical_benchmark",
+-      "summary": "Complete cycles at parameters fitted to Planck 2018, DESI DR2 and four supernova samples; the inferred w crosses -1 without a ghost field. Growth, curvature and low multipoles there. Graviton mode functions replace the postulated V4 spectrum. The fits themselves are recorded input, produced by likelihood/fit_v8.py."
++      "summary": "Complete cycles at parameters fitted to Planck 2018, DESI DR2 and four supernova samples; the inferred w crosses -1 without a ghost field. Growth, curvature and low multipoles there. Mode functions of gravitons and of phi replace the postulated V4 spectrum; with the phi quanta the V4 benchmark slightly exceeds Delta N_eff = 0.3. The fits themselves are recorded input, produced by likelihood/fit_v8.py."
+     },
+     {
+       "order": 11,
+diff --git a/verification/research_lqc_cuscuton_v7_origin_structure.json b/verification/research_lqc_cuscuton_v7_origin_structure.json
+index 5b253ce..e9a3050 100644
+--- a/verification/research_lqc_cuscuton_v7_origin_structure.json
++++ b/verification/research_lqc_cuscuton_v7_origin_structure.json
+@@ -3,241 +3,328 @@
+   "section1_one_loop": {
+     "effective_hbar": 6.663384297824769e-09,
+     "maximum_over_cycle": {
+-      "Coleman_Weinberg_over_energy": 6.078419964941209e-09,
+-      "quartic_loop_factor": 5.658274687815161e-09,
+-      "curvature_loop_over_energy": 1.9860396805562653e-10,
+-      "chi_loop_over_energy": 6.3222792331135305e-09,
+-      "chi_rate_over_cutoff": 0.0002964209206797785
++      "Coleman_Weinberg_over_energy": 6.078420839981929e-09,
++      "quartic_loop_factor": 5.658273555718799e-09,
++      "curvature_loop_over_energy": 1.986039680556266e-10,
++      "chi_loop_over_energy": 8.230329644239534e-10,
++      "chi_rate_over_cutoff": 9.348044952226599e-05
+     },
+     "note": "Dimensional regularization, logarithm normalized at M_Pl. Power divergences, i.e. the cosmological constant problem, heavy fields, graviton and cuscuton loops are excluded. The curvature entry is a size estimate."
+   },
+   "section2_spectrum": {
+-    "kinetic_exponent_shift_delta": 0.01067240826303168,
+-    "n_s_without_tuning": 0.986492744885938,
++    "kinetic_exponent_shift_delta": 0.010672406626091905,
++    "n_s_without_tuning": 0.9864927416847619,
+     "n_s_calibrated": 0.965,
+-    "running": -0.0002584218647951886,
+-    "chi_power_at_pivot": 2.6397102341726405e-07,
+-    "chi_power_at_pivot_without_tuning": 6.522501644936114e-08,
+-    "modulation_g_for_A_s": 0.3567726141860046,
+-    "modulation_g_without_tilt_tuning": 0.7177323807866978,
++    "running": -0.0002584193736119289,
++    "chi_power_at_pivot": 2.639709653376188e-07,
++    "chi_power_at_pivot_without_tuning": 6.52250160824319e-08,
++    "modulation_g_for_A_s": 0.35677265343506687,
++    "modulation_g_without_tilt_tuning": 0.7177323828055321,
+     "chi_spectrum": [
+       {
+         "k_over_k0": 0.01,
+-        "chi_power": 3.698932149105305e-07
++        "chi_power": 3.6989312429013355e-07
+       },
+       {
+         "k_over_k0": 1.0,
+-        "chi_power": 3.176916509598423e-07
++        "chi_power": 3.176915782758143e-07
+       },
+       {
+         "k_over_k0": 100.0,
+-        "chi_power": 2.713913967509169e-07
++        "chi_power": 2.713913360341512e-07
+       },
+       {
+         "k_over_k0": 10000.0,
+-        "chi_power": 2.3056550530649255e-07
++        "chi_power": 2.3056545991364208e-07
+       },
+       {
+         "k_over_k0": 100000000.0,
+-        "chi_power": 1.6318687405411104e-07
++        "chi_power": 1.6318684624435798e-07
+       }
+     ],
+     "reheating_response": {
+       "adiabatic_c_m_as_c_r_to_3_4": {
+-        "dN_dlnc_radiation": 0.24999997696532716,
+-        "dN_dlnc_matter": 0.2499999746794046,
++        "dN_dlnc_radiation": 0.24999997696529164,
++        "dN_dlnc_matter": 0.2499999746796533,
+         "matter_entropy_over_zeta": 0.0
+       },
+       "equal_scaling": {
+-        "dN_dlnc_radiation": 0.249999977704789,
+-        "dN_dlnc_matter": 0.293907047051043,
+-        "matter_entropy_over_zeta": 1.0000000891808518
++        "dN_dlnc_radiation": 0.24999997770461135,
++        "dN_dlnc_matter": 0.2939070470513272,
++        "matter_entropy_over_zeta": 1.0000000891815624
+       }
+     },
+-    "dN_dlnc_at_today_density": 0.7549249164425476,
++    "dN_dlnc_at_today_density": 0.7549249351911413,
+     "f_NL_local_linear_coupling": -3.3333333333333335,
+     "f_NL_local_exponential_coupling": 0.0,
+     "reset_mass_and_damping_over_H0": 30.0,
+     "reset": [
+       {
+         "k_over_k0": 0.01,
+-        "ln_gain_without_damping": 226.2546118703355,
+-        "ln_gain_with_damping": -931.1105313643948
++        "ln_gain_without_damping": 226.25461182256288,
++        "ln_gain_with_damping": -931.1105170386833
+       },
+       {
+         "k_over_k0": 1.0,
+-        "ln_gain_without_damping": 235.39255685532666,
+-        "ln_gain_with_damping": -931.0777601748331
++        "ln_gain_without_damping": 235.3925568076977,
++        "ln_gain_with_damping": -931.0777675716108
+       },
+       {
+         "k_over_k0": 30.0,
+-        "ln_gain_without_damping": 234.40366786789886,
+-        "ln_gain_with_damping": -930.2032117174831
++        "ln_gain_without_damping": 234.4036680755689,
++        "ln_gain_with_damping": -930.2031740969361
+       },
+       {
+         "k_over_k0": 1000.0,
+-        "ln_gain_without_damping": 183.6104537273457,
+-        "ln_gain_with_damping": -928.5128721512368
++        "ln_gain_without_damping": 183.61047331291238,
++        "ln_gain_with_damping": -928.5128792927383
+       },
+       {
+         "k_over_k0": 10000.0,
+-        "ln_gain_without_damping": 117.4973614662518,
+-        "ln_gain_with_damping": -929.0691585845913
++        "ln_gain_without_damping": 117.4973316973915,
++        "ln_gain_with_damping": -929.0690448107409
+       }
+     ],
++    "chi_quanta": {
++      "edge_width_in_phi": 2.0,
++      "k_over_a_bounce": [
++        1e-05,
++        3.1622776601683795e-05,
++        0.0001,
++        0.00031622776601683794,
++        0.001,
++        0.0031622776601683794,
++        0.01,
++        0.03162277660168379,
++        0.1,
++        0.1333521432163324,
++        0.1778279410038923,
++        0.23713737056616552,
++        0.31622776601683794,
++        0.4216965034285822,
++        0.5623413251903491,
++        0.7498942093324559,
++        1.0,
++        1.333521432163324,
++        1.7782794100389228,
++        2.371373705661655,
++        3.1622776601683795,
++        4.216965034285822,
++        5.623413251903491
++      ],
++      "chi_number": [
++        2.3437423117101252e+16,
++        668812662510178.4,
++        19092809436882.562,
++        488496811984.0398,
++        10344129361.655977,
++        174161044.8369275,
++        2328804.208823505,
++        25005.795833417324,
++        179.10104183302036,
++        42.37059637521537,
++        7.894486207963848,
++        1.1644394543123695,
++        0.8622417714318537,
++        1.3607745747282176,
++        1.4596541476618419,
++        1.1199800553599557,
++        0.5950987179787551,
++        0.17878208839181317,
++        0.01448058917902064,
++        0.0016370211750244609,
++        0.0016776707913267466,
++        1.0279769299488849e-05,
++        2.085753700144102e-05
++      ],
++      "delta_N_eff_per_lnk": [
++        2.9677252365608472e-06,
++        8.4687305730921e-06,
++        2.4175956597096875e-05,
++        6.185510709352491e-05,
++        0.00013098084035713435,
++        0.00022052856468304468,
++        0.0002948810108945722,
++        0.000316631785774148,
++        0.00022678375480381463,
++        0.00016965958728760652,
++        9.996263596043968e-05,
++        4.662627721605634e-05,
++        0.00010917994919109209,
++        0.0005448789313593517,
++        0.001848263108543704,
++        0.0044846041882448005,
++        0.007535339848440594,
++        0.007158760538172208,
++        0.0018335808391620047,
++        0.000655493102991074,
++        0.0021243231054819053,
++        4.116206912261619e-05,
++        0.0002641051391290235
++      ],
++      "delta_N_eff_benchmark": 0.009091431876386273,
++      "delta_N_eff_direct_over_bogoliubov": 1.0002369637854835,
++      "delta_N_eff_with_kink_at_phi_40": 0.3285391000748183,
++      "kink_grid_k_over_a": [
++        0.1,
++        31.622776601683793
++      ],
++      "kink_last_point_over_peak": 0.361581103039553,
++      "note": "chi is massless and undamped from the bounce to phi=24, i.e. beyond today, so these waves count as radiation. With a kink the spectrum has a tail and the value grows with the upper limit of k. The width was chosen after the kink was found to give too much radiation."
++    },
+     "note": "Assumed extension: exp(2b)~|V_trough|^(1+delta), c_r=c(1+g chi), matter coupling ~c_r^(3/4). zeta=(g/4) chi in the radiation and matter eras; later the shifted freeze-out of phi perturbs dark energy. f_NL=(10/3)(c c''/c'^2-1) follows from N=(ln c)/4. A_s and n_s are inputs."
+   },
+   "section3_structure": {
+-    "H0_km_s_Mpc": 67.67553973037194,
+-    "omega_m": 0.3099092007327964,
+-    "sigma8_without_baryons": 1.1082189834534621,
+-    "sigma8_with_baryon_suppression": 0.8340263334616392,
+-    "transfer_difference_from_zero_baryon_formula": 0.052370395611725185,
++    "H0_km_s_Mpc": 67.6755398092289,
++    "omega_m": 0.30990919701144254,
++    "sigma8_without_baryons": 1.108218979600382,
++    "sigma8_with_baryon_suppression": 0.8340263280432181,
++    "transfer_difference_from_zero_baryon_formula": 0.05237038951684103,
+     "comoving_contrast_per_zeta": [
+       {
+-        "k_inv_Mpc": 0.0002257413017720811,
+-        "delta_m": 1.027703502037078
++        "k_inv_Mpc": 0.00022574130203511955,
++        "delta_m": 1.027703499640293
+       },
+       {
+-        "k_inv_Mpc": 0.0007382288678037853,
+-        "delta_m": 10.773256685911614
++        "k_inv_Mpc": 0.0007382288686639848,
++        "delta_m": 10.7732566577765
+       },
+       {
+-        "k_inv_Mpc": 0.0024141876430264306,
+-        "delta_m": 108.66677386955885
++        "k_inv_Mpc": 0.002414187645839492,
++        "delta_m": 108.66677354961924
+       },
+       {
+-        "k_inv_Mpc": 0.00789497976837533,
+-        "delta_m": 947.9112842584464
++        "k_inv_Mpc": 0.007894979777574725,
++        "delta_m": 947.9112813407166
+       },
+       {
+-        "k_inv_Mpc": 0.025818500779383455,
+-        "delta_m": 5610.493655638787
++        "k_inv_Mpc": 0.025818500809467706,
++        "delta_m": 5610.4936374076115
+       },
+       {
+-        "k_inv_Mpc": 0.08443276639734809,
+-        "delta_m": 19091.95906515056
++        "k_inv_Mpc": 0.08443276649573091,
++        "delta_m": 19091.958999662125
+       },
+       {
+-        "k_inv_Mpc": 0.2761156467768923,
+-        "delta_m": 40907.74576686562
++        "k_inv_Mpc": 0.276115647098628,
++        "delta_m": 40907.74562163976
+       },
+       {
+-        "k_inv_Mpc": 0.9029652070883244,
+-        "delta_m": 66741.52916428958
++        "k_inv_Mpc": 0.9029652081404782,
++        "delta_m": 66741.52892304378
+       }
+     ],
+-    "nonlinear_scale_inv_Mpc": 0.16454538165317967,
+-    "sigma_at_1e12_Msun": 2.2350189734073633,
+-    "z_collapse_1e12_1sigma": 0.5488884006554082,
+-    "z_collapse_1e12_2sigma": 2.3753581128118273,
+-    "z_collapse_1e12_3sigma": 4.105496450498677,
++    "nonlinear_scale_inv_Mpc": 0.1645453817552789,
++    "sigma_at_1e12_Msun": 2.235018954291827,
++    "z_collapse_1e12_1sigma": 0.5488883863116656,
++    "z_collapse_1e12_2sigma": 2.375358092591374,
++    "z_collapse_1e12_3sigma": 4.105496421366278,
+     "epochs": [
+       {
+         "z": 0.0,
+-        "linear_collapse_threshold": 1.674998936416761,
++        "linear_collapse_threshold": 1.674998936293622,
+         "growth_relative_to_today": 1.0,
+-        "halos_above_1e12_per_Mpc3": 0.0018295697453906859
++        "halos_above_1e12_per_Mpc3": 0.001829569730699138
+       },
+       {
+         "z": 1.0,
+-        "linear_collapse_threshold": 1.683713548614696,
+-        "growth_relative_to_today": 0.612076338113379,
+-        "halos_above_1e12_per_Mpc3": 0.0016098035675209624
++        "linear_collapse_threshold": 1.6837135485765775,
++        "growth_relative_to_today": 0.6120763394193203,
++        "halos_above_1e12_per_Mpc3": 0.0016098035455653446
+       },
+       {
+         "z": 3.0,
+-        "linear_collapse_threshold": 1.6855250675157334,
+-        "growth_relative_to_today": 0.31965045586978674,
+-        "halos_above_1e12_per_Mpc3": 0.00042654504176028627
++        "linear_collapse_threshold": 1.6855250675096185,
++        "growth_relative_to_today": 0.319650456777904,
++        "halos_above_1e12_per_Mpc3": 0.00042654502815436335
+       },
+       {
+         "z": 6.0,
+-        "linear_collapse_threshold": 1.6855360871392644,
+-        "growth_relative_to_today": 0.18378807937283942,
+-        "halos_above_1e12_per_Mpc3": 6.899967456218286e-06
++        "linear_collapse_threshold": 1.6855360871377005,
++        "growth_relative_to_today": 0.18378807991374319,
++        "halos_above_1e12_per_Mpc3": 6.899966913153807e-06
+       },
+       {
+         "z": 10.0,
+-        "linear_collapse_threshold": 1.6852661267363733,
+-        "growth_relative_to_today": 0.11715948731758659,
+-        "halos_above_1e12_per_Mpc3": 8.876581887220962e-10
++        "linear_collapse_threshold": 1.6852661267354316,
++        "growth_relative_to_today": 0.11715948766455209,
++        "halos_above_1e12_per_Mpc3": 8.876580314253606e-10
+       }
+     ],
+     "note": "V6 matter is cold. Baryon suppression is the external smooth Eisenstein-Hu fit with omega_b h^2=0.0224; no acoustic peaks, massive neutrinos or gas cooling. Sheth-Tormen is an external fit to LCDM N-body runs. These are halos, not galaxies."
+   },
+   "section4_low_multipoles": {
+     "zeta_today_over_zeta_radiation_superhorizon": [
+-      0.9999999019798899,
+-      3.000398859255692
++      0.9999999019798884,
++      3.0003988854490875
+     ],
+     "multipoles": [
+       {
+         "ell": 2,
+-        "D_adiabatic_muK2": 1031.931265632319,
+-        "D_modulated_muK2": 1268.0760618268191,
++        "D_adiabatic_muK2": 1031.9312720967625,
++        "D_modulated_muK2": 1268.076070581113,
+         "D_Planck_muK2": 225.895,
+-        "ratio": 1.2288377182270969
++        "ratio": 1.2288377190125581
+       },
+       {
+         "ell": 3,
+-        "D_adiabatic_muK2": 995.6115084032109,
+-        "D_modulated_muK2": 1076.6569739205133,
++        "D_adiabatic_muK2": 995.6115134382547,
++        "D_modulated_muK2": 1076.6569798030393,
+         "D_Planck_muK2": 936.92,
+-        "ratio": 1.0814027005847746
++        "ratio": 1.0814027010243197
+       },
+       {
+         "ell": 4,
+-        "D_adiabatic_muK2": 959.4695931724017,
+-        "D_modulated_muK2": 991.6387676069647,
++        "D_adiabatic_muK2": 959.4695971648439,
++        "D_modulated_muK2": 991.6387719300112,
+         "D_Planck_muK2": 692.238,
+-        "ratio": 1.0335280812059906
++        "ratio": 1.033528081411047
+       },
+       {
+         "ell": 5,
+-        "D_adiabatic_muK2": 933.0875091849781,
+-        "D_modulated_muK2": 947.0087432462304,
++        "D_adiabatic_muK2": 933.0875124226956,
++        "D_modulated_muK2": 947.0087466186827,
+         "D_Planck_muK2": 1501.705,
+-        "ratio": 1.0149195374755493
++        "ratio": 1.014919537568177
+       },
+       {
+         "ell": 6,
+-        "D_adiabatic_muK2": 915.4119957772422,
+-        "D_modulated_muK2": 921.8552417160822,
++        "D_adiabatic_muK2": 915.4119984447033,
++        "D_modulated_muK2": 921.8552444418144,
+         "D_Planck_muK2": 557.611,
+-        "ratio": 1.0070386295663183
++        "ratio": 1.0070386296094636
+       },
+       {
+         "ell": 7,
+-        "D_adiabatic_muK2": 904.3587328863067,
+-        "D_modulated_muK2": 907.5261956496093,
++        "D_adiabatic_muK2": 904.3587351574573,
++        "D_modulated_muK2": 907.526197953721,
+         "D_Planck_muK2": 1152.643,
+-        "ratio": 1.0035024406224216
++        "ratio": 1.0035024406500725
+       },
+       {
+         "ell": 8,
+-        "D_adiabatic_muK2": 898.3751963375828,
+-        "D_modulated_muK2": 900.1684461028706,
++        "D_adiabatic_muK2": 898.3751983094314,
++        "D_modulated_muK2": 900.1684481015794,
+         "D_Planck_muK2": 615.846,
+-        "ratio": 1.001996103379299
++        "ratio": 1.0019961034048164
+       },
+       {
+         "ell": 9,
+-        "D_adiabatic_muK2": 896.0691145061439,
+-        "D_modulated_muK2": 897.2279452828454,
++        "D_adiabatic_muK2": 896.0691162331949,
++        "D_modulated_muK2": 897.2279470279691,
+         "D_Planck_muK2": 697.821,
+-        "ratio": 1.0012932381642683
++        "ratio": 1.0012932381819446
+       },
+       {
+         "ell": 10,
+-        "D_adiabatic_muK2": 896.3358963656208,
+-        "D_modulated_muK2": 897.0484495782729,
++        "D_adiabatic_muK2": 896.3358978558599,
++        "D_modulated_muK2": 897.0484510762351,
+         "D_Planck_muK2": 803.658,
+-        "ratio": 1.0007949622630772
++        "ratio": 1.0007949622703718
+       }
+     ],
+-    "delta_chi2_modulated_minus_adiabatic": 0.7797614129144035,
+-    "expected_delta_chi2_if_adiabatic_is_true": 0.10889708644381971,
++    "delta_chi2_modulated_minus_adiabatic": 0.7797614209022955,
++    "expected_delta_chi2_if_adiabatic_is_true": 0.10889708720816381,
+     "note": "Instant recombination, perfect-fluid radiation, no reionization or polarization. Chi-square uses a Gaussian full-sky likelihood with f_sky=0.86, not the Planck likelihood. Same A_s and n_s in both columns."
+   },
+   "open_theoretical_questions": [
+diff --git a/verification/research_lqc_cuscuton_v7_origin_structure.py b/verification/research_lqc_cuscuton_v7_origin_structure.py
+index 3376bfc..697bcc2 100644
+--- a/verification/research_lqc_cuscuton_v7_origin_structure.py
++++ b/verification/research_lqc_cuscuton_v7_origin_structure.py
+@@ -3,8 +3,8 @@
+ 
+ 1. Scalar one-loop terms (dimensional regularization) along the V4 trajectory.
+ 2. An added light field chi with kinetic factor exp(2b(phi)): vacuum spectrum
+-   through contraction and bounce, transfer by modulated reheating, and the reset
+-   needed before the next cycle.
++   through contraction and bounce, transfer by modulated reheating, the reset
++   needed before the next cycle, and the radiation carried by its own quanta.
+ 3. Linear matter spectrum, spherical collapse and halo abundance on V4.
+ 4. Low-multipole CMB temperature with the dark-energy perturbation made by modulated reheating.
+ 
+@@ -38,9 +38,12 @@ OMEGA_B_H2 = 0.0224
+ PERIOD, WELL = 40.0, 550.0               # V4 potential: V_trough=-V_ek exp(-2 WELL sin^2)
+ B_FLOOR = 130.0
+ RESET = (24.0, 31.0)
++EDGE = 2.0  # exp(2b) reaches 1 smoothly over the last EDGE units of phi; a kink at phi=40 overproduces chi quanta
+ MATTER_POWER = 0.75  # c_m ~ c_r^(3/4) keeps matter and radiation adiabatic
+ # Planck 2018 R3.01 TT, D_l in muK^2 for l=2..10 (COM_PowerSpect_CMB-TT-full).
+ PLANCK_LOW_TT = (225.895, 936.92, 692.238, 1501.705, 557.611, 1152.643, 615.846, 697.821, 803.658)
++# Delta N_eff per unit rho_quanta/rho_r at reheating: (8/7)(11/4)^(4/3) (g/2)(g_s0/g)^(4/3).
++DNEFF_PER_RATIO = (8 / 7) * (11 / 4)**(4 / 3) * 53.375 * (3.91 / 106.75)**(4 / 3)
+ 
+ 
+ # ---------------------------------------------------------------------------
+@@ -122,6 +125,93 @@ class Background(v6.FullCycle):
+         return trace, y
+ 
+ 
++# ---------------------------------------------------------------------------
++# Quanta made by contraction and bounce (chi here, gravitons and phi in V8)
++# ---------------------------------------------------------------------------
++QUANTA_DEPTH = 3000.0  # k/a over the expansion rate at the start in contraction and at the end
++
++
++def wave_start(model: Background, trace: list, k: float, depth: float, rate):
++    """Last state in contraction with k/a > depth rate(y, b)."""
++    contraction = [(br, y) for br, sg, y in trace if sg < 0]
++    for i, (br, y) in enumerate(contraction):
++        if br == "bounce" or k * math.exp(-y[5]) < depth * rate(y, model.background(y, br, -1.0)):
++            require(i > 0, f"The trace is too short for a vacuum start at k={k}")
++            return br, y
++    raise RuntimeError("No contraction in the trace")
++
++
++def through_bounce(model, y, branch, extra, atol, stop, max_step=0.1):
++    """Continue appended variables from contraction to stop(y, b)=0 on the next expansion."""
++    if branch == "density":
++        y, _ = model.run(y, "density", lambda _s, b: b["rho"] - 0.9, 1, -1.0, extra, atol, max_step)
++        y[4] = model.background(y, "density", -1.0)["H"]
++        y[2:4] = np.exp(y[2:4])
++    y, _ = model.run(y, "bounce", lambda s, _b: s[4], 1, -1.0, extra, atol, max_step)
++    y, _ = model.run(y, "bounce", lambda _s, b: b["rho"] - 0.9, -1, 1.0, extra, atol, max_step)
++    y[2:4] = np.log(np.maximum(y[2:4], 1e-300))
++    return model.run(y, "density", stop, 1, 1.0, extra, atol, max_step)[0]
++
++
++def free_field(_phi: float) -> tuple[float, float]:
++    """b and b' of a minimally coupled massless field, e.g. one graviton polarization."""
++    return 0.0, 0.0
++
++
++def wave_number(k_b: float, model: Background, trace: list, end: np.ndarray, factor=free_field) -> float:
++    """Occupation |beta|^2 of a massless field with kinetic factor exp(2b); k_b=k/a at the bounce in units of E_b^2/M_Pl."""
++    k = k_b * math.exp(end[5])
++    branch, y = wave_start(model, trace, k, QUANTA_DEPTH, lambda y, b: max(abs(b["H"]), abs(b["H"] + factor(y[0])[1] * b["v"])))
++
++    def extra(s, b, _W, _wd):
++        H, c, n = b["H"] + factor(s[0])[1] * b["v"], math.cos(2 * s[6]), math.sin(2 * s[6])
++        ar, ai, br, bi = s[7:11]
++        return [k * math.exp(-s[5]), H * (br * c - bi * n), H * (br * n + bi * c), H * (ar * c + ai * n), H * (ai * c - ar * n)]
++
++    y = through_bounce(model, np.array([*y, 0, 1, 0, 0, 0]), branch, extra, (1e-8,) + (1e-10,) * 4,
++                       lambda s, b: k * math.exp(-s[5]) / b["H"] / QUANTA_DEPTH - 1)
++    norm_error = abs(y[7]**2 + y[8]**2 - y[9]**2 - y[10]**2 - 1) / (1 + 2 * (y[9]**2 + y[10]**2))
++    require(norm_error < 1e-6, f"Bogoliubov normalization at k={k_b}: {norm_error}")
++    return float(y[9]**2 + y[10]**2)
++
++
++def wave_number_direct(k_b: float, model: Background, trace: list, end: np.ndarray, factor=free_field) -> float:
++    """The same number from the field and a^3 exp(2b) times its velocity, without the Bogoliubov split."""
++    k = k_b * math.exp(end[5])
++    branch, y = wave_start(model, trace, k, QUANTA_DEPTH, lambda y, b: max(abs(b["H"]), abs(b["H"] + factor(y[0])[1] * b["v"])))
++    a, b = math.exp(y[5]), model.background(y, branch, -1.0)
++    b0, bp = factor(y[0])
++    H = b["H"] + bp * b["v"]
++    h = 1 / (a * math.sqrt(2 * k))  # field times exp(b0), so that the start value of exp(2b) drops out
++    momentum = k * a * a * h
++
++    def extra(s, _b, _W, _wd):
++        a, f = math.exp(s[5]), math.exp(2 * (factor(s[0])[0] - b0))
++        return [s[8] / (a**3 * f), s[9] / (a**3 * f), -k * k * a * f * s[6], -k * k * a * f * s[7]]
++
++    y = through_bounce(model, np.array([*y, h, 0.0, -H * h * a**3, -momentum]), branch, extra,
++                       (1e-11 * h,) * 2 + (1e-11 * momentum,) * 2,
++                       lambda s, b: k * math.exp(-s[5]) / b["H"] / QUANTA_DEPTH - 1, 0.02)
++    a, H = math.exp(y[5]), model.background(y, "density")["H"]
++    z = a * math.exp(factor(y[0])[0] - b0)
++    mode = z * complex(y[6], y[7])
++    rate = a * H * mode + complex(y[8], y[9]) / z
++    return float(abs(rate)**2 / (2 * k) + k * abs(mode)**2 / 2 - 0.5)
++
++
++def quanta_energy(exponents: np.ndarray, numbers) -> np.ndarray:
++    """a^4 rho per ln k of one polarization, a=1 at the bounce, k/a=10^exponent there."""
++    return HBAR * 10.0**(4 * exponents) * np.asarray(numbers) / (2 * math.pi**2)
++
++
++def radiation_charge(ref: dict, log_r: float) -> float:
++    """a^4 rho_r after reheating, a=1 at the bounce, for c_r multiplied by exp(log_r)."""
++    model = Background(ref, log_r, MATTER_POWER * log_r)
++    y, _ = model.leave_bounce()
++    y, _ = model.run(y, "density", lambda s, _b: s[5] - 30.0, 1)
++    return math.exp(y[2] + 4 * y[5])
++
++
+ # ---------------------------------------------------------------------------
+ # 1. One-loop scalar terms
+ # ---------------------------------------------------------------------------
+@@ -161,8 +251,11 @@ def section1_one_loop(trace: list, model: Background) -> dict:
+ # ---------------------------------------------------------------------------
+ # 2. Light field chi: spectrum, transfer and reset
+ # ---------------------------------------------------------------------------
+-def kinetic_factor(phi: float, delta: float) -> tuple[float, float, float]:
+-    """b(phi) and two derivatives, periodic. exp(2b) follows |V_trough|^(1+delta) before the bounce."""
++def kinetic_factor(phi: float, delta: float, edge: float = EDGE) -> tuple[float, float, float]:
++    """b(phi) and two derivatives, periodic. exp(2b) follows |V_trough|^(1+delta) before the bounce.
++
++    Without the last step (edge=0) b'' jumps at phi=40, just before the bounce.
++    """
+     f = phi % PERIOD
+     if f <= RESET[0]:
+         return 0.0, 0.0, 0.0
+@@ -174,10 +267,11 @@ def kinetic_factor(phi: float, delta: float) -> tuple[float, float, float]:
+     g = (1 + r)**(-1 / n)
+     B, Bp = -L * g, -Lp * g / (1 + r)
+     Bpp = -Lpp * g / (1 + r) + (n + 1) * Lp**2 * g * r / ((1 + r)**2 * max(L, 1e-300))
+-    if f >= RESET[1]:
++    if RESET[1] <= f <= PERIOD - edge:
+         return B, Bp, Bpp
+-    T = RESET[1] - RESET[0]
+-    x = (f - RESET[0]) / T
++    # Quintic steps: up over RESET, down to b=0 over the last edge units.
++    T, start = (RESET[1] - RESET[0], RESET[0]) if f < RESET[1] else (-edge, PERIOD)
++    x = (f - start) / T
+     s, sp, spp = x**3 * (10 - 15 * x + 6 * x * x), 30 * x**2 * (1 - x)**2 / T, 60 * x * (1 - x) * (1 - 2 * x) / T**2
+     return s * B, s * Bp + sp * B, s * Bpp + 2 * sp * Bp + spp * B
+ 
+@@ -237,6 +331,36 @@ def efold_response(ref: dict, matter_power: float, rho: float, step: float = 0.1
+     return (hi - lo) / (2 * step), (hi - 2 * mid + lo) / step**2
+ 
+ 
++def chi_quanta(ref: dict, trace: list, end: np.ndarray, model: Background, delta: float) -> dict:
++    """Radiation made of chi waves born in contraction and bounce, by the two methods used for gravitons."""
++    exponents = np.concatenate([np.arange(-10, -2) / 2, np.arange(-8, 7) / 8])
++    smooth = lambda phi: kinetic_factor(phi, delta)[:2]  # noqa: E731
++    kinked = lambda phi: kinetic_factor(phi, delta, 0.0)[:2]  # noqa: E731
++    per_charge = DNEFF_PER_RATIO / radiation_charge(ref, 0.0)
++
++    def total(exponents, numbers):
++        spectrum = per_charge * quanta_energy(exponents, numbers)
++        return spectrum, float(trapezoid(spectrum, exponents * math.log(10)))
++
++    numbers = [wave_number(10.0**e, model, trace, end, smooth) for e in exponents]
++    direct = [wave_number_direct(10.0**e, model, trace, end, smooth) for e in exponents]
++    spectrum, value = total(exponents, numbers)
++    ratio = total(exponents, direct)[1] / value
++    require(abs(ratio - 1) < 2e-3, f"Two methods for chi quanta differ: {ratio}")
++    require(max(spectrum[0], spectrum[-1]) < 0.05 * max(spectrum), "The chi spectrum is not contained in the grid")
++    wide = np.arange(-8, 13) / 8
++    kink_spectrum, kink = total(wide, [wave_number(10.0**e, model, trace, end, kinked) for e in wide])
++    return {
++        "edge_width_in_phi": EDGE, "k_over_a_bounce": [10.0**e for e in exponents], "chi_number": numbers,
++        "delta_N_eff_per_lnk": spectrum.tolist(), "delta_N_eff_benchmark": value, "delta_N_eff_direct_over_bogoliubov": ratio,
++        "delta_N_eff_with_kink_at_phi_40": kink, "kink_grid_k_over_a": [0.1, 10.0**1.5],
++        "kink_last_point_over_peak": float(kink_spectrum[-1] / max(kink_spectrum)),
++        "note": ("chi is massless and undamped from the bounce to phi=24, i.e. beyond today, so these waves count as "
++                 "radiation. With a kink the spectrum has a tail and the value grows with the upper limit of k. "
++                 "The width was chosen after the kink was found to give too much radiation."),
++    }
++
++
+ def section2_spectrum(ref: dict, trace: list, end: np.ndarray, model: Background, scales: dict) -> dict:
+     pivot = K_PIVOT / scales["k0_inv_Mpc"] * ref["k0"]
+ 
+@@ -287,6 +411,7 @@ def section2_spectrum(ref: dict, trace: list, end: np.ndarray, model: Background
+         "f_NL_local_exponential_coupling": 0.0,
+         "reset_mass_and_damping_over_H0": 30.0,
+         "reset": reset,
++        "chi_quanta": chi_quanta(ref, trace, end, model, delta),
+         "note": ("Assumed extension: exp(2b)~|V_trough|^(1+delta), c_r=c(1+g chi), matter coupling ~c_r^(3/4). "
+                  "zeta=(g/4) chi in the radiation and matter eras; later the shifted freeze-out of phi perturbs dark energy. "
+                  "f_NL=(10/3)(c c''/c'^2-1) follows from N=(ln c)/4. A_s and n_s are inputs."),
+diff --git a/verification/research_lqc_cuscuton_v8_data_comparison.json b/verification/research_lqc_cuscuton_v8_data_comparison.json
+index 44ebb77..2cd3f76 100644
+--- a/verification/research_lqc_cuscuton_v8_data_comparison.json
++++ b/verification/research_lqc_cuscuton_v8_data_comparison.json
+@@ -9,8 +9,8 @@
+         "h": 0.677,
+         "c_de": 1.3,
+         "x_s_over_x0": 0.001,
+-        "V_DE_over_rho_c": 1.159080498062922e-111,
+-        "f_mat": 2.516073815990496e-24,
++        "V_DE_over_rho_c": 1.159080498062916e-111,
++        "f_mat": 2.516073815991319e-24,
+         "redshifts": [
+           0.0,
+           0.2,
+@@ -21,21 +21,21 @@
+           2.0
+         ],
+         "w": [
+-          -0.9297196947220482,
+-          -0.9469319256759132,
+-          -0.9601266835113142,
+-          -0.9699163728405819,
+-          -0.9823142952041327,
+-          -0.9901768349871808,
+-          -0.9940901578430088
++          -0.9297196929439849,
++          -0.946931923987929,
++          -0.960126682024469,
++          -0.969916371587823,
++          -0.9823142943633991,
++          -0.9901768344811313,
++          -0.9940901575264005
+         ],
+         "max_w_difference_full_cycle_vs_late_solver_below": 0.02,
+         "z_crossing": null,
+         "response_d3H2_drho_today": 1.0,
+-        "N_today": 62.58564504138565,
+-        "dN_total": 72.675995020374,
++        "N_today": 62.58564505396772,
++        "dN_total": 72.67599505882053,
+         "bounce_phase_returns_within": 1e-06,
+-        "Gyr_from_today_to_turnaround": 1379.095359264527
++        "Gyr_from_today_to_turnaround": 1379.095357882334
+       },
+       {
+         "case": "planck_desi",
+@@ -43,8 +43,8 @@
+         "h": 0.6464869027128806,
+         "c_de": 1.6955467109467766,
+         "x_s_over_x0": 2.282065195513692,
+-        "V_DE_over_rho_c": 1.4399802851750214e-110,
+-        "f_mat": 2.5228572074531847e-24,
++        "V_DE_over_rho_c": 1.4399802851750252e-110,
++        "f_mat": 2.522857207453651e-24,
+         "redshifts": [
+           0.0,
+           0.2,
+@@ -55,21 +55,21 @@
+           2.0
+         ],
+         "w": [
+-          -0.6227113267905794,
+-          -0.7415176049336787,
+-          -0.8808274807391094,
+-          -1.0425303411506814,
+-          -1.4138056420259209,
+-          -1.578987582423004,
+-          -0.924247881219776
++          -0.6227113117642252,
++          -0.7415175820584115,
++          -0.880827446096381,
++          -1.0425302886383574,
++          -1.4138055254252186,
++          -1.578987399126052,
++          -0.9242478889608229
+         ],
+         "max_w_difference_full_cycle_vs_late_solver_below": 0.02,
+-        "z_crossing": 0.550018087228288,
++        "z_crossing": 0.5500181437684938,
+         "response_d3H2_drho_today": 0.43660610187268545,
+-        "N_today": 62.585645040990414,
+-        "dN_total": 65.28796128761637,
++        "N_today": 62.58564505379479,
++        "dN_total": 65.28796129598739,
+         "bounce_phase_returns_within": 1e-06,
+-        "Gyr_from_today_to_turnaround": 610.9244877629679
++        "Gyr_from_today_to_turnaround": 610.9244873213358
+       },
+       {
+         "case": "planck_desi_pantheonplus",
+@@ -77,8 +77,8 @@
+         "h": 0.6751210465235907,
+         "c_de": 1.3843542050113333,
+         "x_s_over_x0": 1.2545193870604194,
+-        "V_DE_over_rho_c": 5.565209411725252e-111,
+-        "f_mat": 2.512577710001645e-24,
++        "V_DE_over_rho_c": 5.565209411725234e-111,
++        "f_mat": 2.512577710000931e-24,
+         "redshifts": [
+           0.0,
+           0.2,
+@@ -89,21 +89,21 @@
+           2.0
+         ],
+         "w": [
+-          -0.8045785278044768,
+-          -0.91527579992155,
+-          -1.035972644766025,
+-          -1.1523571917288316,
+-          -1.2413711345167637,
+-          -0.9790156232585214,
+-          -0.8793318901434413
++          -0.8045785119792308,
++          -0.9152757759090699,
++          -1.0359726102192626,
++          -1.1523571459529964,
++          -1.2413710889332454,
++          -0.9790156275155952,
++          -0.879331896112667
+         ],
+         "max_w_difference_full_cycle_vs_late_solver_below": 0.02,
+-        "z_crossing": 0.34113580086930173,
++        "z_crossing": 0.34113585204522756,
+         "response_d3H2_drho_today": 0.5259693182234904,
+-        "N_today": 62.58564503446251,
+-        "dN_total": 66.12735064444566,
++        "N_today": 62.58564505102744,
++        "dN_total": 66.12735065915095,
+         "bounce_phase_returns_within": 1e-06,
+-        "Gyr_from_today_to_turnaround": 519.7989679976675
++        "Gyr_from_today_to_turnaround": 519.7989680184936
+       },
+       {
+         "case": "planck_desi_union3",
+@@ -111,8 +111,8 @@
+         "h": 0.6583887440199621,
+         "c_de": 1.5905411099071498,
+         "x_s_over_x0": 1.8301975984435925,
+-        "V_DE_over_rho_c": 1.029512532334671e-110,
+-        "f_mat": 2.520086687421934e-24,
++        "V_DE_over_rho_c": 1.0295125323346912e-110,
++        "f_mat": 2.5200866874218263e-24,
+         "redshifts": [
+           0.0,
+           0.2,
+@@ -123,21 +123,21 @@
+           2.0
+         ],
+         "w": [
+-          -0.6907746703632832,
+-          -0.8095519924448287,
+-          -0.9470845488893466,
+-          -1.1013469532424491,
+-          -1.3958034888446031,
+-          -1.2795696609223786,
+-          -0.830138984015561
++          -0.6907746547732222,
++          -0.8095519685665651,
++          -0.947084512867387,
++          -1.1013468998072389,
++          -1.3958033881936596,
++          -1.2795695903605073,
++          -0.8301390095582025
+         ],
+         "max_w_difference_full_cycle_vs_late_solver_below": 0.02,
+-        "z_crossing": 0.4707051189977975,
++        "z_crossing": 0.47070517343567003,
+         "response_d3H2_drho_today": 0.46337618717884144,
+-        "N_today": 62.58564503886468,
+-        "dN_total": 65.5280790908752,
++        "N_today": 62.58564505301753,
++        "dN_total": 65.52807910128197,
+         "bounce_phase_returns_within": 1e-06,
+-        "Gyr_from_today_to_turnaround": 578.0611353326775
++        "Gyr_from_today_to_turnaround": 578.0611351615378
+       },
+       {
+         "case": "planck_desi_desy5",
+@@ -145,8 +145,8 @@
+         "h": 0.667701161625172,
+         "c_de": 1.4856704501994757,
+         "x_s_over_x0": 1.4911934692606506,
+-        "V_DE_over_rho_c": 7.460464767715313e-111,
+-        "f_mat": 2.5159124726466367e-24,
++        "V_DE_over_rho_c": 7.460464767715367e-111,
++        "f_mat": 2.5159124726466018e-24,
+         "redshifts": [
+           0.0,
+           0.2,
+@@ -157,21 +157,21 @@
+           2.0
+         ],
+         "w": [
+-          -0.7521271958018699,
+-          -0.8678422241972578,
+-          -0.9985206817314145,
+-          -1.1359921227683891,
+-          -1.3223869991466186,
+-          -1.0701022989893647,
+-          -0.8439808437937504
++          -0.7521271799375455,
++          -0.867842199912184,
++          -0.9985206457654208,
++          -1.135992071880674,
++          -1.322386926723992,
++          -1.0701022866927408,
++          -0.8439808580400437
+         ],
+         "max_w_difference_full_cycle_vs_late_solver_below": 0.02,
+-        "z_crossing": 0.402169919637549,
++        "z_crossing": 0.4021699725915596,
+         "response_d3H2_drho_today": 0.49436439235081747,
+-        "N_today": 62.58564503640859,
+-        "dN_total": 65.81106618812434,
++        "N_today": 62.58564505185875,
++        "dN_total": 65.8110662006639,
+         "bounce_phase_returns_within": 1e-06,
+-        "Gyr_from_today_to_turnaround": 548.7052328473466
++        "Gyr_from_today_to_turnaround": 548.7052328690537
+       },
+       {
+         "case": "planck_desi_dovekie",
+@@ -179,8 +179,8 @@
+         "h": 0.6733811628737679,
+         "c_de": 1.4111471113727085,
+         "x_s_over_x0": 1.3127801571261422,
+-        "V_DE_over_rho_c": 6.011332036354386e-111,
+-        "f_mat": 2.513607150248896e-24,
++        "V_DE_over_rho_c": 6.011332036354415e-111,
++        "f_mat": 2.513607150249609e-24,
+         "redshifts": [
+           0.0,
+           0.2,
+@@ -191,24 +191,24 @@
+           2.0
+         ],
+         "w": [
+-          -0.7912749864798236,
+-          -0.9035801294922161,
+-          -1.0274185373661666,
+-          -1.1501904451292742,
+-          -1.2651274765758442,
+-          -0.997543466110099,
+-          -0.8695812763673924
++          -0.7912749706122032,
++          -0.9035801053352971,
++          -1.0274185022794629,
++          -1.1501903976661392,
++          -1.2651274238312804,
++          -0.9975434679126074,
++          -0.869581284197062
+         ],
+         "max_w_difference_full_cycle_vs_late_solver_below": 0.02,
+-        "z_crossing": 0.3565886867739859,
++        "z_crossing": 0.35658873836983285,
+         "response_d3H2_drho_today": 0.5171420253254275,
+-        "N_today": 62.58564503491086,
+-        "dN_total": 66.03847375151501,
++        "N_today": 62.585645051192245,
++        "dN_total": 66.03847376562825,
+         "bounce_phase_returns_within": 1e-06,
+-        "Gyr_from_today_to_turnaround": 527.055916830698
++        "Gyr_from_today_to_turnaround": 527.0559168797058
+       }
+     ],
+-    "note": "rho + p of every component is positive; w<-1 is the equation of state inferred with a standard Friedmann equation. The last term shrinks as H falls, so rho_de_eff can grow."
++    "note": "rho + p of every component except the cuscuton is positive; w<-1 is the equation of state inferred with a standard Friedmann equation. The last term shrinks as H falls, so rho_de_eff can grow."
+   },
+   "section2_perturbations": {
+     "rows": [
+@@ -217,176 +217,176 @@
+         "growth_z3_to_0": [
+           {
+             "k_over_k0": 3.0,
+-            "growth_V6": 3.3756947699448734,
+-            "growth_constant_G": 3.168512645536653
++            "growth_V6": 3.375694723706217,
++            "growth_constant_G": 3.168512591047656
+           },
+           {
+             "k_over_k0": 30.0,
+-            "growth_V6": 3.173286719782628,
+-            "growth_constant_G": 3.168512645536653
++            "growth_V6": 3.173286665293219,
++            "growth_constant_G": 3.168512591047656
+           },
+           {
+             "k_over_k0": 300.0,
+-            "growth_V6": 3.1685603995494813,
+-            "growth_constant_G": 3.168512645536653
++            "growth_V6": 3.1685603450601456,
++            "growth_constant_G": 3.168512591047656
+           }
+         ],
+         "curvature": [
+           {
+             "k_over_k0": 0.01,
+-            "zeta_today": 1.0000014709173406,
+-            "zeta_next_bounce": 0.9999974123074447,
+-            "max_abs_zeta": 1.000003201462733
++            "zeta_today": 1.000001470917168,
++            "zeta_next_bounce": 0.9999974123069996,
++            "max_abs_zeta": 1.0000032014677533
+           },
+           {
+             "k_over_k0": 1.0,
+-            "zeta_today": 1.0011505963208798,
+-            "zeta_next_bounce": 0.7720312363314212,
+-            "max_abs_zeta": 1.0013081073564214
++            "zeta_today": 1.0011505943357104,
++            "zeta_next_bounce": 0.7720312299161235,
++            "max_abs_zeta": 1.001308161960247
+           },
+           {
+             "k_over_k0": 100.0,
+-            "zeta_today": 0.2914753219278537,
+-            "zeta_next_bounce": 0.020851857861522428,
++            "zeta_today": 0.29147531248351377,
++            "zeta_next_bounce": 0.020851857018188414,
+             "max_abs_zeta": 1.0
+           }
+         ],
+         "low_multipoles": [
+           {
+             "ell": 2,
+-            "D_adiabatic_muK2": 914.4730394143996,
+-            "D_modulated_muK2": 2989.8719238375043
++            "D_adiabatic_muK2": 914.4730608346597,
++            "D_modulated_muK2": 2989.871990771475
+           },
+           {
+             "ell": 3,
+-            "D_adiabatic_muK2": 936.138747325306,
+-            "D_modulated_muK2": 1599.8433097402572
++            "D_adiabatic_muK2": 936.138769107545,
++            "D_modulated_muK2": 1599.8433483932786
+           },
+           {
+             "ell": 4,
+-            "D_adiabatic_muK2": 923.8978267202144,
+-            "D_modulated_muK2": 1179.4975155549469
++            "D_adiabatic_muK2": 923.8978469061002,
++            "D_modulated_muK2": 1179.4975435861256
+           },
+           {
+             "ell": 5,
+-            "D_adiabatic_muK2": 908.8179625356223,
+-            "D_modulated_muK2": 1019.688378552363
++            "D_adiabatic_muK2": 908.8179807480096,
++            "D_modulated_muK2": 1019.688399641137
+           },
+           {
+             "ell": 6,
+-            "D_adiabatic_muK2": 897.3589545762385,
+-            "D_modulated_muK2": 950.6782228996268
++            "D_adiabatic_muK2": 897.3589705545218,
++            "D_modulated_muK2": 950.6782392190959
+           },
+           {
+             "ell": 7,
+-            "D_adiabatic_muK2": 890.2637948281147,
+-            "D_modulated_muK2": 919.3507810354052
++            "D_adiabatic_muK2": 890.2638088683581,
++            "D_modulated_muK2": 919.3507947382107
+           },
+           {
+             "ell": 8,
+-            "D_adiabatic_muK2": 886.7990176439585,
+-            "D_modulated_muK2": 904.0141367994462
++            "D_adiabatic_muK2": 886.7990301724876,
++            "D_modulated_muK2": 904.0141496799058
+           },
+           {
+             "ell": 9,
+-            "D_adiabatic_muK2": 886.0099897402818,
+-            "D_modulated_muK2": 895.555061740877
++            "D_adiabatic_muK2": 886.0100013825145,
++            "D_modulated_muK2": 895.5550742588856
+           },
+           {
+             "ell": 10,
+-            "D_adiabatic_muK2": 887.3015953650437,
+-            "D_modulated_muK2": 892.0695177586431
++            "D_adiabatic_muK2": 887.3016055911041,
++            "D_modulated_muK2": 892.0695286182198
+           }
+         ],
+-        "delta_chi2_V7_modulation_minus_adiabatic": 5.3832659283904665
++        "delta_chi2_V7_modulation_minus_adiabatic": 5.383266092134675
+       },
+       {
+         "case": "planck_desi_dovekie",
+         "growth_z3_to_0": [
+           {
+             "k_over_k0": 3.0,
+-            "growth_V6": 3.343650756573538,
+-            "growth_constant_G": 3.1605645779161935
++            "growth_V6": 3.343650710539233,
++            "growth_constant_G": 3.1605645250731365
+           },
+           {
+             "k_over_k0": 30.0,
+-            "growth_V6": 3.164247329953175,
+-            "growth_constant_G": 3.1605645779161935
++            "growth_V6": 3.1642472771139825,
++            "growth_constant_G": 3.1605645250731365
+           },
+           {
+             "k_over_k0": 300.0,
+-            "growth_V6": 3.16060138420611,
+-            "growth_constant_G": 3.1605645779161935
++            "growth_V6": 3.160601331363283,
++            "growth_constant_G": 3.1605645250731365
+           }
+         ],
+         "curvature": [
+           {
+             "k_over_k0": 0.01,
+-            "zeta_today": 1.0000002724658126,
+-            "zeta_next_bounce": 0.9999977044803454,
+-            "max_abs_zeta": 1.0000003100165593
++            "zeta_today": 1.00000027246561,
++            "zeta_next_bounce": 0.9999977044799571,
++            "max_abs_zeta": 1.000000310016975
+           },
+           {
+             "k_over_k0": 1.0,
+-            "zeta_today": 0.9908529362699617,
+-            "zeta_next_bounce": 0.9278783925591773,
++            "zeta_today": 0.9908529338129588,
++            "zeta_next_bounce": 0.9278783881222208,
+             "max_abs_zeta": 1.0
+           },
+           {
+             "k_over_k0": 100.0,
+-            "zeta_today": 0.3099466059408777,
+-            "zeta_next_bounce": 0.007199749080891657,
++            "zeta_today": 0.3099465948008163,
++            "zeta_next_bounce": 0.007199748773679598,
+             "max_abs_zeta": 1.0
+           }
+         ],
+         "low_multipoles": [
+           {
+             "ell": 2,
+-            "D_adiabatic_muK2": 959.8349284566381,
+-            "D_modulated_muK2": 2178.1188853403632
++            "D_adiabatic_muK2": 959.8349581797852,
++            "D_modulated_muK2": 2178.1189471965645
+           },
+           {
+             "ell": 3,
+-            "D_adiabatic_muK2": 953.2337581356779,
+-            "D_modulated_muK2": 1342.2565804426397
++            "D_adiabatic_muK2": 953.233784442455,
++            "D_modulated_muK2": 1342.2566166526985
+           },
+           {
+             "ell": 4,
+-            "D_adiabatic_muK2": 930.006154929826,
+-            "D_modulated_muK2": 1081.6343135234076
++            "D_adiabatic_muK2": 930.0061773175435,
++            "D_modulated_muK2": 1081.6343412396723
+           },
+           {
+             "ell": 5,
+-            "D_adiabatic_muK2": 910.634506200126,
+-            "D_modulated_muK2": 976.1722838544619
++            "D_adiabatic_muK2": 910.6345253091955,
++            "D_modulated_muK2": 976.172305824741
+           },
+           {
+             "ell": 6,
+-            "D_adiabatic_muK2": 897.3588620525726,
+-            "D_modulated_muK2": 927.8811519329756
++            "D_adiabatic_muK2": 897.3588787143898,
++            "D_modulated_muK2": 927.8811699172551
+           },
+           {
+             "ell": 7,
+-            "D_adiabatic_muK2": 889.3529793150759,
+-            "D_modulated_muK2": 904.5271836221817
++            "D_adiabatic_muK2": 889.3529934951404,
++            "D_modulated_muK2": 904.5271981024036
+           },
+           {
+             "ell": 8,
+-            "D_adiabatic_muK2": 885.5792342584525,
+-            "D_modulated_muK2": 894.1674025314987
++            "D_adiabatic_muK2": 885.5792465318665,
++            "D_modulated_muK2": 894.1674146036034
+           },
+           {
+             "ell": 9,
+-            "D_adiabatic_muK2": 884.9277616201183,
+-            "D_modulated_muK2": 890.3692242755523
++            "D_adiabatic_muK2": 884.9277725532801,
++            "D_modulated_muK2": 890.3692351769497
+           },
+           {
+             "ell": 10,
+-            "D_adiabatic_muK2": 886.43549662762,
+-            "D_modulated_muK2": 889.7411847290446
++            "D_adiabatic_muK2": 886.435507035541,
++            "D_modulated_muK2": 889.7411953504522
+           }
+         ],
+-        "delta_chi2_V7_modulation_minus_adiabatic": 3.428986678004752
++        "delta_chi2_V7_modulation_minus_adiabatic": 3.4289867833077405
+       }
+     ],
+     "note": "Unit growing-mode zeta at the bounce. Modulated columns use the assumed V7 spectrum source."
+@@ -430,7 +430,7 @@
+       1.333521432163324,
+       1.539926526059492,
+       1.7782794100389228,
+-      2.053525026457146,
++      2.0535250264571463,
+       2.371373705661655,
+       2.7384196342643614,
+       3.1622776601683795,
+@@ -439,265 +439,419 @@
+       4.869675251658631
+     ],
+     "graviton_number": [
+-      7.809367830253288,
+-      6.754148043116796,
+-      5.830770273577196,
+-      5.038974097492964,
+-      4.349175310817892,
+-      3.758492221684656,
+-      3.244021786908184,
+-      2.808033414480635,
+-      2.429633167142976,
+-      2.108344532347444,
+-      1.8332943879702748,
+-      1.599859055067644,
+-      1.4023355831901971,
+-      1.2343238291707423,
+-      1.096334040729151,
+-      0.9790561915646288,
+-      0.8842241721379073,
+-      0.805784299364439,
+-      0.7426166781897848,
+-      0.6920813145368557,
+-      0.650703442689396,
+-      0.6187199635464673,
+-      0.5904963595891584,
+-      0.566913776903594,
+-      0.5444732664225075,
+-      0.5197573909498236,
+-      0.4935830651566339,
+-      0.4609987730322081,
+-      0.4220767943592538,
+-      0.37625791292272937,
+-      0.32343836279198857,
+-      0.26550979623063836,
+-      0.20533360757066976,
+-      0.14687592079318482,
+-      0.0950209006732545,
+-      0.05393372043139453,
+-      0.025537443054805143,
+-      0.009361918883441503,
+-      0.0024080573223661,
+-      0.0004794842111092408,
+-      0.00026854445185734745,
+-      0.0002056822149852117,
+-      8.131212970755878e-05,
+-      1.0520185793947263e-05
++      7.809367850819966,
++      6.754148051017135,
++      5.830770255494139,
++      5.038974115941202,
++      4.349175334142649,
++      3.758492210197544,
++      3.244021790259761,
++      2.8080334111248857,
++      2.4296331765969157,
++      2.1083445196775865,
++      1.8332943985469419,
++      1.599859044957391,
++      1.4023355900222214,
++      1.2343238276812933,
++      1.0963340428679165,
++      0.9790561929020024,
++      0.8842241651996573,
++      0.80578430693288,
++      0.7426166713091855,
++      0.692081319793462,
++      0.6507034448149382,
++      0.6187199612496803,
++      0.5904963638072261,
++      0.5669137711843383,
++      0.5444732661981388,
++      0.5197573887374309,
++      0.493583063175258,
++      0.46099877887959323,
++      0.4220767963498204,
++      0.37625791237474787,
++      0.3234383659153278,
++      0.26550979245901934,
++      0.20533360313660268,
++      0.14687591733420163,
++      0.09502089748242225,
++      0.05393371809113551,
++      0.02553744139442248,
++      0.009361918273250417,
++      0.002408056818323884,
++      0.0004794841233911432,
++      0.00026854464258140037,
++      0.00020568206669094584,
++      8.131215035467945e-05,
++      1.052015407937772e-05
+     ],
+     "rho_GW_over_rho_r_per_lnk": [
+-      6.917902641857679e-10,
+-      1.0639694111732726e-09,
+-      1.6333697103484201e-09,
+-      2.5101558838566165e-09,
+-      3.852702552446353e-09,
+-      5.92068863530535e-09,
+-      9.08745616416718e-09,
+-      1.3988167950558498e-08,
+-      2.1522824985410225e-08,
+-      3.3212391500926254e-08,
+-      5.135595098013163e-08,
+-      7.969669108673049e-08,
+-      1.2422543343572852e-07,
+-      1.9444092568541054e-07,
+-      3.0711530904685685e-07,
+-      4.877150809536654e-07,
+-      7.832870559291931e-07,
+-      1.2693382511820443e-06,
+-      2.080287048953817e-06,
+-      3.447590620988176e-06,
+-      5.764234907476318e-06,
+-      9.746589963578918e-06,
+-      1.6541534352582493e-05,
+-      2.8240707834595506e-05,
+-      4.823198407447762e-05,
+-      8.187649451442113e-05,
+-      0.0001382670882818314,
+-      0.00022964570966006918,
+-      0.00037389533112438877,
+-      0.000592712667098935,
+-      0.0009060456854956958,
+-      0.0013226322746161703,
+-      0.001818940965710963,
+-      0.0023137113069518008,
+-      0.0026618140267512446,
+-      0.0026866985830806176,
+-      0.0022622259396045965,
+-      0.0014747670999036395,
+-      0.0006745674596304149,
+-      0.00023885419739129533,
+-      0.00023788921374189026,
+-      0.00032400768204903543,
+-      0.0002277791158230067,
+-      5.240611632252666e-05
++      6.917902660075816e-10,
++      1.0639694124176788e-09,
++      1.63336970528264e-09,
++      2.510155893046288e-09,
++      3.852702573108074e-09,
++      5.920688617209226e-09,
++      9.087456173554896e-09,
++      1.3988167933840301e-08,
++      2.1522825069155192e-08,
++      3.321239130133637e-08,
++      5.135595127640924e-08,
++      7.9696690583081e-08,
++      1.2422543404092697e-07,
++      1.9444092545075807e-07,
++      3.071153096459528e-07,
++      4.877150816198201e-07,
++      7.832870497828782e-07,
++      1.2693382631043359e-06,
++      2.0802870296790046e-06,
++      3.4475906471734735e-06,
++      5.764234926304708e-06,
++      9.746589927396917e-06,
++      1.6541534470741058e-05,
++      2.8240707549688605e-05,
++      4.8231984054596516e-05,
++      8.187649416589736e-05,
++      0.0001382670877267742,
++      0.00022964571257290742,
++      0.0003738953328876831,
++      0.0005927126662356416,
++      0.0009060456942449818,
++      0.0013226322558277674,
++      0.0018189409264317193,
++      0.0023137112524627664,
++      0.002661813937366375,
++      0.002686698466500729,
++      0.0022622257925198905,
++      0.0014747670037811118,
++      0.0006745673184333352,
++      0.00023885415369465565,
++      0.00023788938269413417,
++      0.00032400744844357315,
++      0.00022777917366161946,
++      5.2405958336962925e-05
+     ],
+-    "delta_N_eff_benchmark": 0.007697580179921957,
+-    "delta_N_eff_half_resolution": 0.007678254722850906,
++    "delta_N_eff_gravitons_benchmark": 0.007697579842165546,
++    "delta_N_eff_gravitons_half_resolution": 0.00767825453025872,
+     "independent_method": {
+-      "max_relative_difference_number_above_1e-2": 0.001392383261864527,
+-      "max_relative_difference_all": 0.03268284771280605,
+-      "smallest_number": 1.0520185793947263e-05,
+-      "delta_N_eff_direct_over_bogoliubov": 1.0008839700242178,
++      "max_relative_difference_number_above_1e-2": 0.0013923790312339035,
++      "max_relative_difference_all": 0.032685998236996916,
++      "smallest_number": 1.052015407937772e-05,
++      "delta_N_eff_direct_over_bogoliubov": 1.0008840140625506,
+       "number_direct": [
+-        7.816040540492249,
+-        6.751713493137938,
+-        5.831460801681764,
+-        5.03581520544221,
+-        4.348912793383987,
+-        3.756833589183265,
+-        3.246560473970976,
+-        2.8078418187852994,
+-        2.4312944300272554,
+-        2.1090778061393585,
+-        1.83382737555855,
+-        1.5999622451504472,
+-        1.4018111223863257,
+-        1.2350004277805005,
+-        1.0953144583398287,
+-        0.9792677177446589,
+-        0.8836339679731116,
+-        0.8054527422307831,
+-        0.7422777419025268,
+-        0.6914241781755555,
+-        0.6507241598496725,
+-        0.6178584682254438,
+-        0.5905593807558911,
+-        0.5666811107174798,
+-        0.5438859448410187,
+-        0.5200386121944363,
+-        0.49297846308562054,
+-        0.4608377648077492,
+-        0.42222610479629885,
+-        0.37639277202338484,
+-        0.32364563714226313,
+-        0.26562606575343173,
+-        0.20530521416708303,
+-        0.14688515421030757,
+-        0.09505975431117064,
+-        0.05388095481192656,
+-        0.025516296480522227,
+-        0.00938769610826573,
+-        0.002423283484735861,
+-        0.0004940031792184385,
+-        0.000273553500222512,
+-        0.00020794237375365565,
+-        7.932277958411227e-05,
+-        1.0864015424161266e-05
++        7.816040538209135,
++        6.751713495140204,
++        5.831460800556631,
++        5.035815206236242,
++        4.348912792980442,
++        3.7568335903341143,
++        3.2465604729701125,
++        2.8078418195477264,
++        2.431294429574944,
++        2.109077806087445,
++        1.833827375434038,
++        1.5999622451455071,
++        1.401811122628655,
++        1.2350004272027282,
++        1.095314458784,
++        0.9792677173719069,
++        0.8836339681058711,
++        0.8054527421911386,
++        0.7422777418841566,
++        0.6914241784010724,
++        0.6507241596224638,
++        0.6178584685494304,
++        0.5905593805381057,
++        0.5666811106923353,
++        0.5438859450481783,
++        0.5200386118806741,
++        0.4929784633471668,
++        0.46083776481050376,
++        0.4222261046199507,
++        0.37639277187181164,
++        0.3236456369435592,
++        0.2656260656269004,
++        0.2053052141567322,
++        0.14688515418181924,
++        0.09505975427027624,
++        0.05388095484466726,
++        0.025516296491672086,
++        0.009387696088752562,
++        0.0024232834754984722,
++        0.0004940031719085081,
++        0.00027355350065483286,
++        0.00020794237539722982,
++        7.932278252298364e-05,
++        1.0864015817069195e-05
+       ]
+     },
+-    "ratio_to_V4_postulate": 204.6978295299719,
++    "phi_quanta": {
++      "k_over_a_bounce": [
++        0.03162277660168379,
++        0.03651741272548377,
++        0.042169650342858224,
++        0.04869675251658631,
++        0.05623413251903491,
++        0.06493816315762113,
++        0.07498942093324558,
++        0.08659643233600653,
++        0.1,
++        0.11547819846894582,
++        0.1333521432163324,
++        0.1539926526059492,
++        0.1778279410038923,
++        0.2053525026457146,
++        0.23713737056616552,
++        0.27384196342643613,
++        0.31622776601683794,
++        0.3651741272548377,
++        0.4216965034285822,
++        0.4869675251658631,
++        0.5623413251903491,
++        0.6493816315762113,
++        0.7498942093324559,
++        0.8659643233600653,
++        1.0,
++        1.1547819846894583,
++        1.333521432163324,
++        1.539926526059492,
++        1.7782794100389228,
++        2.0535250264571463,
++        2.371373705661655,
++        2.7384196342643614,
++        3.1622776601683795,
++        3.651741272548377,
++        4.216965034285822,
++        4.869675251658631,
++        5.623413251903491,
++        6.493816315762113,
++        7.498942093324558
++      ],
++      "phi_number": [
++        20.633271773157023,
++        22.08861082937349,
++        23.596419984041578,
++        25.14419390948086,
++        26.716805209104685,
++        28.297613269366714,
++        29.869904445382858,
++        31.41818309781351,
++        32.92854853307103,
++        34.38723868116065,
++        35.77660134503258,
++        37.06845487928828,
++        38.2160834307642,
++        39.147690067529055,
++        39.765217307365226,
++        39.95178873077323,
++        39.58754729196078,
++        38.56779100012984,
++        36.81263415345007,
++        34.261023201236476,
++        30.85959581441882,
++        26.58163332164997,
++        21.5124022758142,
++        15.976536247107823,
++        10.583395830902921,
++        6.061163602737134,
++        2.93481119048526,
++        1.2781523009193803,
++        0.6981732075442557,
++        0.5831713478532952,
++        0.496367773270019,
++        0.33827677909774256,
++        0.1796015715531727,
++        0.07890413078393,
++        0.03057416420758885,
++        0.008871368467208152,
++        0.001747739392876091,
++        0.00028867193493720134,
++        1.6651555333258017e-05
++      ],
++      "delta_N_eff_per_lnk": [
++        2.6126541748242376e-07,
++        4.97373031114074e-07,
++        9.448436459344445e-07,
++        1.7904060908592365e-06,
++        3.3829716118188446e-06,
++        6.371822018957617e-06,
++        1.1960453932832189e-05,
++        2.2371489252970615e-05,
++        4.169523415464966e-05,
++        7.743033396988469e-05,
++        0.00014325602984200628,
++        0.00026394796203665124,
++        0.0004839048843950766,
++        0.0008814952384469859,
++        0.0015922717483193036,
++        0.002844788985552913,
++        0.00501270820451991,
++        0.008684375518807932,
++        0.014740449395933811,
++        0.0243957491098707,
++        0.039075456730434804,
++        0.05985431876761856,
++        0.08613957800732167,
++        0.11376180087789418,
++        0.13401051275541456,
++        0.13648025837653713,
++        0.11751518693185907,
++        0.09101153422734852,
++        0.08840503655915505,
++        0.1313136906531756,
++        0.19875469962731113,
++        0.24087183223021338,
++        0.2274175423472331,
++        0.17766978194589209,
++        0.12242452372365666,
++        0.06316906477545527,
++        0.02213046322223591,
++        0.006500075373067406,
++        0.0006667586126283168
++      ],
++      "delta_N_eff_benchmark": 0.30452382358781555,
++      "delta_N_eff_comoving_over_pair": 0.9999991610089781,
++      "delta_N_eff_double_depth_over_pair": 0.9992303333889672,
++      "delta_N_eff_test_field": 0.29567439628979847,
++      "log_energy_loss_to_reheating_source": 1.5930046372674147e-07,
++      "note": "Vacuum in contraction, linear waves of phi with the cuscuton constraint. After the bounce phi is almost massless, so the waves survive as radiation and are not thermalized. Test field: metric and cuscuton perturbations dropped."
++    },
++    "delta_N_eff_benchmark": 0.3122214034299811,
++    "quanta_over_thermal_radiation_benchmark": 0.10921377356733353,
++    "ratio_to_V4_postulate": 204.69782054818765,
+     "rows": [
+       {
+         "c_gam_r": 3e-11,
+         "T_reh_GeV": 233111410.4940227,
+         "passes_V4": true,
+-        "delta_N_eff": 7.697579472392903,
++        "delta_N_eff_gravitons": 7.697579134636303,
++        "delta_N_eff_phi": 304.52379559726336,
++        "delta_N_eff": 312.2213747318997,
+         "delta_N_eff_V4_postulate": 0.03760460001631141,
+         "passes_with_cap_0p3": false,
+-        "ACT_DR6_pull_sigma": 60.62753440302234
++        "ACT_DR6_pull_sigma": 2403.1182671684587
+       },
+       {
+         "c_gam_r": 1e-10,
+         "T_reh_GeV": 575072487.7401441,
+         "passes_V4": true,
+-        "delta_N_eff": 2.3092738422612675,
++        "delta_N_eff_gravitons": 2.309273740934025,
++        "delta_N_eff_phi": 91.35713870066593,
++        "delta_N_eff": 93.66641244159996,
+         "delta_N_eff_V4_postulate": 0.011281380014965847,
+         "passes_with_cap_0p3": false,
+-        "ACT_DR6_pull_sigma": 19.179029555855905
++        "ACT_DR6_pull_sigma": 721.9262495507688
+       },
+       {
+         "c_gam_r": 3e-10,
+         "T_reh_GeV": 1310881792.3115778,
+         "passes_V4": true,
+-        "delta_N_eff": 0.7697579478937949,
++        "delta_N_eff_gravitons": 0.769757914118157,
++        "delta_N_eff_phi": 30.45237958562005,
++        "delta_N_eff": 31.222137499738206,
+         "delta_N_eff_V4_postulate": 0.0037604600116921635,
+         "passes_with_cap_0p3": false,
+-        "ACT_DR6_pull_sigma": 7.336599599183038
++        "ACT_DR6_pull_sigma": 241.58567307490927
+       },
+       {
+         "c_gam_r": 1e-09,
+         "T_reh_GeV": 3233870243.3086205,
+         "passes_V4": true,
+-        "delta_N_eff": 0.23092738486377815,
++        "delta_N_eff_gravitons": 0.23092737473108021,
++        "delta_N_eff_phi": 9.13571389529375,
++        "delta_N_eff": 9.366641270024829,
+         "delta_N_eff_V4_postulate": 0.0011281380038475675,
+-        "passes_with_cap_0p3": true,
+-        "ACT_DR6_pull_sigma": 3.1917491143367553
++        "passes_with_cap_0p3": false,
++        "ACT_DR6_pull_sigma": 73.46647130788331
+       },
+       {
+         "c_gam_r": 3e-09,
+         "T_reh_GeV": 7371630046.277251,
+         "passes_V4": true,
+-        "delta_N_eff": 0.07697579542663567,
++        "delta_N_eff_gravitons": 0.07697579204907622,
++        "delta_N_eff_phi": 3.0452379837726573,
++        "delta_N_eff": 3.1222137758217334,
+         "delta_N_eff_V4_postulate": 0.0003760460009166482,
+-        "passes_with_cap_0p3": true,
+-        "ACT_DR6_pull_sigma": 2.0075061186664294
++        "passes_with_cap_0p3": false,
++        "ACT_DR6_pull_sigma": 25.432413660167178
+       },
+       {
+         "c_gam_r": 1e-08,
+         "T_reh_GeV": 18185388726.71592,
+         "passes_V4": true,
+-        "delta_N_eff": 0.023092739123633486,
++        "delta_N_eff_gravitons": 0.023092738110366943,
++        "delta_N_eff_phi": 0.9135714147399642,
++        "delta_N_eff": 0.9366641528503311,
+         "delta_N_eff_V4_postulate": 0.0001128138008350688,
+-        "passes_with_cap_0p3": true,
+-        "ACT_DR6_pull_sigma": 1.5930210701817975
++        "passes_with_cap_0p3": false,
++        "ACT_DR6_pull_sigma": 8.620493483464086
+       },
+       {
+         "c_gam_r": 3e-08,
+         "T_reh_GeV": 41453721440.83619,
+         "passes_V4": true,
+-        "delta_N_eff": 0.007697580179921957,
++        "delta_N_eff_gravitons": 0.007697579842165546,
++        "delta_N_eff_phi": 0.30452382358781555,
++        "delta_N_eff": 0.3122214034299811,
+         "delta_N_eff_V4_postulate": 3.760460087728911e-05,
+-        "passes_with_cap_0p3": true,
+-        "ACT_DR6_pull_sigma": 1.4745967706147871
++        "passes_with_cap_0p3": false,
++        "ACT_DR6_pull_sigma": 3.817087718692163
+       },
+       {
+         "c_gam_r": 7e-08,
+         "T_reh_GeV": 78261128562.94716,
+         "passes_V4": true,
+-        "delta_N_eff": 0.003298963338860754,
++        "delta_N_eff_gravitons": 0.0032989631941078013,
++        "delta_N_eff_phi": 0.13051022611576507,
++        "delta_N_eff": 0.13380918930987287,
+         "delta_N_eff_V4_postulate": 1.611625788242316e-05,
+         "passes_with_cap_0p3": true,
+-        "ACT_DR6_pull_sigma": 1.4407612564527759
++        "ACT_DR6_pull_sigma": 2.4446860716144085
+       },
+       {
+         "c_gam_r": 8e-08,
+         "T_reh_GeV": 86504771425.15263,
+         "passes_V4": true,
+-        "delta_N_eff": 0.002886593010011373,
++        "delta_N_eff_gravitons": 0.002886592883352864,
++        "delta_N_eff_phi": 0.11419645135277916,
++        "delta_N_eff": 0.11708304423613203,
+         "delta_N_eff_V4_postulate": 1.4101725805670866e-05,
+         "passes_with_cap_0p3": true,
+-        "ACT_DR6_pull_sigma": 1.4375891770000895
++        "ACT_DR6_pull_sigma": 2.3160234172010177
+       },
+       {
+         "c_gam_r": 9e-08,
+         "T_reh_GeV": 94494047754.29301,
+         "passes_V4": false,
+-        "delta_N_eff": 0.0025658605320173574,
++        "delta_N_eff_gravitons": 0.002565860419431939,
++        "delta_N_eff_phi": 0.10150795987044027,
++        "delta_N_eff": 0.10407382028987221,
+         "delta_N_eff_V4_postulate": 1.2534867455593368e-05,
+         "passes_with_cap_0p3": false,
+-        "ACT_DR6_pull_sigma": 1.4351220040924424
++        "ACT_DR6_pull_sigma": 2.2159524637682484
+       },
+       {
+         "c_gam_r": 1e-06,
+         "T_reh_GeV": 575072183726.7081,
+         "passes_V4": false,
+-        "delta_N_eff": 0.00023092809222058095,
++        "delta_N_eff_gravitons": 0.00023092808208783881,
++        "delta_N_eff_phi": 0.009135741879022295,
++        "delta_N_eff": 0.009366669961110134,
+         "delta_N_eff_V4_postulate": 1.128138796687522e-06,
+         "passes_with_cap_0p3": false,
+-        "ACT_DR6_pull_sigma": 1.4171609853247749
++        "ACT_DR6_pull_sigma": 1.4874359227777714
+       }
+     ],
+     "sampled_c_gam_r_passing_cap_0p3": [
+-      1e-09,
+-      3e-09,
+-      1e-08,
+-      3e-08,
+       7e-08,
+       8e-08
+     ],
+-    "T_reh_min_GeV_cap_0p3": 2657591506.0992517,
+-    "T_reh_min_GeV_ACT_2sigma": 7442502280.551982,
++    "sampled_c_gam_r_passing_ACT_2sigma": [],
++    "T_reh_min_GeV_cap_0p3": 42713935633.54409,
++    "T_reh_min_GeV_ACT_2sigma": 119619084019.0127,
++    "T_reh_min_GeV_cap_0p3_gravitons_only": 2657591418.6413393,
++    "T_reh_min_GeV_ACT_2sigma_gravitons_only": 7442502035.62927,
+     "standard_N_eff_ACT_pull_sigma": 1.4153846153846166,
+-    "note": "Vacuum in contraction, linear tensor modes with unit speed, instantaneous g=106.75. The V2 operators and graviton backreaction are not included. The integral ends where the spectrum has fallen below 5% of its peak."
++    "note": "Vacuum in contraction, linear tensor modes with unit speed, instantaneous g=106.75. The V2 operators and the backreaction of gravitons and phi quanta on V4 are not included: z_eq and T_reh count the thermal radiation only. The graviton integral ends where the spectrum has fallen below 5% of its peak. The light field of V7 would add its own quanta, see chi_quanta there."
+   },
+   "section4_likelihood_fits": {
+     "source": "data/v8_likelihood_fits.json",
+@@ -804,7 +958,7 @@
+         },
+         "H0": 65.33222289453128,
+         "omega_m": 0.33385942083231485,
+-        "nominal_sigma": 2.726589120632248
++        "nominal_sigma": 2.7265891206322475
+       },
+       {
+         "data": "planck_desi_pantheonplus",
+@@ -918,7 +1072,7 @@
+         },
+         "H0": 67.14587704805776,
+         "omega_m": 0.31190468644880165,
+-        "nominal_sigma": 1.5504634527835401
++        "nominal_sigma": 1.5504634527835417
+       },
+       {
+         "data": "planck_desi_union3",
+@@ -956,7 +1110,7 @@
+         },
+         "H0": 66.13408726322677,
+         "omega_m": 0.325669872450101,
+-        "nominal_sigma": 3.57594595357287
++        "nominal_sigma": 3.5759459535728695
+       },
+       {
+         "data": "planck_desi_desy5",
+@@ -994,7 +1148,7 @@
+         },
+         "H0": 66.86103924891918,
+         "omega_m": 0.3143879760346813,
+-        "nominal_sigma": 2.7084838704291885
++        "nominal_sigma": 2.708483870429189
+       },
+       {
+         "data": "planck_desi_desy5",
+@@ -1070,7 +1224,7 @@
+         },
+         "H0": 67.43754596390879,
+         "omega_m": 0.3093550435286757,
+-        "nominal_sigma": 1.7090777010327023
++        "nominal_sigma": 1.7090777010327034
+       },
+       {
+         "data": "planck_desi_dovekie",
+diff --git a/verification/research_lqc_cuscuton_v8_data_comparison.py b/verification/research_lqc_cuscuton_v8_data_comparison.py
+index 5bc32c1..28793cb 100644
+--- a/verification/research_lqc_cuscuton_v8_data_comparison.py
++++ b/verification/research_lqc_cuscuton_v8_data_comparison.py
+@@ -1,11 +1,11 @@
+ #!/usr/bin/env python3
+-"""V8: strong screening today, crossing of w=-1, comparison with data, and relic gravitons.
++"""V8: strong screening today, crossing of w=-1, comparison with data, relic gravitons and phi quanta.
+ 
+ 1. Effective dark energy for x_s near today's density: late-time solution, and the
+    same parameters in a complete V4/V7 cycle.
+ 2. Growth of matter, curvature through the cycle and low CMB multipoles there.
+-3. Gravitons made by contraction, bounce and kination, from mode functions on V4.
+-   This replaces the postulated spectrum used for the V4 reheating bounds.
++3. Gravitons and quanta of phi made by contraction, bounce and kination, from mode
++   functions on V4. This replaces the postulated spectrum used for the V4 reheating bounds.
+ 4. Recorded fits to Planck 2018, DESI DR2 and four supernova samples.
+ 
+ Scope: section 4 reads data/v8_likelihood_fits.json. Those fits need CAMB and external
+@@ -27,10 +27,18 @@ from scipy.interpolate import CubicSpline
+ from scipy.optimize import brentq
+ from scipy.stats import chi2, norm
+ 
++import research_lqc_cuscuton_cyclic_attractor as v1
+ import research_lqc_cuscuton_v4_hot_big_bang as v4
+ import research_lqc_cuscuton_v6_full_cycle as v6
+ import research_lqc_cuscuton_v7_origin_structure as v7
+-from cuscuton_common import require, resolve_input_json, resolve_out_json
++from cuscuton_common import (
++    cuscuton_frame_norm,
++    cuscuton_frame_rates,
++    cuscuton_frame_to_comoving,
++    require,
++    resolve_input_json,
++    resolve_out_json,
++)
+ 
+ 
+ OUT_JSON = Path(__file__).with_name("research_lqc_cuscuton_v8_data_comparison.json")
+@@ -41,8 +49,6 @@ OMEGA_R_H2 = 4.18e-5
+ BENCHMARK = {"omega_m": 0.31, "h": 0.677, "c_de": 1.3, "x_s_over_x0": 1e-3}
+ REDSHIFTS = (0.0, 0.2, 0.4, 0.6, 1.0, 1.5, 2.0)
+ HUBBLE_GYR = 977.792
+-# Delta N_eff per unit rho_GW/rho_r at reheating: (8/7)(11/4)^(4/3) (g/2)(g_s0/g)^(4/3).
+-DNEFF_PER_RATIO = (8 / 7) * (11 / 4)**(4 / 3) * 53.375 * (3.91 / 106.75)**(4 / 3)
+ N_EFF_STANDARD = 3.044
+ N_EFF_ACT = (2.86, 0.13)  # ACT DR6 + Planck, arXiv:2503.14454
+ DNEFF_CAP_V4 = 0.3
+@@ -196,7 +202,7 @@ def section1_dark_energy(cases: dict[str, dict]) -> dict:
+     return {
+         "identity": "rho_de_eff = phidot^2/2 + V - 2 delta0 x_s (1-exp(-x/x_s)), x=3H^2 at x<<1",
+         "rows": rows,
+-        "note": ("rho + p of every component is positive; w<-1 is the equation of state inferred with a standard "
++        "note": ("rho + p of every component except the cuscuton is positive; w<-1 is the equation of state inferred with a standard "
+                  "Friedmann equation. The last term shrinks as H falls, so rho_de_eff can grow."),
+     }
+ 
+@@ -252,79 +258,83 @@ def section2_perturbations(cases: dict[str, dict]) -> dict:
+ 
+ 
+ # ---------------------------------------------------------------------------
+-# 3. Relic gravitons
++# 3. Relic gravitons and quanta of phi
+ # ---------------------------------------------------------------------------
+-def graviton_start(model: v7.Background, trace: list, k: float, depth: float):
+-    """Last state in contraction with k/a > depth |H|."""
+-    for br, sg, y in trace:
+-        if sg < 0:
+-            b = model.background(y, br, sg)
+-            if br == "bounce" or k * math.exp(-y[5]) < depth * abs(b["H"]):
+-                return br, y
+-    raise RuntimeError("No contraction in the trace")
+-
+-
+-def through_bounce(model, y, branch, extra, atol, stop, max_step=0.1):
+-    """Continue appended variables from contraction to stop(y, b)=0 on the next expansion."""
+-    if branch == "density":
+-        y, _ = model.run(y, "density", lambda _s, b: b["rho"] - 0.9, 1, -1.0, extra, atol, max_step)
+-        y[4] = model.background(y, "density", -1.0)["H"]
+-        y[2:4] = np.exp(y[2:4])
+-    y, _ = model.run(y, "bounce", lambda s, _b: s[4], 1, -1.0, extra, atol, max_step)
+-    y, _ = model.run(y, "bounce", lambda _s, b: b["rho"] - 0.9, -1, 1.0, extra, atol, max_step)
+-    y[2:4] = np.log(np.maximum(y[2:4], 1e-300))
+-    return model.run(y, "density", stop, 1, 1.0, extra, atol, max_step)[0]
+-
+-
+-GRAVITON_DEPTH = 3000.0  # k/a|H| at the start in contraction and at the end; 100 left 2-3% errors at low k
+-
+-
+-def graviton_number(k_b: float, model: v7.Background, trace: list, end: np.ndarray) -> float:
+-    """Occupation |beta|^2 per polarization; k_b=k/a at the bounce in units of E_b^2/M_Pl."""
+-    depth = GRAVITON_DEPTH
+-    k = k_b * math.exp(end[5])
+-    branch, y = graviton_start(model, trace, k, depth)
+-
+-    def extra(s, b, _W, _wd):
+-        H, c, n = b["H"], math.cos(2 * s[6]), math.sin(2 * s[6])
+-        ar, ai, br, bi = s[7:11]
+-        return [k * math.exp(-s[5]), H * (br * c - bi * n), H * (br * n + bi * c), H * (ar * c + ai * n), H * (ai * c - ar * n)]
++PHI_DEPTH = 250.0  # k/a over the rate of phi at the start in contraction and at the end
+ 
+-    y = through_bounce(model, np.array([*y, 0, 1, 0, 0, 0]), branch, extra, (1e-8,) + (1e-10,) * 4,
+-                       lambda s, b: k * math.exp(-s[5]) / b["H"] / depth - 1)
+-    norm_error = abs(y[7]**2 + y[8]**2 - y[9]**2 - y[10]**2 - 1) / (1 + 2 * (y[9]**2 + y[10]**2))
+-    require(norm_error < 1e-6, f"Bogoliubov normalization at k={k_b}: {norm_error}")
+-    return float(y[9]**2 + y[10]**2)
+ 
++def phi_number(k_b: float, model: v7.Background, trace: list, end: np.ndarray, equations: str = "pair",
++               depth: float = PHI_DEPTH) -> float:
++    """Occupation of phi waves born in the contracting vacuum; k_b=k/a at the bounce in units of E_b^2/M_Pl.
+ 
+-def graviton_number_direct(k_b: float, model: v7.Background, trace: list, end: np.ndarray) -> float:
+-    """The same number from h and a^3 hdot, without the Bogoliubov split."""
+-    depth = GRAVITON_DEPTH
++    "pair": gauge-invariant (u, z) on constant-Psi slices, first-order system of cuscuton_common.
++    "comoving": (zeta, a^3 Q_s zetadot) with Q_s and c_s^2 of V1, between the same end states.
++    "test_field": delta phi with V'' in the unperturbed metric, an approximation.
++    Fluids and the reheating source enter through the background only. The fluid share of the density at the
++    end stays below 1e-3 even for the longest wave used here.
++    """
+     k = k_b * math.exp(end[5])
+-    branch, y = graviton_start(model, trace, k, depth)
+-    a, H = math.exp(y[5]), model.background(y, branch, -1.0)["H"]
+-    h = 1 / (a * math.sqrt(2 * k))
+-    momentum = k * a * a * h
+-
+-    def extra(s, _b, _W, _wd):
+-        a = math.exp(s[5])
+-        return [s[8] / a**3, s[9] / a**3, -k * k * a * s[6], -k * k * a * s[7]]
++    rate = lambda y, b: max(abs(b["v"]), math.sqrt(abs(v7.potential_derivatives(y[0])[0])))  # noqa: E731
++    # Start exactly at the given depth: the short-wave tail feels the starting moment.
++    branch, y = v7.wave_start(model, trace, k, 3 * depth, rate)
++    require(branch == "density", f"No vacuum start before the bounce at k={k_b}")
++    y, _ = model.run(y, branch, lambda s, b: k * math.exp(-s[5]) / rate(s, b) / depth - 1, -1, -1.0)
++
++    def frame(s, b):
++        """Canonical normalization of the evolved variables; a free wave is a rotation."""
++        K, a3 = (k * math.exp(-s[5]))**2, math.exp(3 * s[5])
++        if equations == "test_field":
++            return np.diag([(K * a3 * a3)**0.25, (K * a3 * a3)**-0.25])
++        canonical = np.diag(cuscuton_frame_norm(K, b["v"], a3))
++        if equations == "pair":
++            return canonical
++        return canonical @ np.linalg.inv(np.array(cuscuton_frame_to_comoving(b["H"], b["Hdot"], K, b["v"], a3)))
+ 
+-    y = through_bounce(model, np.array([*y, h, 0.0, -H * h * a**3, -momentum]), branch, extra,
+-                       (1e-11 * h,) * 2 + (1e-11 * momentum,) * 2,
+-                       lambda s, b: k * math.exp(-s[5]) / b["H"] / depth - 1, 0.02)
+-    a, H = math.exp(y[5]), model.background(y, "density")["H"]
+-    mode = a * complex(y[6], y[7])
+-    rate = a * H * mode + complex(y[8], y[9]) / a
+-    return float(abs(rate)**2 / (2 * k) + k * abs(mode)**2 / 2 - 0.5)
+-
+-
+-def radiation_charge(ref: dict, log_r: float) -> float:
+-    """a^4 rho_r after reheating, a=1 at the bounce, for c_r multiplied by exp(log_r)."""
+-    model = v7.Background(ref, log_r, v7.MATTER_POWER * log_r)
+-    y, _ = model.leave_bounce()
+-    y, _ = model.run(y, "density", lambda s, _b: s[5] - 30.0, 1)
+-    return math.exp(y[2] + 4 * y[5])
++    def extra(s, b, _W, _wd):
++        K, a3, v = (k * math.exp(-s[5]))**2, math.exp(3 * s[5]), b["v"]
++        if equations == "pair":
++            A = cuscuton_frame_rates(b["H"], K, v, b["Vp"])
++        elif equations == "comoving":
++            Q, cs2 = v1.compute_cs2_Qs(b["rho"], v * v / 2, b["H"] * b["Vp"] * v, K)
++            A = (0.0, 1 / (a3 * Q), -a3 * Q * cs2 * K, 0.0)
++        else:
++            A = (0.0, 1 / a3, -a3 * (K + v7.potential_derivatives(s[0])[0]), 0.0)
++        return [A[0] * s[6] + A[1] * s[8], A[0] * s[7] + A[1] * s[9], A[2] * s[6] + A[3] * s[8], A[2] * s[7] + A[3] * s[9]]
++
++    start = np.linalg.inv(frame(y, model.background(y, branch, -1.0)))
++    y = v7.through_bounce(model, np.array([*y, *start.ravel()]), branch, extra, tuple(1e-11 * np.abs(start).max(axis=1).repeat(2)),
++                       lambda s, b: k * math.exp(-s[5]) / b["v"] / depth - 1, 0.05)
++    transfer = frame(y, model.background(y, "density")) @ y[6:].reshape(2, 2)
++    require(abs(np.linalg.det(transfer) - 1) < 1e-5, f"Canonical transfer of phi at k={k_b}: {np.linalg.det(transfer)}")
++    return float((np.sum(transfer**2) - 2) / 4)
++
++
++def phi_quanta(ref: dict, model: v7.Background, trace: list, end: np.ndarray, per_charge: float) -> dict:
++    """Delta N_eff of phi waves at the benchmark: two systems of equations, start depth and test field."""
++    exponents = np.arange(-24, 15) / 16
++
++    def total(**options):
++        numbers = [phi_number(10.0**e, model, trace, end, **options) for e in exponents]
++        spectrum = per_charge * v7.quanta_energy(exponents, numbers)
++        return numbers, spectrum, float(trapezoid(spectrum, exponents * math.log(10)))
++
++    numbers, spectrum, value = total()
++    comoving = total(equations="comoving")[2] / value
++    deep = total(depth=2 * PHI_DEPTH)[2] / value
++    test_field = total(equations="test_field")[2]
++    require(abs(comoving - 1) < 1e-3 and abs(deep - 1) < 1e-2, f"phi quanta: {comoving}, {deep}")
++    require(max(spectrum[0], spectrum[-1]) < 0.05 * max(spectrum), "The phi spectrum is not contained in the grid")
++    # Energy lost by a wave to the source: exp(-int 3 F/v dt), F=c v^3 S.
++    path = [(y[0], 3 * (b["Fr"] + b["Fm"]) / b["v"]**2) for br, sg, y in trace if sg > 0 and br != "hubble" and y[5] < 30
++            for b in (model.background(y, br),)]
++    return {
++        "k_over_a_bounce": [10.0**e for e in exponents], "phi_number": numbers, "delta_N_eff_per_lnk": spectrum.tolist(),
++        "delta_N_eff_benchmark": value, "delta_N_eff_comoving_over_pair": comoving, "delta_N_eff_double_depth_over_pair": deep,
++        "delta_N_eff_test_field": test_field, "log_energy_loss_to_reheating_source": float(trapezoid(*np.array(path).T[::-1])),
++        "note": ("Vacuum in contraction, linear waves of phi with the cuscuton constraint. After the bounce phi is almost "
++                 "massless, so the waves survive as radiation and are not thermalized. Test field: metric and cuscuton "
++                 "perturbations dropped."),
++    }
+ 
+ 
+ def section3_gravitons() -> dict:
+@@ -332,13 +342,13 @@ def section3_gravitons() -> dict:
+     model = v7.Background(ref)
+     trace, end = model.full()
+     exponents = np.arange(-32, 12) / 16  # beyond this |beta|^2 sinks into solver noise
+-    numbers = [graviton_number(10.0**e, model, trace, end) for e in exponents]
+-    direct = np.array([graviton_number_direct(10.0**e, model, trace, end) for e in exponents])
++    numbers = [v7.wave_number(10.0**e, model, trace, end) for e in exponents]
++    direct = np.array([v7.wave_number_direct(10.0**e, model, trace, end) for e in exponents])
+     difference = direct / np.array(numbers) - 1
+-    charge = radiation_charge(ref, 0.0)
+-    spectrum = [2 * v7.HBAR * 10**(4 * e) * n / (2 * math.pi**2) / charge for e, n in zip(exponents, numbers)]
+-    total = DNEFF_PER_RATIO * float(trapezoid(spectrum, exponents * math.log(10)))
+-    total_direct = DNEFF_PER_RATIO * float(trapezoid(np.array(spectrum) * direct / numbers, exponents * math.log(10)))
++    charge = v7.radiation_charge(ref, 0.0)
++    spectrum = (2 * v7.quanta_energy(exponents, numbers) / charge).tolist()
++    total = v7.DNEFF_PER_RATIO * float(trapezoid(spectrum, exponents * math.log(10)))
++    total_direct = v7.DNEFF_PER_RATIO * float(trapezoid(np.array(spectrum) * direct / numbers, exponents * math.log(10)))
+     bulk = np.array(numbers) > 1e-2
+     checks = {"max_relative_difference_number_above_1e-2": float(np.abs(difference[bulk]).max()),
+               "max_relative_difference_all": float(np.abs(difference).max()),
+@@ -349,39 +359,51 @@ def section3_gravitons() -> dict:
+             f"Graviton methods differ: {checks}")
+     require(abs(total_direct / total - 1) < 2e-3, f"Graviton integrals differ: {total_direct}, {total}")
+     half = [*range(0, len(spectrum), 2), len(spectrum) - 1]
+-    coarse = DNEFF_PER_RATIO * float(trapezoid(np.array(spectrum)[half], exponents[half] * math.log(10)))
++    coarse = v7.DNEFF_PER_RATIO * float(trapezoid(np.array(spectrum)[half], exponents[half] * math.log(10)))
+     require(spectrum[-1] < 0.05 * max(spectrum), "The graviton spectrum is not contained in the grid")
++    phi = phi_quanta(ref, model, trace, end, v7.DNEFF_PER_RATIO / charge)
+ 
+     v4_result = json.loads(resolve_input_json(V4_JSON).read_text(encoding="utf-8"))
+     scan = v4_result["section2_two_sided_treh_eb_window"]["refitted_coupling_scan"]["rows"]
+     rows = []
+     for r in scan:
+-        delta = total * charge / radiation_charge(ref, math.log(r["c_gam_r"] / v6.C_GAM_R))
++        dilution = charge / v7.radiation_charge(ref, math.log(r["c_gam_r"] / v6.C_GAM_R))
++        tensor, scalar = total * dilution, phi["delta_N_eff_benchmark"] * dilution
++        delta = tensor + scalar
+         H_b = v4.E_B_BENCH_GEV**2 / (math.sqrt(12) * v6.M_PL_GEV)
+         H_reh = math.sqrt(math.pi**2 * 106.75 / 90) * r["T_reh_GeV"]**2 / v6.M_PL_GEV
+         postulated = v4.gw_energy_estimate(H_b, H_reh)[1] / 5.6e-6
+         rows.append({"c_gam_r": r["c_gam_r"], "T_reh_GeV": r["T_reh_GeV"], "passes_V4": r["passes"],
+-                     "delta_N_eff": delta, "delta_N_eff_V4_postulate": postulated,
++                     "delta_N_eff_gravitons": tensor, "delta_N_eff_phi": scalar, "delta_N_eff": delta,
++                     "delta_N_eff_V4_postulate": postulated,
+                      "passes_with_cap_0p3": bool(r["passes"] and delta < DNEFF_CAP_V4),
+                      "ACT_DR6_pull_sigma": (N_EFF_STANDARD + delta - N_EFF_ACT[0]) / N_EFF_ACT[1]})
+     passing = [r["c_gam_r"] for r in rows if r["passes_with_cap_0p3"]]
+ 
+-    def threshold(cap):
+-        """T_reh where delta N_eff=cap, log-interpolated between V4 rows."""
+-        x = np.log([r["delta_N_eff"] for r in rows])[::-1]
++    def threshold(cap, key="delta_N_eff"):
++        """T_reh where the radiation in key equals cap, log-interpolated between V4 rows."""
++        x = np.log([r[key] for r in rows])[::-1]
++        require(x[0] < math.log(cap) < x[-1], f"Threshold {cap} lies outside the scan")
+         return float(math.exp(np.interp(math.log(cap), x, np.log([r["T_reh_GeV"] for r in rows])[::-1])))
+ 
+     bench = next(r for r in rows if r["c_gam_r"] == v6.C_GAM_R)
+     act_cap = N_EFF_ACT[0] + 2 * N_EFF_ACT[1] - N_EFF_STANDARD
+     return {
+         "k_over_a_bounce": [10.0**e for e in exponents], "graviton_number": numbers, "rho_GW_over_rho_r_per_lnk": spectrum,
+-        "delta_N_eff_benchmark": total, "delta_N_eff_half_resolution": coarse,
+-        "independent_method": checks, "ratio_to_V4_postulate": bench["delta_N_eff"] / bench["delta_N_eff_V4_postulate"],
++        "delta_N_eff_gravitons_benchmark": total, "delta_N_eff_gravitons_half_resolution": coarse,
++        "independent_method": checks, "phi_quanta": phi,
++        "delta_N_eff_benchmark": bench["delta_N_eff"], "quanta_over_thermal_radiation_benchmark": bench["delta_N_eff"] / v7.DNEFF_PER_RATIO,
++        "ratio_to_V4_postulate": bench["delta_N_eff_gravitons"] / bench["delta_N_eff_V4_postulate"],
+         "rows": rows, "sampled_c_gam_r_passing_cap_0p3": passing,
++        "sampled_c_gam_r_passing_ACT_2sigma": [r["c_gam_r"] for r in rows if r["passes_V4"] and r["delta_N_eff"] < act_cap],
+         "T_reh_min_GeV_cap_0p3": threshold(DNEFF_CAP_V4), "T_reh_min_GeV_ACT_2sigma": threshold(act_cap),
++        "T_reh_min_GeV_cap_0p3_gravitons_only": threshold(DNEFF_CAP_V4, "delta_N_eff_gravitons"),
++        "T_reh_min_GeV_ACT_2sigma_gravitons_only": threshold(act_cap, "delta_N_eff_gravitons"),
+         "standard_N_eff_ACT_pull_sigma": (N_EFF_STANDARD - N_EFF_ACT[0]) / N_EFF_ACT[1],
+         "note": ("Vacuum in contraction, linear tensor modes with unit speed, instantaneous g=106.75. The V2 operators "
+-                 "and graviton backreaction are not included. The integral ends where the spectrum has fallen below 5% of its peak."),
++                 "and the backreaction of gravitons and phi quanta on V4 are not included: z_eq and T_reh count the thermal "
++                 "radiation only. The graviton integral ends where the spectrum has fallen below 5% of its peak. "
++                 "The light field of V7 would add its own quanta, see chi_quanta there."),
+     }
+ 
+ 
+diff --git a/verification/test_v7.py b/verification/test_v7.py
+index 5afc561..caf115e 100644
+--- a/verification/test_v7.py
++++ b/verification/test_v7.py
+@@ -27,13 +27,30 @@ class TestOriginStructure(unittest.TestCase):
+ 
+     def test_kinetic_factor_derivatives_and_period(self) -> None:
+         h = 1e-5
+-        for phi in (10.0, 26.0, 30.0, 33.0, 36.0, 39.9):
++        for phi in (10.0, 26.0, 30.0, 33.0, 36.0, 38.5, 39.9):
+             b, bp, bpp = v7.kinetic_factor(phi, 0.01)
+             lo, hi = v7.kinetic_factor(phi - h, 0.01), v7.kinetic_factor(phi + h, 0.01)
+             self.assertAlmostEqual(bp, (hi[0] - lo[0]) / (2 * h), delta=1e-5 * max(1, abs(bp)))
+             self.assertAlmostEqual(bpp, (hi[1] - lo[1]) / (2 * h), delta=1e-5 * max(1, abs(bpp)))
+             self.assertAlmostEqual(b, v7.kinetic_factor(phi + v7.PERIOD, 0.01)[0], places=9)
+ 
++    def test_kinetic_factor_reaches_one_without_a_kink(self) -> None:
++        b, bp, bpp = v7.kinetic_factor(v7.PERIOD - 1e-6, 0.01)
++        self.assertLess(max(abs(b), abs(bp), abs(bpp)), 1e-3)
++        self.assertGreater(abs(v7.kinetic_factor(v7.PERIOD - 1e-6, 0.01, 0.0)[2]), 1.0)
++        for phi in (30.0, 36.0, v7.PERIOD - v7.EDGE):  # the edge does not reach the rest of the well
++            self.assertEqual(v7.kinetic_factor(phi, 0.01), v7.kinetic_factor(phi, 0.01, 0.0))
++
++    def test_chi_quanta(self) -> None:
++        def number(method, k, edge):
++            return method(k, self.model, self.trace, self.end, lambda phi: v7.kinetic_factor(phi, 0.0107, edge)[:2])
++
++        smooth = number(v7.wave_number, 1.0, v7.EDGE)
++        self.assertAlmostEqual(smooth, 0.595, delta=0.01)
++        self.assertAlmostEqual(number(v7.wave_number_direct, 1.0, v7.EDGE) / smooth, 1, delta=0.005)
++        # A kink feeds short waves.
++        self.assertGreater(number(v7.wave_number, 5.6, 0.0) / number(v7.wave_number, 5.6, v7.EDGE), 100)
++
+     def test_untuned_spectrum_is_slightly_red(self) -> None:
+         lo, hi = (v7.chi_power(m * self.ref["k0"], 0.0, self.trace, self.end, self.model)[1] for m in (50.0, 500.0))
+         tilt = 1 + math.log(hi / lo) / math.log(10)
+diff --git a/verification/test_v8.py b/verification/test_v8.py
+index f454a35..438162e 100644
+--- a/verification/test_v8.py
++++ b/verification/test_v8.py
+@@ -8,6 +8,7 @@ import unittest
+ from pathlib import Path
+ 
+ import numpy as np
++from scipy.integrate import trapezoid
+ 
+ VERIFICATION_DIR = Path(__file__).resolve().parent
+ if str(VERIFICATION_DIR) not in sys.path:
+@@ -71,12 +72,33 @@ class TestGravitons(unittest.TestCase):
+         ref = v6.reference_cycle()
+         model = v7.Background(ref)
+         trace, end = model.full()
+-        split = v8.graviton_number(0.5, model, trace, end)
+-        self.assertAlmostEqual(v8.graviton_number_direct(0.5, model, trace, end) / split, 1, delta=0.005)
++        split = v7.wave_number(0.5, model, trace, end)
++        self.assertAlmostEqual(v7.wave_number_direct(0.5, model, trace, end) / split, 1, delta=0.005)
++
++    def test_phi_quanta_two_systems_agree(self) -> None:
++        ref = v6.reference_cycle()
++        model = v7.Background(ref)
++        trace, end = model.full()
++        for k, expected in ((0.1, 32.9), (1.0, 10.6), (2.74, 0.338)):
++            pair = v8.phi_number(k, model, trace, end)
++            self.assertAlmostEqual(pair / expected, 1, delta=0.02)
++            self.assertAlmostEqual(v8.phi_number(k, model, trace, end, "comoving") / pair, 1, delta=1e-4)
++
++    def test_benchmark_radiation_slightly_exceeds_the_cap(self) -> None:
++        ref = v6.reference_cycle()
++        model = v7.Background(ref)
++        trace, end = model.full()
++        exponents = np.arange(-8, 7) / 8
++        spectrum = v7.quanta_energy(exponents, [v8.phi_number(10.0**e, model, trace, end) for e in exponents])
++        per_charge = v7.DNEFF_PER_RATIO / v7.radiation_charge(ref, 0.0)
++        phi = per_charge * float(trapezoid(spectrum, exponents * math.log(10)))
++        self.assertAlmostEqual(phi, 0.3045, delta=0.006)
++        self.assertGreater(phi + 0.0077, v8.DNEFF_CAP_V4)
++        self.assertLess(phi, 1.1 * v8.DNEFF_CAP_V4)
+ 
+     def test_radiation_scales_with_coupling(self) -> None:
+         ref = v6.reference_cycle()
+-        ratio = v8.radiation_charge(ref, math.log(0.1)) / v8.radiation_charge(ref, 0.0)
++        ratio = v7.radiation_charge(ref, math.log(0.1)) / v7.radiation_charge(ref, 0.0)
+         self.assertAlmostEqual(ratio, 0.1, delta=1e-3)
+ 
+ 
