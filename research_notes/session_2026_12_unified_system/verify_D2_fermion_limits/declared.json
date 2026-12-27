@@ -1,0 +1,29 @@
+{
+ "written_before_calculation": true,
+ "date": "2026-12-27",
+ "not_blind": "The builder's declaration, scripts, results and claims were read before this file. Reports of C3, C4 and their checks were read. No builder script is imported.",
+ "questions": {
+  "V1": "Are the widths of N right (formulas from the text of arXiv:1805.08567, own code), and the lower edge of U^2 in the decisive mass range 0.45 to 1.2 GeV",
+  "V2": "Are the laboratory and supernova limits quoted correctly in 0.45 to 1.2 GeV (own reading of figures and text), and does the paper of the hadronic limit say what is quoted",
+  "V3": "Chain delta, N, radiation: smallest Gamma_N, own solver by integral over production time",
+  "V4": "Noise: vacuum spread of chi_0 at 26 and 30 GeV, largest residual alpha U^4, with the second engine (verify_C4_joint_point/own.py), not jlib",
+  "V5": "Upper edge of alpha: loop of N and T_dec<m/3, own formula, effect of the subtraction point",
+  "V6": "Neutrino energy: upper bound on the change of N_eff without the builder's exchange rates",
+  "V7": "Missing effects: single-mixing channel delta to N nu, neutrino masses, thermal mass from relic neutrinos in the spread, linear source of delta from relic neutrinos if CP is not exact, scalar part of the light coupling",
+  "V8": "Own map: lower edge in m, upper edge in m, alpha interval; how much each choice moves it"
+ },
+ "chosen_in_advance": {
+  "N": "Dirac, one flavour at a time, as in the builder's declaration; M_N/m not above 0.45; also 0.40 and 0.48 as a test of this choice, because BRIEF_D does not fix it",
+  "widths": "inclusive quark width with QCD factor above 1 GeV and exclusive mesons below, plus a test with exclusive mesons up to 1.5 GeV",
+  "laboratory": "own reading at masses 0.45, 0.5, 0.6, 0.7, 0.9, 1.2 GeV; where two sources differ the stronger limit is taken",
+  "supernova_electron": "no region known: test both the tau region and none",
+  "noise": "five fits with delta0=1 at 26 GeV, two at 30 GeV; limit 0.05; margin below 2 percent counts as undecided",
+  "loop": "10 percent of W at chi_0, mass and vacuum energy subtracted at zero field, scale m; variants: scale M_N, mass subtracted at the amplitude",
+  "critical_number": "the rectangle has a decade in m only if the lower edge is below m_hi/10, about 2.6 GeV; so every variant is judged by whether the lower edge stays below m_hi/10"
+ },
+ "verdict_rule": {
+  "CONFIRMED": "own map gives at least one decade by one decade and every decisive number agrees within 20 percent",
+  "CONFIRMED_WITH_CAVEAT": "own map gives at least one decade by one decade, but a decisive number is wrong by more, or the window needs an assumption the builder did not state",
+  "NOT_CONFIRMED": "own map is narrower than one decade in m or in alpha, or a missing effect closes it without a new assumption"
+ }
+}

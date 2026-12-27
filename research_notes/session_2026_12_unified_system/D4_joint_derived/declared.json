@@ -1,0 +1,38 @@
+{
+ "written_before_calculation": true,
+ "date": "2026-12-27",
+ "not_blind": "Read before writing: BRIEF_D, REPORT_RU, reports of C3 and C4 with their checks, code and results of D1, D2, D3 and their checks. Made by hand before any run: relic neutrinos give delta a mass of about 50 H0 (2 GeV, alpha 2.4e-23, U2 1e-5) and about 1 H0 at U2 of a few 1e-10, so the failure of item (3) found by D3 may be cured by an effect found by the checker of D1; the linear coupling of delta can be removed exactly by a rotation of the singlet N_L; limits from charged pions alone are weaker than the hadronic curve by orders of magnitude.",
+ "questions": {
+  "Q1": "is there a region of (m, alpha) at least one decade by one decade where items (1)-(9) hold for all ten fits with the derived law, and what sets each edge",
+  "Q2": "status of item (10) at every point, where builder and checker of D3 disagree",
+  "Q3": "word for channel P by the literal rule; channel D separately",
+  "Q4": "movement of the result with choices not fixed by the brief; one fixed pair (M_N, U2)",
+  "Q5": "costs: cancellation of the residual mass and of the vacuum energy, count of functions and numbers, origin of the coupling to sqrt(F)(chi-A), protection against a linear coupling"
+ },
+ "law": "Gamma = alpha m(phi) beta(m(phi))/beta(m), beta = sqrt(1-4 M_N^2/m^2), zero for m(phi) < 2 M_N; acts on d(delta)/dt, delta = sqrt(F)(chi-A). alpha is DEFINED here as the full Gamma/m at the final m (threshold factor included), so y^2 = 8 pi alpha/beta and the background depends on (m, alpha) only. Pauli factor (1-exp(-f0))/f0 is checked against item (8), not used to widen anything. After the release only residual channels act: rate below 1e-3 of the noise limit is dropped after a check.",
+ "chosen_in_advance": {
+  "N": "Dirac with conserved lepton number in the N sector (single Majorana N is excluded by the checker of D1); one flavour of mixing at a time",
+  "phi quanta": "INCLUDED in the main case: charge 1.22 effective hbar, found by builder and checker of D3 from the same action. No function of the brief is changed, P is refitted to the freeze point as before",
+  "relic neutrino mass of delta": "INCLUDED in the main case: mu^2 = 2 U^2 (y/M_N)^2 n_nu sum_i |U_ai|^2 m_i, n_nu = 112 per cm^3 per state today, scaled as a^-3 (a^-2 when relativistic); Majorana light neutrinos of another origin, normal ordering, lightest massless: effective mass e 0.0037 eV, mu 0.030 eV, tau 0.0245 eV",
+  "leftover constant mass of delta": "zero in the main case (exact counterterm, counted as a cost); a positive leftover is shown separately and does not change the word",
+  "four cases reported": "phi quanta on/off times neutrino mass on/off; the word follows the case on/on",
+  "M_N": "from 0.1 GeV to 0.45 m; U2 lower edge from the decay chain of D2 (limit 5.96 MeV at Gamma=3H and the hadronic one), upper edge the stronger of the two laboratory readings (builder and checker of D2), supernova region cut out for e (as tau), mu and tau",
+  "allowed intervals": "consecutive M_N over a factor 1.5 with at least one decade of U2 at each M_N; the stricter reading (one common decade) is reported",
+  "item 8": "blocking changes N by 0.1 at most; f_NL and shift changed by N production by less than 10 percent; one-loop correction to W at chi_0 below 10 percent with quartic zero at scale m. The change of f_NL by the loop potential is reported, not used",
+  "grid": "m from 1.6e-15 to 6e-13 (0.3 to 120 GeV), alpha from the reheating edge to T=m/3, edges by bisection; the ten strong-screening fits",
+  "engines": "main: verify_C4_joint_point/own.py with the charge added and an own mode equation with mass; second: C4 jlib at the centre and corners",
+  "penalty": "CLASS, l=2-10, sky fraction 0.86 as before; sky fraction 1 as a variant",
+  "numerical margin": "limits are applied literally; the edge is recomputed with the scatter changed by +-2 percent and the penalty by +-5 percent"
+ },
+ "rule_item_10": {
+  "violated": "half-energy time moves by more than 10 percent for halos that form at H=Gamma (own estimate, no survival assumption), or the late energy from dense remnants exceeds the limit by more than 10 with one percent of the published surviving share, the fastest rate allowed by exclusion, and the limit that is valid for the decay products of N at the allowed M_N",
+  "passed": "half-energy time moves by less than 10 percent and the largest published surviving share is below the limit at the central rate, black holes and waves below limits",
+  "undecided": "anything between"
+ },
+ "verdict_rule": {
+  "PASS": "main case has a rectangle of at least one decade in m and one in alpha where (1)-(10) all pass",
+  "PARTIAL": "region is not empty but smaller, or (1)-(9) hold in a region and (10) (or one of (8)-(9)) is undecided there",
+  "FAIL": "no point passes (1)-(9), or (10) is violated at every point that passes (1)-(9)"
+ },
+ "fits": "P, C, delta, B, V_DE are refitted at every point to phi freeze, A_s, n_s, Omega_m, H0 as in C4. Nothing else is adjusted. Any later change is listed in the report as made after the result"
+}

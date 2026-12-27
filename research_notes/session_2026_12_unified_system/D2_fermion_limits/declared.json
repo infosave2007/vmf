@@ -1,0 +1,41 @@
+{
+ "written_before_calculation": true,
+ "date": "2026-12-27",
+ "not_blind": "Read before writing: BRIEF_D, REPORT, C3, C4, their checks and code. Known in advance: C4 edges with a closed channel (m about 1e-14 to 1.3e-13), the rough estimates of BRIEF_D for U^2, and from memory the general size of laboratory limits (tau weakest). No literature on N was fetched before this file except the papers already in the folders of C3 and its check.",
+ "questions": {
+  "Q1": "rest lifetime of N against M_N (0.1 to 200 GeV) and U^2 for e, mu, tau, with hadronic channels; boost from delta decay",
+  "Q2": "laboratory upper limits on U^2(M_N) by flavour; seesaw line; nucleosynthesis limits on short-lived N",
+  "Q3": "chain delta to N N to plasma with redshift; reheating limit; hadronic limit; T_dec<m/3; N_eff; dark and baryonic matter supply",
+  "Q4": "thermalisation of N; does the bath with N destroy the condensate; relics",
+  "Q5": "residual friction delta to nu nu below threshold; upper limit on U^2 from the spread of chi_0",
+  "Q6": "map of allowed M_N and U^2 on (m, alpha)"
+ },
+ "chosen_in_advance": {
+  "N": "Main reading: N is Dirac or pseudo-Dirac, because U^2 above the seesaw line needs approximate lepton number. Gamma(delta to N Nbar)=y^2 m beta/(8 pi), alpha=Gamma/m at full mass. Rest width without charge-conjugate channels (Dirac). Majorana N decays twice as fast and is reported as a variant; Dirac decides because it is the harder case for the lower edge of U^2",
+  "mixing": "one flavour at a time (e, mu, tau); a point passes if at least one flavour passes; result given per flavour",
+  "M_N_range": "M_N/m not above 0.45 (velocity 0.44), so that the threshold is not tuned; from below M_N at least 0.1 GeV",
+  "mass_grid": "m = 0.5 to 100 GeV, at least 12 values; alpha from the reheating edge to 1e-15",
+  "width": "3-body widths with phase space, QCD factor with running alpha_s above 1 GeV, exclusive mesons below 1 GeV; W, Z, h two-body channels above 80 GeV",
+  "reheating_main": "chain passes when (rho_delta+rho_N)/rho_radiation is not above that of a single decay with Gamma_min = 3 H(5.96 MeV) = 4.77e-23 GeV at every photon temperature from 3 MeV down to 1 MeV",
+  "hadronic": "published limit with hadronic decays, or for N in this mass range the meson-driven proton-neutron conversion estimate if a paper gives usable formulas; if it is stronger than the main one it decides item (9) because BRIEF_D asks for cosmological limits on N",
+  "laboratory": "strongest published 90 or 95 percent limit at each mass, from abstracts, text, tables or vector figures of arXiv papers; interpolation in log-log; each number carries its origin",
+  "residual_friction": "worst case: coupling of delta to light neutrinos y U^2, rate alpha U^4 m(phi) (pure Majorana structure or coupling that breaks lepton number). Variant: approximate lepton number, U^2 replaced by m_nu/M_N with m_nu=0.05 eV. The worst case decides. Law and bath: larger noise of (law m, photon temperature) and (Fermi law, neutrino temperature)",
+  "noise_fits": "five fits with delta0=1 (the tight ones by C4); limit 0.05 for the worst",
+  "loop_edge": "upper edge of alpha from one-loop change of W below 10 percent without tuning a quartic: formula of verify_C3 with M_N added; T_dec<m/3 as second upper edge",
+  "penalty_edge": "m up to 3.9e-13 taken from C4, not recomputed"
+ },
+ "point_rule": "(m, alpha) passes my items when for at least one flavour there is an interval of M_N of factor 1.5 or more such that at every M_N in it U^2 has at least one decade between the lower edge (chain, reheating, hadronic) and the upper edge (laboratory, noise). Stricter variant, reported only: one common decade of U^2 for the whole M_N interval (a rectangle)",
+ "verdict_rule": {
+  "WINDOW_OPEN": "the region of passing (m, alpha) contains a rectangle of at least one decade in m and one decade in alpha",
+  "WINDOW_NARROW": "passing points exist, the rectangle is smaller",
+  "CLOSED": "no passing point"
+ },
+ "robustness": "repeat the map with laboratory limits 3 times stronger, N width 2 times smaller, hadronic limit on and off, each flavour alone",
+ "not_planned": "nonperturbative production of N at large amplitude, clumps of chi, two-loop masses, momentum-dependent neutrino transport",
+ "amendments_after_start": [
+  "Supernova limits (arXiv:2311.00033) were not in the declaration. They were added after the first map was printed (passing m from 0.5 to 26 GeV without them). They make the region smaller. The map with them is the main one, the map without them is reported too.",
+  "Noise table reduced from 110 to 20 points for time: three tight fits at five masses, all five at 2 and 26 GeV, three points with larger alpha.",
+  "Electron mixing: no supernova region was found in the paper, the tau region is used for it.",
+  "Extra variants added to the robustness list: laboratory limits 3 times stronger together with half the width of N; one common decade of U^2 (rectangle) as a separate region."
+ ]
+}

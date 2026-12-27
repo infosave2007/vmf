@@ -1,0 +1,23 @@
+{
+"date": "2026-12-27, before any calculation of this block",
+"not_blind": "BRIEF_D, REPORT_RU, C3, C4 and their checks were read first; the order-of-magnitude estimates of BRIEF_D are known",
+"action": "delta=sqrt(F)(chi-A(phi)); P: L=Nbar(i dslash-M_N)N - i y delta Nbar gamma5 N; D: L=Nbar(i dslash-M_N)N + (d_mu delta) Nbar gamma^mu gamma5 N/f. Dirac is the main case. Majorana: both N terms carry 1/2. alpha is DEFINED as Gamma/m at M_N=0, so y^2=8 pi alpha (Dirac), 16 pi alpha (Majorana); in D y is replaced by 2 M_N/f",
+"questions": {
+ "Q1": "retarded self-energy, local limit, Gamma(m,M_N), power of beta, error of the local form when m(phi) sweeps through 2 M_N",
+ "Q2": "chi and phi equations with the derived force, energy transfer, symbolic conservation, size of the difference from F Gamma chidot in every phase",
+ "Q3": "production at large amplitude in P and D from mode functions, Pauli blocking, expansion; e-folds, f_NL, freeze-point shift",
+ "Q4": "one-loop potential in P and D; residual mass at m(phi)=0; precision of cancellation; the jump of A at phi=P",
+ "Q5": "noise and residual channels below threshold; total rate as a formula"},
+"parameters_in_advance": {
+ "rectangle": "m from 1e-14 to 1.3e-13; alpha from 4.77e-23 GeV/m up to 3 decades higher (the area quoted in BRIEF_D)",
+ "M_N_over_m": [0.1, 0.25, 0.4, 0.45], "M_N_main": "0.25 m, chosen as a generic open channel (beta=0.87)",
+ "background": "jlib.bg with the base fit pd_dovekie_d1 and the main functions; the tightest fit pd_d1 for the noise limits",
+ "sweep test": "toy numbers M_N=1, dm/dt from 1e-1 to 1e-3 M_N^2, extrapolated by the fitted power to the cosmological dm/dt",
+ "mode test": "y=0.5 (Gamma/m=0.01) so that the decay is visible in 100 oscillations; small amplitude y delta/m=0.05; closed case M_N=0.6 m; large amplitude y delta0/m=10, 30, 100 and scaling",
+ "loop": "correction to W at delta_0 with mass, field and quartic terms subtracted at delta=0 at scale m; limit 10 percent"},
+"verdict_rule": {
+ "DERIVED": "in the whole rectangle, for M_N in a window of at least a factor 1.5: law local and closed below threshold to better than 1 percent; non-perturbative production changes N by less than 0.1 and f_NL and the shift by less than 10 percent; loop correction to W below 10 percent without a tuned quartic; residual channels below the noise limit; no extra tuning for the friction law itself",
+ "DERIVED_WITH_LIMITS": "the law follows from the action and holds in a smaller region, or needs named conditions (cancellation of the residual mass, symmetry, limits on U^2)",
+ "FAILS": "no point of the rectangle where the local law holds, or the residual terms destroy chi_0 even after a constant counterterm"},
+"note": "P decides; D is reported separately. Any number moved to a target is called a fit."
+}

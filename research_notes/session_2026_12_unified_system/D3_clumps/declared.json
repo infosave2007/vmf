@@ -1,0 +1,30 @@
+{
+ "written_before_calculation": true,
+ "date": "2026-12-27",
+ "not_blind": "Read before writing: BRIEF_D, reports of C1, C3, C4 and their verifiers. Order-of-magnitude estimates made by hand before writing: first nonlinear scales about 11 e-folds after chi domination; gravitational potential of clumps about 2e-5; amplitude y*delta/m about 1e2-1e3 in the first clumps; escape of N from a clump instead of Hubble redshift sets the Pauli blocking. No code was run.",
+ "questions": {
+  "Q1": "linear growth of chi during its domination at nine points: transfer function with quantum pressure, spectrum of the model down to the horizon scale at m=H, epoch and scale of nonlinearity, mass, radius, density of clumps and solitons, contrast at the decay",
+  "Q2": "decay in clumps: Pauli blocking with escape of N, amplitude y*delta against m, binding, relativistic stars, delta delta to N N; does the global decay time move by more than 10 percent; how long does the densest part live and is that allowed by nucleosynthesis",
+  "Q3": "uniformity of reheating at l<2500, modulated decay, f_NL, black holes, gravitational waves, microhalos",
+  "Q4": "one-loop quartic from N: growth rate against H from the start of oscillations",
+  "Q5": "quanta of phi made at the bounce: charge against the charge that freezes phi (about 0.1 effective hbar), limit 10 percent"
+ },
+ "chosen_in_advance": {
+  "points": "m = 1e-14, 3.6e-14, 1.3e-13; alpha_low = 4.77e-23 GeV/m (published nucleosynthesis limit, C3 check), alpha_high = 2.2e-20, alpha_mid = geometric mean",
+  "background": "jlib.bg with fit pd_dovekie_d1 and the main shape; no function changed",
+  "N": "Dirac, g=4 states, y^2 = 8 pi alpha/beta, M_N = m/4 (inside the declared window, not near threshold); Majorana: y^2 = 16 pi alpha/beta, g=2",
+  "spectrum": "jlib/cfit chi power for the pivot, own mode solver to the horizon scale at m=H; initial state isocurvature delta rho/rho = 2 delta chi/chi_0 before domination",
+  "matter-era structure": "Press-Schechter and Sheth-Tormen collapsed fraction with sigma from the computed spectrum; halo density 178 times mean at collapse",
+  "surviving dense fraction": "taken from published N-body work on prompt cusps and subhalos if found; conservative value 100 times smaller than published is used for the word VIOLATED",
+  "soliton": "ground state of Schroedinger-Poisson; core mass by the published core-halo relation, conservative value: only one percent of first halos contain it",
+  "decay inside": "two limits are computed: perturbative width with Pauli blocking and escape, and saturated nonperturbative emission. A one-dimensional Dirac equation with a localised oscillating delta(x) is solved to check which one holds",
+  "nucleosynthesis": "limits on late energy injection by a decaying particle, hadronic, arXiv:1709.01211; black holes: arXiv:2002.12778; formation in matter era: arXiv:1609.01588, 1707.03595",
+  "phi quanta": "test field delta phi with V''(phi) on the solved bounce and, if a gauge-invariant equation with cuscuton is available in the repository, that one too; both reported"
+ },
+ "verdict_rule_item_10_per_point": {
+  "passed": "time at which half of the energy has decayed moves by less than 10 percent, late tail of clumps is below the nucleosynthesis limits with the published dense fraction, A_s at l<2500 moves by less than 1 percent, black holes and waves below limits",
+  "violated": "one of these is broken by at least a factor 10 with the conservative dense fraction and the fastest of the computed decay rates of clumps",
+  "not_decidable": "anything between, with the reason"
+ },
+ "words": "SMOOTH_ENOUGH if no point has nonlinear clumps before decay; CLUMPS_HARMLESS if all nine pass; VIOLATED if at least the majority of the nine points is violated and none passes; UNDECIDED otherwise"
+}

@@ -1,0 +1,13 @@
+{
+"verdict": "DERIVED_WITH_LIMITS",
+"law": {
+ "equation_chi": "(1/a^3) d(a^3 F chidot)/dt + F m^2 (chi-A) + sqrt(F) Gamma d(delta)/dt = 0",
+ "equation_phi": "phiddot+3H phidot+V'-F' chidot^2/2+d_phi W+(F' delta/(2F)-sqrt(F) A') Gamma d(delta)/dt = 0",
+ "Gamma_P_Dirac": "y^2 m beta/(8 pi) = alpha beta m, beta=sqrt(1-4 M_N^2/m^2), zero for m(phi)<2 M_N",
+ "Gamma_P_Majorana": "y^2 m beta/(16 pi)", "Gamma_D_Dirac": "M_N^2 m beta/(2 pi f^2): same law with y=2 M_N/f",
+ "remainder_below_threshold": "delta to nu N: alpha m U^2 (1-M_N^2/m^2)^2 (Dirac, both charges), zero for m(phi)<M_N; delta to nu nu: 2 alpha m (m_nu/M_N)^2 (Dirac N, inverse seesaw), alpha m (m_nu/M_N)^2 (Majorana, seesaw), at most alpha m U^4 for a coupling not aligned with the mass of N",
+ "blocking": "Gamma_eff=Gamma (1-exp(-f0))/f0, f0=24 pi^2 Gamma H M_Pl^2/(m^4 beta^3) while delta dominates"},
+"region_P_M_N_quarter_of_m": "m 1e-14 to 1.3e-13, alpha from 4.77e-23 GeV/(m beta) to 0.0353 m/M_Pl (Dirac) or 0.025 m/M_Pl (Majorana)",
+"conditions": ["constant counterterm for the residual mass; leftover between -(0.015 H0)^2 and +(8e28 H0)^2", "N in channel P must not generate the masses of the light neutrinos, unless the leftover positive mass exceeds 1e3 to 1e6 H0", "exact symmetry delta to -delta", "channel D: effective theory is outside its range at the bounce and during the step of F"],
+"files": ["d1_selfenergy", "d2_covariant", "d3_modes", "d4_expansion", "d5_cosmology", "d6_potential (d6_loop, d6_residual_A, d6_residual_B)", "d7_channels", "d8_summary"]
+}

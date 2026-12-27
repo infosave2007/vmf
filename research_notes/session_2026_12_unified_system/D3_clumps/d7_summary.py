@@ -1,0 +1,14 @@
+"""Gravitational waves, growth of stars towards collapse, and item (10) for the nine points by the rule of declared.json."""
+import json, math, os
+H = os.path.dirname(os.path.abspath(__file__)); L = lambda f: json.load(open(os.path.join(H, f))); A = L("d3_halos.json")["points"]; B = L("d6_clump_decay.json"); C = {(round(r["m_GeV"], 2), r["label"]): r for r in L("d5b_consequence.json") if r["fit"] == "pd_dovekie_d1"}; S = [r for r in L("d4_self.json")]; out = []
+for a, b in zip(A, B):
+    d = a["efolds_first_clumps_to_decay"]; g = a["generations"][0]
+    # arXiv:2212.00425: 5e-23 today six e-folds after the first collapse (N=17 to 23), then a^0.78
+    gw = 5e-23*math.exp(.78*(d-6)); t = math.exp(1.5*d)/g["relax_time_over_t"]; top = g["sol_M_over_crit"]*max(t, 1)**.125
+    s = max(r["exponent_total"] for r in S if abs(r["m_GeV"]-a["m_GeV"]) < .01 and r["label"] == a["label"]); c = C[round(a["m_GeV"], 2), a["label"]]; G = b["global"]; hadr = a["m_GeV"] > 5
+    late = b["margin_conservative_strong"] if hadr else b["margin_conservative_weak"]; v = late > 10; why = []
+    if v: why.append("late decay of dense remnants, excess %.2g with the conservative share" % late)
+    if G["half_time_change_percent_fast"] > 10: why.append("half-energy time moves by %.0f to %.0f percent" % (G["half_time_change_percent_fast"], G["half_time_change_percent"]))
+    out.append(dict(m_GeV=a["m_GeV"], label=a["label"], alpha=a["alpha"], domination_efolds=a["dom_efolds"], first_clumps_after=a["efolds_dom_to_first_clumps"], linear_contrast_at_decay=a["sigma_linear_end"], excess_central_weak=b["margin_central_weak"], excess_central_strong=b["margin_central_strong"], excess_conservative_weak=b["margin_conservative_weak"], excess_conservative_strong=b["margin_conservative_strong"], limit_used="hadronic" if hadr else "weak (leptonic)", half_time_change_percent=[G["half_time_change_percent_fast"], G["half_time_change_percent"]], self_interaction_exponent=s, white_noise_over_As=b["white_noise_over_As"], beta_no_spin=b["black_holes"]["beta_no_spin"], allowed_share=b["black_holes"]["allowed_share_at_reheating_for_1e13_1e14_g"], star_over_critical_first=g["sol_M_over_crit"], star_over_critical_t18=top, Omega_gw_today=gw, Omega_gw_limit=5.6e-6*.17/.45, spread_chi0_without_with_phi_quanta=[c["without"]["spread_vacuum"], c["with"]["spread_vacuum"]], item10="violated" if v or len(why) else "not decidable", why=why))
+    print("%.3g %s" % (a["m_GeV"], a["label"]), {k: (float("%.3g" % x) if isinstance(x, float) else x) for k, x in out[-1].items() if k not in ("m_GeV", "label")})
+n = sum(r["item10"] == "violated" for r in out); json.dump(dict(points=out, violated=n, verdict="VIOLATED" if n > 4 else "UNDECIDED", phi_charge=[{k: r[k] for k in ("P", "mode", "depth", "charge")} for r in L("d5_phi_quanta.json")]), open(os.path.join(H, "summary.json"), "w"), indent=1); print(n)

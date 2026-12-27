@@ -1,0 +1,28 @@
+{
+ "written_before_calculation": true,
+ "date": "2026-12-27",
+ "not_blind": "BRIEF_D, the reports of C3, C4, their checks, and all scripts, results and claims of D1 were read before this file. No script of D1 is imported.",
+ "questions": {
+  "V1": "Width for P, S, D from the two-level mode problem (golden rule and direct mode runs with prescribed oscillation), Dirac and Majorana; pole of the propagator at y=0.25 and 0.5 against the builder's 0.996 and 0.984; closed channel",
+  "V2": "Leak while m(phi) sweeps through 2 M_N: first order in y^2, exact phase, sweep rates from 0.1 to 1e-4; a power law, which the builder could not get",
+  "V3": "Production at large amplitude in P: pairs per zero crossing, energy loss, upper bound of the extra rate over H in the cosmology even if N decays between crossings",
+  "V4": "Pauli blocking: own derivation of f0, own mode test of the passage, alpha at which Delta N = 0.1",
+  "V5": "Loop in P: own formula and own delta-N calculation of f_NL (X(chi_0) from field equations), with subtraction points m, M_N and y delta_0",
+  "V6": "Residual mass: spectrum and scatter against mu with the second background engine (cfit/vbg, not own.py used by the builder) and own mode equation; limits on negative and positive leftover, and on a constant source",
+  "V7": "Neutrinos: sign and size of the mass of delta from relic neutrinos when N does not make the neutrino mass; is the symmetry delta to -delta exact given CP violation; is the Majorana region of the builder compatible with his own condition on neutrino masses",
+  "V8": "Conservation and the phi equation by direct numerical integration with varying F, A, m; size of the difference from F Gamma chidot during tracking",
+  "V9": "Channel D: enhancement 16 theta/(3 pi) analytically and by modes; is deltadot/f^2 the right criterion"
+ },
+ "chosen_in_advance": {
+  "M_N": "0.25 m, as the builder; also 0.1 and 0.45 where the result can depend on it",
+  "points": "(1e-14, 1e-21), (1.3e-13, 1e-23) for the residual mass, the same as the builder, to compare; fit pd_d1, the tightest",
+  "loop": "one loop, mass and vacuum energy subtracted at zero field, quartic coupling zero at m; variants M_N and y delta_0",
+  "limits": "scatter of chi_0 0.05; quadrupole power change 10 percent; shift of chi 5 percent of chi_0",
+  "neutrino": "heaviest mass 0.05 eV and 112 per cm^3 for one flavour (from memory, standard values)"
+ },
+ "verdict_rule": {
+  "CONFIRMED": "law, threshold, loop limit, blocking and residual mass agree within 20 percent and no missing effect needs a new condition",
+  "CONFIRMED_WITH_CAVEAT": "the law stands and a region of at least one decade in m and in alpha remains, but a claim, a limit or a condition has to be changed",
+  "NOT_CONFIRMED": "the law has a wrong factor, or a missing effect removes the region"
+ }
+}

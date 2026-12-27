@@ -1,0 +1,23 @@
+{
+ "written_before_calculation": true,
+ "date": "2026-12-27",
+ "not_blind": "Read before writing: BRIEF_D, the builder's scripts, json files and claims. Made by hand before any run: optical depth of an average halo at H=Gamma, X=g^2 R/v = 3300 alpha^2 M_Pl^2/m^2 (about 9 at 2 GeV if m=1, 2.4 at 2 GeV, 0.18 at 7 GeV, 0.014 at 26 GeV for alpha=2.2e-20); rate of a thick slab g/pi per mode; loop potential about 5 percent of m^2 delta^2/2 at the start; the builder's published share (prompt cusps) alone gives less than five violated points.",
+ "questions": {
+  "V1": "charge of phi quanta from the bounce with equations derived here (uniform expansion gauge, zeta and delta phi), own background integration; also the UV cut of the spectrum and dependence on start",
+  "V2": "spread of chi_0 with and without this charge for all ten fits and several m (own.py, implementation of the previous verifier)",
+  "V3": "linear growth: first nonlinear epoch and final contrast by an own growth integral with an own background; is the claim Q1 stable against factor 2 in amplitude",
+  "V4": "loop self-interaction growth exponent by an own formula and numerical oscillation periods; dilute star mass limit from it",
+  "V5": "emission from a clump: stationary resonance (reflection) problem for g<1; upper bound from exclusion for any g: no outgoing state is filled more than once",
+  "V6": "late energy release with the upper bound on the rate (longest that the decay can be made fast), limits re-read from the figures of arXiv:1709.01211; surviving share that is allowed at each point",
+  "V7": "the builder's own declared rule applied literally: published share, factor 10, majority of points",
+  "V8": "half-energy time with an own halo profile; white noise; black hole numbers and formulas in the cited texts"
+ },
+ "chosen_in_advance": {
+  "halo profile for V8": "NFW concentration 4 and 178 times mean density, local optical depth with the local radius; and a uniform sphere",
+  "upper bound on the rate": "outgoing occupation 1 for all energies up to the peak y delta (g>1), or in the resonance shell of width max(g, v) (g<1); no other limit; sphere, S/V=3/R",
+  "surviving share": "no value is assumed; the allowed share is given and compared with published shares only",
+  "BBN": "hadronic limit for all masses above the pion threshold is reported next to the leptonic one"
+ },
+ "verdict_rule": "CONFIRMED if the sign of item (10) for the majority of points follows from the builder's declared rule and from my numbers; CONFIRMED_WITH_CAVEAT if the main mechanism and numbers hold within a factor 3 but the word or the count depends on an unpublished share or on a deviation from the declared rule; NOT_CONFIRMED if a decisive number is wrong by more than a factor 3 in a way that changes the outcome",
+ "agreement": "a number is confirmed if it agrees within 20 percent (Q1, Q4, Q5) or a factor 2 (clump rates, shares)"
+}
